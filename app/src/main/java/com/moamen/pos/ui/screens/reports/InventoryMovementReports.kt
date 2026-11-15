@@ -9,7 +9,7 @@ import com.moamen.pos.util.Qty
 /*
  * خطة صفحة الاستعلامات — المرحلة 5 (المخازن): مُنشئا «حركة منتج» و«المنتجات التالفة».
  * خرجا من InventoryReports لتقليص حجمه؛ تبقى الاستدعاءات عبر InventoryReports.productMovement / damaged كما هي.
- * الدالتان خالصتان: تأخذان صفوف [ReportDao] وتُرجعان [ReportTable]. المبالغ بالقرش عبر Money.format والكميات عبر Qty.format.
+ * الدالتان خالصتان: تأخذان صفوفًا محمّلة من المستودع وتُرجعان [ReportTable]. المبالغ بالقرش عبر Money.format والكميات عبر Qty.format.
  */
 object InventoryMovementReports {
     // نفس ثوابت InventoryReports (لا نصوص عربية مكررة)

@@ -6,6 +6,7 @@ import androidx.test.core.app.ApplicationProvider
 import com.moamen.pos.data.AppDatabase
 import com.moamen.pos.data.dao.PosDao
 import com.moamen.pos.data.model.*
+import com.moamen.pos.data.repository.ReportRepository
 import com.moamen.pos.util.Money
 import com.moamen.pos.util.Qty
 import org.junit.After
@@ -26,6 +27,9 @@ abstract class StockTestBase {
     }
     protected val dao: PosDao by lazy {
         db.posDao()
+    }
+    protected val reportRepository by lazy {
+        ReportRepository(dao, dao)
     }
 
     @Before

@@ -11,6 +11,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.moamen.pos.ui.viewmodel.PosViewModel
+import com.moamen.pos.ui.viewmodel.ProductsViewModel
+import org.koin.androidx.compose.koinViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -19,13 +21,14 @@ fun ProductsScreen(
     onBack: () -> Unit,
     onNavigateToInventory: () -> Unit = {},
 ) {
-    val allProductViews by viewModel.allProductViews.collectAsStateWithLifecycle()
+    val productsViewModel: ProductsViewModel = koinViewModel()
+    val allProductViews by productsViewModel.productViews.collectAsStateWithLifecycle()
     val allCategories by viewModel.allCategoryNames.collectAsStateWithLifecycle()
     val appSettings by viewModel.appSettings.collectAsStateWithLifecycle()
 
-    val allAddons by viewModel.allProductAddons.collectAsStateWithLifecycle()
-    val allCategoriesList by viewModel.allCategories.collectAsStateWithLifecycle()
-    val allStockItems by viewModel.allStockItems.collectAsStateWithLifecycle()
+    val allAddons by productsViewModel.productAddons.collectAsStateWithLifecycle()
+    val allCategoriesList by productsViewModel.categories.collectAsStateWithLifecycle()
+    val allStockItems by productsViewModel.stockItems.collectAsStateWithLifecycle()
 
     // حالة الشاشة: التبويب والبحث والفلاتر والحوارات الظاهرة
     val uiState = remember { ProductsScreenState() }

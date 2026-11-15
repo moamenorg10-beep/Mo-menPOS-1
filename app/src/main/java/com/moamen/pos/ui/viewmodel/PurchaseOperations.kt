@@ -1,12 +1,12 @@
 package com.moamen.pos.ui.viewmodel
 
 import android.content.Context
-import com.moamen.pos.data.dao.PosDao
 import com.moamen.pos.data.model.AppResult
 import com.moamen.pos.data.model.PurchaseInvoice
 import com.moamen.pos.data.model.PurchaseItem
 import com.moamen.pos.data.model.PurchasePaymentStatus
 import com.moamen.pos.data.model.PurchasePaymentType
+import com.moamen.pos.data.repository.LookupRepository
 import com.moamen.pos.data.repository.PosRepository
 import com.moamen.pos.util.AppSettings
 import com.moamen.pos.util.EscPosHelper
@@ -34,7 +34,7 @@ internal class PurchaseOperations(
     private val scope: CoroutineScope,
     private val context: Context,
     private val repository: PosRepository,
-    private val dao: PosDao,
+    private val lookups: LookupRepository,
     private val hasPurchasesPermission: () -> Boolean,
     private val appSettings: () -> AppSettings,
     private val logFailure: (Throwable) -> Unit,
@@ -117,7 +117,7 @@ internal class PurchaseOperations(
                 if (id > 0) {
                     _editingInvoice.value = null
                     _editingItems.value = emptyList()
-                    val invoiceNumber = dao.getPurchaseInvoiceById(id)?.invoiceNumber.orEmpty()
+                    val invoiceNumber = repository.getPurchaseInvoiceById(id)?.invoiceNumber.orEmpty()
                     val msg =
                         if (oldEditInvoice != null) {
                             "تم حفظ تعديلات فاتورة المشتريات: صدرت الفاتورة #$invoiceNumber بدلاً من #${oldEditInvoice.invoiceNumber} (ألغيت القديمة) وتم تحديث المخزون والصندوق بنجاح!"
@@ -225,7 +225,7 @@ internal class PurchaseOperations(
         onLoaded: () -> Unit,
     ) {
         scope.launch {
-            val items = dao.getPurchaseItemsForInvoiceSync(invoice.id)
+            val items = repository.getPurchaseItemsForInvoiceSync(invoice.id)
             _editingItems.value = items
             _editingInvoice.value = invoice
             onLoaded()
@@ -244,7 +244,7 @@ internal class PurchaseOperations(
     ) {
         scope.launch {
             try {
-                val items = dao.getPurchaseItemsForInvoiceSync(invoiceId)
+                val items = repository.getPurchaseItemsForInvoiceSync(invoiceId)
                 onLoaded(items)
             } catch (e: CancellationException) {
                 throw e
@@ -261,7 +261,7 @@ internal class PurchaseOperations(
     ) {
         scope.launch {
             val quantities =
-                dao
+                lookups
                     .getPurchaseReturnMovements(invoiceId)
                     .groupBy { it.itemId }
                     .mapValues { (_, movements) -> movements.sumOf { -it.qtyDelta } }
@@ -354,7 +354,7 @@ internal class PurchaseOperations(
         onReady: (String) -> Unit,
     ) {
         scope.launch {
-            val items = dao.getPurchaseItemsForInvoiceSync(invoice.id)
+            val items = repository.getPurchaseItemsForInvoiceSync(invoice.id)
             val settings = appSettings()
             val storeName = settings.storeName.ifBlank { "Mo'men POS" }
             val currency = settings.currencySymbol

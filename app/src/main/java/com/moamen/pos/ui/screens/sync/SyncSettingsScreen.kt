@@ -26,7 +26,6 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -37,11 +36,11 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.moamen.pos.data.model.Shift
 import com.moamen.pos.sync.DriveFolder
 import com.moamen.pos.sync.DriveTokenResult
 import com.moamen.pos.sync.GuardedResult
-import com.moamen.pos.sync.JoinResult
 import com.moamen.pos.sync.StoreCompatibility
 import com.moamen.pos.sync.StorePeek
 import com.moamen.pos.sync.SyncMode
@@ -49,26 +48,11 @@ import com.moamen.pos.ui.icons.ArrowBack
 import com.moamen.pos.ui.screens.appsettings.SettingsCard
 import com.moamen.pos.ui.theme.PosDanger
 import com.moamen.pos.ui.viewmodel.PosViewModel
+import com.moamen.pos.ui.viewmodel.SessionViewModel
 import com.moamen.pos.util.AppDispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-
-/** مراحل نافذة الانضمام إلى المتجر. */
-private sealed class JoinUi {
-    object Checking : JoinUi()
-
-    object ConfirmCreate : JoinUi()
-
-    data class ConfirmJoin(
-        val storeId: String,
-    ) : JoinUi()
-
-    object Working : JoinUi()
-
-    data class Message(
-        val text: String,
-    ) : JoinUi()
-}
+import org.koin.androidx.compose.koinViewModel
 
 /**
  * شاشة إعدادات المزامنة (المرحلة 8): الحالة، ربط مجلد Drive والانضمام إلى المتجر، الأجهزة، التنبيهات،
@@ -82,9 +66,10 @@ fun SyncSettingsScreen(
 ) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
-    val state by viewModel.sync.state.collectAsState()
-    val user by viewModel.currentUser.collectAsState()
-    val remoteShifts by viewModel.sync.remoteOpenShifts.collectAsState(initial = emptyList())
+    val sessionViewModel: SessionViewModel = koinViewModel()
+    val state by viewModel.sync.state.collectAsStateWithLifecycle()
+    val user by sessionViewModel.currentUser.collectAsStateWithLifecycle()
+    val remoteShifts by viewModel.sync.remoteOpenShifts.collectAsStateWithLifecycle(initialValue = emptyList())
     val canChange = remember(user) { viewModel.sync.canChangeSwitch() }
 
     var joinUi by remember { mutableStateOf<JoinUi?>(null) }
@@ -501,32 +486,3 @@ fun SyncSettingsScreen(
         )
     }
 }
-
-private fun joinResultUi(result: JoinResult): JoinUi? =
-    when (result) {
-        is JoinResult.Joined -> {
-            JoinUi.Message(
-                if (result.createdStore) {
-                    "أُنشئ المتجر وصار هذا الجهاز الأول فيه (رمز الجهاز ${result.deviceCode}). المزامنة مفعّلة."
-                } else {
-                    "انضم هذا الجهاز إلى المتجر (رمز الجهاز ${result.deviceCode}). المزامنة مفعّلة."
-                },
-            )
-        }
-
-        is JoinResult.Refused -> {
-            JoinUi.Message("صيغة المتجر على Drive أحدث من هذا التطبيق أو يتطلب إصداراً أحدث. حدّث التطبيق.")
-        }
-
-        JoinResult.SnapshotNotYetVisible -> {
-            JoinUi.Message("لقطة المتجر لم تظهر بعد على Drive. أعد المحاولة بعد قليل.")
-        }
-
-        is JoinResult.AlreadyInAnotherStore -> {
-            JoinUi.Message("هذا الجهاز مرتبط بمتجر آخر. غادر متجره الحالي أولاً أو اختر حسابه.")
-        }
-
-        is JoinResult.Failed -> {
-            JoinUi.Message(result.message)
-        }
-    }

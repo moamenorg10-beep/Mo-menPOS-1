@@ -1,7 +1,6 @@
 package com.moamen.pos.ui.viewmodel
 
 import com.moamen.pos.data.ReturnSettlement
-import com.moamen.pos.data.ShiftCashCalculator
 import com.moamen.pos.data.model.CashCategory
 import com.moamen.pos.data.model.CashTransaction
 import com.moamen.pos.data.model.CashTxType
@@ -13,6 +12,8 @@ import com.moamen.pos.data.model.ShiftLiveStats
 import com.moamen.pos.data.model.ShiftStatus
 import com.moamen.pos.data.paymentSplit
 import com.moamen.pos.data.repository.PosRepository
+import com.moamen.pos.domain.shift.ShiftCashCalculator
+import com.moamen.pos.domain.shift.ShiftCashEntry
 import com.moamen.pos.util.AppDispatchers
 import com.moamen.pos.util.AppSettings
 import kotlinx.coroutines.CoroutineScope
@@ -95,7 +96,8 @@ internal class ShiftOperations(
                 cashSales = cashSales,
                 cashReturns = cashReturns,
                 expenses = totalExpenses,
-                cashTransactions = shiftCashTx,
+                cashTransactions =
+                    shiftCashTx.map { ShiftCashEntry(it.type, it.category, it.amount, it.reason) },
             )
 
         val durationMillis = endTime - startTime

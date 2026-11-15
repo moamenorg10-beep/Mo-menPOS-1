@@ -1,7 +1,6 @@
 package com.moamen.pos.ui.viewmodel
 
 import android.content.Context
-import com.moamen.pos.data.dao.PosDao
 import com.moamen.pos.data.model.Order
 import com.moamen.pos.data.model.OrderItem
 import com.moamen.pos.data.model.OrderStatus
@@ -9,6 +8,8 @@ import com.moamen.pos.data.model.OrderType
 import com.moamen.pos.data.model.PaymentMethod
 import com.moamen.pos.data.model.Product
 import com.moamen.pos.data.model.User
+import com.moamen.pos.data.repository.LookupRepository
+import com.moamen.pos.data.repository.PosRepository
 import com.moamen.pos.util.AppDispatchers
 import com.moamen.pos.util.AppSettings
 import com.moamen.pos.util.AppSettingsManager
@@ -40,7 +41,8 @@ import kotlinx.coroutines.withContext
  */
 internal class SettingsPrintingOperations(
     private val scope: CoroutineScope,
-    private val dao: PosDao,
+    private val repository: PosRepository,
+    private val lookups: LookupRepository,
     private val permissions: PermissionGate,
     private val context: Context,
     settingsState: SettingsState,
@@ -113,7 +115,7 @@ internal class SettingsPrintingOperations(
 
     /** اسم المستخدم (الكاشير) الذي أنشأ الطلب؛ وإن لم يوجد يُستخدم المستخدم الحالي. */
     suspend fun cashierNameFor(order: Order): String {
-        val u = order.userId?.let { dao.getUserById(it) } ?: currentUser()
+        val u = order.userId?.let { repository.getUserById(it) } ?: currentUser()
         return if (u == null) "" else u.displayName.ifBlank { u.username }
     }
 
@@ -206,7 +208,7 @@ internal class SettingsPrintingOperations(
     ) {
         scope.launch(AppDispatchers.io) {
             try {
-                val items = dao.getOrderItemsForOrderSync(order.id)
+                val items = lookups.getOrderItemsForOrderSync(order.id)
                 val settings = _printerSettings.value
                 val bytes = PrinterConfigManager.generateKitchenEscPosBytes(order, items, settings)
                 val res = PrinterConfigManager.printReceipt(context, settings, bytes)
@@ -248,7 +250,7 @@ internal class SettingsPrintingOperations(
 
     /** نفس الدالة السابقة لكن بتجيب أصناف الفاتورة من قاعدة البيانات (لإعادة الطباعة من شاشة الطلبات). */
     suspend fun renderReceiptBitmap(order: Order): android.graphics.Bitmap? {
-        val items = withContext(AppDispatchers.io) { dao.getOrderItemsForOrderSync(order.id) }
+        val items = withContext(AppDispatchers.io) { lookups.getOrderItemsForOrderSync(order.id) }
         return renderReceiptBitmap(order, items)
     }
 
@@ -292,7 +294,7 @@ internal class SettingsPrintingOperations(
     ) {
         scope.launch(AppDispatchers.io) {
             try {
-                val items = dao.getOrderItemsForOrderSync(order.id)
+                val items = lookups.getOrderItemsForOrderSync(order.id)
                 val settings = PrinterConfigManager.getSettings(context).also { _printerSettings.value = it }
                 val appSet = _appSettings.value
                 val bytes = PrinterConfigManager.generateReceiptBytes(order, items, settings, appSet.currencySymbol, cashierNameFor(order))
@@ -322,7 +324,7 @@ internal class SettingsPrintingOperations(
         scope.launch(AppDispatchers.io) {
             val settings = _printerSettings.value
             val appSet = _appSettings.value
-            val categoryName = product.categoryId?.let { dao.getCategoryById(it)?.name }.orEmpty()
+            val categoryName = product.categoryId?.let { lookups.getCategoryById(it)?.name }.orEmpty()
             val bytes =
                 PrinterConfigManager.generateProductBarcodeLabelBytes(
                     product = product,

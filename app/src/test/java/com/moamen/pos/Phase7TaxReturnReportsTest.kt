@@ -106,7 +106,7 @@ class Phase7TaxReturnReportsTest : StockTestBase() {
         id: String,
         f: Long = from,
         t: Long = to,
-    ): ReportTable = TaxReturnReports.build(ReportRequest(ReportCatalog.byId(id)!!, f, t), dao)
+    ): ReportTable = TaxReturnReports.build(ReportRequest(ReportCatalog.byId(id)!!, f, t), reportRepository)
 
     private fun summary(
         t: ReportTable,

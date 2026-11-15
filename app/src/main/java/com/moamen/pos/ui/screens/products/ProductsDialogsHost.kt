@@ -18,9 +18,11 @@ import com.moamen.pos.data.model.StockItem
 import com.moamen.pos.ui.screens.ProductVariantsDialog
 import com.moamen.pos.ui.screens.barcode.BarcodeScannerModal
 import com.moamen.pos.ui.viewmodel.PosViewModel
+import com.moamen.pos.ui.viewmodel.ProductsViewModel
 import com.moamen.pos.util.AppSettings
 import com.moamen.pos.util.Money
 import com.moamen.pos.util.Qty
+import org.koin.androidx.compose.koinViewModel
 
 /** مضيف حوارات شاشة المنتجات بالترتيب الأصلي نفسه. */
 @OptIn(ExperimentalMaterial3Api::class)
@@ -209,7 +211,8 @@ private fun ProductAuxDialogs(
     appSettings: AppSettings,
 ) {
     val context = LocalContext.current
-    val allProductViews by viewModel.allProductViews.collectAsStateWithLifecycle()
+    val productsViewModel: ProductsViewModel = koinViewModel()
+    val allProductViews by productsViewModel.productViews.collectAsStateWithLifecycle()
 
     if (uiState.showAddCategoryDialog || uiState.categoryToEdit != null) {
         AddEditCategoryDialog(

@@ -68,9 +68,11 @@ import com.moamen.pos.ui.icons.Delete
 import com.moamen.pos.ui.theme.PosDanger
 import com.moamen.pos.ui.theme.PosPrimary
 import com.moamen.pos.ui.viewmodel.PosViewModel
+import com.moamen.pos.ui.viewmodel.ShiftsViewModel
 import com.moamen.pos.util.AppDateFormatter
 import com.moamen.pos.util.Money
 import com.moamen.pos.util.asLtr
+import org.koin.androidx.compose.koinViewModel
 import java.util.Date
 import java.util.Locale
 
@@ -81,7 +83,8 @@ fun ExpensesScreen(
     onBack: () -> Unit,
 ) {
     val context = LocalContext.current
-    val expenses by viewModel.allExpenses.collectAsStateWithLifecycle()
+    val shiftsViewModel: ShiftsViewModel = koinViewModel()
+    val expenses by shiftsViewModel.expenses.collectAsStateWithLifecycle()
     val appSettings by viewModel.appSettings.collectAsStateWithLifecycle()
     var showAddDialog by remember { mutableStateOf(false) }
     var expenseToDelete by remember { mutableStateOf<Expense?>(null) }

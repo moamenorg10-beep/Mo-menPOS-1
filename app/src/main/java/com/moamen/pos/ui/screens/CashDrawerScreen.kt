@@ -71,8 +71,10 @@ import com.moamen.pos.ui.theme.PosPrimary
 import com.moamen.pos.ui.theme.PosSuccess
 import com.moamen.pos.ui.theme.Red300
 import com.moamen.pos.ui.viewmodel.PosViewModel
+import com.moamen.pos.ui.viewmodel.ShiftsViewModel
 import com.moamen.pos.util.AppDateFormatter
 import com.moamen.pos.util.Money
+import org.koin.androidx.compose.koinViewModel
 import java.util.Date
 import java.util.Locale
 
@@ -83,7 +85,8 @@ fun CashDrawerScreen(
     onBack: () -> Unit,
 ) {
     val context = LocalContext.current
-    val transactions by viewModel.allCashTransactions.collectAsStateWithLifecycle()
+    val shiftsViewModel: ShiftsViewModel = koinViewModel()
+    val transactions by shiftsViewModel.cashTransactions.collectAsStateWithLifecycle()
     val appSettings by viewModel.appSettings.collectAsStateWithLifecycle()
 
     var showAdjustmentDialog by remember { mutableStateOf(false) }

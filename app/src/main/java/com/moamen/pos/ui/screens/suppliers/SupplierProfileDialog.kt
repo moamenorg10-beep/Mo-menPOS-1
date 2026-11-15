@@ -22,8 +22,10 @@ import com.moamen.pos.ui.theme.PosDanger
 import com.moamen.pos.ui.theme.PosPrimary
 import com.moamen.pos.ui.theme.PosSuccess
 import com.moamen.pos.ui.viewmodel.PosViewModel
+import com.moamen.pos.ui.viewmodel.SuppliersViewModel
 import com.moamen.pos.util.Money
 import com.moamen.pos.util.invoiceNumberLtr
+import org.koin.androidx.compose.koinViewModel
 
 /** سند دفع للمورد (سداد دفعة من الرصيد المستحق أو مبلغ مدفوع على فاتورة توريد). */
 private data class SupplierVoucher(
@@ -53,12 +55,13 @@ fun SupplierProfileDialog(
     onPayDebt: (Supplier) -> Unit,
     onDismiss: () -> Unit,
 ) {
-    val suppliersNow by viewModel.allSuppliers.collectAsStateWithLifecycle()
+    val suppliersViewModel: SuppliersViewModel = koinViewModel()
+    val suppliersNow by suppliersViewModel.suppliers.collectAsStateWithLifecycle()
     val liveSupplier = suppliersNow.firstOrNull { it.id == supplier.id } ?: supplier
 
-    val invoicesFlow = remember(supplier.id) { viewModel.getPurchaseInvoicesForSupplier(supplier.id) }
+    val invoicesFlow = remember(supplier.id) { suppliersViewModel.purchaseInvoicesForSupplier(supplier.id) }
     val invoices by invoicesFlow.collectAsStateWithLifecycle(initialValue = emptyList<PurchaseInvoice>())
-    val cashTransactions by viewModel.allCashTransactions.collectAsStateWithLifecycle()
+    val cashTransactions by suppliersViewModel.cashTransactions.collectAsStateWithLifecycle()
 
     // كل سندات الدفع: سداد الدفعات من الرصيد + المبالغ المدفوعة على الفواتير (الأحدث أولاً)
     val vouchers =

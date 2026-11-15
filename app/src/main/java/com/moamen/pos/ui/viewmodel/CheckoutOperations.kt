@@ -1,12 +1,12 @@
 package com.moamen.pos.ui.viewmodel
 
 import android.content.Context
-import com.moamen.pos.data.dao.PosDao
 import com.moamen.pos.data.model.DiscountType
 import com.moamen.pos.data.model.Order
 import com.moamen.pos.data.model.OrderItem
 import com.moamen.pos.data.model.OrderType
 import com.moamen.pos.data.repository.CustomerContactsRepository
+import com.moamen.pos.data.repository.LookupRepository
 import com.moamen.pos.data.repository.PosRepository
 import com.moamen.pos.util.AppDispatchers
 import com.moamen.pos.util.AppSettings
@@ -40,7 +40,7 @@ private const val RECEIPT_PREP_FAILED_MESSAGE = "تم تسجيل البيع، ل
 internal class CheckoutOperations(
     private val scope: CoroutineScope,
     private val repository: PosRepository,
-    private val dao: PosDao,
+    private val lookups: LookupRepository,
     private val permissions: PermissionGate,
     private val context: Context,
     private val customerContactsRepository: CustomerContactsRepository,
@@ -166,8 +166,8 @@ internal class CheckoutOperations(
                             _customerAddress.value = ""
                             _lastCheckoutReceipt.value = null
 
-                            val order = dao.getOrderById(orderId)
-                            val items = dao.getOrderItemsForOrderSync(orderId)
+                            val order = lookups.getOrderById(orderId)
+                            val items = lookups.getOrderItemsForOrderSync(orderId)
                             if (order != null) {
                                 _lastCheckoutOrder.value = order
                                 _lastCheckoutItems.value = items

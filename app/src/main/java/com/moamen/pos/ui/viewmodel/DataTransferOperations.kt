@@ -2,12 +2,12 @@ package com.moamen.pos.ui.viewmodel
 
 import com.moamen.pos.data.CategoryNames
 import com.moamen.pos.data.ProductStockLinkValidator
-import com.moamen.pos.data.dao.PosDao
 import com.moamen.pos.data.model.Customer
 import com.moamen.pos.data.model.Expense
 import com.moamen.pos.data.model.Product
 import com.moamen.pos.data.model.StockItem
 import com.moamen.pos.data.model.Supplier
+import com.moamen.pos.data.repository.ExportRepository
 import com.moamen.pos.data.repository.PosRepository
 import com.moamen.pos.util.AppDispatchers
 import com.moamen.pos.util.AppLog
@@ -33,7 +33,7 @@ import kotlinx.coroutines.withContext
 internal class DataTransferOperations(
     private val scope: CoroutineScope,
     private val repository: PosRepository,
-    private val dao: PosDao,
+    private val exports: ExportRepository,
     private val permissions: PermissionGate,
     private val allCustomers: () -> List<Customer>,
     private val allProducts: () -> List<Product>,
@@ -172,7 +172,7 @@ internal class DataTransferOperations(
     fun exportCustomersExcel(onReady: (String) -> Unit) {
         if (!permissions.has(Permission.POS)) return
         scope.launch(AppDispatchers.io) {
-            val customers = allCustomers().ifEmpty { dao.getAllCustomersSync() }
+            val customers = allCustomers().ifEmpty { exports.getAllCustomersSync() }
             val csv = BackupHelper.exportCustomersToCsv(customers)
             withContext(Dispatchers.Main) {
                 onReady(csv)
@@ -213,8 +213,8 @@ internal class DataTransferOperations(
     fun exportProductsExcel(onReady: (String) -> Unit) {
         if (!permissions.has(Permission.INVENTORY)) return
         scope.launch(AppDispatchers.io) {
-            val products = allProducts().ifEmpty { dao.getAllProductsSync() }
-            val categoryNameById = dao.getAllCategoriesSync().associate { it.id to it.name }
+            val products = allProducts().ifEmpty { repository.getAllProductsSync() }
+            val categoryNameById = repository.getAllCategoriesSync().associate { it.id to it.name }
             val csv = BackupHelper.exportProductsToCsv(products, categoryNameById)
             withContext(Dispatchers.Main) {
                 onReady(csv)
@@ -277,7 +277,7 @@ internal class DataTransferOperations(
     fun exportInventoryExcel(onReady: (String) -> Unit) {
         if (!permissions.has(Permission.INVENTORY)) return
         scope.launch(AppDispatchers.io) {
-            val ingredients = allIngredients().ifEmpty { dao.getAllIngredientsSync() }
+            val ingredients = allIngredients().ifEmpty { repository.getAllStockItemsSync() }
             val csv = BackupHelper.exportInventoryToCsv(ingredients)
             withContext(Dispatchers.Main) {
                 onReady(csv)
@@ -333,7 +333,7 @@ internal class DataTransferOperations(
     fun exportSuppliersExcel(onReady: (String) -> Unit) {
         if (!permissions.has(Permission.PURCHASES)) return
         scope.launch(AppDispatchers.io) {
-            val suppliers = allSuppliers().ifEmpty { dao.getAllSuppliersSync() }
+            val suppliers = allSuppliers().ifEmpty { exports.getAllSuppliersSync() }
             val csv = BackupHelper.exportSuppliersToCsv(suppliers)
             withContext(Dispatchers.Main) {
                 onReady(csv)
@@ -374,7 +374,7 @@ internal class DataTransferOperations(
     fun exportOrdersExcel(onReady: (String) -> Unit) {
         if (!permissions.has(Permission.REPORTS)) return
         scope.launch(AppDispatchers.io) {
-            val orders = dao.getAllOrdersSync()
+            val orders = exports.getAllOrdersSync()
             val csv = BackupHelper.exportOrdersToCsv(orders)
             withContext(Dispatchers.Main) {
                 onReady(csv)
@@ -385,7 +385,7 @@ internal class DataTransferOperations(
     fun exportExpensesExcel(onReady: (String) -> Unit) {
         if (!permissions.has(Permission.EXPENSES)) return
         scope.launch(AppDispatchers.io) {
-            val expenses = allExpenses().ifEmpty { dao.getAllExpensesSync() }
+            val expenses = allExpenses().ifEmpty { exports.getAllExpensesSync() }
             val csv = BackupHelper.exportExpensesToCsv(expenses)
             withContext(Dispatchers.Main) {
                 onReady(csv)

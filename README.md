@@ -7,6 +7,7 @@
 ## البناء والفحص
 
 ```bash
+bash scripts/ci.sh                      # محاكاة فحوص GitHub Actions محليًا
 ./gradlew :app:assembleDebug            # نسخة debug
 ./gradlew :app:testDebugUnitTest        # اختبارات الوحدة (Robolectric)
 ./gradlew spotlessCheck detekt lint     # التنسيق والتحليل الساكن
@@ -14,6 +15,8 @@
 ./gradlew :app:generateBaselineProfile                  # إنشاء Baseline Profile على جهاز متصل
 ./gradlew :baselineprofile:connectedBenchmarkReleaseAndroidTest # قياس الإقلاع وتمرير شبكة المنتجات
 ```
+
+يتطلب `scripts/ci.sh` ‏JDK 21 وAndroid SDK Platform 37 وBuild-Tools 37.0.0، ويشغّل فحوص الجودة والاختبارات والتغطية وبناء نسختي Debug. لمحاكاة اختبار إصدار موقّع على محاكي، مرّر `--release --emulator-smoke` بعد ضبط `KEYSTORE_PATH` و`STORE_PASSWORD` و`KEY_PASSWORD` وتشغيل محاكي متصل بـ `adb`.
 
 تُشتق نسخة التطبيق من وسم SemVer في CI (`v1.2.3`) ورقم تشغيل GitHub Actions، وتحمل نسخة debug معرّف حزمة مستقلًا (`.debug`). بناء Release يتطلب أسرار توقيع خارج المستودع؛ الوسم يطلق فحص تشغيل Release على محاكي قبل النشر. راجع [قائمة فحص الإصدار](docs/RELEASE_SMOKE_TEST.md) لاختبارات جهاز POS الفعلية.
 

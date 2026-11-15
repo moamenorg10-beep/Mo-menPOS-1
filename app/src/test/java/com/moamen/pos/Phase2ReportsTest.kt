@@ -195,7 +195,7 @@ class Phase2ReportsTest : StockTestBase() {
         id: String,
         f: Long = from,
         t: Long = to,
-    ): ReportTable = SalesStoreReports.build(request(id, f, t), dao, formats)
+    ): ReportTable = SalesStoreReports.build(request(id, f, t), reportRepository, formats)
 
     private fun amount(text: String): Long = Money.fromPounds(text)
 

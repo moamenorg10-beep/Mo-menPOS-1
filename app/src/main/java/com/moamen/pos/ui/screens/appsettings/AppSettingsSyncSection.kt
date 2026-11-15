@@ -14,7 +14,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -23,6 +22,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.moamen.pos.sync.CycleOutcome
 import com.moamen.pos.sync.SkipReason
 import com.moamen.pos.sync.SyncMode
@@ -33,6 +33,7 @@ import com.moamen.pos.ui.screens.sync.syncModeLabel
 import com.moamen.pos.ui.screens.sync.syncToggleMessage
 import com.moamen.pos.ui.theme.Sky600
 import com.moamen.pos.ui.viewmodel.PosViewModel
+import com.moamen.pos.ui.viewmodel.SessionViewModel
 
 /**
  * قسم «المزامنة بين الأجهزة» في الإعدادات العامة (المرحلة 8، «تفعيل المزامنة وتعطيلها»):
@@ -43,6 +44,7 @@ fun LazyListScope.AppSettingsSyncSection(
     uiState: AppSettingsScreenState,
     context: Context,
     viewModel: PosViewModel,
+    sessionViewModel: SessionViewModel,
     onOpenSyncSettings: () -> Unit,
 ) {
     val searchQuery by uiState.searchQuery
@@ -56,8 +58,8 @@ fun LazyListScope.AppSettingsSyncSection(
             )
         }
         item {
-            val state by viewModel.sync.state.collectAsState()
-            val user by viewModel.currentUser.collectAsState()
+            val state by viewModel.sync.state.collectAsStateWithLifecycle()
+            val user by sessionViewModel.currentUser.collectAsStateWithLifecycle()
             val canChange = remember(user) { viewModel.sync.canChangeSwitch() }
 
             SettingsCard {

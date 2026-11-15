@@ -2,6 +2,8 @@ package com.moamen.pos.data.repository
 
 import com.moamen.pos.data.dao.CustomerContactsDao
 import com.moamen.pos.data.model.Customer
+import com.moamen.pos.data.model.CustomerAddress
+import com.moamen.pos.data.model.CustomerPhone
 
 class CustomerContactsRepository(
     private val dao: CustomerContactsDao,
@@ -57,6 +59,35 @@ class CustomerContactsRepository(
     suspend fun deletePhone(id: Long) = dao.deletePhoneById(id)
 
     suspend fun deleteAddress(id: Long) = dao.deleteAddressById(id)
+
+    suspend fun insertPhone(
+        customerId: Long,
+        phone: String,
+    ) = dao.insertPhone(CustomerPhone(customerId = customerId, phone = phone))
+
+    suspend fun insertAddress(
+        customerId: Long,
+        address: String,
+    ) = dao.insertAddress(CustomerAddress(customerId = customerId, address = address))
+
+    suspend fun findCustomerByPrimaryPhone(phone: String) = dao.findCustomerByPrimaryPhone(phone)
+
+    suspend fun findSecondaryPhone(phone: String) = dao.findSecondaryByPhone(phone)
+
+    suspend fun updatePrimaryPhone(
+        customerId: Long,
+        phone: String,
+    ) = dao.updatePrimaryPhone(customerId, phone)
+
+    suspend fun findAddress(
+        customerId: Long,
+        address: String,
+    ) = dao.findAddress(customerId, address)
+
+    suspend fun updatePrimaryAddress(
+        customerId: Long,
+        address: String,
+    ) = dao.updatePrimaryAddress(customerId, address)
 
     fun normalizePhone(raw: String): String {
         var d = raw.filter { it.isDigit() }

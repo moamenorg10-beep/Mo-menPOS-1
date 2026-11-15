@@ -47,9 +47,11 @@ import com.moamen.pos.ui.icons.Print
 import com.moamen.pos.ui.icons.Save
 import com.moamen.pos.ui.theme.PosPrimary
 import com.moamen.pos.ui.viewmodel.PosViewModel
+import com.moamen.pos.ui.viewmodel.SessionViewModel
 import com.moamen.pos.util.ImageStorage
 import com.moamen.pos.util.PrinterConfigManager
 import com.moamen.pos.util.ReceiptBitmapRenderer
+import org.koin.androidx.compose.koinViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -58,6 +60,7 @@ fun PrinterSettingsScreen(
     onBack: () -> Unit,
 ) {
     val context = LocalContext.current
+    val sessionViewModel: SessionViewModel = koinViewModel()
     val currentSavedSettings by viewModel.printerSettings.collectAsStateWithLifecycle()
 
     var selectedTab by remember { mutableIntStateOf(0) } // 0: الاتصال والربط, 1: تخصيص الفاتورة, 2: المعاينة الحية
@@ -145,7 +148,7 @@ fun PrinterSettingsScreen(
             )
         }
 
-    val currentUserForPreview by viewModel.currentUser.collectAsStateWithLifecycle()
+    val currentUserForPreview by sessionViewModel.currentUser.collectAsStateWithLifecycle()
     val previewCashier = currentUserForPreview?.let { it.displayName.ifBlank { it.username } } ?: "المستخدم"
     val livePreviewText = PrinterConfigManager.generatePreviewText(previewOrder, previewItems, activeSettings, appSettings.currencySymbol, previewCashier)
     // نفس صورة الفاتورة اللي بتتطبع (تصميم الجدول) تظهر في المعاينة الحية؛ النص فقط لو اختار "نص عادي".

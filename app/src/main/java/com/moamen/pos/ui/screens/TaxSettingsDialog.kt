@@ -1,0 +1,139 @@
+package com.moamen.pos.ui.screens
+
+import android.widget.Toast
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Switch
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.window.Dialog
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.moamen.pos.ui.theme.Blue600
+import com.moamen.pos.ui.theme.PosPrimary
+import com.moamen.pos.ui.viewmodel.PosViewModel
+
+/**
+ * Tax Settings Quick Dialog for "الضرائب"
+ */
+@Composable
+fun TaxSettingsDialog(
+    viewModel: PosViewModel,
+    onDismiss: () -> Unit,
+) {
+    val context = LocalContext.current
+    val appSettings by viewModel.appSettings.collectAsStateWithLifecycle()
+
+    var enableTax by remember { mutableStateOf(appSettings.enableVatTax) }
+    var taxRate by remember { mutableStateOf(appSettings.vatRatePercent.toString()) }
+
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Surface(
+                    shape = RoundedCornerShape(8.dp),
+                    color = Blue600.copy(alpha = 0.15f),
+                    modifier = Modifier.size(34.dp),
+                ) {
+                    Box(contentAlignment = Alignment.Center) {
+                        Text("TAX", fontWeight = FontWeight.Black, fontSize = 11.sp, color = Blue600)
+                    }
+                }
+                Spacer(modifier = Modifier.width(10.dp))
+                Text("إعدادات الضرائب", fontWeight = FontWeight.Bold, fontSize = 17.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            }
+        },
+        text = {
+            Column {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text(
+                        "تفعيل ضريبة القيمة المضافة",
+                        fontWeight = FontWeight.SemiBold,
+                        fontSize = 13.sp,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                    Switch(
+                        checked = enableTax,
+                        onCheckedChange = { enableTax = it },
+                    )
+                }
+
+                Spacer(modifier = Modifier.height(12.dp))
+
+                OutlinedTextField(
+                    value = taxRate,
+                    onValueChange = { taxRate = it },
+                    label = { Text("نسبة الضريبة (%)", maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                    singleLine = true,
+                    enabled = enableTax,
+                    modifier = Modifier.fillMaxWidth(),
+                )
+            }
+        },
+        confirmButton = {
+            Button(
+                onClick = {
+                    val rate = taxRate.trim().toDoubleOrNull()
+                    if (enableTax && (rate == null || !rate.isFinite() || rate < 0.0 || rate > 100.0)) {
+                        // نسبة فارغة أو غير صالحة: لا نحفظ ولا نفترض 14%
+                        Toast.makeText(context, "أدخل نسبة ضريبة صحيحة بين 0 و100", Toast.LENGTH_SHORT).show()
+                    } else {
+                        val saved =
+                            viewModel.updateAppSettings(
+                                appSettings.copy(
+                                    enableVatTax = enableTax,
+                                    vatRatePercent = rate ?: appSettings.vatRatePercent,
+                                ),
+                            )
+                        if (saved) {
+                            Toast.makeText(context, "تم حفظ إعدادات الضرائب بنجاح", Toast.LENGTH_SHORT).show()
+                            onDismiss()
+                        } else {
+                            Toast.makeText(context, "ليست لديك صلاحية تعديل الإعدادات", Toast.LENGTH_SHORT).show()
+                        }
+                    }
+                },
+                colors = ButtonDefaults.buttonColors(containerColor = PosPrimary),
+                shape = RoundedCornerShape(8.dp),
+                modifier = Modifier.height(44.dp),
+            ) {
+                Text("حفظ", fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = onDismiss, modifier = Modifier.height(44.dp)) {
+                Text("إلغاء", maxLines = 1, overflow = TextOverflow.Ellipsis)
+            }
+        },
+    )
+}

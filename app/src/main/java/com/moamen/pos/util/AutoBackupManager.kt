@@ -13,8 +13,7 @@ import androidx.work.OneTimeWorkRequestBuilder
 import androidx.work.PeriodicWorkRequestBuilder
 import androidx.work.WorkManager
 import androidx.work.WorkerParameters
-import com.moamen.pos.data.AppDatabase
-import com.moamen.pos.data.repository.PosRepository
+import com.moamen.pos.PosApplication
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.withContext
 import java.io.File
@@ -109,9 +108,10 @@ class AutoBackupWorker(
                 return Result.success()
             }
 
-            val db = AppDatabase.getDatabase(applicationContext)
-            val repository = PosRepository(db.posDao())
-            val backupData = repository.exportFullBackupData()
+            val app =
+                applicationContext as? PosApplication
+                    ?: error("AutoBackupWorker requires PosApplication.")
+            val backupData = app.container.posRepository.exportFullBackupData()
             val json = BackupHelper.createFullBackupJson(backupData)
             val fileName = "$BACKUP_FILE_PREFIX${AppDateFormatter("yyyyMMdd_HHmmss", Locale.US).format(Date())}.json"
             // المجلد الذي اختاره المستخدم كان يُحوَّل إلى اسم مجلد داخل ذاكرة التطبيق الخاصة (لا يصل إليها المستخدم وتُحذف

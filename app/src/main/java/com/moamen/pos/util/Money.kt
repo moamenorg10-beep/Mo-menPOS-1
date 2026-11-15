@@ -1,5 +1,6 @@
 package com.moamen.pos.util
 
+import com.moamen.pos.domain.pricing.PricingCalculator
 import java.math.BigDecimal
 import java.math.RoundingMode
 import java.util.Locale
@@ -212,16 +213,7 @@ object Money {
     fun percentageDiscount(
         grossQirsh: Long,
         percentage: Double,
-    ): Long {
-        if (grossQirsh <= 0L || !percentage.isFinite() || percentage <= 0.0) return 0L
-        val clampedPercent = percentage.coerceIn(0.0, 100.0)
-        return BigDecimal
-            .valueOf(grossQirsh)
-            .multiply(BigDecimal.valueOf(clampedPercent))
-            .divide(BD_100, 0, RoundingMode.HALF_UP)
-            .longValueExact()
-            .coerceIn(0L, grossQirsh)
-    }
+    ): Long = PricingCalculator.percentageDiscount(grossQirsh, percentage)
 
     /**
      * Applies percentage tax:
@@ -230,15 +222,7 @@ object Money {
     fun calculateTax(
         taxableQirsh: Long,
         taxRatePercent: Double,
-    ): Long {
-        if (taxableQirsh <= 0L || !taxRatePercent.isFinite() || taxRatePercent <= 0.0) return 0L
-        return BigDecimal
-            .valueOf(taxableQirsh)
-            .multiply(BigDecimal.valueOf(taxRatePercent))
-            .divide(BD_100, 0, RoundingMode.HALF_UP)
-            .longValueExact()
-            .coerceAtLeast(0L)
-    }
+    ): Long = PricingCalculator.calculateTax(taxableQirsh, taxRatePercent)
 
     /**
      * Formats Qirsh as a standard 2-decimal currency string (e.g. 1550L -> "15.50").

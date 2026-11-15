@@ -32,8 +32,13 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.moamen.pos.data.model.CashTxType
 import com.moamen.pos.data.model.ProductView
 import com.moamen.pos.data.model.StockItem
+import com.moamen.pos.ui.viewmodel.InventoryViewModel
 import com.moamen.pos.ui.viewmodel.PosViewModel
+import com.moamen.pos.ui.viewmodel.ProductsViewModel
+import com.moamen.pos.ui.viewmodel.SessionViewModel
+import com.moamen.pos.ui.viewmodel.ShiftsViewModel
 import com.moamen.pos.util.BackupHelper
+import org.koin.androidx.compose.koinViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -45,17 +50,20 @@ fun DashboardScreen(
     val drawerState = rememberDrawerState(initialValue = DrawerValue.Closed)
     val scope = rememberCoroutineScope()
 
+    val inventoryViewModel: InventoryViewModel = koinViewModel()
+    val productsViewModel: ProductsViewModel = koinViewModel()
+    val sessionViewModel: SessionViewModel = koinViewModel()
+    val shiftsViewModel: ShiftsViewModel = koinViewModel()
     val appSettings by viewModel.appSettings.collectAsStateWithLifecycle()
-    val currentUser by viewModel.currentUser.collectAsStateWithLifecycle()
-    val activeShift by viewModel.activeShift.collectAsStateWithLifecycle()
-    val lowStockItems by viewModel.lowStockIngredients.collectAsStateWithLifecycle(initialValue = emptyList())
-    val ingredients by viewModel.allIngredients.collectAsStateWithLifecycle(initialValue = emptyList())
-    val products by viewModel.allProducts.collectAsStateWithLifecycle(initialValue = emptyList())
-    val productViews by viewModel.allProductViews.collectAsStateWithLifecycle(initialValue = emptyList())
-    val allAddons by viewModel.allProductAddons.collectAsStateWithLifecycle(initialValue = emptyList())
-    val expenses by viewModel.allExpenses.collectAsStateWithLifecycle(initialValue = emptyList())
-    val cashTx by viewModel.allCashTransactions.collectAsStateWithLifecycle(initialValue = emptyList())
-    val returnTransactions by viewModel.allReturnTransactions.collectAsStateWithLifecycle(initialValue = emptyList())
+    val currentUser by sessionViewModel.currentUser.collectAsStateWithLifecycle()
+    val activeShift by shiftsViewModel.activeShift.collectAsStateWithLifecycle()
+    val lowStockItems by inventoryViewModel.lowStockItems.collectAsStateWithLifecycle()
+    val ingredients by inventoryViewModel.stockItems.collectAsStateWithLifecycle()
+    val products by productsViewModel.products.collectAsStateWithLifecycle()
+    val productViews by productsViewModel.productViews.collectAsStateWithLifecycle()
+    val expenses by shiftsViewModel.expenses.collectAsStateWithLifecycle()
+    val cashTx by shiftsViewModel.cashTransactions.collectAsStateWithLifecycle()
+    val returnTransactions by shiftsViewModel.returnTransactions.collectAsStateWithLifecycle()
 
     fun navigateWithPermission(route: String) {
         val user = currentUser

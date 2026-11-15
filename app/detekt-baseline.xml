@@ -4,7 +4,7 @@
   <CurrentIssues>
     <ID>ComplexCondition:AuthOperations.kt$AuthOperations$existing.role == UserRole.ADMIN &amp;&amp; existing.isActive &amp;&amp; (user.role != UserRole.ADMIN || !user.isActive) &amp;&amp; hasNoOtherActiveAdmin(user.id)</ID>
     <ID>ComplexCondition:CatalogDao.kt$CatalogDao$countOrderItemsForProduct(id) &gt; 0 || countReturnItemsForProduct(id) &gt; 0 || countRecipesForProduct(id) &gt; 0 || countHeldInvoiceItemsForProduct(id) &gt; 0</ID>
-    <ID>ComplexCondition:DrawerExtraDialogs.kt$enableTax &amp;&amp; (rate == null || !rate.isFinite() || rate &lt; 0.0 || rate &gt; 100.0)</ID>
+    <ID>ComplexCondition:TaxSettingsDialog.kt$enableTax &amp;&amp; (rate == null || !rate.isFinite() || rate &lt; 0.0 || rate &gt; 100.0)</ID>
     <ID>ComplexCondition:InventoryCostCalculator.kt$InventoryCostCalculator$currentStockMilli &lt; 0L || currentUnitCostMilliQirsh &lt; 0L || receivedStockMilli &lt;= 0L || totalCostQirsh &lt; 0L</ID>
     <ID>ComplexCondition:InventoryRestockDialog.kt$amount.isFinite() &amp;&amp; amount &gt; 0.0 &amp;&amp; cost.isFinite() &amp;&amp; cost &gt;= 0.0</ID>
     <ID>ComplexCondition:ItemCustomizationDialog.kt$item.itemNote.isNotBlank() || item.selectedAddons.isNotEmpty() || selectedAddonsList.isNotEmpty() || noteInput.isNotBlank()</ID>
@@ -49,11 +49,11 @@
     <ID>CyclomaticComplexMethod:CloseShiftDialog.kt$@Composable fun CloseShiftDialog( shift: Shift, stats: ShiftLiveStats, currencySymbol: String, onDismiss: () -&gt; Unit, onConfirm: (Double, String) -&gt; Unit, )</ID>
     <ID>CyclomaticComplexMethod:CreatePurchaseReturnTab.kt$@Composable fun CreatePurchaseReturnTab( viewModel: PosViewModel, purchaseInvoices: List&lt;PurchaseInvoice&gt;, currency: String, )</ID>
     <ID>CyclomaticComplexMethod:CreateReturnTab.kt$@OptIn(ExperimentalLayoutApi::class) @Composable fun CreateReturnTab( viewModel: PosViewModel, orders: List&lt;Order&gt;, currency: String, onReturnProcessed: (String) -&gt; Unit, )</ID>
-    <ID>CyclomaticComplexMethod:CustomerReports.kt$CustomerReports$fun customerStatement( def: ReportDef, raw: CustomerLedgerRaw, customer: CustomerInfoRow, from: Long, detailed: Boolean, hideBalance: Boolean, hideOpening: Boolean, showCash: Boolean, formats: ReportFormats, ): ReportTable</ID>
+    <ID>CyclomaticComplexMethod:CustomerStatementReports.kt$CustomerStatementReports$fun customerStatement( def: ReportDef, raw: CustomerLedgerRaw, customer: CustomerInfoRow, from: Long, detailed: Boolean, hideBalance: Boolean, hideOpening: Boolean, showCash: Boolean, formats: ReportFormats, ): ReportTable</ID>
     <ID>CyclomaticComplexMethod:DashboardScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun DashboardScreen( viewModel: PosViewModel, onNavigate: (String) -&gt; Unit, )</ID>
     <ID>CyclomaticComplexMethod:DataTransferOperations.kt$DataTransferOperations$fun importProductsCsv( csvContent: String, onResult: (Boolean, String) -&gt; Unit, )</ID>
     <ID>CyclomaticComplexMethod:DrawerExtraDialogs.kt$@Composable fun EditInvoiceDialog( viewModel: PosViewModel, onNavigateToPos: () -&gt; Unit, onNavigateToPurchases: () -&gt; Unit = {}, onDismiss: () -&gt; Unit, )</ID>
-    <ID>CyclomaticComplexMethod:DrawerExtraDialogs.kt$@Composable fun LicenseActivationDialog(onDismiss: () -&gt; Unit)</ID>
+    <ID>CyclomaticComplexMethod:LicenseActivationDialog.kt$@Composable fun LicenseActivationDialog(onDismiss: () -&gt; Unit)</ID>
     <ID>CyclomaticComplexMethod:ExpensesScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun ExpensesScreen( viewModel: PosViewModel, onBack: () -&gt; Unit, )</ID>
     <ID>CyclomaticComplexMethod:FullScreenCameraScanner.kt$@OptIn(ExperimentalGetImage::class) @Composable fun FullScreenCameraScanner( onBarcodeDetected: (String, (Boolean, String) -&gt; Unit) -&gt; Unit, onDismiss: () -&gt; Unit, onOpenManualInput: () -&gt; Unit, topSafeMargin: Dp, bottomSafeMargin: Dp, )</ID>
     <ID>CyclomaticComplexMethod:ImageStorage.kt$ImageStorage$fun saveProductImage( context: Context, uri: Uri, fileName: String, ): String?</ID>
@@ -65,7 +65,7 @@
     <ID>CyclomaticComplexMethod:OrderDao.kt$OrderDao$@Transaction suspend fun executeCheckoutTransaction( order: Order, cartItems: List&lt;CartItem&gt;, pointsRedeemed: Int = 0, allowNegativeStock: Boolean = false, enableAutoBomDeduction: Boolean = true, blockExpiredSales: Boolean = false, enableLoyaltyPoints: Boolean = true, ): Long</ID>
     <ID>CyclomaticComplexMethod:OrderItemsReturnSelector.kt$@Composable fun OrderItemsReturnSelector( order: Order, orderItems: List&lt;OrderItem&gt;, returnedQuantities: MutableMap&lt;Long, Long&gt;, maxQuantities: Map&lt;Long, Long&gt;, /** بنود الفاتورة التي يسمح تصنيفها بالكميات الكسرية؛ يظهر لها حقل إدخال رقمي. */ decimalItemIds: Set&lt;Long&gt;, currency: String, onQuantityChanged: (Long, Long) -&gt; Unit, )</ID>
     <ID>CyclomaticComplexMethod:OrdersQueryTab.kt$@Composable fun OrdersQueryTabContent( orders: List&lt;Order&gt;, currencySymbol: String, searchQuery: String, onSearchQueryChange: (String) -&gt; Unit, viewModel: PosViewModel, )</ID>
-    <ID>CyclomaticComplexMethod:OrdersScreen.kt$@Composable fun ArabicOrderCard( order: Order, formattedDate: String, currencySymbol: String = "ج.م", isAdmin: Boolean = false, onReprint: () -&gt; Unit, onCancelOrder: () -&gt; Unit = {}, )</ID>
+    <ID>CyclomaticComplexMethod:OrdersListComponents.kt$@Composable fun ArabicOrderCard( order: Order, formattedDate: String, currencySymbol: String = "ج.م", isAdmin: Boolean = false, onReprint: () -&gt; Unit, onCancelOrder: () -&gt; Unit = {}, )</ID>
     <ID>CyclomaticComplexMethod:OrdersScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun OrdersScreen( viewModel: PosViewModel, onBack: () -&gt; Unit, )</ID>
     <ID>CyclomaticComplexMethod:PastShiftItemCard.kt$@Composable fun PastShiftItemCard( shift: Shift, currencySymbol: String, onViewZReport: () -&gt; Unit, onDelete: () -&gt; Unit, )</ID>
     <ID>CyclomaticComplexMethod:PaymentSplitDialog.kt$@Composable fun PaymentSplitDialog( totalAmount: Long, currencySymbol: String, onDismiss: () -&gt; Unit, onConfirm: (Long, Long, Long, Long) -&gt; Unit, allowSplit: Boolean = true, allowCredit: Boolean = true, creditHint: String? = null, defaultMethod: String = PaymentMethod.CASH, )</ID>
@@ -82,7 +82,7 @@
     <ID>CyclomaticComplexMethod:ProductVariantDao.kt$ProductVariantDao$@Transaction suspend fun createProductVariantWithStock( productId: Long, name: String, combinationKey: String, barcode: String, price: Long?, wholesalePrice: Long?, stockItem: StockItem, openingQty: Long, attributeValueIds: List&lt;Long&gt;, batchNumber: String = "", expiryDate: String = "", ): Long</ID>
     <ID>CyclomaticComplexMethod:ProductVariantDao.kt$ProductVariantDao$@Transaction suspend fun createProductWithVariants( product: Product, attributes: List&lt;Pair&lt;String, List&lt;String&gt;&gt;&gt;, variants: List&lt;ProductVariantDraft&gt;, /** اسم الفئة (اختياري): يُحَلّ إلى معرّف الفئة وتُنشأ إن لم توجد، ويحلّ محل product.categoryId. */ categoryName: String = "", ): Long</ID>
     <ID>CyclomaticComplexMethod:ProductVariantDao.kt$ProductVariantDao$@Transaction suspend fun saveRecipeVariant( productId: Long, variantId: Long, name: String, barcode: String, price: Long?, stockMode: String, linkedStockItemId: Long?, linkedStockItemQty: Long, recipeLines: List&lt;Pair&lt;Long, Long&gt;&gt;, ): Long</ID>
-    <ID>CyclomaticComplexMethod:ProductVariantsDialog.kt$@Composable private fun VariantEditorDialog( viewModel: PosViewModel, product: Product, existing: ProductVariantView?, stockItems: List&lt;StockItem&gt;, currencySymbol: String, onDismiss: () -&gt; Unit, onSaved: () -&gt; Unit, )</ID>
+    <ID>CyclomaticComplexMethod:VariantEditorDialog.kt$@Composable internal fun VariantEditorDialog( viewModel: PosViewModel, product: Product, existing: ProductVariantView?, stockItems: List&lt;StockItem&gt;, currencySymbol: String, onDismiss: () -&gt; Unit, onSaved: () -&gt; Unit, )</ID>
     <ID>CyclomaticComplexMethod:ProductsScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun ProductsScreen( viewModel: PosViewModel, onBack: () -&gt; Unit, onNavigateToInventory: () -&gt; Unit = {}, )</ID>
     <ID>CyclomaticComplexMethod:PurchaseAddItemCard.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun PurchaseAddItemCard( uiState: PurchasesScreenState, stockItems: List&lt;StockItem&gt;, addItemConversions: List&lt;UnitConversion&gt;, purchaseUnitConversionsEnabled: Boolean, context: android.content.Context, appSettings: AppSettings, )</ID>
     <ID>CyclomaticComplexMethod:PurchaseDao.kt$PurchaseDao$@Transaction suspend fun executePurchaseReturnTransaction( invoiceId: Long, returnedQuantities: Map&lt;Long, Long&gt;, refundMethod: String, reason: String, userId: Long? = null, ): Long</ID>
@@ -102,7 +102,7 @@
     <ID>CyclomaticComplexMethod:ShiftReportFormatter.kt$ShiftReportFormatter$fun zReport( shift: Shift, stats: ShiftLiveStats?, store: String, curr: String, ): String</ID>
     <ID>CyclomaticComplexMethod:StockDao.kt$StockDao$@Transaction suspend fun restockToStock( itemId: Long, qty: Long, type: String, refType: String, refId: Long, orderId: Long, ): Boolean</ID>
     <ID>CyclomaticComplexMethod:SupplierProfileDialog.kt$@Composable fun SupplierProfileDialog( supplier: Supplier, viewModel: PosViewModel, currencySymbol: String, onPayDebt: (Supplier) -&gt; Unit, onDismiss: () -&gt; Unit, )</ID>
-    <ID>CyclomaticComplexMethod:SupplierReports.kt$SupplierReports$fun supplierStatement( def: ReportDef, raw: SupplierLedgerRaw, supplier: SupplierInfoRow, from: Long, detailed: Boolean, hideBalance: Boolean, hideOpening: Boolean, showCash: Boolean, formats: ReportFormats, ): ReportTable</ID>
+    <ID>CyclomaticComplexMethod:SupplierStatementReports.kt$SupplierStatementReports$fun supplierStatement( def: ReportDef, raw: SupplierLedgerRaw, supplier: SupplierInfoRow, from: Long, detailed: Boolean, hideBalance: Boolean, hideOpening: Boolean, showCash: Boolean, formats: ReportFormats, ): ReportTable</ID>
     <ID>CyclomaticComplexMethod:SwitchCashierDialog.kt$@Composable fun SwitchCashierDialog( currentName: String, registeredUsers: List&lt;User&gt; = emptyList(), onDismiss: () -&gt; Unit, onSelect: (String) -&gt; Unit, )</ID>
     <ID>CyclomaticComplexMethod:SyncCoordinator.kt$SyncCoordinator$private suspend fun pullFromPeer( peer: String, seenMax: Long?, acc: PullAccumulator, )</ID>
     <ID>CyclomaticComplexMethod:SyncCoordinator.kt$SyncCoordinator$suspend fun pullRemoteChanges(): PullReport</ID>
@@ -116,8 +116,8 @@
     <ID>CyclomaticComplexMethod:SyncPayloadConverter.kt$SyncPayloadConverter$fun jsonToRowValues( db: SupportSQLiteDatabase, tableName: String, json: JSONObject, ): DeserializedRowResult</ID>
     <ID>CyclomaticComplexMethod:SyncPayloadConverter.kt$SyncPayloadConverter$fun rowToJson( db: SupportSQLiteDatabase, tableName: String, cursor: Cursor, ): JSONObject</ID>
     <ID>CyclomaticComplexMethod:SyncSettingsScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun SyncSettingsScreen( viewModel: PosViewModel, onBack: () -&gt; Unit, )</ID>
-    <ID>CyclomaticComplexMethod:UserPermissionsScreen.kt$@Composable fun AddOrEditUserDialog( user: User?, onDismiss: () -&gt; Unit, onSave: (User) -&gt; Unit, )</ID>
-    <ID>CyclomaticComplexMethod:UserPermissionsScreen.kt$@OptIn(ExperimentalLayoutApi::class) @Composable fun UserCardItem( user: User, isCurrentLoggedIn: Boolean, onEditPermissions: () -&gt; Unit, onChangePassword: () -&gt; Unit, onToggleActive: (Boolean) -&gt; Unit, onDelete: () -&gt; Unit, )</ID>
+    <ID>CyclomaticComplexMethod:AddOrEditUserDialog.kt$@Composable fun AddOrEditUserDialog( user: User?, onDismiss: () -&gt; Unit, onSave: (User) -&gt; Unit, )</ID>
+    <ID>CyclomaticComplexMethod:UserCardComponents.kt$@OptIn(ExperimentalLayoutApi::class) @Composable fun UserCardItem( user: User, isCurrentLoggedIn: Boolean, onEditPermissions: () -&gt; Unit, onChangePassword: () -&gt; Unit, onToggleActive: (Boolean) -&gt; Unit, onDelete: () -&gt; Unit, )</ID>
     <ID>EmptyFunctionBlock:StockTestBase.kt$StockTestBase${ }</ID>
     <ID>FunctionNaming:ActivationScreen.kt$@Composable fun ActivationScreen(onActivated: () -&gt; Unit)</ID>
     <ID>FunctionNaming:ActiveShiftTabContent.kt$@Composable fun ActiveShiftTabContent( activeShift: Shift?, liveStats: ShiftLiveStats?, appSettings: AppSettings, onStartShiftClick: () -&gt; Unit, onCloseShiftClick: () -&gt; Unit, onPrintXReport: () -&gt; Unit, )</ID>
@@ -151,16 +151,16 @@
     <ID>FunctionNaming:CallerIdComponents.kt$@Composable fun CallerIdOverlay( viewModel: PosViewModel, onOpenPosDelivery: () -&gt; Unit = {}, )</ID>
     <ID>FunctionNaming:CameraPermissionDeniedFullScreen.kt$@Composable fun CameraPermissionDeniedFullScreen( onRequestPermission: () -&gt; Unit, onOpenManualInput: () -&gt; Unit, onDismiss: () -&gt; Unit, topSafeMargin: Dp, bottomSafeMargin: Dp, )</ID>
     <ID>FunctionNaming:CameraPreviewLayer.kt$@OptIn(ExperimentalGetImage::class) @Composable fun CameraPreviewLayer( uiState: CameraScannerState, barcodeScanner: BarcodeScanner, cameraExecutor: ExecutorService, onBarcodeDetected: (String, (Boolean, String) -&gt; Unit) -&gt; Unit, onDismiss: () -&gt; Unit, triggerHaptic: (Boolean) -&gt; Unit, rebindCamera: (ProcessCameraProvider, Preview, ImageAnalysis) -&gt; Unit, )</ID>
-    <ID>FunctionNaming:CancelInvoiceDialog.kt$@Composable internal fun CancelInvoiceCardFrame( isCancelled: Boolean, onClick: () -&gt; Unit, content: @Composable ColumnScope.() -&gt; Unit, )</ID>
-    <ID>FunctionNaming:CancelInvoiceDialog.kt$@Composable internal fun CancelStatusChip( label: String, color: Color, )</ID>
-    <ID>FunctionNaming:CancelInvoiceDialog.kt$@Composable private fun CancelCardFooter( amountText: String, isCancelled: Boolean, canCancel: Boolean, stateLabel: String, buttonTag: String?, onPreviewClick: () -&gt; Unit, onCancelClick: () -&gt; Unit, )</ID>
-    <ID>FunctionNaming:CancelInvoiceDialog.kt$@Composable private fun CancelEmptyState( message: String, modifier: Modifier = Modifier, )</ID>
-    <ID>FunctionNaming:CancelInvoiceDialog.kt$@Composable private fun CancelItemsPreview( lines: List&lt;CancelPreviewLine&gt;?, currency: String, )</ID>
-    <ID>FunctionNaming:CancelInvoiceDialog.kt$@Composable private fun CancelPurchaseInvoiceCard( invoice: PurchaseInvoice, currency: String, dateText: String, onPreviewClick: () -&gt; Unit, onCancelClick: () -&gt; Unit, )</ID>
-    <ID>FunctionNaming:CancelInvoiceDialog.kt$@Composable private fun CancelSalesInvoiceCard( order: Order, currency: String, dateText: String, onPreviewClick: () -&gt; Unit, onCancelClick: () -&gt; Unit, )</ID>
+    <ID>FunctionNaming:CancelInvoiceCards.kt$@Composable internal fun CancelInvoiceCardFrame( isCancelled: Boolean, onClick: () -&gt; Unit, content: @Composable ColumnScope.() -&gt; Unit, )</ID>
+    <ID>FunctionNaming:CancelInvoiceCards.kt$@Composable internal fun CancelStatusChip( label: String, color: Color, )</ID>
+    <ID>FunctionNaming:CancelInvoiceCards.kt$@Composable internal fun CancelCardFooter( amountText: String, isCancelled: Boolean, canCancel: Boolean, stateLabel: String, buttonTag: String?, onPreviewClick: () -&gt; Unit, onCancelClick: () -&gt; Unit, )</ID>
+    <ID>FunctionNaming:CancelInvoiceCards.kt$@Composable internal fun CancelEmptyState( message: String, modifier: Modifier = Modifier, )</ID>
+    <ID>FunctionNaming:CancelInvoiceCards.kt$@Composable internal fun CancelItemsPreview( lines: List&lt;CancelPreviewLine&gt;?, currency: String, )</ID>
+    <ID>FunctionNaming:CancelInvoiceCards.kt$@Composable internal fun CancelPurchaseInvoiceCard( invoice: PurchaseInvoice, currency: String, dateText: String, onPreviewClick: () -&gt; Unit, onCancelClick: () -&gt; Unit, )</ID>
+    <ID>FunctionNaming:CancelInvoiceCards.kt$@Composable internal fun CancelSalesInvoiceCard( order: Order, currency: String, dateText: String, onPreviewClick: () -&gt; Unit, onCancelClick: () -&gt; Unit, )</ID>
     <ID>FunctionNaming:CancelInvoiceDialog.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun CancelInvoiceDialog( viewModel: PosViewModel, onDismiss: () -&gt; Unit, )</ID>
-    <ID>FunctionNaming:CartCustomerSections.kt$@Composable private fun CartContactDropdownField( label: String, icon: androidx.compose.ui.graphics.vector.ImageVector, options: List&lt;Pair&lt;String, Boolean&gt;&gt;, selected: String, onSelect: (String) -&gt; Unit, )</ID>
-    <ID>FunctionNaming:CartCustomerSections.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun CartCustomerCard( selectedCustomer: Customer?, appSettings: AppSettings, redeemedPoints: Int, uiState: PosScreenState, viewModel: PosViewModel, )</ID>
+    <ID>FunctionNaming:CartCustomerSections.kt$@Composable internal fun CartContactDropdownField( label: String, icon: androidx.compose.ui.graphics.vector.ImageVector, options: List&lt;Pair&lt;String, Boolean&gt;&gt;, selected: String, onSelect: (String) -&gt; Unit, )</ID>
+    <ID>FunctionNaming:CartCustomerCard.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun CartCustomerCard( selectedCustomer: Customer?, appSettings: AppSettings, redeemedPoints: Int, uiState: PosScreenState, viewModel: PosViewModel, )</ID>
     <ID>FunctionNaming:CartCustomerSections.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun CartCustomerHeader( uiState: PosScreenState, )</ID>
     <ID>FunctionNaming:CartCustomerSections.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun CartDeliveryAddressField( orderType: String, uiState: PosScreenState, viewModel: PosViewModel, selectedCustomer: Customer? = null, )</ID>
     <ID>FunctionNaming:CartCustomerSections.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun CartOrderDiscountCard( appSettings: AppSettings, uiState: PosScreenState, orderDiscountType: String, viewModel: PosViewModel, )</ID>
@@ -183,13 +183,13 @@
     <ID>FunctionNaming:CustomerAddDialog.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun CustomerAddDialog( uiState: CustomersScreenState, viewModel: PosViewModel, context: Context, )</ID>
     <ID>FunctionNaming:CustomerCard.kt$@Composable fun CustomerCard( customer: Customer, onClick: () -&gt; Unit, onEdit: () -&gt; Unit, onDelete: () -&gt; Unit, )</ID>
     <ID>FunctionNaming:CustomerDebtPaymentDialog.kt$@Composable fun CustomerDebtPaymentDialog( customer: Customer, currencySymbol: String, onDismiss: () -&gt; Unit, onConfirm: (Long, String) -&gt; Unit, )</ID>
-    <ID>FunctionNaming:CustomerEditDialog.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun CustomerEditDialog( customerForEdit: Customer, uiState: CustomersScreenState, viewModel: PosViewModel, context: Context, )</ID>
+    <ID>FunctionNaming:CustomerEditDialog.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun CustomerEditDialog( customerForEdit: Customer, uiState: CustomersScreenState, viewModel: PosViewModel, customersViewModel: CustomersViewModel, context: Context, )</ID>
     <ID>FunctionNaming:CustomerProfileAddressDialogs.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun CustomerProfileAddressDialogs( viewModel: PosViewModel, liveCustomer: Customer, uiState: CustomerProfileState, )</ID>
     <ID>FunctionNaming:CustomerProfileContactsCard.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun CustomerProfileContactsCard( liveCustomer: Customer, extraPhones: List&lt;CustomerPhone&gt;, extraAddresses: List&lt;CustomerAddress&gt;, uiState: CustomerProfileState, )</ID>
-    <ID>FunctionNaming:CustomerProfileDialog.kt$@Composable fun CustomerProfileDialog( customer: Customer, viewModel: PosViewModel, currencySymbol: String, onDismiss: () -&gt; Unit, )</ID>
+    <ID>FunctionNaming:CustomerProfileDialog.kt$@Composable fun CustomerProfileDialog( customer: Customer, viewModel: PosViewModel, customersViewModel: CustomersViewModel, currencySymbol: String, onDismiss: () -&gt; Unit, )</ID>
     <ID>FunctionNaming:CustomerProfilePhoneDialogs.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun CustomerProfilePhoneDialogs( viewModel: PosViewModel, liveCustomer: Customer, uiState: CustomerProfileState, )</ID>
     <ID>FunctionNaming:CustomerProfileSubDialogs.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun CustomerProfileSubDialogs( viewModel: PosViewModel, liveCustomer: Customer, currencySymbol: String, debtContext: Context, uiState: CustomerProfileState, )</ID>
-    <ID>FunctionNaming:CustomersDialogsHost.kt$@Composable fun CustomersDialogsHost( viewModel: PosViewModel, uiState: CustomersScreenState, appSettings: AppSettings, context: Context, )</ID>
+    <ID>FunctionNaming:CustomersDialogsHost.kt$@Composable fun CustomersDialogsHost( viewModel: PosViewModel, customersViewModel: CustomersViewModel, uiState: CustomersScreenState, appSettings: AppSettings, context: Context, )</ID>
     <ID>FunctionNaming:CustomersListBody.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun CustomersListBody( innerPadding: PaddingValues, customers: List&lt;Customer&gt;, filteredCustomers: List&lt;Customer&gt;, uiState: CustomersScreenState, )</ID>
     <ID>FunctionNaming:CustomersScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun CustomersScreen( viewModel: PosViewModel, onBack: () -&gt; Unit, )</ID>
     <ID>FunctionNaming:CustomersTopBar.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun CustomersTopBar( onBack: () -&gt; Unit, viewModel: PosViewModel, uiState: CustomersScreenState, createCsvLauncher: ManagedActivityResultLauncher&lt;String, Uri?&gt;, importCsvLauncher: ManagedActivityResultLauncher&lt;Array&lt;String&gt;, Uri?&gt;, )</ID>
@@ -208,8 +208,8 @@
     <ID>FunctionNaming:DiscountDialogs.kt$@Composable fun ItemDiscountDialog( item: CartItem, currencySymbol: String = "ج.م", onApplyDiscount: (String, Double) -&gt; Unit, onRemoveDiscount: () -&gt; Unit, onDismiss: () -&gt; Unit, )</ID>
     <ID>FunctionNaming:DiscountDialogs.kt$@Composable fun OrderDiscountDialog( subtotal: Long, currencySymbol: String = "ج.م", currentType: String, currentValue: Double, onApplyDiscount: (String, Double) -&gt; Unit, onClearDiscount: () -&gt; Unit, onDismiss: () -&gt; Unit, )</ID>
     <ID>FunctionNaming:DrawerExtraDialogs.kt$@Composable fun EditInvoiceDialog( viewModel: PosViewModel, onNavigateToPos: () -&gt; Unit, onNavigateToPurchases: () -&gt; Unit = {}, onDismiss: () -&gt; Unit, )</ID>
-    <ID>FunctionNaming:DrawerExtraDialogs.kt$@Composable fun LicenseActivationDialog(onDismiss: () -&gt; Unit)</ID>
-    <ID>FunctionNaming:DrawerExtraDialogs.kt$@Composable fun TaxSettingsDialog( viewModel: PosViewModel, onDismiss: () -&gt; Unit, )</ID>
+    <ID>FunctionNaming:LicenseActivationDialog.kt$@Composable fun LicenseActivationDialog(onDismiss: () -&gt; Unit)</ID>
+    <ID>FunctionNaming:TaxSettingsDialog.kt$@Composable fun TaxSettingsDialog( viewModel: PosViewModel, onDismiss: () -&gt; Unit, )</ID>
     <ID>FunctionNaming:DrawerInfoDialogs.kt$@Composable fun AboutAppDialog(onDismiss: () -&gt; Unit)</ID>
     <ID>FunctionNaming:DrawerInfoDialogs.kt$@Composable fun HelpSupportDialog(onDismiss: () -&gt; Unit)</ID>
     <ID>FunctionNaming:DriveExperimentActivity.kt$@Composable private fun DriveExperimentScreen(store: DriveAuthStore)</ID>
@@ -238,7 +238,7 @@
     <ID>FunctionNaming:InvoicePreview.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun InvoiceStatusFilterChips( selectedFilter: String, onFilterSelected: (String) -&gt; Unit, activeLabel: String, doneLabel: String, accent: Color, doneKey: String, )</ID>
     <ID>FunctionNaming:ItemCustomizationDialog.kt$@OptIn(ExperimentalLayoutApi::class) @Composable fun ItemCustomizationDialog( item: CartItem, allAddons: List&lt;ProductAddon&gt;, currencySymbol: String, onSaveCustomization: (String, List&lt;ProductAddon&gt;) -&gt; Unit, onClearCustomization: () -&gt; Unit, onDismiss: () -&gt; Unit, )</ID>
     <ID>FunctionNaming:LegacyReportBody.kt$@Suppress("LongParameterList") @Composable internal fun LegacyReportBody( view: LegacyReportView, summary: FinancialSummary, orders: List&lt;Order&gt;, expenses: List&lt;Expense&gt;, purchases: List&lt;PurchaseInvoice&gt;, returns: List&lt;ReturnTransaction&gt;, purchaseReturns: List&lt;PurchaseReturnEntry&gt;, customers: List&lt;Customer&gt;, inventoryValuation: Long, totalSupplierDebt: Long, currencySymbol: String, orderSearchQuery: String, onOrderSearchQueryChange: (String) -&gt; Unit, onOpenPrint: () -&gt; Unit, viewModel: PosViewModel, )</ID>
-    <ID>FunctionNaming:LoginScreen.kt$@Composable private fun InitialAdminSetupCard( viewModel: PosViewModel, onSetupComplete: () -&gt; Unit, )</ID>
+    <ID>FunctionNaming:InitialAdminSetupCard.kt$@Composable internal fun InitialAdminSetupCard( viewModel: PosViewModel, onSetupComplete: () -&gt; Unit, )</ID>
     <ID>FunctionNaming:LoginScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun LoginScreen( viewModel: PosViewModel, onLoginSuccess: () -&gt; Unit, onBack: (() -&gt; Unit)? = null, )</ID>
     <ID>FunctionNaming:MainActivity.kt$@Composable fun MomenPosApp(viewModel: PosViewModel)</ID>
     <ID>FunctionNaming:ManageCategoriesDialog.kt$@Composable fun ManageCategoriesDialog( viewModel: PosViewModel, onDismiss: () -&gt; Unit, )</ID>
@@ -248,8 +248,8 @@
     <ID>FunctionNaming:OrderItemsReturnSelector.kt$@Composable fun OrderItemsReturnSelector( order: Order, orderItems: List&lt;OrderItem&gt;, returnedQuantities: MutableMap&lt;Long, Long&gt;, maxQuantities: Map&lt;Long, Long&gt;, /** بنود الفاتورة التي يسمح تصنيفها بالكميات الكسرية؛ يظهر لها حقل إدخال رقمي. */ decimalItemIds: Set&lt;Long&gt;, currency: String, onQuantityChanged: (Long, Long) -&gt; Unit, )</ID>
     <ID>FunctionNaming:OrderItemsReturnSelector.kt$@Composable private fun FractionalQtyField( itemId: Long, currentQty: Long, maxQty: Long, onQuantityChanged: (Long, Long) -&gt; Unit, )</ID>
     <ID>FunctionNaming:OrdersQueryTab.kt$@Composable fun OrdersQueryTabContent( orders: List&lt;Order&gt;, currencySymbol: String, searchQuery: String, onSearchQueryChange: (String) -&gt; Unit, viewModel: PosViewModel, )</ID>
-    <ID>FunctionNaming:OrdersScreen.kt$@Composable fun ArabicOrderCard( order: Order, formattedDate: String, currencySymbol: String = "ج.م", isAdmin: Boolean = false, onReprint: () -&gt; Unit, onCancelOrder: () -&gt; Unit = {}, )</ID>
-    <ID>FunctionNaming:OrdersScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun FilterDropdownMenu( label: String, selectedValue: String, options: List&lt;String&gt;, onOptionSelected: (String) -&gt; Unit, modifier: Modifier = Modifier, )</ID>
+    <ID>FunctionNaming:OrdersListComponents.kt$@Composable fun ArabicOrderCard( order: Order, formattedDate: String, currencySymbol: String = "ج.م", isAdmin: Boolean = false, onReprint: () -&gt; Unit, onCancelOrder: () -&gt; Unit = {}, )</ID>
+    <ID>FunctionNaming:OrdersListComponents.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun FilterDropdownMenu( label: String, selectedValue: String, options: List&lt;String&gt;, onOptionSelected: (String) -&gt; Unit, modifier: Modifier = Modifier, )</ID>
     <ID>FunctionNaming:OrdersScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun OrdersScreen( viewModel: PosViewModel, onBack: () -&gt; Unit, )</ID>
     <ID>FunctionNaming:PastShiftItemCard.kt$@Composable fun PastShiftItemCard( shift: Shift, currencySymbol: String, onViewZReport: () -&gt; Unit, onDelete: () -&gt; Unit, )</ID>
     <ID>FunctionNaming:PastShiftsTabContent.kt$@Composable fun PastShiftsTabContent( shifts: List&lt;Shift&gt;, currencySymbol: String, onViewZReport: (Shift) -&gt; Unit, onDeleteShift: (Shift) -&gt; Unit, )</ID>
@@ -296,7 +296,7 @@
     <ID>FunctionNaming:ProductItemCard.kt$@Composable fun ProductItemCard( productView: ProductView, currencySymbol: String, categoryName: String = "", onEdit: () -&gt; Unit, onDelete: () -&gt; Unit, onManageVariants: () -&gt; Unit = {}, )</ID>
     <ID>FunctionNaming:ProductPosCard.kt$@Composable fun ArabicProductPosCard( product: Product, categoryName: String = "", inCartCount: Long = 0L, currencySymbol: String = "ج.م", onAdd: () -&gt; Unit, onCustomize: (() -&gt; Unit)? = null, )</ID>
     <ID>FunctionNaming:ProductVariantsDialog.kt$@Composable fun ProductVariantsDialog( viewModel: PosViewModel, product: Product, stockItems: List&lt;StockItem&gt;, currencySymbol: String, onDismiss: () -&gt; Unit, )</ID>
-    <ID>FunctionNaming:ProductVariantsDialog.kt$@Composable private fun VariantEditorDialog( viewModel: PosViewModel, product: Product, existing: ProductVariantView?, stockItems: List&lt;StockItem&gt;, currencySymbol: String, onDismiss: () -&gt; Unit, onSaved: () -&gt; Unit, )</ID>
+    <ID>FunctionNaming:VariantEditorDialog.kt$@Composable internal fun VariantEditorDialog( viewModel: PosViewModel, product: Product, existing: ProductVariantView?, stockItems: List&lt;StockItem&gt;, currencySymbol: String, onDismiss: () -&gt; Unit, onSaved: () -&gt; Unit, )</ID>
     <ID>FunctionNaming:ProductVariantsDialog.kt$@Composable private fun VariantManagementCard( view: ProductVariantView, product: Product, stockItems: List&lt;StockItem&gt;, currencySymbol: String, onEdit: () -&gt; Unit, onToggleActive: (Boolean) -&gt; Unit, onDelete: () -&gt; Unit, )</ID>
     <ID>FunctionNaming:ProductsDialogsHost.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun ProductsDialogsHost( viewModel: PosViewModel, uiState: ProductsScreenState, allCategories: List&lt;String&gt;, allCategoriesList: List&lt;Category&gt;, allStockItems: List&lt;StockItem&gt;, appSettings: AppSettings, )</ID>
     <ID>FunctionNaming:ProductsDialogsHost.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable private fun ProductAuxDialogs( viewModel: PosViewModel, uiState: ProductsScreenState, allCategoriesList: List&lt;Category&gt;, allStockItems: List&lt;StockItem&gt;, appSettings: AppSettings, )</ID>
@@ -401,11 +401,11 @@
     <ID>FunctionNaming:SyncUiHelpers.kt$@Composable fun SyncStatusBanner( viewModel: PosViewModel, modifier: Modifier = Modifier, )</ID>
     <ID>FunctionNaming:Theme.kt$@Composable fun MyApplicationTheme( darkTheme: Boolean = isSystemInDarkTheme(), dynamicColor: Boolean = false, content: @Composable () -&gt; Unit, )</ID>
     <ID>FunctionNaming:UnitConversionsDialog.kt$@Composable fun UnitConversionsDialog( ingredient: Ingredient, viewModel: PosViewModel, currencySymbol: String, onDismiss: () -&gt; Unit, )</ID>
-    <ID>FunctionNaming:UserPermissionsScreen.kt$@Composable fun AddOrEditUserDialog( user: User?, onDismiss: () -&gt; Unit, onSave: (User) -&gt; Unit, )</ID>
-    <ID>FunctionNaming:UserPermissionsScreen.kt$@Composable fun ChangePasswordDialog( user: User, onDismiss: () -&gt; Unit, onSave: (String) -&gt; Unit, )</ID>
+    <ID>FunctionNaming:AddOrEditUserDialog.kt$@Composable fun AddOrEditUserDialog( user: User?, onDismiss: () -&gt; Unit, onSave: (User) -&gt; Unit, )</ID>
+    <ID>FunctionNaming:UserCardComponents.kt$@Composable fun ChangePasswordDialog( user: User, onDismiss: () -&gt; Unit, onSave: (String) -&gt; Unit, )</ID>
     <ID>FunctionNaming:UserPermissionsScreen.kt$@Composable fun PermissionBadge( title: String, color: Color, )</ID>
     <ID>FunctionNaming:UserPermissionsScreen.kt$@Composable fun PermissionSwitchRow( title: String, checked: Boolean, onCheckedChange: (Boolean) -&gt; Unit, )</ID>
-    <ID>FunctionNaming:UserPermissionsScreen.kt$@OptIn(ExperimentalLayoutApi::class) @Composable fun UserCardItem( user: User, isCurrentLoggedIn: Boolean, onEditPermissions: () -&gt; Unit, onChangePassword: () -&gt; Unit, onToggleActive: (Boolean) -&gt; Unit, onDelete: () -&gt; Unit, )</ID>
+    <ID>FunctionNaming:UserCardComponents.kt$@OptIn(ExperimentalLayoutApi::class) @Composable fun UserCardItem( user: User, isCurrentLoggedIn: Boolean, onEditPermissions: () -&gt; Unit, onChangePassword: () -&gt; Unit, onToggleActive: (Boolean) -&gt; Unit, onDelete: () -&gt; Unit, )</ID>
     <ID>FunctionNaming:UserPermissionsScreen.kt$@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class) @Composable fun UserPermissionsScreen( viewModel: PosViewModel, onBack: () -&gt; Unit, )</ID>
     <ID>FunctionNaming:ZReportPreviewDialog.kt$@Composable fun ZReportPreviewDialog( reportText: String, onDismiss: () -&gt; Unit, onPrint: () -&gt; Unit, onShare: () -&gt; Unit, )</ID>
     <ID>ImplicitDefaultLocale:SyncTransportStage5Test.kt$SyncTransportStage5Test$String.format("%08d", i)</ID>
@@ -413,13 +413,10 @@
     <ID>LargeClass:BackupRestorer.kt$BackupRestorer</ID>
     <ID>LargeClass:BackupSerializer.kt$BackupSerializer</ID>
     <ID>LargeClass:CatalogOperations.kt$CatalogOperations</ID>
-    <ID>LargeClass:CustomerReports.kt$CustomerReports</ID>
     <ID>LargeClass:PosRepository.kt$PosRepository</ID>
     <ID>LargeClass:PosViewModel.kt$PosViewModel : AndroidViewModel</ID>
     <ID>LargeClass:PrinterConfig.kt$PrinterConfigManager</ID>
-    <ID>LargeClass:ReportDao.kt$ReportDao</ID>
     <ID>LargeClass:StockLedgerTest.kt$StockLedgerTest : StockTestBase</ID>
-    <ID>LargeClass:SupplierReports.kt$SupplierReports</ID>
     <ID>LargeClass:SyncManager.kt$SyncManager</ID>
     <ID>LargeClass:SyncMergeEngine.kt$SyncMergeEngine</ID>
     <ID>LongMethod:ActivationScreen.kt$@Composable fun ActivationScreen(onActivated: () -&gt; Unit)</ID>
@@ -452,11 +449,11 @@
     <ID>LongMethod:CallerIdComponents.kt$@Composable fun CallerIdOverlay( viewModel: PosViewModel, onOpenPosDelivery: () -&gt; Unit = {}, )</ID>
     <ID>LongMethod:CameraPermissionDeniedFullScreen.kt$@Composable fun CameraPermissionDeniedFullScreen( onRequestPermission: () -&gt; Unit, onOpenManualInput: () -&gt; Unit, onDismiss: () -&gt; Unit, topSafeMargin: Dp, bottomSafeMargin: Dp, )</ID>
     <ID>LongMethod:CameraPreviewLayer.kt$@OptIn(ExperimentalGetImage::class) @Composable fun CameraPreviewLayer( uiState: CameraScannerState, barcodeScanner: BarcodeScanner, cameraExecutor: ExecutorService, onBarcodeDetected: (String, (Boolean, String) -&gt; Unit) -&gt; Unit, onDismiss: () -&gt; Unit, triggerHaptic: (Boolean) -&gt; Unit, rebindCamera: (ProcessCameraProvider, Preview, ImageAnalysis) -&gt; Unit, )</ID>
-    <ID>LongMethod:CancelInvoiceDialog.kt$@Composable private fun CancelCardFooter( amountText: String, isCancelled: Boolean, canCancel: Boolean, stateLabel: String, buttonTag: String?, onPreviewClick: () -&gt; Unit, onCancelClick: () -&gt; Unit, )</ID>
-    <ID>LongMethod:CancelInvoiceDialog.kt$@Composable private fun CancelItemsPreview( lines: List&lt;CancelPreviewLine&gt;?, currency: String, )</ID>
-    <ID>LongMethod:CancelInvoiceDialog.kt$@Composable private fun CancelPurchaseInvoiceCard( invoice: PurchaseInvoice, currency: String, dateText: String, onPreviewClick: () -&gt; Unit, onCancelClick: () -&gt; Unit, )</ID>
+    <ID>LongMethod:CancelInvoiceCards.kt$@Composable internal fun CancelCardFooter( amountText: String, isCancelled: Boolean, canCancel: Boolean, stateLabel: String, buttonTag: String?, onPreviewClick: () -&gt; Unit, onCancelClick: () -&gt; Unit, )</ID>
+    <ID>LongMethod:CancelInvoiceCards.kt$@Composable internal fun CancelItemsPreview( lines: List&lt;CancelPreviewLine&gt;?, currency: String, )</ID>
+    <ID>LongMethod:CancelInvoiceCards.kt$@Composable internal fun CancelPurchaseInvoiceCard( invoice: PurchaseInvoice, currency: String, dateText: String, onPreviewClick: () -&gt; Unit, onCancelClick: () -&gt; Unit, )</ID>
     <ID>LongMethod:CancelInvoiceDialog.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun CancelInvoiceDialog( viewModel: PosViewModel, onDismiss: () -&gt; Unit, )</ID>
-    <ID>LongMethod:CartCustomerSections.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun CartCustomerCard( selectedCustomer: Customer?, appSettings: AppSettings, redeemedPoints: Int, uiState: PosScreenState, viewModel: PosViewModel, )</ID>
+    <ID>LongMethod:CartCustomerCard.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun CartCustomerCard( selectedCustomer: Customer?, appSettings: AppSettings, redeemedPoints: Int, uiState: PosScreenState, viewModel: PosViewModel, )</ID>
     <ID>LongMethod:CartCustomerSections.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun CartOrderDiscountCard( appSettings: AppSettings, uiState: PosScreenState, orderDiscountType: String, viewModel: PosViewModel, )</ID>
     <ID>LongMethod:CartItemRow.kt$@Composable fun ArabicCartItemRow( item: CartItem, currencySymbol: String = "ج.م", onIncrement: () -&gt; Unit, onDecrement: () -&gt; Unit, onRemove: () -&gt; Unit, onDiscountClick: () -&gt; Unit = {}, onNoteClick: () -&gt; Unit = {}, )</ID>
     <ID>LongMethod:CartPanel.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun CartPanel( uiState: PosScreenState, sheetState: SheetState, cart: List&lt;CartItem&gt;, editingOrderId: Long?, viewModel: PosViewModel, appSettings: AppSettings, orderType: String, selectedCustomer: Customer?, redeemedPoints: Int, orderDiscountType: String, orderDiscountValue: Double, deliveryFee: Long, activeShift: Shift?, currentOrderTotal: () -&gt; Long, context: Context, scope: CoroutineScope, checkoutInProgress: Boolean, )</ID>
@@ -477,13 +474,13 @@
     <ID>LongMethod:CustomerAddDialog.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun CustomerAddDialog( uiState: CustomersScreenState, viewModel: PosViewModel, context: Context, )</ID>
     <ID>LongMethod:CustomerCard.kt$@Composable fun CustomerCard( customer: Customer, onClick: () -&gt; Unit, onEdit: () -&gt; Unit, onDelete: () -&gt; Unit, )</ID>
     <ID>LongMethod:CustomerDebtPaymentDialog.kt$@Composable fun CustomerDebtPaymentDialog( customer: Customer, currencySymbol: String, onDismiss: () -&gt; Unit, onConfirm: (Long, String) -&gt; Unit, )</ID>
-    <ID>LongMethod:CustomerEditDialog.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun CustomerEditDialog( customerForEdit: Customer, uiState: CustomersScreenState, viewModel: PosViewModel, context: Context, )</ID>
+    <ID>LongMethod:CustomerEditDialog.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun CustomerEditDialog( customerForEdit: Customer, uiState: CustomersScreenState, viewModel: PosViewModel, customersViewModel: CustomersViewModel, context: Context, )</ID>
     <ID>LongMethod:CustomerProfileAddressDialogs.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun CustomerProfileAddressDialogs( viewModel: PosViewModel, liveCustomer: Customer, uiState: CustomerProfileState, )</ID>
     <ID>LongMethod:CustomerProfileContactsCard.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun CustomerProfileContactsCard( liveCustomer: Customer, extraPhones: List&lt;CustomerPhone&gt;, extraAddresses: List&lt;CustomerAddress&gt;, uiState: CustomerProfileState, )</ID>
     <ID>LongMethod:CustomerProfilePhoneDialogs.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun CustomerProfilePhoneDialogs( viewModel: PosViewModel, liveCustomer: Customer, uiState: CustomerProfileState, )</ID>
-    <ID>LongMethod:CustomerReports.kt$CustomerReports$fun customerStatement( def: ReportDef, raw: CustomerLedgerRaw, customer: CustomerInfoRow, from: Long, detailed: Boolean, hideBalance: Boolean, hideOpening: Boolean, showCash: Boolean, formats: ReportFormats, ): ReportTable</ID>
-    <ID>LongMethod:CustomerReports.kt$CustomerReports$fun openingCash( def: ReportDef, raw: CustomerLedgerRaw, from: Long, formats: ReportFormats, ): ReportTable</ID>
     <ID>LongMethod:CustomerStatement.kt$CustomerStatementEngine$fun build( raw: CustomerLedgerRaw, from: Long, ): CustomerStatement</ID>
+    <ID>LongMethod:CustomerStatementReports.kt$CustomerStatementReports$fun customerStatement( def: ReportDef, raw: CustomerLedgerRaw, customer: CustomerInfoRow, from: Long, detailed: Boolean, hideBalance: Boolean, hideOpening: Boolean, showCash: Boolean, formats: ReportFormats, ): ReportTable</ID>
+    <ID>LongMethod:CustomerStatementReports.kt$CustomerStatementReports$fun openingCash( def: ReportDef, raw: CustomerLedgerRaw, from: Long, formats: ReportFormats, ): ReportTable</ID>
     <ID>LongMethod:CustomersListBody.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun CustomersListBody( innerPadding: PaddingValues, customers: List&lt;Customer&gt;, filteredCustomers: List&lt;Customer&gt;, uiState: CustomersScreenState, )</ID>
     <ID>LongMethod:CustomersScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun CustomersScreen( viewModel: PosViewModel, onBack: () -&gt; Unit, )</ID>
     <ID>LongMethod:DashboardAlertsDialog.kt$@Composable fun DashboardAlertsDialog( lowStockIngredients: List&lt;Ingredient&gt;, lowStockProducts: List&lt;ProductView&gt;, nearExpiryProducts: List&lt;ProductView&gt;, currencySymbol: String, onNavigate: (String) -&gt; Unit, onDismiss: () -&gt; Unit, )</ID>
@@ -496,8 +493,8 @@
     <ID>LongMethod:DiscountDialogs.kt$@Composable fun ItemDiscountDialog( item: CartItem, currencySymbol: String = "ج.م", onApplyDiscount: (String, Double) -&gt; Unit, onRemoveDiscount: () -&gt; Unit, onDismiss: () -&gt; Unit, )</ID>
     <ID>LongMethod:DiscountDialogs.kt$@Composable fun OrderDiscountDialog( subtotal: Long, currencySymbol: String = "ج.م", currentType: String, currentValue: Double, onApplyDiscount: (String, Double) -&gt; Unit, onClearDiscount: () -&gt; Unit, onDismiss: () -&gt; Unit, )</ID>
     <ID>LongMethod:DrawerExtraDialogs.kt$@Composable fun EditInvoiceDialog( viewModel: PosViewModel, onNavigateToPos: () -&gt; Unit, onNavigateToPurchases: () -&gt; Unit = {}, onDismiss: () -&gt; Unit, )</ID>
-    <ID>LongMethod:DrawerExtraDialogs.kt$@Composable fun LicenseActivationDialog(onDismiss: () -&gt; Unit)</ID>
-    <ID>LongMethod:DrawerExtraDialogs.kt$@Composable fun TaxSettingsDialog( viewModel: PosViewModel, onDismiss: () -&gt; Unit, )</ID>
+    <ID>LongMethod:LicenseActivationDialog.kt$@Composable fun LicenseActivationDialog(onDismiss: () -&gt; Unit)</ID>
+    <ID>LongMethod:TaxSettingsDialog.kt$@Composable fun TaxSettingsDialog( viewModel: PosViewModel, onDismiss: () -&gt; Unit, )</ID>
     <ID>LongMethod:DriveExperimentActivity.kt$@Composable private fun DriveExperimentScreen(store: DriveAuthStore)</ID>
     <ID>LongMethod:ExampleRobolectricTest.kt$ExampleRobolectricTest$@Test fun `full backup round trip preserves financial records and hashes legacy passwords`()</ID>
     <ID>LongMethod:ExpensesScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun ExpensesScreen( viewModel: PosViewModel, onBack: () -&gt; Unit, )</ID>
@@ -522,7 +519,7 @@
     <ID>LongMethod:InventoryWasteDialog.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun InventoryWasteDialog( ing: Ingredient, uiState: InventoryScreenState, viewModel: PosViewModel, )</ID>
     <ID>LongMethod:ItemCustomizationDialog.kt$@OptIn(ExperimentalLayoutApi::class) @Composable fun ItemCustomizationDialog( item: CartItem, allAddons: List&lt;ProductAddon&gt;, currencySymbol: String, onSaveCustomization: (String, List&lt;ProductAddon&gt;) -&gt; Unit, onClearCustomization: () -&gt; Unit, onDismiss: () -&gt; Unit, )</ID>
     <ID>LongMethod:LegacyReportBody.kt$@Suppress("LongParameterList") @Composable internal fun LegacyReportBody( view: LegacyReportView, summary: FinancialSummary, orders: List&lt;Order&gt;, expenses: List&lt;Expense&gt;, purchases: List&lt;PurchaseInvoice&gt;, returns: List&lt;ReturnTransaction&gt;, purchaseReturns: List&lt;PurchaseReturnEntry&gt;, customers: List&lt;Customer&gt;, inventoryValuation: Long, totalSupplierDebt: Long, currencySymbol: String, orderSearchQuery: String, onOrderSearchQueryChange: (String) -&gt; Unit, onOpenPrint: () -&gt; Unit, viewModel: PosViewModel, )</ID>
-    <ID>LongMethod:LoginScreen.kt$@Composable private fun InitialAdminSetupCard( viewModel: PosViewModel, onSetupComplete: () -&gt; Unit, )</ID>
+    <ID>LongMethod:InitialAdminSetupCard.kt$@Composable internal fun InitialAdminSetupCard( viewModel: PosViewModel, onSetupComplete: () -&gt; Unit, )</ID>
     <ID>LongMethod:LoginScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun LoginScreen( viewModel: PosViewModel, onLoginSuccess: () -&gt; Unit, onBack: (() -&gt; Unit)? = null, )</ID>
     <ID>LongMethod:MainActivity.kt$@Composable fun MomenPosApp(viewModel: PosViewModel)</ID>
     <ID>LongMethod:MainActivity.kt$MainActivity$override fun onCreate(savedInstanceState: Bundle?)</ID>
@@ -534,7 +531,7 @@
     <ID>LongMethod:OrderDao.kt$OrderDao$@Transaction suspend fun executeCheckoutTransaction( order: Order, cartItems: List&lt;CartItem&gt;, pointsRedeemed: Int = 0, allowNegativeStock: Boolean = false, enableAutoBomDeduction: Boolean = true, blockExpiredSales: Boolean = false, enableLoyaltyPoints: Boolean = true, ): Long</ID>
     <ID>LongMethod:OrderItemsReturnSelector.kt$@Composable fun OrderItemsReturnSelector( order: Order, orderItems: List&lt;OrderItem&gt;, returnedQuantities: MutableMap&lt;Long, Long&gt;, maxQuantities: Map&lt;Long, Long&gt;, /** بنود الفاتورة التي يسمح تصنيفها بالكميات الكسرية؛ يظهر لها حقل إدخال رقمي. */ decimalItemIds: Set&lt;Long&gt;, currency: String, onQuantityChanged: (Long, Long) -&gt; Unit, )</ID>
     <ID>LongMethod:OrdersQueryTab.kt$@Composable fun OrdersQueryTabContent( orders: List&lt;Order&gt;, currencySymbol: String, searchQuery: String, onSearchQueryChange: (String) -&gt; Unit, viewModel: PosViewModel, )</ID>
-    <ID>LongMethod:OrdersScreen.kt$@Composable fun ArabicOrderCard( order: Order, formattedDate: String, currencySymbol: String = "ج.م", isAdmin: Boolean = false, onReprint: () -&gt; Unit, onCancelOrder: () -&gt; Unit = {}, )</ID>
+    <ID>LongMethod:OrdersListComponents.kt$@Composable fun ArabicOrderCard( order: Order, formattedDate: String, currencySymbol: String = "ج.م", isAdmin: Boolean = false, onReprint: () -&gt; Unit, onCancelOrder: () -&gt; Unit = {}, )</ID>
     <ID>LongMethod:OrdersScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun OrdersScreen( viewModel: PosViewModel, onBack: () -&gt; Unit, )</ID>
     <ID>LongMethod:PastShiftItemCard.kt$@Composable fun PastShiftItemCard( shift: Shift, currencySymbol: String, onViewZReport: () -&gt; Unit, onDelete: () -&gt; Unit, )</ID>
     <ID>LongMethod:PaySupplierDebtDialog.kt$@Composable fun PaySupplierDebtDialog( supplier: Supplier, currencySymbol: String, onConfirmPay: (Double, String) -&gt; Unit, onDismiss: () -&gt; Unit, )</ID>
@@ -579,7 +576,7 @@
     <ID>LongMethod:ProductVariantDao.kt$ProductVariantDao$@Transaction suspend fun createProductWithVariants( product: Product, attributes: List&lt;Pair&lt;String, List&lt;String&gt;&gt;&gt;, variants: List&lt;ProductVariantDraft&gt;, /** اسم الفئة (اختياري): يُحَلّ إلى معرّف الفئة وتُنشأ إن لم توجد، ويحلّ محل product.categoryId. */ categoryName: String = "", ): Long</ID>
     <ID>LongMethod:ProductVariantDao.kt$ProductVariantDao$@Transaction suspend fun saveRecipeVariant( productId: Long, variantId: Long, name: String, barcode: String, price: Long?, stockMode: String, linkedStockItemId: Long?, linkedStockItemQty: Long, recipeLines: List&lt;Pair&lt;Long, Long&gt;&gt;, ): Long</ID>
     <ID>LongMethod:ProductVariantsDialog.kt$@Composable fun ProductVariantsDialog( viewModel: PosViewModel, product: Product, stockItems: List&lt;StockItem&gt;, currencySymbol: String, onDismiss: () -&gt; Unit, )</ID>
-    <ID>LongMethod:ProductVariantsDialog.kt$@Composable private fun VariantEditorDialog( viewModel: PosViewModel, product: Product, existing: ProductVariantView?, stockItems: List&lt;StockItem&gt;, currencySymbol: String, onDismiss: () -&gt; Unit, onSaved: () -&gt; Unit, )</ID>
+    <ID>LongMethod:VariantEditorDialog.kt$@Composable internal fun VariantEditorDialog( viewModel: PosViewModel, product: Product, existing: ProductVariantView?, stockItems: List&lt;StockItem&gt;, currencySymbol: String, onDismiss: () -&gt; Unit, onSaved: () -&gt; Unit, )</ID>
     <ID>LongMethod:ProductionReadyPosTest.kt$ProductionReadyPosTest$@Test fun `settings and backup operations require admin permissions`()</ID>
     <ID>LongMethod:ProductsDialogsHost.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable private fun ProductAuxDialogs( viewModel: PosViewModel, uiState: ProductsScreenState, allCategoriesList: List&lt;Category&gt;, allStockItems: List&lt;StockItem&gt;, appSettings: AppSettings, )</ID>
     <ID>LongMethod:ProductsDialogsHost.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable private fun ProductCrudDialogs( viewModel: PosViewModel, uiState: ProductsScreenState, allCategories: List&lt;String&gt;, allCategoriesList: List&lt;Category&gt;, allStockItems: List&lt;StockItem&gt;, appSettings: AppSettings, )</ID>
@@ -638,10 +635,10 @@
     <ID>LongMethod:SupplierCard.kt$@Composable fun SupplierCard( supplier: Supplier, currencySymbol: String, onClick: () -&gt; Unit, onPayDebt: () -&gt; Unit, onEdit: () -&gt; Unit, onDelete: () -&gt; Unit, )</ID>
     <ID>LongMethod:SupplierEditDialog.kt$@Composable fun SupplierEditDialog( viewModel: PosViewModel, uiState: SuppliersScreenState, )</ID>
     <ID>LongMethod:SupplierProfileDialog.kt$@Composable fun SupplierProfileDialog( supplier: Supplier, viewModel: PosViewModel, currencySymbol: String, onPayDebt: (Supplier) -&gt; Unit, onDismiss: () -&gt; Unit, )</ID>
-    <ID>LongMethod:SupplierReports.kt$SupplierReports$fun openingCash( def: ReportDef, raw: SupplierLedgerRaw, from: Long, formats: ReportFormats, ): ReportTable</ID>
     <ID>LongMethod:SupplierReports.kt$SupplierReports$fun purchasesReport( def: ReportDef, raw: PurchasesReportRaw, formats: ReportFormats, ): ReportTable</ID>
-    <ID>LongMethod:SupplierReports.kt$SupplierReports$fun supplierStatement( def: ReportDef, raw: SupplierLedgerRaw, supplier: SupplierInfoRow, from: Long, detailed: Boolean, hideBalance: Boolean, hideOpening: Boolean, showCash: Boolean, formats: ReportFormats, ): ReportTable</ID>
     <ID>LongMethod:SupplierStatement.kt$SupplierStatementEngine$fun build( raw: SupplierLedgerRaw, from: Long, ): SupplierStatement</ID>
+    <ID>LongMethod:SupplierStatementReports.kt$SupplierStatementReports$fun openingCash( def: ReportDef, raw: SupplierLedgerRaw, from: Long, formats: ReportFormats, ): ReportTable</ID>
+    <ID>LongMethod:SupplierStatementReports.kt$SupplierStatementReports$fun supplierStatement( def: ReportDef, raw: SupplierLedgerRaw, supplier: SupplierInfoRow, from: Long, detailed: Boolean, hideBalance: Boolean, hideOpening: Boolean, showCash: Boolean, formats: ReportFormats, ): ReportTable</ID>
     <ID>LongMethod:SuppliersScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun SuppliersScreen( viewModel: PosViewModel, onBack: () -&gt; Unit, )</ID>
     <ID>LongMethod:SwitchCashierDialog.kt$@Composable fun SwitchCashierDialog( currentName: String, registeredUsers: List&lt;User&gt; = emptyList(), onDismiss: () -&gt; Unit, onSelect: (String) -&gt; Unit, )</ID>
     <ID>LongMethod:SyncCoordinator.kt$SyncCoordinator$private suspend fun pullFromPeer( peer: String, seenMax: Long?, acc: PullAccumulator, )</ID>
@@ -660,11 +657,11 @@
     <ID>LongMethod:SyncPayloadConverterStage3Test.kt$SyncPayloadConverterStage3Test$@Test fun roundTrip_stockMovementWithBatchAndRefUuid()</ID>
     <ID>LongMethod:SyncSettingsScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun SyncSettingsScreen( viewModel: PosViewModel, onBack: () -&gt; Unit, )</ID>
     <ID>LongMethod:UnitConversionsDialog.kt$@Composable fun UnitConversionsDialog( ingredient: Ingredient, viewModel: PosViewModel, currencySymbol: String, onDismiss: () -&gt; Unit, )</ID>
-    <ID>LongMethod:UserPermissionsScreen.kt$@Composable fun AddOrEditUserDialog( user: User?, onDismiss: () -&gt; Unit, onSave: (User) -&gt; Unit, )</ID>
-    <ID>LongMethod:UserPermissionsScreen.kt$@Composable fun ChangePasswordDialog( user: User, onDismiss: () -&gt; Unit, onSave: (String) -&gt; Unit, )</ID>
-    <ID>LongMethod:UserPermissionsScreen.kt$@OptIn(ExperimentalLayoutApi::class) @Composable fun UserCardItem( user: User, isCurrentLoggedIn: Boolean, onEditPermissions: () -&gt; Unit, onChangePassword: () -&gt; Unit, onToggleActive: (Boolean) -&gt; Unit, onDelete: () -&gt; Unit, )</ID>
+    <ID>LongMethod:AddOrEditUserDialog.kt$@Composable fun AddOrEditUserDialog( user: User?, onDismiss: () -&gt; Unit, onSave: (User) -&gt; Unit, )</ID>
+    <ID>LongMethod:UserCardComponents.kt$@Composable fun ChangePasswordDialog( user: User, onDismiss: () -&gt; Unit, onSave: (String) -&gt; Unit, )</ID>
+    <ID>LongMethod:UserCardComponents.kt$@OptIn(ExperimentalLayoutApi::class) @Composable fun UserCardItem( user: User, isCurrentLoggedIn: Boolean, onEditPermissions: () -&gt; Unit, onChangePassword: () -&gt; Unit, onToggleActive: (Boolean) -&gt; Unit, onDelete: () -&gt; Unit, )</ID>
     <ID>LongMethod:UserPermissionsScreen.kt$@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class) @Composable fun UserPermissionsScreen( viewModel: PosViewModel, onBack: () -&gt; Unit, )</ID>
-    <ID>LongMethod:UserPermissionsScreen.kt$fun applyPreset(presetRole: String)</ID>
+    <ID>LongMethod:AddOrEditUserDialog.kt$fun applyPreset(presetRole: String)</ID>
     <ID>LongMethod:VariantRecipeTest.kt$VariantRecipeTest$@Test fun saveRecipeVariantValidatesInputAndSupportsEditing()</ID>
     <ID>LongMethod:ZReportPreviewDialog.kt$@Composable fun ZReportPreviewDialog( reportText: String, onDismiss: () -&gt; Unit, onPrint: () -&gt; Unit, onShare: () -&gt; Unit, )</ID>
     <ID>LongParameterList:ActiveShiftTabContent.kt$( activeShift: Shift?, liveStats: ShiftLiveStats?, appSettings: AppSettings, onStartShiftClick: () -&gt; Unit, onCloseShiftClick: () -&gt; Unit, onPrintXReport: () -&gt; Unit, )</ID>
@@ -679,7 +676,7 @@
     <ID>LongParameterList:BackupDao.kt$( restoreExtendedData: Boolean, users: List&lt;User&gt;, cleanShifts: List&lt;Shift&gt;, customers: List&lt;Customer&gt;, customerPhones: List&lt;CustomerPhone&gt;, customerAddresses: List&lt;CustomerAddress&gt;, cleanPayments: List&lt;CustomerPayment&gt;, suppliers: List&lt;Supplier&gt;, ingredients: List&lt;Ingredient&gt;, cleanUnitConversions: List&lt;UnitConversion&gt;, categories: List&lt;Category&gt;, stockMovements: List&lt;StockMovement&gt;, stockBatches: List&lt;StockBatch&gt;, cleanProducts: List&lt;Product&gt;, productAddons: List&lt;ProductAddon&gt;, recipes: List&lt;Recipe&gt;, productAttributes: List&lt;ProductAttribute&gt;, productAttributeValues: List&lt;ProductAttributeValue&gt;, cleanVariants: List&lt;ProductVariant&gt;, variantAttributeValues: List&lt;VariantAttributeValue&gt;, variantRecipes: List&lt;VariantRecipe&gt;, )</ID>
     <ID>LongParameterList:BackupDao.kt$BackupDao$( ingredients: List&lt;Ingredient&gt;, products: List&lt;Product&gt;, recipes: List&lt;Recipe&gt;, orders: List&lt;Order&gt;, orderItems: List&lt;OrderItem&gt;, expenses: List&lt;Expense&gt;, cashTransactions: List&lt;CashTransaction&gt;, customers: List&lt;Customer&gt;, suppliers: List&lt;Supplier&gt;, purchaseInvoices: List&lt;PurchaseInvoice&gt; = emptyList(), purchaseItems: List&lt;PurchaseItem&gt; = emptyList(), returnTransactions: List&lt;ReturnTransaction&gt; = emptyList(), returnItems: List&lt;ReturnItem&gt; = emptyList(), shifts: List&lt;Shift&gt; = emptyList(), users: List&lt;User&gt; = emptyList(), heldInvoices: List&lt;HeldInvoice&gt; = emptyList(), heldInvoiceItems: List&lt;HeldInvoiceItem&gt; = emptyList(), orderItemIngredients: List&lt;OrderItemIngredient&gt; = emptyList(), productAddons: List&lt;ProductAddon&gt; = emptyList(), productAttributes: List&lt;ProductAttribute&gt; = emptyList(), productAttributeValues: List&lt;ProductAttributeValue&gt; = emptyList(), productVariants: List&lt;ProductVariant&gt; = emptyList(), variantAttributeValues: List&lt;VariantAttributeValue&gt; = emptyList(), variantRecipes: List&lt;VariantRecipe&gt; = emptyList(), stockMovements: List&lt;StockMovement&gt; = emptyList(), stockBatches: List&lt;StockBatch&gt; = emptyList(), categories: List&lt;Category&gt; = emptyList(), unitConversions: List&lt;UnitConversion&gt; = emptyList(), restoreExtendedData: Boolean = false, customerPayments: List&lt;CustomerPayment&gt; = emptyList(), customerPhones: List&lt;CustomerPhone&gt; = emptyList(), customerAddresses: List&lt;CustomerAddress&gt; = emptyList(), purchaseReturnTransactions: List&lt;PurchaseReturnTransaction&gt; = emptyList(), purchaseReturnItems: List&lt;PurchaseReturnItem&gt; = emptyList(), auditLogs: List&lt;AuditLog&gt; = emptyList(), )</ID>
     <ID>LongParameterList:CameraPreviewLayer.kt$( uiState: CameraScannerState, barcodeScanner: BarcodeScanner, cameraExecutor: ExecutorService, onBarcodeDetected: (String, (Boolean, String) -&gt; Unit) -&gt; Unit, onDismiss: () -&gt; Unit, triggerHaptic: (Boolean) -&gt; Unit, rebindCamera: (ProcessCameraProvider, Preview, ImageAnalysis) -&gt; Unit, )</ID>
-    <ID>LongParameterList:CancelInvoiceDialog.kt$( amountText: String, isCancelled: Boolean, canCancel: Boolean, stateLabel: String, buttonTag: String?, onPreviewClick: () -&gt; Unit, onCancelClick: () -&gt; Unit, )</ID>
+    <ID>LongParameterList:CancelInvoiceCards.kt$( amountText: String, isCancelled: Boolean, canCancel: Boolean, stateLabel: String, buttonTag: String?, onPreviewClick: () -&gt; Unit, onCancelClick: () -&gt; Unit, )</ID>
     <ID>LongParameterList:CartItemRow.kt$( item: CartItem, currencySymbol: String = "ج.م", onIncrement: () -&gt; Unit, onDecrement: () -&gt; Unit, onRemove: () -&gt; Unit, onDiscountClick: () -&gt; Unit = {}, onNoteClick: () -&gt; Unit = {}, )</ID>
     <ID>LongParameterList:CartOperations.kt$CartOperations$( private val scope: CoroutineScope, private val repository: PosRepository, private val dao: PosDao, private val permissions: PermissionGate, private val context: Context, state: CartState, private val appSettings: () -&gt; AppSettings, private val heldInvoices: () -&gt; List&lt;HeldInvoiceWithDetails&gt;, private val allProductAddons: () -&gt; List&lt;ProductAddon&gt;, private val allCustomers: () -&gt; List&lt;Customer&gt;, )</ID>
     <ID>LongParameterList:CartPanel.kt$( uiState: PosScreenState, sheetState: SheetState, cart: List&lt;CartItem&gt;, editingOrderId: Long?, viewModel: PosViewModel, appSettings: AppSettings, orderType: String, selectedCustomer: Customer?, redeemedPoints: Int, orderDiscountType: String, orderDiscountValue: Double, deliveryFee: Long, activeShift: Shift?, currentOrderTotal: () -&gt; Long, context: Context, scope: CoroutineScope, checkoutInProgress: Boolean, )</ID>
@@ -698,8 +695,8 @@
     <ID>LongParameterList:CustomerDao.kt$CustomerDao$( customerId: Long, amount: Long, method: String, note: String, userId: Long?, now: Long = System.currentTimeMillis(), )</ID>
     <ID>LongParameterList:CustomerProfileBody.kt$( liveCustomer: Customer, customerPayments: List&lt;CustomerPayment&gt;, customerOrders: List&lt;Order&gt;, totalSpent: Long, extraPhones: List&lt;CustomerPhone&gt;, extraAddresses: List&lt;CustomerAddress&gt;, currencySymbol: String, uiState: CustomerProfileState, onOrderClick: (Order) -&gt; Unit = {}, )</ID>
     <ID>LongParameterList:CustomerProfileSummarySection.kt$( liveCustomer: Customer, customerPayments: List&lt;CustomerPayment&gt;, customerOrders: List&lt;Order&gt;, totalSpent: Long, currencySymbol: String, uiState: CustomerProfileState, )</ID>
-    <ID>LongParameterList:CustomerReports.kt$CustomerReports$( def: ReportDef, raw: CustomerLedgerRaw, customer: CustomerInfoRow, from: Long, detailed: Boolean, hideBalance: Boolean, hideOpening: Boolean, showCash: Boolean, formats: ReportFormats, )</ID>
     <ID>LongParameterList:CustomerStatement.kt$CustomerStatementEngine.Event$( val type: StatementEntryType, val time: Long, val seq: Long, val ref: String, val orderId: Long?, val note: String, val debit: Long, val credit: Long, val affects: Boolean, )</ID>
+    <ID>LongParameterList:CustomerStatementReports.kt$CustomerStatementReports$( def: ReportDef, raw: CustomerLedgerRaw, customer: CustomerInfoRow, from: Long, detailed: Boolean, hideBalance: Boolean, hideOpening: Boolean, showCash: Boolean, formats: ReportFormats, )</ID>
     <ID>LongParameterList:DashboardAlertsDialog.kt$( lowStockIngredients: List&lt;Ingredient&gt;, lowStockProducts: List&lt;ProductView&gt;, nearExpiryProducts: List&lt;ProductView&gt;, currencySymbol: String, onNavigate: (String) -&gt; Unit, onDismiss: () -&gt; Unit, )</ID>
     <ID>LongParameterList:DashboardDialogsHost.kt$( viewModel: PosViewModel, uiState: DashboardScreenState, appSettings: AppSettings, lowStockItems: List&lt;StockItem&gt;, lowStockProducts: List&lt;ProductView&gt;, nearExpiryProducts: List&lt;ProductView&gt;, onNavigate: (String) -&gt; Unit, navigateWithPermission: (String) -&gt; Unit, )</ID>
     <ID>LongParameterList:DashboardDrawerContent.kt$( drawerState: DrawerState, scope: CoroutineScope, viewModel: PosViewModel, appSettings: AppSettings, currentUser: User?, activeShift: Shift?, products: List&lt;Product&gt;, uiState: DashboardScreenState, context: Context, onNavigate: (String) -&gt; Unit, navigateWithPermission: (String) -&gt; Unit, )</ID>
@@ -720,7 +717,7 @@
     <ID>LongParameterList:OrderDao.kt$OrderDao$( oldOrderId: Long, newOrder: Order, cartItems: List&lt;CartItem&gt;, pointsRedeemed: Int = 0, allowNegativeStock: Boolean = false, enableAutoBomDeduction: Boolean = true, blockExpiredSales: Boolean = false, enableLoyaltyPoints: Boolean = true, userId: Long? = null, )</ID>
     <ID>LongParameterList:OrderDao.kt$OrderDao$( order: Order, cartItems: List&lt;CartItem&gt;, pointsRedeemed: Int = 0, allowNegativeStock: Boolean = false, enableAutoBomDeduction: Boolean = true, blockExpiredSales: Boolean = false, enableLoyaltyPoints: Boolean = true, )</ID>
     <ID>LongParameterList:OrderItemsReturnSelector.kt$( order: Order, orderItems: List&lt;OrderItem&gt;, returnedQuantities: MutableMap&lt;Long, Long&gt;, maxQuantities: Map&lt;Long, Long&gt;, /** بنود الفاتورة التي يسمح تصنيفها بالكميات الكسرية؛ يظهر لها حقل إدخال رقمي. */ decimalItemIds: Set&lt;Long&gt;, currency: String, onQuantityChanged: (Long, Long) -&gt; Unit, )</ID>
-    <ID>LongParameterList:OrdersScreen.kt$( order: Order, formattedDate: String, currencySymbol: String = "ج.م", isAdmin: Boolean = false, onReprint: () -&gt; Unit, onCancelOrder: () -&gt; Unit = {}, )</ID>
+    <ID>LongParameterList:OrdersListComponents.kt$( order: Order, formattedDate: String, currencySymbol: String = "ج.م", isAdmin: Boolean = false, onReprint: () -&gt; Unit, onCancelOrder: () -&gt; Unit = {}, )</ID>
     <ID>LongParameterList:PaymentSplitDialog.kt$( totalAmount: Long, currencySymbol: String, onDismiss: () -&gt; Unit, onConfirm: (Long, Long, Long, Long) -&gt; Unit, allowSplit: Boolean = true, allowCredit: Boolean = true, creditHint: String? = null, defaultMethod: String = PaymentMethod.CASH, )</ID>
     <ID>LongParameterList:Phase2ReportsTest.kt$Phase2ReportsTest$( at: Long, total: Long, method: String = "نقدي", status: String = "COMPLETED", tax: Long = 0L, discount: Long = 0L, delivery: Long = 0L, cash: Long = 0L, card: Long = 0L, qr: Long = 0L, credit: Long = 0L, customerId: Long? = null, customerName: String = "عميل نقدي عام", cancelReason: String? = null, cancelledAt: Long? = null, cancelledBy: Long? = null, )</ID>
     <ID>LongParameterList:Phase2ReportsTest.kt$Phase2ReportsTest$( orderId: Long, productId: Long, name: String, price: Long, qty: Double, discount: Long = 0L, )</ID>
@@ -773,7 +770,7 @@
     <ID>LongParameterList:ProductVariantDao.kt$ProductVariantDao$( productId: Long, name: String, combinationKey: String, barcode: String, price: Long?, wholesalePrice: Long?, stockItem: StockItem, openingQty: Long, attributeValueIds: List&lt;Long&gt;, batchNumber: String = "", expiryDate: String = "", )</ID>
     <ID>LongParameterList:ProductVariantDao.kt$ProductVariantDao$( productId: Long, variantId: Long, name: String, barcode: String, price: Long?, stockMode: String, linkedStockItemId: Long?, linkedStockItemQty: Long, recipeLines: List&lt;Pair&lt;Long, Long&gt;&gt;, )</ID>
     <ID>LongParameterList:ProductVariantsDialog.kt$( view: ProductVariantView, product: Product, stockItems: List&lt;StockItem&gt;, currencySymbol: String, onEdit: () -&gt; Unit, onToggleActive: (Boolean) -&gt; Unit, onDelete: () -&gt; Unit, )</ID>
-    <ID>LongParameterList:ProductVariantsDialog.kt$( viewModel: PosViewModel, product: Product, existing: ProductVariantView?, stockItems: List&lt;StockItem&gt;, currencySymbol: String, onDismiss: () -&gt; Unit, onSaved: () -&gt; Unit, )</ID>
+    <ID>LongParameterList:VariantEditorDialog.kt$( viewModel: PosViewModel, product: Product, existing: ProductVariantView?, stockItems: List&lt;StockItem&gt;, currencySymbol: String, onDismiss: () -&gt; Unit, onSaved: () -&gt; Unit, )</ID>
     <ID>LongParameterList:ProductsDialogsHost.kt$( viewModel: PosViewModel, uiState: ProductsScreenState, allCategories: List&lt;String&gt;, allCategoriesList: List&lt;Category&gt;, allStockItems: List&lt;StockItem&gt;, appSettings: AppSettings, )</ID>
     <ID>LongParameterList:ProfilePageComponents.kt$( icon: ImageVector, tone: Color, title: String, subtitle: String, detail: String? = null, amount: String, amountColor: Color, caption: String? = null, captionColor: Color = Color.Unspecified, /** معاينة الفاتورة عند الضغط على السجل (اختياري). */ onClick: (() -&gt; Unit)? = null, )</ID>
     <ID>LongParameterList:ProfilePageComponents.kt$( title: String, amountText: String, caption: String, tone: Color, actionLabel: String? = null, onAction: (() -&gt; Unit)? = null, )</ID>
@@ -783,7 +780,7 @@
     <ID>LongParameterList:ReportExportDialog.kt$( job: ReportExportJob, onDismiss: () -&gt; Unit, onPrint: () -&gt; Unit, onSavePdf: () -&gt; Unit, onSaveCsv: () -&gt; Unit, onShareText: () -&gt; Unit, )</ID>
     <ID>LongParameterList:ReportExportDialog.kt$( label: String, icon: ImageVector, tag: String, onClick: () -&gt; Unit, modifier: Modifier = Modifier, primary: Boolean = false, )</ID>
     <ID>LongParameterList:ReportOperations.kt$ReportOperations$( filteredOrders: List&lt;Order&gt;, fromDateStr: String, toDateStr: String, fromTimeStr: String, toTimeStr: String, statusFilter: String, typeFilter: String, )</ID>
-    <ID>LongParameterList:ReportRenderer.kt$ReportBlocks$( text: String, width: Int, size: Float, bold: Boolean, align: Layout.Alignment, color: Int, )</ID>
+    <ID>LongParameterList:ReportBlocks.kt$ReportBlocks$( text: String, width: Int, size: Float, bold: Boolean, align: Layout.Alignment, color: Int, )</ID>
     <ID>LongParameterList:ReportRenderer.kt$ReportPrintStyle$( val title: Float, val sub: Float, val body: Float, val small: Float, val pad: Float, val gap: Float, val line: Float, val ink: Int, val muted: Int, val shade: Int?, )</ID>
     <ID>LongParameterList:ReportViewerScreen.kt$( request: ReportRequest, table: ReportTable, storeName: String, branchName: String, periodText: String, modifier: Modifier = Modifier, )</ID>
     <ID>LongParameterList:ReportViewerScreen.kt$( request: ReportRequest, table: ReportTable, storeName: String, branchName: String, periodText: String, onBack: () -&gt; Unit, /** المرحلة 8: فتح نافذة التصدير؛ null = بلا زر تصدير. يُخفى الزر لجداول الانتظار والخطأ. */ onExport: (() -&gt; Unit)? = null, )</ID>
@@ -811,14 +808,14 @@
     <ID>LongParameterList:StockOperations.kt$StockOperations$( name: String, unit: String, costPerUnit: Long, stockQuantity: Long, minStockAlert: Long, itemType: String, trackingMode: String, category: String = "", )</ID>
     <ID>LongParameterList:StockTestBase.kt$StockTestBase$( name: String, opening: Double, cost: Double = 10.0, mode: String = "SIMPLE", batch: String = "", expiry: String = "", )</ID>
     <ID>LongParameterList:SupplierCard.kt$( supplier: Supplier, currencySymbol: String, onClick: () -&gt; Unit, onPayDebt: () -&gt; Unit, onEdit: () -&gt; Unit, onDelete: () -&gt; Unit, )</ID>
-    <ID>LongParameterList:SupplierReports.kt$SupplierReports$( def: ReportDef, raw: SupplierLedgerRaw, supplier: SupplierInfoRow, from: Long, detailed: Boolean, hideBalance: Boolean, hideOpening: Boolean, showCash: Boolean, formats: ReportFormats, )</ID>
     <ID>LongParameterList:SupplierStatement.kt$SupplierStatementEngine.Event$( val type: StatementEntryType, val time: Long, val seq: Long, val ref: String, val invoiceId: Long?, val note: String, val increase: Long, val decrease: Long, val affects: Boolean, )</ID>
+    <ID>LongParameterList:SupplierStatementReports.kt$SupplierStatementReports$( def: ReportDef, raw: SupplierLedgerRaw, supplier: SupplierInfoRow, from: Long, detailed: Boolean, hideBalance: Boolean, hideOpening: Boolean, showCash: Boolean, formats: ReportFormats, )</ID>
     <ID>LongParameterList:SyncCoordinator.kt$SyncCoordinator$( private val db: SupportSQLiteDatabase, private val engine: SyncMergeEngine, private val transport: SyncTransport, private val clockCalculator: ClockOffsetCalculator = ClockOffsetCalculator(), private val storeId: String, private val deviceId: String, private val nowMs: () -&gt; Long = { System.currentTimeMillis() }, )</ID>
     <ID>LongParameterList:SyncManager.kt$SyncManager$( private val db: AppDatabase, private val auth: DriveAuthManager?, private val appVersionCode: Int, private val transportFactory: (ClockOffsetCalculator) -&gt; SyncTransport, private val scheduling: SyncScheduling = NoopSyncScheduling, private val scope: CoroutineScope = CoroutineScope(SupervisorJob() + AppDispatchers.default), private val nowMs: () -&gt; Long = { System.currentTimeMillis() }, )</ID>
     <ID>LongParameterList:SyncMergeEngine.kt$SyncMergeEngine$( sqlite: SupportSQLiteDatabase, incomingDeviceId: String, localDeviceId: String, affectedStockItems: MutableSet&lt;Long&gt;, affectedBatches: MutableSet&lt;Long&gt;, affectedCustomers: MutableSet&lt;Long&gt;, affectedSuppliers: MutableSet&lt;Long&gt;, )</ID>
     <ID>LongParameterList:SyncMergeEngine.kt$SyncMergeEngine$( sqlite: SupportSQLiteDatabase, tableName: String, rowUuid: String, values: ContentValues, incomingHlc: Long, incomingDeviceId: String, localDeviceId: String, affectedStockItems: MutableSet&lt;Long&gt;, affectedBatches: MutableSet&lt;Long&gt;, affectedCustomers: MutableSet&lt;Long&gt;, affectedSuppliers: MutableSet&lt;Long&gt;, )</ID>
     <ID>LongParameterList:SyncMergeEngine.kt$SyncMergeEngine$( tableName: String, id: Long, values: ContentValues, stockItems: MutableSet&lt;Long&gt;, customers: MutableSet&lt;Long&gt;, suppliers: MutableSet&lt;Long&gt;, )</ID>
-    <ID>LongParameterList:UserPermissionsScreen.kt$( user: User, isCurrentLoggedIn: Boolean, onEditPermissions: () -&gt; Unit, onChangePassword: () -&gt; Unit, onToggleActive: (Boolean) -&gt; Unit, onDelete: () -&gt; Unit, )</ID>
+    <ID>LongParameterList:UserCardComponents.kt$( user: User, isCurrentLoggedIn: Boolean, onEditPermissions: () -&gt; Unit, onChangePassword: () -&gt; Unit, onToggleActive: (Boolean) -&gt; Unit, onDelete: () -&gt; Unit, )</ID>
     <ID>LongParameterList:VariantRecipeOperations.kt$VariantRecipeOperations$( private val scope: CoroutineScope, private val repository: PosRepository, private val permissions: PermissionGate, private val getProductById: suspend (Long) -&gt; Product?, private val loadProductCostAnalysis: (Product) -&gt; Unit, private val logFailure: (Throwable) -&gt; Unit, private val userMessage: (Throwable?, String) -&gt; String, )</ID>
     <ID>LongParameterList:VariantRecipeOperations.kt$VariantRecipeOperations$( productId: Long, variantId: Long, name: String, barcode: String, price: Long?, stockMode: String, linkedStockItemId: Long?, linkedStockItemQty: Long, recipeLines: List&lt;Pair&lt;Long, Long&gt;&gt;, onResult: (Boolean, String) -&gt; Unit, )</ID>
     <ID>LoopWithTooManyJumpStatements:AutoBackupManager.kt$AutoBackupWorker$while</ID>
@@ -873,7 +870,7 @@
     <ID>MagicNumber:CameraPreviewLayer.kt$1600L</ID>
     <ID>MagicNumber:CancelInvoiceDialog.kt$0.90f</ID>
     <ID>MagicNumber:CancelInvoiceDialog.kt$0.95f</ID>
-    <ID>MagicNumber:CartCustomerSections.kt$10</ID>
+    <ID>MagicNumber:CartCustomerCard.kt$10</ID>
     <ID>MagicNumber:CartOperations.kt$CartOperations$10.0</ID>
     <ID>MagicNumber:CartOperations.kt$CartOperations$100.0</ID>
     <ID>MagicNumber:CartOperations.kt$CartOperations$1000</ID>
@@ -1036,14 +1033,25 @@
     <ID>MagicNumber:CustomerDebtPaymentDialog.kt$0.95f</ID>
     <ID>MagicNumber:CustomerDebtPaymentDialog.kt$2000L</ID>
     <ID>MagicNumber:CustomerEditDialog.kt$0.95f</ID>
-    <ID>MagicNumber:CustomerReports.kt$CustomerReports$1.1f</ID>
+    <ID>MagicNumber:CustomerInvoiceReports.kt$CustomerInvoiceReports$1.1f</ID>
+    <ID>MagicNumber:CustomerInvoiceReports.kt$CustomerInvoiceReports$1.2f</ID>
+    <ID>MagicNumber:CustomerInvoiceReports.kt$CustomerInvoiceReports$1.5f</ID>
+    <ID>MagicNumber:CustomerPaymentReports.kt$CustomerPaymentReports$1.1f</ID>
+    <ID>MagicNumber:CustomerPaymentReports.kt$CustomerPaymentReports$1.4f</ID>
+    <ID>MagicNumber:CustomerPaymentReports.kt$CustomerPaymentReports$1.5f</ID>
+    <ID>MagicNumber:CustomerPaymentReports.kt$CustomerPaymentReports$1.6f</ID>
+    <ID>MagicNumber:CustomerPaymentReports.kt$CustomerPaymentReports.Acc$3</ID>
     <ID>MagicNumber:CustomerReports.kt$CustomerReports$1.2f</ID>
     <ID>MagicNumber:CustomerReports.kt$CustomerReports$1.4f</ID>
-    <ID>MagicNumber:CustomerReports.kt$CustomerReports$1.5f</ID>
-    <ID>MagicNumber:CustomerReports.kt$CustomerReports$1.6f</ID>
-    <ID>MagicNumber:CustomerReports.kt$CustomerReports$1.7f</ID>
-    <ID>MagicNumber:CustomerReports.kt$CustomerReports$2.4f</ID>
-    <ID>MagicNumber:CustomerReports.kt$CustomerReports.Acc$3</ID>
+    <ID>MagicNumber:CustomerStatementReports.kt$CustomerStatementReports$1.1f</ID>
+    <ID>MagicNumber:CustomerStatementReports.kt$CustomerStatementReports$1.2f</ID>
+    <ID>MagicNumber:CustomerStatementReports.kt$CustomerStatementReports$1.5f</ID>
+    <ID>MagicNumber:CustomerStatementReports.kt$CustomerStatementReports$1.7f</ID>
+    <ID>MagicNumber:CustomerStatementReports.kt$CustomerStatementReports$2.4f</ID>
+    <ID>MagicNumber:CustomerTransactionReports.kt$CustomerTransactionReports$1.1f</ID>
+    <ID>MagicNumber:CustomerTransactionReports.kt$CustomerTransactionReports$1.2f</ID>
+    <ID>MagicNumber:CustomerTransactionReports.kt$CustomerTransactionReports$1.4f</ID>
+    <ID>MagicNumber:CustomerTransactionReports.kt$CustomerTransactionReports$1.5f</ID>
     <ID>MagicNumber:DashboardAlertsDialog.kt$5</ID>
     <ID>MagicNumber:DataTransferOperations.kt$DataTransferOperations$10</ID>
     <ID>MagicNumber:DataTransferOperations.kt$DataTransferOperations$3</ID>
@@ -1056,9 +1064,9 @@
     <ID>MagicNumber:DataTransferOperations.kt$DataTransferOperations$9</ID>
     <ID>MagicNumber:DrawerExtraDialogs.kt$0.88f</ID>
     <ID>MagicNumber:DrawerExtraDialogs.kt$0.95f</ID>
-    <ID>MagicNumber:DrawerExtraDialogs.kt$24</ID>
-    <ID>MagicNumber:DrawerExtraDialogs.kt$3_599_999L</ID>
-    <ID>MagicNumber:DrawerExtraDialogs.kt$3_600_000L</ID>
+    <ID>MagicNumber:LicenseActivationDialog.kt$24</ID>
+    <ID>MagicNumber:LicenseActivationDialog.kt$3_599_999L</ID>
+    <ID>MagicNumber:LicenseActivationDialog.kt$3_600_000L</ID>
     <ID>MagicNumber:EscPosHelper.kt$EscPosHelper$0x0A</ID>
     <ID>MagicNumber:EscPosHelper.kt$EscPosHelper$0x11</ID>
     <ID>MagicNumber:EscPosHelper.kt$EscPosHelper$0x19</ID>
@@ -1117,7 +1125,6 @@
     <ID>MagicNumber:MainActivity.kt$MainActivity$3_600_000L</ID>
     <ID>MagicNumber:MainActivity.kt$MainActivity$60</ID>
     <ID>MagicNumber:Money.kt$Money$100</ID>
-    <ID>MagicNumber:Money.kt$Money$100.0</ID>
     <ID>MagicNumber:Money.kt$Money$1000</ID>
     <ID>MagicNumber:Money.kt$Money$1000L</ID>
     <ID>MagicNumber:Money.kt$Money$100_000</ID>
@@ -1126,6 +1133,7 @@
     <ID>MagicNumber:OrderDao.kt$OrderDao$1000L</ID>
     <ID>MagicNumber:OrderDao.kt$OrderDao$10L</ID>
     <ID>MagicNumber:OrdersScreen.kt$6</ID>
+    <ID>MagicNumber:OrdersListComponents.kt$6</ID>
     <ID>MagicNumber:PartiesOperations.kt$PartiesOperations$6</ID>
     <ID>MagicNumber:PasswordHasher.kt$PasswordHasher$3</ID>
     <ID>MagicNumber:PasswordHasher.kt$PasswordHasher$4</ID>
@@ -1312,7 +1320,7 @@
     <ID>MagicNumber:ReportExporter.kt$ReportExporter$60</ID>
     <ID>MagicNumber:ReportModels.kt$FinancialSummary$100.0</ID>
     <ID>MagicNumber:ReportOperations.kt$ReportOperations$60</ID>
-    <ID>MagicNumber:ReportRenderer.kt$ReportBlocks$10</ID>
+    <ID>MagicNumber:ReportBlocks.kt$ReportBlocks$10</ID>
     <ID>MagicNumber:ReportRenderer.kt$ReportBlocks.Builder$0.1f</ID>
     <ID>MagicNumber:ReportRenderer.kt$ReportBlocks.Builder$0.38f</ID>
     <ID>MagicNumber:ReportRenderer.kt$ReportBlocks.Builder$0.40f</ID>
@@ -1368,14 +1376,22 @@
     <ID>MagicNumber:StoreSalesReports.kt$SalesStoreReports$1.4f</ID>
     <ID>MagicNumber:StoreSalesReports.kt$SalesStoreReports$1.5f</ID>
     <ID>MagicNumber:StoreSalesReports.kt$SalesStoreReports$1.6f</ID>
+    <ID>MagicNumber:SupplierPaymentReports.kt$SupplierPaymentReports$0.9f</ID>
+    <ID>MagicNumber:SupplierPaymentReports.kt$SupplierPaymentReports$1.1f</ID>
+    <ID>MagicNumber:SupplierPaymentReports.kt$SupplierPaymentReports$1.2f</ID>
+    <ID>MagicNumber:SupplierPaymentReports.kt$SupplierPaymentReports$1.4f</ID>
+    <ID>MagicNumber:SupplierPaymentReports.kt$SupplierPaymentReports$1.5f</ID>
+    <ID>MagicNumber:SupplierPaymentReports.kt$SupplierPaymentReports$1.6f</ID>
     <ID>MagicNumber:SupplierReports.kt$SupplierReports$0.8f</ID>
-    <ID>MagicNumber:SupplierReports.kt$SupplierReports$0.9f</ID>
     <ID>MagicNumber:SupplierReports.kt$SupplierReports$1.1f</ID>
     <ID>MagicNumber:SupplierReports.kt$SupplierReports$1.2f</ID>
     <ID>MagicNumber:SupplierReports.kt$SupplierReports$1.4f</ID>
     <ID>MagicNumber:SupplierReports.kt$SupplierReports$1.5f</ID>
     <ID>MagicNumber:SupplierReports.kt$SupplierReports$1.6f</ID>
-    <ID>MagicNumber:SupplierReports.kt$SupplierReports$1.7f</ID>
+    <ID>MagicNumber:SupplierStatementReports.kt$SupplierStatementReports$1.1f</ID>
+    <ID>MagicNumber:SupplierStatementReports.kt$SupplierStatementReports$1.2f</ID>
+    <ID>MagicNumber:SupplierStatementReports.kt$SupplierStatementReports$1.5f</ID>
+    <ID>MagicNumber:SupplierStatementReports.kt$SupplierStatementReports$1.7f</ID>
     <ID>MagicNumber:SwitchCashierDialog.kt$4</ID>
     <ID>MagicNumber:SyncCoordinator.kt$SyncCoordinator$3</ID>
     <ID>MagicNumber:SyncManager.kt$SyncManager$3</ID>
@@ -1444,89 +1460,91 @@
     <ID>MaxLineLength:AddEditProductDialog.kt$options = listOf(CategoryNames.NONE_LABEL) + existingCategories.filter { it != CategoryNames.ALL &amp;&amp; it != CategoryNames.NONE_LABEL }</ID>
     <ID>MaxLineLength:AddEditProductDialog.kt$trailingIcon = { if (productView == null) ExposedDropdownMenuDefaults.TrailingIcon(expanded = trackingModeExpanded) }</ID>
     <ID>MaxLineLength:AppDatabase.kt$AppDatabase.Companion$val pkCondition = if (table == "variant_attribute_values") "variantId = NEW.variantId AND valueId = NEW.valueId" else "id = NEW.id"</ID>
-    <ID>MaxLineLength:AppIcons.kt$"M10.35 14.01C7.62 13.91 2 15.27 2 18v2h9.54c-2.47-2.76-1.23-5.89-1.19-5.99zm9.08 4.01c.36-.59.57-1.28.57-2.02 0-2.21-1.79-4-4-4s-4 1.79-4 4 1.79 4 4 4c.74 0 1.43-.22 2.02-.57L20.59 22 22 20.59l-2.57-2.57zM16 18c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2z"</ID>
-    <ID>MaxLineLength:AppIcons.kt$"M11 17h2v-1h1c.55 0 1-.45 1-1v-3c0-.55-.45-1-1-1h-3v-1h4V8h-2V7h-2v1h-1c-.55 0-1 .45-1 1v3c0 .55.45 1 1 1h3v1H9v2h2v1zm9-13H4c-1.11 0-1.99.89-1.99 2L2 18c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V6c0-1.11-.89-2-2-2zm0 14H4V6h16v12z"</ID>
-    <ID>MaxLineLength:AppIcons.kt$"M11 18h2v-2h-2v2zm1-16C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm0-14c-2.21 0-4 1.79-4 4h2c0-1.1.9-2 2-2s2 .9 2 2c0 2-3 1.75-3 5h2c0-2.25 3-2.5 3-5 0-2.21-1.79-4-4-4z"</ID>
-    <ID>MaxLineLength:AppIcons.kt$"M11 9H9V2H7v7H5V2H3v7c0 2.12 1.66 3.84 3.75 3.97V22h2.5v-9.03C11.34 12.84 13 11.12 13 9V2h-2v7zm5-3v8h2.5v8H21V2c-2.76 0-5 2.24-5 4z"</ID>
-    <ID>MaxLineLength:AppIcons.kt$"M11 9h2V6h3V4h-3V1h-2v3H8v2h3v3zm-4 9c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zm10 0c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2zm-9.83-3.25.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.86-7.01L19.42 4h-.01l-1.1 2-2.76 5H8.53l-.13-.27L6.16 6l-.95-2-.94-2H1v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.13 0-.25-.11-.25-.25z"</ID>
-    <ID>MaxLineLength:AppIcons.kt$"M11.38 17.41c.78.78 2.05.78 2.83 0l6.21-6.21c.78-.78.78-2.05 0-2.83L12.63.58A2.04 2.04 0 0 0 11.21 0H5C3.9 0 3 .9 3 2v6.21c0 .53.21 1.04.59 1.41l7.79 7.79zM7.25 3a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5z"</ID>
-    <ID>MaxLineLength:AppIcons.kt$"M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8z"</ID>
-    <ID>MaxLineLength:AppIcons.kt$"M12 1 3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"</ID>
-    <ID>MaxLineLength:AppIcons.kt$"M12 22c1.1 0 2-.9 2-2h-4a2 2 0 0 0 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"</ID>
-    <ID>MaxLineLength:AppIcons.kt$"M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm.88 15.76V19h-1.75v-1.29c-.74-.18-2.39-.77-3.02-2.96l1.65-.67c.06.22.58 2.09 2.4 2.09.93 0 1.98-.48 1.98-1.61 0-.96-.7-1.46-2.28-2.03-1.1-.39-3.35-1.03-3.35-3.31 0-.1.01-2.4 2.62-2.96V5h1.75v1.24c1.84.32 2.51 1.79 2.66 2.23l-1.58.67c-.11-.35-.59-1.34-1.9-1.34-.7 0-1.81.37-1.81 1.39 0 .95.86 1.31 2.64 1.9 2.4.83 3.01 2.05 3.01 3.45 0 2.63-2.5 3.13-3.02 3.22z"</ID>
-    <ID>MaxLineLength:AppIcons.kt$"M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"</ID>
-    <ID>MaxLineLength:AppIcons.kt$"M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"</ID>
-    <ID>MaxLineLength:AppIcons.kt$"M12 4V1L8 5l4 4V6c3.31 0 6 2.69 6 6 0 1.01-.25 1.97-.7 2.8l1.46 1.46A7.93 7.93 0 0 0 20 12c0-4.42-3.58-8-8-8zm0 14c-3.31 0-6-2.69-6-6 0-1.01.25-1.97.7-2.8L5.24 7.74A7.93 7.93 0 0 0 4 12c0 4.42 3.58 8 8 8v3l4-4-4-4v3z"</ID>
-    <ID>MaxLineLength:AppIcons.kt$"M12 5V2L8 6l4 4V7c3.31 0 6 2.69 6 6 0 2.97-2.17 5.43-5 5.91v2.02c3.95-.49 7-3.85 7-7.93 0-4.42-3.58-8-8-8zm-6 8c0-1.65.67-3.15 1.76-4.24L6.34 7.34A8.014 8.014 0 0 0 4 13c0 4.08 3.05 7.44 7 7.93v-2.02c-2.83-.48-5-2.94-5-5.91z"</ID>
-    <ID>MaxLineLength:AppIcons.kt$"M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zM2 13h2c.55 0 1-.45 1-1s-.45-1-1-1H2c-.55 0-1 .45-1 1s.45 1 1 1zm18 0h2c.55 0 1-.45 1-1s-.45-1-1-1h-2c-.55 0-1 .45-1 1s.45 1 1 1zM11 2v2c0 .55.45 1 1 1s1-.45 1-1V2c0-.55-.45-1-1-1s-1 .45-1 1zm0 18v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1s-1 .45-1 1zM5.99 4.58a.996.996 0 0 0-1.41 0 .996.996 0 0 0 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41L5.99 4.58zm12.37 12.37a.996.996 0 0 0-1.41 0 .996.996 0 0 0 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0a.996.996 0 0 0 0-1.41l-1.06-1.06zm1.06-10.96a.996.996 0 0 0 0-1.41.996.996 0 0 0-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06zM7.05 18.36a.996.996 0 0 0 0-1.41.996.996 0 0 0-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06z"</ID>
-    <ID>MaxLineLength:AppIcons.kt$"M12 7c2.76 0 5 2.24 5 5 0 .65-.13 1.26-.36 1.83l2.92 2.92c1.51-1.26 2.7-2.89 3.43-4.75-1.73-4.39-6-7.5-11-7.5-1.4 0-2.74.25-3.98.7l2.16 2.16C10.74 7.13 11.35 7 12 7zM2 4.27l2.28 2.28.46.46A11.804 11.804 0 0 0 1 12c1.73 4.39 6 7.5 11 7.5 1.55 0 3.03-.3 4.38-.84l.42.42L19.73 22 21 20.73 3.27 3 2 4.27zM7.53 9.8l1.55 1.55c-.05.21-.08.43-.08.65 0 1.66 1.34 3 3 3 .22 0 .44-.03.65-.08l1.55 1.55c-.67.33-1.41.53-2.2.53-2.76 0-5-2.24-5-5 0-.79.2-1.53.53-2.2zm4.31-.78 3.15 3.15.02-.16c0-1.66-1.34-3-3-3l-.17.01z"</ID>
-    <ID>MaxLineLength:AppIcons.kt$"M12.5 8c-2.65 0-5.05.99-6.9 2.6L2 7v9h9l-3.62-3.62c1.39-1.16 3.16-1.88 5.12-1.88 3.54 0 6.55 2.31 7.6 5.5l2.37-.78C21.08 11.03 17.15 8 12.5 8z"</ID>
-    <ID>MaxLineLength:AppIcons.kt$"M12.65 10A5.99 5.99 0 0 0 7 6c-3.31 0-6 2.69-6 6s2.69 6 6 6a5.99 5.99 0 0 0 5.65-4H17v4h4v-4h2v-4H12.65zM7 14c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2z"</ID>
-    <ID>MaxLineLength:AppIcons.kt$"M13 3a9 9 0 0 0-9 9H1l3.89 3.89.07.14L9 12H6c0-3.87 3.13-7 7-7s7 3.13 7 7-3.13 7-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42A8.954 8.954 0 0 0 13 21a9 9 0 0 0 0-18zm-1 5v5l4.28 2.54.72-1.21-3.5-2.08V8H12z"</ID>
-    <ID>MaxLineLength:AppIcons.kt$"M14 12c0-1.1-.9-2-2-2s-2 .9-2 2 .9 2 2 2 2-.9 2-2zm-2-9a9 9 0 0 0-9 9H0l4 4 4-4H5c0-3.87 3.13-7 7-7s7 3.13 7 7a6.995 6.995 0 0 1-11.06 5.7l-1.42 1.44A9 9 0 1 0 12 3z"</ID>
-    <ID>MaxLineLength:AppIcons.kt$"M15 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm-9-2V7H4v3H1v2h3v3h2v-3h3v-2H6zm9 4c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"</ID>
-    <ID>MaxLineLength:AppIcons.kt$"M15 7v4h1v2h-3V5h2l-3-4-3 4h2v8H8v-2.07c.7-.37 1.2-1.08 1.2-1.93 0-1.21-.99-2.2-2.2-2.2-1.21 0-2.2.99-2.2 2.2 0 .85.5 1.56 1.2 1.93V13c0 1.11.89 2 2 2h3v3.05c-.71.37-1.2 1.1-1.2 1.95a2.2 2.2 0 0 0 4.4 0c0-.85-.49-1.58-1.2-1.95V15h3c1.11 0 2-.89 2-2v-2h1V7h-4z"</ID>
-    <ID>MaxLineLength:AppIcons.kt$"M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"</ID>
-    <ID>MaxLineLength:AppIcons.kt$"M15.9 5c-.17 0-.32.09-.41.23l-.07.15-5.18 11.65c-.16.29-.26.61-.26.96 0 1.11.9 2.01 2.01 2.01.96 0 1.77-.68 1.96-1.59l.01-.03L16.4 5.5c0-.28-.22-.5-.5-.5zM1 9l2 2c2.88-2.88 6.79-4.08 10.53-3.62l1.19-2.68C9.89 3.84 4.74 5.27 1 9zm20 2 2-2a15.367 15.367 0 0 0-5.59-3.57l-.53 2.82c1.5.62 2.9 1.53 4.12 2.75zm-4 4 2-2c-.8-.8-1.7-1.42-2.66-1.89l-.55 2.92c.42.27.83.59 1.21.97zM5 13l2 2a7.1 7.1 0 0 1 4.03-2l1.28-2.88c-2.63-.08-5.3.87-7.31 2.88z"</ID>
-    <ID>MaxLineLength:AppIcons.kt$"M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"</ID>
-    <ID>MaxLineLength:AppIcons.kt$"M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"</ID>
-    <ID>MaxLineLength:AppIcons.kt$"M17 11c.34 0 .67.04 1 .09V6.27L10.5 3 3 6.27v4.91c0 4.54 3.2 8.79 7.5 9.82.55-.13 1.08-.32 1.6-.55-.69-.98-1.1-2.17-1.1-3.45 0-3.31 2.69-6 6-6z"</ID>
-    <ID>MaxLineLength:AppIcons.kt$"M17 13c-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4-1.79-4-4-4zm0 1.38c.62 0 1.12.51 1.12 1.12s-.51 1.12-1.12 1.12-1.12-.51-1.12-1.12.5-1.12 1.12-1.12zm0 5.37c-.93 0-1.74-.46-2.24-1.17.05-.72 1.51-1.08 2.24-1.08s2.19.36 2.24 1.08c-.5.71-1.31 1.17-2.24 1.17z"</ID>
-    <ID>MaxLineLength:AppIcons.kt$"M17 2H7c-1.1 0-2 .9-2 2v2c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 4H7V4h10v2zm3 16H4c-1.1 0-2-.9-2-2v-1h20v1c0 1.1-.9 2-2 2zm-1.47-11.81A2.008 2.008 0 0 0 16.7 9H7.3c-.79 0-1.51.47-1.83 1.19L2 18h20l-3.47-7.81zM9.5 16h-1c-.28 0-.5-.22-.5-.5s.22-.5.5-.5h1c.28 0 .5.22.5.5s-.22.5-.5.5zm0-2h-1c-.28 0-.5-.22-.5-.5s.22-.5.5-.5h1c.28 0 .5.22.5.5s-.22.5-.5.5zm0-2h-1c-.28 0-.5-.22-.5-.5s.22-.5.5-.5h1c.28 0 .5.22.5.5s-.22.5-.5.5zm3 4h-1c-.28 0-.5-.22-.5-.5s.22-.5.5-.5h1c.28 0 .5.22.5.5s-.22.5-.5.5zm0-2h-1c-.28 0-.5-.22-.5-.5s.22-.5.5-.5h1c.28 0 .5.22.5.5s-.22.5-.5.5zm0-2h-1c-.28 0-.5-.22-.5-.5s.22-.5.5-.5h1c.28 0 .5.22.5.5s-.22.5-.5.5zm3 4h-1c-.28 0-.5-.22-.5-.5s.22-.5.5-.5h1c.28 0 .5.22.5.5s-.22.5-.5.5zm0-2h-1c-.28 0-.5-.22-.5-.5s.22-.5.5-.5h1c.28 0 .5.22.5.5s-.22.5-.5.5zm0-2h-1c-.28 0-.5-.22-.5-.5s.22-.5.5-.5h1c.28 0 .5.22.5.5s-.22.5-.5.5z"</ID>
-    <ID>MaxLineLength:AppIcons.kt$"M17 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14c1.1 0 2-.9 2-2V7l-4-4zm-5 16c-1.66 0-3-1.34-3-3s1.34-3 3-3 3 1.34 3 3-1.34 3-3 3zm3-10H5V5h10v4z"</ID>
-    <ID>MaxLineLength:AppIcons.kt$"M17.41 6.59 15 5.5l2.41-1.09L18.5 2l1.09 2.41L22 5.5l-2.41 1.09L18.5 9l-1.09-2.41zm3.87 6.13L20.5 11l-.78 1.72-1.72.78 1.72.78.78 1.72.78-1.72L23 13.5l-1.72-.78zm-5.04 1.65 1.94 1.47-2.5 4.33-2.24-.94c-.2.13-.42.26-.64.37l-.3 2.4h-5l-.3-2.41c-.22-.11-.43-.23-.64-.37l-2.24.94-2.5-4.33 1.94-1.47c-.01-.11-.01-.24-.01-.36s0-.25.01-.37l-1.94-1.47 2.5-4.33 2.24.94c.2-.13.42-.26.64-.37L7.5 6h5l.3 2.41c.22.11.43.23.64.37l2.24-.94 2.5 4.33-1.94 1.47c.01.12.01.24.01.37s0 .24-.01.36zM13 14c0-1.66-1.34-3-3-3s-3 1.34-3 3 1.34 3 3 3 3-1.34 3-3z"</ID>
-    <ID>MaxLineLength:AppIcons.kt$"M17.5 10.5c.88 0 1.73.09 2.5.26V9.24c-.79-.15-1.64-.24-2.5-.24-1.7 0-3.24.29-4.5.83v1.66c1.13-.64 2.7-.99 4.5-.99zM13 12.49v1.66c1.13-.64 2.7-.99 4.5-.99.88 0 1.73.09 2.5.26V11.9c-.79-.15-1.64-.24-2.5-.24-1.7 0-3.24.3-4.5.83zm4.5 1.84c-1.7 0-3.24.29-4.5.83v1.66c1.13-.64 2.7-.99 4.5-.99.88 0 1.73.09 2.5.26v-1.52c-.79-.16-1.64-.24-2.5-.24z"</ID>
-    <ID>MaxLineLength:AppIcons.kt$"M17.65 6.35A7.958 7.958 0 0 0 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08A5.99 5.99 0 0 1 12 18c-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"</ID>
-    <ID>MaxLineLength:AppIcons.kt$"M17.71 7.71 12 2h-1v7.59L6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 11 14.41V22h1l5.71-5.71-4.3-4.29 4.3-4.29zM13 5.83l1.88 1.88L13 9.59V5.83zm1.88 10.46L13 18.17v-3.76l1.88 1.88z"</ID>
-    <ID>MaxLineLength:AppIcons.kt$"M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"</ID>
-    <ID>MaxLineLength:AppIcons.kt$"M18 17H6v-2h12v2zm0-4H6v-2h12v2zm0-4H6V7h12v2zM3 22l1.5-1.5L6 22l1.5-1.5L9 22l1.5-1.5L12 22l1.5-1.5L15 22l1.5-1.5L18 22l1.5-1.5L21 22V2l-1.5 1.5L18 2l-1.5 1.5L15 2l-1.5 1.5L12 2l-1.5 1.5L9 2 7.5 3.5 6 2 4.5 3.5 3 2v20z"</ID>
-    <ID>MaxLineLength:AppIcons.kt$"M18 6h-2c0-2.21-1.79-4-4-4S8 3.79 8 6H6c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-8 4c0 .55-.45 1-1 1s-1-.45-1-1V8h2v2zm2-6c1.1 0 2 .9 2 2h-4c0-1.1.9-2 2-2zm4 6c0 .55-.45 1-1 1s-1-.45-1-1V8h2v2z"</ID>
-    <ID>MaxLineLength:AppIcons.kt$"M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"</ID>
-    <ID>MaxLineLength:AppIcons.kt$"M19 14V6c0-1.1-.9-2-2-2H3c-1.1 0-2 .9-2 2v8c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zm-9-1c-1.66 0-3-1.34-3-3s1.34-3 3-3 3 1.34 3 3-1.34 3-3 3zm13-6v11c0 1.1-.9 2-2 2H4v-2h17V7h2z"</ID>
-    <ID>MaxLineLength:AppIcons.kt$"M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14c1.1 0 2-.9 2-2V5a2 2 0 0 0-2-2zm0 16H5V7h14v12zm-5.5-6c0 .83-.67 1.5-1.5 1.5s-1.5-.67-1.5-1.5.67-1.5 1.5-1.5 1.5.67 1.5 1.5zM12 9c-2.73 0-5.06 1.66-6 4 .94 2.34 3.27 4 6 4s5.06-1.66 6-4c-.94-2.34-3.27-4-6-4zm0 6.5a2.5 2.5 0 0 1 0-5 2.5 2.5 0 0 1 0 5z"</ID>
-    <ID>MaxLineLength:AppIcons.kt$"M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z"</ID>
-    <ID>MaxLineLength:AppIcons.kt$"M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5.97 4.06L14.09 6l1.41 1.41L16.91 6l1.06 1.06-1.41 1.41 1.41 1.41-1.06 1.06-1.41-1.4-1.41 1.41-1.06-1.06 1.41-1.41-1.41-1.42zm-6.78.66h5v1.5h-5v-1.5zM11.5 16h-2v2H8v-2H6v-1.5h2v-2h1.5v2h2V16zm6.5 1.25h-5v-1.5h5v1.5zm0-2.5h-5v-1.5h5v1.5z"</ID>
-    <ID>MaxLineLength:AppIcons.kt$"M19 3h-4.18C14.4 1.84 13.3 1 12 1c-1.3 0-2.4.84-2.82 2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 0c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zm4 12h-4v3l-5-5 5-5v3h4v4z"</ID>
-    <ID>MaxLineLength:AppIcons.kt$"M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20a2 2 0 0 0 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zM9 14H7v-2h2v2zm4 0h-2v-2h2v2zm4 0h-2v-2h2v2zm-8 4H7v-2h2v2zm4 0h-2v-2h2v2zm4 0h-2v-2h2v2z"</ID>
-    <ID>MaxLineLength:AppIcons.kt$"M19 7v2.99s-1.99.01-2 0V7h-3s.01-1.99 0-2h3V2h2v3h3v2h-3zm-3 4V8h-3V5H5c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2v-8h-3zM5 19l3-4 2 3 3-4 4 5H5z"</ID>
-    <ID>MaxLineLength:AppIcons.kt$"M19 8H5c-1.66 0-3 1.34-3 3v6h4v4h12v-4h4v-6c0-1.66-1.34-3-3-3zm-3 11H8v-5h8v5zm3-7c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1zm-1-9H6v4h12V3z"</ID>
-    <ID>MaxLineLength:AppIcons.kt$"M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.488.488 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"</ID>
-    <ID>MaxLineLength:AppIcons.kt$"M19.35 10.04A7.49 7.49 0 0 0 12 4C9.11 4 6.6 5.64 5.35 8.04A5.994 5.994 0 0 0 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM14 13v4h-4v-4H7l5-5 5 5h-3z"</ID>
-    <ID>MaxLineLength:AppIcons.kt$"M19.35 10.04A7.49 7.49 0 0 0 12 4C9.11 4 6.6 5.64 5.35 8.04A5.994 5.994 0 0 0 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM17 13l-5 5-5-5h3V9h4v4h3z"</ID>
-    <ID>MaxLineLength:AppIcons.kt$"M19.5 3.5 18 2l-1.5 1.5L15 2l-1.5 1.5L12 2l-1.5 1.5L9 2 7.5 3.5 6 2v14H3v3c0 1.66 1.34 3 3 3h12c1.66 0 3-1.34 3-3V2l-1.5 1.5zM19 19c0 .55-.45 1-1 1s-1-.45-1-1v-3H8V5h11v14z"</ID>
-    <ID>MaxLineLength:AppIcons.kt$"M20 15.5c-1.25 0-2.45-.2-3.57-.57-.35-.11-.74-.03-1.02.24l-2.2 2.2c-2.83-1.44-5.15-3.75-6.59-6.59l2.2-2.21c.28-.26.36-.65.25-1C8.7 6.45 8.5 5.25 8.5 4c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1 0 9.39 7.61 17 17 17 .55 0 1-.45 1-1v-3.5c0-.55-.45-1-1-1zM19 12h2c0-4.97-4.03-9-9-9v2c3.87 0 7 3.13 7 7zm-4 0h2c0-2.76-2.24-5-5-5v2c1.66 0 3 1.34 3 3z"</ID>
-    <ID>MaxLineLength:AppIcons.kt$"M20 2H4c-1 0-2 .9-2 2v3.01c0 .72.43 1.34 1 1.69V20c0 1.1 1.1 2 2 2h14c.9 0 2-.9 2-2V8.7c.57-.35 1-.97 1-1.69V4c0-1.1-1-2-2-2zm-5 12H9v-2h6v2zm5-7H4V4h16v3z"</ID>
-    <ID>MaxLineLength:AppIcons.kt$"M20 2H4c-1 0-2 .9-2 2v3.01c0 .72.43 1.34 1 1.69V20c0 1.1 1.1 2 2 2h14c.9 0 2-.9 2-2V8.7c.57-.35 1-.97 1-1.69V4c0-1.1-1-2-2-2zm-5 12H9v-2h6v2zm5-7H4V4l16-.02V7z"</ID>
-    <ID>MaxLineLength:AppIcons.kt$"M20 4H4c-1.11 0-1.99.89-1.99 2L2 18c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V6c0-1.11-.89-2-2-2zm0 14H4v-6h16v6zm0-10H4V6h16v2z"</ID>
-    <ID>MaxLineLength:AppIcons.kt$"M20 5H4c-1.1 0-1.99.9-1.99 2L2 17c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm-9 3h2v2h-2V8zm0 3h2v2h-2v-2zM8 8h2v2H8V8zm0 3h2v2H8v-2zm-1 2H5v-2h2v2zm0-3H5V8h2v2zm9 7H8v-2h8v2zm0-4h-2v-2h2v2zm0-3h-2V8h2v2zm3 3h-2v-2h2v2zm0-3h-2V8h2v2z"</ID>
-    <ID>MaxLineLength:AppIcons.kt$"M20 8h-3V4H3c-1.1 0-2 .9-2 2v11h2c0 1.66 1.34 3 3 3s3-1.34 3-3h6c0 1.66 1.34 3 3 3s3-1.34 3-3h2v-5l-3-4zM6 18.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm13.5-9 1.96 2.5H17V9.5h2.5zm-1.5 9c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"</ID>
-    <ID>MaxLineLength:AppIcons.kt$"M20.5 11H19V7c0-1.1-.9-2-2-2h-4V3.5a2.5 2.5 0 0 0-5 0V5H4c-1.1 0-1.99.9-1.99 2v3.8H3.5c1.49 0 2.7 1.21 2.7 2.7s-1.21 2.7-2.7 2.7H2V20c0 1.1.9 2 2 2h3.8v-1.5c0-1.49 1.21-2.7 2.7-2.7 1.49 0 2.7 1.21 2.7 2.7V22H17c1.1 0 2-.9 2-2v-4h1.5a2.5 2.5 0 0 0 0-5z"</ID>
-    <ID>MaxLineLength:AppIcons.kt$"M21 10h-8.35A5.99 5.99 0 0 0 7 6c-3.31 0-6 2.69-6 6s2.69 6 6 6a5.99 5.99 0 0 0 5.65-4H13l2 2 2-2 2 2 4-4.04L21 10zM7 15c-1.65 0-3-1.35-3-3s1.35-3 3-3 3 1.35 3 3-1.35 3-3 3z"</ID>
-    <ID>MaxLineLength:AppIcons.kt$"M21 18v1c0 1.1-.9 2-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14c1.1 0 2 .9 2 2v1h-9a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h9zm-9-2h10V8H12v8zm4-2.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"</ID>
-    <ID>MaxLineLength:AppIcons.kt$"M21 5c-1.11-.35-2.33-.5-3.5-.5-1.95 0-4.05.4-5.5 1.5-1.45-1.1-3.55-1.5-5.5-1.5S2.45 4.9 1 6v14.65c0 .25.25.5.5.5.1 0 .15-.05.25-.05C3.1 20.45 5.05 20 6.5 20c1.95 0 4.05.4 5.5 1.5 1.35-.85 3.8-1.5 5.5-1.5 1.65 0 3.35.3 4.75 1.05.1.05.15.05.25.05.25 0 .5-.25.5-.5V6c-.6-.45-1.25-.75-2-1zm0 13.5c-1.1-.35-2.3-.5-3.5-.5-1.7 0-4.15.65-5.5 1.5V8c1.35-.85 3.8-1.5 5.5-1.5 1.2 0 2.4.15 3.5.5v11.5z"</ID>
-    <ID>MaxLineLength:AppIcons.kt$"M21 6H3c-1.1 0-2 .9-2 2v8c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm0 10H3V8h2v4h2V8h2v4h2V8h2v4h2V8h2v4h2V8h2v8z"</ID>
-    <ID>MaxLineLength:AppIcons.kt$"M22.73 22.73 2.77 2.77 2 2l-.73-.73L0 2.54l4.39 4.39 2.21 4.66-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h7.46l1.38 1.38A1.997 1.997 0 0 0 17 22c.67 0 1.26-.33 1.62-.84L21.46 24l1.27-1.27zM7.42 15c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h2.36l2 2H7.42zm8.13-2c.75 0 1.41-.41 1.75-1.03l3.58-6.49A1.003 1.003 0 0 0 20 4H6.54l9.01 9zM7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2z"</ID>
-    <ID>MaxLineLength:AppIcons.kt$"M3 11h8V3H3v8zm2-6h4v4H5V5zM3 21h8v-8H3v8zm2-6h4v4H5v-4zm8-12v8h8V3h-8zm6 6h-4V5h4v4zm0 10h2v2h-2zm-6-6h2v2h-2zm2 2h2v2h-2zm-2 2h2v2h-2zm2 2h2v2h-2zm2-2h2v2h-2zm0-4h2v2h-2zm2 2h2v2h-2z"</ID>
-    <ID>MaxLineLength:AppIcons.kt$"M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a.996.996 0 0 0 0-1.41l-2.34-2.34a.996.996 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"</ID>
-    <ID>MaxLineLength:AppIcons.kt$"M3 17v2h6v-2H3zM3 5v2h10V5H3zm10 16v-2h8v-2h-8v-2h-2v6h2zM7 9v2H3v2h4v2h2V9H7zm14 4v-2H11v2h10zm-6-4h2V7h4V5h-4V3h-2v6z"</ID>
-    <ID>MaxLineLength:AppIcons.kt$"M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 7.97v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"</ID>
-    <ID>MaxLineLength:AppIcons.kt$"M4.25 5.61C6.27 8.2 10 13 10 13v6c0 .55.45 1 1 1h2c.55 0 1-.45 1-1v-6s3.72-4.8 5.74-7.39A.998.998 0 0 0 18.95 4H5.04c-.83 0-1.3.95-.79 1.61z"</ID>
-    <ID>MaxLineLength:AppIcons.kt$"M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zm2.46-7.12 1.41-1.41L12 12.59l2.12-2.12 1.41 1.41L13.41 14l2.12 2.12-1.41 1.41L12 15.41l-2.12 2.12-1.41-1.41L10.59 14l-2.13-2.12zM15.5 4l-1-1h-5l-1 1H5v2h14V4z"</ID>
-    <ID>MaxLineLength:AppIcons.kt$"M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"</ID>
-    <ID>MaxLineLength:AppIcons.kt$"M7 11v2h10v-2H7zm5-9C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"</ID>
-    <ID>MaxLineLength:AppIcons.kt$"M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49A1.003 1.003 0 0 0 20 4H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"</ID>
-    <ID>MaxLineLength:AppIcons.kt$"M7.58 4.08 6.15 2.65C3.75 4.48 2.17 7.3 2.03 10.5h2a8.445 8.445 0 0 1 3.55-6.42zm12.39 6.42h2c-.15-3.2-1.73-6.02-4.12-7.85l-1.42 1.43a8.495 8.495 0 0 1 3.54 6.42zM18 11c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2v-5zm-6 11c.14 0 .27-.01.4-.04.65-.14 1.18-.58 1.44-1.18.1-.24.15-.5.15-.78h-4c.01 1.1.9 2 2.01 2z"</ID>
-    <ID>MaxLineLength:AppIcons.kt$"M8 10V8H5.09C6.47 5.61 9.05 4 12 4c3.72 0 6.85 2.56 7.74 6h2.06c-.93-4.56-4.96-8-9.8-8-3.27 0-6.18 1.58-8 4.01V4H2v6h6zm8 4v2h2.91c-1.38 2.39-3.96 4-6.91 4-3.72 0-6.85-2.56-7.74-6H2.2c.93 4.56 4.96 8 9.8 8 3.27 0 6.18-1.58 8-4.01V20h2v-6h-6z"</ID>
-    <ID>MaxLineLength:AppIcons.kt$"M9 11H7v2h2v-2zm4 0h-2v2h2v-2zm4 0h-2v2h2v-2zm2-7h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20a2 2 0 0 0 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V9h14v11z"</ID>
-    <ID>MaxLineLength:AppIcons.kt$"M9 2 7.17 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2h-3.17L15 2H9zm3 15c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5z"</ID>
-    <ID>MaxLineLength:AppIcons.kt$"M9.5 6.5v3h-3v-3h3M11 5H5v6h6V5zm-1.5 9.5v3h-3v-3h3M11 13H5v6h6v-6zm6.5-6.5v3h-3v-3h3M19 5h-6v6h6V5zm-6 8h1.5v1.5H13V13zm1.5 1.5H16V16h-1.5v-1.5zM16 13h1.5v1.5H16V13zm-3 3h1.5v1.5H13V16zm1.5 1.5H16V19h-1.5v-1.5zM16 16h1.5v1.5H16V16zm1.5-1.5H19V16h-1.5v-1.5zm0 3H19V19h-1.5v-1.5zM22 7h-2V4h-3V2h5v5zm0 15v-5h-2v3h-3v2h5zM2 22h5v-2H4v-3H2v5zM2 2v5h2V4h3V2H2z"</ID>
-    <ID>MaxLineLength:AppIcons.kt$"m1 9 2 2c4.97-4.97 13.03-4.97 18 0l2-2C16.93 2.93 7.08 2.93 1 9zm8 8 3 3 3-3a4.237 4.237 0 0 0-6 0zm-4-4 2 2a7.074 7.074 0 0 1 10 0l2-2C15.14 9.14 8.87 9.14 5 13z"</ID>
-    <ID>MaxLineLength:AppIcons.kt$"m14.5 14.2 2.9 1.7-.8 1.3L13 15v-5h1.5v4.2zM22 14c0 4.41-3.59 8-8 8-2.02 0-3.86-.76-5.27-2H4c-1.15 0-2-.85-2-2V9c0-1.12.89-1.96 2-2v-.5C4 4.01 6.01 2 8.5 2c2.34 0 4.24 1.79 4.46 4.08.34-.05.69-.08 1.04-.08 4.41 0 8 3.59 8 8zM6 7h5v-.74A2.509 2.509 0 0 0 8.5 4 2.5 2.5 0 0 0 6 6.5V7zm14 7c0-3.31-2.69-6-6-6s-6 2.69-6 6 2.69 6 6 6 6-2.69 6-6z"</ID>
-    <ID>MaxLineLength:AppIcons.kt$"m17.58 6.25 1.77 1.77L14.37 13H12.6v-1.77l4.98-4.98zm3.27-.44-1.06-1.06c-.2-.2-.51-.2-.71 0l-.85.85L20 7.37l.85-.85c.2-.2.2-.52 0-.71zM18 12.2V17h2v2H4v-2h2v-7c0-2.79 1.91-5.14 4.5-5.8v-.7c0-.83.67-1.5 1.5-1.5s1.5.67 1.5 1.5v.7c.82.21 1.57.59 2.21 1.09L10.6 10.4V15h4.6l2.8-2.8zM10 20h4c0 1.1-.9 2-2 2s-2-.9-2-2z"</ID>
-    <ID>MaxLineLength:AppIcons.kt$"m21.9 8.89-1.05-4.37c-.22-.9-1-1.52-1.91-1.52H5.05c-.9 0-1.69.63-1.9 1.52L2.1 8.89c-.24 1.02-.02 2.06.62 2.88.08.11.19.19.28.29V19c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2v-6.94c.09-.09.2-.18.28-.28.64-.82.87-1.87.62-2.89zm-2.99-3.9 1.05 4.37c.1.42.01.84-.25 1.17-.14.18-.44.47-.94.47-.61 0-1.14-.49-1.21-1.14L16.98 5l1.93-.01zM13 5h1.96l.54 4.52c.05.39-.07.78-.33 1.07-.22.26-.54.41-.95.41-.67 0-1.22-.59-1.22-1.31V5zM8.49 9.52 9.04 5H11v4.69c0 .72-.55 1.31-1.29 1.31-.34 0-.65-.15-.89-.41a1.42 1.42 0 0 1-.33-1.07zm-4.45-.16L5.05 5h1.97l-.58 4.86c-.08.65-.6 1.14-1.21 1.14-.49 0-.8-.29-.93-.47-.27-.32-.36-.75-.26-1.17zM5 19v-6.03c.08.01.15.03.23.03.87 0 1.66-.36 2.24-.95.6.6 1.4.95 2.31.95.87 0 1.65-.36 2.23-.93.59.57 1.39.93 2.29.93.84 0 1.64-.35 2.24-.95.58.59 1.37.95 2.24.95.08 0 .15-.02.23-.03V19H5z"</ID>
-    <ID>MaxLineLength:AppIcons.kt$"m22.7 19-9.1-9.1c.9-2.3.4-5-1.5-6.9-2-2-5-2.4-7.4-1.3L9 6 6 9 1.6 4.7C.4 7.1.9 10.1 2.9 12.1c1.9 1.9 4.6 2.4 6.9 1.5l9.1 9.1c.4.4 1 .4 1.4 0l2.3-2.3c.5-.4.5-1.1.1-1.4z"</ID>
-    <ID>MaxLineLength:AppIcons.kt$"m23 12-2.44-2.79.34-3.69-3.61-.82-1.89-3.2L12 2.96 8.6 1.5 6.71 4.69 3.1 5.5l.34 3.7L1 12l2.44 2.79-.34 3.7 3.61.82L8.6 22.5l3.4-1.47 3.4 1.46 1.89-3.19 3.61-.82-.34-3.69L23 12zm-12.91 4.72-3.8-3.81 1.48-1.48 2.32 2.33 5.85-5.87 1.48 1.48-7.33 7.35z"</ID>
-    <ID>MaxLineLength:AppIcons.kt$"m7 12-2-2-2 2 2 2 2-2zm10.71-4.29L12 2h-1v7.59L6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 11 14.41V22h1l5.71-5.71-4.3-4.29 4.3-4.29zM13 5.83l1.88 1.88L13 9.59V5.83zm1.88 10.46L13 18.17v-3.76l1.88 1.88zM19 10l-2 2 2 2 2-2-2-2z"</ID>
+    <ID>MaxLineLength:AppIconsPartB.kt$"M10.35 14.01C7.62 13.91 2 15.27 2 18v2h9.54c-2.47-2.76-1.23-5.89-1.19-5.99zm9.08 4.01c.36-.59.57-1.28.57-2.02 0-2.21-1.79-4-4-4s-4 1.79-4 4 1.79 4 4 4c.74 0 1.43-.22 2.02-.57L20.59 22 22 20.59l-2.57-2.57zM16 18c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2z"</ID>
+    <ID>MaxLineLength:AppIconsPartB.kt$"M11 17h2v-1h1c.55 0 1-.45 1-1v-3c0-.55-.45-1-1-1h-3v-1h4V8h-2V7h-2v1h-1c-.55 0-1 .45-1 1v3c0 .55.45 1 1 1h3v1H9v2h2v1zm9-13H4c-1.11 0-1.99.89-1.99 2L2 18c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V6c0-1.11-.89-2-2-2zm0 14H4V6h16v12z"</ID>
+    <ID>MaxLineLength:AppIconsPartA.kt$"M11 18h2v-2h-2v2zm1-16C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm0-14c-2.21 0-4 1.79-4 4h2c0-1.1.9-2 2-2s2 .9 2 2c0 2-3 1.75-3 5h2c0-2.25 3-2.5 3-5 0-2.21-1.79-4-4-4z"</ID>
+    <ID>MaxLineLength:AppIconsPartC.kt$"M11 9H9V2H7v7H5V2H3v7c0 2.12 1.66 3.84 3.75 3.97V22h2.5v-9.03C11.34 12.84 13 11.12 13 9V2h-2v7zm5-3v8h2.5v8H21V2c-2.76 0-5 2.24-5 4z"</ID>
+    <ID>MaxLineLength:AppIconsPartA.kt$"M11 9h2V6h3V4h-3V1h-2v3H8v2h3v3zm-4 9c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zm10 0c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2zm-9.83-3.25.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.86-7.01L19.42 4h-.01l-1.1 2-2.76 5H8.53l-.13-.27L6.16 6l-.95-2-.94-2H1v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.13 0-.25-.11-.25-.25z"</ID>
+    <ID>MaxLineLength:AppIconsPartB.kt$"M11.38 17.41c.78.78 2.05.78 2.83 0l6.21-6.21c.78-.78.78-2.05 0-2.83L12.63.58A2.04 2.04 0 0 0 11.21 0H5C3.9 0 3 .9 3 2v6.21c0 .53.21 1.04.59 1.41l7.79 7.79zM7.25 3a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5z"</ID>
+    <ID>MaxLineLength:AppIconsPartA.kt$"M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8z"</ID>
+    <ID>MaxLineLength:AppIconsPartC.kt$"M12 1 3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"</ID>
+    <ID>MaxLineLength:AppIconsPartB.kt$"M12 22c1.1 0 2-.9 2-2h-4a2 2 0 0 0 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"</ID>
+    <ID>MaxLineLength:AppIconsPartB.kt$"M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm.88 15.76V19h-1.75v-1.29c-.74-.18-2.39-.77-3.02-2.96l1.65-.67c.06.22.58 2.09 2.4 2.09.93 0 1.98-.48 1.98-1.61 0-.96-.7-1.46-2.28-2.03-1.1-.39-3.35-1.03-3.35-3.31 0-.1.01-2.4 2.62-2.96V5h1.75v1.24c1.84.32 2.51 1.79 2.66 2.23l-1.58.67c-.11-.35-.59-1.34-1.9-1.34-.7 0-1.81.37-1.81 1.39 0 .95.86 1.31 2.64 1.9 2.4.83 3.01 2.05 3.01 3.45 0 2.63-2.5 3.13-3.02 3.22z"</ID>
+    <ID>MaxLineLength:AppIconsPartA.kt$"M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"</ID>
+    <ID>MaxLineLength:AppIconsPartC.kt$"M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"</ID>
+    <ID>MaxLineLength:AppIconsPartC.kt$"M12 4V1L8 5l4 4V6c3.31 0 6 2.69 6 6 0 1.01-.25 1.97-.7 2.8l1.46 1.46A7.93 7.93 0 0 0 20 12c0-4.42-3.58-8-8-8zm0 14c-3.31 0-6-2.69-6-6 0-1.01.25-1.97.7-2.8L5.24 7.74A7.93 7.93 0 0 0 4 12c0 4.42 3.58 8 8 8v3l4-4-4-4v3z"</ID>
+    <ID>MaxLineLength:AppIconsPartC.kt$"M12 5V2L8 6l4 4V7c3.31 0 6 2.69 6 6 0 2.97-2.17 5.43-5 5.91v2.02c3.95-.49 7-3.85 7-7.93 0-4.42-3.58-8-8-8zm-6 8c0-1.65.67-3.15 1.76-4.24L6.34 7.34A8.014 8.014 0 0 0 4 13c0 4.08 3.05 7.44 7 7.93v-2.02c-2.83-.48-5-2.94-5-5.91z"</ID>
+    <ID>MaxLineLength:AppIconsPartB.kt$"M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zM2 13h2c.55 0 1-.45 1-1s-.45-1-1-1H2c-.55 0-1 .45-1 1s.45 1 1 1zm18 0h2c.55 0 1-.45 1-1s-.45-1-1-1h-2c-.55 0-1 .45-1 1s.45 1 1 1zM11 2v2c0 .55.45 1 1 1s1-.45 1-1V2c0-.55-.45-1-1-1s-1 .45-1 1zm0 18v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1s-1 .45-1 1zM5.99 4.58a.996.996 0 0 0-1.41 0 .996.996 0 0 0 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41L5.99 4.58zm12.37 12.37a.996.996 0 0 0-1.41 0 .996.996 0 0 0 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0a.996.996 0 0 0 0-1.41l-1.06-1.06zm1.06-10.96a.996.996 0 0 0 0-1.41.996.996 0 0 0-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06zM7.05 18.36a.996.996 0 0 0 0-1.41.996.996 0 0 0-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06z"</ID>
+    <ID>MaxLineLength:AppIconsPartC.kt$"M12 7c2.76 0 5 2.24 5 5 0 .65-.13 1.26-.36 1.83l2.92 2.92c1.51-1.26 2.7-2.89 3.43-4.75-1.73-4.39-6-7.5-11-7.5-1.4 0-2.74.25-3.98.7l2.16 2.16C10.74 7.13 11.35 7 12 7zM2 4.27l2.28 2.28.46.46A11.804 11.804 0 0 0 1 12c1.73 4.39 6 7.5 11 7.5 1.55 0 3.03-.3 4.38-.84l.42.42L19.73 22 21 20.73 3.27 3 2 4.27zM7.53 9.8l1.55 1.55c-.05.21-.08.43-.08.65 0 1.66 1.34 3 3 3 .22 0 .44-.03.65-.08l1.55 1.55c-.67.33-1.41.53-2.2.53-2.76 0-5-2.24-5-5 0-.79.2-1.53.53-2.2zm4.31-.78 3.15 3.15.02-.16c0-1.66-1.34-3-3-3l-.17.01z"</ID>
+    <ID>MaxLineLength:AppIconsPartA.kt$"M12.5 8c-2.65 0-5.05.99-6.9 2.6L2 7v9h9l-3.62-3.62c1.39-1.16 3.16-1.88 5.12-1.88 3.54 0 6.55 2.31 7.6 5.5l2.37-.78C21.08 11.03 17.15 8 12.5 8z"</ID>
+    <ID>MaxLineLength:AppIconsPartC.kt$"M12.65 10A5.99 5.99 0 0 0 7 6c-3.31 0-6 2.69-6 6s2.69 6 6 6a5.99 5.99 0 0 0 5.65-4H17v4h4v-4h2v-4H12.65zM7 14c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2z"</ID>
+    <ID>MaxLineLength:AppIconsPartB.kt$"M13 3a9 9 0 0 0-9 9H1l3.89 3.89.07.14L9 12H6c0-3.87 3.13-7 7-7s7 3.13 7 7-3.13 7-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42A8.954 8.954 0 0 0 13 21a9 9 0 0 0 0-18zm-1 5v5l4.28 2.54.72-1.21-3.5-2.08V8H12z"</ID>
+    <ID>MaxLineLength:AppIconsPartC.kt$"M14 12c0-1.1-.9-2-2-2s-2 .9-2 2 .9 2 2 2 2-.9 2-2zm-2-9a9 9 0 0 0-9 9H0l4 4 4-4H5c0-3.87 3.13-7 7-7s7 3.13 7 7a6.995 6.995 0 0 1-11.06 5.7l-1.42 1.44A9 9 0 1 0 12 3z"</ID>
+    <ID>MaxLineLength:AppIconsPartB.kt$"M15 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm-9-2V7H4v3H1v2h3v3h2v-3h3v-2H6zm9 4c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"</ID>
+    <ID>MaxLineLength:AppIconsPartC.kt$"M15 7v4h1v2h-3V5h2l-3-4-3 4h2v8H8v-2.07c.7-.37 1.2-1.08 1.2-1.93 0-1.21-.99-2.2-2.2-2.2-1.21 0-2.2.99-2.2 2.2 0 .85.5 1.56 1.2 1.93V13c0 1.11.89 2 2 2h3v3.05c-.71.37-1.2 1.1-1.2 1.95a2.2 2.2 0 0 0 4.4 0c0-.85-.49-1.58-1.2-1.95V15h3c1.11 0 2-.89 2-2v-2h1V7h-4z"</ID>
+    <ID>MaxLineLength:AppIconsPartC.kt$"M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"</ID>
+    <ID>MaxLineLength:AppIconsPartB.kt$"M15.9 5c-.17 0-.32.09-.41.23l-.07.15-5.18 11.65c-.16.29-.26.61-.26.96 0 1.11.9 2.01 2.01 2.01.96 0 1.77-.68 1.96-1.59l.01-.03L16.4 5.5c0-.28-.22-.5-.5-.5zM1 9l2 2c2.88-2.88 6.79-4.08 10.53-3.62l1.19-2.68C9.89 3.84 4.74 5.27 1 9zm20 2 2-2a15.367 15.367 0 0 0-5.59-3.57l-.53 2.82c1.5.62 2.9 1.53 4.12 2.75zm-4 4 2-2c-.8-.8-1.7-1.42-2.66-1.89l-.55 2.92c.42.27.83.59 1.21.97zM5 13l2 2a7.1 7.1 0 0 1 4.03-2l1.28-2.88c-2.63-.08-5.3.87-7.31 2.88z"</ID>
+    <ID>MaxLineLength:AppIconsPartB.kt$"M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"</ID>
+    <ID>MaxLineLength:AppIconsPartA.kt$"M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"</ID>
+    <ID>MaxLineLength:AppIconsPartA.kt$"M17 11c.34 0 .67.04 1 .09V6.27L10.5 3 3 6.27v4.91c0 4.54 3.2 8.79 7.5 9.82.55-.13 1.08-.32 1.6-.55-.69-.98-1.1-2.17-1.1-3.45 0-3.31 2.69-6 6-6z"</ID>
+    <ID>MaxLineLength:AppIconsPartA.kt$"M17 13c-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4-1.79-4-4-4zm0 1.38c.62 0 1.12.51 1.12 1.12s-.51 1.12-1.12 1.12-1.12-.51-1.12-1.12.5-1.12 1.12-1.12zm0 5.37c-.93 0-1.74-.46-2.24-1.17.05-.72 1.51-1.08 2.24-1.08s2.19.36 2.24 1.08c-.5.71-1.31 1.17-2.24 1.17z"</ID>
+    <ID>MaxLineLength:AppIconsPartC.kt$"M17 2H7c-1.1 0-2 .9-2 2v2c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 4H7V4h10v2zm3 16H4c-1.1 0-2-.9-2-2v-1h20v1c0 1.1-.9 2-2 2zm-1.47-11.81A2.008 2.008 0 0 0 16.7 9H7.3c-.79 0-1.51.47-1.83 1.19L2 18h20l-3.47-7.81zM9.5 16h-1c-.28 0-.5-.22-.5-.5s.22-.5.5-.5h1c.28 0 .5.22.5.5s-.22.5-.5.5zm0-2h-1c-.28 0-.5-.22-.5-.5s.22-.5.5-.5h1c.28 0 .5.22.5.5s-.22.5-.5.5zm0-2h-1c-.28 0-.5-.22-.5-.5s.22-.5.5-.5h1c.28 0 .5.22.5.5s-.22.5-.5.5zm3 4h-1c-.28 0-.5-.22-.5-.5s.22-.5.5-.5h1c.28 0 .5.22.5.5s-.22.5-.5.5zm0-2h-1c-.28 0-.5-.22-.5-.5s.22-.5.5-.5h1c.28 0 .5.22.5.5s-.22.5-.5.5zm0-2h-1c-.28 0-.5-.22-.5-.5s.22-.5.5-.5h1c.28 0 .5.22.5.5s-.22.5-.5.5zm3 4h-1c-.28 0-.5-.22-.5-.5s.22-.5.5-.5h1c.28 0 .5.22.5.5s-.22.5-.5.5zm0-2h-1c-.28 0-.5-.22-.5-.5s.22-.5.5-.5h1c.28 0 .5.22.5.5s-.22.5-.5.5zm0-2h-1c-.28 0-.5-.22-.5-.5s.22-.5.5-.5h1c.28 0 .5.22.5.5s-.22.5-.5.5z"</ID>
+    <ID>MaxLineLength:AppIconsPartC.kt$"M17 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14c1.1 0 2-.9 2-2V7l-4-4zm-5 16c-1.66 0-3-1.34-3-3s1.34-3 3-3 3 1.34 3 3-1.34 3-3 3zm3-10H5V5h10v4z"</ID>
+    <ID>MaxLineLength:AppIconsPartC.kt$"M17.41 6.59 15 5.5l2.41-1.09L18.5 2l1.09 2.41L22 5.5l-2.41 1.09L18.5 9l-1.09-2.41zm3.87 6.13L20.5 11l-.78 1.72-1.72.78 1.72.78.78 1.72.78-1.72L23 13.5l-1.72-.78zm-5.04 1.65 1.94 1.47-2.5 4.33-2.24-.94c-.2.13-.42.26-.64.37l-.3 2.4h-5l-.3-2.41c-.22-.11-.43-.23-.64-.37l-2.24.94-2.5-4.33 1.94-1.47c-.01-.11-.01-.24-.01-.36s0-.25.01-.37l-1.94-1.47 2.5-4.33 2.24.94c.2-.13.42-.26.64-.37L7.5 6h5l.3 2.41c.22.11.43.23.64.37l2.24-.94 2.5 4.33-1.94 1.47c.01.12.01.24.01.37s0 .24-.01.36zM13 14c0-1.66-1.34-3-3-3s-3 1.34-3 3 1.34 3 3 3 3-1.34 3-3z"</ID>
+    <ID>MaxLineLength:AppIconsPartA.kt$"M17.5 10.5c.88 0 1.73.09 2.5.26V9.24c-.79-.15-1.64-.24-2.5-.24-1.7 0-3.24.29-4.5.83v1.66c1.13-.64 2.7-.99 4.5-.99zM13 12.49v1.66c1.13-.64 2.7-.99 4.5-.99.88 0 1.73.09 2.5.26V11.9c-.79-.15-1.64-.24-2.5-.24-1.7 0-3.24.3-4.5.83zm4.5 1.84c-1.7 0-3.24.29-4.5.83v1.66c1.13-.64 2.7-.99 4.5-.99.88 0 1.73.09 2.5.26v-1.52c-.79-.16-1.64-.24-2.5-.24z"</ID>
+    <ID>MaxLineLength:AppIconsPartC.kt$"M17.65 6.35A7.958 7.958 0 0 0 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08A5.99 5.99 0 0 1 12 18c-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"</ID>
+    <ID>MaxLineLength:AppIconsPartA.kt$"M17.71 7.71 12 2h-1v7.59L6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 11 14.41V22h1l5.71-5.71-4.3-4.29 4.3-4.29zM13 5.83l1.88 1.88L13 9.59V5.83zm1.88 10.46L13 18.17v-3.76l1.88 1.88z"</ID>
+    <ID>MaxLineLength:AppIconsPartC.kt$"M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"</ID>
+    <ID>MaxLineLength:AppIconsPartC.kt$"M18 17H6v-2h12v2zm0-4H6v-2h12v2zm0-4H6V7h12v2zM3 22l1.5-1.5L6 22l1.5-1.5L9 22l1.5-1.5L12 22l1.5-1.5L15 22l1.5-1.5L18 22l1.5-1.5L21 22V2l-1.5 1.5L18 2l-1.5 1.5L15 2l-1.5 1.5L12 2l-1.5 1.5L9 2 7.5 3.5 6 2 4.5 3.5 3 2v20z"</ID>
+    <ID>MaxLineLength:AppIconsPartC.kt$"M18 6h-2c0-2.21-1.79-4-4-4S8 3.79 8 6H6c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-8 4c0 .55-.45 1-1 1s-1-.45-1-1V8h2v2zm2-6c1.1 0 2 .9 2 2h-4c0-1.1.9-2 2-2zm4 6c0 .55-.45 1-1 1s-1-.45-1-1V8h2v2z"</ID>
+    <ID>MaxLineLength:AppIconsPartB.kt$"M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"</ID>
+    <ID>MaxLineLength:AppIconsPartB.kt$"M19 14V6c0-1.1-.9-2-2-2H3c-1.1 0-2 .9-2 2v8c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zm-9-1c-1.66 0-3-1.34-3-3s1.34-3 3-3 3 1.34 3 3-1.34 3-3 3zm13-6v11c0 1.1-.9 2-2 2H4v-2h17V7h2z"</ID>
+    <ID>MaxLineLength:AppIconsPartC.kt$"M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14c1.1 0 2-.9 2-2V5a2 2 0 0 0-2-2zm0 16H5V7h14v12zm-5.5-6c0 .83-.67 1.5-1.5 1.5s-1.5-.67-1.5-1.5.67-1.5 1.5-1.5 1.5.67 1.5 1.5zM12 9c-2.73 0-5.06 1.66-6 4 .94 2.34 3.27 4 6 4s5.06-1.66 6-4c-.94-2.34-3.27-4-6-4zm0 6.5a2.5 2.5 0 0 1 0-5 2.5 2.5 0 0 1 0 5z"</ID>
+    <ID>MaxLineLength:AppIconsPartA.kt$"M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z"</ID>
+    <ID>MaxLineLength:AppIconsPartA.kt$"M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5.97 4.06L14.09 6l1.41 1.41L16.91 6l1.06 1.06-1.41 1.41 1.41 1.41-1.06 1.06-1.41-1.4-1.41 1.41-1.06-1.06 1.41-1.41-1.41-1.42zm-6.78.66h5v1.5h-5v-1.5zM11.5 16h-2v2H8v-2H6v-1.5h2v-2h1.5v2h2V16zm6.5 1.25h-5v-1.5h5v1.5zm0-2.5h-5v-1.5h5v1.5z"</ID>
+    <ID>MaxLineLength:AppIconsPartA.kt$"M19 3h-4.18C14.4 1.84 13.3 1 12 1c-1.3 0-2.4.84-2.82 2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 0c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zm4 12h-4v3l-5-5 5-5v3h4v4z"</ID>
+    <ID>MaxLineLength:AppIconsPartA.kt$"M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20a2 2 0 0 0 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zM9 14H7v-2h2v2zm4 0h-2v-2h2v2zm4 0h-2v-2h2v2zm-8 4H7v-2h2v2zm4 0h-2v-2h2v2zm4 0h-2v-2h2v2z"</ID>
+    <ID>MaxLineLength:AppIconsPartA.kt$"M19 7v2.99s-1.99.01-2 0V7h-3s.01-1.99 0-2h3V2h2v3h3v2h-3zm-3 4V8h-3V5H5c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2v-8h-3zM5 19l3-4 2 3 3-4 4 5H5z"</ID>
+    <ID>MaxLineLength:AppIconsPartC.kt$"M19 8H5c-1.66 0-3 1.34-3 3v6h4v4h12v-4h4v-6c0-1.66-1.34-3-3-3zm-3 11H8v-5h8v5zm3-7c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1zm-1-9H6v4h12V3z"</ID>
+    <ID>MaxLineLength:AppIconsPartC.kt$"M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.488.488 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"</ID>
+    <ID>MaxLineLength:AppIconsPartA.kt$"M19.35 10.04A7.49 7.49 0 0 0 12 4C9.11 4 6.6 5.64 5.35 8.04A5.994 5.994 0 0 0 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM14 13v4h-4v-4H7l5-5 5 5h-3z"</ID>
+    <ID>MaxLineLength:AppIconsPartA.kt$"M19.35 10.04A7.49 7.49 0 0 0 12 4C9.11 4 6.6 5.64 5.35 8.04A5.994 5.994 0 0 0 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM17 13l-5 5-5-5h3V9h4v4h3z"</ID>
+    <ID>MaxLineLength:AppIconsPartA.kt$"M19.5 3.5 18 2l-1.5 1.5L15 2l-1.5 1.5L12 2l-1.5 1.5L9 2 7.5 3.5 6 2v14H3v3c0 1.66 1.34 3 3 3h12c1.66 0 3-1.34 3-3V2l-1.5 1.5zM19 19c0 .55-.45 1-1 1s-1-.45-1-1v-3H8V5h11v14z"</ID>
+    <ID>MaxLineLength:AppIconsPartC.kt$"M19.5 3.5 18 2l-1.5 1.5L15 2l-1.5 1.5L12 2l-1.5 1.5L9 2 7.5 3.5 6 2v14H3v3c0 1.66 1.34 3 3 3h12c1.66 0 3-1.34 3-3V2l-1.5 1.5zM19 19c0 .55-.45 1-1 1s-1-.45-1-1v-3H8V5h11v14z"</ID>
+    <ID>MaxLineLength:AppIconsPartC.kt$"M20 15.5c-1.25 0-2.45-.2-3.57-.57-.35-.11-.74-.03-1.02.24l-2.2 2.2c-2.83-1.44-5.15-3.75-6.59-6.59l2.2-2.21c.28-.26.36-.65.25-1C8.7 6.45 8.5 5.25 8.5 4c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1 0 9.39 7.61 17 17 17 .55 0 1-.45 1-1v-3.5c0-.55-.45-1-1-1zM19 12h2c0-4.97-4.03-9-9-9v2c3.87 0 7 3.13 7 7zm-4 0h2c0-2.76-2.24-5-5-5v2c1.66 0 3 1.34 3 3z"</ID>
+    <ID>MaxLineLength:AppIconsPartB.kt$"M20 2H4c-1 0-2 .9-2 2v3.01c0 .72.43 1.34 1 1.69V20c0 1.1 1.1 2 2 2h14c.9 0 2-.9 2-2V8.7c.57-.35 1-.97 1-1.69V4c0-1.1-1-2-2-2zm-5 12H9v-2h6v2zm5-7H4V4h16v3z"</ID>
+    <ID>MaxLineLength:AppIconsPartB.kt$"M20 2H4c-1 0-2 .9-2 2v3.01c0 .72.43 1.34 1 1.69V20c0 1.1 1.1 2 2 2h14c.9 0 2-.9 2-2V8.7c.57-.35 1-.97 1-1.69V4c0-1.1-1-2-2-2zm-5 12H9v-2h6v2zm5-7H4V4l16-.02V7z"</ID>
+    <ID>MaxLineLength:AppIconsPartA.kt$"M20 4H4c-1.11 0-1.99.89-1.99 2L2 18c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V6c0-1.11-.89-2-2-2zm0 14H4v-6h16v6zm0-10H4V6h16v2z"</ID>
+    <ID>MaxLineLength:AppIconsPartB.kt$"M20 4H4c-1.11 0-1.99.89-1.99 2L2 18c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V6c0-1.11-.89-2-2-2zm0 14H4v-6h16v6zm0-10H4V6h16v2z"</ID>
+    <ID>MaxLineLength:AppIconsPartB.kt$"M20 5H4c-1.1 0-1.99.9-1.99 2L2 17c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm-9 3h2v2h-2V8zm0 3h2v2h-2v-2zM8 8h2v2H8V8zm0 3h2v2H8v-2zm-1 2H5v-2h2v2zm0-3H5V8h2v2zm9 7H8v-2h8v2zm0-4h-2v-2h2v2zm0-3h-2V8h2v2zm3 3h-2v-2h2v2zm0-3h-2V8h2v2z"</ID>
+    <ID>MaxLineLength:AppIconsPartB.kt$"M20 8h-3V4H3c-1.1 0-2 .9-2 2v11h2c0 1.66 1.34 3 3 3s3-1.34 3-3h6c0 1.66 1.34 3 3 3s3-1.34 3-3h2v-5l-3-4zM6 18.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm13.5-9 1.96 2.5H17V9.5h2.5zm-1.5 9c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"</ID>
+    <ID>MaxLineLength:AppIconsPartB.kt$"M20.5 11H19V7c0-1.1-.9-2-2-2h-4V3.5a2.5 2.5 0 0 0-5 0V5H4c-1.1 0-1.99.9-1.99 2v3.8H3.5c1.49 0 2.7 1.21 2.7 2.7s-1.21 2.7-2.7 2.7H2V20c0 1.1.9 2 2 2h3.8v-1.5c0-1.49 1.21-2.7 2.7-2.7 1.49 0 2.7 1.21 2.7 2.7V22H17c1.1 0 2-.9 2-2v-4h1.5a2.5 2.5 0 0 0 0-5z"</ID>
+    <ID>MaxLineLength:AppIconsPartB.kt$"M21 10h-8.35A5.99 5.99 0 0 0 7 6c-3.31 0-6 2.69-6 6s2.69 6 6 6a5.99 5.99 0 0 0 5.65-4H13l2 2 2-2 2 2 4-4.04L21 10zM7 15c-1.65 0-3-1.35-3-3s1.35-3 3-3 3 1.35 3 3-1.35 3-3 3z"</ID>
+    <ID>MaxLineLength:AppIconsPartA.kt$"M21 18v1c0 1.1-.9 2-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14c1.1 0 2 .9 2 2v1h-9a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h9zm-9-2h10V8H12v8zm4-2.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"</ID>
+    <ID>MaxLineLength:AppIconsPartA.kt$"M21 5c-1.11-.35-2.33-.5-3.5-.5-1.95 0-4.05.4-5.5 1.5-1.45-1.1-3.55-1.5-5.5-1.5S2.45 4.9 1 6v14.65c0 .25.25.5.5.5.1 0 .15-.05.25-.05C3.1 20.45 5.05 20 6.5 20c1.95 0 4.05.4 5.5 1.5 1.35-.85 3.8-1.5 5.5-1.5 1.65 0 3.35.3 4.75 1.05.1.05.15.05.25.05.25 0 .5-.25.5-.5V6c-.6-.45-1.25-.75-2-1zm0 13.5c-1.1-.35-2.3-.5-3.5-.5-1.7 0-4.15.65-5.5 1.5V8c1.35-.85 3.8-1.5 5.5-1.5 1.2 0 2.4.15 3.5.5v11.5z"</ID>
+    <ID>MaxLineLength:AppIconsPartC.kt$"M21 6H3c-1.1 0-2 .9-2 2v8c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm0 10H3V8h2v4h2V8h2v4h2V8h2v4h2V8h2v4h2V8h2v8z"</ID>
+    <ID>MaxLineLength:AppIconsPartC.kt$"M22.73 22.73 2.77 2.77 2 2l-.73-.73L0 2.54l4.39 4.39 2.21 4.66-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h7.46l1.38 1.38A1.997 1.997 0 0 0 17 22c.67 0 1.26-.33 1.62-.84L21.46 24l1.27-1.27zM7.42 15c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h2.36l2 2H7.42zm8.13-2c.75 0 1.41-.41 1.75-1.03l3.58-6.49A1.003 1.003 0 0 0 20 4H6.54l9.01 9zM7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2z"</ID>
+    <ID>MaxLineLength:AppIconsPartC.kt$"M3 11h8V3H3v8zm2-6h4v4H5V5zM3 21h8v-8H3v8zm2-6h4v4H5v-4zm8-12v8h8V3h-8zm6 6h-4V5h4v4zm0 10h2v2h-2zm-6-6h2v2h-2zm2 2h2v2h-2zm-2 2h2v2h-2zm2 2h2v2h-2zm2-2h2v2h-2zm0-4h2v2h-2zm2 2h2v2h-2z"</ID>
+    <ID>MaxLineLength:AppIconsPartB.kt$"M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a.996.996 0 0 0 0-1.41l-2.34-2.34a.996.996 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"</ID>
+    <ID>MaxLineLength:AppIconsPartC.kt$"M3 17v2h6v-2H3zM3 5v2h10V5H3zm10 16v-2h8v-2h-8v-2h-2v6h2zM7 9v2H3v2h4v2h2V9H7zm14 4v-2H11v2h10zm-6-4h2V7h4V5h-4V3h-2v6z"</ID>
+    <ID>MaxLineLength:AppIconsPartA.kt$"M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 7.97v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"</ID>
+    <ID>MaxLineLength:AppIconsPartB.kt$"M4.25 5.61C6.27 8.2 10 13 10 13v6c0 .55.45 1 1 1h2c.55 0 1-.45 1-1v-6s3.72-4.8 5.74-7.39A.998.998 0 0 0 18.95 4H5.04c-.83 0-1.3.95-.79 1.61z"</ID>
+    <ID>MaxLineLength:AppIconsPartB.kt$"M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zm2.46-7.12 1.41-1.41L12 12.59l2.12-2.12 1.41 1.41L13.41 14l2.12 2.12-1.41 1.41L12 15.41l-2.12 2.12-1.41-1.41L10.59 14l-2.13-2.12zM15.5 4l-1-1h-5l-1 1H5v2h14V4z"</ID>
+    <ID>MaxLineLength:AppIconsPartB.kt$"M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"</ID>
+    <ID>MaxLineLength:AppIconsPartC.kt$"M7 11v2h10v-2H7zm5-9C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"</ID>
+    <ID>MaxLineLength:AppIconsPartC.kt$"M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49A1.003 1.003 0 0 0 20 4H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"</ID>
+    <ID>MaxLineLength:AppIconsPartB.kt$"M7.58 4.08 6.15 2.65C3.75 4.48 2.17 7.3 2.03 10.5h2a8.445 8.445 0 0 1 3.55-6.42zm12.39 6.42h2c-.15-3.2-1.73-6.02-4.12-7.85l-1.42 1.43a8.495 8.495 0 0 1 3.54 6.42zM18 11c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2v-5zm-6 11c.14 0 .27-.01.4-.04.65-.14 1.18-.58 1.44-1.18.1-.24.15-.5.15-.78h-4c.01 1.1.9 2 2.01 2z"</ID>
+    <ID>MaxLineLength:AppIconsPartB.kt$"M8 10V8H5.09C6.47 5.61 9.05 4 12 4c3.72 0 6.85 2.56 7.74 6h2.06c-.93-4.56-4.96-8-9.8-8-3.27 0-6.18 1.58-8 4.01V4H2v6h6zm8 4v2h2.91c-1.38 2.39-3.96 4-6.91 4-3.72 0-6.85-2.56-7.74-6H2.2c.93 4.56 4.96 8 9.8 8 3.27 0 6.18-1.58 8-4.01V20h2v-6h-6z"</ID>
+    <ID>MaxLineLength:AppIconsPartA.kt$"M9 11H7v2h2v-2zm4 0h-2v2h2v-2zm4 0h-2v2h2v-2zm2-7h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20a2 2 0 0 0 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V9h14v11z"</ID>
+    <ID>MaxLineLength:AppIconsPartA.kt$"M9 2 7.17 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2h-3.17L15 2H9zm3 15c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5z"</ID>
+    <ID>MaxLineLength:AppIconsPartC.kt$"M9.5 6.5v3h-3v-3h3M11 5H5v6h6V5zm-1.5 9.5v3h-3v-3h3M11 13H5v6h6v-6zm6.5-6.5v3h-3v-3h3M19 5h-6v6h6V5zm-6 8h1.5v1.5H13V13zm1.5 1.5H16V16h-1.5v-1.5zM16 13h1.5v1.5H16V13zm-3 3h1.5v1.5H13V16zm1.5 1.5H16V19h-1.5v-1.5zM16 16h1.5v1.5H16V16zm1.5-1.5H19V16h-1.5v-1.5zm0 3H19V19h-1.5v-1.5zM22 7h-2V4h-3V2h5v5zm0 15v-5h-2v3h-3v2h5zM2 22h5v-2H4v-3H2v5zM2 2v5h2V4h3V2H2z"</ID>
+    <ID>MaxLineLength:AppIconsPartC.kt$"m1 9 2 2c4.97-4.97 13.03-4.97 18 0l2-2C16.93 2.93 7.08 2.93 1 9zm8 8 3 3 3-3a4.237 4.237 0 0 0-6 0zm-4-4 2 2a7.074 7.074 0 0 1 10 0l2-2C15.14 9.14 8.87 9.14 5 13z"</ID>
+    <ID>MaxLineLength:AppIconsPartB.kt$"m14.5 14.2 2.9 1.7-.8 1.3L13 15v-5h1.5v4.2zM22 14c0 4.41-3.59 8-8 8-2.02 0-3.86-.76-5.27-2H4c-1.15 0-2-.85-2-2V9c0-1.12.89-1.96 2-2v-.5C4 4.01 6.01 2 8.5 2c2.34 0 4.24 1.79 4.46 4.08.34-.05.69-.08 1.04-.08 4.41 0 8 3.59 8 8zM6 7h5v-.74A2.509 2.509 0 0 0 8.5 4 2.5 2.5 0 0 0 6 6.5V7zm14 7c0-3.31-2.69-6-6-6s-6 2.69-6 6 2.69 6 6 6 6-2.69 6-6z"</ID>
+    <ID>MaxLineLength:AppIconsPartB.kt$"m17.58 6.25 1.77 1.77L14.37 13H12.6v-1.77l4.98-4.98zm3.27-.44-1.06-1.06c-.2-.2-.51-.2-.71 0l-.85.85L20 7.37l.85-.85c.2-.2.2-.52 0-.71zM18 12.2V17h2v2H4v-2h2v-7c0-2.79 1.91-5.14 4.5-5.8v-.7c0-.83.67-1.5 1.5-1.5s1.5.67 1.5 1.5v.7c.82.21 1.57.59 2.21 1.09L10.6 10.4V15h4.6l2.8-2.8zM10 20h4c0 1.1-.9 2-2 2s-2-.9-2-2z"</ID>
+    <ID>MaxLineLength:AppIconsPartC.kt$"m21.9 8.89-1.05-4.37c-.22-.9-1-1.52-1.91-1.52H5.05c-.9 0-1.69.63-1.9 1.52L2.1 8.89c-.24 1.02-.02 2.06.62 2.88.08.11.19.19.28.29V19c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2v-6.94c.09-.09.2-.18.28-.28.64-.82.87-1.87.62-2.89zm-2.99-3.9 1.05 4.37c.1.42.01.84-.25 1.17-.14.18-.44.47-.94.47-.61 0-1.14-.49-1.21-1.14L16.98 5l1.93-.01zM13 5h1.96l.54 4.52c.05.39-.07.78-.33 1.07-.22.26-.54.41-.95.41-.67 0-1.22-.59-1.22-1.31V5zM8.49 9.52 9.04 5H11v4.69c0 .72-.55 1.31-1.29 1.31-.34 0-.65-.15-.89-.41a1.42 1.42 0 0 1-.33-1.07zm-4.45-.16L5.05 5h1.97l-.58 4.86c-.08.65-.6 1.14-1.21 1.14-.49 0-.8-.29-.93-.47-.27-.32-.36-.75-.26-1.17zM5 19v-6.03c.08.01.15.03.23.03.87 0 1.66-.36 2.24-.95.6.6 1.4.95 2.31.95.87 0 1.65-.36 2.23-.93.59.57 1.39.93 2.29.93.84 0 1.64-.35 2.24-.95.58.59 1.37.95 2.24.95.08 0 .15-.02.23-.03V19H5z"</ID>
+    <ID>MaxLineLength:AppIconsPartA.kt$"m22.7 19-9.1-9.1c.9-2.3.4-5-1.5-6.9-2-2-5-2.4-7.4-1.3L9 6 6 9 1.6 4.7C.4 7.1.9 10.1 2.9 12.1c1.9 1.9 4.6 2.4 6.9 1.5l9.1 9.1c.4.4 1 .4 1.4 0l2.3-2.3c.5-.4.5-1.1.1-1.4z"</ID>
+    <ID>MaxLineLength:AppIconsPartC.kt$"m23 12-2.44-2.79.34-3.69-3.61-.82-1.89-3.2L12 2.96 8.6 1.5 6.71 4.69 3.1 5.5l.34 3.7L1 12l2.44 2.79-.34 3.7 3.61.82L8.6 22.5l3.4-1.47 3.4 1.46 1.89-3.19 3.61-.82-.34-3.69L23 12zm-12.91 4.72-3.8-3.81 1.48-1.48 2.32 2.33 5.85-5.87 1.48 1.48-7.33 7.35z"</ID>
+    <ID>MaxLineLength:AppIconsPartA.kt$"m7 12-2-2-2 2 2 2 2-2zm10.71-4.29L12 2h-1v7.59L6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 11 14.41V22h1l5.71-5.71-4.3-4.29 4.3-4.29zM13 5.83l1.88 1.88L13 9.59V5.83zm1.88 10.46L13 18.17v-3.76l1.88 1.88zM19 10l-2 2 2 2 2-2-2-2z"</ID>
     <ID>MaxLineLength:AppSettingsBackupSection.kt$label = { Text("الفترة (1–168 ساعة)", fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false) }</ID>
     <ID>MaxLineLength:AppSettingsBackupSection.kt$text = if (settings.backupDirectoryUri.isBlank()) "اختيار مجلد النسخ الاحتياطي" else "تغيير مجلد النسخ الاحتياطي"</ID>
     <ID>MaxLineLength:AppSettingsFactoryResetSection.kt$"هل أنت متأكد تماماً من رغبتك في حذف وتصفير قاعدة البيانات بالكامل؟ سيتم تسجيل خروجك وسيعود التطبيق لحالته الأولية لإنشاء حساب المدير والوردية من جديد."</ID>
@@ -1571,7 +1589,7 @@
     <ID>MaxLineLength:CartCustomerSections.kt$color = if (orderDiscountType != DiscountType.NONE) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurface</ID>
     <ID>MaxLineLength:CartCustomerSections.kt$containerColor = if (orderDiscountType != DiscountType.NONE) MaterialTheme.colorScheme.errorContainer.copy(alpha = 0.35f) else MaterialTheme.colorScheme.surfaceVariant</ID>
     <ID>MaxLineLength:CartCustomerSections.kt$if (orderDiscountType != DiscountType.NONE) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.outlineVariant</ID>
-    <ID>MaxLineLength:CartCustomerSections.kt$text = "تم استبدال $redeemedPoints نقطة (-${redeemedPoints / 10} ${appSettings.currencySymbol})"</ID>
+    <ID>MaxLineLength:CartCustomerCard.kt$text = "تم استبدال $redeemedPoints نقطة (-${redeemedPoints / 10} ${appSettings.currencySymbol})"</ID>
     <ID>MaxLineLength:CartItemRow.kt$containerColor = if (item.itemDiscountType != DiscountType.NONE) Red100 else MaterialTheme.colorScheme.surfaceVariant</ID>
     <ID>MaxLineLength:CartItemRow.kt$containerColor = if (item.itemNote.isNotBlank() || item.selectedAddons.isNotEmpty()) PosPrimary.copy(alpha = 0.12f) else MaterialTheme.colorScheme.surfaceVariant</ID>
     <ID>MaxLineLength:CartItemRow.kt$contentColor = if (item.itemDiscountType != DiscountType.NONE) Red600 else MaterialTheme.colorScheme.onSurfaceVariant</ID>
@@ -1595,6 +1613,7 @@
     <ID>MaxLineLength:CreatePurchaseReturnTab.kt$FilterChip(selected = refundMethod != "CASH", onClick = { refundMethod = "SUPPLIER_BALANCE" }, label = { Text("خصم من حساب المورد") })</ID>
     <ID>MaxLineLength:CreatePurchaseReturnTab.kt$Toast.makeText(context, if (success) "$message (${Money.format(amount)} $currency)" else message, Toast.LENGTH_LONG).show()</ID>
     <ID>MaxLineLength:CustomerCard.kt$text = if (customer.creditBalance &gt; 0L) "عليه: ${Money.format(customer.creditBalance)}" else "له: ${Money.format(-customer.creditBalance)}"</ID>
+    <ID>MaxLineLength:CustomerInvoiceReports.kt$CustomerInvoiceReports$"الفواتير الملغاة مستبعدة (انظر تقرير الفواتير الملغاة). المدفوع = الإجمالي − الآجل وقت البيع، ولا يشمل ما سُدِّد لاحقًا."</ID>
     <ID>MaxLineLength:CustomerProfileContactsCard.kt$Icon(Icons.Default.Delete, contentDescription = "حذف", modifier = Modifier.size(14.dp), tint = MaterialTheme.colorScheme.error.copy(alpha = 0.8f))</ID>
     <ID>MaxLineLength:CustomerProfileContactsCard.kt$Icon(Icons.Default.Edit, contentDescription = "إضافة العنوان الرئيسي", modifier = Modifier.size(14.dp), tint = PosPrimary.copy(alpha = 0.8f))</ID>
     <ID>MaxLineLength:CustomerProfileContactsCard.kt$Icon(Icons.Default.Edit, contentDescription = "تعديل العنوان الرئيسي", modifier = Modifier.size(14.dp), tint = PosPrimary.copy(alpha = 0.8f))</ID>
@@ -1602,8 +1621,7 @@
     <ID>MaxLineLength:CustomerProfileContactsCard.kt$Icon(Icons.Default.Edit, contentDescription = "تعديل", modifier = Modifier.size(14.dp), tint = PosPrimary.copy(alpha = 0.8f))</ID>
     <ID>MaxLineLength:CustomerProfileContactsCard.kt$Icon(Icons.Default.LocationOn, contentDescription = null, modifier = Modifier.size(14.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)</ID>
     <ID>MaxLineLength:CustomerProfileContactsCard.kt$Icon(Icons.Default.Phone, contentDescription = null, modifier = Modifier.size(14.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)</ID>
-    <ID>MaxLineLength:CustomerReports.kt$CustomerReports$"الفواتير الملغاة مستبعدة (انظر تقرير الفواتير الملغاة). المدفوع = الإجمالي − الآجل وقت البيع، ولا يشمل ما سُدِّد لاحقًا."</ID>
-    <ID>MaxLineLength:CustomerReports.kt$CustomerReports$"كل صف = مبلغ ردّه المتجر للعميل (نقدًا أو بطاقة) عن مرتجع. الراجع على حساب العميل لا يُعدّ صرفًا، ويظهر في كشف الحساب."</ID>
+    <ID>MaxLineLength:CustomerTransactionReports.kt$CustomerTransactionReports$"كل صف = مبلغ ردّه المتجر للعميل (نقدًا أو بطاقة) عن مرتجع. الراجع على حساب العميل لا يُعدّ صرفًا، ويظهر في كشف الحساب."</ID>
     <ID>MaxLineLength:DashboardAlertsDialog.kt$imageVector = if (totalAlerts &gt; 0) Icons.Default.NotificationsActive else Icons.Default.Notifications</ID>
     <ID>MaxLineLength:DashboardAlertsDialog.kt$text = "المتبقي: ${ing.stockQuantity.formatQty()} ${ing.unit} (الحد: ${ing.minStockAlert.formatQty()})"</ID>
     <ID>MaxLineLength:DashboardAlertsDialog.kt$text = "المتبقي: ${prod.stockQuantity.formatQty()} ${prod.product.unit} (الحد: ${prod.minStockAlert.formatQty()})"</ID>
@@ -1667,14 +1685,12 @@
     <ID>MaxLineLength:NewPurchaseTab.kt$PurchaseSummaryCard(uiState = uiState, viewModel = viewModel, editingPurchaseInvoice = editingPurchaseInvoice, invoiceSubtotal = invoiceSubtotal, context = context)</ID>
     <ID>MaxLineLength:OrderDao.kt$OrderDao$"SELECT order_item_ingredients.* FROM order_item_ingredients INNER JOIN order_items ON order_items.id = order_item_ingredients.orderItemId WHERE order_items.orderId = :orderId"</ID>
     <ID>MaxLineLength:OrderItemsReturnSelector.kt$Icon(Icons.Default.Remove, contentDescription = "إنقاص", modifier = Modifier.size(16.dp), tint = MaterialTheme.colorScheme.onSurface)</ID>
-    <ID>MaxLineLength:OrdersScreen.kt$containerColor = if (isCancelled) MaterialTheme.colorScheme.errorContainer.copy(alpha = 0.25f) else MaterialTheme.colorScheme.surface</ID>
+    <ID>MaxLineLength:OrdersListComponents.kt$containerColor = if (isCancelled) MaterialTheme.colorScheme.errorContainer.copy(alpha = 0.25f) else MaterialTheme.colorScheme.surface</ID>
     <ID>MaxLineLength:OrdersScreen.kt$matchesQuery &amp;&amp; matchesStatus &amp;&amp; matchesType &amp;&amp; matchesPreset &amp;&amp; matchesFromDate &amp;&amp; matchesToDate &amp;&amp; matchesFromTime &amp;&amp; matchesToTime</ID>
     <ID>MaxLineLength:OrdersScreen.kt$order.shiftId == latestShift.id || (latestShiftEndTime != null &amp;&amp; order.createdAt &gt;= latestShift.startTime &amp;&amp; order.createdAt &lt;= latestShiftEndTime) || (latestShiftEndTime == null &amp;&amp; order.createdAt &gt;= latestShift.startTime)</ID>
     <ID>MaxLineLength:OrdersScreen.kt$placeholder = { Text("بحث برقم الفاتورة أو العميل...", maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false) }</ID>
     <ID>MaxLineLength:OrdersScreen.kt$remember</ID>
-    <ID>MaxLineLength:OrdersScreen.kt$text = "${order.customerName} ${if (order.customerPhone.isNotBlank()) "(${order.customerPhone})" else ""} • ${formattedDate.asLtr()}"</ID>
-    <ID>MaxLineLength:PartiesOperations.kt$PartiesOperations$fun observeExtraAddresses(customerId: Long): kotlinx.coroutines.flow.Flow&lt;List&lt;CustomerAddress&gt;&gt;</ID>
-    <ID>MaxLineLength:PartiesOperations.kt$PartiesOperations$fun observeExtraPhones(customerId: Long): kotlinx.coroutines.flow.Flow&lt;List&lt;CustomerPhone&gt;&gt;</ID>
+    <ID>MaxLineLength:OrdersListComponents.kt$text = "${order.customerName} ${if (order.customerPhone.isNotBlank()) "(${order.customerPhone})" else ""} • ${formattedDate.asLtr()}"</ID>
     <ID>MaxLineLength:PastShiftItemCard.kt$Icon(Icons.AutoMirrored.Filled.ReceiptLong, contentDescription = null, tint = Color.White, modifier = Modifier.size(14.dp))</ID>
     <ID>MaxLineLength:PastShiftItemCard.kt$Text("إلى: $endStr", fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)</ID>
     <ID>MaxLineLength:PastShiftItemCard.kt$Text("تقرير Z", fontSize = 11.sp, fontWeight = FontWeight.Bold, color = Color.White, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)</ID>
@@ -1746,7 +1762,7 @@
     <ID>MaxLineLength:ProductItemCard.kt$Text("${Money.format(product.price)} $currencySymbol", color = PosPrimary, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)</ID>
     <ID>MaxLineLength:ProductItemCard.kt$Text("خدمة (بدون مخزون)", fontSize = 12.sp, color = Color.DarkGray, maxLines = 1, overflow = TextOverflow.Ellipsis)</ID>
     <ID>MaxLineLength:ProductStockLinkValidator.kt$ProductStockLinkValidator$messageArabic = "نمط تتبع المنتج (${product.trackingMode}) لا يطابق نمط تتبع صنف المخزون المرتبط (${stockItem.trackingMode})."</ID>
-    <ID>MaxLineLength:ProductVariantsDialog.kt$RadioButton(selected = mode == VariantStockMode.PRODUCT_RECIPE, onClick = { mode = VariantStockMode.PRODUCT_RECIPE })</ID>
+    <ID>MaxLineLength:VariantEditorDialog.kt$RadioButton(selected = mode == VariantStockMode.PRODUCT_RECIPE, onClick = { mode = VariantStockMode.PRODUCT_RECIPE })</ID>
     <ID>MaxLineLength:ProductionReadyPosTest.kt$ProductionReadyPosTest$println("DEBUG: itemsSubtotal = $itemsSubtotal, orderDiscountAmt = $orderDiscountAmt, taxable = $taxable, tax = $tax, grandTotal = $grandTotal")</ID>
     <ID>MaxLineLength:ProductionReadyPosTest.kt$ProductionReadyPosTest$val ingredient = Ingredient(id = 1, name = "Beef", unit = "g", costPerUnitMilli = c(0.1), stockQuantity = initialStock, minStockAlert = q(500.0))</ID>
     <ID>MaxLineLength:ProductsScreen.kt$(addon.name.contains(uiState.addonSearchQuery, ignoreCase = true) || addon.categoryName.contains(uiState.addonSearchQuery, ignoreCase = true))</ID>
@@ -1775,7 +1791,6 @@
     <ID>MaxLineLength:RecipeEngineScreen.kt$Text("${Qty.format(detail.quantityRequired)} ${detail.unit}", fontWeight = FontWeight.Bold, fontSize = 13.sp, color = PosPrimary)</ID>
     <ID>MaxLineLength:RecipeEngineScreen.kt$color = if (isSelected) PosPrimary.copy(alpha = 0.12f) else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.4f)</ID>
     <ID>MaxLineLength:RecipeEngineScreen.kt$val profitPercent: Double = if (prod.price &gt; 0L) (profitMargin.toDouble() / prod.price.toDouble()) * 100.0 else 0.0</ID>
-    <ID>MaxLineLength:ReportDao.kt$ReportDao$"COALESCE(SUM(CASE WHEN paymentType COLLATE NOCASE IN "</ID>
     <ID>MaxLineLength:ReportsPrefs.kt$ReportsPrefs$fun getCashMethodName(context: Context): String?</ID>
     <ID>MaxLineLength:ReportsScreen.kt$*</ID>
     <ID>MaxLineLength:ReturnReasonItem.kt$containerColor = if (refundMethod == m) Rose600.copy(alpha = 0.12f) else MaterialTheme.colorScheme.surfaceVariant</ID>
@@ -1831,8 +1846,8 @@
     <ID>MaxLineLength:StockLedgerTest.kt$StockLedgerTest$val rawId = dao.createStockItemWithOpening(StockItem(name = "Flour", unit = "kg", costPerUnitMilli = c(4.0), stockQuantity = q(0.0), minStockAlert = 0L), q(10.0))</ID>
     <ID>MaxLineLength:StockOperations.kt$StockOperations$fun getUnitConversions(stockItemId: Long): kotlinx.coroutines.flow.Flow&lt;List&lt;UnitConversion&gt;&gt;</ID>
     <ID>MaxLineLength:StockTestBase.kt$StockTestBase$StockItem(name = name, unit = "قطعة", costPerUnitMilli = Money.costFromPounds(cost), stockQuantity = 0L, minStockAlert = 0L)</ID>
-    <ID>MaxLineLength:SupplierReports.kt$SupplierReports$"كل صف = دفعة سداد دفعناها للمورد من الصندوق. المدفوع وقت الشراء داخل الفاتورة ليس سندًا مستقلًا (انظر تقرير الفواتير لمورد)."</ID>
-    <ID>MaxLineLength:SupplierReports.kt$SupplierReports$private fun isBank(paymentType: String): Boolean</ID>
+    <ID>MaxLineLength:SupplierPaymentReports.kt$SupplierPaymentReports$"كل صف = دفعة سداد دفعناها للمورد من الصندوق. المدفوع وقت الشراء داخل الفاتورة ليس سندًا مستقلًا (انظر تقرير الفواتير لمورد)."</ID>
+    <ID>MaxLineLength:SupplierPaymentReports.kt$SupplierPaymentReports$private fun isBank(paymentType: String): Boolean</ID>
     <ID>MaxLineLength:SuppliersListBody.kt$Text("قائمة الموردين المعتمدين (اضغط لعرض كشف الحساب وفواتير التوريد):", fontWeight = FontWeight.Bold, fontSize = 13.sp, color = MaterialTheme.colorScheme.onBackground)</ID>
     <ID>MaxLineLength:SwitchCashierDialog.kt$Icon(Icons.Default.CheckCircle, contentDescription = "الكاشير المحدد", tint = PosPrimary, modifier = Modifier.size(18.dp))</ID>
     <ID>MaxLineLength:SwitchCashierDialog.kt$Text("أو أدخل اسماً مخصصاً:", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)</ID>
@@ -1863,16 +1878,16 @@
     <ID>MaxLineLength:TrialServer.kt$TrialServer$private const</ID>
     <ID>MaxLineLength:UnitConversionCalculatorTest.kt$UnitConversionCalculatorTest$// Example: 2 cartons, each carton has 24 pieces (conversionFactor = 24_000 milli-units), costing 240.00 EGP (24000 qirsh) per carton.</ID>
     <ID>MaxLineLength:UnitConversionsDialog.kt$costText = if (conv.defaultPurchaseCost &gt; 0L) Money.toPounds(conv.defaultPurchaseCost).toString() else ""</ID>
-    <ID>MaxLineLength:UserPermissionsScreen.kt$Icon(Icons.Default.Delete, contentDescription = "حذف", tint = PosDanger.copy(alpha = 0.8f), modifier = Modifier.size(18.dp))</ID>
-    <ID>MaxLineLength:UserPermissionsScreen.kt$Text("إلغاء", color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)</ID>
-    <ID>MaxLineLength:UserPermissionsScreen.kt$Text("تخصيص الصلاحيات الفردية بالتفصيل:", fontSize = 13.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)</ID>
-    <ID>MaxLineLength:UserPermissionsScreen.kt$Text("قوالب الصلاحيات الجاهزة:", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)</ID>
-    <ID>MaxLineLength:UserPermissionsScreen.kt$Text(if (isEdit) "حفظ التعديلات" else "إضافة المستخدم", maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)</ID>
-    <ID>MaxLineLength:UserPermissionsScreen.kt$Text(text = "⚠️ $errorText", color = PosDanger, fontSize = 11.sp, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)</ID>
-    <ID>MaxLineLength:UserPermissionsScreen.kt$label = { Text(rLabel, fontSize = 11.sp, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false) }</ID>
-    <ID>MaxLineLength:UserPermissionsScreen.kt$var canAccessInventory by remember { mutableStateOf(user?.canAccessInventory ?: (role == UserRole.ADMIN || role == UserRole.INVENTORY_MANAGER)) }</ID>
-    <ID>MaxLineLength:UserPermissionsScreen.kt$var canAccessPurchases by remember { mutableStateOf(user?.canAccessPurchases ?: (role == UserRole.ADMIN || role == UserRole.INVENTORY_MANAGER)) }</ID>
-    <ID>MaxLineLength:UserPermissionsScreen.kt$var canAccessRecipes by remember { mutableStateOf(user?.canAccessRecipes ?: (role == UserRole.ADMIN || role == UserRole.INVENTORY_MANAGER)) }</ID>
+    <ID>MaxLineLength:UserCardComponents.kt$Icon(Icons.Default.Delete, contentDescription = "حذف", tint = PosDanger.copy(alpha = 0.8f), modifier = Modifier.size(18.dp))</ID>
+    <ID>MaxLineLength:AddOrEditUserDialog.kt$Text("إلغاء", color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)</ID>
+    <ID>MaxLineLength:AddOrEditUserDialog.kt$Text("تخصيص الصلاحيات الفردية بالتفصيل:", fontSize = 13.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)</ID>
+    <ID>MaxLineLength:AddOrEditUserDialog.kt$Text("قوالب الصلاحيات الجاهزة:", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)</ID>
+    <ID>MaxLineLength:AddOrEditUserDialog.kt$Text(if (isEdit) "حفظ التعديلات" else "إضافة المستخدم", maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)</ID>
+    <ID>MaxLineLength:UserCardComponents.kt$Text(text = "⚠️ $errorText", color = PosDanger, fontSize = 11.sp, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)</ID>
+    <ID>MaxLineLength:AddOrEditUserDialog.kt$label = { Text(rLabel, fontSize = 11.sp, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false) }</ID>
+    <ID>MaxLineLength:AddOrEditUserDialog.kt$var canAccessInventory by remember { mutableStateOf(user?.canAccessInventory ?: (role == UserRole.ADMIN || role == UserRole.INVENTORY_MANAGER)) }</ID>
+    <ID>MaxLineLength:AddOrEditUserDialog.kt$var canAccessPurchases by remember { mutableStateOf(user?.canAccessPurchases ?: (role == UserRole.ADMIN || role == UserRole.INVENTORY_MANAGER)) }</ID>
+    <ID>MaxLineLength:AddOrEditUserDialog.kt$var canAccessRecipes by remember { mutableStateOf(user?.canAccessRecipes ?: (role == UserRole.ADMIN || role == UserRole.INVENTORY_MANAGER)) }</ID>
     <ID>MaxLineLength:VariantRecipeTest.kt$VariantRecipeTest$val json = """{"version":1,"productVariants":[{"id":1,"productId":2,"name":"M","combinationKey":"3","barcode":"","stockItemId":5,"isActive":true,"sortOrder":0}]}"""</ID>
     <ID>MayBeConst:EscPosHelper.kt$EscPosHelper$private val ESC: Byte = 0x1B</ID>
     <ID>MayBeConst:EscPosHelper.kt$EscPosHelper$private val GS: Byte = 0x1D</ID>
@@ -1914,14 +1929,13 @@
     <ID>ReturnCount:CustomerDao.kt$CustomerDao$@Transaction suspend fun deleteCustomerIfUnlinked(id: Long): Boolean</ID>
     <ID>ReturnCount:CustomerDao.kt$CustomerDao$@Transaction suspend fun executeCustomerPaymentTransaction( customerId: Long, amount: Long, method: String, note: String, userId: Long?, now: Long = System.currentTimeMillis(), ): Long</ID>
     <ID>ReturnCount:CustomerDao.kt$CustomerDao$@Transaction suspend fun removeOrDeactivateCustomer( id: Long, userId: Long? = null, ): RemovalOutcome</ID>
-    <ID>ReturnCount:CustomerReports.kt$CustomerReports$fun reconciliationReport( def: ReportDef, raw: CustomerLedgerRaw, check: CustomerBalanceCheck?, ): ReportTable</ID>
-    <ID>ReturnCount:CustomerReports.kt$CustomerReports$suspend fun build( request: ReportRequest, dao: ReportDao, reconciliation: ReconciliationDao, formats: ReportFormats = ReportFormats(), ): ReportTable</ID>
+    <ID>ReturnCount:CustomerStatementReports.kt$CustomerStatementReports$fun reconciliationReport( def: ReportDef, raw: CustomerLedgerRaw, check: CustomerBalanceCheck?, ): ReportTable</ID>
     <ID>ReturnCount:DocumentNumbers.kt$DocumentNumbers$fun sameNumber( number: String, input: String, ): Boolean</ID>
     <ID>ReturnCount:ImageStorage.kt$ImageStorage$fun resolveImagePath( context: Context, imageUriOrPath: String, fileNameFallback: String = "logo", ): String</ID>
     <ID>ReturnCount:ImageStorage.kt$ImageStorage$fun saveProductImage( context: Context, uri: Uri, fileName: String, ): String?</ID>
     <ID>ReturnCount:InventoryCostCalculator.kt$InventoryCostCalculator$fun weightedAverageUnitCost( currentStockMilli: Long, currentUnitCostMilliQirsh: Long, receivedStockMilli: Long, totalCostQirsh: Long, ): Long?</ID>
     <ID>ReturnCount:InventoryReports.kt$InventoryReports$internal fun expiryDayStart( date: String, zone: TimeZone, ): Long?</ID>
-    <ID>ReturnCount:InventoryReports.kt$InventoryReports$suspend fun build( request: ReportRequest, dao: ReportDao, formats: ReportFormats = ReportFormats(), nowMillis: Long = System.currentTimeMillis(), ): ReportTable</ID>
+    <ID>ReturnCount:InventoryReports.kt$InventoryReports$suspend fun build( request: ReportRequest, reportRepository: ReportRepository, formats: ReportFormats = ReportFormats(), nowMillis: Long = System.currentTimeMillis(), ): ReportTable</ID>
     <ID>ReturnCount:LicenseManager.kt$LicenseManager$private fun evaluate( context: Context, rawToken: String, commitClock: Boolean, ): State</ID>
     <ID>ReturnCount:LicenseManager.kt$LicenseManager$private fun trialState(context: Context): State</ID>
     <ID>ReturnCount:LicenseManager.kt$LicenseManager$private fun verifySignature(rawToken: String): Triple&lt;String, String, String&gt;?</ID>
@@ -2009,7 +2023,6 @@
     <ID>TooManyFunctions:CustomerContactsDao.kt$CustomerContactsDao</ID>
     <ID>TooManyFunctions:CustomerContactsRepository.kt$CustomerContactsRepository</ID>
     <ID>TooManyFunctions:CustomerDao.kt$CustomerDao : ShiftDao</ID>
-    <ID>TooManyFunctions:CustomerReports.kt$CustomerReports</ID>
     <ID>TooManyFunctions:DataTransferOperations.kt$DataTransferOperations</ID>
     <ID>TooManyFunctions:ExpenseCashDao.kt$ExpenseCashDao : AuditDao</ID>
     <ID>TooManyFunctions:HeldInvoiceDao.kt$HeldInvoiceDao</ID>
@@ -2028,9 +2041,8 @@
     <ID>TooManyFunctions:PurchaseOperations.kt$PurchaseOperations</ID>
     <ID>TooManyFunctions:RecipeDao.kt$RecipeDao</ID>
     <ID>TooManyFunctions:ReconciliationDao.kt$ReconciliationDao</ID>
-    <ID>TooManyFunctions:ReportDao.kt$ReportDao</ID>
     <ID>TooManyFunctions:ReportExporter.kt$ReportExporter</ID>
-    <ID>TooManyFunctions:ReportRenderer.kt$ReportBlocks$Builder</ID>
+    <ID>TooManyFunctions:ReportBlocks.kt$ReportBlocks$Builder</ID>
     <ID>TooManyFunctions:ReturnsDao.kt$ReturnsDao : OrderDao</ID>
     <ID>TooManyFunctions:SafSyncTransport.kt$SafSyncTransport : SyncTransport</ID>
     <ID>TooManyFunctions:SettingsPrintingOperations.kt$SettingsPrintingOperations</ID>
@@ -2054,8 +2066,8 @@
     <ID>UnusedParameter:DashboardAlertsDialog.kt$currencySymbol: String</ID>
     <ID>UnusedParameter:DashboardDrawerSections.kt$navigateWithPermission: (String) -&gt; Unit</ID>
     <ID>UnusedParameter:OrderItemsReturnSelector.kt$order: Order</ID>
-    <ID>UnusedParameter:OrdersScreen.kt$isAdmin: Boolean = false</ID>
-    <ID>UnusedParameter:OrdersScreen.kt$onCancelOrder: () -&gt; Unit = {}</ID>
+    <ID>UnusedParameter:OrdersListComponents.kt$isAdmin: Boolean = false</ID>
+    <ID>UnusedParameter:OrdersListComponents.kt$onCancelOrder: () -&gt; Unit = {}</ID>
     <ID>UnusedParameter:PosViewModel.kt$PosViewModel$businessType: String = "GENERAL"</ID>
     <ID>UnusedParameter:PurchaseInvoiceCard.kt$onDelete: () -&gt; Unit</ID>
     <ID>UnusedParameter:QueriesPhase8PdfTest.kt$QueriesPhase8PdfTest.ShadowPdfDocument$page: PdfDocument.Page</ID>
@@ -2085,7 +2097,6 @@
     <ID>UnusedPrivateProperty:EscPosHelper.kt$EscPosHelper$private val LF: Byte = 0x0A</ID>
     <ID>UnusedPrivateProperty:FinancialMathComprehensiveTest.kt$FinancialMathComprehensiveTest.Companion$private const val CATEGORY_MEALS_AND_BURGERS = "الوجبات والبرجر"</ID>
     <ID>UnusedPrivateProperty:LoginScreen.kt$var dropdownExpanded by remember { mutableStateOf(false) }</ID>
-    <ID>UnusedPrivateProperty:MainActivity.kt$MainActivity$val printerSettingsState by posViewModel.printerSettings.collectAsState()</ID>
     <ID>UnusedPrivateProperty:PastShiftItemCard.kt$val isSurplus = diff &gt; 0.01</ID>
     <ID>UnusedPrivateProperty:PrinterConfig.kt$PrinterConfigManager$private val CMD_ALIGN_LEFT = byteArrayOf(ESC, 0x61, 0x00)</ID>
     <ID>UnusedPrivateProperty:PrinterConfig.kt$PrinterConfigManager$private val CMD_SELECT_CODEPAGE_CP864 = byteArrayOf(ESC, 0x74, 22) // CP864 (Arabic)</ID>
@@ -2115,6 +2126,7 @@
     <ID>WildcardImport:BackupRoundTripTest.kt$import com.moamen.pos.data.model.*</ID>
     <ID>WildcardImport:BackupRoundTripTest.kt$import org.junit.Assert.*</ID>
     <ID>WildcardImport:CartCustomerSections.kt$import androidx.compose.material.icons.filled.*</ID>
+    <ID>WildcardImport:CartCustomerCard.kt$import androidx.compose.material.icons.filled.*</ID>
     <ID>WildcardImport:CartSheetSections.kt$import androidx.compose.material.icons.filled.*</ID>
     <ID>WildcardImport:CustomerContactsTest.kt$import org.junit.Assert.*</ID>
     <ID>WildcardImport:CustomerProfileBody.kt$import com.moamen.pos.ui.screens.*</ID>

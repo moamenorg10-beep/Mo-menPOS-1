@@ -8,6 +8,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.moamen.pos.data.model.Customer
 import com.moamen.pos.data.model.Order
 import com.moamen.pos.ui.screens.*
+import com.moamen.pos.ui.viewmodel.CustomersViewModel
 import com.moamen.pos.ui.viewmodel.PosViewModel
 
 /** صفحة ملف العميل الكاملة (بيانات + رصيد + سندات السداد + فواتير المبيعات). */
@@ -15,24 +16,25 @@ import com.moamen.pos.ui.viewmodel.PosViewModel
 fun CustomerProfileDialog(
     customer: Customer,
     viewModel: PosViewModel,
+    customersViewModel: CustomersViewModel,
     currencySymbol: String,
     onDismiss: () -> Unit,
 ) {
-    val customersNow by viewModel.allCustomers.collectAsStateWithLifecycle()
+    val customersNow by customersViewModel.customers.collectAsStateWithLifecycle()
     val liveCustomer = customersNow.firstOrNull { it.id == customer.id } ?: customer
-    val allPayments by viewModel.allCustomerPayments.collectAsStateWithLifecycle()
+    val allPayments by customersViewModel.payments.collectAsStateWithLifecycle()
     val customerPayments =
         remember(allPayments, customer.id) {
             allPayments.filter { it.customerId == customer.id }.sortedByDescending { it.createdAt }
         }
     val uiState = remember { CustomerProfileState() }
     val debtContext = LocalContext.current
-    val ordersFlow = remember(customer.id) { viewModel.getOrdersForCustomer(customer.id) }
+    val ordersFlow = remember(customer.id) { customersViewModel.ordersForCustomer(customer.id) }
     val customerOrders by ordersFlow.collectAsStateWithLifecycle(initialValue = emptyList<Order>())
     val totalSpent = remember(customerOrders) { customerOrders.sumOf { it.totalAmount } }
 
-    val extraPhones by viewModel.observeExtraPhones(liveCustomer.id).collectAsStateWithLifecycle(initialValue = emptyList())
-    val extraAddresses by viewModel.observeExtraAddresses(liveCustomer.id).collectAsStateWithLifecycle(initialValue = emptyList())
+    val extraPhones by customersViewModel.observePhones(liveCustomer.id).collectAsStateWithLifecycle(initialValue = emptyList())
+    val extraAddresses by customersViewModel.observeAddresses(liveCustomer.id).collectAsStateWithLifecycle(initialValue = emptyList())
 
     CustomerProfileSubDialogs(
         viewModel = viewModel,

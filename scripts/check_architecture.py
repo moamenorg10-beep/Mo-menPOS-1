@@ -41,9 +41,9 @@ DAO_FQN = re.compile(r"\bcom\.moamen\.pos\.data\.dao\.")
 APP_DATABASE = re.compile(r"\bAppDatabase\b")
 BLOCKING = re.compile(r"\b(?:GlobalScope|runBlocking)\b")
 APP_LOG_FILE = "app/src/main/java/com/moamen/pos/util/AppLog.kt"
+ANDROID_LOG_IMPORT = re.compile(r"(?m)^\s*import\s+android\.util\.Log\b")
 DIRECT_LOG = re.compile(
-    r"\bandroid\.util\.Log\b"
-    r"|(?<![\w.])Log\.(?:v|d|i|w|e|wtf|println)\s*\("
+    r"\b(?:android\.util\.)?Log\.(?:v|d|i|w|e|wtf|println)\s*\("
     r"|(?<![\w.])println\s*\("
     r"|\.printStackTrace\s*\("
 )
@@ -98,6 +98,8 @@ def collect(root: Path):
             # --- no-direct-log ----------------------------------------------------------------
             if src.rel != APP_LOG_FILE:
                 direct = len(DIRECT_LOG.findall(code))
+                if direct == 0 and ANDROID_LOG_IMPORT.search(code):
+                    direct = 1
                 if direct:
                     counts["no-direct-log"][src.rel] = direct
 

@@ -2,7 +2,7 @@ package com.moamen.pos.ui.screens.reports
 
 import com.moamen.pos.data.RefundCalculator
 import com.moamen.pos.data.TaxReturnRaw
-import com.moamen.pos.data.dao.ReportDao
+import com.moamen.pos.data.repository.ReportRepository
 import com.moamen.pos.util.Money
 
 /*
@@ -88,12 +88,12 @@ object TaxReturnReports {
     /** يقرأ بيانات الصف من [dao] ويبني جدوله. */
     suspend fun build(
         request: ReportRequest,
-        dao: ReportDao,
+        repository: ReportRepository,
     ): ReportTable {
         val def = request.def
         return when (def.id) {
-            "tax_return" -> taxReturn(def, dao.loadTaxReturn(request.fromMillis, request.toMillis))
-            "tax_return_with_returns" -> taxReturnWithReturns(def, dao.loadTaxReturn(request.fromMillis, request.toMillis))
+            "tax_return" -> taxReturn(def, repository.loadTaxReturn(request.fromMillis, request.toMillis))
+            "tax_return_with_returns" -> taxReturnWithReturns(def, repository.loadTaxReturn(request.fromMillis, request.toMillis))
             else -> ReportTables.pending(def)
         }
     }

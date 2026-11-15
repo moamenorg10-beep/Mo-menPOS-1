@@ -43,7 +43,7 @@ jobs:
         run: bash scripts/check_no_non_null_assertions.sh
 
       - name: Set up JDK 21
-        uses: actions/setup-java@b843ebf9b913146b38da2eaa7aeddf76074ae1ad # v6
+        uses: actions/setup-java@77dd5b2ce225ea11469928ac317850245a74ae78 # v6
         with:
           java-version: '21'
           distribution: 'temurin'
@@ -56,13 +56,23 @@ jobs:
         run: chmod +x gradlew
 
       - name: Check Kotlin formatting
-        run: ./gradlew spotlessCheck --no-daemon
+        shell: bash
+        run: mkdir -p build/ci && ./gradlew spotlessCheck --no-daemon 2>&1 | tee build/ci/spotless.log
 
       - name: Run detekt
-        run: ./gradlew :app:detekt :keygen:detekt :baselineprofile:detekt --no-daemon
+        shell: bash
+        run: mkdir -p build/ci && ./gradlew :app:detekt :keygen:detekt :baselineprofile:detekt --no-daemon 2>&1 | tee build/ci/detekt.log
 
       - name: Run Android lint
-        run: ./gradlew lint --continue --no-daemon
+        shell: bash
+        run: mkdir -p build/ci && ./gradlew lint --continue --no-daemon 2>&1 | tee build/ci/lint.log
+
+      - name: Error digest (short list of what failed, paste it as-is)
+        if: failure()
+        continue-on-error: true
+        run: |
+          echo '## Error digest (quality)' >> "$GITHUB_STEP_SUMMARY"
+          python3 scripts/ci_error_digest.py build/ci/*.log | sed 's/^/    /' >> "$GITHUB_STEP_SUMMARY"
 
   tests:
     name: Unit Tests & Coverage
@@ -80,7 +90,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
       - name: Set up JDK 21
-        uses: actions/setup-java@b843ebf9b913146b38da2eaa7aeddf76074ae1ad # v6
+        uses: actions/setup-java@77dd5b2ce225ea11469928ac317850245a74ae78 # v6
         with:
           java-version: '21'
           distribution: 'temurin'
@@ -103,7 +113,15 @@ jobs:
         run: chmod +x gradlew
 
       - name: Run Unit Tests and Verify Coverage
-        run: ./gradlew :app:testDebugUnitTest :keygen:testDebugUnitTest koverVerify koverXmlReport koverHtmlReport --no-daemon
+        shell: bash
+        run: mkdir -p build/ci && ./gradlew :app:testDebugUnitTest :keygen:testDebugUnitTest koverVerify koverXmlReport koverHtmlReport --no-daemon 2>&1 | tee build/ci/tests.log
+
+      - name: Error digest (short list of what failed, paste it as-is)
+        if: failure()
+        continue-on-error: true
+        run: |
+          echo '## Error digest (tests)' >> "$GITHUB_STEP_SUMMARY"
+          python3 scripts/ci_error_digest.py build/ci/*.log | sed 's/^/    /' >> "$GITHUB_STEP_SUMMARY"
 
       - name: Summarize coverage (job summary + pull request comment)
         if: always()
@@ -168,7 +186,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
       - name: Set up JDK 21
-        uses: actions/setup-java@b843ebf9b913146b38da2eaa7aeddf76074ae1ad # v6
+        uses: actions/setup-java@77dd5b2ce225ea11469928ac317850245a74ae78 # v6
         with:
           java-version: '21'
           distribution: 'temurin'
@@ -277,7 +295,7 @@ jobs:
       contents: read
     steps:
       - name: Download signed Release APK
-        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: app-release-apk
           path: release-apk
@@ -317,7 +335,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
       - name: Download signed Release APK
-        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: app-release-apk
           path: release-apk

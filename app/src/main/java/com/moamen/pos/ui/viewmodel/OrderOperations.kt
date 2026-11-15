@@ -2,12 +2,12 @@ package com.moamen.pos.ui.viewmodel
 
 import android.content.Context
 import com.moamen.pos.data.computeReturnableQuantities
-import com.moamen.pos.data.dao.PosDao
 import com.moamen.pos.data.model.AppResult
 import com.moamen.pos.data.model.Order
 import com.moamen.pos.data.model.OrderItem
 import com.moamen.pos.data.model.ReturnItem
 import com.moamen.pos.data.model.ReturnTransaction
+import com.moamen.pos.data.repository.LookupRepository
 import com.moamen.pos.data.repository.PosRepository
 import com.moamen.pos.util.AppLog
 import com.moamen.pos.util.AppSettings
@@ -36,7 +36,7 @@ internal class OrderOperations(
     private val scope: CoroutineScope,
     private val context: Context,
     private val repository: PosRepository,
-    private val dao: PosDao,
+    private val lookups: LookupRepository,
     private val permissions: PermissionGate,
     private val appSettings: () -> AppSettings,
     private val receiptSettings: () -> PrinterSettings,
@@ -48,7 +48,7 @@ internal class OrderOperations(
         onReady: (String) -> Unit,
     ) {
         scope.launch {
-            val items = dao.getOrderItemsForOrderSync(order.id)
+            val items = lookups.getOrderItemsForOrderSync(order.id)
             val currency = appSettings().currencySymbol
             val receipt = PrinterConfigManager.generatePreviewText(order, items, receiptSettings(), currency, cashierNameFor(order))
             onReady(receipt)
@@ -61,7 +61,7 @@ internal class OrderOperations(
         onReady: (customerText: String, kitchenText: String) -> Unit,
     ) {
         scope.launch {
-            val items = dao.getOrderItemsForOrderSync(order.id)
+            val items = lookups.getOrderItemsForOrderSync(order.id)
             val currency = appSettings().currencySymbol
             val settings = receiptSettings()
             onReady(
@@ -130,8 +130,8 @@ internal class OrderOperations(
                     )
 
                 if (returnId > 0) {
-                    val returnTx = dao.getReturnTransactionById(returnId)
-                    val returnItems = dao.getReturnItemsForReturnSync(returnId)
+                    val returnTx = lookups.getReturnTransactionById(returnId)
+                    val returnItems = repository.getReturnItemsSync(returnId)
                     onResult(true, "تمت عملية استرجاع المبيعات وإصدار الإشعار بنجاح!", returnTx, returnItems)
                 } else {
                     onResult(false, "تعذر تنفيذ المرتجع، يرجى المحاولة لاحقاً", null, null)
@@ -148,7 +148,7 @@ internal class OrderOperations(
         onReady: (String) -> Unit,
     ) {
         scope.launch {
-            val items = dao.getReturnItemsForReturnSync(returnTx.id)
+            val items = repository.getReturnItemsSync(returnTx.id)
             val storeName = appSettings().storeName.ifBlank { "Mo'men POS" }
             val currency = appSettings().currencySymbol
             val receipt = EscPosHelper.buildReturnReceiptText(returnTx, items, storeName, currency)
@@ -161,7 +161,7 @@ internal class OrderOperations(
         onLoaded: (List<ReturnItem>) -> Unit,
     ) {
         scope.launch {
-            val items = dao.getReturnItemsForReturnSync(returnId)
+            val items = repository.getReturnItemsSync(returnId)
             onLoaded(items)
         }
     }
@@ -171,7 +171,7 @@ internal class OrderOperations(
         onLoaded: (List<OrderItem>) -> Unit,
     ) {
         scope.launch {
-            onLoaded(dao.getOrderItemsForOrderSync(orderId))
+            onLoaded(lookups.getOrderItemsForOrderSync(orderId))
         }
     }
 
@@ -184,9 +184,9 @@ internal class OrderOperations(
         onLoaded: (Set<Long>) -> Unit,
     ) {
         scope.launch {
-            val orderItems = dao.getOrderItemsForOrderSync(orderId)
+            val orderItems = lookups.getOrderItemsForOrderSync(orderId)
             val decimalCategories =
-                dao
+                repository
                     .getAllCategoriesSync()
                     .filter { it.allowDecimalQty }
                     .map { it.id }
@@ -197,7 +197,7 @@ internal class OrderOperations(
                 } else {
                     orderItems
                         .filter { item ->
-                            val categoryId = dao.getProductById(item.productId)?.categoryId
+                            val categoryId = repository.getProductById(item.productId)?.categoryId
                             categoryId != null && categoryId in decimalCategories
                         }.map { it.id }
                         .toSet()
@@ -212,13 +212,13 @@ internal class OrderOperations(
         onLoaded: (Map<Long, Long>) -> Unit,
     ) {
         scope.launch {
-            val orderItems = dao.getOrderItemsForOrderSync(orderId)
-            val previousReturnIds = dao.getReturnTransactionsForOrderSync(orderId).map { it.id }
+            val orderItems = lookups.getOrderItemsForOrderSync(orderId)
+            val previousReturnIds = lookups.getReturnTransactionsForOrderSync(orderId).map { it.id }
             val previousItems =
                 if (previousReturnIds.isEmpty()) {
                     emptyList()
                 } else {
-                    dao.getReturnItemsForReturnIdsSync(previousReturnIds)
+                    lookups.getReturnItemsForReturnIdsSync(previousReturnIds)
                 }
             onLoaded(computeReturnableQuantities(orderItems, previousItems))
         }

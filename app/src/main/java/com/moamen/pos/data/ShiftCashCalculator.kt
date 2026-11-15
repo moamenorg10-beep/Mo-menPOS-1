@@ -1,15 +1,11 @@
 package com.moamen.pos.data
 
-import com.moamen.pos.data.model.CashCategory
 import com.moamen.pos.data.model.CashTransaction
-import com.moamen.pos.data.model.CashTxType
-import com.moamen.pos.data.model.OrderStatus
+import com.moamen.pos.domain.shift.ShiftCashEntry
+import com.moamen.pos.domain.shift.ShiftCashCalculator as DomainShiftCashCalculator
 
 object ShiftCashCalculator {
-    /** حالات الفاتورة التي تُحسب ضمن مبيعات الوردية (المرتجعات تُخصم منفصلة). */
-    private val SHIFT_SALE_STATUSES = setOf(OrderStatus.COMPLETED, OrderStatus.PARTIALLY_REFUNDED, OrderStatus.REFUNDED)
-
-    fun countsAsShiftSale(status: String): Boolean = status in SHIFT_SALE_STATUSES
+    fun countsAsShiftSale(status: String): Boolean = DomainShiftCashCalculator.countsAsShiftSale(status)
 
     /**
      * هل الحركة تخص هذه الوردية؟ (المرحلة 5-أ)
@@ -23,7 +19,7 @@ object ShiftCashCalculator {
         shiftId: Long,
         startTime: Long,
         endTime: Long,
-    ): Boolean = if (rowShiftId != null) rowShiftId == shiftId else timestamp in startTime..endTime
+    ): Boolean = DomainShiftCashCalculator.belongsToShift(rowShiftId, timestamp, shiftId, startTime, endTime)
 
     fun calculateExpectedCash(
         openingCash: Long,
@@ -31,23 +27,13 @@ object ShiftCashCalculator {
         cashReturns: Long,
         expenses: Long,
         cashTransactions: List<CashTransaction>,
-    ): Long {
-        val cashIns =
-            cashTransactions
-                .filter { it.type == CashTxType.IN && !it.reason.contains("افتتاحي") }
-                .sumOf { it.amount }
-        val otherCashOuts =
-            cashTransactions
-                .filter {
-                    it.type == CashTxType.OUT &&
-                        it.category != CashCategory.RETURN &&
-                        it.category != "EXPENSE" &&
-                        it.category != CashCategory.SHIFT_CLOSE &&
-                        !it.reason.contains("مرتجع") &&
-                        !it.reason.startsWith("سحب مصروف:") &&
-                        !it.reason.contains("إغلاق الوردية")
-                }.sumOf { it.amount }
-
-        return openingCash + cashSales + cashIns - cashReturns - expenses - otherCashOuts
-    }
+    ): Long =
+        DomainShiftCashCalculator.calculateExpectedCash(
+            openingCash = openingCash,
+            cashSales = cashSales,
+            cashReturns = cashReturns,
+            expenses = expenses,
+            cashTransactions =
+                cashTransactions.map { ShiftCashEntry(it.type, it.category, it.amount, it.reason) },
+        )
 }

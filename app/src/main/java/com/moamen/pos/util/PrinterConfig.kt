@@ -15,69 +15,7 @@ import java.io.ByteArrayOutputStream
 import java.util.Date
 import java.util.Locale
 
-private const val DEFAULT_EMPTY_STRING = ""
-
-data class PrinterSettings(
-    val connectionType: String = "NONE", // "NONE" (لا طابعة)، "BLUETOOTH", "NETWORK", "USB"
-    val bluetoothDeviceName: String = "XP-58C Bluetooth Thermal",
-    val bluetoothMacAddress: String = DEFAULT_EMPTY_STRING,
-    val networkIpAddress: String = "192.168.1.100",
-    val networkPort: Int = 9100,
-    val paperWidth: Int = 80, // 80 mm (48 chars) or 58 mm (32 chars)
-    val showLogo: Boolean = true,
-    val logoUri: String = DEFAULT_EMPTY_STRING,
-    val logoPreset: String = "RESTAURANT", // "RESTAURANT", "BURGER", "COFFEE", "CHEF"
-    val storeName: String = "المتجر",
-    val storeSubtitle: String = "مطعم وكافيه - مأكولات ومشروبات",
-    val branchName: String = "الفرع الرئيسي",
-    val taxNumber: String = DEFAULT_EMPTY_STRING,
-    val phone: String = DEFAULT_EMPTY_STRING,
-    val address: String = DEFAULT_EMPTY_STRING,
-    val welcomeMessage: String = "أهلاً وسهلاً بكم في مطعمنا! نتشرف بخدمتكم دائماً",
-    val footerMessage: String = "شكراً لزيارتكم! نتشرف بخدمتكم دائماً",
-    val footerNote: String = DEFAULT_EMPTY_STRING,
-    val autoPrintOnCheckout: Boolean = true,
-    val openCashDrawer: Boolean = true,
-    val autoCutPaper: Boolean = true,
-    val printFoodCostMerchantCopy: Boolean = false,
-    val copiesCount: Int = 1,
-    /** "BOXED" = فاتورة بتصميم الجدول المتصل (صورة) لورق 58mm و80mm، "TEXT" = الفاتورة النصية القديمة. */
-    val receiptStyle: String = "BOXED",
-    /** عرض الصورة بالنقاط لورق 80mm: 576 (الأشهر) أو 512 لبعض الطابعات. */
-    val rasterWidthDots: Int = 576,
-    /** "GSV0" (GS v 0، الأشهر) أو "ESC_STAR" (ESC *، للطابعات القديمة). */
-    val rasterMode: String = "GSV0",
-    /** درجة الغمق: كل بكسل سطوعه أقل من القيمة يتطبع أسود (130 فاتح، 160 عادي، 190 غامق). */
-    val rasterThreshold: Int = 160,
-    // ---- ما يظهر على فاتورة العميل ----
-    val receiptShowAddons: Boolean = true, // الإضافات (جبن زيادة، صلصة...)
-    val receiptShowItemNotes: Boolean = false, // تعليقات المطبخ (خاصة بالمطبخ فلا تظهر للعميل افتراضياً)
-    val receiptShowItemDiscount: Boolean = true,
-    val receiptShowCustomerInfo: Boolean = true, // هاتف وعنوان العميل
-    val receiptShowPaymentMethod: Boolean = true,
-    val receiptShowTax: Boolean = true,
-    val receiptShowDiscount: Boolean = true,
-    // ---- فاتورة (بون) المطبخ ----
-    val kitchenAutoPrint: Boolean = false, // طباعة بون المطبخ تلقائياً مع إنهاء الفاتورة
-    val kitchenShowOrderNumber: Boolean = true,
-    val kitchenShowDateTime: Boolean = true,
-    val kitchenShowOrderType: Boolean = true,
-    val kitchenShowCustomerName: Boolean = true, // العميل / الطاولة
-    val kitchenShowDeliveryInfo: Boolean = false, // هاتف وعنوان التوصيل
-    val kitchenShowAddons: Boolean = true,
-    val kitchenShowItemNotes: Boolean = true,
-    // ---- حالة إعدادات التطبيق (غير مخزّنة هنا؛ بتتملي من AppSettings وقت القراءة) ----
-    /** الضريبة مفعّلة في إعدادات التطبيق؟ لو لأ، سطر الضريبة ما بيظهرش في الفاتورة. */
-    val appTaxEnabled: Boolean = true,
-    /** الخصم اليدوي مفعّل في إعدادات التطبيق؟ لو لأ، سطر الخصم ما بيظهرش في الفاتورة. */
-    val appDiscountEnabled: Boolean = true,
-) {
-    /** سطر الضريبة يظهر فقط لو مفعّل في إعدادات التطبيق وفي إعدادات الفاتورة. */
-    val showTaxRow: Boolean get() = receiptShowTax && appTaxEnabled
-
-    /** سطر الخصم يظهر فقط لو مفعّل في إعدادات التطبيق وفي إعدادات الفاتورة. */
-    val showDiscountRow: Boolean get() = receiptShowDiscount && appDiscountEnabled
-}
+internal const val DEFAULT_EMPTY_STRING = ""
 
 object PrinterConfigManager {
     private const val PREFS_NAME = "momen_pos_printer_prefs"

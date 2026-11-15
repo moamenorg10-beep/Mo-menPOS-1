@@ -481,6 +481,11 @@ class PosRepository(
 
     suspend fun getOrdersForCustomerSync(customerId: Long): List<Order> = dao.getOrdersForCustomerSync(customerId)
 
+    suspend fun getOrdersForCaller(
+        customerId: Long?,
+        phone: String,
+    ): List<Order> = dao.getOrdersForCallerSync(customerId, phone)
+
     // Customers CRUD
     suspend fun insertCustomer(customer: Customer): Long = dao.insertCustomer(customer)
 

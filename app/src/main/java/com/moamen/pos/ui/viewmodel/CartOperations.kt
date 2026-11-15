@@ -2,7 +2,6 @@ package com.moamen.pos.ui.viewmodel
 
 import android.content.Context
 import android.widget.Toast
-import com.moamen.pos.data.dao.PosDao
 import com.moamen.pos.data.model.CartItem
 import com.moamen.pos.data.model.Customer
 import com.moamen.pos.data.model.DiscountType
@@ -15,6 +14,7 @@ import com.moamen.pos.data.model.Product
 import com.moamen.pos.data.model.ProductAddon
 import com.moamen.pos.data.model.ProductVariant
 import com.moamen.pos.data.model.ProductVariantView
+import com.moamen.pos.data.repository.LookupRepository
 import com.moamen.pos.data.repository.PosRepository
 import com.moamen.pos.util.AppSettings
 import com.moamen.pos.util.SoundHelper
@@ -43,7 +43,7 @@ import kotlinx.coroutines.withContext
 internal class CartOperations(
     private val scope: CoroutineScope,
     private val repository: PosRepository,
-    private val dao: PosDao,
+    private val lookups: LookupRepository,
     private val permissions: PermissionGate,
     private val context: Context,
     state: CartState,
@@ -67,7 +67,7 @@ internal class CartOperations(
     /** الكسور مسموحة فقط إذا فُعّل «البيع بالوزن» في الإعدادات وكانت فئة الصنف تسمح بالكميات العشرية. */
     private suspend fun allowsDecimal(product: Product): Boolean =
         appSettings().enableWeightSales &&
-            product.categoryId?.let { id -> dao.getCategoryById(id)?.allowDecimalQty } == true
+            product.categoryId?.let { id -> lookups.getCategoryById(id)?.allowDecimalQty } == true
 
     private fun heldItemsFrom(cartItems: List<CartItem>): List<HeldInvoiceItem> =
         cartItems.map { item ->
@@ -524,8 +524,8 @@ internal class CartOperations(
         onSuccess: () -> Unit,
     ) {
         scope.launch {
-            val items = dao.getOrderItemsForOrderSync(order.id)
-            val allProds = dao.getAllProductsSync()
+            val items = lookups.getOrderItemsForOrderSync(order.id)
+            val allProds = repository.getAllProductsSync()
             val allAddonsList = allProductAddons()
             val newCart = mutableListOf<CartItem>()
             for (item in items) {
