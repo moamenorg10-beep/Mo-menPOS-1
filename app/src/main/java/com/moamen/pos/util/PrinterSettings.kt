@@ -1,7 +1,5 @@
 package com.moamen.pos.util
 
-
-
 data class PrinterSettings(
     val connectionType: String = "NONE", // "NONE" (لا طابعة)، "BLUETOOTH", "NETWORK", "USB"
     val bluetoothDeviceName: String = "XP-58C Bluetooth Thermal",
