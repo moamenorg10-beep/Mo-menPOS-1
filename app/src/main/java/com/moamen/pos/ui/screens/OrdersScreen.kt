@@ -57,8 +57,8 @@ import com.moamen.pos.data.model.Order
 import com.moamen.pos.data.model.OrderStatus
 import com.moamen.pos.data.model.OrderType
 import com.moamen.pos.ui.components.LazyKeys
-import com.moamen.pos.ui.components.OrdersFilterWindowEffect
 import com.moamen.pos.ui.components.SearchableStringDropdown
+import com.moamen.pos.ui.components.rememberOrdersFilterWindow
 import com.moamen.pos.ui.icons.ArrowBack
 import com.moamen.pos.ui.icons.Close
 import com.moamen.pos.ui.icons.Print
@@ -73,10 +73,13 @@ import com.moamen.pos.ui.theme.PosPrimary
 import com.moamen.pos.ui.theme.PosSuccess
 import com.moamen.pos.ui.theme.Sky600
 import com.moamen.pos.ui.viewmodel.PosViewModel
+import com.moamen.pos.ui.viewmodel.SessionViewModel
+import com.moamen.pos.ui.viewmodel.ShiftsViewModel
 import com.moamen.pos.util.AppDateFormatter
 import com.moamen.pos.util.Money
 import com.moamen.pos.util.asLtr
 import com.moamen.pos.util.invoiceNumberLtr
+import org.koin.androidx.compose.koinViewModel
 import java.util.Calendar
 import java.util.Date
 import java.util.Locale
@@ -88,11 +91,12 @@ fun OrdersScreen(
     onBack: () -> Unit,
 ) {
     val context = LocalContext.current
-    val orders by viewModel.loadedOrders.collectAsStateWithLifecycle()
+    val sessionViewModel: SessionViewModel = koinViewModel()
+    val shiftsViewModel: ShiftsViewModel = koinViewModel()
     val appSettings by viewModel.appSettings.collectAsStateWithLifecycle()
-    val activeShift by viewModel.activeShift.collectAsStateWithLifecycle()
-    val allShifts by viewModel.allShifts.collectAsStateWithLifecycle()
-    val currentUser by viewModel.currentUser.collectAsStateWithLifecycle()
+    val activeShift by shiftsViewModel.activeShift.collectAsStateWithLifecycle()
+    val allShifts by shiftsViewModel.shifts.collectAsStateWithLifecycle()
+    val currentUser by sessionViewModel.currentUser.collectAsStateWithLifecycle()
     val isAdmin = currentUser?.role?.uppercase() == "ADMIN"
 
     var receiptToView by remember { mutableStateOf<String?>(null) }
@@ -157,7 +161,7 @@ fun OrdersScreen(
         }
     }
 
-    OrdersFilterWindowEffect(viewModel, datePreset == currentShiftPreset, fromDateStr, dateFormater)
+    val orders by rememberOrdersFilterWindow(datePreset == currentShiftPreset, fromDateStr, dateFormater)
     val filteredOrders =
         remember(orders, searchQuery, statusFilter, typeFilter, datePreset, activeShift, allShifts, fromDateStr, toDateStr, fromTimeStr, toTimeStr) {
             orders.filter { order ->

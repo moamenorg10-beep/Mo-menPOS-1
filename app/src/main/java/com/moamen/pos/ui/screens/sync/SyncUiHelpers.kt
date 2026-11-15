@@ -11,7 +11,6 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -21,6 +20,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.moamen.pos.sync.PauseSeverity
 import com.moamen.pos.sync.SyncAlertType
 import com.moamen.pos.sync.SyncMode
@@ -73,7 +73,7 @@ fun SyncStatusBanner(
     viewModel: PosViewModel,
     modifier: Modifier = Modifier,
 ) {
-    val state by viewModel.sync.state.collectAsState()
+    val state by viewModel.sync.state.collectAsStateWithLifecycle()
     val severity = SyncSwitchPolicy.pauseSeverity(state.mode, state.pausedSinceMs, System.currentTimeMillis())
 
     val lines = mutableListOf<Pair<String, Color>>()
@@ -114,7 +114,7 @@ fun SyncStatusBanner(
  */
 @Composable
 fun SyncDestructiveDialog(viewModel: PosViewModel) {
-    val pending by viewModel.sync.pendingDestructive.collectAsState()
+    val pending by viewModel.sync.pendingDestructive.collectAsStateWithLifecycle()
     val current = pending ?: return
     var step by remember(current) { mutableStateOf(1) }
 

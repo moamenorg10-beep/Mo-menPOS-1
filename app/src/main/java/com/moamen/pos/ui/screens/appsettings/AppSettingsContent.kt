@@ -22,7 +22,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.moamen.pos.ui.viewmodel.PosViewModel
+import com.moamen.pos.ui.viewmodel.SessionViewModel
 import com.moamen.pos.util.AppSettings
+import org.koin.androidx.compose.koinViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -37,6 +39,7 @@ fun AppSettingsContent(
     pickBackupDirLauncher: ManagedActivityResultLauncher<Uri?, Uri?>,
     onOpenSyncSettings: () -> Unit = {},
 ) {
+    val sessionViewModel: SessionViewModel = koinViewModel()
     // التبويب المختار يبقى عند تدوير الشاشة.
     var selectedTabIndex by rememberSaveable { mutableStateOf(0) }
     // عند البحث تظهر الأقسام المطابقة من كل التبويبات، ويختفي شريط التبويبات.
@@ -118,6 +121,7 @@ fun AppSettingsContent(
                 uiState = uiState,
                 context = context,
                 viewModel = viewModel,
+                sessionViewModel = sessionViewModel,
                 onOpenSyncSettings = onOpenSyncSettings,
             )
             appSettingsDiagnosticsSection(

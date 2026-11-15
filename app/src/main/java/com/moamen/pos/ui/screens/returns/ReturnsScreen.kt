@@ -47,7 +47,10 @@ import com.moamen.pos.ui.icons.Inventory
 import com.moamen.pos.ui.icons.KeyboardReturn
 import com.moamen.pos.ui.screens.ReceiptDialog
 import com.moamen.pos.ui.theme.Rose600
+import com.moamen.pos.ui.viewmodel.OrdersViewModel
 import com.moamen.pos.ui.viewmodel.PosViewModel
+import com.moamen.pos.ui.viewmodel.SuppliersViewModel
+import org.koin.androidx.compose.koinViewModel
 import java.util.Locale
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -57,10 +60,12 @@ fun ReturnsScreen(
     onBack: () -> Unit,
 ) {
     val context = LocalContext.current
+    val ordersViewModel: OrdersViewModel = koinViewModel()
+    val suppliersViewModel: SuppliersViewModel = koinViewModel()
     var selectedTab by remember { mutableIntStateOf(0) }
     val appSettings by viewModel.appSettings.collectAsStateWithLifecycle()
-    val orders by viewModel.loadedOrders.collectAsStateWithLifecycle()
-    val purchaseInvoices by viewModel.allPurchaseInvoices.collectAsStateWithLifecycle()
+    val orders by ordersViewModel.orders.collectAsStateWithLifecycle()
+    val purchaseInvoices by suppliersViewModel.purchaseInvoices.collectAsStateWithLifecycle()
 
     var receiptToView by remember { mutableStateOf<String?>(null) }
 

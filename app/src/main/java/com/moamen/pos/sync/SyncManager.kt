@@ -863,7 +863,7 @@ class SyncManager(
         }
 
         private fun create(app: Context): SyncManager {
-            val db = AppDatabase.getDatabaseSync(app)
+            val db = checkNotNull((app as? com.moamen.pos.PosApplication)?.container) { "SyncManager requires PosApplication." }.database
             // المزامنة عبر مجلد Drive المختار (SAF) لا عبر Drive REST API: لا تسجيل في Google Cloud
             val auth = DriveAuthManager(DriveAuthStore(app), FolderTokenSource(app))
             return SyncManager(

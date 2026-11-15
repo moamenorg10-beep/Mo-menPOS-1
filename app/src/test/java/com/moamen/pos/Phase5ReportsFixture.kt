@@ -147,7 +147,7 @@ abstract class Phase5ReportsFixture : StockTestBase() {
         val params = mutableMapOf<ReportParam, ReportParamValue>()
         if (category != null) params[ReportParam.CATEGORY] = ReportParamValue(category, category)
         if (productId != null) params[ReportParam.PRODUCT] = ReportParamValue(productId.toString(), "منتج")
-        return InventoryReports.build(ReportRequest(ReportCatalog.byId(id)!!, f, t, params, options), dao, formats, now)
+        return InventoryReports.build(ReportRequest(ReportCatalog.byId(id)!!, f, t, params, options), reportRepository, formats, now)
     }
 
     protected fun money(qirsh: Long) = Money.format(qirsh)

@@ -28,7 +28,9 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.moamen.pos.ui.icons.Add
 import com.moamen.pos.ui.theme.PosPrimary
 import com.moamen.pos.ui.viewmodel.PosViewModel
+import com.moamen.pos.ui.viewmodel.SuppliersViewModel
 import com.moamen.pos.util.BackupHelper
+import org.koin.androidx.compose.koinViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -37,7 +39,8 @@ fun SuppliersScreen(
     onBack: () -> Unit,
 ) {
     val context = LocalContext.current
-    val suppliers by viewModel.allSuppliers.collectAsStateWithLifecycle()
+    val suppliersViewModel: SuppliersViewModel = koinViewModel()
+    val suppliers by suppliersViewModel.suppliers.collectAsStateWithLifecycle()
     val appSettings by viewModel.appSettings.collectAsStateWithLifecycle()
 
     // حالة الشاشة: البحث والحوارات وحقول الإدخال

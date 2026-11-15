@@ -239,6 +239,11 @@ class ArchitectureCheckTest(unittest.TestCase):
             'package com.moamen.pos.util\n\n/** Log.w( is documented */\nval a = "println(x) android.util.Log"\n',
         )
         self.assertEqual(run_quiet(arch.run, self.repo.root), 0)
+        self.repo.write(
+            f"{self.base}/WorkManagerConfig.kt",
+            "package com.moamen.pos\n\nfun f() = android.util.Log.DEBUG + android.util.Log.ERROR\n",
+        )
+        self.assertEqual(run_quiet(arch.run, self.repo.root), 0)
         for index, body in enumerate(
             (
                 "import android.util.Log\n\nfun f() = 1\n",

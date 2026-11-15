@@ -45,10 +45,14 @@ import com.moamen.pos.ui.icons.AddShoppingCart
 import com.moamen.pos.ui.icons.ArrowBack
 import com.moamen.pos.ui.icons.History
 import com.moamen.pos.ui.theme.PosPrimary
+import com.moamen.pos.ui.viewmodel.InventoryViewModel
 import com.moamen.pos.ui.viewmodel.PosViewModel
+import com.moamen.pos.ui.viewmodel.ProductsViewModel
+import com.moamen.pos.ui.viewmodel.SuppliersViewModel
 import com.moamen.pos.util.Money
 import com.moamen.pos.util.Qty
 import com.moamen.pos.util.invoiceNumberLtr
+import org.koin.androidx.compose.koinViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -57,10 +61,13 @@ fun PurchasesScreen(
     onBack: () -> Unit,
 ) {
     val context = LocalContext.current
-    val stockItems by viewModel.allStockItems.collectAsStateWithLifecycle()
-    val productViews by viewModel.allProductViews.collectAsStateWithLifecycle()
-    val suppliers by viewModel.allSuppliers.collectAsStateWithLifecycle()
-    val purchaseInvoices by viewModel.allPurchaseInvoices.collectAsStateWithLifecycle()
+    val inventoryViewModel: InventoryViewModel = koinViewModel()
+    val productsViewModel: ProductsViewModel = koinViewModel()
+    val suppliersViewModel: SuppliersViewModel = koinViewModel()
+    val stockItems by inventoryViewModel.stockItems.collectAsStateWithLifecycle()
+    val productViews by productsViewModel.productViews.collectAsStateWithLifecycle()
+    val suppliers by suppliersViewModel.suppliers.collectAsStateWithLifecycle()
+    val purchaseInvoices by suppliersViewModel.purchaseInvoices.collectAsStateWithLifecycle()
     val appSettings by viewModel.appSettings.collectAsStateWithLifecycle()
     val editingPurchaseInvoice by viewModel.editingPurchaseInvoice.collectAsStateWithLifecycle()
     val editingPurchaseItems by viewModel.editingPurchaseItems.collectAsStateWithLifecycle()

@@ -5,23 +5,23 @@ import com.moamen.pos.data.CardMovementRaw
 import com.moamen.pos.data.CashMovementRaw
 import com.moamen.pos.data.CategoryNames
 import com.moamen.pos.data.ExpenseReportRow
-import com.moamen.pos.data.dao.ReportDao
 import com.moamen.pos.data.model.CashCategory
 import com.moamen.pos.data.model.CashTxType
+import com.moamen.pos.data.repository.ReportRepository
 import com.moamen.pos.util.Money
 import java.math.BigDecimal
 import java.math.RoundingMode
 
 /*
  * خطة صفحة الاستعلامات — المرحلة 6 (الصندوق والمصروفات): مُنشئات التقارير الستة.
- * كل مُنشئ دالة خالصة تأخذ صفوف [ReportDao] وتُرجع [ReportTable]؛ فهي قابلة للاختبار بلا واجهة.
+ * كل مُنشئ دالة خالصة تأخذ [ReportRepository] وتُرجع [ReportTable]؛ فهي قابلة للاختبار بلا واجهة.
  *
  * «حركة الصندوق» لها وجهان بحسب خيار نقدًا / بطاقة (بلا «شيك»):
  *  - نقدًا: دفتر الدرج `cash_transactions` كما هو، برصيد قبل الفترة ورصيد جارٍ.
  *  - بطاقة: لا يوجد دفتر حركات للبطاقة، فتُشتق حركتها من الفواتير ودفعات العملاء والمرتجعات (انظر [CardMovementKind]).
  * مفتاحا الصف: «تفصيلي» (يضيف عمود «بواسطة» للنقدي وعمود «العميل» للبطاقة) و«إخفاء عمود الرصيد».
  *
- * تقارير المصروفات الخمسة تُبنى من قائمة مصروفات الفترة نفسها ([ReportDao.getExpenseReportRows]) فيتطابق مجموعها
+ * تقارير المصروفات الخمسة تُبنى من قائمة مصروفات الفترة نفسها ([ReportRepository.getExpenseReportRows]) فيتطابق مجموعها
  * مع expensesTotal في ملخص الأرباح. «الحساب» = تصنيف المصروف (`category`) و«البيان» = عنوانه (`title`).
  * كل مصروف يُسحب من الدرج النقدي فور تسجيله، ولا تُخزَّن له طريقة دفع، فالتقرير بطريقة الدفع كله «نقدي» (قيد ⚠️).
  * المبالغ بالقرش وتُنسَّق عبر Money.format فقط.
@@ -54,10 +54,10 @@ object CashExpenseReports {
 
     fun isBuilt(def: ReportDef): Boolean = def.id in BUILT_IDS
 
-    /** يقرأ بيانات الصف من [dao] ويبني جدوله. */
+    /** يقرأ بيانات الصف من [reportRepository] ويبني جدوله. */
     suspend fun build(
         request: ReportRequest,
-        dao: ReportDao,
+        reportRepository: ReportRepository,
         formats: ReportFormats = ReportFormats(),
     ): ReportTable {
         val def = request.def
@@ -69,34 +69,34 @@ object CashExpenseReports {
                 val hideBalance = request.isOptionOn(OPTION_HIDE_BALANCE)
                 when (request.cashMethod ?: ReportCashMethod.CASH) {
                     ReportCashMethod.CASH -> {
-                        cashMovement(def, dao.loadCashMovement(from, to), detailed, hideBalance, formats)
+                        cashMovement(def, reportRepository.loadCashMovement(from, to), detailed, hideBalance, formats)
                     }
 
                     ReportCashMethod.CARD -> {
-                        cardMovement(def, dao.loadCardMovement(from, to), detailed, hideBalance, formats)
+                        cardMovement(def, reportRepository.loadCardMovement(from, to), detailed, hideBalance, formats)
                     }
                 }
             }
 
             "expenses_report" -> {
-                expensesList(def, dao.getExpenseReportRows(from, to), formats)
+                expensesList(def, reportRepository.getExpenseReportRows(from, to), formats)
             }
 
             "expenses_by_account" -> {
-                byAccount(def, dao.getExpenseReportRows(from, to))
+                byAccount(def, reportRepository.getExpenseReportRows(from, to))
             }
 
             "expenses_for_account" -> {
                 val account = request.params[ReportParam.ACCOUNT] ?: return needAccount(def)
-                forAccount(def, dao.getExpenseReportRows(from, to), account.key, formats)
+                forAccount(def, reportRepository.getExpenseReportRows(from, to), account.key, formats)
             }
 
             "expenses_by_statement" -> {
-                byStatement(def, dao.getExpenseReportRows(from, to))
+                byStatement(def, reportRepository.getExpenseReportRows(from, to))
             }
 
             "expenses_by_payment_method" -> {
-                byPaymentMethod(def, dao.getExpenseReportRows(from, to))
+                byPaymentMethod(def, reportRepository.getExpenseReportRows(from, to))
             }
 
             else -> {

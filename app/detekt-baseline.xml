@@ -49,7 +49,7 @@
     <ID>CyclomaticComplexMethod:CloseShiftDialog.kt$@Composable fun CloseShiftDialog( shift: Shift, stats: ShiftLiveStats, currencySymbol: String, onDismiss: () -&gt; Unit, onConfirm: (Double, String) -&gt; Unit, )</ID>
     <ID>CyclomaticComplexMethod:CreatePurchaseReturnTab.kt$@Composable fun CreatePurchaseReturnTab( viewModel: PosViewModel, purchaseInvoices: List&lt;PurchaseInvoice&gt;, currency: String, )</ID>
     <ID>CyclomaticComplexMethod:CreateReturnTab.kt$@OptIn(ExperimentalLayoutApi::class) @Composable fun CreateReturnTab( viewModel: PosViewModel, orders: List&lt;Order&gt;, currency: String, onReturnProcessed: (String) -&gt; Unit, )</ID>
-    <ID>CyclomaticComplexMethod:CustomerReports.kt$CustomerReports$fun customerStatement( def: ReportDef, raw: CustomerLedgerRaw, customer: CustomerInfoRow, from: Long, detailed: Boolean, hideBalance: Boolean, hideOpening: Boolean, showCash: Boolean, formats: ReportFormats, ): ReportTable</ID>
+    <ID>CyclomaticComplexMethod:CustomerStatementReports.kt$CustomerStatementReports$fun customerStatement( def: ReportDef, raw: CustomerLedgerRaw, customer: CustomerInfoRow, from: Long, detailed: Boolean, hideBalance: Boolean, hideOpening: Boolean, showCash: Boolean, formats: ReportFormats, ): ReportTable</ID>
     <ID>CyclomaticComplexMethod:DashboardScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun DashboardScreen( viewModel: PosViewModel, onNavigate: (String) -&gt; Unit, )</ID>
     <ID>CyclomaticComplexMethod:DataTransferOperations.kt$DataTransferOperations$fun importProductsCsv( csvContent: String, onResult: (Boolean, String) -&gt; Unit, )</ID>
     <ID>CyclomaticComplexMethod:DrawerExtraDialogs.kt$@Composable fun EditInvoiceDialog( viewModel: PosViewModel, onNavigateToPos: () -&gt; Unit, onNavigateToPurchases: () -&gt; Unit = {}, onDismiss: () -&gt; Unit, )</ID>
@@ -102,7 +102,7 @@
     <ID>CyclomaticComplexMethod:ShiftReportFormatter.kt$ShiftReportFormatter$fun zReport( shift: Shift, stats: ShiftLiveStats?, store: String, curr: String, ): String</ID>
     <ID>CyclomaticComplexMethod:StockDao.kt$StockDao$@Transaction suspend fun restockToStock( itemId: Long, qty: Long, type: String, refType: String, refId: Long, orderId: Long, ): Boolean</ID>
     <ID>CyclomaticComplexMethod:SupplierProfileDialog.kt$@Composable fun SupplierProfileDialog( supplier: Supplier, viewModel: PosViewModel, currencySymbol: String, onPayDebt: (Supplier) -&gt; Unit, onDismiss: () -&gt; Unit, )</ID>
-    <ID>CyclomaticComplexMethod:SupplierReports.kt$SupplierReports$fun supplierStatement( def: ReportDef, raw: SupplierLedgerRaw, supplier: SupplierInfoRow, from: Long, detailed: Boolean, hideBalance: Boolean, hideOpening: Boolean, showCash: Boolean, formats: ReportFormats, ): ReportTable</ID>
+    <ID>CyclomaticComplexMethod:SupplierStatementReports.kt$SupplierStatementReports$fun supplierStatement( def: ReportDef, raw: SupplierLedgerRaw, supplier: SupplierInfoRow, from: Long, detailed: Boolean, hideBalance: Boolean, hideOpening: Boolean, showCash: Boolean, formats: ReportFormats, ): ReportTable</ID>
     <ID>CyclomaticComplexMethod:SwitchCashierDialog.kt$@Composable fun SwitchCashierDialog( currentName: String, registeredUsers: List&lt;User&gt; = emptyList(), onDismiss: () -&gt; Unit, onSelect: (String) -&gt; Unit, )</ID>
     <ID>CyclomaticComplexMethod:SyncCoordinator.kt$SyncCoordinator$private suspend fun pullFromPeer( peer: String, seenMax: Long?, acc: PullAccumulator, )</ID>
     <ID>CyclomaticComplexMethod:SyncCoordinator.kt$SyncCoordinator$suspend fun pullRemoteChanges(): PullReport</ID>
@@ -183,13 +183,13 @@
     <ID>FunctionNaming:CustomerAddDialog.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun CustomerAddDialog( uiState: CustomersScreenState, viewModel: PosViewModel, context: Context, )</ID>
     <ID>FunctionNaming:CustomerCard.kt$@Composable fun CustomerCard( customer: Customer, onClick: () -&gt; Unit, onEdit: () -&gt; Unit, onDelete: () -&gt; Unit, )</ID>
     <ID>FunctionNaming:CustomerDebtPaymentDialog.kt$@Composable fun CustomerDebtPaymentDialog( customer: Customer, currencySymbol: String, onDismiss: () -&gt; Unit, onConfirm: (Long, String) -&gt; Unit, )</ID>
-    <ID>FunctionNaming:CustomerEditDialog.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun CustomerEditDialog( customerForEdit: Customer, uiState: CustomersScreenState, viewModel: PosViewModel, context: Context, )</ID>
+    <ID>FunctionNaming:CustomerEditDialog.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun CustomerEditDialog( customerForEdit: Customer, uiState: CustomersScreenState, viewModel: PosViewModel, customersViewModel: CustomersViewModel, context: Context, )</ID>
     <ID>FunctionNaming:CustomerProfileAddressDialogs.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun CustomerProfileAddressDialogs( viewModel: PosViewModel, liveCustomer: Customer, uiState: CustomerProfileState, )</ID>
     <ID>FunctionNaming:CustomerProfileContactsCard.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun CustomerProfileContactsCard( liveCustomer: Customer, extraPhones: List&lt;CustomerPhone&gt;, extraAddresses: List&lt;CustomerAddress&gt;, uiState: CustomerProfileState, )</ID>
-    <ID>FunctionNaming:CustomerProfileDialog.kt$@Composable fun CustomerProfileDialog( customer: Customer, viewModel: PosViewModel, currencySymbol: String, onDismiss: () -&gt; Unit, )</ID>
+    <ID>FunctionNaming:CustomerProfileDialog.kt$@Composable fun CustomerProfileDialog( customer: Customer, viewModel: PosViewModel, customersViewModel: CustomersViewModel, currencySymbol: String, onDismiss: () -&gt; Unit, )</ID>
     <ID>FunctionNaming:CustomerProfilePhoneDialogs.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun CustomerProfilePhoneDialogs( viewModel: PosViewModel, liveCustomer: Customer, uiState: CustomerProfileState, )</ID>
     <ID>FunctionNaming:CustomerProfileSubDialogs.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun CustomerProfileSubDialogs( viewModel: PosViewModel, liveCustomer: Customer, currencySymbol: String, debtContext: Context, uiState: CustomerProfileState, )</ID>
-    <ID>FunctionNaming:CustomersDialogsHost.kt$@Composable fun CustomersDialogsHost( viewModel: PosViewModel, uiState: CustomersScreenState, appSettings: AppSettings, context: Context, )</ID>
+    <ID>FunctionNaming:CustomersDialogsHost.kt$@Composable fun CustomersDialogsHost( viewModel: PosViewModel, customersViewModel: CustomersViewModel, uiState: CustomersScreenState, appSettings: AppSettings, context: Context, )</ID>
     <ID>FunctionNaming:CustomersListBody.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun CustomersListBody( innerPadding: PaddingValues, customers: List&lt;Customer&gt;, filteredCustomers: List&lt;Customer&gt;, uiState: CustomersScreenState, )</ID>
     <ID>FunctionNaming:CustomersScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun CustomersScreen( viewModel: PosViewModel, onBack: () -&gt; Unit, )</ID>
     <ID>FunctionNaming:CustomersTopBar.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun CustomersTopBar( onBack: () -&gt; Unit, viewModel: PosViewModel, uiState: CustomersScreenState, createCsvLauncher: ManagedActivityResultLauncher&lt;String, Uri?&gt;, importCsvLauncher: ManagedActivityResultLauncher&lt;Array&lt;String&gt;, Uri?&gt;, )</ID>
@@ -413,13 +413,10 @@
     <ID>LargeClass:BackupRestorer.kt$BackupRestorer</ID>
     <ID>LargeClass:BackupSerializer.kt$BackupSerializer</ID>
     <ID>LargeClass:CatalogOperations.kt$CatalogOperations</ID>
-    <ID>LargeClass:CustomerReports.kt$CustomerReports</ID>
     <ID>LargeClass:PosRepository.kt$PosRepository</ID>
     <ID>LargeClass:PosViewModel.kt$PosViewModel : AndroidViewModel</ID>
     <ID>LargeClass:PrinterConfig.kt$PrinterConfigManager</ID>
-    <ID>LargeClass:ReportDao.kt$ReportDao</ID>
     <ID>LargeClass:StockLedgerTest.kt$StockLedgerTest : StockTestBase</ID>
-    <ID>LargeClass:SupplierReports.kt$SupplierReports</ID>
     <ID>LargeClass:SyncManager.kt$SyncManager</ID>
     <ID>LargeClass:SyncMergeEngine.kt$SyncMergeEngine</ID>
     <ID>LongMethod:ActivationScreen.kt$@Composable fun ActivationScreen(onActivated: () -&gt; Unit)</ID>
@@ -477,13 +474,13 @@
     <ID>LongMethod:CustomerAddDialog.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun CustomerAddDialog( uiState: CustomersScreenState, viewModel: PosViewModel, context: Context, )</ID>
     <ID>LongMethod:CustomerCard.kt$@Composable fun CustomerCard( customer: Customer, onClick: () -&gt; Unit, onEdit: () -&gt; Unit, onDelete: () -&gt; Unit, )</ID>
     <ID>LongMethod:CustomerDebtPaymentDialog.kt$@Composable fun CustomerDebtPaymentDialog( customer: Customer, currencySymbol: String, onDismiss: () -&gt; Unit, onConfirm: (Long, String) -&gt; Unit, )</ID>
-    <ID>LongMethod:CustomerEditDialog.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun CustomerEditDialog( customerForEdit: Customer, uiState: CustomersScreenState, viewModel: PosViewModel, context: Context, )</ID>
+    <ID>LongMethod:CustomerEditDialog.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun CustomerEditDialog( customerForEdit: Customer, uiState: CustomersScreenState, viewModel: PosViewModel, customersViewModel: CustomersViewModel, context: Context, )</ID>
     <ID>LongMethod:CustomerProfileAddressDialogs.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun CustomerProfileAddressDialogs( viewModel: PosViewModel, liveCustomer: Customer, uiState: CustomerProfileState, )</ID>
     <ID>LongMethod:CustomerProfileContactsCard.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun CustomerProfileContactsCard( liveCustomer: Customer, extraPhones: List&lt;CustomerPhone&gt;, extraAddresses: List&lt;CustomerAddress&gt;, uiState: CustomerProfileState, )</ID>
     <ID>LongMethod:CustomerProfilePhoneDialogs.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun CustomerProfilePhoneDialogs( viewModel: PosViewModel, liveCustomer: Customer, uiState: CustomerProfileState, )</ID>
-    <ID>LongMethod:CustomerReports.kt$CustomerReports$fun customerStatement( def: ReportDef, raw: CustomerLedgerRaw, customer: CustomerInfoRow, from: Long, detailed: Boolean, hideBalance: Boolean, hideOpening: Boolean, showCash: Boolean, formats: ReportFormats, ): ReportTable</ID>
-    <ID>LongMethod:CustomerReports.kt$CustomerReports$fun openingCash( def: ReportDef, raw: CustomerLedgerRaw, from: Long, formats: ReportFormats, ): ReportTable</ID>
     <ID>LongMethod:CustomerStatement.kt$CustomerStatementEngine$fun build( raw: CustomerLedgerRaw, from: Long, ): CustomerStatement</ID>
+    <ID>LongMethod:CustomerStatementReports.kt$CustomerStatementReports$fun customerStatement( def: ReportDef, raw: CustomerLedgerRaw, customer: CustomerInfoRow, from: Long, detailed: Boolean, hideBalance: Boolean, hideOpening: Boolean, showCash: Boolean, formats: ReportFormats, ): ReportTable</ID>
+    <ID>LongMethod:CustomerStatementReports.kt$CustomerStatementReports$fun openingCash( def: ReportDef, raw: CustomerLedgerRaw, from: Long, formats: ReportFormats, ): ReportTable</ID>
     <ID>LongMethod:CustomersListBody.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun CustomersListBody( innerPadding: PaddingValues, customers: List&lt;Customer&gt;, filteredCustomers: List&lt;Customer&gt;, uiState: CustomersScreenState, )</ID>
     <ID>LongMethod:CustomersScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun CustomersScreen( viewModel: PosViewModel, onBack: () -&gt; Unit, )</ID>
     <ID>LongMethod:DashboardAlertsDialog.kt$@Composable fun DashboardAlertsDialog( lowStockIngredients: List&lt;Ingredient&gt;, lowStockProducts: List&lt;ProductView&gt;, nearExpiryProducts: List&lt;ProductView&gt;, currencySymbol: String, onNavigate: (String) -&gt; Unit, onDismiss: () -&gt; Unit, )</ID>
@@ -638,10 +635,10 @@
     <ID>LongMethod:SupplierCard.kt$@Composable fun SupplierCard( supplier: Supplier, currencySymbol: String, onClick: () -&gt; Unit, onPayDebt: () -&gt; Unit, onEdit: () -&gt; Unit, onDelete: () -&gt; Unit, )</ID>
     <ID>LongMethod:SupplierEditDialog.kt$@Composable fun SupplierEditDialog( viewModel: PosViewModel, uiState: SuppliersScreenState, )</ID>
     <ID>LongMethod:SupplierProfileDialog.kt$@Composable fun SupplierProfileDialog( supplier: Supplier, viewModel: PosViewModel, currencySymbol: String, onPayDebt: (Supplier) -&gt; Unit, onDismiss: () -&gt; Unit, )</ID>
-    <ID>LongMethod:SupplierReports.kt$SupplierReports$fun openingCash( def: ReportDef, raw: SupplierLedgerRaw, from: Long, formats: ReportFormats, ): ReportTable</ID>
     <ID>LongMethod:SupplierReports.kt$SupplierReports$fun purchasesReport( def: ReportDef, raw: PurchasesReportRaw, formats: ReportFormats, ): ReportTable</ID>
-    <ID>LongMethod:SupplierReports.kt$SupplierReports$fun supplierStatement( def: ReportDef, raw: SupplierLedgerRaw, supplier: SupplierInfoRow, from: Long, detailed: Boolean, hideBalance: Boolean, hideOpening: Boolean, showCash: Boolean, formats: ReportFormats, ): ReportTable</ID>
     <ID>LongMethod:SupplierStatement.kt$SupplierStatementEngine$fun build( raw: SupplierLedgerRaw, from: Long, ): SupplierStatement</ID>
+    <ID>LongMethod:SupplierStatementReports.kt$SupplierStatementReports$fun openingCash( def: ReportDef, raw: SupplierLedgerRaw, from: Long, formats: ReportFormats, ): ReportTable</ID>
+    <ID>LongMethod:SupplierStatementReports.kt$SupplierStatementReports$fun supplierStatement( def: ReportDef, raw: SupplierLedgerRaw, supplier: SupplierInfoRow, from: Long, detailed: Boolean, hideBalance: Boolean, hideOpening: Boolean, showCash: Boolean, formats: ReportFormats, ): ReportTable</ID>
     <ID>LongMethod:SuppliersScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun SuppliersScreen( viewModel: PosViewModel, onBack: () -&gt; Unit, )</ID>
     <ID>LongMethod:SwitchCashierDialog.kt$@Composable fun SwitchCashierDialog( currentName: String, registeredUsers: List&lt;User&gt; = emptyList(), onDismiss: () -&gt; Unit, onSelect: (String) -&gt; Unit, )</ID>
     <ID>LongMethod:SyncCoordinator.kt$SyncCoordinator$private suspend fun pullFromPeer( peer: String, seenMax: Long?, acc: PullAccumulator, )</ID>
@@ -698,8 +695,8 @@
     <ID>LongParameterList:CustomerDao.kt$CustomerDao$( customerId: Long, amount: Long, method: String, note: String, userId: Long?, now: Long = System.currentTimeMillis(), )</ID>
     <ID>LongParameterList:CustomerProfileBody.kt$( liveCustomer: Customer, customerPayments: List&lt;CustomerPayment&gt;, customerOrders: List&lt;Order&gt;, totalSpent: Long, extraPhones: List&lt;CustomerPhone&gt;, extraAddresses: List&lt;CustomerAddress&gt;, currencySymbol: String, uiState: CustomerProfileState, onOrderClick: (Order) -&gt; Unit = {}, )</ID>
     <ID>LongParameterList:CustomerProfileSummarySection.kt$( liveCustomer: Customer, customerPayments: List&lt;CustomerPayment&gt;, customerOrders: List&lt;Order&gt;, totalSpent: Long, currencySymbol: String, uiState: CustomerProfileState, )</ID>
-    <ID>LongParameterList:CustomerReports.kt$CustomerReports$( def: ReportDef, raw: CustomerLedgerRaw, customer: CustomerInfoRow, from: Long, detailed: Boolean, hideBalance: Boolean, hideOpening: Boolean, showCash: Boolean, formats: ReportFormats, )</ID>
     <ID>LongParameterList:CustomerStatement.kt$CustomerStatementEngine.Event$( val type: StatementEntryType, val time: Long, val seq: Long, val ref: String, val orderId: Long?, val note: String, val debit: Long, val credit: Long, val affects: Boolean, )</ID>
+    <ID>LongParameterList:CustomerStatementReports.kt$CustomerStatementReports$( def: ReportDef, raw: CustomerLedgerRaw, customer: CustomerInfoRow, from: Long, detailed: Boolean, hideBalance: Boolean, hideOpening: Boolean, showCash: Boolean, formats: ReportFormats, )</ID>
     <ID>LongParameterList:DashboardAlertsDialog.kt$( lowStockIngredients: List&lt;Ingredient&gt;, lowStockProducts: List&lt;ProductView&gt;, nearExpiryProducts: List&lt;ProductView&gt;, currencySymbol: String, onNavigate: (String) -&gt; Unit, onDismiss: () -&gt; Unit, )</ID>
     <ID>LongParameterList:DashboardDialogsHost.kt$( viewModel: PosViewModel, uiState: DashboardScreenState, appSettings: AppSettings, lowStockItems: List&lt;StockItem&gt;, lowStockProducts: List&lt;ProductView&gt;, nearExpiryProducts: List&lt;ProductView&gt;, onNavigate: (String) -&gt; Unit, navigateWithPermission: (String) -&gt; Unit, )</ID>
     <ID>LongParameterList:DashboardDrawerContent.kt$( drawerState: DrawerState, scope: CoroutineScope, viewModel: PosViewModel, appSettings: AppSettings, currentUser: User?, activeShift: Shift?, products: List&lt;Product&gt;, uiState: DashboardScreenState, context: Context, onNavigate: (String) -&gt; Unit, navigateWithPermission: (String) -&gt; Unit, )</ID>
@@ -811,8 +808,8 @@
     <ID>LongParameterList:StockOperations.kt$StockOperations$( name: String, unit: String, costPerUnit: Long, stockQuantity: Long, minStockAlert: Long, itemType: String, trackingMode: String, category: String = "", )</ID>
     <ID>LongParameterList:StockTestBase.kt$StockTestBase$( name: String, opening: Double, cost: Double = 10.0, mode: String = "SIMPLE", batch: String = "", expiry: String = "", )</ID>
     <ID>LongParameterList:SupplierCard.kt$( supplier: Supplier, currencySymbol: String, onClick: () -&gt; Unit, onPayDebt: () -&gt; Unit, onEdit: () -&gt; Unit, onDelete: () -&gt; Unit, )</ID>
-    <ID>LongParameterList:SupplierReports.kt$SupplierReports$( def: ReportDef, raw: SupplierLedgerRaw, supplier: SupplierInfoRow, from: Long, detailed: Boolean, hideBalance: Boolean, hideOpening: Boolean, showCash: Boolean, formats: ReportFormats, )</ID>
     <ID>LongParameterList:SupplierStatement.kt$SupplierStatementEngine.Event$( val type: StatementEntryType, val time: Long, val seq: Long, val ref: String, val invoiceId: Long?, val note: String, val increase: Long, val decrease: Long, val affects: Boolean, )</ID>
+    <ID>LongParameterList:SupplierStatementReports.kt$SupplierStatementReports$( def: ReportDef, raw: SupplierLedgerRaw, supplier: SupplierInfoRow, from: Long, detailed: Boolean, hideBalance: Boolean, hideOpening: Boolean, showCash: Boolean, formats: ReportFormats, )</ID>
     <ID>LongParameterList:SyncCoordinator.kt$SyncCoordinator$( private val db: SupportSQLiteDatabase, private val engine: SyncMergeEngine, private val transport: SyncTransport, private val clockCalculator: ClockOffsetCalculator = ClockOffsetCalculator(), private val storeId: String, private val deviceId: String, private val nowMs: () -&gt; Long = { System.currentTimeMillis() }, )</ID>
     <ID>LongParameterList:SyncManager.kt$SyncManager$( private val db: AppDatabase, private val auth: DriveAuthManager?, private val appVersionCode: Int, private val transportFactory: (ClockOffsetCalculator) -&gt; SyncTransport, private val scheduling: SyncScheduling = NoopSyncScheduling, private val scope: CoroutineScope = CoroutineScope(SupervisorJob() + AppDispatchers.default), private val nowMs: () -&gt; Long = { System.currentTimeMillis() }, )</ID>
     <ID>LongParameterList:SyncMergeEngine.kt$SyncMergeEngine$( sqlite: SupportSQLiteDatabase, incomingDeviceId: String, localDeviceId: String, affectedStockItems: MutableSet&lt;Long&gt;, affectedBatches: MutableSet&lt;Long&gt;, affectedCustomers: MutableSet&lt;Long&gt;, affectedSuppliers: MutableSet&lt;Long&gt;, )</ID>
@@ -1036,14 +1033,25 @@
     <ID>MagicNumber:CustomerDebtPaymentDialog.kt$0.95f</ID>
     <ID>MagicNumber:CustomerDebtPaymentDialog.kt$2000L</ID>
     <ID>MagicNumber:CustomerEditDialog.kt$0.95f</ID>
-    <ID>MagicNumber:CustomerReports.kt$CustomerReports$1.1f</ID>
+    <ID>MagicNumber:CustomerInvoiceReports.kt$CustomerInvoiceReports$1.1f</ID>
+    <ID>MagicNumber:CustomerInvoiceReports.kt$CustomerInvoiceReports$1.2f</ID>
+    <ID>MagicNumber:CustomerInvoiceReports.kt$CustomerInvoiceReports$1.5f</ID>
+    <ID>MagicNumber:CustomerPaymentReports.kt$CustomerPaymentReports$1.1f</ID>
+    <ID>MagicNumber:CustomerPaymentReports.kt$CustomerPaymentReports$1.4f</ID>
+    <ID>MagicNumber:CustomerPaymentReports.kt$CustomerPaymentReports$1.5f</ID>
+    <ID>MagicNumber:CustomerPaymentReports.kt$CustomerPaymentReports$1.6f</ID>
+    <ID>MagicNumber:CustomerPaymentReports.kt$CustomerPaymentReports.Acc$3</ID>
     <ID>MagicNumber:CustomerReports.kt$CustomerReports$1.2f</ID>
     <ID>MagicNumber:CustomerReports.kt$CustomerReports$1.4f</ID>
-    <ID>MagicNumber:CustomerReports.kt$CustomerReports$1.5f</ID>
-    <ID>MagicNumber:CustomerReports.kt$CustomerReports$1.6f</ID>
-    <ID>MagicNumber:CustomerReports.kt$CustomerReports$1.7f</ID>
-    <ID>MagicNumber:CustomerReports.kt$CustomerReports$2.4f</ID>
-    <ID>MagicNumber:CustomerReports.kt$CustomerReports.Acc$3</ID>
+    <ID>MagicNumber:CustomerStatementReports.kt$CustomerStatementReports$1.1f</ID>
+    <ID>MagicNumber:CustomerStatementReports.kt$CustomerStatementReports$1.2f</ID>
+    <ID>MagicNumber:CustomerStatementReports.kt$CustomerStatementReports$1.5f</ID>
+    <ID>MagicNumber:CustomerStatementReports.kt$CustomerStatementReports$1.7f</ID>
+    <ID>MagicNumber:CustomerStatementReports.kt$CustomerStatementReports$2.4f</ID>
+    <ID>MagicNumber:CustomerTransactionReports.kt$CustomerTransactionReports$1.1f</ID>
+    <ID>MagicNumber:CustomerTransactionReports.kt$CustomerTransactionReports$1.2f</ID>
+    <ID>MagicNumber:CustomerTransactionReports.kt$CustomerTransactionReports$1.4f</ID>
+    <ID>MagicNumber:CustomerTransactionReports.kt$CustomerTransactionReports$1.5f</ID>
     <ID>MagicNumber:DashboardAlertsDialog.kt$5</ID>
     <ID>MagicNumber:DataTransferOperations.kt$DataTransferOperations$10</ID>
     <ID>MagicNumber:DataTransferOperations.kt$DataTransferOperations$3</ID>
@@ -1117,7 +1125,6 @@
     <ID>MagicNumber:MainActivity.kt$MainActivity$3_600_000L</ID>
     <ID>MagicNumber:MainActivity.kt$MainActivity$60</ID>
     <ID>MagicNumber:Money.kt$Money$100</ID>
-    <ID>MagicNumber:Money.kt$Money$100.0</ID>
     <ID>MagicNumber:Money.kt$Money$1000</ID>
     <ID>MagicNumber:Money.kt$Money$1000L</ID>
     <ID>MagicNumber:Money.kt$Money$100_000</ID>
@@ -1368,14 +1375,22 @@
     <ID>MagicNumber:StoreSalesReports.kt$SalesStoreReports$1.4f</ID>
     <ID>MagicNumber:StoreSalesReports.kt$SalesStoreReports$1.5f</ID>
     <ID>MagicNumber:StoreSalesReports.kt$SalesStoreReports$1.6f</ID>
+    <ID>MagicNumber:SupplierPaymentReports.kt$SupplierPaymentReports$0.9f</ID>
+    <ID>MagicNumber:SupplierPaymentReports.kt$SupplierPaymentReports$1.1f</ID>
+    <ID>MagicNumber:SupplierPaymentReports.kt$SupplierPaymentReports$1.2f</ID>
+    <ID>MagicNumber:SupplierPaymentReports.kt$SupplierPaymentReports$1.4f</ID>
+    <ID>MagicNumber:SupplierPaymentReports.kt$SupplierPaymentReports$1.5f</ID>
+    <ID>MagicNumber:SupplierPaymentReports.kt$SupplierPaymentReports$1.6f</ID>
     <ID>MagicNumber:SupplierReports.kt$SupplierReports$0.8f</ID>
-    <ID>MagicNumber:SupplierReports.kt$SupplierReports$0.9f</ID>
     <ID>MagicNumber:SupplierReports.kt$SupplierReports$1.1f</ID>
     <ID>MagicNumber:SupplierReports.kt$SupplierReports$1.2f</ID>
     <ID>MagicNumber:SupplierReports.kt$SupplierReports$1.4f</ID>
     <ID>MagicNumber:SupplierReports.kt$SupplierReports$1.5f</ID>
     <ID>MagicNumber:SupplierReports.kt$SupplierReports$1.6f</ID>
-    <ID>MagicNumber:SupplierReports.kt$SupplierReports$1.7f</ID>
+    <ID>MagicNumber:SupplierStatementReports.kt$SupplierStatementReports$1.1f</ID>
+    <ID>MagicNumber:SupplierStatementReports.kt$SupplierStatementReports$1.2f</ID>
+    <ID>MagicNumber:SupplierStatementReports.kt$SupplierStatementReports$1.5f</ID>
+    <ID>MagicNumber:SupplierStatementReports.kt$SupplierStatementReports$1.7f</ID>
     <ID>MagicNumber:SwitchCashierDialog.kt$4</ID>
     <ID>MagicNumber:SyncCoordinator.kt$SyncCoordinator$3</ID>
     <ID>MagicNumber:SyncManager.kt$SyncManager$3</ID>
@@ -1595,6 +1610,7 @@
     <ID>MaxLineLength:CreatePurchaseReturnTab.kt$FilterChip(selected = refundMethod != "CASH", onClick = { refundMethod = "SUPPLIER_BALANCE" }, label = { Text("خصم من حساب المورد") })</ID>
     <ID>MaxLineLength:CreatePurchaseReturnTab.kt$Toast.makeText(context, if (success) "$message (${Money.format(amount)} $currency)" else message, Toast.LENGTH_LONG).show()</ID>
     <ID>MaxLineLength:CustomerCard.kt$text = if (customer.creditBalance &gt; 0L) "عليه: ${Money.format(customer.creditBalance)}" else "له: ${Money.format(-customer.creditBalance)}"</ID>
+    <ID>MaxLineLength:CustomerInvoiceReports.kt$CustomerInvoiceReports$"الفواتير الملغاة مستبعدة (انظر تقرير الفواتير الملغاة). المدفوع = الإجمالي − الآجل وقت البيع، ولا يشمل ما سُدِّد لاحقًا."</ID>
     <ID>MaxLineLength:CustomerProfileContactsCard.kt$Icon(Icons.Default.Delete, contentDescription = "حذف", modifier = Modifier.size(14.dp), tint = MaterialTheme.colorScheme.error.copy(alpha = 0.8f))</ID>
     <ID>MaxLineLength:CustomerProfileContactsCard.kt$Icon(Icons.Default.Edit, contentDescription = "إضافة العنوان الرئيسي", modifier = Modifier.size(14.dp), tint = PosPrimary.copy(alpha = 0.8f))</ID>
     <ID>MaxLineLength:CustomerProfileContactsCard.kt$Icon(Icons.Default.Edit, contentDescription = "تعديل العنوان الرئيسي", modifier = Modifier.size(14.dp), tint = PosPrimary.copy(alpha = 0.8f))</ID>
@@ -1602,8 +1618,7 @@
     <ID>MaxLineLength:CustomerProfileContactsCard.kt$Icon(Icons.Default.Edit, contentDescription = "تعديل", modifier = Modifier.size(14.dp), tint = PosPrimary.copy(alpha = 0.8f))</ID>
     <ID>MaxLineLength:CustomerProfileContactsCard.kt$Icon(Icons.Default.LocationOn, contentDescription = null, modifier = Modifier.size(14.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)</ID>
     <ID>MaxLineLength:CustomerProfileContactsCard.kt$Icon(Icons.Default.Phone, contentDescription = null, modifier = Modifier.size(14.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)</ID>
-    <ID>MaxLineLength:CustomerReports.kt$CustomerReports$"الفواتير الملغاة مستبعدة (انظر تقرير الفواتير الملغاة). المدفوع = الإجمالي − الآجل وقت البيع، ولا يشمل ما سُدِّد لاحقًا."</ID>
-    <ID>MaxLineLength:CustomerReports.kt$CustomerReports$"كل صف = مبلغ ردّه المتجر للعميل (نقدًا أو بطاقة) عن مرتجع. الراجع على حساب العميل لا يُعدّ صرفًا، ويظهر في كشف الحساب."</ID>
+    <ID>MaxLineLength:CustomerTransactionReports.kt$CustomerTransactionReports$"كل صف = مبلغ ردّه المتجر للعميل (نقدًا أو بطاقة) عن مرتجع. الراجع على حساب العميل لا يُعدّ صرفًا، ويظهر في كشف الحساب."</ID>
     <ID>MaxLineLength:DashboardAlertsDialog.kt$imageVector = if (totalAlerts &gt; 0) Icons.Default.NotificationsActive else Icons.Default.Notifications</ID>
     <ID>MaxLineLength:DashboardAlertsDialog.kt$text = "المتبقي: ${ing.stockQuantity.formatQty()} ${ing.unit} (الحد: ${ing.minStockAlert.formatQty()})"</ID>
     <ID>MaxLineLength:DashboardAlertsDialog.kt$text = "المتبقي: ${prod.stockQuantity.formatQty()} ${prod.product.unit} (الحد: ${prod.minStockAlert.formatQty()})"</ID>
@@ -1673,8 +1688,6 @@
     <ID>MaxLineLength:OrdersScreen.kt$placeholder = { Text("بحث برقم الفاتورة أو العميل...", maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false) }</ID>
     <ID>MaxLineLength:OrdersScreen.kt$remember</ID>
     <ID>MaxLineLength:OrdersScreen.kt$text = "${order.customerName} ${if (order.customerPhone.isNotBlank()) "(${order.customerPhone})" else ""} • ${formattedDate.asLtr()}"</ID>
-    <ID>MaxLineLength:PartiesOperations.kt$PartiesOperations$fun observeExtraAddresses(customerId: Long): kotlinx.coroutines.flow.Flow&lt;List&lt;CustomerAddress&gt;&gt;</ID>
-    <ID>MaxLineLength:PartiesOperations.kt$PartiesOperations$fun observeExtraPhones(customerId: Long): kotlinx.coroutines.flow.Flow&lt;List&lt;CustomerPhone&gt;&gt;</ID>
     <ID>MaxLineLength:PastShiftItemCard.kt$Icon(Icons.AutoMirrored.Filled.ReceiptLong, contentDescription = null, tint = Color.White, modifier = Modifier.size(14.dp))</ID>
     <ID>MaxLineLength:PastShiftItemCard.kt$Text("إلى: $endStr", fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)</ID>
     <ID>MaxLineLength:PastShiftItemCard.kt$Text("تقرير Z", fontSize = 11.sp, fontWeight = FontWeight.Bold, color = Color.White, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)</ID>
@@ -1775,7 +1788,6 @@
     <ID>MaxLineLength:RecipeEngineScreen.kt$Text("${Qty.format(detail.quantityRequired)} ${detail.unit}", fontWeight = FontWeight.Bold, fontSize = 13.sp, color = PosPrimary)</ID>
     <ID>MaxLineLength:RecipeEngineScreen.kt$color = if (isSelected) PosPrimary.copy(alpha = 0.12f) else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.4f)</ID>
     <ID>MaxLineLength:RecipeEngineScreen.kt$val profitPercent: Double = if (prod.price &gt; 0L) (profitMargin.toDouble() / prod.price.toDouble()) * 100.0 else 0.0</ID>
-    <ID>MaxLineLength:ReportDao.kt$ReportDao$"COALESCE(SUM(CASE WHEN paymentType COLLATE NOCASE IN "</ID>
     <ID>MaxLineLength:ReportsPrefs.kt$ReportsPrefs$fun getCashMethodName(context: Context): String?</ID>
     <ID>MaxLineLength:ReportsScreen.kt$*</ID>
     <ID>MaxLineLength:ReturnReasonItem.kt$containerColor = if (refundMethod == m) Rose600.copy(alpha = 0.12f) else MaterialTheme.colorScheme.surfaceVariant</ID>
@@ -1831,8 +1843,8 @@
     <ID>MaxLineLength:StockLedgerTest.kt$StockLedgerTest$val rawId = dao.createStockItemWithOpening(StockItem(name = "Flour", unit = "kg", costPerUnitMilli = c(4.0), stockQuantity = q(0.0), minStockAlert = 0L), q(10.0))</ID>
     <ID>MaxLineLength:StockOperations.kt$StockOperations$fun getUnitConversions(stockItemId: Long): kotlinx.coroutines.flow.Flow&lt;List&lt;UnitConversion&gt;&gt;</ID>
     <ID>MaxLineLength:StockTestBase.kt$StockTestBase$StockItem(name = name, unit = "قطعة", costPerUnitMilli = Money.costFromPounds(cost), stockQuantity = 0L, minStockAlert = 0L)</ID>
-    <ID>MaxLineLength:SupplierReports.kt$SupplierReports$"كل صف = دفعة سداد دفعناها للمورد من الصندوق. المدفوع وقت الشراء داخل الفاتورة ليس سندًا مستقلًا (انظر تقرير الفواتير لمورد)."</ID>
-    <ID>MaxLineLength:SupplierReports.kt$SupplierReports$private fun isBank(paymentType: String): Boolean</ID>
+    <ID>MaxLineLength:SupplierPaymentReports.kt$SupplierPaymentReports$"كل صف = دفعة سداد دفعناها للمورد من الصندوق. المدفوع وقت الشراء داخل الفاتورة ليس سندًا مستقلًا (انظر تقرير الفواتير لمورد)."</ID>
+    <ID>MaxLineLength:SupplierPaymentReports.kt$SupplierPaymentReports$private fun isBank(paymentType: String): Boolean</ID>
     <ID>MaxLineLength:SuppliersListBody.kt$Text("قائمة الموردين المعتمدين (اضغط لعرض كشف الحساب وفواتير التوريد):", fontWeight = FontWeight.Bold, fontSize = 13.sp, color = MaterialTheme.colorScheme.onBackground)</ID>
     <ID>MaxLineLength:SwitchCashierDialog.kt$Icon(Icons.Default.CheckCircle, contentDescription = "الكاشير المحدد", tint = PosPrimary, modifier = Modifier.size(18.dp))</ID>
     <ID>MaxLineLength:SwitchCashierDialog.kt$Text("أو أدخل اسماً مخصصاً:", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)</ID>
@@ -1914,14 +1926,13 @@
     <ID>ReturnCount:CustomerDao.kt$CustomerDao$@Transaction suspend fun deleteCustomerIfUnlinked(id: Long): Boolean</ID>
     <ID>ReturnCount:CustomerDao.kt$CustomerDao$@Transaction suspend fun executeCustomerPaymentTransaction( customerId: Long, amount: Long, method: String, note: String, userId: Long?, now: Long = System.currentTimeMillis(), ): Long</ID>
     <ID>ReturnCount:CustomerDao.kt$CustomerDao$@Transaction suspend fun removeOrDeactivateCustomer( id: Long, userId: Long? = null, ): RemovalOutcome</ID>
-    <ID>ReturnCount:CustomerReports.kt$CustomerReports$fun reconciliationReport( def: ReportDef, raw: CustomerLedgerRaw, check: CustomerBalanceCheck?, ): ReportTable</ID>
-    <ID>ReturnCount:CustomerReports.kt$CustomerReports$suspend fun build( request: ReportRequest, dao: ReportDao, reconciliation: ReconciliationDao, formats: ReportFormats = ReportFormats(), ): ReportTable</ID>
+    <ID>ReturnCount:CustomerStatementReports.kt$CustomerStatementReports$fun reconciliationReport( def: ReportDef, raw: CustomerLedgerRaw, check: CustomerBalanceCheck?, ): ReportTable</ID>
     <ID>ReturnCount:DocumentNumbers.kt$DocumentNumbers$fun sameNumber( number: String, input: String, ): Boolean</ID>
     <ID>ReturnCount:ImageStorage.kt$ImageStorage$fun resolveImagePath( context: Context, imageUriOrPath: String, fileNameFallback: String = "logo", ): String</ID>
     <ID>ReturnCount:ImageStorage.kt$ImageStorage$fun saveProductImage( context: Context, uri: Uri, fileName: String, ): String?</ID>
     <ID>ReturnCount:InventoryCostCalculator.kt$InventoryCostCalculator$fun weightedAverageUnitCost( currentStockMilli: Long, currentUnitCostMilliQirsh: Long, receivedStockMilli: Long, totalCostQirsh: Long, ): Long?</ID>
     <ID>ReturnCount:InventoryReports.kt$InventoryReports$internal fun expiryDayStart( date: String, zone: TimeZone, ): Long?</ID>
-    <ID>ReturnCount:InventoryReports.kt$InventoryReports$suspend fun build( request: ReportRequest, dao: ReportDao, formats: ReportFormats = ReportFormats(), nowMillis: Long = System.currentTimeMillis(), ): ReportTable</ID>
+    <ID>ReturnCount:InventoryReports.kt$InventoryReports$suspend fun build( request: ReportRequest, reportRepository: ReportRepository, formats: ReportFormats = ReportFormats(), nowMillis: Long = System.currentTimeMillis(), ): ReportTable</ID>
     <ID>ReturnCount:LicenseManager.kt$LicenseManager$private fun evaluate( context: Context, rawToken: String, commitClock: Boolean, ): State</ID>
     <ID>ReturnCount:LicenseManager.kt$LicenseManager$private fun trialState(context: Context): State</ID>
     <ID>ReturnCount:LicenseManager.kt$LicenseManager$private fun verifySignature(rawToken: String): Triple&lt;String, String, String&gt;?</ID>
@@ -2009,7 +2020,6 @@
     <ID>TooManyFunctions:CustomerContactsDao.kt$CustomerContactsDao</ID>
     <ID>TooManyFunctions:CustomerContactsRepository.kt$CustomerContactsRepository</ID>
     <ID>TooManyFunctions:CustomerDao.kt$CustomerDao : ShiftDao</ID>
-    <ID>TooManyFunctions:CustomerReports.kt$CustomerReports</ID>
     <ID>TooManyFunctions:DataTransferOperations.kt$DataTransferOperations</ID>
     <ID>TooManyFunctions:ExpenseCashDao.kt$ExpenseCashDao : AuditDao</ID>
     <ID>TooManyFunctions:HeldInvoiceDao.kt$HeldInvoiceDao</ID>
@@ -2028,7 +2038,6 @@
     <ID>TooManyFunctions:PurchaseOperations.kt$PurchaseOperations</ID>
     <ID>TooManyFunctions:RecipeDao.kt$RecipeDao</ID>
     <ID>TooManyFunctions:ReconciliationDao.kt$ReconciliationDao</ID>
-    <ID>TooManyFunctions:ReportDao.kt$ReportDao</ID>
     <ID>TooManyFunctions:ReportExporter.kt$ReportExporter</ID>
     <ID>TooManyFunctions:ReportRenderer.kt$ReportBlocks$Builder</ID>
     <ID>TooManyFunctions:ReturnsDao.kt$ReturnsDao : OrderDao</ID>
@@ -2085,7 +2094,6 @@
     <ID>UnusedPrivateProperty:EscPosHelper.kt$EscPosHelper$private val LF: Byte = 0x0A</ID>
     <ID>UnusedPrivateProperty:FinancialMathComprehensiveTest.kt$FinancialMathComprehensiveTest.Companion$private const val CATEGORY_MEALS_AND_BURGERS = "الوجبات والبرجر"</ID>
     <ID>UnusedPrivateProperty:LoginScreen.kt$var dropdownExpanded by remember { mutableStateOf(false) }</ID>
-    <ID>UnusedPrivateProperty:MainActivity.kt$MainActivity$val printerSettingsState by posViewModel.printerSettings.collectAsState()</ID>
     <ID>UnusedPrivateProperty:PastShiftItemCard.kt$val isSurplus = diff &gt; 0.01</ID>
     <ID>UnusedPrivateProperty:PrinterConfig.kt$PrinterConfigManager$private val CMD_ALIGN_LEFT = byteArrayOf(ESC, 0x61, 0x00)</ID>
     <ID>UnusedPrivateProperty:PrinterConfig.kt$PrinterConfigManager$private val CMD_SELECT_CODEPAGE_CP864 = byteArrayOf(ESC, 0x74, 22) // CP864 (Arabic)</ID>

@@ -40,9 +40,12 @@ import com.moamen.pos.ui.theme.PosSecondary
 import com.moamen.pos.ui.theme.Slate100
 import com.moamen.pos.ui.theme.Slate200
 import com.moamen.pos.ui.theme.Slate50
+import com.moamen.pos.ui.viewmodel.InventoryViewModel
 import com.moamen.pos.ui.viewmodel.PosViewModel
+import com.moamen.pos.ui.viewmodel.ProductsViewModel
 import com.moamen.pos.util.Money
 import com.moamen.pos.util.Qty
+import org.koin.androidx.compose.koinViewModel
 import java.util.*
 
 private val CardBorder = Slate100
@@ -54,8 +57,10 @@ fun RecipeEngineScreen(
     onBack: () -> Unit,
 ) {
     val context = LocalContext.current
-    val allProductViews by viewModel.allProductViews.collectAsStateWithLifecycle()
-    val allIngredients by viewModel.allIngredients.collectAsStateWithLifecycle()
+    val inventoryViewModel: InventoryViewModel = koinViewModel()
+    val productsViewModel: ProductsViewModel = koinViewModel()
+    val allProductViews by productsViewModel.productViews.collectAsStateWithLifecycle()
+    val allIngredients by inventoryViewModel.stockItems.collectAsStateWithLifecycle()
     val appSettings by viewModel.appSettings.collectAsStateWithLifecycle()
     val selectedAnalysis by viewModel.selectedProductCostAnalysis.collectAsStateWithLifecycle()
 

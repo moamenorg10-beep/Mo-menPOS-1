@@ -106,8 +106,7 @@ fun UserPermissionsScreen(
     onBack: () -> Unit,
 ) {
     val context = LocalContext.current
-    val allUsers by viewModel.allUsers.collectAsStateWithLifecycle()
-    val currentUser by viewModel.currentUser.collectAsStateWithLifecycle()
+    val (allUsers, _, currentUser) = rememberSessionUsersState()
 
     var showAddUserDialog by remember { mutableStateOf(false) }
     var userToEditPermissions by remember { mutableStateOf<User?>(null) }

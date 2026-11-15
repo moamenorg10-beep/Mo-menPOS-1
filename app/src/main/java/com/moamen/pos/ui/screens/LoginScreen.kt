@@ -85,10 +85,8 @@ fun LoginScreen(
     onBack: (() -> Unit)? = null,
 ) {
     val context = LocalContext.current
-    val allUsers by viewModel.allUsers.collectAsStateWithLifecycle()
-    val activeUsers by viewModel.activeUsers.collectAsStateWithLifecycle()
+    val (allUsers, activeUsers, currentUser) = rememberSessionUsersState()
     val appSettings by viewModel.appSettings.collectAsStateWithLifecycle()
-    val currentUser by viewModel.currentUser.collectAsStateWithLifecycle()
 
     // قائمة المستخدمين النشطين
     val availableUsers = if (activeUsers.isNotEmpty()) activeUsers else allUsers

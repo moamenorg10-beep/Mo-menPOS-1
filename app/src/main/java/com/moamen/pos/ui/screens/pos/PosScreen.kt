@@ -38,8 +38,12 @@ import com.moamen.pos.ui.theme.Red50
 import com.moamen.pos.ui.theme.Red600
 import com.moamen.pos.ui.theme.Red800
 import com.moamen.pos.ui.theme.Red900
+import com.moamen.pos.ui.viewmodel.CustomersViewModel
 import com.moamen.pos.ui.viewmodel.PosViewModel
+import com.moamen.pos.ui.viewmodel.ProductsViewModel
+import com.moamen.pos.ui.viewmodel.ShiftsViewModel
 import com.moamen.pos.util.Money
+import org.koin.androidx.compose.koinViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -50,6 +54,9 @@ fun PosScreen(
 ) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
+    val customersViewModel: CustomersViewModel = koinViewModel()
+    val productsViewModel: ProductsViewModel = koinViewModel()
+    val shiftsViewModel: ShiftsViewModel = koinViewModel()
     val appSettings by viewModel.appSettings.collectAsStateWithLifecycle()
     val products by viewModel.filteredProducts.collectAsStateWithLifecycle()
     val cart by viewModel.cart.collectAsStateWithLifecycle()
@@ -57,7 +64,7 @@ fun PosScreen(
     val cartTotal by viewModel.cartTotal.collectAsStateWithLifecycle()
     val cartCount by viewModel.cartItemCount.collectAsStateWithLifecycle()
     val checkoutInProgress by viewModel.checkoutInProgress.collectAsStateWithLifecycle()
-    val activeShift by viewModel.activeShift.collectAsStateWithLifecycle()
+    val activeShift by shiftsViewModel.activeShift.collectAsStateWithLifecycle()
     val selectedCategory by viewModel.selectedCategory.collectAsStateWithLifecycle()
     val searchQuery by viewModel.searchQuery.collectAsStateWithLifecycle()
 
@@ -67,11 +74,11 @@ fun PosScreen(
     val orderDiscountValue by viewModel.orderDiscountValue.collectAsStateWithLifecycle()
     val customerPhone by viewModel.customerPhone.collectAsStateWithLifecycle()
     val customerAddress by viewModel.customerAddress.collectAsStateWithLifecycle()
-    val allCustomers by viewModel.allCustomers.collectAsStateWithLifecycle()
+    val allCustomers by customersViewModel.customers.collectAsStateWithLifecycle()
     val editingOrderId by viewModel.editingOrderId.collectAsStateWithLifecycle()
     val selectedCustomer by viewModel.selectedCustomer.collectAsStateWithLifecycle()
     val heldInvoices by viewModel.heldInvoicesWithDetails.collectAsStateWithLifecycle()
-    val allAddons by viewModel.allProductAddons.collectAsStateWithLifecycle()
+    val allAddons by productsViewModel.productAddons.collectAsStateWithLifecycle()
     val redeemedPoints by viewModel.redeemedPoints.collectAsStateWithLifecycle()
     val uiState = remember { PosScreenState(customerPhone, customerAddress, deliveryFee) }
 

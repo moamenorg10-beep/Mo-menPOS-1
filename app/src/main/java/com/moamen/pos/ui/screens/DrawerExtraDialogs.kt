@@ -68,7 +68,7 @@ import com.moamen.pos.data.model.OrderStatus
 import com.moamen.pos.data.model.PurchasePaymentStatus
 import com.moamen.pos.data.model.PurchasePaymentType
 import com.moamen.pos.ui.components.LazyKeys
-import com.moamen.pos.ui.components.OrdersWindowEffect
+import com.moamen.pos.ui.components.rememberOrdersWindow
 import com.moamen.pos.ui.icons.Close
 import com.moamen.pos.ui.icons.Edit
 import com.moamen.pos.ui.icons.Info
@@ -93,11 +93,13 @@ import com.moamen.pos.ui.theme.Slate500
 import com.moamen.pos.ui.theme.Slate600
 import com.moamen.pos.ui.theme.WhatsAppGreen
 import com.moamen.pos.ui.viewmodel.PosViewModel
+import com.moamen.pos.ui.viewmodel.SuppliersViewModel
 import com.moamen.pos.util.AppDateFormatter
 import com.moamen.pos.util.LicenseManager
 import com.moamen.pos.util.Money
 import com.moamen.pos.util.asLtr
 import com.moamen.pos.util.invoiceNumberLtr
+import org.koin.androidx.compose.koinViewModel
 import java.util.Date
 import java.util.Locale
 
@@ -111,13 +113,13 @@ fun EditInvoiceDialog(
     onNavigateToPurchases: () -> Unit = {},
     onDismiss: () -> Unit,
 ) {
-    val orders by viewModel.loadedOrders.collectAsStateWithLifecycle()
-    val purchaseInvoices by viewModel.allPurchaseInvoices.collectAsStateWithLifecycle()
+    val suppliersViewModel: SuppliersViewModel = koinViewModel()
+    val purchaseInvoices by suppliersViewModel.purchaseInvoices.collectAsStateWithLifecycle()
     val appSettings by viewModel.appSettings.collectAsStateWithLifecycle()
     val invoicePreview = rememberInvoicePreviewState()
     var selectedTab by remember { mutableIntStateOf(0) } // 0 = Sales, 1 = Purchases
     var searchQuery by remember { mutableStateOf("") }
-    OrdersWindowEffect(viewModel, "edit_invoice", if (searchQuery.isBlank()) null else 0L)
+    val orders by rememberOrdersWindow("edit_invoice", if (searchQuery.isBlank()) null else 0L)
     val sdf = remember { AppDateFormatter("yyyy/MM/dd HH:mm", Locale.forLanguageTag("ar")) }
 
     val activeOrders =

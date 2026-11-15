@@ -7,7 +7,7 @@ import com.moamen.pos.data.DiscountOrderRow
 import com.moamen.pos.data.SalesBucketRow
 import com.moamen.pos.data.StoreMovementRaw
 import com.moamen.pos.data.TaxItemRow
-import com.moamen.pos.data.dao.ReportDao
+import com.moamen.pos.data.repository.ReportRepository
 import com.moamen.pos.util.AppDateFormatter
 import com.moamen.pos.util.Money
 import com.moamen.pos.util.Qty
@@ -19,7 +19,7 @@ import java.util.TimeZone
 
 /*
  * خطة صفحة الاستعلامات — المرحلة 2 (المتجر والمبيعات): مُنشئات التقارير.
- * كل مُنشئ دالة خالصة تأخذ صفوف [ReportDao] وتُرجع [ReportTable]؛ فهي قابلة للاختبار بلا واجهة.
+ * كل مُنشئ دالة خالصة يقرأ عبر [ReportRepository] ويُرجع [ReportTable]؛ فهو قابل للاختبار بلا واجهة.
  * المبالغ بالقرش وتُنسَّق عبر Money.format فقط. الأيام تُحسب بالمنطقة الزمنية في [ReportFormats] (الافتراضية: جهاز المستخدم).
  *
  * الصفوف الثلاثة ذات العرض التفاعلي المنقول من الصفحة القديمة (تقارير الأرباح، عرض فواتير المبيعات، الفواتير المرتجعة)
@@ -112,24 +112,24 @@ object SalesStoreReports {
 
     fun isBuilt(def: ReportDef): Boolean = def.id in BUILT_IDS
 
-    /** يقرأ بيانات الصف من [dao] ويبنى جدوله. أي صف لم يُبنَ بعد يرجع الجدول المؤقت. */
+    /** يقرأ بيانات الصف من [repository] ويبني جدوله. أي صف لم يُبنَ بعد يرجع الجدول المؤقت. */
     suspend fun build(
         request: ReportRequest,
-        dao: ReportDao,
+        repository: ReportRepository,
         formats: ReportFormats = ReportFormats(),
     ): ReportTable {
         val def = request.def
         val from = request.fromMillis
         val to = request.toMillis
         return when (def.id) {
-            "store_movement" -> storeMovement(def, dao.loadStoreMovement(from, to), formats)
-            "store_movement_chart" -> storeMovementChart(def, dao.loadStoreMovement(from, to), formats)
-            "sales_report" -> salesReport(def, dao.getSalesBuckets(from, to), formats)
-            "sales_discounts" -> salesDiscounts(def, dao.getDiscountOrders(from, to), formats)
-            "sales_credit_invoices" -> salesCreditInvoices(def, dao.getCreditOrders(from, to), formats)
-            "sales_cancelled" -> salesCancelled(def, dao.getCancelledOrders(from, to), formats)
-            "tax_by_item" -> dao.loadTaxByItem(from, to).let { taxByItem(def, it.rows, it.salesTax) }
-            "tax_by_customer" -> taxByCustomer(def, dao.getTaxByCustomer(from, to))
+            "store_movement" -> storeMovement(def, repository.loadStoreMovement(from, to), formats)
+            "store_movement_chart" -> storeMovementChart(def, repository.loadStoreMovement(from, to), formats)
+            "sales_report" -> salesReport(def, repository.getSalesBuckets(from, to), formats)
+            "sales_discounts" -> salesDiscounts(def, repository.getDiscountOrders(from, to), formats)
+            "sales_credit_invoices" -> salesCreditInvoices(def, repository.getCreditOrders(from, to), formats)
+            "sales_cancelled" -> salesCancelled(def, repository.getCancelledOrders(from, to), formats)
+            "tax_by_item" -> repository.loadTaxByItem(from, to).let { taxByItem(def, it.rows, it.salesTax) }
+            "tax_by_customer" -> taxByCustomer(def, repository.getTaxByCustomer(from, to))
             else -> ReportTables.pending(def)
         }
     }

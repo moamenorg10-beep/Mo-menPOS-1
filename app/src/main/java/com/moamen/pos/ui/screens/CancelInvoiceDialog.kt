@@ -75,7 +75,7 @@ import com.moamen.pos.data.model.PurchaseInvoice
 import com.moamen.pos.data.model.PurchasePaymentStatus
 import com.moamen.pos.data.model.PurchasePaymentType
 import com.moamen.pos.ui.components.LazyKeys
-import com.moamen.pos.ui.components.OrdersWindowEffect
+import com.moamen.pos.ui.components.rememberOrdersWindow
 import com.moamen.pos.ui.icons.Close
 import com.moamen.pos.ui.icons.DeleteForever
 import com.moamen.pos.ui.icons.Receipt
@@ -87,6 +87,7 @@ import com.moamen.pos.ui.theme.PosDanger
 import com.moamen.pos.ui.theme.PosPrimary
 import com.moamen.pos.ui.theme.PosSuccess
 import com.moamen.pos.ui.viewmodel.PosViewModel
+import com.moamen.pos.ui.viewmodel.SuppliersViewModel
 import com.moamen.pos.util.AppDateFormatter
 import com.moamen.pos.util.Money
 import com.moamen.pos.util.ReceiptLayout
@@ -94,6 +95,7 @@ import com.moamen.pos.util.asLtr
 import com.moamen.pos.util.formatQty
 import com.moamen.pos.util.invoiceNumberLtr
 import com.moamen.pos.util.orderTypeLabelAr
+import org.koin.androidx.compose.koinViewModel
 import java.util.Date
 import java.util.Locale
 
@@ -107,13 +109,13 @@ fun CancelInvoiceDialog(
     onDismiss: () -> Unit,
 ) {
     val context = LocalContext.current
-    val orders by viewModel.loadedOrders.collectAsStateWithLifecycle()
-    val purchaseInvoices by viewModel.allPurchaseInvoices.collectAsStateWithLifecycle()
+    val suppliersViewModel: SuppliersViewModel = koinViewModel()
+    val purchaseInvoices by suppliersViewModel.purchaseInvoices.collectAsStateWithLifecycle()
     val appSettings by viewModel.appSettings.collectAsStateWithLifecycle()
 
     var selectedTab by remember { mutableIntStateOf(0) } // 0 = Sales, 1 = Purchases
     var searchQuery by remember { mutableStateOf("") }
-    OrdersWindowEffect(viewModel, "cancel_invoice", if (searchQuery.isBlank()) null else 0L)
+    val orders by rememberOrdersWindow("cancel_invoice", if (searchQuery.isBlank()) null else 0L)
     var selectedFilter by remember { mutableStateOf("ACTIVE") } // ALL, ACTIVE, CANCELLED
     var orderToCancel by remember { mutableStateOf<Order?>(null) }
     var purchaseInvoiceToCancel by remember { mutableStateOf<PurchaseInvoice?>(null) }

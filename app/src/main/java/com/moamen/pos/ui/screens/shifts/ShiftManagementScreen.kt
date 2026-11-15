@@ -40,7 +40,11 @@ import com.moamen.pos.ui.icons.History
 import com.moamen.pos.ui.icons.ReceiptLong
 import com.moamen.pos.ui.icons.SwapHoriz
 import com.moamen.pos.ui.theme.PosPrimary
+import com.moamen.pos.ui.viewmodel.OrdersViewModel
 import com.moamen.pos.ui.viewmodel.PosViewModel
+import com.moamen.pos.ui.viewmodel.SessionViewModel
+import com.moamen.pos.ui.viewmodel.ShiftsViewModel
+import org.koin.androidx.compose.koinViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -48,17 +52,20 @@ fun ShiftManagementScreen(
     viewModel: PosViewModel,
     onBack: () -> Unit,
 ) {
-    val activeShift by viewModel.activeShift.collectAsStateWithLifecycle()
-    val allShifts by viewModel.allShifts.collectAsStateWithLifecycle()
+    val shiftsViewModel: ShiftsViewModel = koinViewModel()
+    val ordersViewModel: OrdersViewModel = koinViewModel()
+    val sessionViewModel: SessionViewModel = koinViewModel()
+    val activeShift by shiftsViewModel.activeShift.collectAsStateWithLifecycle()
+    val allShifts by shiftsViewModel.shifts.collectAsStateWithLifecycle()
     val appSettings by viewModel.appSettings.collectAsStateWithLifecycle()
     val printerSettings by viewModel.printerSettings.collectAsStateWithLifecycle()
-    val activeUsers by viewModel.activeUsers.collectAsStateWithLifecycle()
-    val allUsers by viewModel.allUsers.collectAsStateWithLifecycle()
+    val activeUsers by sessionViewModel.activeUsers.collectAsStateWithLifecycle()
+    val allUsers by sessionViewModel.users.collectAsStateWithLifecycle()
 
-    val allOrders by viewModel.loadedOrders.collectAsStateWithLifecycle()
-    val allExpenses by viewModel.allExpenses.collectAsStateWithLifecycle()
-    val allCashTransactions by viewModel.allCashTransactions.collectAsStateWithLifecycle()
-    val allReturnTransactions by viewModel.allReturnTransactions.collectAsStateWithLifecycle()
+    val allOrders by ordersViewModel.orders.collectAsStateWithLifecycle()
+    val allExpenses by shiftsViewModel.expenses.collectAsStateWithLifecycle()
+    val allCashTransactions by shiftsViewModel.cashTransactions.collectAsStateWithLifecycle()
+    val allReturnTransactions by shiftsViewModel.returnTransactions.collectAsStateWithLifecycle()
 
     // حالة الشاشة: التبويب المختار وظهور الحوارات
     val uiState = remember { ShiftManagementScreenState() }

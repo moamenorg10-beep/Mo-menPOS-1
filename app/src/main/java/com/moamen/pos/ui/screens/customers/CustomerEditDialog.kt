@@ -44,6 +44,7 @@ import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import com.moamen.pos.data.model.Customer
 import com.moamen.pos.ui.theme.PosPrimary
+import com.moamen.pos.ui.viewmodel.CustomersViewModel
 import com.moamen.pos.ui.viewmodel.PosViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -52,6 +53,7 @@ fun CustomerEditDialog(
     customerForEdit: Customer,
     uiState: CustomersScreenState,
     viewModel: PosViewModel,
+    customersViewModel: CustomersViewModel,
     context: Context,
 ) {
     Dialog(
@@ -103,8 +105,8 @@ fun CustomerEditDialog(
                     )
 
                     androidx.compose.runtime.LaunchedEffect(customerForEdit.id) {
-                        uiState.editExtraPhonesInput = viewModel.getExtraPhones(customerForEdit.id)
-                        uiState.editExtraAddressesInput = viewModel.getExtraAddresses(customerForEdit.id)
+                        uiState.editExtraPhonesInput = customersViewModel.getExtraPhones(customerForEdit.id)
+                        uiState.editExtraAddressesInput = customersViewModel.getExtraAddresses(customerForEdit.id)
                     }
 
                     MultiValueField(

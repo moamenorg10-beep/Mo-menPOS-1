@@ -14,17 +14,20 @@ import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.moamen.pos.data.ReportData
 import com.moamen.pos.ui.viewmodel.PosViewModel
+import com.moamen.pos.ui.viewmodel.ReportsViewModel
 import com.moamen.pos.util.AppDateFormatter
 import com.moamen.pos.util.PrinterConfigManager
 import com.moamen.pos.util.ReportsPrefs
 import com.moamen.pos.util.SavedReportPeriod
 import kotlinx.coroutines.CancellationException
+import org.koin.androidx.compose.koinViewModel
 import java.util.Calendar
 import java.util.Date
 import java.util.Locale
@@ -42,31 +45,32 @@ fun ReportsScreen(
     viewModel: PosViewModel,
     onBack: () -> Unit,
 ) {
+    val reportsViewModel: ReportsViewModel = koinViewModel()
     val context = LocalContext.current
-    val ingredients by viewModel.allIngredients.collectAsStateWithLifecycle()
-    val customers by viewModel.allCustomers.collectAsStateWithLifecycle()
-    val suppliers by viewModel.allSuppliers.collectAsStateWithLifecycle()
-    val allExpenses by viewModel.allExpenses.collectAsStateWithLifecycle()
+    val ingredients by reportsViewModel.ingredients.collectAsStateWithLifecycle()
+    val customers by reportsViewModel.customers.collectAsStateWithLifecycle()
+    val suppliers by reportsViewModel.suppliers.collectAsStateWithLifecycle()
+    val allExpenses by reportsViewModel.expenses.collectAsStateWithLifecycle()
     val appSettings by viewModel.appSettings.collectAsStateWithLifecycle()
     val printerSettings = remember { PrinterConfigManager.getSettings(context) }
 
     // الفترة: الافتراضية التي حفظها المستخدم إن وُجدت، وإلا اليوم
     val savedPeriod = remember { ReportsPrefs.loadPeriod(context) }
     val (defaultStartMillis, defaultEndMillis) = remember { reportTodayBounds() }
-    var selectedPreset by remember {
+    var selectedPreset by rememberSaveable {
         mutableStateOf(
             ReportDateFilterPreset.values().firstOrNull { it.name == savedPeriod?.presetName }
                 ?: ReportDateFilterPreset.TODAY,
         )
     }
-    var customStartMillis by remember { mutableStateOf(savedPeriod?.startMillis ?: defaultStartMillis) }
-    var customEndMillis by remember { mutableStateOf(savedPeriod?.endMillis ?: defaultEndMillis) }
+    var customStartMillis by rememberSaveable { mutableStateOf(savedPeriod?.startMillis ?: defaultStartMillis) }
+    var customEndMillis by rememberSaveable { mutableStateOf(savedPeriod?.endMillis ?: defaultEndMillis) }
 
-    var showCustomRangeDialog by remember { mutableStateOf(false) }
-    var showQuickPeriodsDialog by remember { mutableStateOf(false) }
+    var showCustomRangeDialog by rememberSaveable { mutableStateOf(false) }
+    var showQuickPeriodsDialog by rememberSaveable { mutableStateOf(false) }
     // المرحلة 8: التقرير الذي تُعرض له نافذة التصدير (حفظ PDF / CSV والطباعة والمشاركة في ReportExportHost)
     var exportJob by remember { mutableStateOf<ReportExportJob?>(null) }
-    var orderSearchQuery by remember { mutableStateOf("") }
+    var orderSearchQuery by rememberSaveable { mutableStateOf("") }
 
     // التقرير المفتوح (null = قائمة الاستعلامات) ومعاملاته، والتقرير الذي ينتظر اختيار معاملاته
     var openDef by remember { mutableStateOf<ReportDef?>(null) }
@@ -85,7 +89,7 @@ fun ReportsScreen(
                 }
             }
         }
-    var cashMethod by remember { mutableStateOf(reportCashMethodOf(ReportsPrefs.getCashMethodName(context))) }
+    var cashMethod by rememberSaveable { mutableStateOf(reportCashMethodOf(ReportsPrefs.getCashMethodName(context))) }
 
     // حساب بداية ونهاية الفترة بناءً على الفلتر المختار
     val (filterStartMillis, filterEndMillis) =
@@ -95,7 +99,7 @@ fun ReportsScreen(
 
     // المرحلة 7-أ: أرقام الفترة تُجمَّع في SQL (فهارس التاريخ) وتُحمَّل قوائم الفترة فقط، لا الجداول كاملة.
     val report by remember(filterStartMillis, filterEndMillis) {
-        viewModel.observeReport(filterStartMillis, filterEndMillis)
+        reportsViewModel.observeReport(filterStartMillis, filterEndMillis)
     }.collectAsStateWithLifecycle(initialValue = ReportData())
     val summary = report.summary
 
@@ -261,8 +265,7 @@ fun ReportsScreen(
         if (legacyView == null) {
             // المراحل 2 إلى 7: الصفوف المبنيّة تُحمَّل بياناتها من ReportDao وتُعاد عند تغيّر الفترة أو المعاملات (العميل...)
             // أو أرقام التقرير؛ وما لم يُبنَ بعد يعرض الجدول المؤقت لمرحلته.
-            val reportDao = viewModel.reportDao
-            val reconciliationDao = viewModel.reconciliationDao
+            val reportRepository = reportsViewModel.reportRepository
             val reportTable by produceState<ReportTable>(
                 ReportTables.loading(activeDef),
                 request,
@@ -270,7 +273,7 @@ fun ReportsScreen(
             ) {
                 value =
                     try {
-                        ReportBuilders.build(request, reportDao, reconciliationDao, reportFormats)
+                        ReportBuilders.build(request, reportRepository, reportFormats)
                     } catch (e: CancellationException) {
                         throw e
                     } catch (e: android.database.sqlite.SQLiteException) {

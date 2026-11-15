@@ -24,9 +24,11 @@ import com.moamen.pos.ui.screens.InvoicePreviewHost
 import com.moamen.pos.ui.screens.barcode.BarcodeScannerModal
 import com.moamen.pos.ui.screens.rememberInvoicePreviewState
 import com.moamen.pos.ui.screens.showOrder
+import com.moamen.pos.ui.viewmodel.OrdersViewModel
 import com.moamen.pos.ui.viewmodel.PosViewModel
 import com.moamen.pos.util.AppDateFormatter
 import com.moamen.pos.util.invoiceNumberLtr
+import org.koin.androidx.compose.koinViewModel
 import java.util.Locale
 import java.util.concurrent.TimeUnit
 
@@ -43,10 +45,11 @@ fun CreateReturnTab(
     currency: String,
     onReturnProcessed: (String) -> Unit,
 ) {
+    val ordersViewModel: OrdersViewModel = koinViewModel()
     var searchQuery by remember { mutableStateOf("") }
     // المرتجع يغطي سنة كاملة افتراضياً، والبحث/المسح يوسّعان النافذة لكل الفواتير (المرحلة 4.1)
     val oneYearAgo = remember { System.currentTimeMillis() - TimeUnit.DAYS.toMillis(RETURN_WINDOW_DAYS) }
-    OrdersWindowEffect(viewModel, "sales_return", if (searchQuery.isBlank()) oneYearAgo else 0L)
+    OrdersWindowEffect(ordersViewModel, "sales_return", if (searchQuery.isBlank()) oneYearAgo else 0L)
     // نفس فلاتر صفحة الإلغاء: قابلة للإرجاع (الافتراضي) / الكل / مرتجعة
     var selectedFilter by remember { mutableStateOf(INVOICE_FILTER_ACTIVE) }
     val invoicePreview = rememberInvoicePreviewState()

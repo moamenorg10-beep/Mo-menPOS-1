@@ -6,8 +6,8 @@ import com.moamen.pos.data.ExpiryBatchRow
 import com.moamen.pos.data.ProductMovementRaw
 import com.moamen.pos.data.StockCategories
 import com.moamen.pos.data.StocktakeRow
-import com.moamen.pos.data.dao.ReportDao
 import com.moamen.pos.data.model.StockItem
+import com.moamen.pos.data.repository.ReportRepository
 import com.moamen.pos.util.Money
 import com.moamen.pos.util.Qty
 import java.math.BigDecimal
@@ -17,7 +17,7 @@ import java.util.TimeZone
 
 /*
  * خطة صفحة الاستعلامات — المرحلة 5 (المخازن): مُنشئات التقارير الستة.
- * كل مُنشئ دالة خالصة تأخذ صفوف [ReportDao] وتُرجع [ReportTable]؛ فهي قابلة للاختبار بلا واجهة.
+ * كل مُنشئ دالة خالصة تأخذ [ReportRepository] وتُرجع [ReportTable]؛ فهي قابلة للاختبار بلا واجهة.
  * الجرد (الثلاثة الأولى) بالأرصدة الحالية وقت فتح التقرير ولا يتأثر بالفترة؛ وكذلك «حسب تاريخ الانتهاء».
  * «حركة منتج» و«المنتجات التالفة» تتبعان الفترة. المبالغ بالقرش وتُنسَّق عبر Money.format فقط، والكميات عبر Qty.format.
  * «المنتج» هنا = مادة المخزون (`stock_items`)، وهي التي لها دفتر الحركات والدفعات.
@@ -50,10 +50,10 @@ object InventoryReports {
 
     fun isBuilt(def: ReportDef): Boolean = def.id in BUILT_IDS
 
-    /** يقرأ بيانات الصف من [dao] ويبني جدوله. [nowMillis] = «اليوم» لحساب أيام الانتهاء (يُحقن في الاختبار). */
+    /** يقرأ بيانات الصف من [reportRepository] ويبني جدوله. [nowMillis] = «اليوم» لحساب أيام الانتهاء (يُحقن في الاختبار). */
     suspend fun build(
         request: ReportRequest,
-        dao: ReportDao,
+        reportRepository: ReportRepository,
         formats: ReportFormats = ReportFormats(),
         nowMillis: Long = System.currentTimeMillis(),
     ): ReportTable {
@@ -62,31 +62,31 @@ object InventoryReports {
             "inventory_stocktake" -> {
                 stocktake(
                     def,
-                    dao.getStocktakeRows(),
+                    reportRepository.getStocktakeRows(),
                     showAll = request.isOptionOn(OPTION_SHOW_ALL),
                 )
             }
 
             "inventory_by_category" -> {
-                byCategory(def, dao.getStocktakeRows())
+                byCategory(def, reportRepository.getStocktakeRows())
             }
 
             "inventory_for_category" -> {
                 val category = request.params[ReportParam.CATEGORY] ?: return needCategory(def)
-                forCategory(def, dao.getStocktakeRows(), category.key)
+                forCategory(def, reportRepository.getStocktakeRows(), category.key)
             }
 
             "products_by_expiry" -> {
-                expiry(def, dao.getExpiryBatchRows(), formats, nowMillis)
+                expiry(def, reportRepository.getExpiryBatchRows(), formats, nowMillis)
             }
 
             "product_movement" -> {
                 val itemId = request.params[ReportParam.PRODUCT]?.key?.toLongOrNull() ?: return needProduct(def)
-                productMovement(def, dao.loadProductMovement(itemId, request.fromMillis, request.toMillis), formats)
+                productMovement(def, reportRepository.loadProductMovement(itemId, request.fromMillis, request.toMillis), formats)
             }
 
             "damaged_products" -> {
-                damaged(def, dao.getDamagedRows(request.fromMillis, request.toMillis), formats)
+                damaged(def, reportRepository.getDamagedRows(request.fromMillis, request.toMillis), formats)
             }
 
             else -> {

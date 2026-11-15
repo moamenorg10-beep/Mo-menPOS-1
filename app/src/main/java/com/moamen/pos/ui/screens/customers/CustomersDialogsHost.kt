@@ -8,12 +8,14 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import com.moamen.pos.ui.viewmodel.CustomersViewModel
 import com.moamen.pos.ui.viewmodel.PosViewModel
 import com.moamen.pos.util.AppSettings
 
 @Composable
 fun CustomersDialogsHost(
     viewModel: PosViewModel,
+    customersViewModel: CustomersViewModel,
     uiState: CustomersScreenState,
     appSettings: AppSettings,
     context: Context,
@@ -48,6 +50,7 @@ fun CustomersDialogsHost(
         CustomerProfileDialog(
             customer = customer,
             viewModel = viewModel,
+            customersViewModel = customersViewModel,
             currencySymbol = appSettings.currencySymbol,
             onDismiss = { uiState.selectedCustomerForDetails = null },
         )
@@ -59,6 +62,7 @@ fun CustomersDialogsHost(
             customerForEdit = customerForEdit,
             uiState = uiState,
             viewModel = viewModel,
+            customersViewModel = customersViewModel,
             context = context,
         )
     }

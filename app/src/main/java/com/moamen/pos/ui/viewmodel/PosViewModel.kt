@@ -3,19 +3,14 @@ package com.moamen.pos.ui.viewmodel
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
-import com.moamen.pos.data.AppDatabase
 import com.moamen.pos.data.CategoryNames
 import com.moamen.pos.data.DatabaseIntegrity
 import com.moamen.pos.data.ProductStockViolation
-import com.moamen.pos.data.ReportData
-import com.moamen.pos.data.dao.ReconciliationDao
-import com.moamen.pos.data.dao.ReportDao
 import com.moamen.pos.data.model.CartItem
 import com.moamen.pos.data.model.CashTransaction
 import com.moamen.pos.data.model.Category
 import com.moamen.pos.data.model.Customer
 import com.moamen.pos.data.model.CustomerAddress
-import com.moamen.pos.data.model.CustomerPayment
 import com.moamen.pos.data.model.CustomerPhone
 import com.moamen.pos.data.model.Expense
 import com.moamen.pos.data.model.HeldInvoiceWithDetails
@@ -44,8 +39,7 @@ import com.moamen.pos.data.model.UnitConversion
 import com.moamen.pos.data.model.User
 import com.moamen.pos.data.model.VariantRecipeDetail
 import com.moamen.pos.data.model.WasteRow
-import com.moamen.pos.data.repository.CustomerContactsRepository
-import com.moamen.pos.data.repository.PosRepository
+import com.moamen.pos.di.AppContainer
 import com.moamen.pos.sync.SyncManager
 import com.moamen.pos.util.AppDateFormatter
 import com.moamen.pos.util.AppLog
@@ -64,26 +58,21 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import org.koin.core.context.GlobalContext
 
 internal const val PERMISSION_DENIED_MESSAGE = "ليست لديك صلاحية تنفيذ هذه العملية."
 
 class PosViewModel(
     application: Application,
+    private val container: AppContainer = GlobalContext.get().get(),
+    private val sessionState: SessionState = SessionState(),
 ) : AndroidViewModel(application) {
-    private val db = AppDatabase.getDatabase(application)
-    private val repository = PosRepository(db.posDao())
-    private val customerContactsRepository = CustomerContactsRepository(db.customerContactsDao())
+    private val db = container.database
+    private val repository = container.posRepository
+    private val customerContactsRepository = container.customerContactsRepository
 
     // --- Users, Authentication & Permissions ---
-    val allUsers: StateFlow<List<User>> =
-        repository.allUsers
-            .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
-
-    val activeUsers: StateFlow<List<User>> =
-        repository.activeUsers
-            .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
-
-    private val _currentUser = MutableStateFlow<User?>(null)
+    private val _currentUser = sessionState.currentUser
     val currentUser: StateFlow<User?> = _currentUser.asStateFlow()
 
     // الصلاحيات في PermissionGate؛ هذه الدالة تفوّض إليه فتبقى كل نقاط الاستدعاء كما هي.
@@ -226,10 +215,6 @@ class PosViewModel(
         repository.allCustomers
             .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
 
-    val allCustomerPayments: StateFlow<List<CustomerPayment>> =
-        repository.allCustomerPayments
-            .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
-
     val allSuppliers: StateFlow<List<Supplier>> =
         repository.allSuppliers
             .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
@@ -246,30 +231,14 @@ class PosViewModel(
         repository.allReturnItems
             .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
 
-    /** تقرير الفترة [from, to]: أرقام مجمّعة بـ SQL + قوائم الفترة فقط (المرحلة 7-أ). */
-    fun observeReport(
-        from: Long,
-        to: Long,
-    ): Flow<ReportData> = repository.observeReport(from, to)
-
-    /** استعلامات التقارير (قراءة فقط) التي تبني منها صفحة الاستعلامات جداول صفوفها. */
-    val reportDao: ReportDao get() = repository.reports
-
-    /** مطابقة الأرصدة مع دفتر الحركات (قراءة فقط) لتقرير مطابقة حساب العميل. */
-    val reconciliationDao: ReconciliationDao get() = repository.reconciliation
-
     suspend fun getPurchaseInvoiceById(id: Long): PurchaseInvoice? = repository.getPurchaseInvoiceById(id)
 
     // --- Shifts & Z-Report Management ---
-    val allShifts: StateFlow<List<Shift>> =
-        repository.allShifts
-            .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
-
     val activeShift: StateFlow<Shift?> =
         repository.activeShift
             .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), null)
 
-    // الطلبات المحمَّلة للعرض = نافذة (آخر 90 يوماً + الوردية الحالية + ما تطلبه الشاشة)، لا كل التاريخ (المرحلة 4.1).
+    // Keep the operations façade's order window subscribed while shift operations are consumed.
     internal val ordersWindow = OrdersWindow(viewModelScope, repository, activeShift)
     val loadedOrders: StateFlow<List<Order>> = ordersWindow.orders
 
@@ -1560,8 +1529,6 @@ class PosViewModel(
     ) = auth.deleteUser(userId, onComplete)
 
     // --- Customer Order History ---
-    fun getOrdersForCustomer(customerId: Long): Flow<List<Order>> = repository.getOrdersForCustomer(customerId)
-
     // --- Purchases & Supply Invoices Management ---
     // المنطق كله في PurchaseOperations؛ هنا واجهة عامة ثابتة تفوّض إليه.
     private val purchases =
@@ -1666,10 +1633,9 @@ class PosViewModel(
             scope = viewModelScope,
             repository = repository,
             customerContactsRepository = customerContactsRepository,
-            customerContactsDao = db.customerContactsDao(),
             permissions = permissions,
             currentUserId = { _currentUser.value?.id },
-            ordersForCaller = db.posDao()::getOrdersForCallerSync,
+            ordersForCaller = repository::getOrdersForCaller,
             customers = { allCustomers.value },
             selectCustomer = ::selectCustomer,
             logFailure = ::logFailure,
@@ -1724,10 +1690,6 @@ class PosViewModel(
         id: Long,
         onComplete: (Boolean, String) -> Unit = { _, _ -> },
     ) = parties.deleteSupplier(id, onComplete)
-
-    suspend fun getExtraPhones(customerId: Long): List<String> = parties.getExtraPhones(customerId)
-
-    suspend fun getExtraAddresses(customerId: Long): List<String> = parties.getExtraAddresses(customerId)
 
     fun observeExtraPhones(customerId: Long): kotlinx.coroutines.flow.Flow<List<CustomerPhone>> = parties.observeExtraPhones(customerId)
 

@@ -4,6 +4,7 @@ import com.moamen.pos.data.model.Customer
 import com.moamen.pos.data.model.Expense
 import com.moamen.pos.data.model.Order
 import com.moamen.pos.data.model.Supplier
+import com.moamen.pos.data.repository.ReportRepository
 import com.moamen.pos.ui.screens.reports.LegacyReportView
 import com.moamen.pos.ui.screens.reports.ReportBuilders
 import com.moamen.pos.ui.screens.reports.ReportCatalog
@@ -96,7 +97,7 @@ class QueriesPhase8AuditTest : StockTestBase() {
             assertEquals(53 - LegacyReportView.values().size, defs.size)
             for (def in defs) {
                 assertTrue("${def.id}: لا مُنشئ له", ReportBuilders.isBuilt(def))
-                val table = ReportBuilders.build(requestFor(def), dao, dao)
+                val table = ReportBuilders.build(requestFor(def), ReportRepository(dao, dao))
                 assertExportable(def, table)
             }
         }

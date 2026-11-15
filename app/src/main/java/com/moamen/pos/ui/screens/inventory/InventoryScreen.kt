@@ -30,8 +30,10 @@ import com.moamen.pos.data.CategoryNames
 import com.moamen.pos.data.StockCategories
 import com.moamen.pos.ui.icons.Add
 import com.moamen.pos.ui.theme.PosPrimary
+import com.moamen.pos.ui.viewmodel.InventoryViewModel
 import com.moamen.pos.ui.viewmodel.PosViewModel
 import com.moamen.pos.util.BackupHelper
+import org.koin.androidx.compose.koinViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -40,8 +42,9 @@ fun InventoryScreen(
     onBack: () -> Unit,
 ) {
     val context = LocalContext.current
-    val ingredients by viewModel.allIngredients.collectAsStateWithLifecycle(initialValue = emptyList())
-    val lowStockItems by viewModel.lowStockIngredients.collectAsStateWithLifecycle(initialValue = emptyList())
+    val inventoryViewModel: InventoryViewModel = koinViewModel()
+    val ingredients by inventoryViewModel.stockItems.collectAsStateWithLifecycle()
+    val lowStockItems by inventoryViewModel.lowStockItems.collectAsStateWithLifecycle()
     val appSettings by viewModel.appSettings.collectAsStateWithLifecycle()
 
     val uiState = remember { InventoryScreenState() }

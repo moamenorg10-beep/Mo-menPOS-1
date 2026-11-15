@@ -13,7 +13,6 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.activity.viewModels
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -25,7 +24,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -37,12 +35,35 @@ import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
-import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import com.moamen.pos.navigation.AppRoute
+import com.moamen.pos.navigation.AppSettingsRoute
+import com.moamen.pos.navigation.BackupRestoreRoute
+import com.moamen.pos.navigation.CashSafeRoute
+import com.moamen.pos.navigation.CustomersRoute
+import com.moamen.pos.navigation.DashboardRoute
+import com.moamen.pos.navigation.ExpensesRoute
+import com.moamen.pos.navigation.InventoryRoute
+import com.moamen.pos.navigation.LoginRoute
+import com.moamen.pos.navigation.OrdersHistoryRoute
+import com.moamen.pos.navigation.PrinterSettingsRoute
+import com.moamen.pos.navigation.ProductsRoute
+import com.moamen.pos.navigation.PurchasesRoute
+import com.moamen.pos.navigation.RecipeBomRoute
+import com.moamen.pos.navigation.ReportsRoute
+import com.moamen.pos.navigation.ReturnsRoute
+import com.moamen.pos.navigation.SalesPosRoute
+import com.moamen.pos.navigation.ShiftsRoute
+import com.moamen.pos.navigation.SuppliersRoute
+import com.moamen.pos.navigation.SyncSettingsRoute
+import com.moamen.pos.navigation.UserPermissionsRoute
+import com.moamen.pos.navigation.appRouteFromKey
+import com.moamen.pos.navigation.navigateTo
 import com.moamen.pos.ui.screens.ActivationScreen
 import com.moamen.pos.ui.screens.BackupRestoreScreen
 import com.moamen.pos.ui.screens.CallerIdOverlay
@@ -70,6 +91,7 @@ import com.moamen.pos.ui.screens.sync.SyncSettingsScreen
 import com.moamen.pos.ui.screens.sync.SyncStatusBanner
 import com.moamen.pos.ui.theme.MyApplicationTheme
 import com.moamen.pos.ui.viewmodel.PosViewModel
+import com.moamen.pos.ui.viewmodel.SessionViewModel
 import com.moamen.pos.util.AppDispatchers
 import com.moamen.pos.util.AppLog
 import com.moamen.pos.util.AutoBackupManager
@@ -78,12 +100,14 @@ import com.moamen.pos.util.LicenseManager
 import com.moamen.pos.util.TrialServer
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
+import org.koin.androidx.compose.koinViewModel
+import org.koin.androidx.viewmodel.ext.android.viewModel
 
 class MainActivity : ComponentActivity() {
     private var callReceiver: CallReceiver? = null
 
     // نفس نسخة الـViewModel التي يستعملها setContent (مخزن النشاط)، لربط دورة حياة النشاط بالسحب الدوري للمزامنة
-    private val syncViewModel: PosViewModel by viewModels()
+    private val syncViewModel: PosViewModel by viewModel()
 
     override fun onStart() {
         super.onStart()
@@ -94,12 +118,11 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
-            val posViewModel: PosViewModel = viewModel()
-            val appSettings by posViewModel.appSettings.collectAsState()
-            val receiptText by posViewModel.lastCheckoutReceipt.collectAsState()
-            val lastOrder by posViewModel.lastCheckoutOrder.collectAsState()
-            val lastItems by posViewModel.lastCheckoutItems.collectAsState()
-            val printerSettingsState by posViewModel.printerSettings.collectAsState()
+            val posViewModel: PosViewModel = koinViewModel()
+            val appSettings by posViewModel.appSettings.collectAsStateWithLifecycle()
+            val receiptText by posViewModel.lastCheckoutReceipt.collectAsStateWithLifecycle()
+            val lastOrder by posViewModel.lastCheckoutOrder.collectAsStateWithLifecycle()
+            val lastItems by posViewModel.lastCheckoutItems.collectAsStateWithLifecycle()
             val context = LocalContext.current
             var licensed by remember { mutableStateOf(LicenseManager.isActivated(context)) }
             // بلا مفتاح: نزامن الفترة التجريبية مع الخادم. لو الحالة المحفوظة لا تسمح بالدخول نعرض شاشة انتظار أثناء المزامنة
@@ -260,39 +283,40 @@ class MainActivity : ComponentActivity() {
 fun MomenPosApp(viewModel: PosViewModel) {
     val navController = rememberNavController()
     val context = LocalContext.current
-    val currentUser by viewModel.currentUser.collectAsState()
+    val sessionViewModel: SessionViewModel = koinViewModel()
+    val currentUser by sessionViewModel.currentUser.collectAsStateWithLifecycle()
     val backStackEntry by navController.currentBackStackEntryAsState()
 
     LaunchedEffect(currentUser, backStackEntry?.destination?.route) {
-        val currentRoute = backStackEntry?.destination?.route
-        if (currentUser == null && currentRoute != null && currentRoute != "login") {
-            navController.navigate("login") {
+        val isLoginRoute = backStackEntry?.destination?.route == LoginRoute::class.qualifiedName
+        if (currentUser == null && backStackEntry != null && !isLoginRoute) {
+            navController.navigate(LoginRoute) {
                 popUpTo(navController.graph.findStartDestination().id) { inclusive = true }
                 launchSingleTop = true
             }
         }
     }
 
-    fun navigateWithPermission(route: String) {
+    fun navigateWithPermission(route: AppRoute) {
         val user = currentUser
         val allowed =
             when (route) {
-                "sales_pos" -> user?.canAccessPos == true
-                "inventory", "products" -> user?.canAccessInventory == true
-                "reports", "orders_history" -> user?.canAccessReports == true
-                "purchases" -> user?.canAccessPurchases == true
-                "expenses" -> user?.canAccessExpenses == true
-                "cash_safe" -> user?.canAccessCashSafe == true
-                "returns" -> user?.canAccessReturns == true
-                "recipe_bom" -> user?.canAccessRecipes == true
-                "shifts" -> user?.canAccessShifts == true
-                "app_settings", "printer_settings", "backup_restore", "sync_settings" -> user?.canAccessSettings == true
-                "user_permissions" -> user?.canManageUsers == true
-                "customers", "suppliers" -> user?.canAccessPos == true
+                SalesPosRoute -> user?.canAccessPos == true
+                InventoryRoute, ProductsRoute -> user?.canAccessInventory == true
+                ReportsRoute, OrdersHistoryRoute -> user?.canAccessReports == true
+                PurchasesRoute -> user?.canAccessPurchases == true
+                ExpensesRoute -> user?.canAccessExpenses == true
+                CashSafeRoute -> user?.canAccessCashSafe == true
+                ReturnsRoute -> user?.canAccessReturns == true
+                RecipeBomRoute -> user?.canAccessRecipes == true
+                ShiftsRoute -> user?.canAccessShifts == true
+                AppSettingsRoute, PrinterSettingsRoute, BackupRestoreRoute, SyncSettingsRoute -> user?.canAccessSettings == true
+                UserPermissionsRoute -> user?.canManageUsers == true
+                CustomersRoute, SuppliersRoute -> user?.canAccessPos == true
                 else -> user != null
             }
         if (allowed) {
-            navController.navigate(route)
+            navController.navigateTo(route)
         } else {
             Toast.makeText(context, "عفواً، لا تملك صلاحية الوصول إلى هذا القسم", Toast.LENGTH_SHORT).show()
         }
@@ -307,16 +331,17 @@ fun MomenPosApp(viewModel: PosViewModel) {
             NavHost(
                 modifier = Modifier.widthIn(max = 1440.dp).fillMaxSize(),
                 navController = navController,
-                startDestination = "login",
+                startDestination = LoginRoute,
             ) {
-                composable("dashboard") {
+                composable<DashboardRoute> {
                     DashboardScreen(
                         viewModel = viewModel,
-                        onNavigate = { route ->
-                            if (route == "login") {
+                        onNavigate = { routeKey ->
+                            val route = appRouteFromKey(routeKey)
+                            if (route == LoginRoute) {
                                 viewModel.logout()
-                                navController.navigate("login") {
-                                    popUpTo("dashboard") { inclusive = true }
+                                navController.navigate(LoginRoute) {
+                                    popUpTo<DashboardRoute> { inclusive = true }
                                     launchSingleTop = true
                                 }
                             } else {
@@ -325,69 +350,69 @@ fun MomenPosApp(viewModel: PosViewModel) {
                         },
                     )
                 }
-                composable("sales_pos") {
+                composable<SalesPosRoute> {
                     PosScreen(
                         viewModel = viewModel,
                         onBack = { navController.popBackStack() },
-                        onNavigateToShifts = { navigateWithPermission("shifts") },
+                        onNavigateToShifts = { navigateWithPermission(ShiftsRoute) },
                     )
                 }
-                composable("inventory") {
+                composable<InventoryRoute> {
                     InventoryScreen(
                         viewModel = viewModel,
                         onBack = { navController.popBackStack() },
                     )
                 }
-                composable("products") {
+                composable<ProductsRoute> {
                     ProductsScreen(
                         viewModel = viewModel,
                         onBack = { navController.popBackStack() },
-                        onNavigateToInventory = { navigateWithPermission("inventory") },
+                        onNavigateToInventory = { navigateWithPermission(InventoryRoute) },
                     )
                 }
-                composable("recipe_bom") {
+                composable<RecipeBomRoute> {
                     RecipeEngineScreen(
                         viewModel = viewModel,
                         onBack = { navController.popBackStack() },
                     )
                 }
-                composable("customers") {
+                composable<CustomersRoute> {
                     CustomersScreen(
                         viewModel = viewModel,
                         onBack = { navController.popBackStack() },
                     )
                 }
-                composable("suppliers") {
+                composable<SuppliersRoute> {
                     SuppliersScreen(
                         viewModel = viewModel,
                         onBack = { navController.popBackStack() },
                     )
                 }
-                composable("orders_history") {
+                composable<OrdersHistoryRoute> {
                     OrdersScreen(
                         viewModel = viewModel,
                         onBack = { navController.popBackStack() },
                     )
                 }
-                composable("purchases") {
+                composable<PurchasesRoute> {
                     PurchasesScreen(
                         viewModel = viewModel,
                         onBack = { navController.popBackStack() },
                     )
                 }
-                composable("cash_safe") {
+                composable<CashSafeRoute> {
                     CashDrawerScreen(
                         viewModel = viewModel,
                         onBack = { navController.popBackStack() },
                     )
                 }
-                composable("expenses") {
+                composable<ExpensesRoute> {
                     ExpensesScreen(
                         viewModel = viewModel,
                         onBack = { navController.popBackStack() },
                     )
                 }
-                composable("reports") {
+                composable<ReportsRoute> {
                     // المرحلة 8: حارس الصلاحية على المسار نفسه (طبقة ثانية بعد navigateWithPermission)؛
                     // الصفوف الـ53 وكل التصدير داخل هذه الشاشة، فحارسها يغطيها كلها.
                     if (currentUser?.canAccessReports == true) {
@@ -399,49 +424,49 @@ fun MomenPosApp(viewModel: PosViewModel) {
                         LaunchedEffect(Unit) { navController.popBackStack() }
                     }
                 }
-                composable("returns") {
+                composable<ReturnsRoute> {
                     ReturnsScreen(
                         viewModel = viewModel,
                         onBack = { navController.popBackStack() },
                     )
                 }
-                composable("backup_restore") {
+                composable<BackupRestoreRoute> {
                     BackupRestoreScreen(
                         viewModel = viewModel,
                         onBack = { navController.popBackStack() },
                     )
                 }
-                composable("printer_settings") {
+                composable<PrinterSettingsRoute> {
                     PrinterSettingsScreen(
                         viewModel = viewModel,
                         onBack = { navController.popBackStack() },
                     )
                 }
-                composable("app_settings") {
+                composable<AppSettingsRoute> {
                     AppSettingsScreen(
                         viewModel = viewModel,
                         onBack = { navController.popBackStack() },
-                        onOpenSyncSettings = { navigateWithPermission("sync_settings") },
+                        onOpenSyncSettings = { navigateWithPermission(SyncSettingsRoute) },
                     )
                 }
-                composable("sync_settings") {
+                composable<SyncSettingsRoute> {
                     SyncSettingsScreen(
                         viewModel = viewModel,
                         onBack = { navController.popBackStack() },
                     )
                 }
-                composable("shifts") {
+                composable<ShiftsRoute> {
                     ShiftManagementScreen(
                         viewModel = viewModel,
                         onBack = { navController.popBackStack() },
                     )
                 }
-                composable("login") {
+                composable<LoginRoute> {
                     LoginScreen(
                         viewModel = viewModel,
                         onLoginSuccess = {
-                            navController.navigate("dashboard") {
-                                popUpTo("login") { inclusive = true }
+                            navController.navigate(DashboardRoute) {
+                                popUpTo<LoginRoute> { inclusive = true }
                                 launchSingleTop = true
                             }
                         },
@@ -449,7 +474,7 @@ fun MomenPosApp(viewModel: PosViewModel) {
                         onBack = { (context as? android.app.Activity)?.finish() },
                     )
                 }
-                composable("user_permissions") {
+                composable<UserPermissionsRoute> {
                     UserPermissionsScreen(
                         viewModel = viewModel,
                         onBack = { navController.popBackStack() },
@@ -462,7 +487,7 @@ fun MomenPosApp(viewModel: PosViewModel) {
                 CallerIdOverlay(
                     viewModel = viewModel,
                     onOpenPosDelivery = {
-                        navigateWithPermission("sales_pos")
+                        navigateWithPermission(SalesPosRoute)
                     },
                 )
                 // «استعادة على أي حال» بتأكيد مزدوج حين مُنعت استعادة أو إعادة تهيئة لوجود عمليات لم تُرفع

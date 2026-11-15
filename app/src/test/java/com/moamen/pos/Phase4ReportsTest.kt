@@ -209,7 +209,7 @@ class Phase4ReportsTest : StockTestBase() {
         t: Long = to,
     ): ReportTable {
         val params = if (supplierId == null) emptyMap() else mapOf(ReportParam.SUPPLIER to ReportParamValue(supplierId.toString(), "مورد"))
-        return SupplierReports.build(ReportRequest(ReportCatalog.byId(id)!!, f, t, params, options), dao, formats)
+        return SupplierReports.build(ReportRequest(ReportCatalog.byId(id)!!, f, t, params, options), reportRepository, formats)
     }
 
     private fun money(pounds: Double) = Money.format(m(pounds))

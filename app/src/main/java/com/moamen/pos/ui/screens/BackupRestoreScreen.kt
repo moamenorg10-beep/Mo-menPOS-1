@@ -65,10 +65,16 @@ import com.moamen.pos.ui.theme.PosDanger
 import com.moamen.pos.ui.theme.PosPrimary
 import com.moamen.pos.ui.theme.PosSuccess
 import com.moamen.pos.ui.theme.PosWarning
+import com.moamen.pos.ui.viewmodel.CustomersViewModel
+import com.moamen.pos.ui.viewmodel.InventoryViewModel
+import com.moamen.pos.ui.viewmodel.OrdersViewModel
 import com.moamen.pos.ui.viewmodel.PosViewModel
+import com.moamen.pos.ui.viewmodel.ProductsViewModel
+import com.moamen.pos.ui.viewmodel.SuppliersViewModel
 import com.moamen.pos.util.AppDateFormatter
 import com.moamen.pos.util.BackupCrypto
 import com.moamen.pos.util.BackupHelper
+import org.koin.androidx.compose.koinViewModel
 import java.util.Date
 import java.util.Locale
 
@@ -80,11 +86,16 @@ fun BackupRestoreScreen(
 ) {
     val context = LocalContext.current
 
-    val products by viewModel.allProducts.collectAsStateWithLifecycle()
-    val ingredients by viewModel.allIngredients.collectAsStateWithLifecycle()
-    val customers by viewModel.allCustomers.collectAsStateWithLifecycle()
-    val suppliers by viewModel.allSuppliers.collectAsStateWithLifecycle()
-    val ordersCount by viewModel.ordersWindow.count.collectAsStateWithLifecycle()
+    val customersViewModel: CustomersViewModel = koinViewModel()
+    val inventoryViewModel: InventoryViewModel = koinViewModel()
+    val ordersViewModel: OrdersViewModel = koinViewModel()
+    val productsViewModel: ProductsViewModel = koinViewModel()
+    val suppliersViewModel: SuppliersViewModel = koinViewModel()
+    val products by productsViewModel.products.collectAsStateWithLifecycle()
+    val ingredients by inventoryViewModel.stockItems.collectAsStateWithLifecycle()
+    val customers by customersViewModel.customers.collectAsStateWithLifecycle()
+    val suppliers by suppliersViewModel.suppliers.collectAsStateWithLifecycle()
+    val ordersCount by ordersViewModel.orderCount.collectAsStateWithLifecycle()
 
     // State for temporary content to save
     var pendingExportContent by remember { mutableStateOf<String?>(null) }
@@ -113,7 +124,6 @@ fun BackupRestoreScreen(
             }
             pendingExportContent = null
         }
-
     // Launcher to OPEN/RESTORE Full JSON Backup
     val openFullBackupLauncher =
         rememberLauncherForActivityResult(
@@ -557,16 +567,5 @@ fun BackupRestoreScreen(
                 }
             },
         )
-    }
-}
-
-@Composable
-fun DataStatItem(
-    title: String,
-    count: String,
-) {
-    Column(horizontalAlignment = Alignment.CenterHorizontally) {
-        Text(text = count, fontWeight = FontWeight.Bold, fontSize = 16.sp, color = PosPrimary)
-        Text(text = title, fontSize = 10.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }

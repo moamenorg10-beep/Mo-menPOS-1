@@ -178,7 +178,7 @@ class Phase3ReportsTest : StockTestBase() {
         t: Long = to,
     ): ReportTable {
         val params = if (customerId == null) emptyMap() else mapOf(ReportParam.CUSTOMER to ReportParamValue(customerId.toString(), "عميل"))
-        return CustomerReports.build(ReportRequest(ReportCatalog.byId(id)!!, f, t, params, options), dao, dao, formats)
+        return CustomerReports.build(ReportRequest(ReportCatalog.byId(id)!!, f, t, params, options), reportRepository, formats)
     }
 
     // ------------------------------------------------------------------ كشف الحساب

@@ -1,6 +1,5 @@
 package com.moamen.pos.ui.viewmodel
 
-import com.moamen.pos.data.dao.CustomerContactsDao
 import com.moamen.pos.data.model.Customer
 import com.moamen.pos.data.model.CustomerAddress
 import com.moamen.pos.data.model.CustomerPhone
@@ -12,6 +11,7 @@ import com.moamen.pos.data.repository.CustomerContactsRepository
 import com.moamen.pos.data.repository.PosRepository
 import com.moamen.pos.util.AppDateFormatter
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -47,7 +47,6 @@ internal class PartiesOperations(
     private val scope: CoroutineScope,
     private val repository: PosRepository,
     private val customerContactsRepository: CustomerContactsRepository,
-    private val customerContactsDao: CustomerContactsDao,
     private val permissions: PermissionGate,
     private val currentUserId: () -> Long?,
     private val ordersForCaller: suspend (customerId: Long?, phone: String) -> List<Order>,
@@ -236,13 +235,9 @@ internal class PartiesOperations(
     }
 
     // --- Extra phones & addresses, caller ID ---
-    suspend fun getExtraPhones(customerId: Long): List<String> = customerContactsRepository.getPhones(customerId).map { it.phone }
+    fun observeExtraPhones(customerId: Long): Flow<List<CustomerPhone>> = customerContactsRepository.observePhones(customerId)
 
-    suspend fun getExtraAddresses(customerId: Long): List<String> = customerContactsRepository.getAddresses(customerId).map { it.address }
-
-    fun observeExtraPhones(customerId: Long): kotlinx.coroutines.flow.Flow<List<CustomerPhone>> = customerContactsRepository.observePhones(customerId)
-
-    fun observeExtraAddresses(customerId: Long): kotlinx.coroutines.flow.Flow<List<CustomerAddress>> = customerContactsRepository.observeAddresses(customerId)
+    fun observeExtraAddresses(customerId: Long): Flow<List<CustomerAddress>> = customerContactsRepository.observeAddresses(customerId)
 
     fun updateExtraPhone(
         id: Long,
@@ -286,7 +281,7 @@ internal class PartiesOperations(
         scope.launch {
             val normalized = customerContactsRepository.normalizePhone(phone.trim())
             if (normalized.isNotBlank()) {
-                customerContactsDao.insertPhone(CustomerPhone(customerId = customerId, phone = normalized))
+                customerContactsRepository.insertPhone(customerId, normalized)
             }
         }
     }
@@ -297,7 +292,7 @@ internal class PartiesOperations(
     ) {
         scope.launch {
             if (address.trim().isNotBlank()) {
-                customerContactsDao.insertAddress(CustomerAddress(customerId = customerId, address = address.trim()))
+                customerContactsRepository.insertAddress(customerId, address.trim())
             }
         }
     }
@@ -318,8 +313,8 @@ internal class PartiesOperations(
                 onResult(false, "أدخل رقم هاتف صحيح.")
                 return@launch
             }
-            val primaryOwner = customerContactsDao.findCustomerByPrimaryPhone(normalized)
-            val secondaryOwner = customerContactsDao.findSecondaryByPhone(normalized)
+            val primaryOwner = customerContactsRepository.findCustomerByPrimaryPhone(normalized)
+            val secondaryOwner = customerContactsRepository.findSecondaryPhone(normalized)
             if ((primaryOwner != null && primaryOwner.id != customerId) ||
                 (secondaryOwner != null && secondaryOwner.customerId != customerId)
             ) {
@@ -327,8 +322,8 @@ internal class PartiesOperations(
                 return@launch
             }
             // لو الرقم كان ضمن الأرقام الإضافية لنفس العميل يُحذف منها حتى لا يتكرر
-            if (secondaryOwner != null) customerContactsDao.deletePhoneById(secondaryOwner.id)
-            customerContactsDao.updatePrimaryPhone(customerId, normalized)
+            if (secondaryOwner != null) customerContactsRepository.deletePhone(secondaryOwner.id)
+            customerContactsRepository.updatePrimaryPhone(customerId, normalized)
             onResult(true, "تم تحديث الهاتف الرئيسي.")
         }
     }
@@ -347,9 +342,9 @@ internal class PartiesOperations(
             val address = newAddress.trim()
             // لو العنوان كان ضمن الإضافية يُحذف منها حتى لا يتكرر
             if (address.isNotEmpty()) {
-                customerContactsDao.findAddress(customerId, address)?.let { customerContactsDao.deleteAddressById(it.id) }
+                customerContactsRepository.findAddress(customerId, address)?.let { customerContactsRepository.deleteAddress(it.id) }
             }
-            customerContactsDao.updatePrimaryAddress(customerId, address)
+            customerContactsRepository.updatePrimaryAddress(customerId, address)
             onResult(true, "تم تحديث العنوان الرئيسي.")
         }
     }

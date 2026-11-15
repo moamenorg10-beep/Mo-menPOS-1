@@ -26,7 +26,6 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -37,6 +36,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.moamen.pos.data.model.Shift
 import com.moamen.pos.sync.DriveFolder
 import com.moamen.pos.sync.DriveTokenResult
@@ -49,9 +49,11 @@ import com.moamen.pos.ui.icons.ArrowBack
 import com.moamen.pos.ui.screens.appsettings.SettingsCard
 import com.moamen.pos.ui.theme.PosDanger
 import com.moamen.pos.ui.viewmodel.PosViewModel
+import com.moamen.pos.ui.viewmodel.SessionViewModel
 import com.moamen.pos.util.AppDispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import org.koin.androidx.compose.koinViewModel
 
 /** مراحل نافذة الانضمام إلى المتجر. */
 private sealed class JoinUi {
@@ -82,9 +84,10 @@ fun SyncSettingsScreen(
 ) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
-    val state by viewModel.sync.state.collectAsState()
-    val user by viewModel.currentUser.collectAsState()
-    val remoteShifts by viewModel.sync.remoteOpenShifts.collectAsState(initial = emptyList())
+    val sessionViewModel: SessionViewModel = koinViewModel()
+    val state by viewModel.sync.state.collectAsStateWithLifecycle()
+    val user by sessionViewModel.currentUser.collectAsStateWithLifecycle()
+    val remoteShifts by viewModel.sync.remoteOpenShifts.collectAsStateWithLifecycle(initialValue = emptyList())
     val canChange = remember(user) { viewModel.sync.canChangeSwitch() }
 
     var joinUi by remember { mutableStateOf<JoinUi?>(null) }

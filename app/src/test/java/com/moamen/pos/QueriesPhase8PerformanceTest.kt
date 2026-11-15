@@ -2,6 +2,7 @@ package com.moamen.pos
 
 import com.moamen.pos.data.model.Customer
 import com.moamen.pos.data.model.Order
+import com.moamen.pos.data.repository.ReportRepository
 import com.moamen.pos.ui.screens.reports.ReportBuilders
 import com.moamen.pos.ui.screens.reports.ReportCatalog
 import com.moamen.pos.ui.screens.reports.ReportParam
@@ -54,7 +55,7 @@ class QueriesPhase8PerformanceTest : StockTestBase() {
                             },
                     )
                 val startNanos = System.nanoTime()
-                val table = ReportBuilders.build(request, dao, dao)
+                val table = ReportBuilders.build(request, ReportRepository(dao, dao))
                 val millis = (System.nanoTime() - startNanos) / 1_000_000L
                 timings.add(def.id to millis)
                 assertTrue("${def.id}: لم يكتمل (انتظار/خطأ)", !table.isPlaceholder)

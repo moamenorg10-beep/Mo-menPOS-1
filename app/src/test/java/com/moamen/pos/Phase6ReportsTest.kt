@@ -230,7 +230,7 @@ class Phase6ReportsTest : StockTestBase() {
         t: Long = to,
     ): ReportTable {
         val params = if (account == null) emptyMap() else mapOf(ReportParam.ACCOUNT to ReportParamValue(account, account))
-        return CashExpenseReports.build(ReportRequest(ReportCatalog.byId(id)!!, f, t, params, options, method), dao, formats)
+        return CashExpenseReports.build(ReportRequest(ReportCatalog.byId(id)!!, f, t, params, options, method), reportRepository, formats)
     }
 
     private fun summary(

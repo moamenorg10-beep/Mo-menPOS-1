@@ -20,8 +20,10 @@ import androidx.compose.ui.platform.testTag
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.moamen.pos.ui.icons.Add
 import com.moamen.pos.ui.theme.PosPrimary
+import com.moamen.pos.ui.viewmodel.CustomersViewModel
 import com.moamen.pos.ui.viewmodel.PosViewModel
 import com.moamen.pos.util.BackupHelper
+import org.koin.androidx.compose.koinViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -30,7 +32,8 @@ fun CustomersScreen(
     onBack: () -> Unit,
 ) {
     val context = LocalContext.current
-    val customers by viewModel.allCustomers.collectAsStateWithLifecycle()
+    val customersViewModel: CustomersViewModel = koinViewModel()
+    val customers by customersViewModel.customers.collectAsStateWithLifecycle()
     val appSettings by viewModel.appSettings.collectAsStateWithLifecycle()
 
     // حالة الشاشة: البحث والحوارات وحقول الإدخال
@@ -109,6 +112,7 @@ fun CustomersScreen(
 
     CustomersDialogsHost(
         viewModel = viewModel,
+        customersViewModel = customersViewModel,
         uiState = uiState,
         appSettings = appSettings,
         context = context,
