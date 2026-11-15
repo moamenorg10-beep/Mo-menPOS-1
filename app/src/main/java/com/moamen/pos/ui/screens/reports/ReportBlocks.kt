@@ -7,6 +7,7 @@ import android.text.Layout
 import android.text.StaticLayout
 import android.text.TextDirectionHeuristics
 import android.text.TextPaint
+import androidx.core.graphics.withTranslation
 
 internal object ReportBlocks {
     fun layoutText(
@@ -108,10 +109,9 @@ internal object ReportBlocks {
             x: Float,
             y: Float,
         ) {
-            canvas.save()
-            canvas.translate(x, y)
-            layout.draw(canvas)
-            canvas.restore()
+            canvas.withTranslation(x, y) {
+                layout.draw(this)
+            }
         }
 
         fun spacer() {

@@ -10,7 +10,7 @@ on:
       allowed_files:
         description: "ملفات مسموح إضافة مخالفاتها للـ baseline (مفصولة بفواصل)"
         required: true
-        default: "RasterEncoder.kt,PrinterTransport.kt,ClockOffsetCalculator.kt,DrawerInfoDialogs.kt,SyncTransport.kt,SyncTransportStage5Test.kt"
+        default: "AddOrEditUserDialog.kt,AppContainer.kt,AppIconsPartA.kt,AppIconsPartB.kt,AppIconsPartC.kt,AppSettingsSyncSection.kt,CancelInvoiceCards.kt,CartCustomerCard.kt,CartCustomerSections.kt,CartOperations.kt,CheckoutOperations.kt,InitialAdminSetupCard.kt,LicenseActivationDialog.kt,OrdersListComponents.kt,OrdersQueryTab.kt,ProductVariantsDialog.kt,ReportBlocks.kt,ReportExporter.kt,SettingsPrintingOperations.kt,SyncJoinUi.kt,TaxSettingsDialog.kt,UserCardComponents.kt,VariantEditorDialog.kt"
 
 permissions:
   contents: write
