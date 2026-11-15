@@ -1,0 +1,262 @@
+// نماذج الطلبات وبنودها وعناصر السلة. (مفصولة من Entities.kt، خطة التقسيم المرحلة 3.2)
+package com.moamen.pos.data.model
+
+import androidx.room.ColumnInfo
+import androidx.room.Entity
+import androidx.room.ForeignKey
+import androidx.room.Index
+import androidx.room.PrimaryKey
+import com.moamen.pos.util.Money
+
+/**
+ * Customer orders placed at POS.
+ */
+@Entity(
+    tableName = "orders",
+    foreignKeys = [
+        ForeignKey(
+            entity = Shift::class,
+            parentColumns = ["id"],
+            childColumns = ["shiftId"],
+            onDelete = ForeignKey.SET_NULL,
+        ),
+        ForeignKey(
+            entity = Customer::class,
+            parentColumns = ["id"],
+            childColumns = ["customerId"],
+            onDelete = ForeignKey.SET_NULL,
+        ),
+        ForeignKey(
+            entity = User::class,
+            parentColumns = ["id"],
+            childColumns = ["userId"],
+            onDelete = ForeignKey.SET_NULL,
+        ),
+        // المرحلة 5-أ: من ألغى الفاتورة. حذف المستخدم لا يحذف الفاتورة (يصير NULL).
+        ForeignKey(
+            entity = User::class,
+            parentColumns = ["id"],
+            childColumns = ["cancelledBy"],
+            onDelete = ForeignKey.SET_NULL,
+        ),
+    ],
+    indices = [
+        Index("customerId"),
+        Index("shiftId"),
+        Index("userId"),
+        Index("cancelledBy"),
+        // المرحلة 5-د: هوية المزامنة
+        Index(value = ["uuid"], unique = true),
+        // المرحلة 3-ب: الضمان الحقيقي (deviceId, seq) + رقم العرض الفريد للبحث الآمن
+        Index(value = ["orderNumber"], unique = true),
+        Index(value = ["deviceId", "seq"], unique = true),
+        // المرحلة 4: قوائم الطلبات تُرتَّب بـ createdAt DESC، والتقارير (المرحلة 7) بنطاق تاريخ + حالة.
+        // المركّب (status, createdAt) يخدم أيضاً أي بحث بالحالة وحدها (العمود الأول)، فلا فهرس status منفصل.
+        Index("createdAt"),
+        Index(value = ["status", "createdAt"]),
+    ],
+)
+data class Order(
+    @PrimaryKey(autoGenerate = true)
+    val id: Long = 0,
+    /** الرقم الظاهر (مثل `A-1042`). تُسنده المعاملة (NumberingDao.nextNumber) وتتجاهل أي قيمة يمررها المستدعي. */
+    val orderNumber: String,
+    val customerId: Long? = null,
+    val shiftId: Long? = null,
+    val totalAmount: Long = 0L, // In Qirsh
+    val taxAmount: Long = 0L, // In Qirsh
+    val totalFoodCost: Long = 0L, // In Qirsh
+    val status: String = STATUS_COMPLETED, // COMPLETED, CANCELLED, REFUNDED, PARTIALLY_REFUNDED
+    val paymentMethod: String = PAYMENT_METHOD_CASH, // نقدي، بطاقة، QR، آجل، مختلط (انظر PaymentMethod)
+    val customerName: String = DEFAULT_CUSTOMER_NAME,
+    val customerPhone: String = EMPTY_STRING,
+    val customerAddress: String = EMPTY_STRING,
+    val orderType: String = ORDER_TYPE_DINE_IN, // DINE_IN (صالة), TAKEAWAY (سفري), DELIVERY (دليفري)
+    val deliveryFee: Long = 0L, // In Qirsh
+    val discountAmount: Long = 0L, // In Qirsh
+    val discountType: String = DISCOUNT_TYPE_NONE, // NONE, FIXED, PERCENTAGE
+    val discountValue: Double = 0.0, // Rate / percentage value (نسبة)
+    val createdAt: Long = System.currentTimeMillis(),
+    val userId: Long? = null,
+    val pointsEarned: Int = 0, // لقطة: نقاط الولاء المكتسبة من هذه الفاتورة وقت الإتمام
+    val pointsRedeemed: Int = 0, // لقطة: نقاط الولاء المستبدلة في هذه الفاتورة وقت الإتمام
+    val cashPaid: Long = 0L, // In Qirsh (الدفع النقدي المجزأ)
+    val cardPaid: Long = 0L, // In Qirsh (الدفع بالبطاقة المجزأ)
+    val qrPaid: Long = 0L, // In Qirsh (الدفع الإلكتروني المجزأ)
+    val creditAmount: Long = 0L, // In Qirsh (المبلغ الآجل على العميل)
+    /** هوية الجهاز الذي أنشأ الفاتورة (device_info.deviceId). null فقط لصفوف قديمة مستوردة من نسخة احتياطية أو للاختبارات. */
+    val deviceId: String? = null,
+    /** التسلسل الرقمي لهذا الجهاز؛ مع deviceId يشكّل القيد الفريد. null يعني بلا ترقيم (صفوف مستوردة). */
+    val seq: Long? = null,
+    /** معرّف الفرع وقت الإنشاء (device_info.branchId). null إن لم يُسجَّل الجهاز في فرع بعد. */
+    val branchId: String? = null,
+    // المرحلة 5-أ: الإلغاء. الحالة CANCELLED تبقى في `status`؛ هذه الأعمدة تُجيب متى ومن ولماذا (تُملأ في executeCancelOrderTransaction).
+    val cancelledAt: Long? = null,
+    val cancelledBy: Long? = null,
+    val cancelReason: String? = null,
+    /** آخر تعديل (أساس المزامنة التزايدية). يُحدَّث تلقائياً بمشغّل عند أي UPDATE (AppDatabase.installTriggers). */
+    val updatedAt: Long = System.currentTimeMillis(),
+    /** هوية السجل بين الأجهزة (المرحلة 5-د). */
+    val uuid: String = newRowUuid(),
+    /** حذف منطقي للمزامنة (المرحلة 5-د): null = غير محذوف. */
+    val deletedAt: Long? = null,
+) {
+    companion object {
+        private const val EMPTY_STRING = ""
+        private const val STATUS_COMPLETED = OrderStatus.COMPLETED
+        private const val PAYMENT_METHOD_CASH = PaymentMethod.CASH
+        private const val DEFAULT_CUSTOMER_NAME = "عميل نقدي عام"
+        private const val ORDER_TYPE_DINE_IN = OrderType.DINE_IN
+        private const val DISCOUNT_TYPE_NONE = DiscountType.NONE
+    }
+}
+
+/**
+ * Line items within an order.
+ */
+@Entity(
+    tableName = "order_items",
+    foreignKeys = [
+        ForeignKey(
+            entity = Order::class,
+            parentColumns = ["id"],
+            childColumns = ["orderId"],
+            onDelete = ForeignKey.CASCADE,
+        ),
+        ForeignKey(
+            entity = Product::class,
+            parentColumns = ["id"],
+            childColumns = ["productId"],
+            onDelete = ForeignKey.RESTRICT,
+        ),
+    ],
+    indices = [
+        Index("orderId"),
+        Index("productId"),
+        Index(value = ["uuid"], unique = true),
+    ],
+)
+data class OrderItem(
+    @PrimaryKey(autoGenerate = true)
+    val id: Long = 0,
+    val orderId: Long,
+    val productId: Long,
+    val productName: String,
+    val quantity: Long, // In milli-units (x1000)
+    val unitPrice: Long, // In Qirsh
+    val unitCostQirsh: Long = 0L, // In Qirsh
+    val discountAmount: Long = 0L, // In Qirsh
+    val discountType: String = DiscountType.NONE, // NONE, FIXED, PERCENTAGE
+    val discountValue: Double = 0.0, // Rate / percentage value (نسبة)
+    @ColumnInfo(defaultValue = "")
+    val itemNote: String = "",
+    /** أسماء الإضافات المختارة مفصولة بـ "|" (تظهر في فاتورة العميل والمطبخ). */
+    @ColumnInfo(defaultValue = "")
+    val addonsText: String = "",
+    val variantId: Long? = null,
+    @ColumnInfo(defaultValue = "") val variantName: String = "",
+    val uuid: String = newRowUuid(),
+    val deletedAt: Long? = null,
+) {
+    /** قائمة أسماء الإضافات بعد فك التجميع. */
+    val addonNames: List<String>
+        get() = addonsText.split("|").map { it.trim() }.filter { it.isNotEmpty() }
+}
+
+@Entity(
+    tableName = "order_item_ingredients",
+    foreignKeys = [
+        ForeignKey(
+            entity = OrderItem::class,
+            parentColumns = ["id"],
+            childColumns = ["orderItemId"],
+            onDelete = ForeignKey.CASCADE,
+        ),
+        ForeignKey(
+            entity = StockItem::class,
+            parentColumns = ["id"],
+            childColumns = ["stockItemId"],
+            onDelete = ForeignKey.RESTRICT,
+        ),
+    ],
+    indices = [
+        Index("orderItemId"),
+        Index("stockItemId"),
+        Index(value = ["uuid"], unique = true),
+    ],
+)
+data class OrderItemIngredient(
+    @PrimaryKey(autoGenerate = true)
+    val id: Long = 0,
+    val orderItemId: Long,
+    val stockItemId: Long,
+    val quantityPerUnit: Long, // In milli-units (x1000)
+    val uuid: String = newRowUuid(),
+    val deletedAt: Long? = null,
+) {
+    val ingredientId: Long get() = stockItemId
+}
+
+data class CartItem(
+    val product: Product,
+    val quantity: Long = 1000L, // In milli-units (1.0 = 1000L)
+    val foodCost: Long = 0L, // In Qirsh
+    val itemDiscountType: String = DiscountType.NONE,
+    val itemDiscountValue: Double = 0.0, // Percentage rate or input amount
+    val itemNote: String = "",
+    val selectedAddons: List<ProductAddon> = emptyList(),
+    val variant: ProductVariant? = null,
+) {
+    val addonsPrice: Long get() = selectedAddons.sumOf { it.price }
+    val addonsCost: Long get() = selectedAddons.sumOf { it.costPrice }
+    val unitEffectivePrice: Long get() = (variant?.price ?: product.price) + addonsPrice
+    val unitEffectiveCost: Long get() = foodCost + addonsCost
+
+    /** متطلبات مخزون الإضافات للوحدة الواحدة: stockItemId -> الكمية بالميلي وحدة. */
+    val addonRequirementsPerUnit: Map<Long, Long>
+        get() {
+            val m = LinkedHashMap<Long, Long>()
+            for (a in selectedAddons) {
+                val id = a.linkedStockItemId ?: continue
+                if (a.linkedStockItemQty > 0L) m[id] = (m[id] ?: 0L) + a.linkedStockItemQty
+            }
+            return m
+        }
+
+    /** تكلفة الإضافات غير المربوطة بالمخزون فقط (المربوطة تتحسب من متوسط تكلفة المخزون). */
+    val unlinkedAddonsCost: Long
+        get() = selectedAddons.filter { it.linkedStockItemId == null }.sumOf { it.costPrice }
+
+    val itemDiscountAmount: Long get() {
+        val gross = Money.multiplyPriceByQty(unitEffectivePrice, quantity)
+        if (gross <= 0L) return 0L
+        return when (itemDiscountType) {
+            DiscountType.PERCENTAGE -> Money.percentageDiscount(gross, itemDiscountValue)
+            DiscountType.FIXED -> Money.fromPounds(itemDiscountValue).coerceIn(0L, gross)
+            else -> 0L
+        }
+    }
+    val subtotalBeforeDiscount: Long get() = Money.multiplyPriceByQty(unitEffectivePrice, quantity)
+    val subtotal: Long get() = (subtotalBeforeDiscount - itemDiscountAmount).coerceAtLeast(0L)
+
+    fun toOrderItem(orderId: Long): OrderItem =
+        OrderItem(
+            orderId = orderId,
+            productId = product.id,
+            productName = product.name,
+            quantity = quantity,
+            unitPrice = unitEffectivePrice,
+            unitCostQirsh = unitEffectiveCost,
+            discountAmount = itemDiscountAmount,
+            discountType = itemDiscountType,
+            discountValue = itemDiscountValue,
+            itemNote = itemNote,
+            addonsText = addonsStorageText,
+            variantId = variant?.id,
+            variantName = variant?.name.orEmpty(),
+        )
+
+    /** أسماء الإضافات مجمعة للتخزين مع بند الفاتورة. */
+    val addonsStorageText: String
+        get() = selectedAddons.joinToString("|") { it.name.replace("|", " ") }
+}

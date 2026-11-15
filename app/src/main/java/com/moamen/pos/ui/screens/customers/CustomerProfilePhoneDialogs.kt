@@ -1,0 +1,144 @@
+package com.moamen.pos.ui.screens.customers
+
+import android.widget.Toast
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.input.KeyboardType
+import com.moamen.pos.data.model.Customer
+import com.moamen.pos.ui.viewmodel.PosViewModel
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun CustomerProfilePhoneDialogs(
+    viewModel: PosViewModel,
+    liveCustomer: Customer,
+    uiState: CustomerProfileState,
+) {
+    val context = LocalContext.current
+
+    if (uiState.showEditPrimaryPhoneDialog) {
+        var text by remember(liveCustomer.phone) {
+            mutableStateOf(if (liveCustomer.phone == "غير مسجل") "" else liveCustomer.phone)
+        }
+        AlertDialog(
+            onDismissRequest = { uiState.showEditPrimaryPhoneDialog = false },
+            title = { Text("تعديل الهاتف الرئيسي") },
+            text = {
+                OutlinedTextField(
+                    value = text,
+                    onValueChange = { text = it },
+                    label = { Text("رقم الهاتف الرئيسي") },
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Phone),
+                    singleLine = true,
+                    modifier = Modifier.fillMaxWidth(),
+                )
+            },
+            confirmButton = {
+                Button(onClick = {
+                    if (text.isNotBlank()) {
+                        viewModel.updatePrimaryPhone(liveCustomer.id, text) { ok, message ->
+                            Toast.makeText(context, message, Toast.LENGTH_SHORT).show()
+                            if (ok) uiState.showEditPrimaryPhoneDialog = false
+                        }
+                    }
+                }) { Text("حفظ") }
+            },
+            dismissButton = {
+                TextButton(onClick = { uiState.showEditPrimaryPhoneDialog = false }) { Text("إلغاء") }
+            },
+        )
+    }
+
+    if (uiState.showAddPhoneDialog) {
+        var text by remember { mutableStateOf("") }
+        AlertDialog(
+            onDismissRequest = { uiState.showAddPhoneDialog = false },
+            title = { Text("إضافة رقم هاتف إضافي") },
+            text = {
+                OutlinedTextField(
+                    value = text,
+                    onValueChange = { text = it },
+                    label = { Text("رقم الهاتف") },
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Phone),
+                    singleLine = true,
+                    modifier = Modifier.fillMaxWidth(),
+                )
+            },
+            confirmButton = {
+                Button(onClick = {
+                    if (text.isNotBlank()) {
+                        viewModel.addExtraPhone(liveCustomer.id, text)
+                        uiState.showAddPhoneDialog = false
+                    }
+                }) { Text("إضافة") }
+            },
+            dismissButton = {
+                TextButton(onClick = { uiState.showAddPhoneDialog = false }) { Text("إلغاء") }
+            },
+        )
+    }
+
+    uiState.phoneToEdit?.let { phoneToEdit ->
+        var text by remember(phoneToEdit) { mutableStateOf(phoneToEdit.phone) }
+        AlertDialog(
+            onDismissRequest = { uiState.phoneToEdit = null },
+            title = { Text("تعديل رقم الهاتف") },
+            text = {
+                OutlinedTextField(
+                    value = text,
+                    onValueChange = { text = it },
+                    label = { Text("رقم الهاتف") },
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Phone),
+                    singleLine = true,
+                    modifier = Modifier.fillMaxWidth(),
+                )
+            },
+            confirmButton = {
+                Button(onClick = {
+                    if (text.isNotBlank()) {
+                        viewModel.updateExtraPhone(phoneToEdit.id, text)
+                        uiState.phoneToEdit = null
+                    }
+                }) { Text("حفظ") }
+            },
+            dismissButton = {
+                TextButton(onClick = { uiState.phoneToEdit = null }) { Text("إلغاء") }
+            },
+        )
+    }
+
+    uiState.phoneToDelete?.let { p ->
+        AlertDialog(
+            onDismissRequest = { uiState.phoneToDelete = null },
+            title = { Text("تأكيد الحذف") },
+            text = { Text("هل تريد حذف رقم الهاتف «${p.phone}»؟") },
+            confirmButton = {
+                Button(
+                    onClick = {
+                        viewModel.deleteExtraPhone(p.id)
+                        uiState.phoneToDelete = null
+                    },
+                    colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error),
+                ) { Text("حذف") }
+            },
+            dismissButton = {
+                TextButton(onClick = { uiState.phoneToDelete = null }) { Text("إلغاء") }
+            },
+        )
+    }
+}

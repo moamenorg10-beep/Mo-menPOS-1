@@ -1,0 +1,28 @@
+package com.moamen.pos.data.dao
+
+import androidx.room.Dao
+
+/** واجهة DAO الموحّدة المستعملة في التطبيق. الدوال موزّعة على واجهات فرعية بالوراثة. */
+@Dao
+interface PosDao :
+    AuditDao,
+    BackupDao,
+    BarcodeDao,
+    CatalogDao,
+    CustomerDao,
+    ExpenseCashDao,
+    HeldInvoiceDao,
+    NumberingDao,
+    OrderDao,
+    ProductVariantDao,
+    PurchaseDao,
+    ReconciliationDao,
+    RecipeDao,
+    ReportDao,
+    ReturnsDao,
+    ShiftDao,
+    StockDao,
+    SupplierDao,
+    SyncDao,
+    UnitConversionDao,
+    UserDao

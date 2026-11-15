@@ -1,0 +1,316 @@
+package com.moamen.pos.util
+
+import android.content.Context
+import android.content.SharedPreferences
+import com.moamen.pos.data.SectorPresets
+
+private const val EMPTY_STRING = ""
+
+data class AppSettings(
+    // --- 0. Theme & Appearance (IBM Carbon) ---
+    val isDarkMode: Boolean = false,
+    // --- 0.1 Business Sector Profile (لكافة الأنشطة التجارية) ---
+    // Options: GENERAL (عام), SUPERMARKET (سوبرماركت وبقالة), PHARMACY (صيدلية ومستلزمات طبية),
+    // RETAIL (ملابس ومحلات تجارية), RESTAURANT (مطاعم وكافيهات), ELECTRONICS (إلكترونيات وموبايلات), BAKERY (مخابز وحلويات)
+    val businessSector: String = "GENERAL",
+    // --- 1. Dashboard Cards Control ---
+    val showProductsCard: Boolean = true,
+    val showPurchasesCard: Boolean = true,
+    val showCustomersCard: Boolean = true,
+    val showSuppliersCard: Boolean = true,
+    val showCashDrawerCard: Boolean = true,
+    val showExpensesCard: Boolean = true,
+    val showInventoryCard: Boolean = true,
+    val showReportsCard: Boolean = true,
+    val showReturnsCard: Boolean = true,
+    val showRecipeBomCard: Boolean = true,
+    // --- 2. Sidebar Sections Control ---
+    val showProductsDrawer: Boolean = true,
+    val showRecipeBomDrawer: Boolean = true,
+    val showReturnsDrawer: Boolean = true,
+    val showBackupRestoreDrawer: Boolean = true,
+    val showPrinterDrawer: Boolean = true,
+    val showShiftsDrawer: Boolean = true,
+    // --- 3. Shift & Cashier Management ---
+    val currentCashierName: String = "الكاشير",
+    // افتراضيها false كي لا يتغير سلوك المتاجر الحالية (كانت تفتح وردية بعهدة صفر)
+    val requireOpeningCash: Boolean = false,
+    // --- 4. POS & Sales Features ---
+    val enableVatTax: Boolean = true,
+    val vatRatePercent: Double = 14.0,
+    val enableManualDiscount: Boolean = true,
+    val enableCustomerTableInput: Boolean = true,
+    val enableQuickCashCheckout: Boolean = true,
+    val enableBarcodeScanner: Boolean = true,
+    val allowNegativeStock: Boolean = false,
+    val enableSoundEffects: Boolean = true,
+    val enableBarcodeBeep: Boolean = true,
+    val enableAddToCartBeep: Boolean = true,
+    // --- 4. Recipe BOM & Costing Features ---
+    val enableAutoBomDeduction: Boolean = true,
+    val showFoodCostAndMargins: Boolean = true,
+    val enableLowStockBadge: Boolean = true,
+    val enableBatchTracking: Boolean = true,
+    val enableRecipes: Boolean = true,
+    val enableWeightSales: Boolean = true,
+    val blockExpiredSales: Boolean = false,
+    // --- 4.1 Unit Conversion Features (WP-E) ---
+    val enableUnitConversion: Boolean = true,
+    val enablePurchaseUnitConversion: Boolean = true,
+    // --- 4.2 Feature toggles (A1): افتراضيها true كي لا يتغير سلوك المتاجر الحالية ---
+    val enableSplitPayment: Boolean = true,
+    val enableCreditSales: Boolean = true,
+    val enableLoyaltyPoints: Boolean = true,
+    val enableHoldOrders: Boolean = true,
+    val enableDeliveryOrder: Boolean = true,
+    val enableTakeawayOrder: Boolean = true,
+    // --- 5. Cash Safe & Accounting ---
+    val requireExpenseNotes: Boolean = false,
+    // --- 6. Printing & Receipts ---
+    val autoShowReceiptDialog: Boolean = true,
+    // --- 7. Automatic Backup ---
+    val autoBackupEnabled: Boolean = false,
+    val autoBackupOnLaunch: Boolean = true,
+    val autoBackupOnExit: Boolean = false,
+    val autoBackupIntervalHours: Int = 24,
+    val backupDirectoryUri: String = EMPTY_STRING,
+    // --- 8. Store Info & Currency ---
+    val storeName: String = "Mo'menPOS",
+    val currencySymbol: String = "ج.م",
+    val storeLogoUri: String = EMPTY_STRING,
+    // --- 9. Custom Categories Created by User ---
+    val customCategories: Set<String> = emptySet(),
+) {
+    /** نسبة الضريبة ككسر عشري (14.0% => 0.14) كما يتوقع PosRepository.checkout. */
+    val taxRate: Double
+        get() = if (enableVatTax && vatRatePercent.isFinite()) (vatRatePercent / 100.0).coerceIn(0.0, 1.0) else 0.0
+}
+
+object AppSettingsManager {
+    const val PREFS_NAME = "momen_pos_app_feature_settings"
+    const val LEGACY_PREFS_NAME = "momen_pos_app_settings"
+
+    private const val KEY_VAT_RATE_PERCENT_EXACT = "vatRatePercentExact"
+    private const val KEY_VAT_RATE_PERCENT = "vatRatePercent"
+
+    /**
+     * يقرأ نسبة الضريبة بدقة كاملة. النسخ القديمة كانت تخزنها Float (14.1 => 14.100000381)،
+     * لذلك نفضّل القيمة النصية الدقيقة ونرجع للقيمة القديمة بعد تحويلها عبر toString.
+     */
+    private fun readVatRate(prefs: SharedPreferences): Double {
+        val exactText = prefs.getString(KEY_VAT_RATE_PERCENT_EXACT, null)
+        val legacy: Double? =
+            try {
+                prefs.getFloat(KEY_VAT_RATE_PERCENT, 14.0f).toString().toDouble()
+            } catch (_: ClassCastException) {
+                null
+            }
+        return sanitizeStoredVatRate(exactText, legacy)
+    }
+
+    /** هل الضريبة مفعّلة؟ قراءة خفيفة للفاتورة (بدون تحميل كل الإعدادات). */
+    fun isTaxEnabled(context: Context): Boolean = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE).getBoolean("enableVatTax", true)
+
+    /** هل الخصم اليدوي مفعّل؟ قراءة خفيفة للفاتورة (بدون تحميل كل الإعدادات). */
+    fun isManualDiscountEnabled(context: Context): Boolean = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE).getBoolean("enableManualDiscount", true)
+
+    fun getSettings(context: Context): AppSettings {
+        val prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+        return AppSettings(
+            isDarkMode = prefs.getBoolean("isDarkMode", false),
+            businessSector = prefs.getString("businessSector", "GENERAL") ?: "GENERAL",
+            showProductsCard = prefs.getBoolean("showProductsCard", true),
+            showPurchasesCard = prefs.getBoolean("showPurchasesCard", true),
+            showCustomersCard = prefs.getBoolean("showCustomersCard", true),
+            showSuppliersCard = prefs.getBoolean("showSuppliersCard", true),
+            showCashDrawerCard = prefs.getBoolean("showCashDrawerCard", true),
+            showExpensesCard = prefs.getBoolean("showExpensesCard", true),
+            showInventoryCard = prefs.getBoolean("showInventoryCard", true),
+            showReportsCard = prefs.getBoolean("showReportsCard", true),
+            showReturnsCard = prefs.getBoolean("showReturnsCard", true),
+            showRecipeBomCard = prefs.getBoolean("showRecipeBomCard", true),
+            showProductsDrawer = prefs.getBoolean("showProductsDrawer", true),
+            showRecipeBomDrawer = prefs.getBoolean("showRecipeBomDrawer", true),
+            showReturnsDrawer = prefs.getBoolean("showReturnsDrawer", true),
+            showBackupRestoreDrawer = prefs.getBoolean("showBackupRestoreDrawer", true),
+            showPrinterDrawer = prefs.getBoolean("showPrinterDrawer", true),
+            showShiftsDrawer = prefs.getBoolean("showShiftsDrawer", true),
+            currentCashierName = prefs.getString("currentCashierName", "الكاشير") ?: "الكاشير",
+            requireOpeningCash = prefs.getBoolean("requireOpeningCash", false),
+            enableVatTax = prefs.getBoolean("enableVatTax", true),
+            vatRatePercent = readVatRate(prefs),
+            enableManualDiscount = prefs.getBoolean("enableManualDiscount", true),
+            enableCustomerTableInput = prefs.getBoolean("enableCustomerTableInput", true),
+            enableQuickCashCheckout = prefs.getBoolean("enableQuickCashCheckout", true),
+            enableBarcodeScanner = prefs.getBoolean("enableBarcodeScanner", true),
+            allowNegativeStock = prefs.getBoolean("allowNegativeStock", false),
+            enableSoundEffects = prefs.getBoolean("enableSoundEffects", true),
+            enableBarcodeBeep = prefs.getBoolean("enableBarcodeBeep", true),
+            enableAddToCartBeep = prefs.getBoolean("enableAddToCartBeep", true),
+            enableAutoBomDeduction = prefs.getBoolean("enableAutoBomDeduction", true),
+            showFoodCostAndMargins = prefs.getBoolean("showFoodCostAndMargins", true),
+            enableLowStockBadge = prefs.getBoolean("enableLowStockBadge", true),
+            enableBatchTracking = prefs.getBoolean("enableBatchTracking", true),
+            enableRecipes = prefs.getBoolean("enableRecipes", true),
+            enableWeightSales = prefs.getBoolean("enableWeightSales", true),
+            blockExpiredSales = prefs.getBoolean("blockExpiredSales", false),
+            enableUnitConversion = prefs.getBoolean("enableUnitConversion", true),
+            enablePurchaseUnitConversion = prefs.getBoolean("enablePurchaseUnitConversion", true),
+            enableSplitPayment = prefs.getBoolean("enableSplitPayment", true),
+            enableCreditSales = prefs.getBoolean("enableCreditSales", true),
+            enableLoyaltyPoints = prefs.getBoolean("enableLoyaltyPoints", true),
+            enableHoldOrders = prefs.getBoolean("enableHoldOrders", true),
+            enableDeliveryOrder = prefs.getBoolean("enableDeliveryOrder", true),
+            enableTakeawayOrder = prefs.getBoolean("enableTakeawayOrder", true),
+            requireExpenseNotes = prefs.getBoolean("requireExpenseNotes", false),
+            autoShowReceiptDialog = prefs.getBoolean("autoShowReceiptDialog", true),
+            autoBackupEnabled = prefs.getBoolean("autoBackupEnabled", false),
+            autoBackupOnLaunch = prefs.getBoolean("autoBackupOnLaunch", true),
+            autoBackupOnExit = prefs.getBoolean("autoBackupOnExit", false),
+            autoBackupIntervalHours = prefs.getInt("autoBackupIntervalHours", 24).coerceIn(1, 168),
+            backupDirectoryUri = prefs.getString("backupDirectoryUri", "") ?: "",
+            storeName = prefs.getString("storeName", "Mo'menPOS") ?: "Mo'menPOS",
+            currencySymbol = prefs.getString("currencySymbol", "ج.م") ?: "ج.م",
+            storeLogoUri =
+                run {
+                    val raw = prefs.getString("storeLogoUri", "") ?: ""
+                    val resolved = ImageStorage.resolveImagePath(context, raw, "store_logo")
+                    if (resolved != raw && resolved.isNotBlank()) {
+                        prefs.edit().putString("storeLogoUri", resolved).apply()
+                    }
+                    resolved
+                },
+            customCategories = prefs.getStringSet("customCategories", emptySet()) ?: emptySet(),
+        )
+    }
+
+    fun saveSettings(
+        context: Context,
+        settings: AppSettings,
+    ) {
+        val prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+        prefs.edit().apply {
+            putBoolean("isDarkMode", settings.isDarkMode)
+            putString("businessSector", settings.businessSector)
+            putBoolean("showProductsCard", settings.showProductsCard)
+            putBoolean("showPurchasesCard", settings.showPurchasesCard)
+            putBoolean("showCustomersCard", settings.showCustomersCard)
+            putBoolean("showSuppliersCard", settings.showSuppliersCard)
+            putBoolean("showCashDrawerCard", settings.showCashDrawerCard)
+            putBoolean("showExpensesCard", settings.showExpensesCard)
+            putBoolean("showInventoryCard", settings.showInventoryCard)
+            putBoolean("showReportsCard", settings.showReportsCard)
+            putBoolean("showReturnsCard", settings.showReturnsCard)
+            putBoolean("showRecipeBomCard", settings.showRecipeBomCard)
+
+            putBoolean("showProductsDrawer", settings.showProductsDrawer)
+            putBoolean("showRecipeBomDrawer", settings.showRecipeBomDrawer)
+            putBoolean("showReturnsDrawer", settings.showReturnsDrawer)
+            putBoolean("showBackupRestoreDrawer", settings.showBackupRestoreDrawer)
+            putBoolean("showPrinterDrawer", settings.showPrinterDrawer)
+            putBoolean("showShiftsDrawer", settings.showShiftsDrawer)
+
+            putString("currentCashierName", settings.currentCashierName)
+            putBoolean("requireOpeningCash", settings.requireOpeningCash)
+
+            putBoolean("enableVatTax", settings.enableVatTax)
+            putFloat("vatRatePercent", settings.vatRatePercent.toFloat())
+            putString("vatRatePercentExact", settings.vatRatePercent.toString())
+            putBoolean("enableManualDiscount", settings.enableManualDiscount)
+            putBoolean("enableCustomerTableInput", settings.enableCustomerTableInput)
+            putBoolean("enableQuickCashCheckout", settings.enableQuickCashCheckout)
+            putBoolean("enableBarcodeScanner", settings.enableBarcodeScanner)
+            putBoolean("allowNegativeStock", settings.allowNegativeStock)
+            putBoolean("enableSoundEffects", settings.enableSoundEffects)
+            putBoolean("enableBarcodeBeep", settings.enableBarcodeBeep)
+            putBoolean("enableAddToCartBeep", settings.enableAddToCartBeep)
+
+            putBoolean("enableAutoBomDeduction", settings.enableAutoBomDeduction)
+            putBoolean("showFoodCostAndMargins", settings.showFoodCostAndMargins)
+            putBoolean("enableLowStockBadge", settings.enableLowStockBadge)
+            putBoolean("enableBatchTracking", settings.enableBatchTracking)
+            putBoolean("enableRecipes", settings.enableRecipes)
+            putBoolean("enableWeightSales", settings.enableWeightSales)
+            putBoolean("blockExpiredSales", settings.blockExpiredSales)
+
+            putBoolean("enableUnitConversion", settings.enableUnitConversion)
+            putBoolean("enablePurchaseUnitConversion", settings.enablePurchaseUnitConversion)
+
+            putBoolean("enableSplitPayment", settings.enableSplitPayment)
+            putBoolean("enableCreditSales", settings.enableCreditSales)
+            putBoolean("enableLoyaltyPoints", settings.enableLoyaltyPoints)
+            putBoolean("enableHoldOrders", settings.enableHoldOrders)
+            putBoolean("enableDeliveryOrder", settings.enableDeliveryOrder)
+            putBoolean("enableTakeawayOrder", settings.enableTakeawayOrder)
+
+            putBoolean("requireExpenseNotes", settings.requireExpenseNotes)
+
+            putBoolean("autoShowReceiptDialog", settings.autoShowReceiptDialog)
+
+            putBoolean("autoBackupEnabled", settings.autoBackupEnabled)
+            putBoolean("autoBackupOnLaunch", settings.autoBackupOnLaunch)
+            putBoolean("autoBackupOnExit", settings.autoBackupOnExit)
+            putInt("autoBackupIntervalHours", settings.autoBackupIntervalHours.coerceIn(1, 168))
+            putString("backupDirectoryUri", settings.backupDirectoryUri)
+
+            putString("storeName", settings.storeName)
+            putString("currencySymbol", settings.currencySymbol)
+            putString("storeLogoUri", settings.storeLogoUri)
+            putStringSet("customCategories", settings.customCategories)
+            apply()
+        }
+    }
+
+    fun resetToDefaults(context: Context): AppSettings {
+        val defaults = AppSettings()
+        saveSettings(context, defaults)
+        return defaults
+    }
+
+    fun clearAll(context: Context) {
+        context
+            .getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+            .edit()
+            .clear()
+            .apply()
+        context
+            .getSharedPreferences(LEGACY_PREFS_NAME, Context.MODE_PRIVATE)
+            .edit()
+            .clear()
+            .apply()
+        ReportsPrefs.clear(context)
+    }
+}
+
+/**
+ * «استعادة الافتراضي»: يعيد مفاتيح الميزات والبطاقات والقوائم ونسبة الضريبة وقالب النشاط إلى قيمها الافتراضية،
+ * ويُبقي بيانات المتجر وتفضيلاته كما هي: الاسم والعملة واللوجو والفئات المخصصة واسم الكاشير والوضع الداكن
+ * وإعدادات النسخ الاحتياطي. (كان الزر يمسحها كلها دون تأكيد، ومنها الفئات المخصصة ومسار النسخ الاحتياطي.)
+ */
+fun AppSettings.withFeatureDefaults(): AppSettings =
+    AppSettings().copy(
+        isDarkMode = isDarkMode,
+        currentCashierName = currentCashierName,
+        autoBackupEnabled = autoBackupEnabled,
+        autoBackupOnLaunch = autoBackupOnLaunch,
+        autoBackupOnExit = autoBackupOnExit,
+        autoBackupIntervalHours = autoBackupIntervalHours,
+        backupDirectoryUri = backupDirectoryUri,
+        storeName = storeName,
+        currencySymbol = currencySymbol,
+        storeLogoUri = storeLogoUri,
+        customCategories = customCategories,
+    )
+
+fun AppSettings.applyPreset(sector: String): AppSettings {
+    val p = SectorPresets.forSector(sector)
+    return copy(
+        businessSector = sector,
+        enableBatchTracking = p.enableBatchTracking,
+        enableRecipes = p.enableRecipes,
+        enableWeightSales = p.enableWeightSales,
+        blockExpiredSales = p.blockExpiredSales,
+        showRecipeBomCard = p.enableRecipes,
+        showRecipeBomDrawer = p.enableRecipes,
+    )
+}

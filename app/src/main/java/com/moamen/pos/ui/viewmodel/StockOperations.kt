@@ -1,0 +1,285 @@
+package com.moamen.pos.ui.viewmodel
+
+import com.moamen.pos.data.Barcodes
+import com.moamen.pos.data.ProductStockLinkValidator
+import com.moamen.pos.data.ProductStockViolation
+import com.moamen.pos.data.model.StockItem
+import com.moamen.pos.data.model.StockMovement
+import com.moamen.pos.data.model.UnitConversion
+import com.moamen.pos.data.model.WasteRow
+import com.moamen.pos.data.repository.PosRepository
+import com.moamen.pos.util.AppDispatchers
+import com.moamen.pos.util.AppLog
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+
+/**
+ * منطق المخزون: أصناف المخزون (إضافة وتعديل وتوريد وحذف)، تحويلات الوحدات، الهدر، الجرد،
+ * سجل الحركات، وتصحيح مخزون المنتجات.
+ *
+ * لا يعرف شيئاً عن الـViewModel: كل ما يحتاجه يصله عبر الـconstructor، ولا يحمل قيماً افتراضية
+ * للمعاملات (القيم الافتراضية تبقى في الواجهة العامة لـ[PosViewModel]).
+ *
+ * @param currentUserId تُستدعى وقت الهدر والجرد لمعرفة المستخدم الحالي (لا تُحفظ نتيجتها).
+ */
+internal class StockOperations(
+    private val scope: CoroutineScope,
+    private val repository: PosRepository,
+    private val permissions: PermissionGate,
+    private val currentUserId: () -> Long?,
+) {
+    fun addStockItem(
+        name: String,
+        unit: String,
+        costPerUnit: Long,
+        stockQuantity: Long,
+        minStockAlert: Long,
+        itemType: String,
+        trackingMode: String,
+        category: String = "",
+    ) {
+        if (!permissions.has(Permission.INVENTORY)) return
+        scope.launch {
+            repository.createStockItemWithOpening(
+                StockItem(
+                    name = name,
+                    unit = unit,
+                    costPerUnitMilli = costPerUnit,
+                    stockQuantity = 0L,
+                    minStockAlert = minStockAlert,
+                    itemType = itemType,
+                    trackingMode = trackingMode,
+                    category = category,
+                ),
+                stockQuantity,
+            )
+        }
+    }
+
+    fun updateStockItem(item: StockItem) {
+        if (!permissions.has(Permission.INVENTORY)) return
+        scope.launch {
+            repository.updateStockItem(item)
+        }
+    }
+
+    fun restockStockItem(
+        id: Long,
+        addedStock: Long,
+        totalCost: Long,
+        onComplete: (Boolean) -> Unit,
+    ) {
+        if (!permissions.has(Permission.INVENTORY)) {
+            onComplete(false)
+            return
+        }
+        scope.launch {
+            val res = repository.receiveStockItem(id, addedStock, totalCost, true)
+            onComplete(res)
+        }
+    }
+
+    fun deleteStockItem(
+        id: Long,
+        onComplete: (Boolean) -> Unit,
+    ) {
+        if (!permissions.has(Permission.INVENTORY)) {
+            onComplete(false)
+            return
+        }
+        scope.launch {
+            onComplete(repository.deleteStockItem(id))
+        }
+    }
+
+    fun getUnitConversions(stockItemId: Long): kotlinx.coroutines.flow.Flow<List<UnitConversion>> = repository.getUnitConversionsForStockItem(stockItemId)
+
+    fun saveUnitConversion(
+        conversion: UnitConversion,
+        onComplete: (Boolean, String) -> Unit,
+    ) {
+        if (!permissions.has(Permission.INVENTORY)) {
+            onComplete(false, "ليس لديك صلاحية إدارة المخزون")
+            return
+        }
+        val cleanName = conversion.unitName.trim()
+        if (cleanName.isEmpty()) {
+            onComplete(false, "اسم الوحدة مطلوب")
+            return
+        }
+        if (conversion.conversionFactor <= 0L) {
+            onComplete(false, "معامل التحويل يجب أن يكون أكبر من صفر")
+            return
+        }
+        scope.launch {
+            // "" يصير NULL (القيد الفريد)، والتفرد يُفحص عبر المنتجات والمتغيرات والوحدات (المعطَّلة أيضاً)
+            val cleanBarcode = Barcodes.normalize(conversion.barcode)
+            if (repository.isBarcodeTaken(cleanBarcode, exceptUnitConversionId = conversion.id)) {
+                onComplete(false, "الباركود مستخدم بالفعل في منتج أو متغير أو وحدة أخرى")
+                return@launch
+            }
+            val toSave = conversion.copy(unitName = cleanName, barcode = cleanBarcode)
+            try {
+                if (toSave.id == 0L) {
+                    repository.insertUnitConversion(toSave)
+                } else {
+                    repository.updateUnitConversion(toSave)
+                }
+            } catch (e: android.database.sqlite.SQLiteConstraintException) {
+                onComplete(false, "الباركود مستخدم بالفعل في منتج أو متغير أو وحدة أخرى")
+                return@launch
+            }
+            onComplete(true, "تم حفظ الوحدة")
+        }
+    }
+
+    fun deleteUnitConversion(
+        id: Long,
+        onComplete: (Boolean) -> Unit,
+    ) {
+        if (!permissions.has(Permission.INVENTORY)) {
+            onComplete(false)
+            return
+        }
+        scope.launch {
+            repository.deleteUnitConversion(id)
+            onComplete(true)
+        }
+    }
+
+    fun forceDeleteIngredient(
+        id: Long,
+        onComplete: (Boolean) -> Unit,
+    ) {
+        if (!permissions.has(Permission.INVENTORY)) {
+            onComplete(false)
+            return
+        }
+        scope.launch {
+            onComplete(repository.forceDeleteIngredient(id))
+        }
+    }
+
+    fun auditProductStockIntegrity(onResult: (List<ProductStockViolation>) -> Unit) {
+        if (!permissions.has(Permission.INVENTORY)) {
+            onResult(emptyList())
+            return
+        }
+        scope.launch(AppDispatchers.io) {
+            val products = repository.getAllProductsSync()
+            val stockItems = repository.getAllStockItemsSync().associateBy { it.id }
+            val recipesByProduct = repository.getAllRecipesSync().groupBy { it.productId }
+            val violations = ProductStockLinkValidator.validateAll(products, stockItems, recipesByProduct)
+            withContext(Dispatchers.Main) {
+                onResult(violations)
+            }
+        }
+    }
+
+    fun updateProductStock(
+        productId: Long,
+        newStock: Long,
+    ) {
+        if (!permissions.has(Permission.INVENTORY)) return
+        scope.launch {
+            repository.reconcileProductStock(productId, newStock)
+        }
+    }
+
+    fun adjustProductStock(
+        productId: Long,
+        delta: Long,
+    ) {
+        if (!permissions.has(Permission.INVENTORY)) return
+        scope.launch {
+            repository.adjustProductStock(productId, delta)
+        }
+    }
+
+    fun recordWaste(
+        itemId: Long,
+        qty: Long,
+        reason: String,
+        onComplete: (Boolean) -> Unit,
+    ) {
+        if (!permissions.has(Permission.INVENTORY) || qty <= 0L || reason.isBlank()) {
+            onComplete(false)
+            return
+        }
+        scope.launch {
+            val ok =
+                try {
+                    repository.recordWaste(itemId, qty, reason.trim(), currentUserId() ?: 0L)
+                } catch (e: kotlinx.coroutines.CancellationException) {
+                    throw e
+                } catch (e: android.database.sqlite.SQLiteException) {
+                    AppLog.w("PosViewModel", "Stock waste operation failed: ${e.javaClass.simpleName}")
+                    false
+                }
+            onComplete(ok)
+        }
+    }
+
+    fun loadWasteRows(
+        fromMs: Long,
+        toMs: Long,
+        onResult: (List<WasteRow>) -> Unit,
+    ) {
+        scope.launch {
+            val rows =
+                try {
+                    repository.getWasteRows(fromMs, toMs)
+                } catch (e: kotlinx.coroutines.CancellationException) {
+                    throw e
+                } catch (e: android.database.sqlite.SQLiteException) {
+                    AppLog.w("PosViewModel", "Waste history load failed: ${e.javaClass.simpleName}")
+                    emptyList()
+                }
+            onResult(rows)
+        }
+    }
+
+    fun reconcileStock(
+        itemId: Long,
+        actualQty: Long,
+        reason: String,
+        onComplete: (Boolean) -> Unit,
+    ) {
+        if (!permissions.has(Permission.INVENTORY) || actualQty < 0L) {
+            onComplete(false)
+            return
+        }
+        scope.launch {
+            val ok =
+                try {
+                    repository.reconcileStock(itemId, actualQty, reason.trim(), currentUserId() ?: 0L)
+                } catch (e: kotlinx.coroutines.CancellationException) {
+                    throw e
+                } catch (e: android.database.sqlite.SQLiteException) {
+                    AppLog.w("PosViewModel", "Stock reconciliation failed: ${e.javaClass.simpleName}")
+                    false
+                }
+            onComplete(ok)
+        }
+    }
+
+    fun loadMovementsForItem(
+        itemId: Long,
+        onResult: (List<StockMovement>) -> Unit,
+    ) {
+        scope.launch {
+            val movements =
+                try {
+                    repository.getMovementsForItem(itemId)
+                } catch (e: kotlinx.coroutines.CancellationException) {
+                    throw e
+                } catch (e: android.database.sqlite.SQLiteException) {
+                    AppLog.w("PosViewModel", "Stock movements load failed: ${e.javaClass.simpleName}")
+                    emptyList()
+                }
+            onResult(movements)
+        }
+    }
+}

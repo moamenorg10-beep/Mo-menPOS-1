@@ -1,0 +1,149 @@
+package com.moamen.pos.ui.screens.sync
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.moamen.pos.sync.PauseSeverity
+import com.moamen.pos.sync.SyncAlertType
+import com.moamen.pos.sync.SyncMode
+import com.moamen.pos.sync.SyncSwitchPolicy
+import com.moamen.pos.sync.ToggleResult
+import com.moamen.pos.ui.theme.PosDanger
+import com.moamen.pos.ui.viewmodel.PosViewModel
+import com.moamen.pos.util.AppDateFormatter
+import java.util.Date
+import java.util.Locale
+
+/** نص يُعرض بعد تشغيل المفتاح أو إطفائه، أو null إن لم يتغير شيء. */
+internal fun syncToggleMessage(result: ToggleResult): String? =
+    when (result) {
+        ToggleResult.Enabled -> "تم تفعيل المزامنة"
+        ToggleResult.Disabled -> "أُوقفت المزامنة مؤقتاً. تبقى التغييرات محفوظة وتُرسل عند التفعيل."
+        ToggleResult.AlreadyInState -> null
+        is ToggleResult.NeedsStep -> "اختر مجلد Drive وانضم إلى المتجر أولاً من شاشة إعدادات المزامنة."
+        is ToggleResult.StoreRefused -> "صيغة المتجر على Drive أحدث من هذا التطبيق. حدّث التطبيق ثم أعد المحاولة."
+        is ToggleResult.Failed -> result.message
+    }
+
+internal fun syncModeLabel(mode: SyncMode): String =
+    when (mode) {
+        SyncMode.UNLINKED -> "غير مرتبط بمتجر"
+        SyncMode.ENABLED -> "مفعّلة"
+        SyncMode.PAUSED -> "متوقفة مؤقتاً"
+    }
+
+internal fun syncAlertLabel(type: SyncAlertType): String =
+    when (type) {
+        SyncAlertType.MISSING_BATCH -> "دفعة ناقصة"
+        SyncAlertType.PEER_STOPPED -> "توقف سحب جهاز"
+        SyncAlertType.DUPLICATE_MISMATCH -> "ملفان متعارضان"
+        SyncAlertType.UPLOAD_CONFLICT -> "تعارض في الرفع"
+        SyncAlertType.PENDING_STALE -> "صفوف معلّقة منذ زمن"
+    }
+
+internal fun formatSyncTime(ms: Long?): String {
+    if (ms == null || ms <= 0L) return "لم تتم بعد"
+    return AppDateFormatter("yyyy-MM-dd HH:mm", Locale.ENGLISH).format(Date(ms))
+}
+
+/**
+ * لافتة دائمة أعلى التطبيق: إيقاف المزامنة (مع تصعيد بعد 24 ساعة و7 أيام)، أو انتهاء جلسة Drive، أو ساعة غير مضبوطة.
+ * لا تظهر شيئاً إن كانت المزامنة سليمة. البيع لا يتأثر بأي منها.
+ */
+@Composable
+fun SyncStatusBanner(
+    viewModel: PosViewModel,
+    modifier: Modifier = Modifier,
+) {
+    val state by viewModel.sync.state.collectAsState()
+    val severity = SyncSwitchPolicy.pauseSeverity(state.mode, state.pausedSinceMs, System.currentTimeMillis())
+
+    val lines = mutableListOf<Pair<String, Color>>()
+    SyncSwitchPolicy.pausedBannerText(state.mode, state.unsentOperations)?.let {
+        lines.add(Pair(it, Color(0xFFB45309)))
+    }
+    SyncSwitchPolicy.pauseAlertText(severity, state.unsentOperations)?.let {
+        lines.add(Pair(it, if (severity == PauseSeverity.ALERT_7D) PosDanger else Color(0xFFB45309)))
+    }
+    if (state.mode != SyncMode.UNLINKED && state.needsRelink) {
+        lines.add(Pair("يلزم ربط مجلد Drive من جديد. البيع يعمل كالمعتاد.", PosDanger))
+    }
+    if (state.mode == SyncMode.ENABLED && state.clockSkewed) {
+        lines.add(Pair("ساعة الجهاز غير مضبوطة. اضبط التاريخ والوقت.", Color(0xFFB45309)))
+    }
+    if (lines.isEmpty()) return
+
+    Column(modifier = modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(1.dp)) {
+        for ((text, color) in lines) {
+            Text(
+                text = text,
+                color = Color.White,
+                fontSize = 12.sp,
+                fontWeight = FontWeight.Bold,
+                modifier =
+                    Modifier
+                        .fillMaxWidth()
+                        .background(color)
+                        .padding(horizontal = 12.dp, vertical = 6.dp),
+            )
+        }
+    }
+}
+
+/**
+ * حوار «استعادة على أي حال» بتأكيد مزدوج: يظهر حين مُنعت استعادة أو إعادة تهيئة أو مغادرة لوجود عمليات لم تُرفع.
+ * تضع العملية نفسها (في الـViewModel) طلبها هنا، والتأكيد الثاني يعيد تنفيذها بقبول فقد تلك العمليات.
+ */
+@Composable
+fun SyncDestructiveDialog(viewModel: PosViewModel) {
+    val pending by viewModel.sync.pendingDestructive.collectAsState()
+    val current = pending ?: return
+    var step by remember(current) { mutableStateOf(1) }
+
+    AlertDialog(
+        onDismissRequest = { viewModel.sync.dismissPendingDestructive() },
+        title = { Text(if (step == 1) "عمليات لم تُرفع بعد" else "تأكيد أخير", fontWeight = FontWeight.Bold, fontSize = 16.sp) },
+        text = {
+            Text(
+                if (step == 1) {
+                    "${current.reason}: على هذا الجهاز ${current.unsentOperations} عملية لم تصل إلى بقية أجهزة المتجر. " +
+                        "الأفضل إلغاء العملية، وتفعيل المزامنة والاتصال بالإنترنت حتى تُرفع، ثم إعادة المحاولة."
+                } else {
+                    "ستضيع ${current.unsentOperations} عملية نهائياً ولن تظهر على أي جهاز آخر. هل تريد المتابعة فعلاً؟"
+                },
+                fontSize = 13.sp,
+            )
+        },
+        confirmButton = {
+            Button(
+                onClick = {
+                    if (step == 1) step = 2 else viewModel.sync.confirmPendingDestructive()
+                },
+                colors = ButtonDefaults.buttonColors(containerColor = PosDanger),
+            ) {
+                Text(if (step == 1) "متابعة على أي حال" else "نعم، أفقد العمليات وتابع", fontWeight = FontWeight.Bold)
+            }
+        },
+        dismissButton = {
+            OutlinedButton(onClick = { viewModel.sync.dismissPendingDestructive() }) { Text("إلغاء") }
+        },
+    )
+}

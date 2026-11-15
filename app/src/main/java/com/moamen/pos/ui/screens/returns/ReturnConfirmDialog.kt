@@ -1,0 +1,133 @@
+package com.moamen.pos.ui.screens.returns
+
+import android.widget.Toast
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.size
+import androidx.compose.material.icons.Icons
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Icon
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.moamen.pos.data.model.Order
+import com.moamen.pos.data.model.OrderItem
+import com.moamen.pos.ui.icons.Warning
+import com.moamen.pos.ui.theme.PosSuccess
+import com.moamen.pos.ui.theme.Rose600
+import com.moamen.pos.ui.theme.Slate700
+import com.moamen.pos.ui.viewmodel.PosViewModel
+import com.moamen.pos.util.invoiceNumberLtr
+
+@Composable
+fun ReturnConfirmDialog(
+    order: Order,
+    orderItems: List<OrderItem>,
+    returnedQuantities: MutableMap<Long, Long>,
+    selectedReason: String,
+    customReason: String,
+    refundMethod: String,
+    shouldRestockBOM: Boolean,
+    viewModel: PosViewModel,
+    onDismiss: () -> Unit,
+    onReturnProcessed: (String) -> Unit,
+) {
+    val context = LocalContext.current
+
+    AlertDialog(
+        onDismissRequest = { onDismiss() },
+        icon = {
+            Icon(
+                Icons.Default.Warning,
+                contentDescription = null,
+                tint = Rose600,
+                modifier = Modifier.size(36.dp),
+            )
+        },
+        title = {
+            Text(
+                text = "تأكيد إرجاع الفاتورة ${invoiceNumberLtr(order.orderNumber)}",
+                fontWeight = FontWeight.Bold,
+                fontSize = 16.sp,
+                textAlign = TextAlign.Center,
+            )
+        },
+        text = {
+            Column {
+                Text(
+                    text = "هل أنت متأكد من تنفيذ استرداد المرتجع؟",
+                    fontSize = 13.sp,
+                    color = Slate700,
+                )
+                Spacer(modifier = Modifier.height(6.dp))
+                Text(
+                    text = "• طريقة الاسترداد: $refundMethod",
+                    fontSize = 12.sp,
+                    color = Color.Gray,
+                )
+                Text(
+                    text = "• السبب: ${if (selectedReason == "أخرى") customReason else selectedReason}",
+                    fontSize = 12.sp,
+                    color = Color.Gray,
+                )
+                if (shouldRestockBOM) {
+                    Text(
+                        text = "• سيتم إعادة احتساب وإضافة المواد الخام للمخزون",
+                        fontSize = 12.sp,
+                        color = PosSuccess,
+                        fontWeight = FontWeight.Bold,
+                    )
+                }
+            }
+        },
+        confirmButton = {
+            Button(
+                onClick = {
+                    onDismiss()
+                    val effectiveReason = if (selectedReason == "أخرى" && customReason.isNotBlank()) customReason else selectedReason
+
+                    val itemsToReturn =
+                        orderItems.mapNotNull { item ->
+                            returnedQuantities[item.id]
+                                ?.takeIf { it > 0L }
+                                ?.let { quantity -> item to quantity }
+                        }
+
+                    viewModel.processReturn(
+                        order = order,
+                        itemsToReturn = itemsToReturn,
+                        reason = effectiveReason,
+                        refundMethod = refundMethod,
+                        shouldRestockBOM = shouldRestockBOM,
+                    ) { success, msg, returnTx, returnItems ->
+                        Toast.makeText(context, msg, Toast.LENGTH_LONG).show()
+                        if (success && returnTx != null) {
+                            viewModel.reprintReturnReceipt(returnTx) { receiptText ->
+                                onReturnProcessed(receiptText)
+                            }
+                        }
+                    }
+                },
+                colors = ButtonDefaults.buttonColors(containerColor = Rose600),
+            ) {
+                Text("تأكيد الاسترجاع", fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+            }
+        },
+        dismissButton = {
+            OutlinedButton(onClick = { onDismiss() }) {
+                Text("إلغاء", maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+            }
+        },
+    )
+}

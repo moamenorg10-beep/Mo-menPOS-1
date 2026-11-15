@@ -1,0 +1,250 @@
+package com.moamen.pos.ui.viewmodel
+
+import android.content.Context
+import com.moamen.pos.data.dao.PosDao
+import com.moamen.pos.data.model.DiscountType
+import com.moamen.pos.data.model.Order
+import com.moamen.pos.data.model.OrderItem
+import com.moamen.pos.data.model.OrderType
+import com.moamen.pos.data.repository.CustomerContactsRepository
+import com.moamen.pos.data.repository.PosRepository
+import com.moamen.pos.util.AppDispatchers
+import com.moamen.pos.util.AppSettings
+import com.moamen.pos.util.PrinterConfigManager
+import com.moamen.pos.util.PrinterSettings
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+
+private const val PRINTER_CONNECTION_FAILED = "فشل الاتصال بالطابعة"
+private const val RECEIPT_PREP_FAILED_MESSAGE = "تم تسجيل البيع، لكن تعذر تجهيز الإيصال. لا تعِد تنفيذ الدفع؛ راجع سجل الفواتير."
+
+/**
+ * إتمام البيع (checkout): التحقق من الصلاحيات والإعدادات والوردية، تنفيذ معاملة البيع في المستودع،
+ * تفريغ حالة السلة بعد النجاح، تجهيز الإيصال والطباعة التلقائية وحفظ العنوان الأساسي للعميل.
+ *
+ * يقرأ حالة السلة المشتركة من [CartState] ويكتب حالة الإيصال والطباعة في [CheckoutState]؛ كلتاهما
+ * كائنات StateFlow نفسها التي يعرضها [PosViewModel] للشاشات، فلا تتغير الواجهة العامة.
+ * المراجع _cart و_orderType... و_lastCheckoutOrder... هنا مجرد أسماء لنفس الكائنات كي يبقى جسم
+ * الدالة كما كان حرفياً.
+ *
+ * لا يعرف شيئاً عن الـViewModel: كل ما يحتاجه يصله عبر الـconstructor، ولا يحمل قيماً افتراضية
+ * للمعاملات (القيم الافتراضية تبقى في الواجهة العامة لـ[PosViewModel]).
+ *
+ * @param appSettings تُستدعى وقت الدفع لقراءة إعدادات التطبيق الحالية (لا تُحفظ نتيجتها).
+ * @param receiptSettings تُستدعى لقراءة إعدادات الإيصال الحالية (الطابعة مع حالتي الضريبة والخصم).
+ * @param cashierNameFor تحدد اسم الكاشير الذي يظهر على إيصال الطلب.
+ * @param currentUserId تُستدعى وقت الدفع لمعرفة المستخدم الحالي (لا تُحفظ نتيجتها).
+ */
+internal class CheckoutOperations(
+    private val scope: CoroutineScope,
+    private val repository: PosRepository,
+    private val dao: PosDao,
+    private val permissions: PermissionGate,
+    private val context: Context,
+    private val customerContactsRepository: CustomerContactsRepository,
+    cartState: CartState,
+    checkoutState: CheckoutState,
+    private val appSettings: () -> AppSettings,
+    private val receiptSettings: () -> PrinterSettings,
+    private val cashierNameFor: suspend (Order) -> String,
+    private val currentUserId: () -> Long?,
+) {
+    private val _cart = cartState.cart
+    private val _editingOrderId = cartState.editingOrderId
+    private val _orderType = cartState.orderType
+    private val _deliveryFee = cartState.deliveryFee
+    private val _orderDiscountType = cartState.orderDiscountType
+    private val _orderDiscountValue = cartState.orderDiscountValue
+    private val _redeemedPoints = cartState.redeemedPoints
+    private val _customerPhone = cartState.customerPhone
+    private val _customerAddress = cartState.customerAddress
+    private val _selectedCustomer = cartState.selectedCustomer
+
+    private val _lastCheckoutReceipt = checkoutState.lastCheckoutReceipt
+    private val _checkoutInProgress = checkoutState.checkoutInProgress
+    private val _lastCheckoutOrder = checkoutState.lastCheckoutOrder
+    private val _lastCheckoutItems = checkoutState.lastCheckoutItems
+    private val _printErrorNotification = checkoutState.printErrorNotification
+
+    fun checkout(
+        paymentMethod: String,
+        cashPaid: Long,
+        cardPaid: Long,
+        qrPaid: Long,
+        creditAmount: Long,
+        customerName: String,
+        customerPhone: String,
+        customerAddress: String,
+        onFailure: (String) -> Unit,
+        onSuccess: (Order, List<OrderItem>) -> Unit,
+    ) {
+        if (!permissions.has(Permission.POS)) {
+            onFailure(PERMISSION_DENIED_MESSAGE)
+            return
+        }
+        scope.launch {
+            if (_checkoutInProgress.value) return@launch
+            _checkoutInProgress.value = true
+            var transactionCommitted = false
+            var checkoutResult: Pair<Order, List<OrderItem>>? = null
+            var failureMessage: String? = null
+            try {
+                val currentCart = _cart.value
+                val customerId = _selectedCustomer.value?.id
+                val gateSettings = appSettings()
+                val paidPartsCount = listOf(cashPaid, cardPaid, qrPaid).count { it > 0L }
+                if (currentCart.isEmpty()) {
+                    failureMessage = "السلة فارغة."
+                } else if (creditAmount > 0 && !gateSettings.enableCreditSales) {
+                    failureMessage = "البيع الآجل معطّل من الإعدادات."
+                } else if (creditAmount > 0 && !permissions.has(Permission.CREDIT_SALES)) {
+                    failureMessage = "ليست لديك صلاحية البيع الآجل."
+                } else if (!gateSettings.enableSplitPayment && paidPartsCount > 1) {
+                    failureMessage = "الدفع المجزّأ معطّل من الإعدادات. اختر طريقة دفع واحدة."
+                } else if (_orderType.value == OrderType.DELIVERY && !gateSettings.enableDeliveryOrder) {
+                    failureMessage = "طلبات الدليفري معطّلة من الإعدادات."
+                } else if (_orderType.value == OrderType.TAKEAWAY && !gateSettings.enableTakeawayOrder) {
+                    failureMessage = "الطلبات السفري معطّلة من الإعدادات."
+                } else if (!gateSettings.enableLoyaltyPoints && _redeemedPoints.value > 0) {
+                    failureMessage = "نقاط الولاء معطّلة من الإعدادات. ألغِ استبدال النقاط."
+                } else if (creditAmount > 0 && customerId == null) {
+                    failureMessage = "لا يمكن تسجيل بيع آجل لعميل نقدي عام. يرجى اختيار عميل مسجل."
+                } else {
+                    val currentShift = repository.getActiveShiftSync()
+                    if (currentShift == null) {
+                        failureMessage = "عفواً، لا يمكن إتمام عملية البيع لعدم وجود وردية مفتوحة حالياً!"
+                    } else {
+                        val appSet = appSettings()
+                        val effectiveTaxRate = appSet.taxRate
+                        val pointsToRedeem = _redeemedPoints.value
+                        // الخصم اليدوي معطّل: يُهمل أي خصم على الفاتورة لم ينشأ من استبدال نقاط الولاء
+                        val manualDiscountBlocked = !appSet.enableManualDiscount && pointsToRedeem == 0
+                        val effectiveDiscountType = if (manualDiscountBlocked) DiscountType.NONE else _orderDiscountType.value
+                        val effectiveDiscountValue = if (manualDiscountBlocked) 0.0 else _orderDiscountValue.value
+
+                        val orderId =
+                            repository.checkout(
+                                cartItems = currentCart,
+                                taxRate = effectiveTaxRate,
+                                paymentMethod = paymentMethod,
+                                customerId = customerId,
+                                shiftId = currentShift.id,
+                                customerName = customerName.ifBlank { "عميل نقدي عام" },
+                                customerPhone = customerPhone.ifBlank { _customerPhone.value },
+                                customerAddress = customerAddress.ifBlank { _customerAddress.value },
+                                orderType = _orderType.value,
+                                deliveryFee = if (_orderType.value == OrderType.DELIVERY) _deliveryFee.value else 0L,
+                                orderDiscountType = effectiveDiscountType,
+                                orderDiscountValue = effectiveDiscountValue,
+                                pointsRedeemed = pointsToRedeem,
+                                cashPaid = cashPaid,
+                                cardPaid = cardPaid,
+                                qrPaid = qrPaid,
+                                creditAmount = creditAmount,
+                                allowNegativeStock = appSet.allowNegativeStock,
+                                enableAutoBomDeduction = appSet.enableAutoBomDeduction,
+                                blockExpiredSales = appSet.blockExpiredSales,
+                                userId = currentUserId(),
+                                replaceOrderId = _editingOrderId.value,
+                                enableLoyaltyPoints = appSet.enableLoyaltyPoints,
+                            )
+
+                        if (orderId <= 0) {
+                            failureMessage = "تعذر إتمام البيع. تحقق من توفر المخزون والأسعار والخصومات."
+                        } else {
+                            // الرصيد الآجل يُحدَّث الآن داخل معاملة البيع نفسها (PosDao.executeCheckoutTransaction)
+                            transactionCommitted = true
+                            _editingOrderId.value = null
+                            _cart.value = emptyList()
+                            _orderDiscountType.value = DiscountType.NONE
+                            _orderDiscountValue.value = 0.0
+                            _redeemedPoints.value = 0
+                            _selectedCustomer.value = null
+                            _customerPhone.value = ""
+                            _customerAddress.value = ""
+                            _lastCheckoutReceipt.value = null
+
+                            val order = dao.getOrderById(orderId)
+                            val items = dao.getOrderItemsForOrderSync(orderId)
+                            if (order != null) {
+                                _lastCheckoutOrder.value = order
+                                _lastCheckoutItems.value = items
+                                val settings = receiptSettings()
+                                val cashier = cashierNameFor(order)
+                                val receiptText =
+                                    runCatching {
+                                        PrinterConfigManager.generatePreviewText(order, items, settings, appSet.currencySymbol, cashier)
+                                    }.getOrNull()
+                                if (appSet.autoShowReceiptDialog && receiptText != null) {
+                                    _lastCheckoutReceipt.value = receiptText
+                                }
+
+                                if (settings.autoPrintOnCheckout && settings.connectionType != "NONE") {
+                                    launch(AppDispatchers.io) {
+                                        val bytes = PrinterConfigManager.generateReceiptBytes(order, items, settings, appSet.currencySymbol, cashier)
+                                        val printRes = PrinterConfigManager.printReceipt(context, settings, bytes)
+                                        if (printRes.isFailure) {
+                                            withContext(Dispatchers.Main) {
+                                                val err = printRes.exceptionOrNull()?.localizedMessage ?: PRINTER_CONNECTION_FAILED
+                                                _printErrorNotification.value = "تنبيه: فشلت الطباعة التلقائية للفاتورة #${order.orderNumber} ($err)"
+                                            }
+                                        }
+                                        if (settings.kitchenAutoPrint) {
+                                            val kBytes = PrinterConfigManager.generateKitchenEscPosBytes(order, items, settings)
+                                            val kRes = PrinterConfigManager.printReceipt(context, settings, kBytes)
+                                            if (kRes.isFailure) {
+                                                withContext(Dispatchers.Main) {
+                                                    val err = kRes.exceptionOrNull()?.localizedMessage ?: PRINTER_CONNECTION_FAILED
+                                                    _printErrorNotification.value = "تنبيه: فشلت طباعة بون المطبخ للفاتورة #${order.orderNumber} ($err)"
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+
+                                if (order.customerId != null && order.customerId > 0L && order.customerAddress.isNotBlank()) {
+                                    customerContactsRepository.setPrimaryAddress(order.customerId, order.customerAddress)
+                                }
+                                checkoutResult = order to items
+                            } else {
+                                failureMessage = "تم حفظ البيع، لكن تعذر تحميل الفاتورة. لا تعِد الدفع وراجع سجل الفواتير."
+                            }
+                        }
+                    }
+                }
+            } catch (e: kotlinx.coroutines.CancellationException) {
+                throw e
+            } catch (e: android.database.sqlite.SQLiteException) {
+                failureMessage =
+                    if (transactionCommitted) {
+                        RECEIPT_PREP_FAILED_MESSAGE
+                    } else {
+                        saleErrorMessage(e)
+                    }
+            } catch (e: IllegalArgumentException) {
+                failureMessage =
+                    if (transactionCommitted) {
+                        RECEIPT_PREP_FAILED_MESSAGE
+                    } else {
+                        saleErrorMessage(e)
+                    }
+            } catch (e: IllegalStateException) {
+                failureMessage =
+                    if (transactionCommitted) {
+                        RECEIPT_PREP_FAILED_MESSAGE
+                    } else {
+                        saleErrorMessage(e)
+                    }
+            } finally {
+                _checkoutInProgress.value = false
+            }
+
+            checkoutResult?.let { (order, items) -> onSuccess(order, items) }
+            failureMessage?.let(onFailure)
+        }
+    }
+}
+
+private fun saleErrorMessage(e: Throwable): String = "حدث خطأ أثناء إتمام البيع: ${e.localizedMessage ?: "حاول مرة أخرى"}"

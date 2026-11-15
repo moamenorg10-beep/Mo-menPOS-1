@@ -1,0 +1,16 @@
+<resources>
+    <string name="restore_integrity_failed">فشلت الاستعادة: ظهر خلل في سلامة البيانات بعد الاستعادة، فأُعيدت بياناتك السابقة كما كانت. جرّب نسخة احتياطية أخرى.</string>
+    <string name="settings_diagnostics_title">ملف التشخيص</string>
+    <string name="settings_diagnostics_subtitle">حفظ سجل الأخطاء وتقارير الانهيار في ملف نصي لإرساله للدعم الفني</string>
+    <string name="settings_diagnostics_hint">يضم الملف رسائل الأخطاء وتقارير الانهيار ومعلومات الجهاز والإصدار. تُحجب منه أرقام الهواتف والبريد الإلكتروني تلقائيًا، ولا تُسجَّل فيه الفواتير ولا بيانات العملاء. لا يُرسل التطبيق شيئًا بنفسه: أنت من يختار مكان الحفظ ومن يستلم الملف.</string>
+    <string name="settings_diagnostics_export">تصدير ملف التشخيص</string>
+    <string name="settings_diagnostics_keywords">تشخيص سجل سجلات اخطاء خطأ انهيار تعطل مشكلة دعم فني تصدير ملف diagnostics log crash support</string>
+    <string name="diagnostics_export_done">تم حفظ ملف التشخيص</string>
+    <string name="diagnostics_export_failed">تعذّر حفظ ملف التشخيص</string>
+    <string name="operation_error_database">تعذّر تنفيذ العملية بسبب مشكلة في قاعدة البيانات. حاول مرة أخرى.</string>
+    <string name="operation_error_storage">تعذّر الوصول إلى الملف. تحقق من المساحة والصلاحيات وحاول مرة أخرى.</string>
+    <string name="operation_error_permission">لا توجد صلاحية كافية لتنفيذ العملية.</string>
+    <string name="operation_error_input">تعذّر تنفيذ العملية بسبب بيانات غير صالحة.</string>
+    <string name="operation_error_conflict">تعذّر تنفيذ العملية بسبب تعارض في حالة البيانات.</string>
+    <string name="app_name">Mo\'menPOS</string>
+</resources>

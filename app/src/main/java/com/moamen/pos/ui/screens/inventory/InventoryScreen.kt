@@ -1,0 +1,258 @@
+package com.moamen.pos.ui.screens.inventory
+
+import android.net.Uri
+import android.widget.Toast
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material.icons.Icons
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FloatingActionButton
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.moamen.pos.data.CategoryNames
+import com.moamen.pos.data.StockCategories
+import com.moamen.pos.ui.icons.Add
+import com.moamen.pos.ui.theme.PosPrimary
+import com.moamen.pos.ui.viewmodel.PosViewModel
+import com.moamen.pos.util.BackupHelper
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun InventoryScreen(
+    viewModel: PosViewModel,
+    onBack: () -> Unit,
+) {
+    val context = LocalContext.current
+    val ingredients by viewModel.allIngredients.collectAsStateWithLifecycle(initialValue = emptyList())
+    val lowStockItems by viewModel.lowStockIngredients.collectAsStateWithLifecycle(initialValue = emptyList())
+    val appSettings by viewModel.appSettings.collectAsStateWithLifecycle()
+
+    val uiState = remember { InventoryScreenState() }
+
+    val createCsvLauncher =
+        rememberLauncherForActivityResult(
+            contract = ActivityResultContracts.CreateDocument("text/csv"),
+        ) { uri: Uri? ->
+            val csvContent = uiState.pendingCsvContent
+            if (uri != null && csvContent != null) {
+                val success = BackupHelper.writeTextToUri(context, uri, csvContent)
+                if (success) {
+                    Toast.makeText(context, "تم تصدير المخزون إلى ملف Excel بنجاح!", Toast.LENGTH_SHORT).show()
+                }
+            }
+            uiState.pendingCsvContent = null
+        }
+
+    val importCsvLauncher =
+        rememberLauncherForActivityResult(
+            contract = ActivityResultContracts.OpenDocument(),
+        ) { uri: Uri? ->
+            if (uri != null) {
+                val content = BackupHelper.readTextFromUri(context, uri)
+                if (!content.isNullOrBlank()) {
+                    viewModel.importInventoryExcel(content) { success, msg ->
+                        Toast.makeText(context, msg, Toast.LENGTH_LONG).show()
+                    }
+                }
+            }
+        }
+
+    // التصنيفات القائمة (بلا تكرار لاختلاف الحالة) لقوائم الاختيار وفلتر التصنيف
+    val categories =
+        remember(ingredients) {
+            ingredients
+                .map { it.category }
+                .filter { it.isNotBlank() }
+                .distinctBy { CategoryNames.key(it) }
+                .sorted()
+        }
+
+    // فلتر لم يعد له وجود (حُذف آخر صنف بهذا التصنيف أو لا تصنيفات) لا يبقى عالقاً
+    val activeCategory =
+        uiState.selectedCategory?.takeIf { sel ->
+            sel.isEmpty() && categories.isNotEmpty() || categories.any { StockCategories.matches(it, sel) }
+        }
+
+    val filteredIngredients =
+        ingredients.filter { ing ->
+            val matchesCategory = activeCategory?.let { StockCategories.matches(ing.category, it) } ?: true
+            val matchesSearch = uiState.searchQuery.isBlank() || ing.name.contains(uiState.searchQuery, ignoreCase = true)
+            val isLow = ing.stockQuantity <= ing.minStockAlert
+            val matchesFilter =
+                when (uiState.selectedFilter) {
+                    "LOW_STOCK" -> isLow
+                    "IN_STOCK" -> !isLow
+                    else -> true
+                }
+            matchesCategory && matchesSearch && matchesFilter
+        }
+
+    Scaffold(
+        topBar = {
+            InventoryTopBar(
+                viewModel = viewModel,
+                uiState = uiState,
+                onBack = onBack,
+                createCsvLauncher = createCsvLauncher,
+                importCsvLauncher = importCsvLauncher,
+            )
+        },
+        floatingActionButton = {
+            FloatingActionButton(
+                onClick = { uiState.showAddDialog = true },
+                containerColor = PosPrimary,
+                contentColor = Color.White,
+                modifier = Modifier.testTag("add_ingredient_fab"),
+            ) {
+                Icon(Icons.Default.Add, contentDescription = "إضافة مادة خام")
+            }
+        },
+    ) { innerPadding ->
+        Column(
+            modifier =
+                Modifier
+                    .fillMaxSize()
+                    .padding(innerPadding)
+                    .background(MaterialTheme.colorScheme.background),
+        ) {
+            // نظام التنبيه البصري الآلي للنقص الحرج
+            InventoryLowStockBanner(
+                lowStockItems = lowStockItems,
+                uiState = uiState,
+            )
+
+            // شريط البحث والفلترة
+            InventorySearchFilters(
+                ingredients = ingredients,
+                lowStockItems = lowStockItems,
+                uiState = uiState,
+                categories = categories,
+            )
+
+            Spacer(modifier = Modifier.height(10.dp))
+
+            // قائمة المواد الخام
+            InventoryIngredientList(
+                filteredIngredients = filteredIngredients,
+                appSettings = appSettings,
+                viewModel = viewModel,
+                uiState = uiState,
+            )
+        }
+    }
+
+    uiState.unitsDialogIngredient?.let { ing ->
+        UnitConversionsDialog(
+            ingredient = ing,
+            viewModel = viewModel,
+            currencySymbol = appSettings.currencySymbol,
+            onDismiss = { uiState.unitsDialogIngredient = null },
+        )
+    }
+
+    // نافذة تعديل تصنيف المادة
+    uiState.categoryEditIngredient?.let { ing ->
+        InventoryCategoryDialog(
+            ing = ing,
+            uiState = uiState,
+            viewModel = viewModel,
+            existingCategories = categories,
+        )
+    }
+
+    // نافذة تعديل حد التنبيه والحد الأدنى المخصص للمستخدم
+    uiState.thresholdEditIngredient?.let { ing ->
+        InventoryThresholdDialog(
+            ing = ing,
+            uiState = uiState,
+            viewModel = viewModel,
+        )
+    }
+
+    // --- Delete Ingredient Dialog ---
+    uiState.ingredientToDelete?.let { ing ->
+        InventoryDeleteDialog(
+            ing = ing,
+            uiState = uiState,
+            viewModel = viewModel,
+        )
+    }
+
+    // نافذة تزويد المخزون
+    uiState.restockIngredient?.let { ing ->
+        InventoryRestockDialog(
+            ing = ing,
+            uiState = uiState,
+            viewModel = viewModel,
+            appSettings = appSettings,
+        )
+    }
+
+    // نافذة تسجيل هالك
+    uiState.wasteIngredient?.let { ing ->
+        InventoryWasteDialog(
+            ing = ing,
+            uiState = uiState,
+            viewModel = viewModel,
+        )
+    }
+
+    // نافذة سجل الهالك (آخر 30 يوماً)
+    if (uiState.showWasteLog) {
+        InventoryWasteLogDialog(
+            uiState = uiState,
+            appSettings = appSettings,
+        )
+    }
+
+    // نافذة جرد وتسوية المخزون
+    uiState.reconcileIngredient?.let { ing ->
+        InventoryReconcileDialog(
+            ing = ing,
+            uiState = uiState,
+            viewModel = viewModel,
+        )
+    }
+
+    // نافذة سجل حركات الصنف
+    uiState.historyIngredient?.let { ing ->
+        InventoryHistoryDialog(
+            ing = ing,
+            uiState = uiState,
+        )
+    }
+
+    // نافذة إضافة مادة خام جديدة
+    if (uiState.showAddDialog) {
+        InventoryAddDialog(
+            uiState = uiState,
+            viewModel = viewModel,
+            appSettings = appSettings,
+            existingCategories = categories,
+        )
+    }
+
+    // حوار فحص سلامة المخزون (D3.4 - إجراء للقراءة فقط)
+    if (uiState.showIntegrityAuditDialog) {
+        InventoryIntegrityDialog(
+            uiState = uiState,
+        )
+    }
+}

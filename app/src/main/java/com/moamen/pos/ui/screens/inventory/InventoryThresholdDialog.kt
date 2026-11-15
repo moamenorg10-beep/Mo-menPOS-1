@@ -1,0 +1,151 @@
+package com.moamen.pos.ui.screens.inventory
+
+import android.widget.Toast
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
+import com.moamen.pos.data.model.Ingredient
+import com.moamen.pos.ui.icons.EditNotifications
+import com.moamen.pos.ui.theme.PosPrimary
+import com.moamen.pos.ui.viewmodel.PosViewModel
+import com.moamen.pos.util.Qty
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun InventoryThresholdDialog(
+    ing: Ingredient,
+    uiState: InventoryScreenState,
+    viewModel: PosViewModel,
+) {
+    val context = LocalContext.current
+
+    Dialog(
+        onDismissRequest = { uiState.thresholdEditIngredient = null },
+        properties = DialogProperties(usePlatformDefaultWidth = false),
+    ) {
+        CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
+            Card(
+                shape = RoundedCornerShape(16.dp),
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+                modifier =
+                    Modifier
+                        .fillMaxWidth(0.95f)
+                        .widthIn(max = 500.dp)
+                        .padding(horizontal = 16.dp, vertical = 24.dp)
+                        .imePadding(),
+            ) {
+                Column(
+                    modifier =
+                        Modifier
+                            .padding(16.dp)
+                            .verticalScroll(rememberScrollState()),
+                ) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Icon(Icons.Default.EditNotifications, contentDescription = null, tint = PosPrimary)
+                        Spacer(modifier = Modifier.width(8.dp))
+                        Text(
+                            text = "تعديل حد التنبيه الآلي: ${ing.name}",
+                            fontWeight = FontWeight.Bold,
+                            fontSize = 16.sp,
+                            color = MaterialTheme.colorScheme.onSurface,
+                        )
+                    }
+                    Spacer(modifier = Modifier.height(6.dp))
+                    Text(
+                        text = "سيقوم النظام بتظليل هذه المادة باللون الأحمر وتنبيهك فور هبوط الرصيد عن هذا الحد المخصص.",
+                        fontSize = 12.sp,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                    Spacer(modifier = Modifier.height(14.dp))
+
+                    OutlinedTextField(
+                        value = uiState.customThresholdText,
+                        onValueChange = { uiState.customThresholdText = it },
+                        label = { Text("حد التنبيه الأدنى المخصص (${ing.unit})") },
+                        singleLine = true,
+                        shape = RoundedCornerShape(10.dp),
+                        modifier =
+                            Modifier
+                                .fillMaxWidth()
+                                .testTag("custom_threshold_input"),
+                        colors =
+                            OutlinedTextFieldDefaults.colors(
+                                focusedBorderColor = PosPrimary,
+                                unfocusedBorderColor = MaterialTheme.colorScheme.outlineVariant,
+                                focusedTextColor = MaterialTheme.colorScheme.onSurface,
+                                unfocusedTextColor = MaterialTheme.colorScheme.onSurface,
+                            ),
+                    )
+
+                    Spacer(modifier = Modifier.height(16.dp))
+
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.End,
+                    ) {
+                        TextButton(onClick = { uiState.thresholdEditIngredient = null }) {
+                            Text("إلغاء", color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
+                        Spacer(modifier = Modifier.width(8.dp))
+                        Button(
+                            onClick = {
+                                val newThreshold =
+                                    uiState.customThresholdText.toDoubleOrNull()?.let { Qty.fromDouble(it) } ?: ing.minStockAlert
+                                viewModel.updateIngredient(ing.copy(minStockAlert = newThreshold))
+                                uiState.thresholdEditIngredient = null
+                                Toast
+                                    .makeText(
+                                        context,
+                                        "تم تحديث حد الأمان إلى ${Qty.format(newThreshold)} ${ing.unit} بنجاح!",
+                                        Toast.LENGTH_SHORT,
+                                    ).show()
+                            },
+                            shape = RoundedCornerShape(10.dp),
+                            colors = ButtonDefaults.buttonColors(containerColor = PosPrimary),
+                        ) {
+                            Text("حفظ حد الأمان", color = Color.White)
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

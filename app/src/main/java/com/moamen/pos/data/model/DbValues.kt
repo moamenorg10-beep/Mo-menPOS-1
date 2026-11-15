@@ -1,0 +1,310 @@
+// القيم النصية المسموحة لأعمدة الحالة والنوع، في مكان واحد. (المرحلة 6 من خطة قاعدة البيانات)
+package com.moamen.pos.data.model
+
+/*
+ * لماذا ثوابت `const val` وليس `enum class` + TypeConverter؟
+ *  - الأعمدة تبقى `TEXT` بنفس القيم المخزَّنة اليوم، فلا يتغير شكل أي استعلام SQL ولا صيغة النسخ الاحتياطي.
+ *  - الثوابت تصلح داخل `when` وفي `@ColumnInfo(defaultValue = ...)` (تحتاج ثابتاً وقت الترجمة).
+ *  - الحماية الحقيقية على مستوى القاعدة: مشغّلات `AppDatabase.installValueTriggers` تبنيها من [DbValues.ENUM_RULES]
+ *    فيُرفض أي إدراج أو تعديل بقيمة خارج المجموعة، حتى لو تجاوز أحدهم الـ DAO.
+ *
+ * لكل مجموعة: `ALL` (المجموعة المسموحة)، و`isValid`، و`normalize` للنسخ الاحتياطية القديمة.
+ */
+
+/** `orders.status` */
+object OrderStatus {
+    const val COMPLETED = "COMPLETED"
+    const val CANCELLED = "CANCELLED"
+    const val REFUNDED = "REFUNDED"
+    const val PARTIALLY_REFUNDED = "PARTIALLY_REFUNDED"
+
+    val ALL: Set<String> = setOf(COMPLETED, CANCELLED, REFUNDED, PARTIALLY_REFUNDED)
+
+    fun isValid(value: String?): Boolean = value in ALL
+
+    /** نسخ قديمة: يطابق بلا اعتبار للحالة والمسافات؛ غير المعروف يعود إلى [fallback]. */
+    fun normalize(
+        raw: String?,
+        fallback: String = COMPLETED,
+    ): String = DbValues.matchOrFallback(raw, ALL, fallback)
+}
+
+/**
+ * `orders.paymentMethod`.
+ *
+ * **جرد المرحلة 6 كشف أن القيمة المخزَّنة فعلاً نص عربي** (هو ما تعرضه الواجهة وتبحث به وتطبعه)،
+ * لا `CASH/CARD/QR` كما افترضت الخطة. بقيت كما هي كي لا يتغير عرض الفواتير المطبوعة والبحث والتقارير،
+ * وتفرض القاعدة المجموعة نفسها. (التحويل إلى رموز إنجليزية + تسمية للعرض قرار مستقل، انظر خطة القاعدة.)
+ *
+ * القيم نفسها تعرّفها `OrderPaymentSplit.METHOD_*`، وتُحال إليها من هنا لمصدر واحد.
+ */
+object PaymentMethod {
+    const val CASH = "نقدي"
+    const val CARD = "بطاقة"
+    const val QR = "QR"
+    const val CREDIT = "آجل"
+    const val MIXED = "مختلط"
+
+    val ALL: Set<String> = setOf(CASH, CARD, QR, CREDIT, MIXED)
+
+    fun isValid(value: String?): Boolean = value in ALL
+
+    /**
+     * تحويل أي كتابة قديمة أو إنجليزية إلى القيمة المعتمدة (للنسخ الاحتياطية والبيانات المستوردة).
+     * غير المعروف يعود إلى [fallback]، فلا يسقط الاستعادة بسبب نص حر.
+     */
+    fun normalize(
+        raw: String?,
+        fallback: String = CASH,
+    ): String {
+        val v = raw?.trim().orEmpty()
+        if (v.isEmpty()) return fallback
+        return when (v.uppercase()) {
+            "CASH", "نقدي", "نقد", "كاش" -> CASH
+            "CARD", "بطاقة", "بطاقة بنكية", "شبكة", "فيزا", "VISA" -> CARD
+            "QR", "باركود", "محفظة", "محفظة QR", "رمز QR" -> QR
+            "CREDIT", "آجل", "اجل", "على الحساب" -> CREDIT
+            "MIXED", "SPLIT", "مختلط", "مقسم" -> MIXED
+            else -> fallback
+        }
+    }
+}
+
+/** `orders.orderType` (و`held_invoices` حيث يوجد). */
+object OrderType {
+    const val DINE_IN = "DINE_IN" // صالة
+    const val TAKEAWAY = "TAKEAWAY" // سفري
+    const val DELIVERY = "DELIVERY" // دليفري
+
+    val ALL: Set<String> = setOf(DINE_IN, TAKEAWAY, DELIVERY)
+
+    fun isValid(value: String?): Boolean = value in ALL
+
+    fun normalize(
+        raw: String?,
+        fallback: String = DINE_IN,
+    ): String = DbValues.matchOrFallback(raw, ALL, fallback)
+}
+
+/** `orders.discountType` و`order_items.discountType`. */
+object DiscountType {
+    const val NONE = "NONE"
+    const val FIXED = "FIXED"
+    const val PERCENTAGE = "PERCENTAGE"
+
+    val ALL: Set<String> = setOf(NONE, FIXED, PERCENTAGE)
+
+    fun isValid(value: String?): Boolean = value in ALL
+
+    fun normalize(
+        raw: String?,
+        fallback: String = NONE,
+    ): String = DbValues.matchOrFallback(raw, ALL, fallback)
+}
+
+/** `purchase_invoices.paymentType`. */
+object PurchasePaymentType {
+    const val CASH = "CASH"
+    const val CREDIT = "CREDIT"
+    const val BANK = "BANK"
+
+    val ALL: Set<String> = setOf(CASH, CREDIT, BANK)
+
+    fun isValid(value: String?): Boolean = value in ALL
+
+    /** يقبل الكتابة العربية القديمة («نقدي»/«نقد») التي كان الكود يعاملها كنقد. */
+    fun normalize(
+        raw: String?,
+        fallback: String = CASH,
+    ): String {
+        val v = raw?.trim().orEmpty()
+        if (v.isEmpty()) return fallback
+        return when (v.uppercase()) {
+            "CASH", "نقدي", "نقد" -> CASH
+            "CREDIT", "آجل", "اجل" -> CREDIT
+            "BANK", "بنك", "تحويل بنكي" -> BANK
+            else -> fallback
+        }
+    }
+
+    /** الدفع يُسجَّل حركة خروج من الدرج (النقد فقط). */
+    fun isCash(raw: String?): Boolean = normalize(raw, fallback = "") == CASH
+}
+
+/** `purchase_invoices.paymentStatus` (CANCELLED = ملغاة، تبقى بسجلها). */
+object PurchasePaymentStatus {
+    const val PAID = "PAID"
+    const val PARTIAL = "PARTIAL"
+    const val UNPAID = "UNPAID"
+    const val CANCELLED = "CANCELLED"
+
+    val ALL: Set<String> = setOf(PAID, PARTIAL, UNPAID, CANCELLED)
+
+    fun isValid(value: String?): Boolean = value in ALL
+
+    fun normalize(
+        raw: String?,
+        fallback: String = PAID,
+    ): String = DbValues.matchOrFallback(raw, ALL, fallback)
+}
+
+/** `cash_transactions.type`. */
+object CashTxType {
+    const val IN = "IN"
+    const val OUT = "OUT"
+    const val SALE = "SALE"
+
+    val ALL: Set<String> = setOf(IN, OUT, SALE)
+
+    fun isValid(value: String?): Boolean = value in ALL
+
+    fun normalize(
+        raw: String?,
+        fallback: String = IN,
+    ): String = DbValues.matchOrFallback(raw, ALL, fallback)
+}
+
+/**
+ * `cash_transactions.category`: يفسّر `refId` (انظر ملاحظة [CashTransaction]).
+ * `MANUAL` الافتراضي لحركات الدرج اليدوية ودفعات الموردين من الجرد.
+ */
+object CashCategory {
+    const val MANUAL = "MANUAL"
+    const val SALE = "SALE"
+    const val RETURN = "RETURN"
+    const val SHIFT_CLOSE = "SHIFT_CLOSE"
+    const val OPENING_FLOAT = "OPENING_FLOAT"
+    const val SUPPLIER_PAYMENT = "SUPPLIER_PAYMENT"
+    const val CUSTOMER_PAYMENT = "CUSTOMER_PAYMENT"
+    const val PURCHASE_CANCEL = "PURCHASE_CANCEL"
+    const val PURCHASE_RETURN = "PURCHASE_RETURN"
+
+    val ALL: Set<String> =
+        setOf(
+            MANUAL,
+            SALE,
+            RETURN,
+            SHIFT_CLOSE,
+            OPENING_FLOAT,
+            SUPPLIER_PAYMENT,
+            CUSTOMER_PAYMENT,
+            PURCHASE_CANCEL,
+            PURCHASE_RETURN,
+        )
+
+    fun isValid(value: String?): Boolean = value in ALL
+
+    fun normalize(
+        raw: String?,
+        fallback: String = MANUAL,
+    ): String = DbValues.matchOrFallback(raw, ALL, fallback)
+}
+
+/** `shifts.status`. */
+object ShiftStatus {
+    const val OPEN = "OPEN"
+    const val CLOSED = "CLOSED"
+    const val REMOTE_OPEN = "REMOTE_OPEN"
+
+    val ALL: Set<String> = setOf(OPEN, CLOSED, REMOTE_OPEN)
+
+    fun isValid(value: String?): Boolean = value in ALL
+
+    fun normalize(
+        raw: String?,
+        fallback: String = CLOSED,
+    ): String = DbValues.matchOrFallback(raw, ALL, fallback)
+}
+
+/** `users.role`. */
+object UserRole {
+    const val ADMIN = "ADMIN"
+    const val CASHIER = "CASHIER"
+    const val SUPERVISOR = "SUPERVISOR"
+    const val INVENTORY_MANAGER = "INVENTORY_MANAGER"
+
+    val ALL: Set<String> = setOf(ADMIN, CASHIER, SUPERVISOR, INVENTORY_MANAGER)
+
+    fun isValid(value: String?): Boolean = value in ALL
+
+    fun normalize(
+        raw: String?,
+        fallback: String = CASHIER,
+    ): String = DbValues.matchOrFallback(raw, ALL, fallback)
+}
+
+/**
+ * قواعد القاعدة المجمَّعة: مصدر واحد تبني منه `AppDatabase.installValueTriggers` المشغّلات
+ * ويقرؤها اختبار المرحلة 6 للتأكد أن كل مجموعة في الكود هي نفسها المفروضة في القاعدة.
+ *
+ * **ليست جزءاً من بصمة مخطط Room** (مشغّلات SQLite لا CHECK في الكيان): Room لا يوفّر `CHECK` في `@Entity`.
+ *
+ * `expenses.category` **نص حر عمداً**: يكتبه المستخدم بالعربية (مثل «مستلزمات وتعبئة») ولا مجموعة ثابتة له.
+ */
+object DbValues {
+    /** (الجدول، العمود) → القيم المسموحة. */
+    data class EnumRule(
+        val table: String,
+        val column: String,
+        val allowed: Set<String>,
+    )
+
+    val ENUM_RULES: List<EnumRule> =
+        listOf(
+            EnumRule("orders", "status", OrderStatus.ALL),
+            EnumRule("orders", "paymentMethod", PaymentMethod.ALL),
+            EnumRule("orders", "orderType", OrderType.ALL),
+            EnumRule("orders", "discountType", DiscountType.ALL),
+            EnumRule("order_items", "discountType", DiscountType.ALL),
+            EnumRule("purchase_invoices", "paymentType", PurchasePaymentType.ALL),
+            EnumRule("purchase_invoices", "paymentStatus", PurchasePaymentStatus.ALL),
+            EnumRule("cash_transactions", "type", CashTxType.ALL),
+            EnumRule("cash_transactions", "category", CashCategory.ALL),
+            EnumRule("shifts", "status", ShiftStatus.ALL),
+            EnumRule("users", "role", UserRole.ALL),
+        )
+
+    /** (الجدول، العمود) يجب أن يكون **أكبر من صفر** (كميات ومبالغ لا معنى لصفرها). */
+    data class NumericRule(
+        val table: String,
+        val column: String,
+    )
+
+    val POSITIVE_RULES: List<NumericRule> =
+        listOf(
+            NumericRule("order_items", "quantity"),
+            NumericRule("purchase_items", "quantity"),
+            NumericRule("purchase_return_items", "quantity"),
+            NumericRule("customer_payments", "amount"),
+            NumericRule("expenses", "amount"),
+        )
+
+    /** (الجدول، العمود) يجب أن يكون **صفراً أو أكبر**. */
+    val NON_NEGATIVE_RULES: List<NumericRule> =
+        listOf(
+            NumericRule("orders", "totalAmount"),
+            NumericRule("orders", "taxAmount"),
+            NumericRule("orders", "deliveryFee"),
+            NumericRule("orders", "discountAmount"),
+            NumericRule("orders", "cashPaid"),
+            NumericRule("orders", "cardPaid"),
+            NumericRule("orders", "qrPaid"),
+            NumericRule("orders", "creditAmount"),
+            NumericRule("order_items", "unitPrice"),
+            NumericRule("order_items", "unitCostQirsh"),
+            NumericRule("purchase_invoices", "totalAmount"),
+            NumericRule("purchase_invoices", "paidAmount"),
+            NumericRule("purchase_items", "unitCostMilli"),
+            NumericRule("purchase_items", "totalCost"),
+            NumericRule("cash_transactions", "amount"),
+        )
+
+    internal fun matchOrFallback(
+        raw: String?,
+        allowed: Set<String>,
+        fallback: String,
+    ): String {
+        val v = raw?.trim()?.uppercase().orEmpty()
+        return allowed.firstOrNull { it.uppercase() == v } ?: fallback
+    }
+}

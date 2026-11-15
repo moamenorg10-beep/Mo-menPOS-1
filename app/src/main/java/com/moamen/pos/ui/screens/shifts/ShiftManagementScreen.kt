@@ -1,0 +1,214 @@
+package com.moamen.pos.ui.screens.shifts
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Tab
+import androidx.compose.material3.TabRow
+import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.moamen.pos.ui.icons.ArrowBack
+import com.moamen.pos.ui.icons.History
+import com.moamen.pos.ui.icons.ReceiptLong
+import com.moamen.pos.ui.icons.SwapHoriz
+import com.moamen.pos.ui.theme.PosPrimary
+import com.moamen.pos.ui.viewmodel.PosViewModel
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun ShiftManagementScreen(
+    viewModel: PosViewModel,
+    onBack: () -> Unit,
+) {
+    val activeShift by viewModel.activeShift.collectAsStateWithLifecycle()
+    val allShifts by viewModel.allShifts.collectAsStateWithLifecycle()
+    val appSettings by viewModel.appSettings.collectAsStateWithLifecycle()
+    val printerSettings by viewModel.printerSettings.collectAsStateWithLifecycle()
+    val activeUsers by viewModel.activeUsers.collectAsStateWithLifecycle()
+    val allUsers by viewModel.allUsers.collectAsStateWithLifecycle()
+
+    val allOrders by viewModel.loadedOrders.collectAsStateWithLifecycle()
+    val allExpenses by viewModel.allExpenses.collectAsStateWithLifecycle()
+    val allCashTransactions by viewModel.allCashTransactions.collectAsStateWithLifecycle()
+    val allReturnTransactions by viewModel.allReturnTransactions.collectAsStateWithLifecycle()
+
+    // حالة الشاشة: التبويب المختار وظهور الحوارات
+    val uiState = remember { ShiftManagementScreenState() }
+
+    val liveStats =
+        remember(activeShift, allOrders, allExpenses, allCashTransactions, allReturnTransactions) {
+            activeShift?.let { viewModel.calculateShiftLiveStats(it) }
+        }
+
+    Scaffold(
+        topBar = {
+            TopAppBar(
+                title = {
+                    Column {
+                        Text(
+                            text = "إدارة الورديات وتقفيل الكاشير",
+                            fontWeight = FontWeight.ExtraBold,
+                            fontSize = 18.sp,
+                            color = Color.White,
+                        )
+                        Text(
+                            text = "الكاشير الحالي: ${appSettings.currentCashierName}",
+                            fontSize = 12.sp,
+                            color = Color.White.copy(alpha = 0.85f),
+                        )
+                    }
+                },
+                navigationIcon = {
+                    IconButton(onClick = onBack, modifier = Modifier.testTag("shift_back_button")) {
+                        Icon(
+                            Icons.AutoMirrored.Filled.ArrowBack,
+                            contentDescription = "رجوع",
+                            tint = Color.White,
+                        )
+                    }
+                },
+                actions = {
+                    // زر تبديل اسم الكاشير السريع
+                    Surface(
+                        shape = RoundedCornerShape(10.dp),
+                        color = Color.White.copy(alpha = 0.18f),
+                        modifier =
+                            Modifier
+                                .padding(horizontal = 8.dp)
+                                .clickable { uiState.showSwitchCashierDialog = true },
+                    ) {
+                        Row(
+                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            Icon(
+                                Icons.Default.SwapHoriz,
+                                contentDescription = "تبديل الكاشير",
+                                tint = Color.White,
+                                modifier = Modifier.size(16.dp),
+                            )
+                            Spacer(modifier = Modifier.width(4.dp))
+                            Text(
+                                text = "تبديل المستخدم",
+                                color = Color.White,
+                                fontSize = 11.sp,
+                                fontWeight = FontWeight.Bold,
+                            )
+                        }
+                    }
+                },
+                colors = TopAppBarDefaults.topAppBarColors(containerColor = PosPrimary),
+            )
+        },
+        containerColor = MaterialTheme.colorScheme.background,
+    ) { innerPadding ->
+        Column(
+            modifier =
+                Modifier
+                    .fillMaxSize()
+                    .padding(innerPadding),
+        ) {
+            // شريط التبويبات العلوي
+            TabRow(
+                selectedTabIndex = uiState.selectedTab,
+                containerColor = MaterialTheme.colorScheme.surface,
+                contentColor = PosPrimary,
+            ) {
+                Tab(
+                    selected = uiState.selectedTab == 0,
+                    onClick = { uiState.selectedTab = 0 },
+                    text = {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Icon(Icons.AutoMirrored.Filled.ReceiptLong, contentDescription = null, modifier = Modifier.size(18.dp))
+                            Spacer(modifier = Modifier.width(6.dp))
+                            Text("الوردية الحالية (X)", fontWeight = FontWeight.Bold, fontSize = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+                        }
+                    },
+                )
+                Tab(
+                    selected = uiState.selectedTab == 1,
+                    onClick = { uiState.selectedTab = 1 },
+                    text = {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Icon(Icons.Default.History, contentDescription = null, modifier = Modifier.size(18.dp))
+                            Spacer(modifier = Modifier.width(6.dp))
+                            Text("سجل الإغلاقات (Z)", fontWeight = FontWeight.Bold, fontSize = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+                        }
+                    },
+                )
+            }
+
+            when (uiState.selectedTab) {
+                0 -> {
+                    // تبويب 1: الوردية الحالية والجرد اللحظي
+                    ActiveShiftTabContent(
+                        activeShift = activeShift,
+                        liveStats = liveStats,
+                        appSettings = appSettings,
+                        onStartShiftClick = { uiState.showStartShiftDialog = true },
+                        onCloseShiftClick = { uiState.showCloseShiftDialog = true },
+                        onPrintXReport = {
+                            activeShift?.let { shift ->
+                                val xReport = viewModel.generateXReportText(shift)
+                                uiState.viewingZReportText = xReport
+                            }
+                        },
+                    )
+                }
+
+                1 -> {
+                    // تبويب 2: سجل الورديات وتقارير Z السابقة
+                    PastShiftsTabContent(
+                        shifts = allShifts,
+                        currencySymbol = appSettings.currencySymbol,
+                        onViewZReport = { shift ->
+                            uiState.viewingZReportText = viewModel.generateZReportText(shift)
+                        },
+                        onDeleteShift = { shift ->
+                            uiState.shiftToDelete = shift
+                        },
+                    )
+                }
+            }
+        }
+    }
+
+    ShiftManagementDialogsHost(
+        viewModel = viewModel,
+        uiState = uiState,
+        appSettings = appSettings,
+        activeShift = activeShift,
+        liveStats = liveStats,
+        activeUsers = activeUsers,
+        allUsers = allUsers,
+        printerSettings = printerSettings,
+    )
+}

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?><!--
+   قواعد استخراج البيانات (API 31+): نستبعد قاعدة البيانات الفعلية micropos_database
+   لأنها تحتوي بيانات عملاء ومستخدمين.
+-->
+<data-extraction-rules>
+    <cloud-backup>
+        <exclude domain="database" path="micropos_database"/>
+        <exclude domain="database" path="micropos_database-wal"/>
+        <exclude domain="database" path="micropos_database-shm"/>
+    </cloud-backup>
+    <device-transfer>
+        <exclude domain="database" path="micropos_database"/>
+        <exclude domain="database" path="micropos_database-wal"/>
+        <exclude domain="database" path="micropos_database-shm"/>
+    </device-transfer>
+</data-extraction-rules>

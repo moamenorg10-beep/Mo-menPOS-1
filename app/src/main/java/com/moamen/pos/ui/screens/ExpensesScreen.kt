@@ -1,0 +1,462 @@
+package com.moamen.pos.ui.screens
+
+import android.widget.Toast
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FloatingActionButton
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.moamen.pos.data.model.Expense
+import com.moamen.pos.ui.components.LazyKeys
+import com.moamen.pos.ui.icons.Add
+import com.moamen.pos.ui.icons.ArrowBack
+import com.moamen.pos.ui.icons.Delete
+import com.moamen.pos.ui.theme.PosDanger
+import com.moamen.pos.ui.theme.PosPrimary
+import com.moamen.pos.ui.viewmodel.PosViewModel
+import com.moamen.pos.util.AppDateFormatter
+import com.moamen.pos.util.Money
+import com.moamen.pos.util.asLtr
+import java.util.Date
+import java.util.Locale
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun ExpensesScreen(
+    viewModel: PosViewModel,
+    onBack: () -> Unit,
+) {
+    val context = LocalContext.current
+    val expenses by viewModel.allExpenses.collectAsStateWithLifecycle()
+    val appSettings by viewModel.appSettings.collectAsStateWithLifecycle()
+    var showAddDialog by remember { mutableStateOf(false) }
+    var expenseToDelete by remember { mutableStateOf<Expense?>(null) }
+    var isSavingExpense by remember { mutableStateOf(false) }
+    var isDeletingExpense by remember { mutableStateOf(false) }
+
+    var titleInput by remember { mutableStateOf("") }
+    var amountInput by remember { mutableStateOf("") }
+    var categoryInput by remember { mutableStateOf("مستلزمات وتعبئة") }
+    var notesInput by remember { mutableStateOf("") }
+
+    val sdf = remember { AppDateFormatter("yyyy/MM/dd", Locale.forLanguageTag("ar")) }
+    val totalExpense = expenses.sumOf { it.amount }
+
+    Scaffold(
+        topBar = {
+            TopAppBar(
+                title = {
+                    Text(
+                        text = "إدارة المصروفات التشغيلية",
+                        fontWeight = FontWeight.Bold,
+                        color = Color.White,
+                        fontSize = 18.sp,
+                    )
+                },
+                navigationIcon = {
+                    IconButton(onClick = onBack, modifier = Modifier.testTag("expenses_back_button")) {
+                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "رجوع", tint = Color.White)
+                    }
+                },
+                colors = TopAppBarDefaults.topAppBarColors(containerColor = PosPrimary),
+            )
+        },
+        floatingActionButton = {
+            FloatingActionButton(
+                onClick = { showAddDialog = true },
+                containerColor = PosDanger,
+                contentColor = Color.White,
+                modifier = Modifier.testTag("add_expense_fab"),
+            ) {
+                Icon(Icons.Default.Add, contentDescription = "إضافة مصروف")
+            }
+        },
+    ) { innerPadding ->
+        Column(
+            modifier =
+                Modifier
+                    .fillMaxSize()
+                    .padding(innerPadding)
+                    .background(MaterialTheme.colorScheme.background)
+                    .padding(16.dp),
+        ) {
+            Card(
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(14.dp),
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+                elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
+                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+            ) {
+                Row(
+                    modifier =
+                        Modifier
+                            .fillMaxWidth()
+                            .padding(16.dp),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            text = "إجمالي المصروفات المقيدة",
+                            fontSize = 12.sp,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                        Text(
+                            text = "${Money.format(totalExpense)} ${appSettings.currencySymbol}",
+                            fontWeight = FontWeight.Bold,
+                            fontSize = 24.sp,
+                            color = PosDanger,
+                        )
+                    }
+                    Surface(
+                        shape = RoundedCornerShape(8.dp),
+                        color = PosDanger.copy(alpha = 0.12f),
+                    ) {
+                        Text(
+                            text = "${expenses.size} سندات صرف",
+                            color = PosDanger,
+                            fontWeight = FontWeight.Bold,
+                            fontSize = 12.sp,
+                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
+                            maxLines = 1,
+                            softWrap = false,
+                        )
+                    }
+                }
+            }
+
+            Spacer(modifier = Modifier.height(14.dp))
+
+            Text(
+                text = "سجل المصروفات:",
+                fontWeight = FontWeight.Bold,
+                fontSize = 15.sp,
+                color = MaterialTheme.colorScheme.onBackground,
+            )
+
+            Spacer(modifier = Modifier.height(8.dp))
+
+            LazyColumn(
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+                modifier = Modifier.fillMaxSize(),
+            ) {
+                if (expenses.isEmpty()) {
+                    item {
+                        Box(
+                            modifier = Modifier.fillMaxWidth().padding(vertical = 32.dp),
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            Text("لا توجد مصروفات مسجلة حتى الآن", color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
+                    }
+                } else {
+                    items(expenses, key = { LazyKeys.expense(it.id) }) { exp ->
+                        ArabicExpenseRow(
+                            expense = exp,
+                            dateStr = sdf.format(Date(exp.date)),
+                            currencySymbol = appSettings.currencySymbol,
+                            onDelete = {
+                                isDeletingExpense = false
+                                expenseToDelete = exp
+                            },
+                        )
+                    }
+                }
+                item {
+                    Spacer(modifier = Modifier.height(72.dp))
+                }
+            }
+        }
+    }
+
+    expenseToDelete?.let { exp ->
+        AlertDialog(
+            onDismissRequest = { expenseToDelete = null },
+            title = { Text("تأكيد حذف المصروف", fontWeight = FontWeight.Bold) },
+            text = { Text("هل أنت متأكد من حذف مصروف \"" + exp.title + "\" بقيمة " + Money.format(exp.amount) + " " + appSettings.currencySymbol + "؟ سيتم استرجاع المبلغ إلى الخزينة تلقائياً.") },
+            confirmButton = {
+                Button(
+                    onClick = {
+                        if (isDeletingExpense) return@Button
+                        isDeletingExpense = true
+                        viewModel.deleteExpense(exp.id) { success ->
+                            Toast.makeText(context, if (success) "تم حذف المصروف واسترجاع المبلغ للخزينة بنجاح" else "تعذر حذف المصروف؛ تأكد من الصلاحيات", Toast.LENGTH_SHORT).show()
+                            isDeletingExpense = false
+                            if (success) expenseToDelete = null
+                        }
+                    },
+                    enabled = !isDeletingExpense,
+                    colors = ButtonDefaults.buttonColors(containerColor = PosDanger),
+                ) { Text(if (isDeletingExpense) "جارٍ الحذف..." else "حذف المصروف", color = Color.White) }
+            },
+            dismissButton = {
+                TextButton(onClick = { expenseToDelete = null }) { Text("إلغاء") }
+            },
+        )
+    }
+
+    if (showAddDialog) {
+        Dialog(
+            onDismissRequest = { showAddDialog = false },
+            properties = DialogProperties(usePlatformDefaultWidth = false),
+        ) {
+            CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
+                Card(
+                    shape = RoundedCornerShape(16.dp),
+                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+                    modifier =
+                        Modifier
+                            .fillMaxWidth()
+                            .widthIn(max = 520.dp)
+                            .padding(16.dp)
+                            .imePadding(),
+                ) {
+                    Column(
+                        modifier =
+                            Modifier
+                                .padding(16.dp)
+                                .verticalScroll(rememberScrollState()),
+                    ) {
+                        Text(
+                            text = "تسجيل مصروف جديد",
+                            fontWeight = FontWeight.Bold,
+                            fontSize = 17.sp,
+                            color = PosPrimary,
+                        )
+                        Spacer(modifier = Modifier.height(10.dp))
+
+                        OutlinedTextField(
+                            value = titleInput,
+                            onValueChange = { titleInput = it },
+                            label = { Text("بند المصروف", maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                            singleLine = true,
+                            maxLines = 1,
+                            shape = RoundedCornerShape(10.dp),
+                            modifier = Modifier.fillMaxWidth(),
+                            colors =
+                                OutlinedTextFieldDefaults.colors(
+                                    focusedBorderColor = PosPrimary,
+                                    unfocusedBorderColor = MaterialTheme.colorScheme.outlineVariant,
+                                    focusedTextColor = MaterialTheme.colorScheme.onSurface,
+                                    unfocusedTextColor = MaterialTheme.colorScheme.onSurface,
+                                ),
+                        )
+
+                        Spacer(modifier = Modifier.height(8.dp))
+
+                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            OutlinedTextField(
+                                value = amountInput,
+                                onValueChange = { amountInput = it },
+                                label = { Text("المبلغ (${appSettings.currencySymbol})", maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                                singleLine = true,
+                                maxLines = 1,
+                                shape = RoundedCornerShape(10.dp),
+                                modifier = Modifier.weight(1f),
+                                colors =
+                                    OutlinedTextFieldDefaults.colors(
+                                        focusedBorderColor = PosPrimary,
+                                        unfocusedBorderColor = MaterialTheme.colorScheme.outlineVariant,
+                                        focusedTextColor = MaterialTheme.colorScheme.onSurface,
+                                        unfocusedTextColor = MaterialTheme.colorScheme.onSurface,
+                                    ),
+                            )
+
+                            OutlinedTextField(
+                                value = categoryInput,
+                                onValueChange = { categoryInput = it },
+                                label = { Text("التصنيف", maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                                singleLine = true,
+                                maxLines = 1,
+                                shape = RoundedCornerShape(10.dp),
+                                modifier = Modifier.weight(1f),
+                                colors =
+                                    OutlinedTextFieldDefaults.colors(
+                                        focusedBorderColor = PosPrimary,
+                                        unfocusedBorderColor = MaterialTheme.colorScheme.outlineVariant,
+                                        focusedTextColor = MaterialTheme.colorScheme.onSurface,
+                                        unfocusedTextColor = MaterialTheme.colorScheme.onSurface,
+                                    ),
+                            )
+                        }
+
+                        Spacer(modifier = Modifier.height(8.dp))
+
+                        OutlinedTextField(
+                            value = notesInput,
+                            onValueChange = { notesInput = it },
+                            label = { Text("ملاحظات (اختياري)", maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                            singleLine = true,
+                            maxLines = 1,
+                            shape = RoundedCornerShape(10.dp),
+                            modifier = Modifier.fillMaxWidth(),
+                            colors =
+                                OutlinedTextFieldDefaults.colors(
+                                    focusedBorderColor = PosPrimary,
+                                    unfocusedBorderColor = MaterialTheme.colorScheme.outlineVariant,
+                                    focusedTextColor = MaterialTheme.colorScheme.onSurface,
+                                    unfocusedTextColor = MaterialTheme.colorScheme.onSurface,
+                                ),
+                        )
+
+                        Spacer(modifier = Modifier.height(16.dp))
+
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.End,
+                        ) {
+                            TextButton(onClick = { showAddDialog = false }) {
+                                Text("إلغاء", color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                            }
+                            Spacer(modifier = Modifier.width(8.dp))
+                            Button(
+                                onClick = {
+                                    if (isSavingExpense) return@Button
+                                    val amt = amountInput.toDoubleOrNull() ?: 0.0
+                                    if (appSettings.requireExpenseNotes && notesInput.isBlank()) {
+                                        Toast.makeText(context, "يلزم كتابة ملاحظات المصروف حسب الإعدادات.", Toast.LENGTH_SHORT).show()
+                                        return@Button
+                                    }
+                                    if (titleInput.isNotBlank() && amt.isFinite() && amt > 0) {
+                                        isSavingExpense = true
+                                        viewModel.addExpense(
+                                            title = titleInput.trim(),
+                                            amount = amt,
+                                            category = categoryInput.trim().ifBlank { "مصروفات عامة" },
+                                            notes = notesInput.trim(),
+                                        ) { success, message ->
+                                            isSavingExpense = false
+                                            Toast.makeText(context, message, Toast.LENGTH_LONG).show()
+                                            if (success) {
+                                                showAddDialog = false
+                                                titleInput = ""
+                                                amountInput = ""
+                                                notesInput = ""
+                                            }
+                                        }
+                                    }
+                                },
+                                enabled = !isSavingExpense,
+                                shape = RoundedCornerShape(10.dp),
+                                colors = ButtonDefaults.buttonColors(containerColor = PosDanger),
+                            ) {
+                                Text(if (isSavingExpense) "جارٍ الحفظ..." else "حفظ", fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+fun ArabicExpenseRow(
+    expense: Expense,
+    dateStr: String,
+    currencySymbol: String = "ج.م",
+    onDelete: () -> Unit = {},
+) {
+    Card(
+        modifier = Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(12.dp),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+    ) {
+        Row(
+            modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .padding(14.dp),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = expense.title,
+                    fontWeight = FontWeight.Bold,
+                    fontSize = 14.sp,
+                    color = MaterialTheme.colorScheme.onSurface,
+                )
+                Text(
+                    text = "${expense.category} • ${dateStr.asLtr()} ${if (expense.notes.isNotBlank()) "• ${expense.notes}" else ""}",
+                    fontSize = 11.sp,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(
+                    text = "-${Money.format(expense.amount)} $currencySymbol",
+                    fontWeight = FontWeight.Bold,
+                    fontSize = 15.sp,
+                    color = PosDanger,
+                )
+                Spacer(modifier = Modifier.width(4.dp))
+                IconButton(onClick = onDelete) {
+                    Icon(
+                        Icons.Default.Delete,
+                        contentDescription = "حذف المصروف",
+                        tint = MaterialTheme.colorScheme.error.copy(alpha = 0.7f),
+                        modifier = Modifier.size(20.dp),
+                    )
+                }
+            }
+        }
+    }
+}

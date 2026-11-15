@@ -1,0 +1,154 @@
+package com.moamen.pos.ui.screens.shifts
+
+import android.content.Intent
+import android.widget.Toast
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.font.FontWeight
+import com.moamen.pos.data.model.Shift
+import com.moamen.pos.data.model.ShiftLiveStats
+import com.moamen.pos.data.model.User
+import com.moamen.pos.ui.theme.PosDanger
+import com.moamen.pos.ui.viewmodel.PosViewModel
+import com.moamen.pos.util.AppSettings
+import com.moamen.pos.util.PrinterSettings
+import com.moamen.pos.util.invoiceNumberLtr
+
+/**
+ * حوارات شاشة الورديات: بدء وردية، وتقفيل الوردية، وتبديل الكاشير، ومعاينة Z، وتأكيد الحذف.
+ * تُعرض حسب حالة ShiftManagementScreenState، وترتيب ظهورها كما كان داخل الشاشة الأصلية.
+ */
+@Composable
+fun ShiftManagementDialogsHost(
+    viewModel: PosViewModel,
+    uiState: ShiftManagementScreenState,
+    appSettings: AppSettings,
+    activeShift: Shift?,
+    liveStats: ShiftLiveStats?,
+    activeUsers: List<User>,
+    allUsers: List<User>,
+    printerSettings: PrinterSettings,
+) {
+    val context = LocalContext.current
+
+    // --- نافذة بدء وردية جديدة ---
+    if (uiState.showStartShiftDialog) {
+        StartShiftDialog(
+            defaultCashier = appSettings.currentCashierName,
+            currencySymbol = appSettings.currencySymbol,
+            requireOpeningCash = appSettings.requireOpeningCash,
+            onDismiss = { uiState.showStartShiftDialog = false },
+            onConfirm = { openingCash, cashier, notes ->
+                viewModel.startShift(openingCash, cashier, notes) { created, error ->
+                    if (created != null) {
+                        Toast
+                            .makeText(
+                                context,
+                                "تم فتح الوردية رقم ${invoiceNumberLtr(created.shiftNumber)} بنجاح!",
+                                Toast.LENGTH_LONG,
+                            ).show()
+                        uiState.showStartShiftDialog = false
+                    } else if (error != null) {
+                        Toast.makeText(context, error, Toast.LENGTH_LONG).show()
+                    }
+                }
+            },
+        )
+    }
+
+    // --- نافذة تقفيل الوردية واعتماد Z-Report ---
+    val shiftForClose = activeShift
+    if (uiState.showCloseShiftDialog && shiftForClose != null && liveStats != null) {
+        CloseShiftDialog(
+            shift = shiftForClose,
+            stats = liveStats,
+            currencySymbol = appSettings.currencySymbol,
+            onDismiss = { uiState.showCloseShiftDialog = false },
+            onConfirm = { actualCash, closingNotes ->
+                viewModel.closeShift(shiftForClose, actualCash, closingNotes) { closed, zReportReceipt, error ->
+                    if (closed != null) {
+                        uiState.showCloseShiftDialog = false
+                        uiState.viewingZReportText = zReportReceipt
+                        Toast.makeText(context, "تم إغلاق وتقفيل الوردية واعتماد تقرير Z بنجاح!", Toast.LENGTH_LONG).show()
+                    } else if (error != null) {
+                        Toast.makeText(context, error, Toast.LENGTH_LONG).show()
+                    }
+                }
+            },
+        )
+    }
+
+    // --- نافذة تبديل الكاشير / المستخدم السريع ---
+    if (uiState.showSwitchCashierDialog) {
+        SwitchCashierDialog(
+            currentName = appSettings.currentCashierName,
+            registeredUsers = if (activeUsers.isNotEmpty()) activeUsers else allUsers,
+            onDismiss = { uiState.showSwitchCashierDialog = false },
+            onSelect = { newName ->
+                viewModel.updateCurrentCashierName(newName)
+                Toast.makeText(context, "تم تغيير المستخدم النشط إلى: $newName", Toast.LENGTH_SHORT).show()
+                uiState.showSwitchCashierDialog = false
+            },
+        )
+    }
+
+    // --- نافذة عرض وطباعة تقرير Z / X بصيغة الإيصال الحراري ---
+    uiState.viewingZReportText?.let { reportText ->
+        ZReportPreviewDialog(
+            reportText = reportText,
+            onDismiss = { uiState.viewingZReportText = null },
+            onPrint = {
+                viewModel.testPrint(printerSettings) { success, msg ->
+                    Toast.makeText(context, msg, Toast.LENGTH_LONG).show()
+                }
+            },
+            onShare = {
+                val intent =
+                    Intent(Intent.ACTION_SEND).apply {
+                        type = "text/plain"
+                        putExtra(Intent.EXTRA_SUBJECT, "تقرير الوردية والكاشير Z-Report")
+                        putExtra(Intent.EXTRA_TEXT, reportText)
+                    }
+                context.startActivity(Intent.createChooser(intent, "مشاركة تقرير الوردية Z-Report"))
+            },
+        )
+    }
+
+    // --- تأكيد حذف وردية من السجل ---
+    uiState.shiftToDelete?.let { shift ->
+        AlertDialog(
+            onDismissRequest = { uiState.shiftToDelete = null },
+            title = { Text("حذف الوردية من السجل", fontWeight = FontWeight.Bold) },
+            text = { Text("هل أنت متأكد من حذف الوردية ${invoiceNumberLtr(shift.shiftNumber)} للكاشير ${shift.cashierName}؟") },
+            confirmButton = {
+                Button(
+                    onClick = {
+                        viewModel.deleteShift(shift.id) { deleted, message ->
+                            Toast
+                                .makeText(
+                                    context,
+                                    if (deleted) "تم حذف الوردية بنجاح" else message,
+                                    Toast.LENGTH_LONG,
+                                ).show()
+                        }
+                        uiState.shiftToDelete = null
+                    },
+                    colors = ButtonDefaults.buttonColors(containerColor = PosDanger),
+                ) {
+                    Text("نعم، حذف", color = Color.White)
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { uiState.shiftToDelete = null }) {
+                    Text("إلغاء")
+                }
+            },
+        )
+    }
+}

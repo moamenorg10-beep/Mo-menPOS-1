@@ -1,0 +1,439 @@
+package com.moamen.pos.ui.screens
+
+import android.widget.Toast
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FloatingActionButton
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.moamen.pos.data.model.CashTransaction
+import com.moamen.pos.data.model.CashTxType
+import com.moamen.pos.ui.components.LazyKeys
+import com.moamen.pos.ui.icons.Add
+import com.moamen.pos.ui.icons.ArrowBack
+import com.moamen.pos.ui.icons.ArrowDownward
+import com.moamen.pos.ui.icons.ArrowUpward
+import com.moamen.pos.ui.theme.Green300
+import com.moamen.pos.ui.theme.PosDanger
+import com.moamen.pos.ui.theme.PosPrimary
+import com.moamen.pos.ui.theme.PosSuccess
+import com.moamen.pos.ui.theme.Red300
+import com.moamen.pos.ui.viewmodel.PosViewModel
+import com.moamen.pos.util.AppDateFormatter
+import com.moamen.pos.util.Money
+import java.util.Date
+import java.util.Locale
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun CashDrawerScreen(
+    viewModel: PosViewModel,
+    onBack: () -> Unit,
+) {
+    val context = LocalContext.current
+    val transactions by viewModel.allCashTransactions.collectAsStateWithLifecycle()
+    val appSettings by viewModel.appSettings.collectAsStateWithLifecycle()
+
+    var showAdjustmentDialog by remember { mutableStateOf(false) }
+    var adjustmentType by remember { mutableStateOf("IN") }
+    var amountInput by remember { mutableStateOf("") }
+    var reasonInput by remember { mutableStateOf("") }
+
+    val sdf = remember { AppDateFormatter("yyyy/MM/dd HH:mm", Locale.forLanguageTag("ar")) }
+
+    val currentBalance =
+        transactions.fold(0L) { acc, tx ->
+            if (tx.type == CashTxType.OUT) acc - tx.amount else acc + tx.amount
+        }
+
+    val totalCashSales = transactions.filter { it.type == CashTxType.SALE }.sumOf { it.amount }
+    val totalCashOut = transactions.filter { it.type == CashTxType.OUT }.sumOf { it.amount }
+
+    Scaffold(
+        topBar = {
+            TopAppBar(
+                title = {
+                    Text(
+                        text = "الصندوق والخزينة النقدية",
+                        fontWeight = FontWeight.Bold,
+                        color = Color.White,
+                        fontSize = 18.sp,
+                    )
+                },
+                navigationIcon = {
+                    IconButton(onClick = onBack, modifier = Modifier.testTag("cash_back_button")) {
+                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "رجوع", tint = Color.White)
+                    }
+                },
+                colors = TopAppBarDefaults.topAppBarColors(containerColor = PosPrimary),
+            )
+        },
+        floatingActionButton = {
+            FloatingActionButton(
+                onClick = { showAdjustmentDialog = true },
+                containerColor = PosPrimary,
+                contentColor = Color.White,
+                modifier = Modifier.testTag("cash_adjust_fab"),
+            ) {
+                Icon(Icons.Default.Add, contentDescription = "حركة نقدية")
+            }
+        },
+    ) { innerPadding ->
+        Column(
+            modifier =
+                Modifier
+                    .fillMaxSize()
+                    .padding(innerPadding)
+                    .background(MaterialTheme.colorScheme.background)
+                    .padding(16.dp),
+        ) {
+            // كارت رصيد الصندوق
+            Card(
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(16.dp),
+                colors = CardDefaults.cardColors(containerColor = PosPrimary),
+                elevation = CardDefaults.cardElevation(defaultElevation = 3.dp),
+            ) {
+                Column(modifier = Modifier.padding(18.dp)) {
+                    Text(
+                        text = "الرصيد النقدي المتوفر حالياً في الصندوق",
+                        color = Color.White.copy(alpha = 0.85f),
+                        fontSize = 13.sp,
+                    )
+                    Spacer(modifier = Modifier.height(6.dp))
+                    Text(
+                        text = "${Money.format(currentBalance)} ${appSettings.currencySymbol}",
+                        fontWeight = FontWeight.ExtraBold,
+                        fontSize = 32.sp,
+                        color = Color.White,
+                    )
+
+                    Spacer(modifier = Modifier.height(14.dp))
+
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                    ) {
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text("إجمالي مبيعات الكاش", color = Color.White.copy(alpha = 0.75f), fontSize = 11.sp)
+                            Text(
+                                "+${Money.format(totalCashSales)} ${appSettings.currencySymbol}",
+                                color = Green300,
+                                fontWeight = FontWeight.Bold,
+                                fontSize = 14.sp,
+                            )
+                        }
+                        Column(horizontalAlignment = Alignment.End) {
+                            Text("إجمالي المصروفات والمسحوبات", color = Color.White.copy(alpha = 0.75f), fontSize = 11.sp)
+                            Text(
+                                "-${Money.format(totalCashOut)} ${appSettings.currencySymbol}",
+                                color = Red300,
+                                fontWeight = FontWeight.Bold,
+                                fontSize = 14.sp,
+                            )
+                        }
+                    }
+                }
+            }
+
+            Spacer(modifier = Modifier.height(16.dp))
+
+            Text(
+                text = "سجل حركات وإيداعات الصندوق:",
+                fontWeight = FontWeight.Bold,
+                fontSize = 16.sp,
+                color = MaterialTheme.colorScheme.onBackground,
+            )
+
+            Spacer(modifier = Modifier.height(8.dp))
+
+            LazyColumn(
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+                modifier = Modifier.fillMaxSize(),
+            ) {
+                items(transactions, key = { LazyKeys.cashTx(it.id) }) { tx ->
+                    ArabicCashTxRow(
+                        tx = tx,
+                        formattedTime = sdf.format(Date(tx.timestamp)),
+                        currencySymbol = appSettings.currencySymbol,
+                    )
+                }
+                item {
+                    Spacer(modifier = Modifier.height(72.dp))
+                }
+            }
+        }
+    }
+
+    if (showAdjustmentDialog) {
+        Dialog(
+            onDismissRequest = { showAdjustmentDialog = false },
+            properties = DialogProperties(usePlatformDefaultWidth = false),
+        ) {
+            CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
+                Card(
+                    shape = RoundedCornerShape(16.dp),
+                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+                    modifier =
+                        Modifier
+                            .fillMaxWidth(0.95f)
+                            .widthIn(max = 500.dp)
+                            .padding(horizontal = 16.dp, vertical = 24.dp)
+                            .imePadding(),
+                ) {
+                    Column(
+                        modifier =
+                            Modifier
+                                .padding(16.dp)
+                                .verticalScroll(rememberScrollState()),
+                    ) {
+                        Text(
+                            text = "تسجيل حركة في الصندوق",
+                            fontWeight = FontWeight.Bold,
+                            fontSize = 17.sp,
+                            color = PosPrimary,
+                        )
+                        Spacer(modifier = Modifier.height(12.dp))
+
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        ) {
+                            Button(
+                                onClick = { adjustmentType = "IN" },
+                                colors =
+                                    ButtonDefaults.buttonColors(
+                                        containerColor = if (adjustmentType == "IN") PosSuccess else MaterialTheme.colorScheme.surfaceVariant,
+                                    ),
+                                shape = RoundedCornerShape(10.dp),
+                                modifier = Modifier.weight(1f),
+                            ) {
+                                Text(
+                                    "قبض (+)",
+                                    color = if (adjustmentType == "IN") Color.White else MaterialTheme.colorScheme.onSurfaceVariant,
+                                    fontSize = 12.sp,
+                                    fontWeight = FontWeight.Bold,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                    softWrap = false,
+                                )
+                            }
+
+                            Button(
+                                onClick = { adjustmentType = "OUT" },
+                                colors =
+                                    ButtonDefaults.buttonColors(
+                                        containerColor = if (adjustmentType == "OUT") PosDanger else MaterialTheme.colorScheme.surfaceVariant,
+                                    ),
+                                shape = RoundedCornerShape(10.dp),
+                                modifier = Modifier.weight(1f),
+                            ) {
+                                Text(
+                                    "صرف (-)",
+                                    color = if (adjustmentType == "OUT") Color.White else MaterialTheme.colorScheme.onSurfaceVariant,
+                                    fontSize = 12.sp,
+                                    fontWeight = FontWeight.Bold,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                    softWrap = false,
+                                )
+                            }
+                        }
+
+                        Spacer(modifier = Modifier.height(10.dp))
+
+                        OutlinedTextField(
+                            value = amountInput,
+                            onValueChange = { amountInput = it },
+                            label = { Text("المبلغ (${appSettings.currencySymbol})", maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false) },
+                            singleLine = true,
+                            shape = RoundedCornerShape(10.dp),
+                            modifier = Modifier.fillMaxWidth(),
+                            colors =
+                                OutlinedTextFieldDefaults.colors(
+                                    focusedBorderColor = PosPrimary,
+                                    unfocusedBorderColor = MaterialTheme.colorScheme.outlineVariant,
+                                    focusedTextColor = MaterialTheme.colorScheme.onSurface,
+                                    unfocusedTextColor = MaterialTheme.colorScheme.onSurface,
+                                ),
+                        )
+
+                        Spacer(modifier = Modifier.height(8.dp))
+
+                        OutlinedTextField(
+                            value = reasonInput,
+                            onValueChange = { reasonInput = it },
+                            label = { Text("البيان / السبب", maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false) },
+                            singleLine = true,
+                            shape = RoundedCornerShape(10.dp),
+                            modifier = Modifier.fillMaxWidth(),
+                            colors =
+                                OutlinedTextFieldDefaults.colors(
+                                    focusedBorderColor = PosPrimary,
+                                    unfocusedBorderColor = MaterialTheme.colorScheme.outlineVariant,
+                                    focusedTextColor = MaterialTheme.colorScheme.onSurface,
+                                    unfocusedTextColor = MaterialTheme.colorScheme.onSurface,
+                                ),
+                        )
+
+                        Spacer(modifier = Modifier.height(16.dp))
+
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.End,
+                        ) {
+                            TextButton(onClick = { showAdjustmentDialog = false }) {
+                                Text("إلغاء", color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+                            }
+                            Spacer(modifier = Modifier.width(8.dp))
+                            Button(
+                                onClick = {
+                                    val amt = amountInput.toDoubleOrNull() ?: 0.0
+                                    if (amt.isFinite() && amt > 0) {
+                                        viewModel.addCashAdjustment(
+                                            type = adjustmentType,
+                                            amount = amt,
+                                            reason = reasonInput.ifBlank { if (adjustmentType == "IN") "توريد نقد" else "صرف نقد" },
+                                        ) { success, message ->
+                                            Toast.makeText(context, message, Toast.LENGTH_LONG).show()
+                                            if (success) {
+                                                showAdjustmentDialog = false
+                                                amountInput = ""
+                                                reasonInput = ""
+                                            }
+                                        }
+                                    }
+                                },
+                                shape = RoundedCornerShape(10.dp),
+                                colors = ButtonDefaults.buttonColors(containerColor = PosPrimary),
+                            ) {
+                                Text("تأكيد", fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+fun ArabicCashTxRow(
+    tx: CashTransaction,
+    formattedTime: String,
+    currencySymbol: String = "ج.م",
+) {
+    val isIncoming = tx.type == CashTxType.IN || tx.type == CashTxType.SALE
+    Card(
+        modifier = Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(12.dp),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+    ) {
+        Row(
+            modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .padding(12.dp),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.weight(1f)) {
+                Surface(
+                    shape = RoundedCornerShape(8.dp),
+                    color = if (isIncoming) PosSuccess.copy(alpha = 0.15f) else PosDanger.copy(alpha = 0.15f),
+                    modifier = Modifier.size(36.dp),
+                ) {
+                    Icon(
+                        imageVector = if (isIncoming) Icons.Default.ArrowDownward else Icons.Default.ArrowUpward,
+                        contentDescription = tx.type,
+                        tint = if (isIncoming) PosSuccess else PosDanger,
+                        modifier = Modifier.padding(8.dp),
+                    )
+                }
+
+                Spacer(modifier = Modifier.width(10.dp))
+
+                Column {
+                    Text(
+                        text = tx.reason,
+                        fontWeight = FontWeight.SemiBold,
+                        fontSize = 13.sp,
+                        color = MaterialTheme.colorScheme.onSurface,
+                    )
+                    Text(
+                        text = "$formattedTime • ${if (tx.type == CashTxType.SALE) {
+                            "مبيعات كاش"
+                        } else if (tx.type == CashTxType.IN) {
+                            "قبض"
+                        } else {
+                            "صرف"
+                        }}",
+                        fontSize = 11.sp,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+            }
+
+            Text(
+                text = "${if (isIncoming) "+" else "-"}${Money.format(tx.amount)} $currencySymbol",
+                fontWeight = FontWeight.Bold,
+                fontSize = 15.sp,
+                color = if (isIncoming) PosSuccess else PosDanger,
+            )
+        }
+    }
+}

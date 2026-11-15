@@ -1,0 +1,97 @@
+package com.moamen.pos.data
+
+import com.moamen.pos.data.model.Order
+import com.moamen.pos.data.model.OrderItem
+import com.moamen.pos.util.Money
+import java.math.BigDecimal
+import java.math.RoundingMode
+
+object RefundCalculator {
+    fun calculateRefundAmountExcludingTax(
+        order: Order,
+        refundAmount: Long,
+    ): Long = calculateRefundAmountExcludingTax(order.totalAmount, order.deliveryFee, order.taxAmount, refundAmount)
+
+    /** نفس الحساب من أرقام الطلب مباشرة (تقارير SQL لا تحمّل الطلب كاملاً). */
+    fun calculateRefundAmountExcludingTax(
+        orderTotal: Long,
+        deliveryFee: Long,
+        tax: Long,
+        refundAmount: Long,
+    ): Long {
+        if (refundAmount <= 0L) return 0L
+
+        val amountIncludingTax = (orderTotal - deliveryFee).coerceAtLeast(0L)
+        if (amountIncludingTax <= 0L) return 0L
+
+        val amountExcludingTax = (amountIncludingTax - tax.coerceAtLeast(0L)).coerceAtLeast(0L)
+        return BigDecimal
+            .valueOf(refundAmount)
+            .multiply(BigDecimal.valueOf(amountExcludingTax))
+            .divide(BigDecimal.valueOf(amountIncludingTax), 0, RoundingMode.HALF_UP)
+            .longValueExact()
+    }
+
+    fun calculate(
+        order: Order,
+        orderItems: List<OrderItem>,
+        quantities: Map<Long, Long>,
+    ): Long {
+        val itemsById = orderItems.associateBy { it.id }
+        if (quantities.any { (id, qty) ->
+                val item = itemsById[id]
+                item == null || qty < 0L || qty > item.quantity
+            }
+        ) {
+            return 0L
+        }
+        val refundAmount =
+            orderItems.sumOf { item ->
+                val quantity = quantities[item.id] ?: 0L
+                if (quantity <= 0L) 0L else calculateItemRefundAmount(order, orderItems, item, quantity)
+            }
+        return refundAmount.coerceIn(0L, (order.totalAmount - order.deliveryFee).coerceAtLeast(0L))
+    }
+
+    private fun calculateItemRefundAmount(
+        order: Order,
+        orderItems: List<OrderItem>,
+        item: OrderItem,
+        quantity: Long,
+    ): Long {
+        if (item.quantity <= 0L || quantity <= 0L) return 0L
+        val itemsSubtotal =
+            orderItems.sumOf { orderItem ->
+                (Money.multiplyPriceByQty(orderItem.unitPrice, orderItem.quantity) - orderItem.discountAmount).coerceAtLeast(0L)
+            }
+        if (itemsSubtotal <= 0L) return 0L
+
+        val itemSubtotal = (Money.multiplyPriceByQty(item.unitPrice, item.quantity) - item.discountAmount).coerceAtLeast(0L)
+        val orderDiscount = order.discountAmount.coerceAtLeast(0L).coerceAtMost(itemsSubtotal)
+        val allocatedOrderDiscount =
+            BigDecimal
+                .valueOf(orderDiscount)
+                .multiply(BigDecimal.valueOf(itemSubtotal))
+                .divide(BigDecimal.valueOf(itemsSubtotal), 0, RoundingMode.HALF_UP)
+                .longValueExact()
+        val taxableItemsSubtotal = (itemsSubtotal - orderDiscount).coerceAtLeast(0L)
+        val discountedItemSubtotal = (itemSubtotal - allocatedOrderDiscount).coerceAtLeast(0L)
+        val returnedSubtotal =
+            BigDecimal
+                .valueOf(discountedItemSubtotal)
+                .multiply(BigDecimal.valueOf(quantity))
+                .divide(BigDecimal.valueOf(item.quantity), 0, RoundingMode.HALF_UP)
+                .longValueExact()
+        val returnedTax =
+            if (taxableItemsSubtotal > 0L) {
+                BigDecimal
+                    .valueOf(order.taxAmount.coerceAtLeast(0L))
+                    .multiply(BigDecimal.valueOf(returnedSubtotal))
+                    .divide(BigDecimal.valueOf(taxableItemsSubtotal), 0, RoundingMode.HALF_UP)
+                    .longValueExact()
+            } else {
+                0L
+            }
+        return returnedSubtotal + returnedTax
+    }
+}

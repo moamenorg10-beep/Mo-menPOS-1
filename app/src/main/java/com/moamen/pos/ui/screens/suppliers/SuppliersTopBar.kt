@@ -1,0 +1,73 @@
+package com.moamen.pos.ui.screens.suppliers
+
+import android.net.Uri
+import androidx.activity.compose.ManagedActivityResultLauncher
+import androidx.compose.material.icons.Icons
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.sp
+import com.moamen.pos.ui.icons.ArrowBack
+import com.moamen.pos.ui.icons.FileDownload
+import com.moamen.pos.ui.icons.FileUpload
+import com.moamen.pos.ui.theme.PosPrimary
+import com.moamen.pos.ui.viewmodel.PosViewModel
+import com.moamen.pos.util.AppDateFormatter
+import java.util.Date
+import java.util.Locale
+
+/** الشريط العلوي لشاشة الموردين: رجوع وتصدير واستيراد إكسيل. */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun SuppliersTopBar(
+    viewModel: PosViewModel,
+    uiState: SuppliersScreenState,
+    createCsvLauncher: ManagedActivityResultLauncher<String, Uri?>,
+    importCsvLauncher: ManagedActivityResultLauncher<Array<String>, Uri?>,
+    onBack: () -> Unit,
+) {
+    TopAppBar(
+        title = {
+            Text(
+                text = "إدارة الموردين وحسابات التوريد",
+                fontWeight = FontWeight.Bold,
+                color = Color.White,
+                fontSize = 18.sp,
+            )
+        },
+        navigationIcon = {
+            IconButton(onClick = onBack, modifier = Modifier.testTag("suppliers_back_button")) {
+                Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "رجوع", tint = Color.White)
+            }
+        },
+        actions = {
+            IconButton(
+                onClick = {
+                    viewModel.exportSuppliersExcel { csv ->
+                        val timestamp = AppDateFormatter("yyyyMMdd_HHmm", Locale.US).format(Date())
+                        uiState.pendingCsvContent = csv
+                        createCsvLauncher.launch("suppliers_$timestamp.csv")
+                    }
+                },
+            ) {
+                Icon(Icons.Default.FileUpload, contentDescription = "تصدير إكسيل", tint = Color.White)
+            }
+            IconButton(
+                onClick = {
+                    importCsvLauncher.launch(arrayOf("text/csv", "text/comma-separated-values", "text/plain", "*/*"))
+                },
+            ) {
+                Icon(Icons.Default.FileDownload, contentDescription = "استيراد إكسيل", tint = Color.White)
+            }
+        },
+        colors = TopAppBarDefaults.topAppBarColors(containerColor = PosPrimary),
+    )
+}

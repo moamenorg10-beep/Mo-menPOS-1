@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?><!--
+   قواعد النسخ الاحتياطي التلقائي (API < 31).
+   اسم قاعدة البيانات الفعلي هو micropos_database (وليس pos_database)، لذلك كانت القاعدة السابقة لا تستبعد شيئاً.
+-->
+<full-backup-content>
+    <exclude domain="database" path="micropos_database"/>
+    <exclude domain="database" path="micropos_database-wal"/>
+    <exclude domain="database" path="micropos_database-shm"/>
+</full-backup-content>

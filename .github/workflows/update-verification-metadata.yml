@@ -1,0 +1,107 @@
+name: Update Gradle Verification Metadata
+
+# يُشغَّل يدوياً فقط (Actions > Update Gradle Verification Metadata > Run workflow).
+# يولّد checksums الناقصة في gradle/verification-metadata.xml ويدفعها إلى فرع مراجعة.
+# لا يلمس main مباشرة، ويرفض الدفع إذا تغيّر أو حُذف أي checksum موجود.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-verification-metadata
+  cancel-in-progress: false
+
+jobs:
+  update:
+    name: Generate missing checksums
+    runs-on: ubuntu-24.04 # مثبّت كما في android.yml
+    timeout-minutes: 60
+    env:
+      GRADLE_OPTS: "-Dorg.gradle.jvmargs=-Xmx4096m -XX:MaxMetaspaceSize=1024m -Dfile.encoding=UTF-8"
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@b843ebf9b913146b38da2eaa7aeddf76074ae1ad # v6
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6
+        with:
+          cache-disabled: true
+
+      - name: Make gradlew executable
+        run: chmod +x gradlew
+
+      # Gradle يكتب checksum فقط للملفات التي يحمّلها فعلاً في هذا التشغيل.
+      # أي ملف موجود في الكاش (أو في configuration cache) يُتخطّى فيبقى ناقصاً،
+      # لذلك نبدأ من كاش فارغ حتى تُحمَّل كل تبعيات الـ classpath من جديد.
+      - name: Clear Gradle caches (force fresh downloads)
+        run: |
+          rm -rf "$HOME/.gradle/caches/modules-2" \
+                 "$HOME/.gradle/caches/transforms-"* \
+                 "$HOME/.gradle/caches/jars-"* \
+                 "$HOME/.gradle/configuration-cache" \
+                 .gradle/configuration-cache
+
+      # نفس المهام التي تشغّلها وظائف android.yml حتى تُحلّ كل الـ configurations.
+      # --continue: لا يتوقف عند أول فشل، والملف يُكتب في نهاية البناء.
+      - name: Write verification metadata (sha256)
+        run: |
+          ./gradlew --write-verification-metadata sha256 --continue --no-daemon \
+            --no-configuration-cache --refresh-dependencies \
+            spotlessCheck \
+            :app:detekt :keygen:detekt :baselineprofile:detekt \
+            :app:assembleDebug :keygen:assembleDebug \
+            :app:testDebugUnitTest :keygen:testDebugUnitTest \
+            || echo "تنبيه: بعض المهام فشلت، لكن الملف قد كُتب. راجع الـ diff أدناه."
+
+      - name: Review the diff (additions only)
+        id: diff
+        run: |
+          git --no-pager diff --stat -- gradle/verification-metadata.xml
+          if git diff --quiet -- gradle/verification-metadata.xml; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "لا تغييرات: الملف كامل بالفعل."
+            exit 0
+          fi
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+          read -r added deleted _ < <(git diff --numstat -- gradle/verification-metadata.xml)
+          echo "added=$added deleted=$deleted"
+
+          {
+            echo "### Gradle verification metadata"
+            echo "- أسطر مضافة: $added"
+            echo "- أسطر محذوفة/معدّلة: $deleted"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+          if [ "$deleted" != "0" ]; then
+            echo "::error::تغيّر أو حُذف checksum موجود ($deleted سطر). قد يعني ذلك عبثاً بملف تبعية. لن يُدفع شيء، راجع الـ diff أدناه."
+            git --no-pager diff -- gradle/verification-metadata.xml | head -300
+            exit 1
+          fi
+
+          git --no-pager diff -- gradle/verification-metadata.xml | grep '^+' | grep -E 'component|artifact name' | head -100
+
+      - name: Commit and push to review branch
+        if: steps.diff.outputs.changed == 'true'
+        run: |
+          branch="feature/verification-metadata-${GITHUB_RUN_ID}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$branch"
+          git add gradle/verification-metadata.xml
+          git commit -m "chore(build): add missing Gradle dependency verification checksums"
+          git push origin "$branch"
+          {
+            echo ""
+            echo "تم الدفع إلى الفرع: \`$branch\`"
+            echo "افتح Pull Request منه إلى main وراجع الـ diff قبل الدمج."
+          } >> "$GITHUB_STEP_SUMMARY"

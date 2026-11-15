@@ -1,0 +1,435 @@
+package com.moamen.pos.ui.screens.returns
+
+import android.widget.Toast
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material.icons.Icons
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateMapOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.moamen.pos.data.DocumentNumbers
+import com.moamen.pos.data.PurchaseReturnReport
+import com.moamen.pos.data.model.PurchaseInvoice
+import com.moamen.pos.data.model.PurchaseItem
+import com.moamen.pos.data.model.PurchasePaymentType
+import com.moamen.pos.ui.components.LazyKeys
+import com.moamen.pos.ui.icons.Search
+import com.moamen.pos.ui.screens.CancelInvoiceCardFrame
+import com.moamen.pos.ui.screens.CancelStatusChip
+import com.moamen.pos.ui.screens.INVOICE_FILTER_ACTIVE
+import com.moamen.pos.ui.screens.INVOICE_FILTER_RETURNED
+import com.moamen.pos.ui.screens.InvoicePreviewHost
+import com.moamen.pos.ui.screens.InvoiceStatusFilterChips
+import com.moamen.pos.ui.screens.rememberInvoicePreviewState
+import com.moamen.pos.ui.screens.showPurchase
+import com.moamen.pos.ui.theme.Orange600
+import com.moamen.pos.ui.theme.PosDanger
+import com.moamen.pos.ui.theme.PosPrimary
+import com.moamen.pos.ui.theme.PosSuccess
+import com.moamen.pos.ui.theme.Rose600
+import com.moamen.pos.ui.viewmodel.PosViewModel
+import com.moamen.pos.util.AppDateFormatter
+import com.moamen.pos.util.Money
+import com.moamen.pos.util.Qty
+import com.moamen.pos.util.asLtr
+import com.moamen.pos.util.formatQty
+import com.moamen.pos.util.invoiceNumberLtr
+import java.util.Date
+import java.util.Locale
+
+@Composable
+fun CreatePurchaseReturnTab(
+    viewModel: PosViewModel,
+    purchaseInvoices: List<PurchaseInvoice>,
+    currency: String,
+) {
+    val context = LocalContext.current
+    var searchQuery by remember { mutableStateOf("") }
+    // نفس فلاتر صفحة الإلغاء: قابلة للإرجاع (الافتراضي) / الكل / مرتجعة
+    var selectedFilter by remember { mutableStateOf(INVOICE_FILTER_ACTIVE) }
+    val invoicePreview = rememberInvoicePreviewState()
+    val sdf = remember { AppDateFormatter("yyyy/MM/dd HH:mm", Locale.forLanguageTag("ar")) }
+    var selectedInvoice by remember { mutableStateOf<PurchaseInvoice?>(null) }
+    var invoiceItems by remember { mutableStateOf<List<PurchaseItem>>(emptyList()) }
+    var isLoadingInvoiceItems by remember { mutableStateOf(false) }
+    var invoiceItemsLoadError by remember { mutableStateOf<String?>(null) }
+    val returnQuantities = remember { mutableStateMapOf<Long, Double>() }
+    var previouslyReturned by remember { mutableStateOf<Map<Long, Long>>(emptyMap()) }
+    var refundMethod by remember { mutableStateOf("CASH") }
+    var reason by remember { mutableStateOf("") }
+    var showConfirmation by remember { mutableStateOf(false) }
+    var processing by remember { mutableStateOf(false) }
+
+    val filteredInvoices =
+        purchaseInvoices.filter { invoice ->
+            val query = searchQuery.trim()
+            val matchesQuery =
+                query.isBlank() || DocumentNumbers.matches(invoice.invoiceNumber, query) ||
+                    invoice.supplierName.contains(query, true) || invoice.notes.contains(query, true)
+            val matchesFilter =
+                when (selectedFilter) {
+                    INVOICE_FILTER_ACTIVE -> !PurchaseReturnReport.isCancelled(invoice)
+                    INVOICE_FILTER_RETURNED -> PurchaseReturnReport.hasReturns(invoice)
+                    else -> true
+                }
+            matchesQuery && matchesFilter
+        }
+
+    fun selectInvoice(invoice: PurchaseInvoice) {
+        selectedInvoice = invoice
+        invoiceItems = emptyList()
+        isLoadingInvoiceItems = true
+        invoiceItemsLoadError = null
+        returnQuantities.clear()
+        previouslyReturned = emptyMap()
+        viewModel.loadPurchaseItemsSync(
+            invoice.id,
+            onLoaded = {
+                invoiceItems = it
+                isLoadingInvoiceItems = false
+            },
+            onFailure = {
+                invoiceItemsLoadError = it
+                isLoadingInvoiceItems = false
+            },
+        )
+        viewModel.loadPurchaseReturnQuantities(invoice.id) { previouslyReturned = it }
+    }
+
+    fun maxReturnQuantity(item: PurchaseItem): Double {
+        val sameStockRows = invoiceItems.filter { it.stockItemId == item.stockItemId }
+        val totalPurchased = sameStockRows.sumOf { it.quantity }
+        val alreadyReturned = previouslyReturned[item.stockItemId] ?: 0L
+        val totalRemainingMilli = (totalPurchased - alreadyReturned).coerceAtLeast(0L)
+        val selectedOnOtherRowsMilli =
+            sameStockRows
+                .filter { it.id != item.id }
+                .sumOf { Qty.fromDouble(returnQuantities[it.id] ?: 0.0) }
+        val availableMilli = (totalRemainingMilli - selectedOnOtherRowsMilli).coerceAtLeast(0L)
+        val maxForThisRowMilli = minOf(item.quantity, availableMilli)
+        return Qty.toDouble(maxForThisRowMilli)
+    }
+
+    val refundTotal =
+        invoiceItems.sumOf { item ->
+            val qtyMilli = Qty.fromDouble(returnQuantities[item.id] ?: 0.0)
+            Money.costForQty(qtyMilli, item.unitCostMilli)
+        }
+
+    val invoiceForReturn = selectedInvoice
+    LazyColumn(
+        modifier = Modifier.fillMaxSize().padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        if (invoiceForReturn == null) {
+            item {
+                Column {
+                    OutlinedTextField(
+                        value = searchQuery,
+                        onValueChange = { searchQuery = it },
+                        modifier = Modifier.fillMaxWidth().testTag("purchase_return_search"),
+                        placeholder = { Text("بحث برقم الفاتورة أو المورد...", maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                        leadingIcon = { Icon(Icons.Default.Search, contentDescription = "بحث برقم الفاتورة أو المورد", tint = Color.Gray) },
+                        singleLine = true,
+                        shape = RoundedCornerShape(12.dp),
+                    )
+                    Spacer(modifier = Modifier.height(8.dp))
+                    // نفس فلاتر صفحة الإلغاء
+                    InvoiceStatusFilterChips(
+                        selectedFilter = selectedFilter,
+                        onFilterSelected = { selectedFilter = it },
+                        activeLabel = "قابلة للإرجاع",
+                        doneLabel = "مرتجعة",
+                        accent = Rose600,
+                        doneKey = INVOICE_FILTER_RETURNED,
+                    )
+                }
+            }
+            if (filteredInvoices.isEmpty()) {
+                item { Text("لا توجد فواتير مشتريات مطابقة لخيارات البحث", color = MaterialTheme.colorScheme.onSurfaceVariant) }
+            } else {
+                items(filteredInvoices, key = { LazyKeys.purchase(it.id) }) { invoice ->
+                    ReturnPurchaseInvoiceCard(
+                        invoice = invoice,
+                        currency = currency,
+                        dateText = sdf.format(Date(invoice.createdAt)),
+                        onPreviewClick = { invoicePreview.showPurchase(viewModel, invoice) },
+                        onReturnClick = { selectInvoice(invoice) },
+                    )
+                }
+            }
+        } else {
+            val invoice = invoiceForReturn
+            item {
+                Row(
+                    modifier =
+                        Modifier
+                            .fillMaxWidth()
+                            .clickable { invoicePreview.showPurchase(viewModel, invoice) },
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text("فاتورة توريد ${invoiceNumberLtr(invoice.invoiceNumber)}", fontWeight = FontWeight.Bold, color = PosPrimary)
+                        Text("المورد: ${invoice.supplierName}", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                    TextButton(onClick = {
+                        selectedInvoice = null
+                        invoiceItems = emptyList()
+                        isLoadingInvoiceItems = false
+                        invoiceItemsLoadError = null
+                        returnQuantities.clear()
+                    }) { Text("تغيير", maxLines = 1, softWrap = false) }
+                }
+            }
+            if (isLoadingInvoiceItems) {
+                item { Text("جارٍ تحميل أصناف فاتورة التوريد...", color = MaterialTheme.colorScheme.onSurfaceVariant) }
+            } else if (invoiceItemsLoadError != null) {
+                item {
+                    Text(
+                        invoiceItemsLoadError.orEmpty(),
+                        color = MaterialTheme.colorScheme.error,
+                    )
+                }
+            } else if (invoiceItems.isEmpty()) {
+                item {
+                    Text(
+                        "لا توجد أصناف في فاتورة التوريد هذه.",
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+            } else {
+                items(invoiceItems, key = { LazyKeys.purchaseItem(it.id) }) { item ->
+                    val maxQty = maxReturnQuantity(item)
+                    val selectedQty = returnQuantities[item.id] ?: 0.0
+                    Card(
+                        modifier = Modifier.fillMaxWidth(),
+                        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+                    ) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth().padding(12.dp),
+                            horizontalArrangement = Arrangement.spacedBy(10.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            Column(modifier = Modifier.weight(1f)) {
+                                Text(item.itemName, fontWeight = FontWeight.Bold)
+                                Text(
+                                    "المستلم: ${item.quantity.formatQty()} ${item.unit} • المتبقي للإرجاع: ${maxQty.formatQty()} ${item.unit}",
+                                    fontSize = 11.sp,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                )
+                                Text("تكلفة الوحدة: ${Money.formatCost(item.unitCostMilli)} $currency", fontSize = 11.sp)
+                            }
+                            OutlinedTextField(
+                                value = if (selectedQty == 0.0) "" else formatReturnQuantity(selectedQty),
+                                onValueChange = { input ->
+                                    if (input.isBlank()) {
+                                        returnQuantities.remove(item.id)
+                                    } else {
+                                        val value = input.toDoubleOrNull()
+                                        if (value != null && value.isFinite() && value >= 0.0) {
+                                            returnQuantities[item.id] = value.coerceAtMost(maxReturnQuantity(item))
+                                        }
+                                    }
+                                },
+                                label = { Text("الكمية") },
+                                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+                                singleLine = true,
+                                modifier = Modifier.width(104.dp),
+                            )
+                        }
+                    }
+                }
+            }
+            item {
+                Text("طريقة التسوية", fontWeight = FontWeight.Bold)
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    FilterChip(selected = refundMethod == "CASH", onClick = { refundMethod = "CASH" }, label = { Text("رد نقدي") })
+                    FilterChip(selected = refundMethod != "CASH", onClick = { refundMethod = "SUPPLIER_BALANCE" }, label = { Text("خصم من حساب المورد") })
+                }
+                OutlinedTextField(
+                    value = reason,
+                    onValueChange = { reason = it },
+                    label = { Text("سبب الإرجاع") },
+                    modifier = Modifier.fillMaxWidth(),
+                    singleLine = true,
+                )
+            }
+            item {
+                Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth().padding(14.dp),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Text("مبلغ التسوية", fontWeight = FontWeight.Bold)
+                        Text("${Money.format(refundTotal)} $currency", fontWeight = FontWeight.ExtraBold, color = PosDanger)
+                    }
+                }
+                Button(
+                    onClick = { showConfirmation = true },
+                    enabled = refundTotal > 0L && !processing && invoiceItems.isNotEmpty(),
+                    modifier = Modifier.fillMaxWidth().padding(top = 10.dp).testTag("btn_process_purchase_return"),
+                    colors = ButtonDefaults.buttonColors(containerColor = PosDanger),
+                ) {
+                    Text("تنفيذ مرتجع المشتريات", fontWeight = FontWeight.Bold)
+                }
+            }
+        }
+    }
+
+    val invoiceForConfirmation = selectedInvoice
+    if (showConfirmation && invoiceForConfirmation != null) {
+        val invoice = invoiceForConfirmation
+        AlertDialog(
+            onDismissRequest = { showConfirmation = false },
+            title = { Text("تأكيد مرتجع فاتورة التوريد") },
+            text = { Text("سيتم إرجاع المواد وتسوية ${Money.format(refundTotal)} $currency مع المورد. لا يمكن تجاوز الكميات المتبقية.") },
+            confirmButton = {
+                Button(onClick = {
+                    showConfirmation = false
+                    processing = true
+                    val selected =
+                        returnQuantities
+                            .filterValues { it > 0.0 }
+                            .mapValues { (_, qty) -> Qty.fromDouble(qty) }
+                    viewModel.processPurchaseReturn(
+                        invoice = invoice,
+                        returnedQuantities = selected,
+                        refundMethod = refundMethod,
+                        reason = reason.ifBlank { "مرتجع مورد" },
+                    ) { success, message, amount ->
+                        processing = false
+                        Toast.makeText(context, if (success) "$message (${Money.format(amount)} $currency)" else message, Toast.LENGTH_LONG).show()
+                        if (success) {
+                            selectedInvoice = null
+                            invoiceItems = emptyList()
+                            returnQuantities.clear()
+                            previouslyReturned = emptyMap()
+                            reason = ""
+                        }
+                    }
+                }) { Text("تأكيد") }
+            },
+            dismissButton = { TextButton(onClick = { showConfirmation = false }) { Text("رجوع") } },
+        )
+    }
+
+    InvoicePreviewHost(state = invoicePreview, viewModel = viewModel)
+}
+
+/** بطاقة فاتورة توريد في صفحة الإرجاع: نفس تصميم بطاقات صفحة الإلغاء (الضغط = معاينة، الزر = بدء المرتجع). */
+@Composable
+internal fun ReturnPurchaseInvoiceCard(
+    invoice: PurchaseInvoice,
+    currency: String,
+    dateText: String,
+    onPreviewClick: () -> Unit,
+    onReturnClick: () -> Unit,
+) {
+    val isCancelled = PurchaseReturnReport.isCancelled(invoice)
+    val hasReturns = PurchaseReturnReport.hasReturns(invoice)
+    val paymentTypeLabel =
+        when (invoice.paymentType) {
+            PurchasePaymentType.CREDIT -> "آجل"
+            PurchasePaymentType.BANK -> "تحويل بنكي"
+            else -> "نقدي"
+        }
+
+    CancelInvoiceCardFrame(isCancelled = isCancelled, onClick = onPreviewClick) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(
+                text = "فاتورة توريد ${invoiceNumberLtr(invoice.invoiceNumber)}",
+                fontWeight = FontWeight.Bold,
+                fontSize = 15.sp,
+                color = if (isCancelled) PosDanger else PosPrimary,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.weight(1f),
+            )
+            Spacer(modifier = Modifier.width(8.dp))
+            CancelStatusChip(
+                label =
+                    when {
+                        isCancelled -> "ملغاة"
+                        hasReturns -> "بها مرتجع"
+                        else -> "نشطة"
+                    },
+                color =
+                    when {
+                        isCancelled -> PosDanger
+                        hasReturns -> Orange600
+                        else -> PosSuccess
+                    },
+            )
+        }
+
+        Spacer(modifier = Modifier.height(6.dp))
+
+        Text(
+            text = "المورد: ${invoice.supplierName} • ${dateText.asLtr()}",
+            fontSize = 12.sp,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+        )
+        Text(
+            text = "نوع الدفع: $paymentTypeLabel • مسدد: ${Money.format(invoice.paidAmount)} $currency",
+            fontSize = 12.sp,
+            color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.8f),
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+        )
+
+        Spacer(modifier = Modifier.height(10.dp))
+
+        ReturnCardFooter(
+            amountText = "${Money.format(invoice.totalAmount)} $currency",
+            isCancelled = isCancelled,
+            canReturn = !isCancelled,
+            stateLabel = "ملغاة",
+            previewTag = "preview_purchase_return_${invoice.id}",
+            returnTag = "select_purchase_return_${invoice.id}",
+            onPreviewClick = onPreviewClick,
+            onReturnClick = onReturnClick,
+        )
+    }
+}

@@ -1,0 +1,299 @@
+package com.moamen.pos.ui.screens.products
+
+import android.widget.Toast
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.platform.LocalContext
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.moamen.pos.data.model.Category
+import com.moamen.pos.data.model.Product
+import com.moamen.pos.data.model.StockItem
+import com.moamen.pos.ui.screens.ProductVariantsDialog
+import com.moamen.pos.ui.screens.barcode.BarcodeScannerModal
+import com.moamen.pos.ui.viewmodel.PosViewModel
+import com.moamen.pos.util.AppSettings
+import com.moamen.pos.util.Money
+import com.moamen.pos.util.Qty
+
+/** مضيف حوارات شاشة المنتجات بالترتيب الأصلي نفسه. */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun ProductsDialogsHost(
+    viewModel: PosViewModel,
+    uiState: ProductsScreenState,
+    allCategories: List<String>,
+    allCategoriesList: List<Category>,
+    allStockItems: List<StockItem>,
+    appSettings: AppSettings,
+) {
+    ProductCrudDialogs(
+        viewModel = viewModel,
+        uiState = uiState,
+        allCategories = allCategories,
+        allCategoriesList = allCategoriesList,
+        allStockItems = allStockItems,
+        appSettings = appSettings,
+    )
+    ProductAuxDialogs(
+        viewModel = viewModel,
+        uiState = uiState,
+        allCategoriesList = allCategoriesList,
+        allStockItems = allStockItems,
+        appSettings = appSettings,
+    )
+}
+
+/** حوارات حذف المنتج ومتغيراته وإضافة المنتج وتعديله. */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun ProductCrudDialogs(
+    viewModel: PosViewModel,
+    uiState: ProductsScreenState,
+    allCategories: List<String>,
+    allCategoriesList: List<Category>,
+    allStockItems: List<StockItem>,
+    appSettings: AppSettings,
+) {
+    val context = LocalContext.current
+
+    uiState.productToDelete?.let { productView ->
+        AlertDialog(
+            onDismissRequest = { uiState.productToDelete = null },
+            title = { Text("تأكيد حذف المنتج") },
+            text = { Text("هل تريد حذف المنتج «${productView.product.name}»؟") },
+            confirmButton = {
+                Button(
+                    onClick = {
+                        viewModel.deleteProduct(productView.product.id)
+                        uiState.productToDelete = null
+                    },
+                    colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error),
+                ) { Text("حذف المنتج") }
+            },
+            dismissButton = {
+                TextButton(onClick = { uiState.productToDelete = null }) { Text("إلغاء") }
+            },
+        )
+    }
+
+    uiState.productForVariants?.let { pv ->
+        ProductVariantsDialog(
+            viewModel = viewModel,
+            product = pv.product,
+            stockItems = allStockItems,
+            currencySymbol = appSettings.currencySymbol,
+            onDismiss = { uiState.productForVariants = null },
+        )
+    }
+
+    if (uiState.showAddProductDialog || uiState.productToEdit != null) {
+        AddEditProductDialog(
+            productView = uiState.productToEdit,
+            existingCategories = allCategories,
+            initialCategoryName =
+                uiState.productToEdit
+                    ?.product
+                    ?.categoryId
+                    ?.let { id -> allCategoriesList.firstOrNull { it.id == id }?.name }
+                    .orEmpty(),
+            currentSector = appSettings.businessSector,
+            currencySymbol = appSettings.currencySymbol,
+            enableRecipes = appSettings.enableRecipes,
+            enableBatchTracking = appSettings.enableBatchTracking,
+            onDismiss = {
+                uiState.showAddProductDialog = false
+                uiState.productToEdit = null
+            },
+            onGenerateBarcode = { viewModel.generateRandomBarcode() },
+            onSave = {
+                name,
+                cat,
+                price,
+                cost,
+                wholesale,
+                stock,
+                minStock,
+                unit,
+                barcode,
+                expiry,
+                batch,
+                bType,
+                desc,
+                tMode,
+                attributes,
+                variants,
+                imageUri,
+                ->
+                val editedProduct = uiState.productToEdit
+                if (editedProduct != null) {
+                    viewModel.updateProduct(
+                        product =
+                            editedProduct.product.copy(
+                                name = name,
+                                price = Money.fromPounds(price),
+                                wholesalePrice = Money.fromPounds(wholesale),
+                                unit = unit,
+                                barcode = barcode,
+                                description = desc,
+                                trackingMode = tMode,
+                                imageUri = imageUri,
+                            ),
+                        categoryName = cat,
+                        onResult = { ok, msg ->
+                            if (!ok && msg != null) Toast.makeText(context, msg, Toast.LENGTH_LONG).show()
+                        },
+                    )
+                } else if (variants.isNotEmpty()) {
+                    viewModel.addProductWithVariants(
+                        product =
+                            Product(
+                                name = name.trim(),
+                                price = Money.fromPounds(price),
+                                wholesalePrice = Money.fromPounds(wholesale),
+                                barcode = barcode,
+                                description = desc,
+                                unit = unit,
+                                trackingMode = tMode,
+                                imageUri = imageUri,
+                            ),
+                        attributes = attributes,
+                        variants = variants,
+                        categoryName = cat,
+                    ) { success, message ->
+                        Toast.makeText(context, message, Toast.LENGTH_SHORT).show()
+                    }
+                } else {
+                    viewModel.addProduct(
+                        name = name,
+                        category = cat,
+                        price = Money.fromPounds(price),
+                        barcode = barcode,
+                        description = desc,
+                        wholesalePrice = Money.fromPounds(wholesale),
+                        stockQuantity = Qty.fromDouble(stock),
+                        minStockAlert = Qty.fromDouble(minStock),
+                        unit = unit,
+                        trackingMode = tMode,
+                        costPrice = Money.costFromPounds(cost),
+                        expiryDate = expiry,
+                        batchNumber = batch,
+                        businessType = bType,
+                        imageUri = imageUri,
+                        onResult = { ok, msg ->
+                            if (!ok && msg != null) Toast.makeText(context, msg, Toast.LENGTH_LONG).show()
+                        },
+                    )
+                }
+                uiState.showAddProductDialog = false
+                uiState.productToEdit = null
+            },
+        )
+    }
+}
+
+/** حوارات إدارة الفئات وماسح الباركود وإضافة الخيار وتعديله. */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun ProductAuxDialogs(
+    viewModel: PosViewModel,
+    uiState: ProductsScreenState,
+    allCategoriesList: List<Category>,
+    allStockItems: List<StockItem>,
+    appSettings: AppSettings,
+) {
+    val context = LocalContext.current
+    val allProductViews by viewModel.allProductViews.collectAsStateWithLifecycle()
+
+    if (uiState.showAddCategoryDialog || uiState.categoryToEdit != null) {
+        AddEditCategoryDialog(
+            viewModel = viewModel,
+            categoryToEdit = uiState.categoryToEdit,
+            onDismiss = {
+                uiState.showAddCategoryDialog = false
+                uiState.categoryToEdit = null
+            },
+        )
+    }
+
+    uiState.categoryToDelete?.let { cat ->
+        val linkedCount = allProductViews.count { it.product.categoryId == cat.id }
+        DeleteCategoryConfirmDialog(
+            category = cat,
+            productCount = linkedCount,
+            onConfirm = {
+                viewModel.deleteCategory(cat.name) { updatedProducts ->
+                    val msg =
+                        if (updatedProducts == 0) {
+                            "تم حذف الفئة بنجاح"
+                        } else {
+                            "تم حذف الفئة، و$updatedProducts منتج أصبحت بدون فئة (تظهر في «الكل»)"
+                        }
+                    Toast.makeText(context, msg, Toast.LENGTH_SHORT).show()
+                }
+                uiState.categoryToDelete = null
+            },
+            onDismiss = { uiState.categoryToDelete = null },
+        )
+    }
+
+    if (uiState.showSearchBarcodeScanner) {
+        BarcodeScannerModal(
+            onDismiss = { uiState.showSearchBarcodeScanner = false },
+            onBarcodeScanned = { code, onResult ->
+                uiState.searchQuery = code
+                onResult(true, "تم العثور على الباركود: $code")
+                uiState.showSearchBarcodeScanner = false
+            },
+        )
+    }
+
+    if (uiState.showAddAddonDialog || uiState.addonToEdit != null) {
+        AddEditAddonDialog(
+            addon = uiState.addonToEdit,
+            categoriesList = allCategoriesList,
+            stockItems = allStockItems,
+            currencySymbol = appSettings.currencySymbol,
+            onDismiss = {
+                uiState.showAddAddonDialog = false
+                uiState.addonToEdit = null
+            },
+            onSave = { name, cat, price, cost, linkedItemId, linkedQty ->
+                val editedAddon = uiState.addonToEdit
+                if (editedAddon != null) {
+                    viewModel.updateProductAddon(
+                        editedAddon.copy(
+                            name = name,
+                            categoryName = cat,
+                            price = Money.fromPounds(price),
+                            costPrice = Money.fromPounds(cost),
+                            linkedStockItemId = linkedItemId,
+                            linkedStockItemQty = Qty.fromDouble(linkedQty),
+                        ),
+                    ) {
+                        Toast.makeText(context, "تم تحديث الإضافة بنجاح", Toast.LENGTH_SHORT).show()
+                    }
+                } else {
+                    viewModel.addProductAddon(
+                        name = name,
+                        categoryName = cat,
+                        price = Money.fromPounds(price),
+                        costPrice = Money.fromPounds(cost),
+                        linkedIngredientId = linkedItemId,
+                        linkedIngredientQty = Qty.fromDouble(linkedQty),
+                    ) {
+                        Toast.makeText(context, "تمت إضافة الخيار بنجاح", Toast.LENGTH_SHORT).show()
+                    }
+                }
+                uiState.showAddAddonDialog = false
+                uiState.addonToEdit = null
+            },
+        )
+    }
+}

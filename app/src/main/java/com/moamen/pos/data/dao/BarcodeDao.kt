@@ -1,0 +1,61 @@
+package com.moamen.pos.data.dao
+
+import androidx.room.Query
+import androidx.room.Transaction
+import com.moamen.pos.data.Barcodes
+
+/**
+ * فحص تفرد الباركود **عبر** الجداول الثلاثة (منتج، متغير، وحدة). جزء من PosDao.
+ *
+ * كل جدول فيه فهرس فريد على باركوده، لكن SQLite لا يستطيع فرض التفرد بين جدولين،
+ * فيُفحص هنا بالكود قبل الحفظ (المرحلة 3-ب). الفحص يشمل المعطَّل أيضاً لأن الفهرس الفريد يشمله.
+ */
+interface BarcodeDao {
+    @Query("SELECT COUNT(*) FROM products WHERE barcode = :barcode AND id != :exceptId")
+    suspend fun countProductsWithBarcodeExcept(
+        barcode: String,
+        exceptId: Long,
+    ): Int
+
+    @Query("SELECT COUNT(*) FROM product_variants WHERE barcode = :barcode AND id != :exceptId")
+    suspend fun countVariantsWithBarcodeExcept(
+        barcode: String,
+        exceptId: Long,
+    ): Int
+
+    @Query("SELECT COUNT(*) FROM unit_conversions WHERE barcode = :barcode AND id != :exceptId")
+    suspend fun countUnitConversionsWithBarcodeExcept(
+        barcode: String,
+        exceptId: Long,
+    ): Int
+
+    /**
+     * true إن كان الباركود مستعملاً في أي من الجداول الثلاثة. استثنِ السجل الجاري تعديله
+     * بمعرّفه (0 = لا استثناء). الباركود الفارغ أو null لا يُعدّ مستعملاً أبداً.
+     */
+    @Transaction
+    suspend fun isBarcodeTaken(
+        rawBarcode: String?,
+        exceptProductId: Long = 0L,
+        exceptVariantId: Long = 0L,
+        exceptUnitConversionId: Long = 0L,
+    ): Boolean {
+        val barcode = Barcodes.normalize(rawBarcode) ?: return false
+        return countProductsWithBarcodeExcept(barcode, exceptProductId) > 0 ||
+            countVariantsWithBarcodeExcept(barcode, exceptVariantId) > 0 ||
+            countUnitConversionsWithBarcodeExcept(barcode, exceptUnitConversionId) > 0
+    }
+
+    /**
+     * باركود داخلي جديد غير مستعمل (للمنتج الذي لم يُدخل له المستخدم باركوداً).
+     * يحلّ محل `BR` + (الوقت % 1000000) الذي كان يتكرر كل ~17 دقيقة ويتصادم داخل حلقة الاستيراد.
+     */
+    @Transaction
+    suspend fun generateUniqueBarcode(prefix: String = "BR"): String {
+        var candidate: String
+        do {
+            candidate = prefix + (1_000_000L..999_999_999L).random()
+        } while (isBarcodeTaken(candidate))
+        return candidate
+    }
+}
