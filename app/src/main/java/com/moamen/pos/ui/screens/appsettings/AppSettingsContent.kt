@@ -21,6 +21,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import com.moamen.pos.ui.components.activitySyncBackupViewModel
 import com.moamen.pos.ui.viewmodel.PosViewModel
 import com.moamen.pos.ui.viewmodel.SessionViewModel
 import com.moamen.pos.util.AppSettings
@@ -40,6 +41,7 @@ fun AppSettingsContent(
     onOpenSyncSettings: () -> Unit = {},
 ) {
     val sessionViewModel: SessionViewModel = koinViewModel()
+    val syncBackupViewModel = activitySyncBackupViewModel()
     // التبويب المختار يبقى عند تدوير الشاشة.
     var selectedTabIndex by rememberSaveable { mutableStateOf(0) }
     // عند البحث تظهر الأقسام المطابقة من كل التبويبات، ويختفي شريط التبويبات.
@@ -120,7 +122,7 @@ fun AppSettingsContent(
             AppSettingsSyncSection(
                 uiState = uiState,
                 context = context,
-                viewModel = viewModel,
+                syncBackupViewModel = syncBackupViewModel,
                 sessionViewModel = sessionViewModel,
                 onOpenSyncSettings = onOpenSyncSettings,
             )
@@ -131,7 +133,7 @@ fun AppSettingsContent(
             AppSettingsFactoryResetSection(
                 uiState = uiState,
                 context = context,
-                viewModel = viewModel,
+                syncBackupViewModel = syncBackupViewModel,
                 onBack = onBack,
             )
         }

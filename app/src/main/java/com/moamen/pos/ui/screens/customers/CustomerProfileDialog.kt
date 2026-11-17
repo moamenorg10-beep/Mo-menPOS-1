@@ -10,6 +10,8 @@ import com.moamen.pos.data.model.Order
 import com.moamen.pos.ui.screens.*
 import com.moamen.pos.ui.viewmodel.CustomersViewModel
 import com.moamen.pos.ui.viewmodel.PosViewModel
+import com.moamen.pos.ui.viewmodel.ReturnsViewModel
+import org.koin.androidx.compose.koinViewModel
 
 /** صفحة ملف العميل الكاملة (بيانات + رصيد + سندات السداد + فواتير المبيعات). */
 @Composable
@@ -45,6 +47,7 @@ fun CustomerProfileDialog(
     )
 
     val invoicePreview = rememberInvoicePreviewState()
+    val returnsViewModel: ReturnsViewModel = koinViewModel()
 
     ProfilePageScaffold(title = "ملف العميل", onBack = onDismiss) {
         customerProfileContent(
@@ -56,7 +59,7 @@ fun CustomerProfileDialog(
             extraAddresses = extraAddresses,
             currencySymbol = currencySymbol,
             uiState = uiState,
-            onOrderClick = { invoicePreview.showOrder(viewModel, it) },
+            onOrderClick = { invoicePreview.showOrder(returnsViewModel, it) },
         )
     }
 

@@ -27,6 +27,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.moamen.pos.ui.icons.Add
 import com.moamen.pos.ui.theme.PosPrimary
+import com.moamen.pos.ui.viewmodel.DataTransferViewModel
 import com.moamen.pos.ui.viewmodel.PosViewModel
 import com.moamen.pos.ui.viewmodel.SuppliersViewModel
 import com.moamen.pos.util.BackupHelper
@@ -38,6 +39,7 @@ fun SuppliersScreen(
     viewModel: PosViewModel,
     onBack: () -> Unit,
 ) {
+    val dataTransferViewModel: DataTransferViewModel = koinViewModel()
     val context = LocalContext.current
     val suppliersViewModel: SuppliersViewModel = koinViewModel()
     val suppliers by suppliersViewModel.suppliers.collectAsStateWithLifecycle()
@@ -85,7 +87,7 @@ fun SuppliersScreen(
             if (uri != null) {
                 val content = BackupHelper.readTextFromUri(context, uri)
                 if (!content.isNullOrBlank()) {
-                    viewModel.importSuppliersExcel(content) { success, msg ->
+                    dataTransferViewModel.importSuppliersExcel(content) { success, msg ->
                         Toast.makeText(context, msg, Toast.LENGTH_LONG).show()
                     }
                 }

@@ -31,6 +31,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -47,14 +48,14 @@ import com.moamen.pos.data.model.Ingredient
 import com.moamen.pos.data.model.UnitConversion
 import com.moamen.pos.ui.icons.Delete
 import com.moamen.pos.ui.theme.PosDanger
-import com.moamen.pos.ui.viewmodel.PosViewModel
+import com.moamen.pos.ui.viewmodel.InventoryViewModel
 import com.moamen.pos.util.Money
 import com.moamen.pos.util.Qty
 
 @Composable
 fun UnitConversionsDialog(
     ingredient: Ingredient,
-    viewModel: PosViewModel,
+    viewModel: InventoryViewModel,
     currencySymbol: String,
     onDismiss: () -> Unit,
 ) {
@@ -62,12 +63,12 @@ fun UnitConversionsDialog(
     val conversionsFlow = remember(ingredient.id) { viewModel.getUnitConversions(ingredient.id) }
     val conversions by conversionsFlow.collectAsStateWithLifecycle(initialValue = emptyList())
 
-    var editingId by remember { mutableStateOf(0L) }
-    var nameText by remember { mutableStateOf("") }
-    var factorText by remember { mutableStateOf("") }
-    var barcodeText by remember { mutableStateOf("") }
-    var costText by remember { mutableStateOf("") }
-    var saleText by remember { mutableStateOf("") }
+    var editingId by rememberSaveable { mutableStateOf(0L) }
+    var nameText by rememberSaveable { mutableStateOf("") }
+    var factorText by rememberSaveable { mutableStateOf("") }
+    var barcodeText by rememberSaveable { mutableStateOf("") }
+    var costText by rememberSaveable { mutableStateOf("") }
+    var saleText by rememberSaveable { mutableStateOf("") }
 
     fun resetForm() {
         editingId = 0L

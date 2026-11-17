@@ -1,6 +1,5 @@
 package com.moamen.pos
 
-import android.app.Application
 import android.content.Context
 import androidx.test.core.app.ApplicationProvider
 import com.moamen.pos.data.AppDatabase
@@ -10,7 +9,11 @@ import com.moamen.pos.data.model.Recipe
 import com.moamen.pos.data.model.Shift
 import com.moamen.pos.data.model.StockItem
 import com.moamen.pos.data.model.User
+import com.moamen.pos.ui.viewmodel.PartiesViewModel
 import com.moamen.pos.ui.viewmodel.PosViewModel
+import com.moamen.pos.ui.viewmodel.ProductsViewModel
+import com.moamen.pos.ui.viewmodel.SessionViewModel
+import com.moamen.pos.ui.viewmodel.ShiftsViewModel
 import com.moamen.pos.util.PasswordHasher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -43,6 +46,10 @@ import org.robolectric.annotation.Config
 class PermissionGuardBatch4Test {
     private lateinit var vmDb: AppDatabase
     private lateinit var viewModel: PosViewModel
+    private lateinit var sessionViewModel: SessionViewModel
+    private lateinit var partiesViewModel: PartiesViewModel
+    private lateinit var shiftsViewModel: ShiftsViewModel
+    private lateinit var productsViewModel: ProductsViewModel
     private val testDispatcher = StandardTestDispatcher()
 
     private fun clearAppDatabaseSingleton() {
@@ -56,7 +63,12 @@ class PermissionGuardBatch4Test {
         clearAppDatabaseSingleton()
         val context = ApplicationProvider.getApplicationContext<Context>()
         Dispatchers.setMain(testDispatcher)
-        viewModel = PosViewModel(context as Application)
+        val viewModels = TestViewModels(context)
+        viewModel = viewModels.pos()
+        sessionViewModel = viewModels.sessionVm()
+        partiesViewModel = viewModels.parties()
+        shiftsViewModel = viewModels.shifts()
+        productsViewModel = viewModels.products()
         vmDb = AppDatabase.getDatabaseSync(context)
     }
 
@@ -114,7 +126,7 @@ class PermissionGuardBatch4Test {
                 ),
             )
         }
-        viewModel.login("test_user", "Pass1234") {}
+        sessionViewModel.login("test_user", "Pass1234") {}
         assertTrue(
             "تسجيل الدخول لم يكتمل: الاختبار غير صالح",
             waitUntil { viewModel.currentUser.value != null },
@@ -146,7 +158,7 @@ class PermissionGuardBatch4Test {
         loginAs(canPos = true)
         val id = db { vmDb.posDao().insertCustomer(Customer(name = "عميل")) }
 
-        viewModel.deleteCustomer(id)
+        partiesViewModel.deleteCustomer(id)
 
         assertTrue(
             "الحذف لم يُنفَّذ رغم وجود الصلاحية: الاختبار غير صالح",
@@ -160,7 +172,7 @@ class PermissionGuardBatch4Test {
         val (productId, ingredientId) = seedProductAndIngredient()
         db { vmDb.posDao().insertRecipeNew(Recipe(productId = productId, stockItemId = ingredientId, quantityRequired = 1000L)) }
 
-        viewModel.removeRecipeIngredient(productId, ingredientId)
+        productsViewModel.removeRecipeIngredient(productId, ingredientId)
 
         assertTrue(
             "الحذف لم يُنفَّذ رغم وجود صلاحية RECIPES: الاختبار غير صالح أو الصلاحية خاطئة",
@@ -174,7 +186,7 @@ class PermissionGuardBatch4Test {
         val (productId, ingredientId) = seedProductAndIngredient()
         db { vmDb.posDao().insertRecipeNew(Recipe(productId = productId, stockItemId = ingredientId, quantityRequired = 1000L)) }
 
-        viewModel.removeRecipeIngredient(productId, ingredientId)
+        productsViewModel.removeRecipeIngredient(productId, ingredientId)
         pumpFor(600)
 
         assertEquals(1, recipesOf(productId).size)
@@ -185,7 +197,7 @@ class PermissionGuardBatch4Test {
         loginAs(canInventory = false, canRecipes = false)
         val (productId, ingredientId) = seedProductAndIngredient()
 
-        viewModel.updateProductRecipe(productId, listOf(ingredientId to 1000L))
+        productsViewModel.updateProductRecipe(productId, listOf(ingredientId to 1000L))
         pumpFor(600)
 
         assertTrue(recipesOf(productId).isEmpty())
@@ -197,7 +209,7 @@ class PermissionGuardBatch4Test {
         var shift: Shift? = null
         var message: String? = null
 
-        viewModel.startShift(10000L, "كاشير", "") { s, e ->
+        shiftsViewModel.startShift(10000L, "كاشير", "") { s, e ->
             shift = s
             message = e
         }
@@ -214,7 +226,7 @@ class PermissionGuardBatch4Test {
         loginAs(canPos = false)
         val id = db { vmDb.posDao().insertCustomer(Customer(name = "عميل")) }
 
-        viewModel.deleteCustomer(id)
+        partiesViewModel.deleteCustomer(id)
         pumpFor(600)
 
         assertNotNull(db { vmDb.posDao().getCustomerById(id) })

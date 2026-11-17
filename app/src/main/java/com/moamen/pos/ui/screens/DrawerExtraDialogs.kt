@@ -39,6 +39,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -62,6 +63,7 @@ import com.moamen.pos.ui.icons.Close
 import com.moamen.pos.ui.icons.Edit
 import com.moamen.pos.ui.icons.Search
 import com.moamen.pos.ui.viewmodel.PosViewModel
+import com.moamen.pos.ui.viewmodel.ReturnsViewModel
 import com.moamen.pos.ui.viewmodel.SuppliersViewModel
 import com.moamen.pos.util.AppDateFormatter
 import com.moamen.pos.util.Money
@@ -85,8 +87,9 @@ fun EditInvoiceDialog(
     val purchaseInvoices by suppliersViewModel.purchaseInvoices.collectAsStateWithLifecycle()
     val appSettings by viewModel.appSettings.collectAsStateWithLifecycle()
     val invoicePreview = rememberInvoicePreviewState()
+    val returnsViewModel: ReturnsViewModel = koinViewModel()
     var selectedTab by remember { mutableIntStateOf(0) } // 0 = Sales, 1 = Purchases
-    var searchQuery by remember { mutableStateOf("") }
+    var searchQuery by rememberSaveable { mutableStateOf("") }
     val orders by rememberOrdersWindow("edit_invoice", if (searchQuery.isBlank()) null else 0L)
     val sdf = remember { AppDateFormatter("yyyy/MM/dd HH:mm", Locale.forLanguageTag("ar")) }
 
@@ -246,7 +249,7 @@ fun EditInvoiceDialog(
                                         shape = RoundedCornerShape(12.dp),
                                         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
                                         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
-                                        modifier = Modifier.fillMaxWidth().clickable { invoicePreview.showOrder(viewModel, order) },
+                                        modifier = Modifier.fillMaxWidth().clickable { invoicePreview.showOrder(returnsViewModel, order) },
                                     ) {
                                         Row(
                                             modifier =
@@ -326,7 +329,7 @@ fun EditInvoiceDialog(
                                         shape = RoundedCornerShape(12.dp),
                                         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
                                         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
-                                        modifier = Modifier.fillMaxWidth().clickable { invoicePreview.showPurchase(viewModel, inv) },
+                                        modifier = Modifier.fillMaxWidth().clickable { invoicePreview.showPurchase(suppliersViewModel, inv) },
                                     ) {
                                         Row(
                                             modifier =
@@ -365,7 +368,7 @@ fun EditInvoiceDialog(
 
                                             Button(
                                                 onClick = {
-                                                    viewModel.loadPurchaseInvoiceForEdit(inv) {
+                                                    suppliersViewModel.loadPurchaseInvoiceForEdit(inv) {
                                                         onDismiss()
                                                         onNavigateToPurchases()
                                                     }

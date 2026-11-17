@@ -20,6 +20,8 @@ import com.moamen.pos.data.model.Order
 import com.moamen.pos.data.model.PurchaseInvoice
 import com.moamen.pos.data.model.ReturnTransaction
 import com.moamen.pos.ui.viewmodel.PosViewModel
+import com.moamen.pos.ui.viewmodel.ReturnsViewModel
+import com.moamen.pos.ui.viewmodel.SuppliersViewModel
 
 /**
  * معاينة الفاتورة بنفس نافذة الإيصال المستخدمة في الطلبات والمشتريات (ReceiptDialog).
@@ -46,7 +48,7 @@ fun rememberInvoicePreviewState(): InvoicePreviewState = remember { InvoicePrevi
 
 /** معاينة فاتورة مبيعات: فاتورة العميل + بون المطبخ (مثل شاشة سجل الفواتير تماماً). */
 fun InvoicePreviewState.showOrder(
-    viewModel: PosViewModel,
+    viewModel: ReturnsViewModel,
     target: Order,
 ) {
     viewModel.reprintOrderWithKitchen(target) { receipt, kitchen ->
@@ -58,7 +60,7 @@ fun InvoicePreviewState.showOrder(
 
 /** معاينة فاتورة مشتريات / توريد (مثل سجل المشتريات تماماً). */
 fun InvoicePreviewState.showPurchase(
-    viewModel: PosViewModel,
+    viewModel: SuppliersViewModel,
     target: PurchaseInvoice,
 ) {
     viewModel.reprintPurchaseInvoice(target) { receipt ->
@@ -70,7 +72,7 @@ fun InvoicePreviewState.showPurchase(
 
 /** معاينة إشعار مرتجع مبيعات. */
 fun InvoicePreviewState.showReturn(
-    viewModel: PosViewModel,
+    viewModel: ReturnsViewModel,
     target: ReturnTransaction,
 ) {
     viewModel.reprintReturnReceipt(target) { receipt ->

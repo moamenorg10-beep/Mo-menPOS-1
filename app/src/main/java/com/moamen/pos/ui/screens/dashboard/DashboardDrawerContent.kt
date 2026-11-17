@@ -20,8 +20,10 @@ import com.moamen.pos.data.model.Product
 import com.moamen.pos.data.model.Shift
 import com.moamen.pos.data.model.User
 import com.moamen.pos.ui.viewmodel.PosViewModel
+import com.moamen.pos.ui.viewmodel.SettingsViewModel
 import com.moamen.pos.util.AppSettings
 import kotlinx.coroutines.CoroutineScope
+import org.koin.androidx.compose.koinViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -38,6 +40,7 @@ fun DashboardDrawerContent(
     onNavigate: (String) -> Unit,
     navigateWithPermission: (String) -> Unit,
 ) {
+    val settingsViewModel: SettingsViewModel = koinViewModel()
     CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
         ModalDrawerSheet(
             drawerContainerColor = MaterialTheme.colorScheme.surface,
@@ -53,7 +56,7 @@ fun DashboardDrawerContent(
                         .navigationBarsPadding(),
             ) {
                 DashboardDrawerHeaderItem(
-                    viewModel = viewModel,
+                    settingsViewModel = settingsViewModel,
                     appSettings = appSettings,
                     currentUser = currentUser,
                     drawerState = drawerState,

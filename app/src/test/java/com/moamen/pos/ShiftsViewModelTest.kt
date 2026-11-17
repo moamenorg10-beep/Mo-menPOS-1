@@ -1,5 +1,6 @@
 package com.moamen.pos
 
+import androidx.test.core.app.ApplicationProvider
 import com.moamen.pos.data.model.Shift
 import com.moamen.pos.data.repository.PosRepository
 import com.moamen.pos.ui.viewmodel.ShiftsViewModel
@@ -40,7 +41,7 @@ class ShiftsViewModelTest : StockTestBase() {
                         status = "OPEN",
                     ),
                 )
-            val viewModel = ShiftsViewModel(PosRepository(dao))
+            val viewModel = ShiftsViewModel(ApplicationProvider.getApplicationContext(), PosRepository(dao))
 
             val activeShift = viewModel.activeShift.first { it?.id == shiftId }
 

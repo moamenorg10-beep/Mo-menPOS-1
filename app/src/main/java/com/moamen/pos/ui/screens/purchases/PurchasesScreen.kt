@@ -69,8 +69,8 @@ fun PurchasesScreen(
     val suppliers by suppliersViewModel.suppliers.collectAsStateWithLifecycle()
     val purchaseInvoices by suppliersViewModel.purchaseInvoices.collectAsStateWithLifecycle()
     val appSettings by viewModel.appSettings.collectAsStateWithLifecycle()
-    val editingPurchaseInvoice by viewModel.editingPurchaseInvoice.collectAsStateWithLifecycle()
-    val editingPurchaseItems by viewModel.editingPurchaseItems.collectAsStateWithLifecycle()
+    val editingPurchaseInvoice by suppliersViewModel.editingPurchaseInvoice.collectAsStateWithLifecycle()
+    val editingPurchaseItems by suppliersViewModel.editingPurchaseItems.collectAsStateWithLifecycle()
 
     val uiState = remember { PurchasesScreenState() }
 
@@ -84,7 +84,7 @@ fun PurchasesScreen(
             if (addItemId == null) {
                 kotlinx.coroutines.flow.flowOf(emptyList<UnitConversion>())
             } else {
-                viewModel.getUnitConversions(addItemId)
+                inventoryViewModel.getUnitConversions(addItemId)
             }
         }
     val addItemConversions by addItemConversionsFlow.collectAsStateWithLifecycle(initialValue = emptyList())
@@ -161,7 +161,7 @@ fun PurchasesScreen(
                 ) {
                     Text("تعديل فاتورة التوريد ${invoiceNumberLtr(invoice.invoiceNumber)}", fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
                     TextButton(onClick = {
-                        viewModel.clearEditingPurchaseInvoice()
+                        suppliersViewModel.clearEditingPurchaseInvoice()
                         uiState.draftItems.clear()
                         uiState.selectedSupplier = null
                         uiState.notesInput = ""
@@ -210,10 +210,10 @@ fun PurchasesScreen(
             if (uiState.selectedTabIndex == 0) {
                 NewPurchaseTab(uiState = uiState, suppliers = suppliers, stockItems = stockItems, addItemConversions = addItemConversions, purchaseUnitConversionsEnabled = purchaseUnitConversionsEnabled, context = context, viewModel = viewModel, editingPurchaseInvoice = editingPurchaseInvoice, invoiceSubtotal = invoiceSubtotal)
             } else {
-                PurchaseHistoryTab(uiState = uiState, viewModel = viewModel, purchaseInvoices = purchaseInvoices, appSettings = appSettings)
+                PurchaseHistoryTab(uiState = uiState, viewModel = suppliersViewModel, purchaseInvoices = purchaseInvoices, appSettings = appSettings)
             }
         }
     }
 
-    PurchasesDialogs(uiState = uiState, viewModel = viewModel, stockItems = stockItems, productViews = productViews, context = context)
+    PurchasesDialogs(uiState = uiState, viewModel = viewModel, inventoryViewModel = inventoryViewModel, suppliersViewModel = suppliersViewModel, stockItems = stockItems, productViews = productViews, context = context)
 }

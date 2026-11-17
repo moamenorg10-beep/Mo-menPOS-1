@@ -25,6 +25,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -66,7 +67,7 @@ fun LicenseActivationDialog(onDismiss: () -> Unit) {
     val state = remember { LicenseManager.check(context) }
     val isTrial = state.result == LicenseManager.Result.TRIAL
     val deviceCode = remember { LicenseManager.deviceCode(context) }
-    var key by remember { mutableStateOf("") }
+    var key by rememberSaveable { mutableStateOf("") }
     var keyError by remember { mutableStateOf<String?>(null) }
 
     AlertDialog(

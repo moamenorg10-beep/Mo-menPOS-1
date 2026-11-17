@@ -41,10 +41,13 @@ import com.moamen.pos.ui.theme.PosPrimary
 import com.moamen.pos.ui.theme.PosSuccess
 import com.moamen.pos.ui.theme.Rose700
 import com.moamen.pos.ui.viewmodel.PosViewModel
+import com.moamen.pos.ui.viewmodel.ReturnsViewModel
+import com.moamen.pos.ui.viewmodel.SuppliersViewModel
 import com.moamen.pos.util.AppDateFormatter
 import com.moamen.pos.util.Money
 import com.moamen.pos.util.invoiceNumberLtr
 import kotlinx.coroutines.launch
+import org.koin.androidx.compose.koinViewModel
 import java.util.Date
 import java.util.Locale
 
@@ -63,7 +66,9 @@ fun ReturnsAndCustomersTabContent(
     showPurchaseReturns: Boolean = true,
     showCustomerStats: Boolean = true,
 ) {
+    val suppliersViewModel: SuppliersViewModel = koinViewModel()
     val invoicePreview = rememberInvoicePreviewState()
+    val returnsViewModel: ReturnsViewModel = koinViewModel()
     val scope = androidx.compose.runtime.rememberCoroutineScope()
     val sdf = remember { AppDateFormatter("yyyy/MM/dd HH:mm", Locale.forLanguageTag("ar")) }
 
@@ -103,8 +108,8 @@ fun ReturnsAndCustomersTabContent(
                     returnTx = ret,
                     currency = currencySymbol,
                     formattedDate = sdf.format(Date(ret.createdAt)),
-                    onReprint = { invoicePreview.showReturn(viewModel, ret) },
-                    onClick = { invoicePreview.showReturn(viewModel, ret) },
+                    onReprint = { invoicePreview.showReturn(returnsViewModel, ret) },
+                    onClick = { invoicePreview.showReturn(returnsViewModel, ret) },
                 )
             }
         }
@@ -141,7 +146,7 @@ fun ReturnsAndCustomersTabContent(
                             .fillMaxWidth()
                             .clickable {
                                 scope.launch {
-                                    viewModel.getPurchaseInvoiceById(entry.purchaseInvoiceId)?.let { invoicePreview.showPurchase(viewModel, it) }
+                                    suppliersViewModel.getPurchaseInvoiceById(entry.purchaseInvoiceId)?.let { invoicePreview.showPurchase(suppliersViewModel, it) }
                                 }
                             },
                     shape = RoundedCornerShape(10.dp),

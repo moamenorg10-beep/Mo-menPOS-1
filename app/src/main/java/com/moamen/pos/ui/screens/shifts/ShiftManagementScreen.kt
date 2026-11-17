@@ -72,7 +72,7 @@ fun ShiftManagementScreen(
 
     val liveStats =
         remember(activeShift, allOrders, allExpenses, allCashTransactions, allReturnTransactions) {
-            activeShift?.let { viewModel.calculateShiftLiveStats(it) }
+            activeShift?.let { shiftsViewModel.calculateShiftLiveStats(it) }
         }
 
     Scaffold(
@@ -184,7 +184,7 @@ fun ShiftManagementScreen(
                         onCloseShiftClick = { uiState.showCloseShiftDialog = true },
                         onPrintXReport = {
                             activeShift?.let { shift ->
-                                val xReport = viewModel.generateXReportText(shift)
+                                val xReport = shiftsViewModel.generateXReportText(shift)
                                 uiState.viewingZReportText = xReport
                             }
                         },
@@ -197,7 +197,7 @@ fun ShiftManagementScreen(
                         shifts = allShifts,
                         currencySymbol = appSettings.currencySymbol,
                         onViewZReport = { shift ->
-                            uiState.viewingZReportText = viewModel.generateZReportText(shift)
+                            uiState.viewingZReportText = shiftsViewModel.generateZReportText(shift)
                         },
                         onDeleteShift = { shift ->
                             uiState.shiftToDelete = shift

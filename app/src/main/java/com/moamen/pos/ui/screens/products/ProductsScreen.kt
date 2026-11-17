@@ -126,7 +126,7 @@ fun ProductsScreen(
 
                 2 -> {
                     ProductAddonsTab(
-                        viewModel = viewModel,
+                        viewModel = productsViewModel,
                         uiState = uiState,
                         filteredAddons = filteredAddons,
                         addonCategoryFilterOptions = addonCategoryFilterOptions,
@@ -140,7 +140,7 @@ fun ProductsScreen(
     }
 
     ProductsDialogsHost(
-        viewModel = viewModel,
+        viewModel = productsViewModel,
         uiState = uiState,
         allCategories = allCategories,
         allCategoriesList = allCategoriesList,

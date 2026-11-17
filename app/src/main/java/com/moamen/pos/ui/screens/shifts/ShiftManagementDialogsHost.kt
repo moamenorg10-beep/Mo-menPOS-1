@@ -16,9 +16,12 @@ import com.moamen.pos.data.model.ShiftLiveStats
 import com.moamen.pos.data.model.User
 import com.moamen.pos.ui.theme.PosDanger
 import com.moamen.pos.ui.viewmodel.PosViewModel
+import com.moamen.pos.ui.viewmodel.SettingsViewModel
+import com.moamen.pos.ui.viewmodel.ShiftsViewModel
 import com.moamen.pos.util.AppSettings
 import com.moamen.pos.util.PrinterSettings
 import com.moamen.pos.util.invoiceNumberLtr
+import org.koin.androidx.compose.koinViewModel
 
 /**
  * حوارات شاشة الورديات: بدء وردية، وتقفيل الوردية، وتبديل الكاشير، ومعاينة Z، وتأكيد الحذف.
@@ -35,7 +38,9 @@ fun ShiftManagementDialogsHost(
     allUsers: List<User>,
     printerSettings: PrinterSettings,
 ) {
+    val settingsViewModel: SettingsViewModel = koinViewModel()
     val context = LocalContext.current
+    val shiftsViewModel: ShiftsViewModel = koinViewModel()
 
     // --- نافذة بدء وردية جديدة ---
     if (uiState.showStartShiftDialog) {
@@ -45,7 +50,7 @@ fun ShiftManagementDialogsHost(
             requireOpeningCash = appSettings.requireOpeningCash,
             onDismiss = { uiState.showStartShiftDialog = false },
             onConfirm = { openingCash, cashier, notes ->
-                viewModel.startShift(openingCash, cashier, notes) { created, error ->
+                shiftsViewModel.startShift(openingCash, cashier, notes) { created, error ->
                     if (created != null) {
                         Toast
                             .makeText(
@@ -71,7 +76,7 @@ fun ShiftManagementDialogsHost(
             currencySymbol = appSettings.currencySymbol,
             onDismiss = { uiState.showCloseShiftDialog = false },
             onConfirm = { actualCash, closingNotes ->
-                viewModel.closeShift(shiftForClose, actualCash, closingNotes) { closed, zReportReceipt, error ->
+                shiftsViewModel.closeShift(shiftForClose, actualCash, closingNotes) { closed, zReportReceipt, error ->
                     if (closed != null) {
                         uiState.showCloseShiftDialog = false
                         uiState.viewingZReportText = zReportReceipt
@@ -91,7 +96,7 @@ fun ShiftManagementDialogsHost(
             registeredUsers = if (activeUsers.isNotEmpty()) activeUsers else allUsers,
             onDismiss = { uiState.showSwitchCashierDialog = false },
             onSelect = { newName ->
-                viewModel.updateCurrentCashierName(newName)
+                shiftsViewModel.updateCurrentCashierName(newName)
                 Toast.makeText(context, "تم تغيير المستخدم النشط إلى: $newName", Toast.LENGTH_SHORT).show()
                 uiState.showSwitchCashierDialog = false
             },
@@ -104,7 +109,7 @@ fun ShiftManagementDialogsHost(
             reportText = reportText,
             onDismiss = { uiState.viewingZReportText = null },
             onPrint = {
-                viewModel.testPrint(printerSettings) { success, msg ->
+                settingsViewModel.testPrint(printerSettings) { success, msg ->
                     Toast.makeText(context, msg, Toast.LENGTH_LONG).show()
                 }
             },
@@ -129,7 +134,7 @@ fun ShiftManagementDialogsHost(
             confirmButton = {
                 Button(
                     onClick = {
-                        viewModel.deleteShift(shift.id) { deleted, message ->
+                        shiftsViewModel.deleteShift(shift.id) { deleted, message ->
                             Toast
                                 .makeText(
                                     context,

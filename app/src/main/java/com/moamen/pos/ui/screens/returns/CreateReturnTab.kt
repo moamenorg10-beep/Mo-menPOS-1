@@ -11,6 +11,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
@@ -26,6 +27,7 @@ import com.moamen.pos.ui.screens.rememberInvoicePreviewState
 import com.moamen.pos.ui.screens.showOrder
 import com.moamen.pos.ui.viewmodel.OrdersViewModel
 import com.moamen.pos.ui.viewmodel.PosViewModel
+import com.moamen.pos.ui.viewmodel.ReturnsViewModel
 import com.moamen.pos.util.AppDateFormatter
 import com.moamen.pos.util.invoiceNumberLtr
 import org.koin.androidx.compose.koinViewModel
@@ -46,14 +48,15 @@ fun CreateReturnTab(
     onReturnProcessed: (String) -> Unit,
 ) {
     val ordersViewModel: OrdersViewModel = koinViewModel()
-    var searchQuery by remember { mutableStateOf("") }
+    val returnsViewModel: ReturnsViewModel = koinViewModel()
+    var searchQuery by rememberSaveable { mutableStateOf("") }
     // المرتجع يغطي سنة كاملة افتراضياً، والبحث/المسح يوسّعان النافذة لكل الفواتير (المرحلة 4.1)
     val oneYearAgo = remember { System.currentTimeMillis() - TimeUnit.DAYS.toMillis(RETURN_WINDOW_DAYS) }
     OrdersWindowEffect(ordersViewModel, "sales_return", if (searchQuery.isBlank()) oneYearAgo else 0L)
     // نفس فلاتر صفحة الإلغاء: قابلة للإرجاع (الافتراضي) / الكل / مرتجعة
     var selectedFilter by remember { mutableStateOf(INVOICE_FILTER_ACTIVE) }
     val invoicePreview = rememberInvoicePreviewState()
-    var showBarcodeScanner by remember { mutableStateOf(false) }
+    var showBarcodeScanner by rememberSaveable { mutableStateOf(false) }
     var selectedOrder by remember { mutableStateOf<Order?>(null) }
     var orderItems by remember { mutableStateOf<List<OrderItem>>(emptyList()) }
     // الكميات كلها بالألف (1 قطعة = 1000 ، 0.5 كجم = 500) لتدعم الأصناف ذات الكميات الكسرية
@@ -63,11 +66,11 @@ fun CreateReturnTab(
     // بنود الفاتورة التي يسمح تصنيفها بالكميات الكسرية (حقل إدخال دقيق بدل أزرار + / − فقط)
     var decimalItemIds by remember { mutableStateOf<Set<Long>>(emptySet()) }
 
-    var selectedReason by remember { mutableStateOf("طلب العميل") }
-    var customReason by remember { mutableStateOf("") }
-    var refundMethod by remember { mutableStateOf("نقدي") }
-    var shouldRestockBOM by remember { mutableStateOf(true) }
-    var showConfirmDialog by remember { mutableStateOf(false) }
+    var selectedReason by rememberSaveable { mutableStateOf("طلب العميل") }
+    var customReason by rememberSaveable { mutableStateOf("") }
+    var refundMethod by rememberSaveable { mutableStateOf("نقدي") }
+    var shouldRestockBOM by rememberSaveable { mutableStateOf(true) }
+    var showConfirmDialog by rememberSaveable { mutableStateOf(false) }
 
     val sdf = remember { AppDateFormatter("yyyy/MM/dd HH:mm", Locale.forLanguageTag("ar")) }
 
@@ -97,9 +100,9 @@ fun CreateReturnTab(
         returnedQuantities.clear()
         maxQuantities.clear()
         decimalItemIds = emptySet()
-        viewModel.loadOrderItems(order.id) { loadedItems ->
-            viewModel.loadReturnableQuantities(order.id) { returnable ->
-                viewModel.loadDecimalQtyOrderItemIds(order.id) { decimalIds ->
+        returnsViewModel.loadOrderItems(order.id) { loadedItems ->
+            returnsViewModel.loadReturnableQuantities(order.id) { returnable ->
+                returnsViewModel.loadDecimalQtyOrderItemIds(order.id) { decimalIds ->
                     if (selectedOrder?.id == order.id) {
                         loadedItems.forEach { item ->
                             val maxQty = (returnable[item.id] ?: item.quantity).coerceAtLeast(0L)
@@ -141,7 +144,7 @@ fun CreateReturnTab(
                 currency = currency,
                 sdf = sdf,
                 onSelectOrder = { onSelectOrder(it) },
-                onPreviewOrder = { invoicePreview.showOrder(viewModel, it) },
+                onPreviewOrder = { invoicePreview.showOrder(returnsViewModel, it) },
             )
         } else {
             // An order is selected! Show Return Workflow
@@ -150,7 +153,7 @@ fun CreateReturnTab(
             ReturnSelectedOrderBanner(
                 order = order,
                 currency = currency,
-                onPreview = { invoicePreview.showOrder(viewModel, order) },
+                onPreview = { invoicePreview.showOrder(returnsViewModel, order) },
                 onChangeOrder = {
                     selectedOrder = null
                     orderItems = emptyList()
@@ -191,7 +194,7 @@ fun CreateReturnTab(
                 orderItems = orderItems,
                 returnedQuantities = returnedQuantities,
                 currency = currency,
-                viewModel = viewModel,
+                viewModel = returnsViewModel,
                 onConfirmRequest = { showConfirmDialog = true },
             )
         }
@@ -229,7 +232,7 @@ fun CreateReturnTab(
             customReason = customReason,
             refundMethod = refundMethod,
             shouldRestockBOM = shouldRestockBOM,
-            viewModel = viewModel,
+            viewModel = returnsViewModel,
             onDismiss = { showConfirmDialog = false },
             onReturnProcessed = { receiptText ->
                 // لا يوجد تبويب سجل بعد الآن: نفرّغ الاختيار حتى لا يُعاد إرسال نفس الكميات بالخطأ، ثم نعرض الإشعار

@@ -8,9 +8,9 @@ on:
   workflow_dispatch:
     inputs:
       allowed_files:
-        description: "ملفات مسموح إضافة مخالفاتها للـ baseline (مفصولة بفواصل)"
+        description: "ملفات مسموح إضافة مخالفاتها للـ baseline (مفصولة بفواصل، بدون مسافات؛ مثال: A.kt,B.kt). اكتب فقط الملفات التي نُقل كودها"
         required: true
-        default: "AddOrEditUserDialog.kt,AppContainer.kt,AppIconsPartA.kt,AppIconsPartB.kt,AppIconsPartC.kt,AppSettingsSyncSection.kt,CancelInvoiceCards.kt,CartCustomerCard.kt,CartCustomerSections.kt,CartOperations.kt,CheckoutOperations.kt,InitialAdminSetupCard.kt,LicenseActivationDialog.kt,OrdersListComponents.kt,OrdersQueryTab.kt,ProductVariantsDialog.kt,ReportBlocks.kt,ReportExporter.kt,SettingsPrintingOperations.kt,SyncJoinUi.kt,TaxSettingsDialog.kt,UserCardComponents.kt,VariantEditorDialog.kt"
+        default: ""
 
 permissions:
   contents: write

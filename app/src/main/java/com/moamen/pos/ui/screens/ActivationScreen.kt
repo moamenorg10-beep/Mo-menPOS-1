@@ -96,8 +96,8 @@ fun ActivationScreen(onActivated: () -> Unit) {
     val code = remember { LicenseManager.deviceCode(context) }
     var key by rememberSaveable { mutableStateOf("") }
     var error by remember { mutableStateOf<String?>(null) }
-    var tick by remember { mutableStateOf(0) }
-    var checking by remember { mutableStateOf(false) }
+    var tick by rememberSaveable { mutableStateOf(0) }
+    var checking by rememberSaveable { mutableStateOf(false) }
 
     // الحالة الحالية (تُعاد قراءتها بعد كل محاولة مزامنة مع الخادم)
     val state = remember(tick) { LicenseManager.check(context) }

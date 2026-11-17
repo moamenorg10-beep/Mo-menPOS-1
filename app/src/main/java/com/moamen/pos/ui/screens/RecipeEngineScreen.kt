@@ -10,6 +10,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -62,18 +63,18 @@ fun RecipeEngineScreen(
     val allProductViews by productsViewModel.productViews.collectAsStateWithLifecycle()
     val allIngredients by inventoryViewModel.stockItems.collectAsStateWithLifecycle()
     val appSettings by viewModel.appSettings.collectAsStateWithLifecycle()
-    val selectedAnalysis by viewModel.selectedProductCostAnalysis.collectAsStateWithLifecycle()
+    val selectedAnalysis by productsViewModel.selectedProductCostAnalysis.collectAsStateWithLifecycle()
 
-    var searchQuery by remember { mutableStateOf("") }
+    var searchQuery by rememberSaveable { mutableStateOf("") }
     var selectedPV by remember { mutableStateOf<ProductView?>(null) }
-    var showAddIngredientToRecipeDialog by remember { mutableStateOf(false) }
+    var showAddIngredientToRecipeDialog by rememberSaveable { mutableStateOf(false) }
     var ingredientToDeleteFromRecipe by remember { mutableStateOf<Triple<Long, Long, String>?>(null) }
 
     // Auto-select first product if available
     LaunchedEffect(allProductViews) {
         if (selectedPV == null && allProductViews.isNotEmpty()) {
             selectedPV = allProductViews.first()
-            viewModel.loadProductCostAnalysis(allProductViews.first().product)
+            productsViewModel.loadProductCostAnalysis(allProductViews.first().product)
         }
     }
 
@@ -195,7 +196,7 @@ fun RecipeEngineScreen(
                                                     .fillMaxWidth()
                                                     .clickable {
                                                         selectedPV = pv
-                                                        viewModel.loadProductCostAnalysis(prod)
+                                                        productsViewModel.loadProductCostAnalysis(prod)
                                                     },
                                         ) {
                                             Row(
@@ -357,7 +358,7 @@ fun RecipeEngineScreen(
             allIngredients = allIngredients,
             onDismiss = { showAddIngredientToRecipeDialog = false },
             onSave = { ingId, qty ->
-                viewModel.addRecipeIngredient(productIdForAddIngredient, ingId, qty)
+                productsViewModel.addRecipeIngredient(productIdForAddIngredient, ingId, qty)
                 showAddIngredientToRecipeDialog = false
             },
         )
@@ -371,7 +372,7 @@ fun RecipeEngineScreen(
             confirmButton = {
                 TextButton(
                     onClick = {
-                        viewModel.removeRecipeIngredient(productId, ingredientId)
+                        productsViewModel.removeRecipeIngredient(productId, ingredientId)
                         ingredientToDeleteFromRecipe = null
                     },
                     colors = ButtonDefaults.textButtonColors(contentColor = PosDanger),
@@ -447,8 +448,8 @@ fun AddIngredientToRecipeDialog(
     onSave: (Long, Double) -> Unit,
 ) {
     var selectedId by remember { mutableStateOf<Long?>(null) }
-    var qtyInput by remember { mutableStateOf("") }
-    var expanded by remember { mutableStateOf(false) }
+    var qtyInput by rememberSaveable { mutableStateOf("") }
+    var expanded by rememberSaveable { mutableStateOf(false) }
 
     AlertDialog(
         onDismissRequest = onDismiss,

@@ -42,7 +42,9 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import com.moamen.pos.ui.theme.PosPrimary
+import com.moamen.pos.ui.viewmodel.PartiesViewModel
 import com.moamen.pos.ui.viewmodel.PosViewModel
+import org.koin.androidx.compose.koinViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -51,6 +53,7 @@ fun CustomerAddDialog(
     viewModel: PosViewModel,
     context: Context,
 ) {
+    val partiesViewModel: PartiesViewModel = koinViewModel()
     Dialog(
         onDismissRequest = { uiState.showAddDialog = false },
         properties = DialogProperties(usePlatformDefaultWidth = false),
@@ -160,7 +163,7 @@ fun CustomerAddDialog(
                         Button(
                             onClick = {
                                 if (uiState.nameInput.isNotBlank()) {
-                                    viewModel.addCustomer(
+                                    partiesViewModel.addCustomer(
                                         name = uiState.nameInput,
                                         phone = uiState.phoneInput,
                                         address = uiState.addressInput,

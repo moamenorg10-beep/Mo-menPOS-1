@@ -19,6 +19,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
@@ -30,15 +31,14 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.moamen.pos.ui.theme.PosDanger
 import com.moamen.pos.ui.theme.PosPrimary
-import com.moamen.pos.ui.viewmodel.PosViewModel
+import com.moamen.pos.ui.viewmodel.SessionViewModel
+import org.koin.androidx.compose.koinViewModel
 
 @Composable
-internal fun InitialAdminSetupCard(
-    viewModel: PosViewModel,
-    onSetupComplete: () -> Unit,
-) {
-    var displayName by remember { mutableStateOf("") }
-    var username by remember { mutableStateOf("") }
+internal fun InitialAdminSetupCard(onSetupComplete: () -> Unit) {
+    val viewModel: SessionViewModel = koinViewModel()
+    var displayName by rememberSaveable { mutableStateOf("") }
+    var username by rememberSaveable { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
     var errorMessage by remember { mutableStateOf<String?>(null) }
 

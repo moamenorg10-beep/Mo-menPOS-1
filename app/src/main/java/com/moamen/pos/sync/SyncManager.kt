@@ -5,7 +5,6 @@ import android.os.Build
 import com.moamen.pos.data.AppDatabase
 import com.moamen.pos.data.model.AuditAction
 import com.moamen.pos.data.model.AuditEntity
-import com.moamen.pos.data.model.DeviceInfo
 import com.moamen.pos.data.model.Shift
 import com.moamen.pos.util.AppDispatchers
 import kotlinx.coroutines.CancellationException
@@ -25,7 +24,6 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.withContext
 import java.io.IOException
-import java.util.UUID
 
 /**
  * مدير المزامنة على الجهاز (المرحلة 8): يجمع الجلسة والمنسق والانضمام والصيانة خلف واجهة واحدة،
@@ -40,15 +38,15 @@ import java.util.UUID
  * @param auth حساب Drive. null في الاختبارات (يُفترض أن النقل لا يحتاج رمزاً).
  */
 class SyncManager(
-    private val db: AppDatabase,
-    private val auth: DriveAuthManager?,
-    private val appVersionCode: Int,
-    private val transportFactory: (ClockOffsetCalculator) -> SyncTransport,
-    private val scheduling: SyncScheduling = NoopSyncScheduling,
-    private val scope: CoroutineScope = CoroutineScope(SupervisorJob() + AppDispatchers.default),
-    private val nowMs: () -> Long = { System.currentTimeMillis() },
+    internal val db: AppDatabase,
+    internal val auth: DriveAuthManager?,
+    internal val appVersionCode: Int,
+    internal val transportFactory: (ClockOffsetCalculator) -> SyncTransport,
+    internal val scheduling: SyncScheduling = NoopSyncScheduling,
+    internal val scope: CoroutineScope = CoroutineScope(SupervisorJob() + AppDispatchers.default),
+    internal val nowMs: () -> Long = { System.currentTimeMillis() },
 ) {
-    private data class Runtime(
+    internal data class Runtime(
         val running: Boolean = false,
         val lastError: String? = null,
         val alerts: List<SyncAlert> = emptyList(),
@@ -57,36 +55,36 @@ class SyncManager(
         val authTick: Int = 0,
     )
 
-    private val sqlite
+    internal val sqlite
         get() = db.openHelper.writableDatabase
 
-    private val dao
+    internal val dao
         get() = db.posDao()
 
-    private val clock = ClockOffsetCalculator()
-    private val transport: SyncTransport by lazy { transportFactory(clock) }
-    private val engine: SyncMergeEngine by lazy { SyncMergeEngine(db) }
+    internal val clock = ClockOffsetCalculator()
+    internal val transport: SyncTransport by lazy { transportFactory(clock) }
+    internal val engine: SyncMergeEngine by lazy { SyncMergeEngine(db) }
 
-    private var coordinator: SyncCoordinator? = null
-    private var coordinatorKey: Pair<String, String>? = null
+    internal var coordinator: SyncCoordinator? = null
+    internal var coordinatorKey: Pair<String, String>? = null
 
-    private val cycleLock = Mutex()
+    internal val cycleLock = Mutex()
 
     @Volatile
-    private var rerunRequested = false
+    internal var rerunRequested = false
 
     /** محفِّز مهم (استئناف أو انضمام) وصل أثناء دورة جارية؛ تكرّره الدورة الجارية بدل أن يضيع. */
     @Volatile
-    private var rerunTrigger: SyncTrigger? = null
+    internal var rerunTrigger: SyncTrigger? = null
 
     @Volatile
-    private var cycleJob: Job? = null
+    internal var cycleJob: Job? = null
 
     @Volatile
-    private var lastMaintenanceMs: Long? = null
+    internal var lastMaintenanceMs: Long? = null
 
-    private val runtime = MutableStateFlow(Runtime())
-    private val pausedSince = MutableStateFlow<Long?>(null)
+    internal val runtime = MutableStateFlow(Runtime())
+    internal val pausedSince = MutableStateFlow<Long?>(null)
 
     /** حساب Drive للواجهة (اختيار الحساب والموافقة). null في الاختبارات. */
     val authManager: DriveAuthManager?
@@ -171,230 +169,6 @@ class SyncManager(
             currentCoroutineContext().ensureActive()
             CycleOutcome.Skipped(SkipReason.NOT_ENABLED)
         }
-
-    private suspend fun runCycleInternal(trigger: SyncTrigger): CycleOutcome =
-        withContext(AppDispatchers.io) {
-            if (!cycleLock.tryLock()) {
-                rerunRequested = true
-                if (trigger == SyncTrigger.RESUMED || trigger == SyncTrigger.JOINED) rerunTrigger = trigger
-                return@withContext CycleOutcome.Skipped(SkipReason.IN_PROGRESS)
-            }
-            cycleJob = currentCoroutineContext()[Job]
-            try {
-                var outcome: CycleOutcome
-                var repeats = 0
-                do {
-                    rerunRequested = false
-                    val next = if (repeats == 0) trigger else (rerunTrigger ?: SyncTrigger.CHANGE)
-                    rerunTrigger = null
-                    outcome = runCycleLocked(next)
-                    repeats++
-                } while (rerunRequested && outcome is CycleOutcome.Done && repeats < 2)
-                outcome
-            } finally {
-                cycleJob = null
-                cycleLock.unlock()
-            }
-        }
-
-    /** دورات عامل الخلفية: تتكرر (حتى حد صغير) إن وصلت تغييرات أثناء العمل. */
-    suspend fun runWorkerCycles(): WorkerVerdict {
-        repeat(SyncSwitchPolicy.MAX_WORKER_CYCLES) {
-            when (val outcome = runCycle(SyncTrigger.WORKER)) {
-                is CycleOutcome.Skipped -> {
-                    return when (outcome.reason) {
-                        SkipReason.NO_SESSION -> WorkerVerdict.RETRY
-                        else -> WorkerVerdict.DONE
-                    }
-                }
-
-                is CycleOutcome.Done -> {
-                    val error = outcome.result.error
-                    // تعارض الرفع يحتاج المدير، وإعادة المحاولة لا تحلّه
-                    if (error != null) return if (error == UPLOAD_CONFLICT_ERROR) WorkerVerdict.DONE else WorkerVerdict.RETRY
-                    if (unsentNow() == 0) return WorkerVerdict.DONE
-                }
-            }
-        }
-        return WorkerVerdict.DONE
-    }
-
-    private suspend fun runCycleLocked(trigger: SyncTrigger): CycleOutcome {
-        val info = dao.ensureDeviceInfo()
-        val mode = SyncSwitchPolicy.modeOf(info.storeId, info.syncEnabled)
-        if (!SyncSwitchPolicy.allowsNetwork(mode)) return CycleOutcome.Skipped(SkipReason.NOT_ENABLED)
-
-        if (auth != null) {
-            if (auth.needsRelink()) return CycleOutcome.Skipped(SkipReason.NEEDS_RELINK)
-            if (auth.accessTokenOrNull() == null) {
-                markAuthChanged()
-                return CycleOutcome.Skipped(if (auth.needsRelink()) SkipReason.NEEDS_RELINK else SkipReason.NO_SESSION)
-            }
-        }
-
-        runtime.update { it.copy(running = true) }
-        try {
-            val coord = coordinatorFor(info.storeId, info.deviceId)
-            var result = coord.performSyncCycle()
-            var rebuilt = false
-
-            // قاعدة الفجوة: دفعات ينقصها الجهاز حُذفت بالتنظيف ⇒ إعادة تهيئة من أحدث لقطة (تُدمج ولا تمسح)
-            val gapSuspected = result.alerts.any { it.type == SyncAlertType.MISSING_BATCH }
-            if (result.error == null && (gapSuspected || trigger == SyncTrigger.RESUMED || trigger == SyncTrigger.JOINED)) {
-                rebuilt = rebuildIfGapped(info.storeId, info.deviceId, coord)
-                if (rebuilt) result = mergeAfterRebuild(result, coord.pullRemoteChanges())
-            }
-
-            persistClockOffset(result.clockOffsetMs)
-
-            var maintenance: MaintenanceReport? = null
-            if (result.error == null && SyncSwitchPolicy.isMaintenanceDue(lastMaintenanceMs, nowMs())) {
-                lastMaintenanceMs = nowMs()
-                maintenance =
-                    try {
-                        SyncMaintenance(db, transport, nowMs).runMaintenance(info.storeId, info.deviceId)
-                    } catch (e: CancellationException) {
-                        throw e
-                    } catch (_: java.io.IOException) {
-                        null // الصيانة ليست حرجة؛ تُعاد في فحص لاحق
-                    } catch (_: android.database.sqlite.SQLiteException) {
-                        null // الصيانة ليست حرجة؛ تُعاد في فحص لاحق
-                    } catch (_: org.json.JSONException) {
-                        null // الصيانة ليست حرجة؛ تُعاد في فحص لاحق
-                    } catch (_: SecurityException) {
-                        null // الصيانة ليست حرجة؛ تُعاد في فحص لاحق
-                    }
-            }
-
-            if (result.pulledBatches > 0) {
-                audit(
-                    AuditAction.SYNC_APPLY,
-                    actorUserId = null,
-                    details = "طُبّقت ${result.pulledBatches} دفعة (${result.rowsPulled} صف) من أجهزة أخرى",
-                )
-            }
-
-            val alerts = result.alerts + stalePendingAlerts()
-            if (result.error == null) writeMarker(LAST_CYCLE_KEY, nowMs())
-            runtime.update {
-                it.copy(
-                    lastError = result.error,
-                    alerts = alerts,
-                    lastSyncAt = if (result.error == null) nowMs() else it.lastSyncAt,
-                    clockOffsetMs = result.clockOffsetMs ?: it.clockOffsetMs,
-                )
-            }
-            return CycleOutcome.Done(result.copy(alerts = alerts), rebuilt, maintenance)
-        } catch (e: CancellationException) {
-            throw e
-        } catch (e: Exception) {
-            // هذه حدود دورة المزامنة؛ تعرض الواجهة أخطاء النقل وDB غير المتوقعة بدل إسقاط عامل المزامنة.
-            val message = e.message ?: e.javaClass.simpleName
-            runtime.update { it.copy(lastError = message) }
-            return CycleOutcome.Done(SyncResult(0, 0, 0, 0, null, error = message), false, null)
-        } finally {
-            runtime.update { it.copy(running = false) }
-        }
-    }
-
-    /** منسق واحد لكل (متجر، جهاز)، فتبقى قفلة الدورة واحدة (انظر ملاحظة [SyncCoordinator]). */
-    private fun coordinatorFor(
-        storeId: String,
-        deviceId: String,
-    ): SyncCoordinator {
-        val key = Pair(storeId, deviceId)
-        val existing = coordinator
-        if (existing != null && coordinatorKey == key) return existing
-        return SyncCoordinator(sqlite, engine, transport, clock, storeId, deviceId, nowMs).also {
-            coordinator = it
-            coordinatorKey = key
-        }
-    }
-
-    private fun mergeAfterRebuild(
-        first: SyncResult,
-        extra: PullReport,
-    ): SyncResult =
-        first.copy(
-            pulledBatches = first.pulledBatches + extra.batches,
-            rowsPulled = first.rowsPulled + extra.rows,
-            error = first.error ?: extra.error,
-            alerts = first.alerts.filter { it.type != SyncAlertType.MISSING_BATCH } + extra.alerts,
-        )
-
-    /**
-     * قاعدة الفجوة الفعلية («تنظيف Drive»): إن كانت `lastBatchApplied` لجهاز مرسل أقل من (أقدم دفعة باقية له − 1)
-     * فدفعاته الناقصة حُذفت ولا يلحق بها الجهاز، فيُدمج أحدث لقطة. الرفع أولاً يسبق ذلك.
-     */
-    private suspend fun rebuildIfGapped(
-        storeId: String,
-        deviceId: String,
-        coord: SyncCoordinator,
-    ): Boolean {
-        val oldestByPeer = HashMap<String, Long>()
-        for (file in transport.listAllFiles("log_")) {
-            val (peer, batchNo) = SyncCoordinator.parseBatchFileName(file.name) ?: continue
-            if (peer == deviceId) continue
-            val current = oldestByPeer[peer]
-            if (current == null || batchNo < current) oldestByPeer[peer] = batchNo
-        }
-        if (oldestByPeer.isEmpty()) return false
-
-        val applied = appliedPointers()
-        val mustRebuild =
-            oldestByPeer.any { (peer, oldest) ->
-                SnapshotPolicy.mustRebuildFromSnapshot(applied[peer] ?: 0L, oldest)
-            }
-        if (!mustRebuild) return false
-
-        coord.pushLocalChangesLocked()
-        val ok = SyncJoinService(db, transport, appVersionCode, nowMs = nowMs).rebuildFromNewestSnapshot(storeId)
-        if (ok) {
-            audit(
-                AuditAction.SYNC_REBUILD,
-                actorUserId = null,
-                details = "أُعيدت تهيئة هذا الجهاز من أحدث لقطة لأن دفعات ينقصه حُذفت من Drive",
-            )
-        }
-        return ok
-    }
-
-    private fun appliedPointers(): Map<String, Long> =
-        sqlite.query("SELECT deviceId, lastBatchApplied FROM sync_peers").use { cursor ->
-            val map = HashMap<String, Long>()
-            while (cursor.moveToNext()) map[cursor.getString(0)] = cursor.getLong(1)
-            map
-        }
-
-    /**
-     * مشغّل `hlc` يقرأ `clockOffsetMs` من `device_info`، فبدون حفظ القياس يبقى الجهاز على إزاحة الانضمام
-     * الأولى مهما تغيرت ساعته. يُحفظ الوسيط بعد كل دورة، ولا يتراجع `hlc` لأن المشغّل يأخذ الأكبر.
-     */
-    private fun persistClockOffset(offsetMs: Long?) {
-        if (offsetMs == null) return
-        sqlite.execSQL(
-            "UPDATE device_info SET clockOffsetMs = ? WHERE id = 1 AND COALESCE(clockOffsetMs, 0) != ?",
-            arrayOf(offsetMs, offsetMs),
-        )
-    }
-
-    private fun stalePendingAlerts(): List<SyncAlert> {
-        val cutoff = nowMs() - STALE_PENDING_MS
-        val count =
-            scalarLong(
-                "SELECT COUNT(*) FROM sync_pending WHERE receivedAt < ?",
-                arrayOf(cutoff),
-            ).toInt()
-        if (count == 0) return emptyList()
-        return listOf(
-            SyncAlert(
-                SyncAlertType.PENDING_STALE,
-                deviceId = "",
-                batchNo = null,
-                message = "$count صفاً وصل من جهاز آخر ينتظر أباه منذ أكثر من 7 أيام",
-            ),
-        )
-    }
 
     // ================================================================ المفتاح
 
@@ -591,17 +365,6 @@ class SyncManager(
             }
         }
 
-    /** وسيط ثلاث قياسات لفرق الساعة عن Drive. 0 إن لم يعد أي رد وقت الخادم. */
-    private suspend fun measureClockOffset(): Long {
-        repeat(3) {
-            val start = System.currentTimeMillis()
-            val res = transport.listFiles(prefix = SyncJoinService.STORE_FILE_NAME, pageSize = 1, pageToken = null)
-            val end = System.currentTimeMillis()
-            res.serverTimeMs?.let { clock.recordSample(end - start, it, end) }
-        }
-        return clock.getMedianOffset() ?: 0L
-    }
-
     // ================================================================ العمليات المدمّرة
 
     /**
@@ -631,113 +394,11 @@ class SyncManager(
             }
         }
 
-    private suspend fun <T> guardedDestructiveLocked(
-        acceptUnsentLoss: Boolean,
-        actorUserId: Long?,
-        reason: String,
-        reset: IdentityReset,
-        block: suspend () -> T,
-    ): GuardedResult<T> {
-        val info = dao.getDeviceInfo()
-        val mode = SyncSwitchPolicy.modeOf(info?.storeId.orEmpty(), info?.syncEnabled == true)
-
-        if (mode != SyncMode.UNLINKED && info != null) {
-            var unsent = unsentNow()
-            if (unsent > 0 && SyncSwitchPolicy.mayFlushBeforeDestructiveChange(mode)) {
-                // الدورة الواحدة ترفع حتى سقف من الدفعات، فنكرر ما دام التقدم مستمراً (بعد إيقاف طويل يكبر الطابور)
-                val preflight = RestorePreflight(coordinatorFor(info.storeId, info.deviceId), sqlite)
-                var passes = 0
-                while (unsent > 0 && passes < MAX_FLUSH_PASSES) {
-                    val before = unsent
-                    unsent =
-                        try {
-                            preflight.flushAndCountUnsent()
-                        } catch (e: CancellationException) {
-                            throw e
-                        } catch (_: IOException) {
-                            unsentNow()
-                        } catch (_: android.database.sqlite.SQLiteException) {
-                            unsentNow()
-                        }
-                    passes++
-                    if (unsent >= before) break
-                }
-            }
-            when (val gate = SyncSwitchPolicy.destructiveGate(mode, unsent, acceptUnsentLoss)) {
-                is RestoreGate.Blocked -> {
-                    return GuardedResult.Blocked(gate.unsentOperations)
-                }
-
-                is RestoreGate.ProceedWithLoss -> {
-                    audit(
-                        AuditAction.SYNC_UNSENT_LOSS_CONFIRMED,
-                        actorUserId,
-                        "$reason: أكّد المدير المتابعة وفيها ${gate.unsentOperations} عملية لم تُرفع",
-                    )
-                }
-
-                RestoreGate.Allowed -> {
-                    Unit
-                }
-            }
-        }
-
-        val capturing = mode != SyncMode.UNLINKED
-        if (capturing) setApplyingRemote(1)
-        val value =
-            try {
-                block()
-            } finally {
-                // قد يكون صف device_info نفسه مُسح (إعادة تهيئة المصنع)، فالتحديث بلا أثر عندئذ
-                if (capturing) setApplyingRemote(0)
-            }
-
-        if (reset == IdentityReset.LEAVE_STORE && mode != SyncMode.UNLINKED) {
-            audit(AuditAction.SYNC_LEAVE, actorUserId, reason, before = info?.storeId)
-        }
-        applyIdentityReset(reset)
-        return GuardedResult.Done(value)
-    }
-
     /** مغادرة المتجر: يبقى `deviceId`، ويُمسح الطابور ومؤشرات الأجهزة وربط المتجر. البيانات المحلية تبقى. */
     suspend fun leaveStore(
         actorUserId: Long?,
         acceptUnsentLoss: Boolean,
     ): GuardedResult<Unit> = guardedDestructive(acceptUnsentLoss, actorUserId, "مغادرة المتجر", IdentityReset.LEAVE_STORE) { }
-
-    private fun applyIdentityReset(reset: IdentityReset) {
-        if (reset == IdentityReset.NONE) return
-
-        // يُستدعى والقفل بيدنا ([guardedDestructive])، فلا دورة جارية لتُلغى
-        scheduling.cancelAll()
-        sqlite.beginTransaction()
-        try {
-            if (reset == IdentityReset.NEW_DEVICE) {
-                sqlite.execSQL(
-                    "UPDATE device_info SET deviceId = ?, deviceCode = ?, storeId = '', syncEnabled = 0, lastBatchNo = 0, applyingRemote = 0 WHERE id = 1",
-                    // رمز الفاتورة يعود إلى الافتراضي: الرمز القديم محجوز باسم المعرّف القديم، والاحتفاظ به يحرق حرفاً عند كل استعادة
-                    arrayOf(UUID.randomUUID().toString(), DeviceInfo.DEFAULT_DEVICE_CODE),
-                )
-            } else {
-                sqlite.execSQL("UPDATE device_info SET storeId = '', syncEnabled = 0, applyingRemote = 0 WHERE id = 1")
-            }
-            sqlite.execSQL("DELETE FROM sync_queue")
-            sqlite.execSQL("DELETE FROM sync_outbox")
-            sqlite.execSQL("DELETE FROM sync_peers")
-            sqlite.execSQL("DELETE FROM sync_pending")
-            sqlite.execSQL("DELETE FROM sync_state")
-            sqlite.setTransactionSuccessful()
-        } finally {
-            sqlite.endTransaction()
-        }
-
-        coordinator = null
-        coordinatorKey = null
-        lastMaintenanceMs = null
-        pausedSince.value = null
-        runtime.update { Runtime(authTick = it.authTick + 1) }
-        if (reset == IdentityReset.FACTORY) auth?.unlink()
-    }
 
     // ================================================================ ورديات الأجهزة الأخرى
 
@@ -788,68 +449,13 @@ class SyncManager(
         runtime.update { it.copy(authTick = it.authTick + 1) }
     }
 
-    private fun setApplyingRemote(flag: Int) {
-        sqlite.execSQL("UPDATE device_info SET applyingRemote = ? WHERE id = 1", arrayOf(flag))
-    }
-
-    private suspend fun audit(
-        action: String,
-        actorUserId: Long?,
-        details: String,
-        before: String? = null,
-        after: String? = null,
-    ) {
-        try {
-            dao.logAudit(
-                action = action,
-                entityType = AuditEntity.SYNC,
-                entityId = null,
-                userId = actorUserId,
-                before = before,
-                after = after,
-                details = details,
-            )
-        } catch (e: CancellationException) {
-            throw e
-        } catch (_: android.database.sqlite.SQLiteException) {
-            // التدقيق لا يُفشل المزامنة ولا المفتاح
-        } catch (_: IllegalStateException) {
-            // التدقيق لا يُفشل المزامنة ولا المفتاح
-        }
-    }
-
-    private fun scalarLong(
-        sql: String,
-        args: Array<Any?> = emptyArray(),
-    ): Long = sqlite.query(sql, args).use { if (it.moveToFirst()) it.getLong(0) else 0L }
-
-    /** علامات بسيطة في `sync_state` (جدول الحالة الموجود): قيمة واحدة في `lastSyncedAt`. */
-    private fun readMarker(key: String): Long? =
-        sqlite.query("SELECT lastSyncedAt FROM sync_state WHERE tableName = ?", arrayOf(key)).use {
-            if (it.moveToFirst()) it.getLong(0) else null
-        }
-
-    private fun writeMarker(
-        key: String,
-        value: Long,
-    ) {
-        sqlite.execSQL(
-            "INSERT OR REPLACE INTO sync_state (tableName, lastSyncedAt, lastAttemptAt, lastError) VALUES (?, ?, ?, NULL)",
-            arrayOf<Any>(key, value, value),
-        )
-    }
-
-    private fun deleteMarker(key: String) {
-        sqlite.execSQL("DELETE FROM sync_state WHERE tableName = ?", arrayOf(key))
-    }
-
     companion object {
-        private const val PAUSED_AT_KEY = "__sync_paused_at"
-        private const val LAST_CYCLE_KEY = "__last_cycle"
-        private const val UPLOAD_CONFLICT_ERROR = "UPLOAD_CONFLICT"
-        private const val TEST_ACCOUNT = "local-test-account"
-        private const val MAX_FLUSH_PASSES = 20
-        private const val STALE_PENDING_MS = 7L * 24 * 60 * 60 * 1000
+        internal const val PAUSED_AT_KEY = "__sync_paused_at"
+        internal const val LAST_CYCLE_KEY = "__last_cycle"
+        internal const val UPLOAD_CONFLICT_ERROR = "UPLOAD_CONFLICT"
+        internal const val TEST_ACCOUNT = "local-test-account"
+        internal const val MAX_FLUSH_PASSES = 20
+        internal const val STALE_PENDING_MS = 7L * 24 * 60 * 60 * 1000
 
         @Volatile
         private var instance: SyncManager? = null

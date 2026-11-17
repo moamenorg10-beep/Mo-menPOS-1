@@ -33,6 +33,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -65,12 +66,14 @@ import com.moamen.pos.ui.theme.PosPrimary
 import com.moamen.pos.ui.theme.PosSuccess
 import com.moamen.pos.ui.theme.Rose600
 import com.moamen.pos.ui.viewmodel.PosViewModel
+import com.moamen.pos.ui.viewmodel.SuppliersViewModel
 import com.moamen.pos.util.AppDateFormatter
 import com.moamen.pos.util.Money
 import com.moamen.pos.util.Qty
 import com.moamen.pos.util.asLtr
 import com.moamen.pos.util.formatQty
 import com.moamen.pos.util.invoiceNumberLtr
+import org.koin.androidx.compose.koinViewModel
 import java.util.Date
 import java.util.Locale
 
@@ -80,22 +83,23 @@ fun CreatePurchaseReturnTab(
     purchaseInvoices: List<PurchaseInvoice>,
     currency: String,
 ) {
+    val suppliersViewModel: SuppliersViewModel = koinViewModel()
     val context = LocalContext.current
-    var searchQuery by remember { mutableStateOf("") }
+    var searchQuery by rememberSaveable { mutableStateOf("") }
     // نفس فلاتر صفحة الإلغاء: قابلة للإرجاع (الافتراضي) / الكل / مرتجعة
     var selectedFilter by remember { mutableStateOf(INVOICE_FILTER_ACTIVE) }
     val invoicePreview = rememberInvoicePreviewState()
     val sdf = remember { AppDateFormatter("yyyy/MM/dd HH:mm", Locale.forLanguageTag("ar")) }
     var selectedInvoice by remember { mutableStateOf<PurchaseInvoice?>(null) }
     var invoiceItems by remember { mutableStateOf<List<PurchaseItem>>(emptyList()) }
-    var isLoadingInvoiceItems by remember { mutableStateOf(false) }
+    var isLoadingInvoiceItems by rememberSaveable { mutableStateOf(false) }
     var invoiceItemsLoadError by remember { mutableStateOf<String?>(null) }
     val returnQuantities = remember { mutableStateMapOf<Long, Double>() }
     var previouslyReturned by remember { mutableStateOf<Map<Long, Long>>(emptyMap()) }
-    var refundMethod by remember { mutableStateOf("CASH") }
-    var reason by remember { mutableStateOf("") }
-    var showConfirmation by remember { mutableStateOf(false) }
-    var processing by remember { mutableStateOf(false) }
+    var refundMethod by rememberSaveable { mutableStateOf("CASH") }
+    var reason by rememberSaveable { mutableStateOf("") }
+    var showConfirmation by rememberSaveable { mutableStateOf(false) }
+    var processing by rememberSaveable { mutableStateOf(false) }
 
     val filteredInvoices =
         purchaseInvoices.filter { invoice ->
@@ -119,7 +123,7 @@ fun CreatePurchaseReturnTab(
         invoiceItemsLoadError = null
         returnQuantities.clear()
         previouslyReturned = emptyMap()
-        viewModel.loadPurchaseItemsSync(
+        suppliersViewModel.loadPurchaseItemsSync(
             invoice.id,
             onLoaded = {
                 invoiceItems = it
@@ -130,7 +134,7 @@ fun CreatePurchaseReturnTab(
                 isLoadingInvoiceItems = false
             },
         )
-        viewModel.loadPurchaseReturnQuantities(invoice.id) { previouslyReturned = it }
+        suppliersViewModel.loadPurchaseReturnQuantities(invoice.id) { previouslyReturned = it }
     }
 
     fun maxReturnQuantity(item: PurchaseItem): Double {
@@ -190,7 +194,7 @@ fun CreatePurchaseReturnTab(
                         invoice = invoice,
                         currency = currency,
                         dateText = sdf.format(Date(invoice.createdAt)),
-                        onPreviewClick = { invoicePreview.showPurchase(viewModel, invoice) },
+                        onPreviewClick = { invoicePreview.showPurchase(suppliersViewModel, invoice) },
                         onReturnClick = { selectInvoice(invoice) },
                     )
                 }
@@ -202,7 +206,7 @@ fun CreatePurchaseReturnTab(
                     modifier =
                         Modifier
                             .fillMaxWidth()
-                            .clickable { invoicePreview.showPurchase(viewModel, invoice) },
+                            .clickable { invoicePreview.showPurchase(suppliersViewModel, invoice) },
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
@@ -331,7 +335,7 @@ fun CreatePurchaseReturnTab(
                         returnQuantities
                             .filterValues { it > 0.0 }
                             .mapValues { (_, qty) -> Qty.fromDouble(qty) }
-                    viewModel.processPurchaseReturn(
+                    suppliersViewModel.processPurchaseReturn(
                         invoice = invoice,
                         returnedQuantities = selected,
                         refundMethod = refundMethod,

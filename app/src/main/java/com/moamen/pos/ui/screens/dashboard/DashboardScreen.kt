@@ -32,6 +32,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.moamen.pos.data.model.CashTxType
 import com.moamen.pos.data.model.ProductView
 import com.moamen.pos.data.model.StockItem
+import com.moamen.pos.ui.components.activitySyncBackupViewModel
 import com.moamen.pos.ui.viewmodel.InventoryViewModel
 import com.moamen.pos.ui.viewmodel.PosViewModel
 import com.moamen.pos.ui.viewmodel.ProductsViewModel
@@ -46,6 +47,7 @@ fun DashboardScreen(
     viewModel: PosViewModel,
     onNavigate: (String) -> Unit,
 ) {
+    val syncBackupViewModel = activitySyncBackupViewModel()
     val context = LocalContext.current
     val drawerState = rememberDrawerState(initialValue = DrawerValue.Closed)
     val scope = rememberCoroutineScope()
@@ -132,7 +134,7 @@ fun DashboardScreen(
             if (uri != null) {
                 val content = BackupHelper.readTextFromUri(context, uri)
                 if (!content.isNullOrBlank()) {
-                    viewModel.restoreFullBackup(content) { success, msg ->
+                    syncBackupViewModel.restoreFullBackup(content) { success, msg ->
                         Toast.makeText(context, msg, Toast.LENGTH_LONG).show()
                     }
                 }

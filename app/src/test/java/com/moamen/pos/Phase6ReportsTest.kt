@@ -17,6 +17,7 @@ import com.moamen.pos.ui.screens.reports.ReportParam
 import com.moamen.pos.ui.screens.reports.ReportParamValue
 import com.moamen.pos.ui.screens.reports.ReportRequest
 import com.moamen.pos.ui.screens.reports.ReportTable
+import com.moamen.pos.ui.screens.reports.cashCategoryLabel
 import com.moamen.pos.util.Money
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals

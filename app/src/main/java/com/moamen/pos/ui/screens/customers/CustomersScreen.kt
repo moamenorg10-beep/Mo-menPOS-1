@@ -21,6 +21,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.moamen.pos.ui.icons.Add
 import com.moamen.pos.ui.theme.PosPrimary
 import com.moamen.pos.ui.viewmodel.CustomersViewModel
+import com.moamen.pos.ui.viewmodel.DataTransferViewModel
 import com.moamen.pos.ui.viewmodel.PosViewModel
 import com.moamen.pos.util.BackupHelper
 import org.koin.androidx.compose.koinViewModel
@@ -31,6 +32,7 @@ fun CustomersScreen(
     viewModel: PosViewModel,
     onBack: () -> Unit,
 ) {
+    val dataTransferViewModel: DataTransferViewModel = koinViewModel()
     val context = LocalContext.current
     val customersViewModel: CustomersViewModel = koinViewModel()
     val customers by customersViewModel.customers.collectAsStateWithLifecycle()
@@ -74,7 +76,7 @@ fun CustomersScreen(
             if (uri != null) {
                 val content = BackupHelper.readTextFromUri(context, uri)
                 if (!content.isNullOrBlank()) {
-                    viewModel.importCustomersExcel(content) { success, msg ->
+                    dataTransferViewModel.importCustomersExcel(content) { success, msg ->
                         Toast.makeText(context, msg, Toast.LENGTH_LONG).show()
                     }
                 }

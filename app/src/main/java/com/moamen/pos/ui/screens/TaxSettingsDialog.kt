@@ -36,6 +36,8 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.moamen.pos.ui.theme.Blue600
 import com.moamen.pos.ui.theme.PosPrimary
 import com.moamen.pos.ui.viewmodel.PosViewModel
+import com.moamen.pos.ui.viewmodel.SettingsViewModel
+import org.koin.androidx.compose.koinViewModel
 
 /**
  * Tax Settings Quick Dialog for "الضرائب"
@@ -45,6 +47,7 @@ fun TaxSettingsDialog(
     viewModel: PosViewModel,
     onDismiss: () -> Unit,
 ) {
+    val settingsViewModel: SettingsViewModel = koinViewModel()
     val context = LocalContext.current
     val appSettings by viewModel.appSettings.collectAsStateWithLifecycle()
 
@@ -109,7 +112,7 @@ fun TaxSettingsDialog(
                         Toast.makeText(context, "أدخل نسبة ضريبة صحيحة بين 0 و100", Toast.LENGTH_SHORT).show()
                     } else {
                         val saved =
-                            viewModel.updateAppSettings(
+                            settingsViewModel.updateAppSettings(
                                 appSettings.copy(
                                     enableVatTax = enableTax,
                                     vatRatePercent = rate ?: appSettings.vatRatePercent,

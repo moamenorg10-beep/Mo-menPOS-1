@@ -7,7 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- Phase 3.2/3.4 finish: `PosViewModel` 869 -> 491 lines (new `PartiesViewModel`, `SyncBackupViewModel`, `DataTransferViewModel`, `SettingsViewModel`, `HeldInvoiceBuilder`; shared state in Koin singletons `SessionState`, `SettingsState`, `CartState`, `CheckoutState`). Large files split verbatim with no behaviour change: `BackupRestorer`, `BackupSerializer`, `PosRepository` (now extends `PosCatalogRepository`, heavy operations in `PosRepositoryOperations`), `SyncMergeEngine`, `SyncManager`, `PrinterConfigManager` (base classes), `CatalogOperations`, `CartOperations`, `CashExpenseReports`, `StoreSalesReports`, `SyncPayloadConverter`, `ProductVariantDao`, `StockDao`. Files over 500 lines in the baseline: 31 -> 17 (remaining: single large composables, `ReceiptBitmapRenderer.draw`, long tests).
+- Phase 3.2, `PosViewModel` split (1775 -> 869 lines): write operations moved verbatim into `ReturnsViewModel`, `InventoryViewModel`, `ProductsViewModel`, `SuppliersViewModel`, `SessionViewModel` and `ShiftsViewModel`; screens obtain them with `koinViewModel()`. Shared state lives in the Koin singletons `SessionState` (current user, login-attempt counter, so the lockout still applies across view models) and `SettingsState` (settings, save mutex), plus `AppSettingsStore` and `ReceiptContext`. Tests use `TestViewModels`. Gate baselines updated: three files grew by 2-3 lines of wiring (`CancelInvoiceDialog`, `OrdersScreen`, `ProductionReadyPosTest`) and four Arabic literals moved with their code. Not moved yet: sync, backup, Excel import/export, cart, printing, parties.
+
+- Phase 3.4b (partial): 110 simple form states (`remember { mutableStateOf(<literal>) }`) became `rememberSaveable`, so they survive screen rotation. Password fields and the four large baseline screens were left alone.
+- Phase 3.3: `UnitConversionCalculator` moved to `domain.stock` and `sanitizeStoredVatRate` to `domain.pricing` (pure Kotlin, same code, tests updated). Four Arabic literals moved with the calculator, so its baseline entry moved too.
+
 ### Fixed
+- `InventoryViewModel` was registered in Koin without the shared `SessionState`, so its permission checks ran against an empty session. It now receives the shared state.
+- Shift live stats read an order window that nobody subscribed to, so they could see no orders. `ShiftsViewModel` now keeps its own window subscribed.
 - Release crash on launch before any window: R8 stripped ML Kit component registrars, so `MlKitInitProvider` threw "Unsatisfied dependency for component ...barcode.internal.zzg". Added keep rules for `com.google.mlkit.common`, `com.google.firebase.components` and `ComponentRegistrar` implementations.
 
 ### Added

@@ -9,8 +9,10 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import com.moamen.pos.ui.viewmodel.CustomersViewModel
+import com.moamen.pos.ui.viewmodel.PartiesViewModel
 import com.moamen.pos.ui.viewmodel.PosViewModel
 import com.moamen.pos.util.AppSettings
+import org.koin.androidx.compose.koinViewModel
 
 @Composable
 fun CustomersDialogsHost(
@@ -20,6 +22,7 @@ fun CustomersDialogsHost(
     appSettings: AppSettings,
     context: Context,
 ) {
+    val partiesViewModel: PartiesViewModel = koinViewModel()
     uiState.customerToDelete?.let { customer ->
         AlertDialog(
             onDismissRequest = { uiState.customerToDelete = null },
@@ -28,7 +31,7 @@ fun CustomersDialogsHost(
             confirmButton = {
                 Button(
                     onClick = {
-                        viewModel.deleteCustomer(customer.id) { deleted, message ->
+                        partiesViewModel.deleteCustomer(customer.id) { deleted, message ->
                             if (!deleted) {
                                 android.widget.Toast
                                     .makeText(context, message, android.widget.Toast.LENGTH_LONG)

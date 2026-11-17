@@ -37,14 +37,14 @@ import androidx.compose.ui.window.Dialog
 import com.moamen.pos.data.model.Ingredient
 import com.moamen.pos.ui.icons.Delete
 import com.moamen.pos.ui.theme.PosDanger
-import com.moamen.pos.ui.viewmodel.PosViewModel
+import com.moamen.pos.ui.viewmodel.InventoryViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun InventoryDeleteDialog(
     ing: Ingredient,
     uiState: InventoryScreenState,
-    viewModel: PosViewModel,
+    viewModel: InventoryViewModel,
 ) {
     val context = LocalContext.current
 

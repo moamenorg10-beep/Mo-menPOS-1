@@ -45,7 +45,9 @@ import androidx.compose.ui.window.DialogProperties
 import com.moamen.pos.data.model.Customer
 import com.moamen.pos.ui.theme.PosPrimary
 import com.moamen.pos.ui.viewmodel.CustomersViewModel
+import com.moamen.pos.ui.viewmodel.PartiesViewModel
 import com.moamen.pos.ui.viewmodel.PosViewModel
+import org.koin.androidx.compose.koinViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -56,6 +58,7 @@ fun CustomerEditDialog(
     customersViewModel: CustomersViewModel,
     context: Context,
 ) {
+    val partiesViewModel: PartiesViewModel = koinViewModel()
     Dialog(
         onDismissRequest = { uiState.customerToEdit = null },
         properties = DialogProperties(usePlatformDefaultWidth = false),
@@ -175,7 +178,7 @@ fun CustomerEditDialog(
                                             address = uiState.editAddressInput.trim(),
                                             notes = uiState.editNotesInput.trim(),
                                         )
-                                    viewModel.updateCustomerWithContacts(
+                                    partiesViewModel.updateCustomerWithContacts(
                                         customer = updated,
                                         extraPhones = uiState.editExtraPhonesInput,
                                         extraAddresses = uiState.editExtraAddressesInput,

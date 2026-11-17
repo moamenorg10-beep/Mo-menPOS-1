@@ -135,7 +135,6 @@ fun LazyListScope.DashboardDrawerOperationsSection(
                 testTag = "drawer_products_catalog",
                 onClick = {
                     scope.launch { drawerState.close() }
-                    viewModel.setSelectedProductsTab(0)
                     navigateWithPermission("products")
                 },
             )

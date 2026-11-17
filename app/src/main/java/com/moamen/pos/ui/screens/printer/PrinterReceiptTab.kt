@@ -39,7 +39,9 @@ import androidx.compose.ui.unit.sp
 import com.moamen.pos.ui.icons.Save
 import com.moamen.pos.ui.theme.PosPrimary
 import com.moamen.pos.ui.viewmodel.PosViewModel
+import com.moamen.pos.ui.viewmodel.SettingsViewModel
 import com.moamen.pos.util.PrinterSettings
+import org.koin.androidx.compose.koinViewModel
 
 // تبويب 1: تخصيص الفاتورة (الشعار، بيانات المحل، الرسائل، وما يظهر للعميل).
 @OptIn(ExperimentalMaterial3Api::class)
@@ -50,6 +52,7 @@ fun PrinterReceiptTab(
     activeSettings: PrinterSettings,
     logoPickerLauncher: ManagedActivityResultLauncher<PickVisualMediaRequest, Uri?>,
 ) {
+    val settingsViewModel: SettingsViewModel = koinViewModel()
     val context = LocalContext.current
 
     LazyColumn(
@@ -96,7 +99,7 @@ fun PrinterReceiptTab(
             Spacer(modifier = Modifier.height(6.dp))
             Button(
                 onClick = {
-                    viewModel.updatePrinterSettings(activeSettings)
+                    settingsViewModel.updatePrinterSettings(activeSettings)
                     Toast.makeText(context, "تم حفظ إعدادات وشعار وتذييل الفاتورة بنجاح!", Toast.LENGTH_SHORT).show()
                 },
                 modifier = Modifier.fillMaxWidth(),

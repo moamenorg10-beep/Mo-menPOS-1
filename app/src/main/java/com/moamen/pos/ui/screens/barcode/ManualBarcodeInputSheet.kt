@@ -33,6 +33,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -73,9 +74,9 @@ fun ManualBarcodeInputSheet(
     bottomSafeMargin: Dp,
 ) {
     val context = LocalContext.current
-    var barcodeInput by remember { mutableStateOf("") }
+    var barcodeInput by rememberSaveable { mutableStateOf("") }
     var statusMessage by remember { mutableStateOf<String?>(null) }
-    var isSuccessStatus by remember { mutableStateOf(false) }
+    var isSuccessStatus by rememberSaveable { mutableStateOf(false) }
 
     val imeBottom = WindowInsets.ime.asPaddingValues().calculateBottomPadding()
     val effectiveBottomMargin = if (imeBottom > 0.dp) imeBottom + 12.dp else bottomSafeMargin

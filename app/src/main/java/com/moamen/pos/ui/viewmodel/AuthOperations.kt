@@ -9,6 +9,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import java.util.concurrent.ConcurrentHashMap
 
 enum class LoginResult {
     SUCCESS,
@@ -24,12 +25,22 @@ private const val LOGIN_BASE_LOCK_MS = 30_000L
 private const val LOGIN_MAX_LOCK_MS = 300_000L
 
 /**
+ * عدّاد محاولات الدخول الفاشلة لمستخدم واحد. في الذاكرة فقط: يُصفَّر عند إعادة تشغيل العملية. يعتمد على
+ * SystemClock.elapsedRealtime فلا يتأثر بتغيير ساعة الجهاز. تملكه [SessionState] كي يبقى واحداً مهما تعددت الـViewModels.
+ */
+internal class LoginAttemptState(
+    val failures: Int,
+    val lockedUntilElapsedMs: Long,
+)
+
+/**
  * منطق الدخول والخروج وقفل المحاولات وإدارة المستخدمين وكلمات المرور.
  *
  * لا يعرف شيئاً عن الـViewModel: كل ما يحتاجه يصله عبر الـconstructor.
  * [PosViewModel] يحتفظ بنفس الدوال العامة ويفوّض إليه، فلا تتغير أي شاشة.
  *
  * @param currentUser حالة المستخدم الحالي؛ يملكها الـViewModel ويكتب فيها هذا الكلاس عند الدخول والخروج.
+ * @param loginAttempts عدّاد محاولات الدخول؛ تملكه [SessionState] وتشاركه كل نسخ هذا الكلاس.
  * @param onCashierChanged تُستدعى باسم الكاشير الجديد ليُحفظ في إعدادات التطبيق.
  */
 internal class AuthOperations(
@@ -37,16 +48,9 @@ internal class AuthOperations(
     private val repository: PosRepository,
     private val permissions: PermissionGate,
     private val currentUser: MutableStateFlow<User?>,
+    private val loginAttempts: ConcurrentHashMap<String, LoginAttemptState>,
     private val onCashierChanged: (String) -> Unit,
 ) {
-    private class LoginAttemptState(
-        val failures: Int,
-        val lockedUntilElapsedMs: Long,
-    )
-
-    // في الذاكرة فقط: يُصفَّر عند إعادة تشغيل العملية. يعتمد على SystemClock.elapsedRealtime فلا يتأثر بتغيير ساعة الجهاز.
-    private val loginAttempts = java.util.concurrent.ConcurrentHashMap<String, LoginAttemptState>()
-
     /** الثواني المتبقية لقفل الدخول لهذا المستخدم (0 = غير مقفل). */
     fun loginLockSecondsLeft(username: String): Int {
         val state = loginAttempts[username.trim().lowercase()] ?: return 0

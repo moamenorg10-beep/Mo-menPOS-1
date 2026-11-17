@@ -37,7 +37,7 @@ import com.moamen.pos.data.model.Category
 import com.moamen.pos.ui.icons.Warning
 import com.moamen.pos.ui.theme.PosDanger
 import com.moamen.pos.ui.theme.PosPrimary
-import com.moamen.pos.ui.viewmodel.PosViewModel
+import com.moamen.pos.ui.viewmodel.ProductsViewModel
 
 /**
  * حوار إضافة أو تعديل فئة صنف:
@@ -46,7 +46,7 @@ import com.moamen.pos.ui.viewmodel.PosViewModel
  */
 @Composable
 fun AddEditCategoryDialog(
-    viewModel: PosViewModel,
+    viewModel: ProductsViewModel,
     categoryToEdit: Category? = null,
     onDismiss: () -> Unit,
 ) {

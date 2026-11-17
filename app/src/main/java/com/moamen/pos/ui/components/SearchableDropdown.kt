@@ -31,6 +31,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -75,7 +76,7 @@ fun <T> SearchableDropdown(
     itemSecondaryText: ((T) -> String)? = null,
     customItemContent: (@Composable (T, Boolean) -> Unit)? = null,
 ) {
-    var showDialog by remember { mutableStateOf(false) }
+    var showDialog by rememberSaveable { mutableStateOf(false) }
 
     Box(modifier = modifier) {
         OutlinedTextField(
@@ -145,7 +146,7 @@ fun <T> SearchableSelectionDialog(
     itemSecondaryText: ((T) -> String)?,
     customItemContent: (@Composable (T, Boolean) -> Unit)?,
 ) {
-    var searchQuery by remember { mutableStateOf("") }
+    var searchQuery by rememberSaveable { mutableStateOf("") }
     val focusRequester = remember { FocusRequester() }
 
     val filteredOptions =

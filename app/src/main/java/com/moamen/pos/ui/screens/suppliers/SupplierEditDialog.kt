@@ -38,7 +38,9 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import com.moamen.pos.ui.theme.PosPrimary
+import com.moamen.pos.ui.viewmodel.PartiesViewModel
 import com.moamen.pos.ui.viewmodel.PosViewModel
+import org.koin.androidx.compose.koinViewModel
 
 /** حوار تعديل بيانات المورد. */
 @Composable
@@ -46,6 +48,7 @@ fun SupplierEditDialog(
     viewModel: PosViewModel,
     uiState: SuppliersScreenState,
 ) {
+    val partiesViewModel: PartiesViewModel = koinViewModel()
     val context = LocalContext.current
 
     val supplierForEdit = uiState.supplierToEdit
@@ -202,7 +205,7 @@ fun SupplierEditDialog(
                                                 address = uiState.editSupplierAddressInput.trim(),
                                                 email = uiState.editSupplierEmailInput.trim(),
                                             )
-                                        viewModel.updateSupplier(updated)
+                                        partiesViewModel.updateSupplier(updated)
                                         uiState.supplierToEdit = null
                                         Toast.makeText(context, "تم تعديل بيانات المورد بنجاح!", Toast.LENGTH_SHORT).show()
                                     } else {

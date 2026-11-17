@@ -44,7 +44,7 @@ import androidx.compose.ui.window.DialogProperties
 import com.moamen.pos.data.model.Ingredient
 import com.moamen.pos.ui.icons.EditNotifications
 import com.moamen.pos.ui.theme.PosPrimary
-import com.moamen.pos.ui.viewmodel.PosViewModel
+import com.moamen.pos.ui.viewmodel.InventoryViewModel
 import com.moamen.pos.util.Qty
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -52,7 +52,7 @@ import com.moamen.pos.util.Qty
 fun InventoryThresholdDialog(
     ing: Ingredient,
     uiState: InventoryScreenState,
-    viewModel: PosViewModel,
+    viewModel: InventoryViewModel,
 ) {
     val context = LocalContext.current
 

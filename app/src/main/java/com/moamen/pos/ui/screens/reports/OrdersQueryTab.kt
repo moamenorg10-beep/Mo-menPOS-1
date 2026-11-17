@@ -49,9 +49,11 @@ import com.moamen.pos.ui.theme.PosDanger
 import com.moamen.pos.ui.theme.PosPrimary
 import com.moamen.pos.ui.theme.PosSuccess
 import com.moamen.pos.ui.viewmodel.PosViewModel
+import com.moamen.pos.ui.viewmodel.ReturnsViewModel
 import com.moamen.pos.util.AppDateFormatter
 import com.moamen.pos.util.Money
 import com.moamen.pos.util.invoiceNumberLtr
+import org.koin.androidx.compose.koinViewModel
 import java.util.Date
 import java.util.Locale
 
@@ -67,6 +69,7 @@ fun OrdersQueryTabContent(
     viewModel: PosViewModel,
 ) {
     val invoicePreview = rememberInvoicePreviewState()
+    val returnsViewModel: ReturnsViewModel = koinViewModel()
     val sdf = remember { AppDateFormatter("yyyy/MM/dd HH:mm", Locale.forLanguageTag("ar")) }
 
     val filteredList =
@@ -137,7 +140,7 @@ fun OrdersQueryTabContent(
                         modifier =
                             Modifier
                                 .fillMaxWidth()
-                                .clickable { invoicePreview.showOrder(viewModel, order) },
+                                .clickable { invoicePreview.showOrder(returnsViewModel, order) },
                         shape = RoundedCornerShape(10.dp),
                         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
                         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),

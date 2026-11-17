@@ -15,12 +15,15 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.input.KeyboardType
 import com.moamen.pos.data.model.Customer
+import com.moamen.pos.ui.viewmodel.PartiesViewModel
 import com.moamen.pos.ui.viewmodel.PosViewModel
+import org.koin.androidx.compose.koinViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -29,6 +32,7 @@ fun CustomerProfilePhoneDialogs(
     liveCustomer: Customer,
     uiState: CustomerProfileState,
 ) {
+    val partiesViewModel: PartiesViewModel = koinViewModel()
     val context = LocalContext.current
 
     if (uiState.showEditPrimaryPhoneDialog) {
@@ -51,7 +55,7 @@ fun CustomerProfilePhoneDialogs(
             confirmButton = {
                 Button(onClick = {
                     if (text.isNotBlank()) {
-                        viewModel.updatePrimaryPhone(liveCustomer.id, text) { ok, message ->
+                        partiesViewModel.updatePrimaryPhone(liveCustomer.id, text) { ok, message ->
                             Toast.makeText(context, message, Toast.LENGTH_SHORT).show()
                             if (ok) uiState.showEditPrimaryPhoneDialog = false
                         }
@@ -65,7 +69,7 @@ fun CustomerProfilePhoneDialogs(
     }
 
     if (uiState.showAddPhoneDialog) {
-        var text by remember { mutableStateOf("") }
+        var text by rememberSaveable { mutableStateOf("") }
         AlertDialog(
             onDismissRequest = { uiState.showAddPhoneDialog = false },
             title = { Text("إضافة رقم هاتف إضافي") },
@@ -82,7 +86,7 @@ fun CustomerProfilePhoneDialogs(
             confirmButton = {
                 Button(onClick = {
                     if (text.isNotBlank()) {
-                        viewModel.addExtraPhone(liveCustomer.id, text)
+                        partiesViewModel.addExtraPhone(liveCustomer.id, text)
                         uiState.showAddPhoneDialog = false
                     }
                 }) { Text("إضافة") }
@@ -111,7 +115,7 @@ fun CustomerProfilePhoneDialogs(
             confirmButton = {
                 Button(onClick = {
                     if (text.isNotBlank()) {
-                        viewModel.updateExtraPhone(phoneToEdit.id, text)
+                        partiesViewModel.updateExtraPhone(phoneToEdit.id, text)
                         uiState.phoneToEdit = null
                     }
                 }) { Text("حفظ") }
@@ -130,7 +134,7 @@ fun CustomerProfilePhoneDialogs(
             confirmButton = {
                 Button(
                     onClick = {
-                        viewModel.deleteExtraPhone(p.id)
+                        partiesViewModel.deleteExtraPhone(p.id)
                         uiState.phoneToDelete = null
                     },
                     colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error),

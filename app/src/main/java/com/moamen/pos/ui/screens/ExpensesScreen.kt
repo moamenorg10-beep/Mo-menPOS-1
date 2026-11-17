@@ -45,6 +45,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -86,15 +87,15 @@ fun ExpensesScreen(
     val shiftsViewModel: ShiftsViewModel = koinViewModel()
     val expenses by shiftsViewModel.expenses.collectAsStateWithLifecycle()
     val appSettings by viewModel.appSettings.collectAsStateWithLifecycle()
-    var showAddDialog by remember { mutableStateOf(false) }
+    var showAddDialog by rememberSaveable { mutableStateOf(false) }
     var expenseToDelete by remember { mutableStateOf<Expense?>(null) }
-    var isSavingExpense by remember { mutableStateOf(false) }
-    var isDeletingExpense by remember { mutableStateOf(false) }
+    var isSavingExpense by rememberSaveable { mutableStateOf(false) }
+    var isDeletingExpense by rememberSaveable { mutableStateOf(false) }
 
-    var titleInput by remember { mutableStateOf("") }
-    var amountInput by remember { mutableStateOf("") }
-    var categoryInput by remember { mutableStateOf("مستلزمات وتعبئة") }
-    var notesInput by remember { mutableStateOf("") }
+    var titleInput by rememberSaveable { mutableStateOf("") }
+    var amountInput by rememberSaveable { mutableStateOf("") }
+    var categoryInput by rememberSaveable { mutableStateOf("مستلزمات وتعبئة") }
+    var notesInput by rememberSaveable { mutableStateOf("") }
 
     val sdf = remember { AppDateFormatter("yyyy/MM/dd", Locale.forLanguageTag("ar")) }
     val totalExpense = expenses.sumOf { it.amount }
@@ -236,7 +237,7 @@ fun ExpensesScreen(
                     onClick = {
                         if (isDeletingExpense) return@Button
                         isDeletingExpense = true
-                        viewModel.deleteExpense(exp.id) { success ->
+                        shiftsViewModel.deleteExpense(exp.id) { success ->
                             Toast.makeText(context, if (success) "تم حذف المصروف واسترجاع المبلغ للخزينة بنجاح" else "تعذر حذف المصروف؛ تأكد من الصلاحيات", Toast.LENGTH_SHORT).show()
                             isDeletingExpense = false
                             if (success) expenseToDelete = null
@@ -377,7 +378,7 @@ fun ExpensesScreen(
                                     }
                                     if (titleInput.isNotBlank() && amt.isFinite() && amt > 0) {
                                         isSavingExpense = true
-                                        viewModel.addExpense(
+                                        shiftsViewModel.addExpense(
                                             title = titleInput.trim(),
                                             amount = amt,
                                             category = categoryInput.trim().ifBlank { "مصروفات عامة" },

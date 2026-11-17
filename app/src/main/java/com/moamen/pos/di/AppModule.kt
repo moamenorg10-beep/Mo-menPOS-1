@@ -1,15 +1,25 @@
 package com.moamen.pos.di
 
+import com.moamen.pos.ui.viewmodel.CartState
+import com.moamen.pos.ui.viewmodel.CheckoutState
 import com.moamen.pos.ui.viewmodel.CustomersViewModel
+import com.moamen.pos.ui.viewmodel.DataTransferViewModel
 import com.moamen.pos.ui.viewmodel.InventoryViewModel
 import com.moamen.pos.ui.viewmodel.OrdersViewModel
+import com.moamen.pos.ui.viewmodel.PartiesViewModel
 import com.moamen.pos.ui.viewmodel.PosViewModel
 import com.moamen.pos.ui.viewmodel.ProductsViewModel
 import com.moamen.pos.ui.viewmodel.ReportsViewModel
+import com.moamen.pos.ui.viewmodel.ReturnsViewModel
 import com.moamen.pos.ui.viewmodel.SessionState
 import com.moamen.pos.ui.viewmodel.SessionViewModel
+import com.moamen.pos.ui.viewmodel.SettingsState
+import com.moamen.pos.ui.viewmodel.SettingsViewModel
 import com.moamen.pos.ui.viewmodel.ShiftsViewModel
 import com.moamen.pos.ui.viewmodel.SuppliersViewModel
+import com.moamen.pos.ui.viewmodel.SyncBackupViewModel
+import com.moamen.pos.util.AppSettingsManager
+import com.moamen.pos.util.PrinterConfigManager
 import org.koin.android.ext.koin.androidApplication
 import org.koin.android.ext.koin.androidContext
 import org.koin.core.module.dsl.viewModel
@@ -21,13 +31,38 @@ val appModule =
         single { get<AppContainer>().posRepository }
         single { get<AppContainer>().reportRepository }
         single { SessionState() }
-        viewModel { PosViewModel(androidApplication(), get(), get()) }
-        viewModel { SessionViewModel(get(), get()) }
+        single { CartState() }
+        single { CheckoutState() }
+        single {
+            SettingsState(
+                AppSettingsManager.getSettings(androidApplication()),
+                PrinterConfigManager.getSettings(androidApplication()),
+            )
+        }
+        viewModel { PosViewModel(androidApplication(), get(), get(), get(), get(), get()) }
+        viewModel { ReturnsViewModel(androidApplication(), get(), get<AppContainer>().lookupRepository, get(), get()) }
+        viewModel { SessionViewModel(androidApplication(), get(), get(), get()) }
         viewModel { OrdersViewModel(get()) }
-        viewModel { InventoryViewModel(get()) }
-        viewModel { ProductsViewModel(get()) }
-        viewModel { ShiftsViewModel(get()) }
+        viewModel { InventoryViewModel(get(), get()) }
+        viewModel { ProductsViewModel(androidApplication(), get(), get(), get()) }
+        viewModel { ShiftsViewModel(androidApplication(), get(), get(), get()) }
         viewModel { CustomersViewModel(get(), get<AppContainer>().customerContactsRepository) }
         viewModel { ReportsViewModel(get(), get()) }
-        viewModel { SuppliersViewModel(get()) }
+        viewModel {
+            PartiesViewModel(
+                androidApplication(),
+                get(),
+                get<AppContainer>().customerContactsRepository,
+                get(),
+                get(),
+            )
+        }
+        viewModel {
+            SyncBackupViewModel(androidApplication(), get(), get<AppContainer>().databaseMaintenance, get(), get())
+        }
+        viewModel {
+            DataTransferViewModel(androidApplication(), get(), get<AppContainer>().exportRepository, get())
+        }
+        viewModel { SettingsViewModel(androidApplication(), get(), get<AppContainer>().lookupRepository, get(), get(), get()) }
+        viewModel { SuppliersViewModel(androidApplication(), get(), get<AppContainer>().lookupRepository, get(), get()) }
     }

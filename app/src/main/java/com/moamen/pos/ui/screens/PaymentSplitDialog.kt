@@ -10,6 +10,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -46,9 +47,9 @@ fun PaymentSplitDialog(
     defaultMethod: String = PaymentMethod.CASH,
 ) {
     var cashStr by remember { mutableStateOf(if (allowSplit) Money.format(totalAmount).replace(",", "") else "") }
-    var cardStr by remember { mutableStateOf("0.00") }
-    var qrStr by remember { mutableStateOf("0.00") }
-    var creditStr by remember { mutableStateOf("0.00") }
+    var cardStr by rememberSaveable { mutableStateOf("0.00") }
+    var qrStr by rememberSaveable { mutableStateOf("0.00") }
+    var creditStr by rememberSaveable { mutableStateOf("0.00") }
     // وضع مبسّط (التجزئة معطّلة والآجل مفعّل): مسدد الآن بطريقة الدفع المختارة + الباقي آجل
     var paidNowStr by remember { mutableStateOf(Money.format(totalAmount).replace(",", "")) }
 

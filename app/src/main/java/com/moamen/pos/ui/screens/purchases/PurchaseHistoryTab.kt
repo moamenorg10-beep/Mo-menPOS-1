@@ -24,6 +24,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -36,19 +37,19 @@ import com.moamen.pos.ui.components.LazyKeys
 import com.moamen.pos.ui.icons.Close
 import com.moamen.pos.ui.icons.ReceiptLong
 import com.moamen.pos.ui.icons.Search
-import com.moamen.pos.ui.viewmodel.PosViewModel
+import com.moamen.pos.ui.viewmodel.SuppliersViewModel
 import com.moamen.pos.util.AppSettings
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun PurchaseHistoryTab(
     uiState: PurchasesScreenState,
-    viewModel: PosViewModel,
+    viewModel: SuppliersViewModel,
     purchaseInvoices: List<PurchaseInvoice>,
     appSettings: AppSettings,
 ) {
     // Tab 2: Purchase Invoices History
-    var historySearchQuery by remember { mutableStateOf("") }
+    var historySearchQuery by rememberSaveable { mutableStateOf("") }
     val filteredInvoices =
         remember(purchaseInvoices, historySearchQuery) {
             if (historySearchQuery.isBlank()) {

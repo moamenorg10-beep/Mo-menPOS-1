@@ -48,7 +48,9 @@ import com.moamen.pos.ui.theme.PosPrimary
 import com.moamen.pos.ui.theme.PosSuccess
 import com.moamen.pos.ui.theme.Sky600
 import com.moamen.pos.ui.viewmodel.PosViewModel
+import com.moamen.pos.ui.viewmodel.SettingsViewModel
 import com.moamen.pos.util.PrinterSettings
+import org.koin.androidx.compose.koinViewModel
 
 // تبويب 0: الربط والاتصال (نوع الاتصال، البلوتوث، الشبكة، الورق، وزر الحفظ والتجربة).
 @OptIn(ExperimentalMaterial3Api::class)
@@ -175,6 +177,7 @@ fun PrinterNetworkCard(
     activeSettings: PrinterSettings,
     isTestingState: MutableState<Boolean>,
 ) {
+    val settingsViewModel: SettingsViewModel = koinViewModel()
     val context = LocalContext.current
     var networkIpAddress by uiState.networkIpAddress
     var networkPortText by uiState.networkPortText
@@ -225,7 +228,7 @@ fun PrinterNetworkCard(
             Button(
                 onClick = {
                     isTestingConnection = true
-                    viewModel.testPrint(activeSettings) { success, msg ->
+                    settingsViewModel.testPrint(activeSettings) { success, msg ->
                         isTestingConnection = false
                         Toast.makeText(context, msg, Toast.LENGTH_LONG).show()
                     }
@@ -249,6 +252,7 @@ fun PrinterSaveTestRow(
     viewModel: PosViewModel,
     activeSettings: PrinterSettings,
 ) {
+    val settingsViewModel: SettingsViewModel = koinViewModel()
     val context = LocalContext.current
 
     Row(
@@ -257,7 +261,7 @@ fun PrinterSaveTestRow(
     ) {
         Button(
             onClick = {
-                viewModel.updatePrinterSettings(activeSettings)
+                settingsViewModel.updatePrinterSettings(activeSettings)
                 Toast.makeText(context, "تم حفظ الإعدادات بنجاح!", Toast.LENGTH_SHORT).show()
             },
             colors = ButtonDefaults.buttonColors(containerColor = PosPrimary),
@@ -271,7 +275,7 @@ fun PrinterSaveTestRow(
 
         Button(
             onClick = {
-                viewModel.testPrint(activeSettings) { success, msg ->
+                settingsViewModel.testPrint(activeSettings) { success, msg ->
                     Toast.makeText(context, msg, Toast.LENGTH_LONG).show()
                 }
             },

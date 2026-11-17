@@ -21,8 +21,11 @@ import com.moamen.pos.ui.icons.FileDownload
 import com.moamen.pos.ui.icons.FileUpload
 import com.moamen.pos.ui.icons.History
 import com.moamen.pos.ui.theme.PosPrimary
+import com.moamen.pos.ui.viewmodel.DataTransferViewModel
+import com.moamen.pos.ui.viewmodel.InventoryViewModel
 import com.moamen.pos.ui.viewmodel.PosViewModel
 import com.moamen.pos.util.AppDateFormatter
+import org.koin.androidx.compose.koinViewModel
 import java.util.Date
 import java.util.Locale
 
@@ -30,11 +33,13 @@ import java.util.Locale
 @Composable
 fun InventoryTopBar(
     viewModel: PosViewModel,
+    inventoryViewModel: InventoryViewModel,
     uiState: InventoryScreenState,
     onBack: () -> Unit,
     createCsvLauncher: ManagedActivityResultLauncher<String, Uri?>,
     importCsvLauncher: ManagedActivityResultLauncher<Array<String>, Uri?>,
 ) {
+    val dataTransferViewModel: DataTransferViewModel = koinViewModel()
     TopAppBar(
         title = {
             Text(
@@ -54,7 +59,7 @@ fun InventoryTopBar(
                 onClick = {
                     val to = System.currentTimeMillis()
                     val from = to - 30L * 24L * 60L * 60L * 1000L
-                    viewModel.loadWasteRows(from, to) { rows ->
+                    inventoryViewModel.loadWasteRows(from, to) { rows ->
                         uiState.wasteRows = rows
                         uiState.showWasteLog = true
                     }
@@ -64,7 +69,7 @@ fun InventoryTopBar(
             }
             IconButton(
                 onClick = {
-                    viewModel.exportInventoryExcel { csv ->
+                    dataTransferViewModel.exportInventoryExcel { csv ->
                         val timestamp = AppDateFormatter("yyyyMMdd_HHmm", Locale.US).format(Date())
                         uiState.pendingCsvContent = csv
                         createCsvLauncher.launch("inventory_$timestamp.csv")
@@ -82,7 +87,7 @@ fun InventoryTopBar(
             }
             IconButton(
                 onClick = {
-                    viewModel.auditProductStockIntegrity { violations ->
+                    inventoryViewModel.auditProductStockIntegrity { violations ->
                         uiState.integrityViolations = violations
                         uiState.showIntegrityAuditDialog = true
                     }

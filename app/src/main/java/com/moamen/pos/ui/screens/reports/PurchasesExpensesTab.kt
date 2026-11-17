@@ -36,10 +36,12 @@ import com.moamen.pos.ui.theme.PosDanger
 import com.moamen.pos.ui.theme.PosPrimary
 import com.moamen.pos.ui.theme.PosSuccess
 import com.moamen.pos.ui.viewmodel.PosViewModel
+import com.moamen.pos.ui.viewmodel.SuppliersViewModel
 import com.moamen.pos.util.AppDateFormatter
 import com.moamen.pos.util.Money
 import com.moamen.pos.util.asLtr
 import com.moamen.pos.util.invoiceNumberLtr
+import org.koin.androidx.compose.koinViewModel
 import java.util.Date
 import java.util.Locale
 
@@ -55,6 +57,7 @@ fun PurchasesAndExpensesTabContent(
     showPurchases: Boolean = true,
     showExpenses: Boolean = true,
 ) {
+    val suppliersViewModel: SuppliersViewModel = koinViewModel()
     val invoicePreview = rememberInvoicePreviewState()
     val sdf = remember { AppDateFormatter("yyyy/MM/dd HH:mm", Locale.forLanguageTag("ar")) }
 
@@ -95,7 +98,7 @@ fun PurchasesAndExpensesTabContent(
                     modifier =
                         Modifier
                             .fillMaxWidth()
-                            .clickable { invoicePreview.showPurchase(viewModel, p) },
+                            .clickable { invoicePreview.showPurchase(suppliersViewModel, p) },
                     shape = RoundedCornerShape(10.dp),
                     colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
                     border = BorderStroke(1.dp, if (isCancelledPurchase) PosDanger.copy(alpha = 0.5f) else MaterialTheme.colorScheme.outlineVariant),

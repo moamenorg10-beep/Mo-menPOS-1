@@ -27,7 +27,7 @@ import com.moamen.pos.ui.icons.Warning
 import com.moamen.pos.ui.theme.PosSuccess
 import com.moamen.pos.ui.theme.Rose600
 import com.moamen.pos.ui.theme.Slate700
-import com.moamen.pos.ui.viewmodel.PosViewModel
+import com.moamen.pos.ui.viewmodel.ReturnsViewModel
 import com.moamen.pos.util.invoiceNumberLtr
 
 @Composable
@@ -39,7 +39,7 @@ fun ReturnConfirmDialog(
     customReason: String,
     refundMethod: String,
     shouldRestockBOM: Boolean,
-    viewModel: PosViewModel,
+    viewModel: ReturnsViewModel,
     onDismiss: () -> Unit,
     onReturnProcessed: (String) -> Unit,
 ) {

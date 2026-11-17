@@ -41,6 +41,7 @@ import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -156,12 +157,12 @@ fun AddEditProductDialog(
     var minStockInput by remember { mutableStateOf(productView?.let { Qty.toDouble(it.minStockAlert).toString() } ?: "5") }
     var unit by remember { mutableStateOf(product?.unit ?: "قطعة") }
     var barcode by remember { mutableStateOf(product?.barcode ?: "") }
-    var expiryDate by remember { mutableStateOf("") }
-    var batchNumber by remember { mutableStateOf("") }
+    var expiryDate by rememberSaveable { mutableStateOf("") }
+    var batchNumber by rememberSaveable { mutableStateOf("") }
     var description by remember { mutableStateOf(product?.description ?: "") }
     var trackingMode by remember { mutableStateOf(product?.trackingMode ?: "SIMPLE") }
-    var variantsEnabled by remember { mutableStateOf(false) }
-    var variantAttributesInput by remember { mutableStateOf("") }
+    var variantsEnabled by rememberSaveable { mutableStateOf(false) }
+    var variantAttributesInput by rememberSaveable { mutableStateOf("") }
     val variantEditorValues = remember { mutableStateMapOf<String, VariantEditorValues>() }
     val variantAttributes = remember(variantAttributesInput) { parseVariantAttributes(variantAttributesInput) }
     val variantCombinations = remember(variantAttributes) { buildVariantCombinations(variantAttributes) }
@@ -180,7 +181,7 @@ fun AddEditProductDialog(
     var imagePath by remember { mutableStateOf(product?.imageUri ?: "") }
     // ملف أُنشئ في هذه الجلسة ولم يُحفظ المنتج به بعد: يُحذف عند الاستبدال أو الإلغاء فلا يبقى يتيماً
     var newImagePath by remember { mutableStateOf<String?>(null) }
-    var imageBusy by remember { mutableStateOf(false) }
+    var imageBusy by rememberSaveable { mutableStateOf(false) }
     val hasImage = remember(imagePath) { ImageStorage.isDisplayable(imagePath) }
     val imagePicker =
         rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { picked ->
@@ -207,9 +208,9 @@ fun AddEditProductDialog(
         onDismiss()
     }
 
-    var categoryExpanded by remember { mutableStateOf(false) }
-    var trackingModeExpanded by remember { mutableStateOf(false) }
-    var showCameraScannerModal by remember { mutableStateOf(false) }
+    var categoryExpanded by rememberSaveable { mutableStateOf(false) }
+    var trackingModeExpanded by rememberSaveable { mutableStateOf(false) }
+    var showCameraScannerModal by rememberSaveable { mutableStateOf(false) }
 
     AlertDialog(
         onDismissRequest = dismiss,

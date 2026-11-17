@@ -1,6 +1,6 @@
 package com.moamen.pos
 
-import com.moamen.pos.util.UnitConversionCalculator
+import com.moamen.pos.domain.stock.UnitConversionCalculator
 import org.junit.Assert.assertEquals
 import org.junit.Test
 

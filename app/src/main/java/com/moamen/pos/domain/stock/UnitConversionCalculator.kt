@@ -1,4 +1,4 @@
-package com.moamen.pos.util
+package com.moamen.pos.domain.stock
 
 /**
  * Pure calculation logic for multi-unit conversions (WP-E).

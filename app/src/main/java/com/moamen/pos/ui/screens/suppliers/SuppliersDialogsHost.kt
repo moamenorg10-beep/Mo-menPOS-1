@@ -9,8 +9,11 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.LocalContext
+import com.moamen.pos.ui.viewmodel.PartiesViewModel
 import com.moamen.pos.ui.viewmodel.PosViewModel
+import com.moamen.pos.ui.viewmodel.SuppliersViewModel
 import com.moamen.pos.util.AppSettings
+import org.koin.androidx.compose.koinViewModel
 
 /** مضيف حوارات شاشة الموردين بالترتيب الأصلي نفسه: الحذف وملف المورد والتعديل والسداد والإضافة. */
 @Composable
@@ -19,6 +22,8 @@ fun SuppliersDialogsHost(
     uiState: SuppliersScreenState,
     appSettings: AppSettings,
 ) {
+    val partiesViewModel: PartiesViewModel = koinViewModel()
+    val suppliersViewModel: SuppliersViewModel = koinViewModel()
     val context = LocalContext.current
 
     uiState.supplierToDelete?.let { supplier ->
@@ -31,7 +36,7 @@ fun SuppliersDialogsHost(
             confirmButton = {
                 Button(
                     onClick = {
-                        viewModel.deleteSupplier(supplier.id) { deleted, message ->
+                        partiesViewModel.deleteSupplier(supplier.id) { deleted, message ->
                             Toast.makeText(context, message, Toast.LENGTH_LONG).show()
                             if (deleted) uiState.supplierToDelete = null
                         }
@@ -68,7 +73,7 @@ fun SuppliersDialogsHost(
             supplier = supplierForPayment,
             currencySymbol = appSettings.currencySymbol,
             onConfirmPay = { amount, notes ->
-                viewModel.paySupplierBalance(supplierForPayment.id, amount, notes) { success, msg ->
+                suppliersViewModel.paySupplierBalance(supplierForPayment.id, amount, notes) { success, msg ->
                     Toast.makeText(context, msg, Toast.LENGTH_LONG).show()
                 }
                 uiState.supplierToPayDebt = null

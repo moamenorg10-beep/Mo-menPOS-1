@@ -54,7 +54,7 @@ import com.moamen.pos.ui.icons.Close
 import com.moamen.pos.ui.theme.PosDanger
 import com.moamen.pos.ui.theme.PosPrimary
 import com.moamen.pos.ui.theme.PosSuccess
-import com.moamen.pos.ui.viewmodel.PosViewModel
+import com.moamen.pos.ui.viewmodel.SuppliersViewModel
 import com.moamen.pos.util.AppDateFormatter
 import com.moamen.pos.util.Money
 import com.moamen.pos.util.asLtr
@@ -65,7 +65,7 @@ import java.util.Date
 @Composable
 fun PurchaseInvoiceDetailsDialog(
     invoice: PurchaseInvoice,
-    viewModel: PosViewModel,
+    viewModel: SuppliersViewModel,
     currencySymbol: String,
     onDismiss: () -> Unit,
 ) {

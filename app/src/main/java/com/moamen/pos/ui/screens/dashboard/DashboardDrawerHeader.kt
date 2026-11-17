@@ -42,7 +42,7 @@ import com.moamen.pos.ui.icons.Person
 import com.moamen.pos.ui.icons.Storefront
 import com.moamen.pos.ui.theme.CarbonYellow30
 import com.moamen.pos.ui.theme.PosPrimary
-import com.moamen.pos.ui.viewmodel.PosViewModel
+import com.moamen.pos.ui.viewmodel.SettingsViewModel
 import com.moamen.pos.util.AppSettings
 import com.moamen.pos.util.ImageStorage
 import kotlinx.coroutines.CoroutineScope
@@ -50,7 +50,7 @@ import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
 fun LazyListScope.DashboardDrawerHeaderItem(
-    viewModel: PosViewModel,
+    settingsViewModel: SettingsViewModel,
     appSettings: AppSettings,
     currentUser: User?,
     drawerState: DrawerState,
@@ -136,7 +136,7 @@ fun LazyListScope.DashboardDrawerHeaderItem(
                         ),
                     modifier =
                         Modifier
-                            .clickable { viewModel.toggleDarkMode() }
+                            .clickable { settingsViewModel.toggleDarkMode() }
                             .testTag("drawer_theme_toggle_btn"),
                 ) {
                     Row(

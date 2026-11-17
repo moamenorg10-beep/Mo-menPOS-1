@@ -26,8 +26,10 @@ import com.moamen.pos.sync.SyncAlertType
 import com.moamen.pos.sync.SyncMode
 import com.moamen.pos.sync.SyncSwitchPolicy
 import com.moamen.pos.sync.ToggleResult
+import com.moamen.pos.ui.components.activitySyncBackupViewModel
 import com.moamen.pos.ui.theme.PosDanger
 import com.moamen.pos.ui.viewmodel.PosViewModel
+import com.moamen.pos.ui.viewmodel.SyncBackupViewModel
 import com.moamen.pos.util.AppDateFormatter
 import java.util.Date
 import java.util.Locale
@@ -73,7 +75,8 @@ fun SyncStatusBanner(
     viewModel: PosViewModel,
     modifier: Modifier = Modifier,
 ) {
-    val state by viewModel.sync.state.collectAsStateWithLifecycle()
+    val syncBackupViewModel: SyncBackupViewModel = activitySyncBackupViewModel()
+    val state by syncBackupViewModel.sync.state.collectAsStateWithLifecycle()
     val severity = SyncSwitchPolicy.pauseSeverity(state.mode, state.pausedSinceMs, System.currentTimeMillis())
 
     val lines = mutableListOf<Pair<String, Color>>()
@@ -113,13 +116,14 @@ fun SyncStatusBanner(
  * تضع العملية نفسها (في الـViewModel) طلبها هنا، والتأكيد الثاني يعيد تنفيذها بقبول فقد تلك العمليات.
  */
 @Composable
-fun SyncDestructiveDialog(viewModel: PosViewModel) {
-    val pending by viewModel.sync.pendingDestructive.collectAsStateWithLifecycle()
+fun SyncDestructiveDialog() {
+    val syncBackupViewModel: SyncBackupViewModel = activitySyncBackupViewModel()
+    val pending by syncBackupViewModel.sync.pendingDestructive.collectAsStateWithLifecycle()
     val current = pending ?: return
     var step by remember(current) { mutableStateOf(1) }
 
     AlertDialog(
-        onDismissRequest = { viewModel.sync.dismissPendingDestructive() },
+        onDismissRequest = { syncBackupViewModel.sync.dismissPendingDestructive() },
         title = { Text(if (step == 1) "عمليات لم تُرفع بعد" else "تأكيد أخير", fontWeight = FontWeight.Bold, fontSize = 16.sp) },
         text = {
             Text(
@@ -135,7 +139,7 @@ fun SyncDestructiveDialog(viewModel: PosViewModel) {
         confirmButton = {
             Button(
                 onClick = {
-                    if (step == 1) step = 2 else viewModel.sync.confirmPendingDestructive()
+                    if (step == 1) step = 2 else syncBackupViewModel.sync.confirmPendingDestructive()
                 },
                 colors = ButtonDefaults.buttonColors(containerColor = PosDanger),
             ) {
@@ -143,7 +147,7 @@ fun SyncDestructiveDialog(viewModel: PosViewModel) {
             }
         },
         dismissButton = {
-            OutlinedButton(onClick = { viewModel.sync.dismissPendingDestructive() }) { Text("إلغاء") }
+            OutlinedButton(onClick = { syncBackupViewModel.sync.dismissPendingDestructive() }) { Text("إلغاء") }
         },
     )
 }

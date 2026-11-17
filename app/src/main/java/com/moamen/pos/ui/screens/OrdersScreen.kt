@@ -65,6 +65,7 @@ import com.moamen.pos.ui.theme.PosDanger
 import com.moamen.pos.ui.theme.PosPrimary
 import com.moamen.pos.ui.theme.PosSuccess
 import com.moamen.pos.ui.viewmodel.PosViewModel
+import com.moamen.pos.ui.viewmodel.ReturnsViewModel
 import com.moamen.pos.ui.viewmodel.SessionViewModel
 import com.moamen.pos.ui.viewmodel.ShiftsViewModel
 import com.moamen.pos.util.AppDateFormatter
@@ -84,6 +85,7 @@ fun OrdersScreen(
     val context = LocalContext.current
     val sessionViewModel: SessionViewModel = koinViewModel()
     val shiftsViewModel: ShiftsViewModel = koinViewModel()
+    val returnsViewModel: ReturnsViewModel = koinViewModel()
     val appSettings by viewModel.appSettings.collectAsStateWithLifecycle()
     val activeShift by shiftsViewModel.activeShift.collectAsStateWithLifecycle()
     val allShifts by shiftsViewModel.shifts.collectAsStateWithLifecycle()
@@ -497,7 +499,7 @@ fun OrdersScreen(
                             currencySymbol = appSettings.currencySymbol,
                             isAdmin = isAdmin,
                             onReprint = {
-                                viewModel.reprintOrderWithKitchen(order) { receiptText, kitchenText ->
+                                returnsViewModel.reprintOrderWithKitchen(order) { receiptText, kitchenText ->
                                     orderToReprint = order
                                     kitchenToView = kitchenText
                                     receiptToView = receiptText
@@ -603,7 +605,7 @@ fun OrdersScreen(
                     onClick = {
                         val toCancel = targetOrder
                         orderToCancel = null
-                        viewModel.cancelOrder(toCancel.id, cancelReason) { success, msg ->
+                        returnsViewModel.cancelOrder(toCancel.id, cancelReason) { success, msg ->
                             Toast.makeText(context, msg, Toast.LENGTH_LONG).show()
                         }
                     },

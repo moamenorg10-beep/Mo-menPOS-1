@@ -1,6 +1,5 @@
 package com.moamen.pos
 
-import android.app.Application
 import android.content.Context
 import androidx.test.core.app.ApplicationProvider
 import com.moamen.pos.data.AppDatabase
@@ -8,6 +7,9 @@ import com.moamen.pos.data.model.DiscountType
 import com.moamen.pos.data.model.Shift
 import com.moamen.pos.data.model.User
 import com.moamen.pos.ui.viewmodel.PosViewModel
+import com.moamen.pos.ui.viewmodel.SessionViewModel
+import com.moamen.pos.ui.viewmodel.SettingsViewModel
+import com.moamen.pos.ui.viewmodel.ShiftsViewModel
 import com.moamen.pos.util.AppSettings
 import com.moamen.pos.util.AppSettingsManager
 import com.moamen.pos.util.PasswordHasher
@@ -40,6 +42,9 @@ class SettingsTogglesFixesTest {
     private lateinit var context: Context
     private var vmDb: AppDatabase? = null
     private var viewModel: PosViewModel? = null
+    private var sessionViewModel: SessionViewModel? = null
+    private var settingsViewModel: SettingsViewModel? = null
+    private var shiftsViewModel: ShiftsViewModel? = null
     private val testDispatcher = StandardTestDispatcher()
 
     private fun clearAppDatabaseSingleton() {
@@ -65,7 +70,11 @@ class SettingsTogglesFixesTest {
     }
 
     private fun startViewModel() {
-        viewModel = PosViewModel(context as Application)
+        val viewModels = TestViewModels(context)
+        viewModel = viewModels.pos()
+        sessionViewModel = viewModels.sessionVm()
+        settingsViewModel = viewModels.settingsVm()
+        shiftsViewModel = viewModels.shifts()
         vmDb = AppDatabase.getDatabaseSync(context)
     }
 
@@ -113,7 +122,7 @@ class SettingsTogglesFixesTest {
                 ),
             )
         }
-        viewModel!!.login("cashier_x", "Pass1234") {}
+        sessionViewModel!!.login("cashier_x", "Pass1234") {}
         assertTrue("تسجيل الدخول لم يكتمل: الاختبار غير صالح", waitUntil { viewModel!!.currentUser.value != null })
     }
 
@@ -159,7 +168,7 @@ class SettingsTogglesFixesTest {
         loginCashier()
         val before = viewModel!!.appSettings.value.storeName
 
-        val accepted = viewModel!!.updateAppSettings(viewModel!!.appSettings.value.copy(storeName = "HACKED"))
+        val accepted = settingsViewModel!!.updateAppSettings(viewModel!!.appSettings.value.copy(storeName = "HACKED"))
 
         assertFalse(accepted)
         assertEquals(before, viewModel!!.appSettings.value.storeName)
@@ -181,7 +190,7 @@ class SettingsTogglesFixesTest {
         loginCashier()
         assertFalse(viewModel!!.appSettings.value.isDarkMode)
 
-        viewModel!!.toggleDarkMode()
+        settingsViewModel!!.toggleDarkMode()
 
         assertTrue(viewModel!!.appSettings.value.isDarkMode)
     }
@@ -196,7 +205,7 @@ class SettingsTogglesFixesTest {
         var shift: Shift? = null
         var message: String? = null
 
-        viewModel!!.startShift(0L, "كاشير", "") { s, e ->
+        shiftsViewModel!!.startShift(0L, "كاشير", "") { s, e ->
             shift = s
             message = e
         }
@@ -213,7 +222,7 @@ class SettingsTogglesFixesTest {
         loginCashier()
         var shift: Shift? = null
 
-        viewModel!!.startShift(0L, "كاشير", "") { s, _ -> shift = s }
+        shiftsViewModel!!.startShift(0L, "كاشير", "") { s, _ -> shift = s }
 
         assertTrue("الوردية لم تُفتح بعهدة صفر رغم أن الإعداد معطّل", waitUntil { shift != null })
     }

@@ -38,6 +38,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -81,7 +82,7 @@ fun ReceiptDialog(
     receiptImage: (suspend () -> android.graphics.Bitmap?)? = null,
 ) {
     val context = LocalContext.current
-    var showKitchen by remember { mutableStateOf(false) }
+    var showKitchen by rememberSaveable { mutableStateOf(false) }
     var logoEnabled by remember { mutableStateOf(PrinterConfigManager.getSettings(context).showLogo) }
     val shownText = if (showKitchen && kitchenText != null) kitchenText else receiptText
     val receiptBitmap by produceState<android.graphics.Bitmap?>(null, receiptText, logoEnabled) {

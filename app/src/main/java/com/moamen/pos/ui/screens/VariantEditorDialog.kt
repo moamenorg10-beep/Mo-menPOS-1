@@ -32,6 +32,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -47,13 +48,13 @@ import com.moamen.pos.data.model.VariantStockMode
 import com.moamen.pos.ui.components.SearchableDropdown
 import com.moamen.pos.ui.icons.Delete
 import com.moamen.pos.ui.theme.PosDanger
-import com.moamen.pos.ui.viewmodel.PosViewModel
+import com.moamen.pos.ui.viewmodel.ProductsViewModel
 import com.moamen.pos.util.Money
 import com.moamen.pos.util.Qty
 
 @Composable
 internal fun VariantEditorDialog(
-    viewModel: PosViewModel,
+    viewModel: ProductsViewModel,
     product: Product,
     existing: ProductVariantView?,
     stockItems: List<StockItem>,
@@ -73,14 +74,14 @@ internal fun VariantEditorDialog(
 
     val lines = remember { mutableStateListOf<VariantRecipeLineUi>() }
     var pickItemId by remember { mutableStateOf<Long?>(null) }
-    var pickQty by remember { mutableStateOf("") }
+    var pickQty by rememberSaveable { mutableStateOf("") }
 
     var linkToStock by remember { mutableStateOf(old?.linkedStockItemId != null) }
     var linkedItemId by remember { mutableStateOf(old?.linkedStockItemId) }
     var linkedQtyText by remember {
         mutableStateOf(old?.let { Qty.toDouble(it.linkedStockItemQty).toString() } ?: "1.0")
     }
-    var saving by remember { mutableStateOf(false) }
+    var saving by rememberSaveable { mutableStateOf(false) }
 
     LaunchedEffect(old?.id) {
         if (old != null && old.stockMode == VariantStockMode.OWN_RECIPE) {

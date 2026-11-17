@@ -41,7 +41,9 @@ import com.moamen.pos.ui.icons.Print
 import com.moamen.pos.ui.icons.Save
 import com.moamen.pos.ui.theme.PosPrimary
 import com.moamen.pos.ui.viewmodel.PosViewModel
+import com.moamen.pos.ui.viewmodel.SettingsViewModel
 import com.moamen.pos.util.PrinterSettings
+import org.koin.androidx.compose.koinViewModel
 
 // تبويب 3: فاتورة (بون) المطبخ، إعداداتها ومعاينتها.
 @OptIn(ExperimentalMaterial3Api::class)
@@ -52,6 +54,7 @@ fun PrinterKitchenTab(
     activeSettings: PrinterSettings,
     kitchenPreviewText: String,
 ) {
+    val settingsViewModel: SettingsViewModel = koinViewModel()
     val context = LocalContext.current
     val paperWidth by uiState.paperWidth
     var kitchenAutoPrint by uiState.kitchenAutoPrint
@@ -114,7 +117,7 @@ fun PrinterKitchenTab(
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth()) {
                 Button(
                     onClick = {
-                        viewModel.updatePrinterSettings(activeSettings)
+                        settingsViewModel.updatePrinterSettings(activeSettings)
                         Toast.makeText(context, "تم حفظ إعدادات فاتورة المطبخ", Toast.LENGTH_SHORT).show()
                     },
                     modifier = Modifier.weight(1f),
@@ -127,7 +130,7 @@ fun PrinterKitchenTab(
                 }
                 OutlinedButton(
                     onClick = {
-                        viewModel.testKitchenPrint(activeSettings) { _, msg ->
+                        settingsViewModel.testKitchenPrint(activeSettings) { _, msg ->
                             Toast.makeText(context, msg, Toast.LENGTH_LONG).show()
                         }
                     },

@@ -46,8 +46,10 @@ import com.moamen.pos.ui.icons.LocationOn
 import com.moamen.pos.ui.icons.PersonSearch
 import com.moamen.pos.ui.icons.QrCode
 import com.moamen.pos.ui.theme.PosPrimary
+import com.moamen.pos.ui.viewmodel.PartiesViewModel
 import com.moamen.pos.ui.viewmodel.PosViewModel
 import com.moamen.pos.util.AppSettings
+import org.koin.androidx.compose.koinViewModel
 
 /** عنوان قسم العميل وزر اختيار عميل مسجل. */
 @OptIn(ExperimentalMaterial3Api::class)
@@ -269,9 +271,10 @@ internal fun customerPhoneOptions(
     customer: Customer,
     viewModel: PosViewModel,
 ): List<Pair<String, Boolean>> {
+    val partiesViewModel: PartiesViewModel = koinViewModel()
     val extra =
         androidx.compose.runtime
-            .remember(customer.id) { viewModel.observeExtraPhones(customer.id) }
+            .remember(customer.id) { partiesViewModel.observeExtraPhones(customer.id) }
             .collectAsStateWithLifecycle(initialValue = emptyList())
             .value
     return buildList {
@@ -286,9 +289,10 @@ private fun customerAddressOptions(
     customer: Customer,
     viewModel: PosViewModel,
 ): List<Pair<String, Boolean>> {
+    val partiesViewModel: PartiesViewModel = koinViewModel()
     val extra =
         androidx.compose.runtime
-            .remember(customer.id) { viewModel.observeExtraAddresses(customer.id) }
+            .remember(customer.id) { partiesViewModel.observeExtraAddresses(customer.id) }
             .collectAsStateWithLifecycle(initialValue = emptyList())
             .value
     return buildList {

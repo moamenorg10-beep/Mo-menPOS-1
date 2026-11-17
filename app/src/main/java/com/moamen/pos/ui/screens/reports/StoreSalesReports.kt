@@ -1,17 +1,9 @@
 package com.moamen.pos.ui.screens.reports
 
-import com.moamen.pos.data.CancelledOrderRow
-import com.moamen.pos.data.CreditOrderRow
-import com.moamen.pos.data.CustomerTaxRow
-import com.moamen.pos.data.DiscountOrderRow
-import com.moamen.pos.data.SalesBucketRow
 import com.moamen.pos.data.StoreMovementRaw
-import com.moamen.pos.data.TaxItemRow
 import com.moamen.pos.data.repository.ReportRepository
 import com.moamen.pos.util.AppDateFormatter
 import com.moamen.pos.util.Money
-import com.moamen.pos.util.Qty
-import java.math.BigInteger
 import java.util.Date
 import java.util.GregorianCalendar
 import java.util.Locale
@@ -30,10 +22,10 @@ import java.util.TimeZone
 class ReportFormats(
     val zone: TimeZone = TimeZone.getDefault(),
 ) {
-    private val dayFormat = AppDateFormatter("yyyy/MM/dd", Locale.US, zone)
-    private val shortDayFormat = AppDateFormatter("MM/dd", Locale.US, zone)
-    private val monthFormat = AppDateFormatter("yyyy/MM", Locale.US, zone)
-    private val dateTimeFormat = AppDateFormatter("yyyy/MM/dd HH:mm", Locale.US, zone)
+    internal val dayFormat = AppDateFormatter("yyyy/MM/dd", Locale.US, zone)
+    internal val shortDayFormat = AppDateFormatter("MM/dd", Locale.US, zone)
+    internal val monthFormat = AppDateFormatter("yyyy/MM", Locale.US, zone)
+    internal val dateTimeFormat = AppDateFormatter("yyyy/MM/dd HH:mm", Locale.US, zone)
 
     fun day(millis: Long): String = dayFormat.format(Date(millis))
 
@@ -101,14 +93,14 @@ object SalesStoreReports {
     /** أقصى عدد أيام يُرسم يوميًا؛ ما فوقه يُجمَّع في أشهر. */
     const val MAX_CHART_DAYS = 31
 
-    private const val COLOR_SALES = 0xFF2E7D32L
-    private const val COLOR_PURCHASES = 0xFFEF6C00L
-    private const val COLOR_EXPENSES = 0xFFC62828L
-    private const val COLOR_NET = 0xFF1565C0L
+    internal const val COLOR_SALES = 0xFF2E7D32L
+    internal const val COLOR_PURCHASES = 0xFFEF6C00L
+    internal const val COLOR_EXPENSES = 0xFFC62828L
+    internal const val COLOR_NET = 0xFF1565C0L
 
-    private const val WALK_IN_CUSTOMER = "عميل نقدي عام"
-    private const val TOTAL_LABEL = "الإجمالي"
-    private const val NONE_LABEL = "—"
+    internal const val WALK_IN_CUSTOMER = "عميل نقدي عام"
+    internal const val TOTAL_LABEL = "الإجمالي"
+    internal const val NONE_LABEL = "—"
 
     fun isBuilt(def: ReportDef): Boolean = def.id in BUILT_IDS
 
@@ -265,379 +257,13 @@ object SalesStoreReports {
         )
     }
 
-    private val MOVEMENT_NOTES =
+    internal val MOVEMENT_NOTES =
         listOf(
             "المبيعات بعد استبعاد الفواتير الملغاة، والمشتريات صافية بعد مرتجعات المشتريات.",
             "صافي الحركة = المبيعات − المرتجعات − المشتريات − المصروفات.",
         )
 
-    // ------------------------------------------------------------------
-    // المبيعات
-    // ------------------------------------------------------------------
+    internal fun totalWithCount(count: Int): String = "$TOTAL_LABEL ($count)"
 
-    fun salesReport(
-        def: ReportDef,
-        buckets: List<SalesBucketRow>,
-        formats: ReportFormats,
-    ): ReportTable {
-        class Acc {
-            var count = 0
-            var gross = 0L
-            var cash = 0L
-            var card = 0L
-            var qr = 0L
-            var credit = 0L
-        }
-        val byDay = java.util.TreeMap<Long, Acc>()
-        buckets.forEach { b ->
-            val a = byDay.getOrPut(formats.startOfDay(b.bucketStart)) { Acc() }
-            a.count += b.count
-            a.gross += b.gross
-            a.cash += b.cash
-            a.card += b.card
-            a.qr += b.qr
-            a.credit += b.credit
-        }
-        val columns =
-            listOf(
-                ReportColumn("التاريخ", 1.5f),
-                ReportColumn("الفواتير", 0.8f, ReportColumnAlign.CENTER),
-                ReportColumn("الإجمالي", 1.2f, ReportColumnAlign.END),
-                ReportColumn("نقدي", 1f, ReportColumnAlign.END),
-                ReportColumn("بطاقة", 1f, ReportColumnAlign.END),
-                ReportColumn("QR", 1f, ReportColumnAlign.END),
-                ReportColumn("آجل", 1f, ReportColumnAlign.END),
-            )
-        val rows =
-            byDay.map { (dayStart, a) ->
-                ReportTableRow(
-                    listOf(
-                        formats.day(dayStart),
-                        a.count.toString(),
-                        Money.format(a.gross),
-                        Money.format(a.cash),
-                        Money.format(a.card),
-                        Money.format(a.qr),
-                        Money.format(a.credit),
-                    ),
-                )
-            }
-        if (rows.isEmpty()) return ReportTable(title = def.titleAr, columns = columns)
-
-        val count = buckets.sumOf { it.count }
-        val gross = buckets.sumOf { it.gross }
-        val tax = buckets.sumOf { it.tax }
-        val delivery = buckets.sumOf { it.delivery }
-        return ReportTable(
-            title = def.titleAr,
-            columns = columns,
-            rows = rows,
-            totals =
-                ReportTableRow(
-                    listOf(
-                        TOTAL_LABEL,
-                        count.toString(),
-                        Money.format(gross),
-                        Money.format(buckets.sumOf { it.cash }),
-                        Money.format(buckets.sumOf { it.card }),
-                        Money.format(buckets.sumOf { it.qr }),
-                        Money.format(buckets.sumOf { it.credit }),
-                    ),
-                    isEmphasized = true,
-                ),
-            summary =
-                listOf(
-                    ReportSummaryLine("عدد الفواتير", count.toString()),
-                    ReportSummaryLine("إجمالي المبيعات (شامل الضريبة)", Money.format(gross)),
-                    ReportSummaryLine("ضريبة القيمة المضافة", Money.format(tax)),
-                    ReportSummaryLine("رسوم التوصيل", Money.format(delivery)),
-                    ReportSummaryLine("صافي المبيعات (بدون الضريبة)", Money.format(gross - tax)),
-                    ReportSummaryLine("متوسط الفاتورة", Money.format(if (count > 0) gross / count else 0L)),
-                ),
-            notes = listOf("الفواتير الملغاة مستبعدة. المرتجعات لا تُخصم هنا (انظر تقرير الفواتير المرتجعة)."),
-        )
-    }
-
-    fun salesDiscounts(
-        def: ReportDef,
-        orders: List<DiscountOrderRow>,
-        formats: ReportFormats,
-    ): ReportTable {
-        val columns =
-            listOf(
-                ReportColumn("الفاتورة", 1.1f),
-                ReportColumn("التاريخ", 1.4f),
-                ReportColumn("العميل", 1.3f),
-                ReportColumn("خصم الفاتورة", 1f, ReportColumnAlign.END),
-                ReportColumn("خصم البنود", 1f, ReportColumnAlign.END),
-                ReportColumn("الإجمالي", 1f, ReportColumnAlign.END),
-            )
-        if (orders.isEmpty()) return ReportTable(title = def.titleAr, columns = columns)
-        val rows =
-            orders.map { o ->
-                ReportTableRow(
-                    listOf(
-                        o.orderNumber,
-                        formats.dateTime(o.createdAt),
-                        customerLabel(o.customerName),
-                        Money.format(o.orderDiscount),
-                        Money.format(o.itemDiscount),
-                        Money.format(o.orderDiscount + o.itemDiscount),
-                    ),
-                )
-            }
-        val orderTotal = orders.sumOf { it.orderDiscount }
-        val itemTotal = orders.sumOf { it.itemDiscount }
-        return ReportTable(
-            title = def.titleAr,
-            columns = columns,
-            rows = rows,
-            totals =
-                ReportTableRow(
-                    listOf(
-                        totalWithCount(orders.size),
-                        "",
-                        "",
-                        Money.format(orderTotal),
-                        Money.format(itemTotal),
-                        Money.format(orderTotal + itemTotal),
-                    ),
-                    isEmphasized = true,
-                ),
-            notes = listOf("الفواتير الملغاة مستبعدة. الرقم بين قوسين في صف الإجماليات هو عدد الفواتير."),
-        )
-    }
-
-    fun salesCreditInvoices(
-        def: ReportDef,
-        orders: List<CreditOrderRow>,
-        formats: ReportFormats,
-    ): ReportTable {
-        val columns =
-            listOf(
-                ReportColumn("الفاتورة", 1.1f),
-                ReportColumn("التاريخ", 1.5f),
-                ReportColumn("العميل", 1.4f),
-                ReportColumn("إجمالي الفاتورة", 1.1f, ReportColumnAlign.END),
-                ReportColumn("الآجل", 1f, ReportColumnAlign.END),
-            )
-        if (orders.isEmpty()) return ReportTable(title = def.titleAr, columns = columns)
-        val rows =
-            orders.map { o ->
-                ReportTableRow(
-                    listOf(
-                        o.orderNumber,
-                        formats.dateTime(o.createdAt),
-                        customerLabel(o.customerName),
-                        Money.format(o.totalAmount),
-                        Money.format(o.creditAmount),
-                    ),
-                )
-            }
-        return ReportTable(
-            title = def.titleAr,
-            columns = columns,
-            rows = rows,
-            totals =
-                ReportTableRow(
-                    listOf(
-                        totalWithCount(orders.size),
-                        "",
-                        "",
-                        Money.format(orders.sumOf { it.totalAmount }),
-                        Money.format(orders.sumOf { it.creditAmount }),
-                    ),
-                    isEmphasized = true,
-                ),
-            notes = listOf("الآجل = الجزء غير المدفوع وقت البيع، ولا يُخصم منه ما سُدِّد لاحقًا (انظر كشف حساب العميل)."),
-        )
-    }
-
-    fun salesCancelled(
-        def: ReportDef,
-        orders: List<CancelledOrderRow>,
-        formats: ReportFormats,
-    ): ReportTable {
-        val columns =
-            listOf(
-                ReportColumn("الفاتورة", 1.1f),
-                ReportColumn("التاريخ", 1.4f),
-                ReportColumn("العميل", 1.2f),
-                ReportColumn("القيمة", 1f, ReportColumnAlign.END),
-                ReportColumn("السبب", 1.6f),
-                ReportColumn("بواسطة", 1f),
-            )
-        if (orders.isEmpty()) return ReportTable(title = def.titleAr, columns = columns)
-        val rows =
-            orders.map { o ->
-                val reason = o.cancelReason?.trim()?.takeIf { it.isNotEmpty() } ?: NONE_LABEL
-                val reasonCell = if (o.cancelledAt != null) reason + "\n(" + formats.dateTime(o.cancelledAt) + ")" else reason
-                ReportTableRow(
-                    listOf(
-                        o.orderNumber,
-                        formats.dateTime(o.createdAt),
-                        customerLabel(o.customerName),
-                        Money.format(o.totalAmount),
-                        reasonCell,
-                        o.cancelledByName?.takeIf { it.isNotBlank() } ?: NONE_LABEL,
-                    ),
-                )
-            }
-        return ReportTable(
-            title = def.titleAr,
-            columns = columns,
-            rows = rows,
-            totals =
-                ReportTableRow(
-                    listOf(totalWithCount(orders.size), "", "", Money.format(orders.sumOf { it.totalAmount }), "", ""),
-                    isEmphasized = true,
-                ),
-            notes = listOf("التاريخ = تاريخ إنشاء الفاتورة، وعليه يُحسب إجمالي الملغاة في ملخص الأرباح. وقت الإلغاء بين قوسين تحت السبب."),
-        )
-    }
-
-    // ------------------------------------------------------------------
-    // الضرائب
-    // ------------------------------------------------------------------
-
-    /**
-     * يوزّع ضريبة كل فاتورة على بنودها بنسبة قيمة البند بعد خصمه (الكمية × السعر − خصم البند)، ثم يجمع بحسب الصنف.
-     * القسمة بالتقريب للأسفل وآخر بند يأخذ الباقي، فمجموع حصص الفاتورة = ضريبتها بالقرش بلا فرق تقريب.
-     * فاتورة قيم بنودها صفر تُوزَّع ضريبتها بالتساوي.
-     */
-    fun allocateItemTax(rows: List<TaxItemRow>): List<ItemTaxShare> {
-        class Acc(
-            val name: String,
-        ) {
-            var qty = 0L
-            var net = 0L
-            var tax = 0L
-        }
-        val byProduct = LinkedHashMap<Long, Acc>()
-        rows.groupBy { it.orderId }.values.forEach { group ->
-            val tax = group.first().orderTax
-            val nets = group.map { (Money.multiplyPriceByQty(it.unitPrice, it.quantity) - it.discountAmount).coerceAtLeast(0L) }
-            val sumNet = nets.sum()
-            var allocated = 0L
-            group.forEachIndexed { index, row ->
-                val share =
-                    when {
-                        index == group.lastIndex -> {
-                            tax - allocated
-                        }
-
-                        sumNet > 0L -> {
-                            BigInteger
-                                .valueOf(tax)
-                                .multiply(BigInteger.valueOf(nets[index]))
-                                .divide(BigInteger.valueOf(sumNet))
-                                .toLong()
-                        }
-
-                        else -> {
-                            tax / group.size
-                        }
-                    }
-                allocated += share
-                val acc = byProduct.getOrPut(row.productId) { Acc(row.productName) }
-                acc.qty += row.quantity
-                acc.net += nets[index]
-                acc.tax += share
-            }
-        }
-        return byProduct
-            .map { (id, a) -> ItemTaxShare(id, a.name, a.qty, a.net, a.tax) }
-            .sortedWith(compareByDescending<ItemTaxShare> { it.tax }.thenBy { it.productName })
-    }
-
-    fun taxByItem(
-        def: ReportDef,
-        rows: List<TaxItemRow>,
-        salesTax: Long,
-    ): ReportTable {
-        val columns =
-            listOf(
-                ReportColumn("الصنف", 2f),
-                ReportColumn("الكمية", 1f, ReportColumnAlign.CENTER),
-                ReportColumn("المبيعات", 1.2f, ReportColumnAlign.END),
-                ReportColumn("الضريبة", 1.2f, ReportColumnAlign.END),
-            )
-        val notes =
-            mutableListOf(
-                "الضريبة موزّعة على بنود كل فاتورة بنسبة قيمة البند بعد خصمه؛ خصم الفاتورة ورسوم التوصيل خارج أساس التوزيع.",
-            )
-        def.limitationAr?.let { notes.add("قيد البيانات: $it") }
-
-        val shares = allocateItemTax(rows)
-        val unallocated = salesTax - shares.sumOf { it.tax }
-        if (shares.isEmpty() && unallocated <= 0L) return ReportTable(title = def.titleAr, columns = columns)
-
-        val tableRows =
-            shares
-                .map { s ->
-                    ReportTableRow(listOf(s.productName, Qty.format(s.quantity), Money.format(s.net), Money.format(s.tax)))
-                }.toMutableList()
-        if (unallocated > 0L) {
-            tableRows.add(ReportTableRow(listOf("ضريبة غير مرتبطة ببنود", "", "", Money.format(unallocated))))
-        }
-        return ReportTable(
-            title = def.titleAr,
-            columns = columns,
-            rows = tableRows,
-            totals =
-                ReportTableRow(
-                    listOf(
-                        TOTAL_LABEL,
-                        "",
-                        Money.format(shares.sumOf { it.net }),
-                        Money.format(shares.sumOf { it.tax } + maxOf(unallocated, 0L)),
-                    ),
-                    isEmphasized = true,
-                ),
-            notes = notes,
-        )
-    }
-
-    fun taxByCustomer(
-        def: ReportDef,
-        rows: List<CustomerTaxRow>,
-    ): ReportTable {
-        val columns =
-            listOf(
-                ReportColumn("العميل", 2f),
-                ReportColumn("الفواتير", 0.9f, ReportColumnAlign.CENTER),
-                ReportColumn("المبيعات", 1.2f, ReportColumnAlign.END),
-                ReportColumn("الضريبة", 1.2f, ReportColumnAlign.END),
-            )
-        if (rows.isEmpty()) return ReportTable(title = def.titleAr, columns = columns)
-        return ReportTable(
-            title = def.titleAr,
-            columns = columns,
-            rows =
-                rows.map { r ->
-                    ReportTableRow(
-                        listOf(customerLabel(r.customerName), r.ordersCount.toString(), Money.format(r.total), Money.format(r.tax)),
-                    )
-                },
-            totals =
-                ReportTableRow(
-                    listOf(
-                        TOTAL_LABEL,
-                        rows.sumOf { it.ordersCount }.toString(),
-                        Money.format(rows.sumOf { it.total }),
-                        Money.format(rows.sumOf { it.tax }),
-                    ),
-                    isEmphasized = true,
-                ),
-            notes =
-                listOf(
-                    "العملاء الذين لهم ضريبة في الفترة فقط، من فواتير المبيعات غير الملغاة. المرتجعات غير مخصومة " +
-                        "(تظهر في «تقرير بالإقرار الضريبي مع المرتجع»).",
-                ),
-        )
-    }
-
-    private fun totalWithCount(count: Int): String = "$TOTAL_LABEL ($count)"
-
-    private fun customerLabel(name: String): String = name.trim().ifEmpty { WALK_IN_CUSTOMER }
+    internal fun customerLabel(name: String): String = name.trim().ifEmpty { WALK_IN_CUSTOMER }
 }

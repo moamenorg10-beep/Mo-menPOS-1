@@ -34,6 +34,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.moamen.pos.data.model.StockItem
 import com.moamen.pos.data.model.UnitConversion
+import com.moamen.pos.domain.stock.UnitConversionCalculator
 import com.moamen.pos.ui.components.SearchableDropdown
 import com.moamen.pos.ui.icons.Add
 import com.moamen.pos.ui.icons.QrCodeScanner
@@ -41,7 +42,6 @@ import com.moamen.pos.ui.theme.PosPrimary
 import com.moamen.pos.util.AppSettings
 import com.moamen.pos.util.Money
 import com.moamen.pos.util.Qty
-import com.moamen.pos.util.UnitConversionCalculator
 import com.moamen.pos.util.formatQty
 
 @OptIn(ExperimentalMaterial3Api::class)

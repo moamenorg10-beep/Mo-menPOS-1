@@ -20,6 +20,7 @@ import com.moamen.pos.sync.SyncScheduling
 import com.moamen.pos.sync.SyncTrigger
 import com.moamen.pos.sync.ToggleResult
 import com.moamen.pos.sync.WorkerVerdict
+import com.moamen.pos.sync.runWorkerCycles
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob

@@ -30,6 +30,7 @@ import com.moamen.pos.data.CategoryNames
 import com.moamen.pos.data.StockCategories
 import com.moamen.pos.ui.icons.Add
 import com.moamen.pos.ui.theme.PosPrimary
+import com.moamen.pos.ui.viewmodel.DataTransferViewModel
 import com.moamen.pos.ui.viewmodel.InventoryViewModel
 import com.moamen.pos.ui.viewmodel.PosViewModel
 import com.moamen.pos.util.BackupHelper
@@ -41,6 +42,7 @@ fun InventoryScreen(
     viewModel: PosViewModel,
     onBack: () -> Unit,
 ) {
+    val dataTransferViewModel: DataTransferViewModel = koinViewModel()
     val context = LocalContext.current
     val inventoryViewModel: InventoryViewModel = koinViewModel()
     val ingredients by inventoryViewModel.stockItems.collectAsStateWithLifecycle()
@@ -70,7 +72,7 @@ fun InventoryScreen(
             if (uri != null) {
                 val content = BackupHelper.readTextFromUri(context, uri)
                 if (!content.isNullOrBlank()) {
-                    viewModel.importInventoryExcel(content) { success, msg ->
+                    dataTransferViewModel.importInventoryExcel(content) { success, msg ->
                         Toast.makeText(context, msg, Toast.LENGTH_LONG).show()
                     }
                 }
@@ -111,6 +113,7 @@ fun InventoryScreen(
         topBar = {
             InventoryTopBar(
                 viewModel = viewModel,
+                inventoryViewModel = inventoryViewModel,
                 uiState = uiState,
                 onBack = onBack,
                 createCsvLauncher = createCsvLauncher,
@@ -155,7 +158,7 @@ fun InventoryScreen(
             InventoryIngredientList(
                 filteredIngredients = filteredIngredients,
                 appSettings = appSettings,
-                viewModel = viewModel,
+                viewModel = inventoryViewModel,
                 uiState = uiState,
             )
         }
@@ -164,7 +167,7 @@ fun InventoryScreen(
     uiState.unitsDialogIngredient?.let { ing ->
         UnitConversionsDialog(
             ingredient = ing,
-            viewModel = viewModel,
+            viewModel = inventoryViewModel,
             currencySymbol = appSettings.currencySymbol,
             onDismiss = { uiState.unitsDialogIngredient = null },
         )
@@ -175,7 +178,7 @@ fun InventoryScreen(
         InventoryCategoryDialog(
             ing = ing,
             uiState = uiState,
-            viewModel = viewModel,
+            viewModel = inventoryViewModel,
             existingCategories = categories,
         )
     }
@@ -185,7 +188,7 @@ fun InventoryScreen(
         InventoryThresholdDialog(
             ing = ing,
             uiState = uiState,
-            viewModel = viewModel,
+            viewModel = inventoryViewModel,
         )
     }
 
@@ -194,7 +197,7 @@ fun InventoryScreen(
         InventoryDeleteDialog(
             ing = ing,
             uiState = uiState,
-            viewModel = viewModel,
+            viewModel = inventoryViewModel,
         )
     }
 
@@ -203,7 +206,7 @@ fun InventoryScreen(
         InventoryRestockDialog(
             ing = ing,
             uiState = uiState,
-            viewModel = viewModel,
+            viewModel = inventoryViewModel,
             appSettings = appSettings,
         )
     }
@@ -213,7 +216,7 @@ fun InventoryScreen(
         InventoryWasteDialog(
             ing = ing,
             uiState = uiState,
-            viewModel = viewModel,
+            viewModel = inventoryViewModel,
         )
     }
 
@@ -230,7 +233,7 @@ fun InventoryScreen(
         InventoryReconcileDialog(
             ing = ing,
             uiState = uiState,
-            viewModel = viewModel,
+            viewModel = inventoryViewModel,
         )
     }
 
@@ -246,7 +249,7 @@ fun InventoryScreen(
     if (uiState.showAddDialog) {
         InventoryAddDialog(
             uiState = uiState,
-            viewModel = viewModel,
+            viewModel = inventoryViewModel,
             appSettings = appSettings,
             existingCategories = categories,
         )

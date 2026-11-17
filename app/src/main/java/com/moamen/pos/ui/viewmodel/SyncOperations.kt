@@ -26,6 +26,7 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import java.util.concurrent.atomic.AtomicBoolean
 
 /**
  * حارس العمليات المدمّرة (استعادة نسخة، إعادة تهيئة) كما تراه [BackupOperations]. واجهة عامة صغيرة كي لا تعتمد
@@ -74,6 +75,11 @@ class PendingDestructive(
     fun confirm() = retry()
 }
 
+/** سحب فوري بعد إغلاق وردية إن كانت المزامنة مفعّلة؛ يستخدمه [ShiftsViewModel]. */
+internal suspend fun SyncManager.pullAfterShiftClosed() {
+    if (currentMode() == SyncMode.ENABLED) runCycle(SyncTrigger.SHIFT_CLOSED)
+}
+
 /**
  * طبقة الـViewModel للمزامنة (المرحلة 8): تفرض الصلاحية (مدير + صلاحية الإعدادات) وتفوّض إلى [SyncManager]،
  * وتشغّل «الإرسال بعد كل تغيير» و«السحب الدوري والتطبيق مفتوح».
@@ -105,8 +111,11 @@ class SyncOperations internal constructor(
 
     // ---------------------------------------------------------------- التشغيل التلقائي
 
-    /** يُستدعى مرة عند إنشاء الـViewModel. */
+    private val started = AtomicBoolean(false)
+
+    /** يُستدعى مرة من النشاط الرئيسي؛ أي استدعاء تالٍ لا يفعل شيئاً (لا حلقات مكررة). */
     fun start() {
+        if (!started.compareAndSet(false, true)) return
         scope.launch(AppDispatchers.io) {
             if (manager.currentMode() == SyncMode.ENABLED) manager.startPeriodic()
         }
@@ -140,13 +149,6 @@ class SyncOperations internal constructor(
             scope.launch {
                 if (manager.currentMode() == SyncMode.ENABLED) manager.runCycle(SyncTrigger.APP_OPEN)
             }
-        }
-    }
-
-    /** بعد إغلاق وردية: سحب فوري، فالمدير ينتظر رؤية الإغلاق على الأجهزة الأخرى. الدفع يتم بالتقاط التغيير. */
-    fun onShiftClosed() {
-        scope.launch {
-            if (manager.currentMode() == SyncMode.ENABLED) manager.runCycle(SyncTrigger.SHIFT_CLOSED)
         }
     }
 

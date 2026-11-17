@@ -33,7 +33,7 @@ import com.moamen.pos.ui.icons.AssignmentReturn
 import com.moamen.pos.ui.theme.Rose400
 import com.moamen.pos.ui.theme.Rose600
 import com.moamen.pos.ui.theme.Slate900
-import com.moamen.pos.ui.viewmodel.PosViewModel
+import com.moamen.pos.ui.viewmodel.ReturnsViewModel
 import com.moamen.pos.util.Money
 import com.moamen.pos.util.formatQty
 
@@ -42,7 +42,7 @@ fun LazyListScope.ReturnSubmitItem(
     orderItems: List<OrderItem>,
     returnedQuantities: MutableMap<Long, Long>,
     currency: String,
-    viewModel: PosViewModel,
+    viewModel: ReturnsViewModel,
     onConfirmRequest: () -> Unit,
 ) {
     // Step 4: Submit & Summary

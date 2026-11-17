@@ -18,7 +18,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.moamen.pos.data.model.Ingredient
 import com.moamen.pos.ui.components.LazyKeys
-import com.moamen.pos.ui.viewmodel.PosViewModel
+import com.moamen.pos.ui.viewmodel.InventoryViewModel
 import com.moamen.pos.util.AppSettings
 import com.moamen.pos.util.Qty
 
@@ -27,7 +27,7 @@ import com.moamen.pos.util.Qty
 fun InventoryIngredientList(
     filteredIngredients: List<Ingredient>,
     appSettings: AppSettings,
-    viewModel: PosViewModel,
+    viewModel: InventoryViewModel,
     uiState: InventoryScreenState,
 ) {
     // قائمة المواد الخام

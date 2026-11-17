@@ -32,8 +32,8 @@ import com.moamen.pos.ui.screens.sync.formatSyncTime
 import com.moamen.pos.ui.screens.sync.syncModeLabel
 import com.moamen.pos.ui.screens.sync.syncToggleMessage
 import com.moamen.pos.ui.theme.Sky600
-import com.moamen.pos.ui.viewmodel.PosViewModel
 import com.moamen.pos.ui.viewmodel.SessionViewModel
+import com.moamen.pos.ui.viewmodel.SyncBackupViewModel
 
 /**
  * قسم «المزامنة بين الأجهزة» في الإعدادات العامة (المرحلة 8، «تفعيل المزامنة وتعطيلها»):
@@ -43,7 +43,7 @@ import com.moamen.pos.ui.viewmodel.SessionViewModel
 fun LazyListScope.AppSettingsSyncSection(
     uiState: AppSettingsScreenState,
     context: Context,
-    viewModel: PosViewModel,
+    syncBackupViewModel: SyncBackupViewModel,
     sessionViewModel: SessionViewModel,
     onOpenSyncSettings: () -> Unit,
 ) {
@@ -58,9 +58,9 @@ fun LazyListScope.AppSettingsSyncSection(
             )
         }
         item {
-            val state by viewModel.sync.state.collectAsStateWithLifecycle()
+            val state by syncBackupViewModel.sync.state.collectAsStateWithLifecycle()
             val user by sessionViewModel.currentUser.collectAsStateWithLifecycle()
-            val canChange = remember(user) { viewModel.sync.canChangeSwitch() }
+            val canChange = remember(user) { syncBackupViewModel.sync.canChangeSwitch() }
 
             SettingsCard {
                 Column(
@@ -87,7 +87,7 @@ fun LazyListScope.AppSettingsSyncSection(
                             checked = state.mode == SyncMode.ENABLED,
                             enabled = canChange && !state.running,
                             onCheckedChange = { wanted ->
-                                viewModel.sync.setEnabled(wanted) { result ->
+                                syncBackupViewModel.sync.setEnabled(wanted) { result ->
                                     syncToggleMessage(result)?.let {
                                         Toast.makeText(context, it, Toast.LENGTH_LONG).show()
                                     }
@@ -129,7 +129,7 @@ fun LazyListScope.AppSettingsSyncSection(
                             Button(
                                 enabled = !state.running,
                                 onClick = {
-                                    viewModel.sync.syncNow { outcome ->
+                                    syncBackupViewModel.sync.syncNow { outcome ->
                                         // كانت الرسالة «انتهت دورة المزامنة» تظهر حتى لو تُخطيت الدورة بلا أي مزامنة فعلية.
                                         val message =
                                             when (outcome) {

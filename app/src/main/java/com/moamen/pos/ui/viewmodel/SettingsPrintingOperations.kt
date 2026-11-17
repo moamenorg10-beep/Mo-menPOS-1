@@ -12,16 +12,12 @@ import com.moamen.pos.data.repository.LookupRepository
 import com.moamen.pos.data.repository.PosRepository
 import com.moamen.pos.util.AppDispatchers
 import com.moamen.pos.util.AppSettings
-import com.moamen.pos.util.AppSettingsManager
-import com.moamen.pos.util.AutoBackupManager
 import com.moamen.pos.util.PrinterConfigManager
 import com.moamen.pos.util.PrinterSettings
 import com.moamen.pos.util.ReceiptBitmapRenderer
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.sync.Mutex
-import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 
 /**
@@ -43,11 +39,11 @@ internal class SettingsPrintingOperations(
     private val scope: CoroutineScope,
     private val repository: PosRepository,
     private val lookups: LookupRepository,
-    private val permissions: PermissionGate,
     private val context: Context,
     settingsState: SettingsState,
     checkoutState: CheckoutState,
     private val currentUser: () -> User?,
+    private val store: AppSettingsStore,
 ) {
     private val _appSettings = settingsState.appSettings
     private val _printerSettings = settingsState.printerSettings
@@ -57,67 +53,22 @@ internal class SettingsPrintingOperations(
     private val _lastCheckoutItems = checkoutState.lastCheckoutItems
     private val _printErrorNotification = checkoutState.printErrorNotification
 
-    /**
-     * يحفظ إعدادات التطبيق من شاشة الإعدادات. للمدير فقط.
-     * @return true إذا قُبل التعديل وحُفظ، false إذا رُفض لعدم الصلاحية (كي لا تعرض الواجهة نجاحاً كاذباً).
-     */
-    fun updateAppSettings(settings: AppSettings): Boolean {
-        if (!permissions.has(Permission.SETTINGS) || !permissions.isAdmin()) {
-            return false
-        }
-        persistAppSettings(settings)
-        return true
-    }
+    /** تحديث إعدادات التطبيق وحفظها: المنطق في [AppSettingsStore]. */
+    fun updateAppSettings(settings: AppSettings): Boolean = store.updateAppSettings(settings)
 
-    /** تحديث الذاكرة ثم الحفظ على القرص بدون فحص صلاحية: للتغييرات التي يطلقها النظام أو تفضيلات العرض العامة. */
-    private val settingsSaveMutex = Mutex()
+    fun toggleDarkMode() = store.toggleDarkMode()
 
-    private fun persistAppSettings(settings: AppSettings) {
-        _appSettings.value = settings
-        scope.launch(AppDispatchers.io) {
-            // كل حفظ كان يعمل في كوروتين مستقل بلا ترتيب، فقد تصل كتابة قديمة بعد أحدث منها (خصوصاً مع الكتابة
-            // الحرف بحرف في حقول الضريبة والاسم) فتُفقد آخر قيمة على القرص. نسلسل الكتابة ونحفظ آخر قيمة في الذاكرة.
-            settingsSaveMutex.withLock {
-                AppSettingsManager.saveSettings(context, _appSettings.value)
-                AutoBackupManager.schedule(context)
-            }
-        }
-    }
+    fun resetAppSettings() = store.resetAppSettings()
 
-    /** الوضع الداكن تفضيل عرض: يعمل لأي مستخدم مسجّل (كان يُتجاهل بصمت لغير المدير). */
-    fun toggleDarkMode() {
-        if (currentUser() == null) return
-        val current = _appSettings.value
-        persistAppSettings(current.copy(isDarkMode = !current.isDarkMode))
-    }
-
-    fun resetAppSettings() {
-        if (!permissions.has(Permission.SETTINGS) || !permissions.isAdmin()) {
-            return
-        }
-        val defaults = AppSettingsManager.resetToDefaults(context)
-        _appSettings.value = defaults
-    }
+    private val receiptContext = ReceiptContext(settingsState, repository, currentUser)
 
     /** إعدادات الطابعة + حالة تفعيل الضريبة/الخصم الحالية من إعدادات التطبيق (لإخفاء ما هو معطّل في الفاتورة). */
-    fun receiptSettings(): PrinterSettings =
-        _printerSettings.value.copy(
-            appTaxEnabled = _appSettings.value.enableVatTax,
-            appDiscountEnabled = _appSettings.value.enableManualDiscount,
-        )
+    fun receiptSettings(): PrinterSettings = receiptContext.receiptSettings()
 
-    fun updatePrinterSettings(settings: PrinterSettings) {
-        _printerSettings.value = settings
-        scope.launch(AppDispatchers.io) {
-            PrinterConfigManager.saveSettings(context, settings)
-        }
-    }
+    fun updatePrinterSettings(settings: PrinterSettings) = store.updatePrinterSettings(settings)
 
     /** اسم المستخدم (الكاشير) الذي أنشأ الطلب؛ وإن لم يوجد يُستخدم المستخدم الحالي. */
-    suspend fun cashierNameFor(order: Order): String {
-        val u = order.userId?.let { repository.getUserById(it) } ?: currentUser()
-        return if (u == null) "" else u.displayName.ifBlank { u.username }
-    }
+    suspend fun cashierNameFor(order: Order): String = receiptContext.cashierNameFor(order)
 
     fun testPrint(
         settings: PrinterSettings,
@@ -345,17 +296,7 @@ internal class SettingsPrintingOperations(
         }
     }
 
-    /**
-     * يضبط اسم الكاشير الحالي عند تسجيل الدخول أو التبديل أو بدء وردية. تغيير يطلقه النظام فلا يخضع لشرط المدير
-     * (كان يُرفض بصمت فيبقى اسم المدير السابق ظاهراً للكاشير).
-     */
-    fun setCurrentCashierName(name: String) {
-        if (name.isBlank() || name == _appSettings.value.currentCashierName) return
-        persistAppSettings(_appSettings.value.copy(currentCashierName = name))
-    }
+    fun setCurrentCashierName(name: String) = store.setCurrentCashierName(name)
 
-    fun updateCurrentCashierName(name: String) {
-        if (!permissions.has(Permission.SETTINGS) || !permissions.isAdmin()) return
-        setCurrentCashierName(name)
-    }
+    fun updateCurrentCashierName(name: String) = store.updateCurrentCashierName(name)
 }

@@ -21,7 +21,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalLayoutDirection
@@ -39,9 +39,9 @@ fun QuickAddSupplierDialog(
     onSave: (String, String, String) -> Unit,
     onDismiss: () -> Unit,
 ) {
-    var name by remember { mutableStateOf("") }
-    var category by remember { mutableStateOf("") }
-    var phone by remember { mutableStateOf("") }
+    var name by rememberSaveable { mutableStateOf("") }
+    var category by rememberSaveable { mutableStateOf("") }
+    var phone by rememberSaveable { mutableStateOf("") }
 
     Dialog(onDismissRequest = onDismiss) {
         CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
@@ -127,12 +127,12 @@ fun QuickAddStockItemDialog(
     onDismiss: () -> Unit,
     existingCategories: List<String> = emptyList(),
 ) {
-    var name by remember { mutableStateOf("") }
-    var unit by remember { mutableStateOf("كجم") }
-    var cost by remember { mutableStateOf("") }
-    var stock by remember { mutableStateOf("0") }
-    var alert by remember { mutableStateOf("5") }
-    var category by remember { mutableStateOf("") }
+    var name by rememberSaveable { mutableStateOf("") }
+    var unit by rememberSaveable { mutableStateOf("كجم") }
+    var cost by rememberSaveable { mutableStateOf("") }
+    var stock by rememberSaveable { mutableStateOf("0") }
+    var alert by rememberSaveable { mutableStateOf("5") }
+    var category by rememberSaveable { mutableStateOf("") }
 
     Dialog(onDismissRequest = onDismiss) {
         CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {

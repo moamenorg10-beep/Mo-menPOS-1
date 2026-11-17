@@ -58,6 +58,7 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.moamen.pos.data.model.Customer
 import com.moamen.pos.data.model.OrderType
+import com.moamen.pos.ui.components.activityPartiesViewModel
 import com.moamen.pos.ui.icons.Close
 import com.moamen.pos.ui.icons.Edit
 import com.moamen.pos.ui.icons.History
@@ -81,8 +82,9 @@ fun CallerIdOverlay(
     viewModel: PosViewModel,
     onOpenPosDelivery: () -> Unit = {},
 ) {
+    val partiesViewModel = activityPartiesViewModel()
     val context = LocalContext.current
-    val callState by viewModel.incomingCallState.collectAsStateWithLifecycle()
+    val callState by partiesViewModel.incomingCallState.collectAsStateWithLifecycle()
     val appSettings by viewModel.appSettings.collectAsStateWithLifecycle()
     val statusBarTop = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
     // إزاحة النافذة لأسفل الهيدر تماماً (ارتفاع شريط الحالة + ارتفاع الهيدر 64dp + مسافة 12dp)
@@ -205,7 +207,7 @@ fun CallerIdOverlay(
                                         .clickable {
                                             showRegisterDialog = false
                                             showEditDialog = false
-                                            viewModel.dismissIncomingCall()
+                                            partiesViewModel.dismissIncomingCall()
                                         }.testTag("close_caller_id_top_button"),
                             ) {
                                 Box(contentAlignment = Alignment.Center) {
@@ -294,7 +296,7 @@ fun CallerIdOverlay(
                                     } else {
                                         viewModel.setCustomerDetails(state.phoneNumber, "")
                                     }
-                                    viewModel.dismissIncomingCall()
+                                    partiesViewModel.dismissIncomingCall()
                                     onOpenPosDelivery()
                                 },
                                 colors = ButtonDefaults.buttonColors(containerColor = PosSuccess),
@@ -362,7 +364,7 @@ fun CallerIdOverlay(
         AlertDialog(
             onDismissRequest = {
                 showRegisterDialog = false
-                viewModel.dismissIncomingCall()
+                partiesViewModel.dismissIncomingCall()
             },
             icon = {
                 Surface(
@@ -397,7 +399,7 @@ fun CallerIdOverlay(
                     IconButton(
                         onClick = {
                             showRegisterDialog = false
-                            viewModel.dismissIncomingCall()
+                            partiesViewModel.dismissIncomingCall()
                         },
                         modifier = Modifier.size(28.dp),
                     ) {
@@ -486,14 +488,14 @@ fun CallerIdOverlay(
                 Button(
                     onClick = {
                         val nameToSave = newCustomerName.trim().ifBlank { "عميل ${newCustomerPhone.takeLast(4)}" }
-                        viewModel.saveCustomerFromCall(
+                        partiesViewModel.saveCustomerFromCall(
                             name = nameToSave,
                             phone = newCustomerPhone.trim(),
                             address = newCustomerAddress.trim(),
                             notes = newCustomerNotes.trim(),
                         ) { savedCustomer ->
                             showRegisterDialog = false
-                            viewModel.dismissIncomingCall()
+                            partiesViewModel.dismissIncomingCall()
                             viewModel.setOrderType(OrderType.DELIVERY)
                             viewModel.selectCustomer(savedCustomer)
                             Toast.makeText(context, "تم تسجيل العميل (${savedCustomer.name}) وربطه بالفاتورة بنجاح!", Toast.LENGTH_LONG).show()
@@ -511,7 +513,7 @@ fun CallerIdOverlay(
                 TextButton(
                     onClick = {
                         showRegisterDialog = false
-                        viewModel.dismissIncomingCall()
+                        partiesViewModel.dismissIncomingCall()
                     },
                     modifier = Modifier.height(44.dp),
                 ) {
@@ -595,7 +597,7 @@ fun CallerIdOverlay(
                 Button(
                     onClick = {
                         showEditDialog = false
-                        viewModel.saveCustomerFromCall(editName, editPhone, editAddress, editNotes) {
+                        partiesViewModel.saveCustomerFromCall(editName, editPhone, editAddress, editNotes) {
                             Toast.makeText(context, "تم تحديث بيانات العميل بنجاح!", Toast.LENGTH_SHORT).show()
                         }
                     },

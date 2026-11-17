@@ -30,6 +30,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -44,11 +45,13 @@ import com.moamen.pos.sync.GuardedResult
 import com.moamen.pos.sync.StoreCompatibility
 import com.moamen.pos.sync.StorePeek
 import com.moamen.pos.sync.SyncMode
+import com.moamen.pos.ui.components.activitySyncBackupViewModel
 import com.moamen.pos.ui.icons.ArrowBack
 import com.moamen.pos.ui.screens.appsettings.SettingsCard
 import com.moamen.pos.ui.theme.PosDanger
 import com.moamen.pos.ui.viewmodel.PosViewModel
 import com.moamen.pos.ui.viewmodel.SessionViewModel
+import com.moamen.pos.ui.viewmodel.SyncBackupViewModel
 import com.moamen.pos.util.AppDispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -64,24 +67,25 @@ fun SyncSettingsScreen(
     viewModel: PosViewModel,
     onBack: () -> Unit,
 ) {
+    val syncBackupViewModel: SyncBackupViewModel = activitySyncBackupViewModel()
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val sessionViewModel: SessionViewModel = koinViewModel()
-    val state by viewModel.sync.state.collectAsStateWithLifecycle()
+    val state by syncBackupViewModel.sync.state.collectAsStateWithLifecycle()
     val user by sessionViewModel.currentUser.collectAsStateWithLifecycle()
-    val remoteShifts by viewModel.sync.remoteOpenShifts.collectAsStateWithLifecycle(initialValue = emptyList())
-    val canChange = remember(user) { viewModel.sync.canChangeSwitch() }
+    val remoteShifts by syncBackupViewModel.sync.remoteOpenShifts.collectAsStateWithLifecycle(initialValue = emptyList())
+    val canChange = remember(user) { syncBackupViewModel.sync.canChangeSwitch() }
 
     var joinUi by remember { mutableStateOf<JoinUi?>(null) }
-    var busy by remember { mutableStateOf(false) }
-    var showLeaveConfirm by remember { mutableStateOf(false) }
+    var busy by rememberSaveable { mutableStateOf(false) }
+    var showLeaveConfirm by rememberSaveable { mutableStateOf(false) }
     var shiftToClose by remember { mutableStateOf<Shift?>(null) }
 
     fun toast(text: String) = Toast.makeText(context, text, Toast.LENGTH_LONG).show()
 
     fun startPeek() {
         joinUi = JoinUi.Checking
-        viewModel.sync.peekStore { result ->
+        syncBackupViewModel.sync.peekStore { result ->
             joinUi =
                 result.fold(
                     onSuccess = { peek ->
@@ -109,7 +113,7 @@ fun SyncSettingsScreen(
         folder: Uri,
         thenPeek: Boolean,
     ) {
-        val auth = viewModel.sync.authManager
+        val auth = syncBackupViewModel.sync.authManager
         if (auth == null) {
             toast("الربط غير متاح على هذا الجهاز")
             return
@@ -121,7 +125,7 @@ fun SyncSettingsScreen(
             busy = false
             when (result) {
                 is DriveTokenResult.Token -> {
-                    viewModel.sync.onAuthChanged()
+                    syncBackupViewModel.sync.onAuthChanged()
                     if (thenPeek) startPeek() else toast("تم ربط المجلد")
                 }
 
@@ -250,7 +254,7 @@ fun SyncSettingsScreen(
                             Button(
                                 enabled = !state.running,
                                 onClick = {
-                                    viewModel.sync.syncNow { toast("انتهت دورة المزامنة") }
+                                    syncBackupViewModel.sync.syncNow { toast("انتهت دورة المزامنة") }
                                 },
                             ) { Text(if (state.running) "جارية..." else "زامن الآن") }
                         }
@@ -386,7 +390,7 @@ fun SyncSettingsScreen(
                 confirmButton = {
                     Button(onClick = {
                         joinUi = JoinUi.Working
-                        viewModel.sync.joinOrCreate { result -> joinUi = joinResultUi(result) }
+                        syncBackupViewModel.sync.joinOrCreate { result -> joinUi = joinResultUi(result) }
                     }) { Text("نعم، هذا أول جهاز") }
                 },
                 dismissButton = { OutlinedButton(onClick = { joinUi = null }) { Text("إلغاء") } },
@@ -407,7 +411,7 @@ fun SyncSettingsScreen(
                 confirmButton = {
                     Button(onClick = {
                         joinUi = JoinUi.Working
-                        viewModel.sync.joinOrCreate { result -> joinUi = joinResultUi(result) }
+                        syncBackupViewModel.sync.joinOrCreate { result -> joinUi = joinResultUi(result) }
                     }) { Text("انضمام") }
                 },
                 dismissButton = { OutlinedButton(onClick = { joinUi = null }) { Text("إلغاء") } },
@@ -439,7 +443,7 @@ fun SyncSettingsScreen(
                     colors = ButtonDefaults.buttonColors(containerColor = PosDanger),
                     onClick = {
                         showLeaveConfirm = false
-                        viewModel.sync.leaveStore { result ->
+                        syncBackupViewModel.sync.leaveStore { result ->
                             when (result) {
                                 is GuardedResult.Done -> {
                                     toast("غادر هذا الجهاز المتجر")
@@ -476,7 +480,7 @@ fun SyncSettingsScreen(
                     colors = ButtonDefaults.buttonColors(containerColor = PosDanger),
                     onClick = {
                         shiftToClose = null
-                        viewModel.sync.closeRemoteShift(shift.id) { closed ->
+                        syncBackupViewModel.sync.closeRemoteShift(shift.id) { closed ->
                             toast(if (closed) "أُغلقت الوردية" else "تعذّر إغلاق الوردية")
                         }
                     },

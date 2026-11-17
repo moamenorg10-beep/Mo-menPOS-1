@@ -31,6 +31,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -59,7 +60,7 @@ fun CustomerDebtPaymentDialog(
     onConfirm: (Long, String) -> Unit,
 ) {
     var amountText by remember { mutableStateOf(Money.format(customer.creditBalance).replace(",", "")) }
-    var method by remember { mutableStateOf("نقدي") }
+    var method by rememberSaveable { mutableStateOf("نقدي") }
     val amount: Long? =
         remember(amountText) {
             if (amountText.isBlank() || Money.parseDouble(amountText) == null) {

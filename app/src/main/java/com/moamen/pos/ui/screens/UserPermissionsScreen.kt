@@ -39,6 +39,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -56,7 +57,8 @@ import com.moamen.pos.ui.icons.ArrowBack
 import com.moamen.pos.ui.icons.Security
 import com.moamen.pos.ui.theme.PosDanger
 import com.moamen.pos.ui.theme.PosPrimary
-import com.moamen.pos.ui.viewmodel.PosViewModel
+import com.moamen.pos.ui.viewmodel.SessionViewModel
+import org.koin.androidx.compose.koinViewModel
 
 internal const val ROLE_ADMIN = UserRole.ADMIN
 private const val CANCEL_TEXT = "إلغاء"
@@ -64,14 +66,12 @@ private const val ADMIN_CANNOT_DISABLE_MESSAGE = "لا يمكن تعطيل حس�
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
-fun UserPermissionsScreen(
-    viewModel: PosViewModel,
-    onBack: () -> Unit,
-) {
+fun UserPermissionsScreen(onBack: () -> Unit) {
     val context = LocalContext.current
+    val sessionViewModel: SessionViewModel = koinViewModel()
     val (allUsers, _, currentUser) = rememberSessionUsersState()
 
-    var showAddUserDialog by remember { mutableStateOf(false) }
+    var showAddUserDialog by rememberSaveable { mutableStateOf(false) }
     var userToEditPermissions by remember { mutableStateOf<User?>(null) }
     var userToChangePassword by remember { mutableStateOf<User?>(null) }
     var userToDelete by remember { mutableStateOf<User?>(null) }
@@ -169,7 +169,7 @@ fun UserPermissionsScreen(
                             if (user.username == "admin" && !active) {
                                 Toast.makeText(context, ADMIN_CANNOT_DISABLE_MESSAGE, Toast.LENGTH_SHORT).show()
                             } else {
-                                viewModel.updateUser(user.copy(isActive = active))
+                                sessionViewModel.updateUser(user.copy(isActive = active))
                             }
                         },
                         onDelete = {
@@ -195,7 +195,7 @@ fun UserPermissionsScreen(
             user = null,
             onDismiss = { showAddUserDialog = false },
             onSave = { newUser ->
-                viewModel.addUser(
+                sessionViewModel.addUser(
                     username = newUser.username,
                     displayName = newUser.displayName,
                     password = newUser.passwordHash,
@@ -227,7 +227,7 @@ fun UserPermissionsScreen(
             user = user,
             onDismiss = { userToEditPermissions = null },
             onSave = { updatedUser ->
-                viewModel.updateUser(updatedUser) { success, msg ->
+                sessionViewModel.updateUser(updatedUser) { success, msg ->
                     Toast.makeText(context, msg, Toast.LENGTH_SHORT).show()
                     userToEditPermissions = null
                 }
@@ -241,7 +241,7 @@ fun UserPermissionsScreen(
             user = user,
             onDismiss = { userToChangePassword = null },
             onSave = { newPass ->
-                viewModel.updateUser(user.copy(passwordHash = newPass)) { _, _ ->
+                sessionViewModel.updateUser(user.copy(passwordHash = newPass)) { _, _ ->
                     Toast.makeText(context, "تم تغيير كلمة المرور بنجاح للمستخدم ${user.displayName}!", Toast.LENGTH_SHORT).show()
                     userToChangePassword = null
                 }
@@ -258,7 +258,7 @@ fun UserPermissionsScreen(
             confirmButton = {
                 Button(
                     onClick = {
-                        viewModel.deleteUser(user.id) { _, msg ->
+                        sessionViewModel.deleteUser(user.id) { _, msg ->
                             Toast.makeText(context, msg, Toast.LENGTH_SHORT).show()
                             userToDelete = null
                         }

@@ -1,6 +1,5 @@
 package com.moamen.pos
 
-import android.app.Application
 import android.content.Context
 import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
@@ -12,6 +11,9 @@ import com.moamen.pos.data.model.ReturnTransaction
 import com.moamen.pos.data.model.Shift
 import com.moamen.pos.data.model.User
 import com.moamen.pos.ui.viewmodel.PosViewModel
+import com.moamen.pos.ui.viewmodel.ReturnsViewModel
+import com.moamen.pos.ui.viewmodel.SessionViewModel
+import com.moamen.pos.ui.viewmodel.ShiftsViewModel
 import com.moamen.pos.util.PasswordHasher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -36,6 +38,9 @@ import org.robolectric.annotation.Config
 class PermissionGuardBatch1Test {
     private lateinit var db: AppDatabase
     private lateinit var viewModel: PosViewModel
+    private lateinit var sessionViewModel: SessionViewModel
+    private lateinit var shiftsViewModel: ShiftsViewModel
+    private lateinit var returnsViewModel: ReturnsViewModel
     private val testDispatcher = StandardTestDispatcher()
 
     private fun clearAppDatabaseSingleton() {
@@ -54,7 +59,11 @@ class PermissionGuardBatch1Test {
                 .allowMainThreadQueries()
                 .build()
         Dispatchers.setMain(testDispatcher)
-        viewModel = PosViewModel(context as Application)
+        val viewModels = TestViewModels(context)
+        viewModel = viewModels.pos()
+        sessionViewModel = viewModels.sessionVm()
+        shiftsViewModel = viewModels.shifts()
+        returnsViewModel = viewModels.returns()
     }
 
     @After
@@ -86,7 +95,7 @@ class PermissionGuardBatch1Test {
                 isActive = true,
             )
         db.posDao().insertUser(user)
-        viewModel.login("test_user", "Pass1234") {}
+        sessionViewModel.login("test_user", "Pass1234") {}
         testDispatcher.scheduler.advanceUntilIdle()
     }
 
@@ -110,7 +119,7 @@ class PermissionGuardBatch1Test {
             setupRestrictedUser(canReturns = false)
             var success = true
             var message = ""
-            viewModel.cancelOrder(99L, "Reason") { s, m ->
+            returnsViewModel.cancelOrder(99L, "Reason") { s, m ->
                 success = s
                 message = m
             }
@@ -127,7 +136,7 @@ class PermissionGuardBatch1Test {
             val itemsToReturn: List<Pair<OrderItem, Long>> = emptyList()
             var success = true
             var message = ""
-            viewModel.processReturn(
+            returnsViewModel.processReturn(
                 order = dummyOrder,
                 itemsToReturn = itemsToReturn,
                 reason = "test",
@@ -150,7 +159,7 @@ class PermissionGuardBatch1Test {
             val dummyShift = Shift(id = 1, shiftNumber = "SH-1", cashierName = "Test", openingCash = 1000L, status = "OPEN")
             var shiftResult: Shift? = null
             var errorMsg: String? = null
-            viewModel.closeShift(dummyShift, 1000L, "notes") { s, _, err ->
+            shiftsViewModel.closeShift(dummyShift, 1000L, "notes") { s, _, err ->
                 shiftResult = s
                 errorMsg = err
             }
@@ -165,7 +174,7 @@ class PermissionGuardBatch1Test {
             setupRestrictedUser(canExpenses = false)
             var success = true
             var message = ""
-            viewModel.addExpense("نثرية", 5000L, "عام", "ملاحظة") { s, m ->
+            shiftsViewModel.addExpense("نثرية", 5000L, "عام", "ملاحظة") { s, m ->
                 success = s
                 message = m
             }
@@ -179,7 +188,7 @@ class PermissionGuardBatch1Test {
         runTest {
             setupRestrictedUser(canExpenses = false)
             var success = true
-            viewModel.deleteExpense(100L) { s -> success = s }
+            shiftsViewModel.deleteExpense(100L) { s -> success = s }
             advanceUntilIdle()
             assertFalse("deleteExpense should fail without EXPENSES permission", success)
         }
@@ -190,7 +199,7 @@ class PermissionGuardBatch1Test {
             setupRestrictedUser(canCashSafe = false)
             var success = true
             var message = ""
-            viewModel.addCashAdjustment("IN", 10000L, "توريد") { s, m ->
+            shiftsViewModel.addCashAdjustment("IN", 10000L, "توريد") { s, m ->
                 success = s
                 message = m
             }

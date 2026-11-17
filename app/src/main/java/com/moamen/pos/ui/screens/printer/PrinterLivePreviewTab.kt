@@ -44,7 +44,9 @@ import com.moamen.pos.ui.icons.Print
 import com.moamen.pos.ui.theme.PosPrimary
 import com.moamen.pos.ui.theme.PosSuccess
 import com.moamen.pos.ui.viewmodel.PosViewModel
+import com.moamen.pos.ui.viewmodel.SettingsViewModel
 import com.moamen.pos.util.PrinterSettings
+import org.koin.androidx.compose.koinViewModel
 
 // تبويب 2: معاينة حية لشكل الفاتورة (صورة الإيصال الحراري، أو النص إن تعذّرت الصورة).
 @OptIn(ExperimentalMaterial3Api::class)
@@ -56,6 +58,7 @@ fun PrinterLivePreviewTab(
     livePreviewText: String,
     livePreviewBitmap: android.graphics.Bitmap?,
 ) {
+    val settingsViewModel: SettingsViewModel = koinViewModel()
     val context = LocalContext.current
     val paperWidth by uiState.paperWidth
 
@@ -140,7 +143,7 @@ fun PrinterLivePreviewTab(
         ) {
             Button(
                 onClick = {
-                    viewModel.testPrint(activeSettings) { success, msg ->
+                    settingsViewModel.testPrint(activeSettings) { success, msg ->
                         Toast.makeText(context, msg, Toast.LENGTH_LONG).show()
                     }
                 },

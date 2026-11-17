@@ -29,6 +29,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -63,7 +64,7 @@ fun CloseShiftDialog(
     onConfirm: (Double, String) -> Unit,
 ) {
     var actualCashText by remember { mutableStateOf(Money.format(stats.currentExpectedCash)) }
-    var closingNotes by remember { mutableStateOf("") }
+    var closingNotes by rememberSaveable { mutableStateOf("") }
 
     val actualCash = Money.parseDouble(actualCashText)
     val isActualCashValid = actualCash?.let { it.isFinite() && it >= 0.0 } == true

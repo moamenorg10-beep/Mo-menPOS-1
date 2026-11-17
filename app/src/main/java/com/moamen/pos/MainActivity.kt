@@ -64,6 +64,7 @@ import com.moamen.pos.navigation.SyncSettingsRoute
 import com.moamen.pos.navigation.UserPermissionsRoute
 import com.moamen.pos.navigation.appRouteFromKey
 import com.moamen.pos.navigation.navigateTo
+import com.moamen.pos.ui.components.activityPartiesViewModel
 import com.moamen.pos.ui.screens.ActivationScreen
 import com.moamen.pos.ui.screens.BackupRestoreScreen
 import com.moamen.pos.ui.screens.CallerIdOverlay
@@ -92,6 +93,7 @@ import com.moamen.pos.ui.screens.sync.SyncStatusBanner
 import com.moamen.pos.ui.theme.MyApplicationTheme
 import com.moamen.pos.ui.viewmodel.PosViewModel
 import com.moamen.pos.ui.viewmodel.SessionViewModel
+import com.moamen.pos.ui.viewmodel.SyncBackupViewModel
 import com.moamen.pos.util.AppDispatchers
 import com.moamen.pos.util.AppLog
 import com.moamen.pos.util.AutoBackupManager
@@ -107,7 +109,7 @@ class MainActivity : ComponentActivity() {
     private var callReceiver: CallReceiver? = null
 
     // نفس نسخة الـViewModel التي يستعملها setContent (مخزن النشاط)، لربط دورة حياة النشاط بالسحب الدوري للمزامنة
-    private val syncViewModel: PosViewModel by viewModel()
+    private val syncViewModel: SyncBackupViewModel by viewModel()
 
     override fun onStart() {
         super.onStart()
@@ -117,8 +119,10 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+        syncViewModel.sync.start()
         setContent {
             val posViewModel: PosViewModel = koinViewModel()
+            val partiesViewModel = activityPartiesViewModel()
             val appSettings by posViewModel.appSettings.collectAsStateWithLifecycle()
             val receiptText by posViewModel.lastCheckoutReceipt.collectAsStateWithLifecycle()
             val lastOrder by posViewModel.lastCheckoutOrder.collectAsStateWithLifecycle()
@@ -176,7 +180,7 @@ class MainActivity : ComponentActivity() {
             DisposableEffect(Unit) {
                 CallReceiver.onIncomingCallListener = { incomingNumber ->
                     runOnUiThread {
-                        posViewModel.handleIncomingCall(incomingNumber)
+                        partiesViewModel.handleIncomingCall(incomingNumber)
                     }
                 }
 
@@ -339,7 +343,7 @@ fun MomenPosApp(viewModel: PosViewModel) {
                         onNavigate = { routeKey ->
                             val route = appRouteFromKey(routeKey)
                             if (route == LoginRoute) {
-                                viewModel.logout()
+                                sessionViewModel.logout()
                                 navController.navigate(LoginRoute) {
                                     popUpTo<DashboardRoute> { inclusive = true }
                                     launchSingleTop = true
@@ -475,10 +479,7 @@ fun MomenPosApp(viewModel: PosViewModel) {
                     )
                 }
                 composable<UserPermissionsRoute> {
-                    UserPermissionsScreen(
-                        viewModel = viewModel,
-                        onBack = { navController.popBackStack() },
-                    )
+                    UserPermissionsScreen(onBack = { navController.popBackStack() })
                 }
             }
 
@@ -491,7 +492,7 @@ fun MomenPosApp(viewModel: PosViewModel) {
                     },
                 )
                 // «استعادة على أي حال» بتأكيد مزدوج حين مُنعت استعادة أو إعادة تهيئة لوجود عمليات لم تُرفع
-                SyncDestructiveDialog(viewModel = viewModel)
+                SyncDestructiveDialog()
             }
         }
     }

@@ -1,6 +1,5 @@
 package com.moamen.pos
 
-import android.app.Application
 import android.content.Context
 import androidx.test.core.app.ApplicationProvider
 import com.moamen.pos.data.AppDatabase
@@ -9,7 +8,10 @@ import com.moamen.pos.data.model.Product
 import com.moamen.pos.data.model.ProductAddon
 import com.moamen.pos.data.model.StockItem
 import com.moamen.pos.data.model.User
+import com.moamen.pos.ui.viewmodel.InventoryViewModel
 import com.moamen.pos.ui.viewmodel.PosViewModel
+import com.moamen.pos.ui.viewmodel.ProductsViewModel
+import com.moamen.pos.ui.viewmodel.SessionViewModel
 import com.moamen.pos.util.PasswordHasher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -40,6 +42,9 @@ import org.robolectric.annotation.Config
 class PermissionGuardBatch3Test {
     private lateinit var vmDb: AppDatabase
     private lateinit var viewModel: PosViewModel
+    private lateinit var sessionViewModel: SessionViewModel
+    private lateinit var productsViewModel: ProductsViewModel
+    private lateinit var inventoryViewModel: InventoryViewModel
     private val testDispatcher = StandardTestDispatcher()
 
     private fun clearAppDatabaseSingleton() {
@@ -53,7 +58,11 @@ class PermissionGuardBatch3Test {
         clearAppDatabaseSingleton()
         val context = ApplicationProvider.getApplicationContext<Context>()
         Dispatchers.setMain(testDispatcher)
-        viewModel = PosViewModel(context as Application)
+        val viewModels = TestViewModels(context)
+        viewModel = viewModels.pos()
+        sessionViewModel = viewModels.sessionVm()
+        productsViewModel = viewModels.products()
+        inventoryViewModel = viewModels.inventory()
         vmDb = AppDatabase.getDatabaseSync(context)
     }
 
@@ -103,7 +112,7 @@ class PermissionGuardBatch3Test {
                 ),
             )
         }
-        viewModel.login("test_user", "Pass1234") {}
+        sessionViewModel.login("test_user", "Pass1234") {}
         assertTrue(
             "تسجيل الدخول لم يكتمل: الاختبار غير صالح",
             waitUntil { viewModel.currentUser.value != null },
@@ -128,7 +137,7 @@ class PermissionGuardBatch3Test {
         val id = seedStockItem("A")
         val item = db { vmDb.posDao().getStockItemById(id)!! }
 
-        viewModel.updateStockItem(item.copy(name = "B"))
+        inventoryViewModel.updateStockItem(item.copy(name = "B"))
 
         assertTrue(
             "التعديل لم يُطبَّق رغم وجود الصلاحية: الاختبار غير صالح",
@@ -142,7 +151,7 @@ class PermissionGuardBatch3Test {
         val id = seedStockItem("A")
         val item = db { vmDb.posDao().getStockItemById(id)!! }
 
-        viewModel.updateStockItem(item.copy(name = "B"))
+        inventoryViewModel.updateStockItem(item.copy(name = "B"))
         pumpFor(600)
 
         assertEquals("A", stockItemName(id))
@@ -154,7 +163,7 @@ class PermissionGuardBatch3Test {
         val id = seedStockItem("A")
         var result: Boolean? = null
 
-        viewModel.restockStockItem(id, 5000L, 0L) { result = it }
+        inventoryViewModel.restockStockItem(id, 5000L, 0L) { result = it }
         pumpFor(600)
 
         assertEquals(false, result)
@@ -167,7 +176,7 @@ class PermissionGuardBatch3Test {
         val id = seedStockItem("A")
         var result: Boolean? = null
 
-        viewModel.forceDeleteIngredient(id) { result = it }
+        inventoryViewModel.forceDeleteIngredient(id) { result = it }
         pumpFor(600)
 
         assertEquals(false, result)
@@ -188,7 +197,7 @@ class PermissionGuardBatch3Test {
             }
         val stockItemId = db { vmDb.posDao().getProductById(productId)!!.stockItemId!! }
 
-        viewModel.updateProductStock(productId, 5000L)
+        inventoryViewModel.updateProductStock(productId, 5000L)
         pumpFor(600)
 
         assertEquals(0L, stockItemQuantity(stockItemId))
@@ -200,7 +209,7 @@ class PermissionGuardBatch3Test {
         val before = db { vmDb.posDao().getAllCategoriesSync() }.size
         var result: Boolean? = null
 
-        viewModel.addCategoryWithFlags("فئة جديدة", false, false) { result = it }
+        productsViewModel.addCategoryWithFlags("فئة جديدة", false, false) { result = it }
         pumpFor(600)
 
         assertEquals(false, result)
@@ -213,7 +222,7 @@ class PermissionGuardBatch3Test {
         db { vmDb.posDao().insertCategory(Category(name = "قديم")) }
         var result: Int? = null
 
-        viewModel.renameCategory("قديم", "جديد") { result = it }
+        productsViewModel.renameCategory("قديم", "جديد") { result = it }
         pumpFor(600)
 
         assertEquals(0, result)
@@ -228,7 +237,7 @@ class PermissionGuardBatch3Test {
         val id = db { vmDb.posDao().insertProductAddon(ProductAddon(name = "A", price = 100L)) }
         val addon = db { vmDb.posDao().getProductAddonById(id)!! }
 
-        viewModel.updateProductAddon(addon.copy(name = "B"))
+        productsViewModel.updateProductAddon(addon.copy(name = "B"))
         pumpFor(600)
 
         assertEquals("A", db { vmDb.posDao().getProductAddonById(id)!!.name })
@@ -240,7 +249,7 @@ class PermissionGuardBatch3Test {
         val id = db { vmDb.posDao().insertProductAddon(ProductAddon(name = "A", price = 100L)) }
         val addon = db { vmDb.posDao().getProductAddonById(id)!! }
 
-        viewModel.toggleProductAddonAvailability(addon)
+        productsViewModel.toggleProductAddonAvailability(addon)
         pumpFor(600)
 
         assertTrue(db { vmDb.posDao().getProductAddonById(id)!!.isAvailable })

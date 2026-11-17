@@ -1,12 +1,12 @@
 package com.moamen.pos
 
+import com.moamen.pos.domain.pricing.sanitizeStoredVatRate
 import com.moamen.pos.ui.screens.appsettings.AppSettingsKeywords
 import com.moamen.pos.ui.screens.appsettings.matchesSettingsSearch
 import com.moamen.pos.ui.screens.appsettings.parseVatPercentInput
 import com.moamen.pos.ui.screens.appsettings.sanitizeDecimalInput
 import com.moamen.pos.ui.screens.appsettings.sanitizeDigitsInput
 import com.moamen.pos.util.AppSettings
-import com.moamen.pos.util.sanitizeStoredVatRate
 import com.moamen.pos.util.withFeatureDefaults
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse

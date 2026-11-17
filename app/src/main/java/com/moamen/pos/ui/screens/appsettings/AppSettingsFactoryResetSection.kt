@@ -22,7 +22,7 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -34,13 +34,13 @@ import com.moamen.pos.ui.icons.Delete
 import com.moamen.pos.ui.icons.RestartAlt
 import com.moamen.pos.ui.icons.Warning
 import com.moamen.pos.ui.theme.PosDanger
-import com.moamen.pos.ui.viewmodel.PosViewModel
+import com.moamen.pos.ui.viewmodel.SyncBackupViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
 fun LazyListScope.AppSettingsFactoryResetSection(
     uiState: AppSettingsScreenState,
     context: Context,
-    viewModel: PosViewModel,
+    syncBackupViewModel: SyncBackupViewModel,
     onBack: () -> Unit,
 ) {
     var searchQuery by uiState.searchQuery
@@ -58,7 +58,7 @@ fun LazyListScope.AppSettingsFactoryResetSection(
         }
 
         item {
-            var showConfirmResetDialog by remember { mutableStateOf(false) }
+            var showConfirmResetDialog by rememberSaveable { mutableStateOf(false) }
 
             SettingsCard {
                 Column(
@@ -110,7 +110,7 @@ fun LazyListScope.AppSettingsFactoryResetSection(
                         Button(
                             onClick = {
                                 showConfirmResetDialog = false
-                                viewModel.factoryResetApp { success ->
+                                syncBackupViewModel.factoryResetApp { success ->
                                     if (success) {
                                         Toast.makeText(context, "تمت تهيئة المصنع وإعادة تعيين التطبيق بالكامل بنجاح!", Toast.LENGTH_LONG).show()
                                         onBack()

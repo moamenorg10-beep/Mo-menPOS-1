@@ -1,12 +1,14 @@
 package com.moamen.pos
 
-import android.app.Application
 import android.content.Context
 import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
 import com.moamen.pos.data.AppDatabase
 import com.moamen.pos.data.model.*
 import com.moamen.pos.ui.viewmodel.PosViewModel
+import com.moamen.pos.ui.viewmodel.SessionViewModel
+import com.moamen.pos.ui.viewmodel.SettingsViewModel
+import com.moamen.pos.ui.viewmodel.SyncBackupViewModel
 import com.moamen.pos.util.AppSettings
 import com.moamen.pos.util.AppSettingsManager
 import com.moamen.pos.util.BackupCrypto
@@ -45,6 +47,9 @@ class ProductionReadyPosTest {
             .build()
     }
     private lateinit var viewModel: PosViewModel
+    private lateinit var sessionViewModel: SessionViewModel
+    private lateinit var settingsViewModel: SettingsViewModel
+    private lateinit var syncBackupViewModel: SyncBackupViewModel
     private val testDispatcher = StandardTestDispatcher()
 
     private fun clearAppDatabaseSingleton() {
@@ -76,7 +81,11 @@ class ProductionReadyPosTest {
             .apply()
 
         Dispatchers.setMain(testDispatcher)
-        viewModel = PosViewModel(context as Application)
+        val viewModels = TestViewModels(context)
+        viewModel = viewModels.pos()
+        sessionViewModel = viewModels.sessionVm()
+        settingsViewModel = viewModels.settingsVm()
+        syncBackupViewModel = viewModels.syncBackup()
     }
 
     private fun q(v: Double): Long = Qty.fromDouble(v)
@@ -146,7 +155,7 @@ class ProductionReadyPosTest {
             var addUserMessage = ""
             var resetResult = false
 
-            viewModel.addUser(
+            sessionViewModel.addUser(
                 username = "tempuser",
                 displayName = "Temp User",
                 password = "password123",
@@ -157,7 +166,7 @@ class ProductionReadyPosTest {
                 },
             )
 
-            viewModel.factoryResetApp { resetResult = it }
+            syncBackupViewModel.factoryResetApp { resetResult = it }
             advanceUntilIdle()
 
             assertFalse("Unauthenticated user should not create a user", addUserResult)
@@ -189,9 +198,9 @@ class ProductionReadyPosTest {
                     isActive = true,
                 )
 
-            viewModel.login("admin", "Password123") { }
+            sessionViewModel.login("admin", "Password123") { }
             advanceUntilIdle()
-            viewModel.addUser(
+            sessionViewModel.addUser(
                 username = "cashier",
                 displayName = "Cashier",
                 password = "Password123",
@@ -201,22 +210,22 @@ class ProductionReadyPosTest {
             )
             advanceUntilIdle()
 
-            viewModel.logout()
-            viewModel.login("cashier", "Password123") { }
+            sessionViewModel.logout()
+            sessionViewModel.login("cashier", "Password123") { }
             advanceUntilIdle()
 
             val originalStoreName = viewModel.appSettings.value.storeName
-            viewModel.updateAppSettings(viewModel.appSettings.value.copy(storeName = "HACKED STORE"))
+            settingsViewModel.updateAppSettings(viewModel.appSettings.value.copy(storeName = "HACKED STORE"))
             assertEquals(originalStoreName, viewModel.appSettings.value.storeName)
 
             var exportedBackup: String? = null
-            viewModel.exportFullBackup { exportedBackup = it }
+            syncBackupViewModel.exportFullBackup { exportedBackup = it }
             advanceUntilIdle()
             assertTrue(exportedBackup.isNullOrEmpty())
 
             var encryptedResult = false
             var encryptedMessage = ""
-            viewModel.exportEncryptedBackup("Password123") { value, message ->
+            syncBackupViewModel.exportEncryptedBackup("Password123") { value, message ->
                 encryptedResult = value != null
                 encryptedMessage = message
             }
@@ -226,7 +235,7 @@ class ProductionReadyPosTest {
 
             var restoreResult = false
             var restoreMessage = ""
-            viewModel.restoreEncryptedBackup("bad-data", "Password123") { ok, msg ->
+            syncBackupViewModel.restoreEncryptedBackup("bad-data", "Password123") { ok, msg ->
                 restoreResult = ok
                 restoreMessage = msg
             }
@@ -289,7 +298,7 @@ class ProductionReadyPosTest {
             viewModel.addToCart(product)
 
             // 3. Set VAT Rate to 15% for this test
-            viewModel.updateAppSettings(viewModel.appSettings.value.copy(enableVatTax = true, vatRatePercent = 15.0))
+            settingsViewModel.updateAppSettings(viewModel.appSettings.value.copy(enableVatTax = true, vatRatePercent = 15.0))
 
             // 4. Apply 10% Item Discount
             viewModel.setItemDiscount(1, "PERCENTAGE", 10.0)
@@ -426,7 +435,7 @@ class ProductionReadyPosTest {
             viewModel.addToCart(p2)
             viewModel.updateCartQuantity(2, 2)
 
-            viewModel.updateAppSettings(viewModel.appSettings.value.copy(enableVatTax = true, vatRatePercent = 15.0))
+            settingsViewModel.updateAppSettings(viewModel.appSettings.value.copy(enableVatTax = true, vatRatePercent = 15.0))
             viewModel.setOrderType("DELIVERY")
             viewModel.setDeliveryFee(m(20.0))
 

@@ -38,14 +38,14 @@ import androidx.compose.ui.window.DialogProperties
 import com.moamen.pos.data.model.Ingredient
 import com.moamen.pos.ui.components.StockCategoryField
 import com.moamen.pos.ui.theme.PosPrimary
-import com.moamen.pos.ui.viewmodel.PosViewModel
+import com.moamen.pos.ui.viewmodel.InventoryViewModel
 
 /** تعديل تصنيف مادة قائمة (المرحلة 5-أ). ترك الحقل فارغاً = «بدون تصنيف». */
 @Composable
 fun InventoryCategoryDialog(
     ing: Ingredient,
     uiState: InventoryScreenState,
-    viewModel: PosViewModel,
+    viewModel: InventoryViewModel,
     existingCategories: List<String>,
 ) {
     val context = LocalContext.current

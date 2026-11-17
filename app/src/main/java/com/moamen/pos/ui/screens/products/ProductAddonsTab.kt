@@ -42,14 +42,14 @@ import com.moamen.pos.ui.icons.Extension
 import com.moamen.pos.ui.icons.Info
 import com.moamen.pos.ui.icons.Search
 import com.moamen.pos.ui.theme.PosPrimary
-import com.moamen.pos.ui.viewmodel.PosViewModel
+import com.moamen.pos.ui.viewmodel.ProductsViewModel
 import com.moamen.pos.util.AppSettings
 
 /** تبويب إضافات الأصناف: البطاقة التعريفية والبحث وفلتر الفئات والقائمة أو الحالة الفارغة. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ProductAddonsTab(
-    viewModel: PosViewModel,
+    viewModel: ProductsViewModel,
     uiState: ProductsScreenState,
     filteredAddons: List<ProductAddon>,
     addonCategoryFilterOptions: List<String>,

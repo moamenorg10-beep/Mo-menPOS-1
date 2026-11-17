@@ -35,6 +35,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -52,24 +53,24 @@ import com.moamen.pos.ui.icons.Edit
 import com.moamen.pos.ui.theme.PosDanger
 import com.moamen.pos.ui.theme.PosPrimary
 import com.moamen.pos.ui.theme.PosSuccess
-import com.moamen.pos.ui.viewmodel.PosViewModel
+import com.moamen.pos.ui.viewmodel.ProductsViewModel
 
 @Composable
 fun ManageCategoriesDialog(
-    viewModel: PosViewModel,
+    viewModel: ProductsViewModel,
     onDismiss: () -> Unit,
 ) {
     val context = LocalContext.current
-    val categoriesList by viewModel.allCategories.collectAsStateWithLifecycle()
+    val categoriesList by viewModel.categories.collectAsStateWithLifecycle()
 
     // State for creating a new category
-    var newCategoryName by remember { mutableStateOf("") }
-    var newAllowDecimals by remember { mutableStateOf(false) }
-    var newHasAddons by remember { mutableStateOf(false) }
+    var newCategoryName by rememberSaveable { mutableStateOf("") }
+    var newAllowDecimals by rememberSaveable { mutableStateOf(false) }
+    var newHasAddons by rememberSaveable { mutableStateOf(false) }
 
     // State for editing an existing category
     var editingCategoryName by remember { mutableStateOf<String?>(null) }
-    var editingNewValue by remember { mutableStateOf("") }
+    var editingNewValue by rememberSaveable { mutableStateOf("") }
 
     AlertDialog(
         onDismissRequest = onDismiss,

@@ -25,6 +25,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -52,8 +53,8 @@ fun StartShiftDialog(
     requireOpeningCash: Boolean = false,
 ) {
     var cashierName by remember { mutableStateOf(defaultCashier) }
-    var openingCashText by remember { mutableStateOf("500") }
-    var notes by remember { mutableStateOf("") }
+    var openingCashText by rememberSaveable { mutableStateOf("500") }
+    var notes by rememberSaveable { mutableStateOf("") }
     val openingCash = Money.parseDouble(openingCashText)
     val isOpeningCashValid = openingCash?.let { it.isFinite() && it >= 0.0 && (!requireOpeningCash || it > 0.0) } == true
 

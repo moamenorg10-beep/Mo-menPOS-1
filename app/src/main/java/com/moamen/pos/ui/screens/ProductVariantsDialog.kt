@@ -30,6 +30,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -46,7 +47,7 @@ import com.moamen.pos.ui.icons.Edit
 import com.moamen.pos.ui.icons.Info
 import com.moamen.pos.ui.theme.PosDanger
 import com.moamen.pos.ui.theme.PosPrimary
-import com.moamen.pos.ui.viewmodel.PosViewModel
+import com.moamen.pos.ui.viewmodel.ProductsViewModel
 import com.moamen.pos.util.Money
 import com.moamen.pos.util.Qty
 import com.moamen.pos.util.formatQty
@@ -69,7 +70,7 @@ private fun variantModeLabel(mode: String): String =
  */
 @Composable
 fun ProductVariantsDialog(
-    viewModel: PosViewModel,
+    viewModel: ProductsViewModel,
     product: Product,
     stockItems: List<StockItem>,
     currencySymbol: String,
@@ -77,9 +78,9 @@ fun ProductVariantsDialog(
 ) {
     val context = LocalContext.current
     var variants by remember { mutableStateOf<List<ProductVariantView>>(emptyList()) }
-    var loading by remember { mutableStateOf(true) }
+    var loading by rememberSaveable { mutableStateOf(true) }
     var reloadTick by remember { mutableIntStateOf(0) }
-    var showEditor by remember { mutableStateOf(false) }
+    var showEditor by rememberSaveable { mutableStateOf(false) }
     var editing by remember { mutableStateOf<ProductVariantView?>(null) }
     var variantToDelete by remember { mutableStateOf<ProductVariantView?>(null) }
 

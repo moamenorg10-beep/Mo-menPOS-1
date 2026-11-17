@@ -1,0 +1,412 @@
+package com.moamen.pos.util
+
+import com.moamen.pos.util.BackupHelper.FullBackupData
+import com.moamen.pos.util.BackupHelper.JSON_STOCK_ITEMS
+import org.json.JSONArray
+import org.json.JSONObject
+
+internal fun appendCoreSalesBackupSections(
+    root: JSONObject,
+    data: FullBackupData,
+) {
+    // StockItems
+    val stockItemsArr = JSONArray()
+    for (item in data.stockItems) {
+        val obj = JSONObject()
+        obj.put("id", item.id)
+        obj.put("name", item.name)
+        obj.put("unit", item.unit)
+        obj.put("costPerUnit", item.costPerUnitMilli)
+        obj.put("stockQuantity", item.stockQuantity)
+        obj.put("minStockAlert", item.minStockAlert)
+        obj.put("itemType", item.itemType)
+        obj.put("trackingMode", item.trackingMode)
+        obj.put("updatedAt", item.updatedAt)
+        obj.put("uuid", item.uuid)
+        obj.put("deletedAt", item.deletedAt ?: JSONObject.NULL)
+        obj.put("hlc", item.hlc)
+        obj.put("category", item.category)
+        stockItemsArr.put(obj)
+    }
+    root.put(JSON_STOCK_ITEMS, stockItemsArr)
+
+    // Products
+    val productsArr = JSONArray()
+    for (item in data.products) {
+        val obj = JSONObject()
+        obj.put("id", item.id)
+        obj.put("name", item.name)
+        obj.put("categoryId", item.categoryId ?: JSONObject.NULL)
+        obj.put("price", item.price)
+        obj.put("barcode", item.barcode)
+        obj.put("imageUri", item.imageUri)
+        obj.put("description", item.description)
+        obj.put("wholesalePrice", item.wholesalePrice)
+        obj.put("unit", item.unit)
+        obj.put("trackingMode", item.trackingMode)
+        obj.put("stockItemId", item.stockItemId ?: 0L)
+        obj.put("isActive", item.isActive)
+        obj.put("deletedAt", item.deletedAt ?: JSONObject.NULL)
+        obj.put("updatedAt", item.updatedAt)
+        obj.put("uuid", item.uuid)
+        obj.put("hlc", item.hlc)
+        productsArr.put(obj)
+    }
+    root.put("products", productsArr)
+
+    // Recipes
+    val recipesArr = JSONArray()
+    for (item in data.recipes) {
+        val obj = JSONObject()
+        obj.put("id", item.id)
+        obj.put("productId", item.productId)
+        obj.put("stockItemId", item.stockItemId)
+        obj.put("quantityRequired", item.quantityRequired)
+        obj.put("uuid", item.uuid)
+        obj.put("deletedAt", item.deletedAt ?: JSONObject.NULL)
+        obj.put("updatedAt", item.updatedAt)
+        recipesArr.put(obj)
+    }
+    root.put("recipes", recipesArr)
+
+    // Orders
+    val ordersArr = JSONArray()
+    for (item in data.orders) {
+        val obj = JSONObject()
+        obj.put("id", item.id)
+        obj.put("orderNumber", item.orderNumber)
+        obj.put("customerId", item.customerId ?: JSONObject.NULL)
+        obj.put("shiftId", item.shiftId ?: JSONObject.NULL)
+        obj.put("totalAmount", item.totalAmount)
+        obj.put("taxAmount", item.taxAmount)
+        obj.put("totalFoodCost", item.totalFoodCost)
+        obj.put("status", item.status)
+        obj.put("paymentMethod", item.paymentMethod)
+        obj.put("customerName", item.customerName)
+        obj.put("customerPhone", item.customerPhone)
+        obj.put("customerAddress", item.customerAddress)
+        obj.put("orderType", item.orderType)
+        obj.put("deliveryFee", item.deliveryFee)
+        obj.put("discountAmount", item.discountAmount)
+        obj.put("discountType", item.discountType)
+        obj.put("discountValue", item.discountValue)
+        obj.put("createdAt", item.createdAt)
+        obj.put("userId", item.userId ?: JSONObject.NULL)
+        obj.put("pointsEarned", item.pointsEarned)
+        obj.put("pointsRedeemed", item.pointsRedeemed)
+        obj.put("cashPaid", item.cashPaid)
+        obj.put("cardPaid", item.cardPaid)
+        obj.put("qrPaid", item.qrPaid)
+        obj.put("creditAmount", item.creditAmount)
+        obj.put("deviceId", item.deviceId ?: JSONObject.NULL)
+        obj.put("seq", item.seq ?: JSONObject.NULL)
+        obj.put("branchId", item.branchId ?: JSONObject.NULL)
+        obj.put("cancelledAt", item.cancelledAt ?: JSONObject.NULL)
+        obj.put("cancelledBy", item.cancelledBy ?: JSONObject.NULL)
+        obj.put("cancelReason", item.cancelReason ?: JSONObject.NULL)
+        obj.put("updatedAt", item.updatedAt)
+        obj.put("uuid", item.uuid)
+        obj.put("deletedAt", item.deletedAt ?: JSONObject.NULL)
+        ordersArr.put(obj)
+    }
+    root.put("orders", ordersArr)
+
+    // OrderItems
+    val orderItemsArr = JSONArray()
+    for (item in data.orderItems) {
+        val obj = JSONObject()
+        obj.put("id", item.id)
+        obj.put("orderId", item.orderId)
+        obj.put("productId", item.productId)
+        obj.put("productName", item.productName)
+        obj.put("quantity", item.quantity)
+        obj.put("unitPrice", item.unitPrice)
+        obj.put("unitCost", item.unitCostQirsh)
+        obj.put("discountAmount", item.discountAmount)
+        obj.put("discountType", item.discountType)
+        obj.put("discountValue", item.discountValue)
+        obj.put("itemNote", item.itemNote)
+        obj.put("addonsText", item.addonsText)
+        obj.put("variantId", item.variantId ?: JSONObject.NULL)
+        obj.put("variantName", item.variantName)
+        obj.put("uuid", item.uuid)
+        obj.put("deletedAt", item.deletedAt ?: JSONObject.NULL)
+        orderItemsArr.put(obj)
+    }
+    root.put("orderItems", orderItemsArr)
+
+    val orderItemIngredientsArr = JSONArray()
+    for (item in data.orderItemIngredients) {
+        val obj = JSONObject()
+        obj.put("id", item.id)
+        obj.put("orderItemId", item.orderItemId)
+        obj.put("stockItemId", item.stockItemId)
+        obj.put("quantityPerUnit", item.quantityPerUnit)
+        obj.put("uuid", item.uuid)
+        obj.put("deletedAt", item.deletedAt ?: JSONObject.NULL)
+        orderItemIngredientsArr.put(obj)
+    }
+    root.put("orderItemIngredients", orderItemIngredientsArr)
+
+    // Expenses
+    val expensesArr = JSONArray()
+    for (item in data.expenses) {
+        val obj = JSONObject()
+        obj.put("id", item.id)
+        obj.put("title", item.title)
+        obj.put("amount", item.amount)
+        obj.put("category", item.category)
+        obj.put("date", item.date)
+        obj.put("notes", item.notes)
+        obj.put("shiftId", item.shiftId ?: JSONObject.NULL)
+        obj.put("userId", item.userId ?: JSONObject.NULL)
+        obj.put("supplierId", item.supplierId ?: JSONObject.NULL)
+        obj.put("deviceId", item.deviceId ?: JSONObject.NULL)
+        obj.put("branchId", item.branchId ?: JSONObject.NULL)
+        obj.put("uuid", item.uuid)
+        obj.put("deletedAt", item.deletedAt ?: JSONObject.NULL)
+        expensesArr.put(obj)
+    }
+    root.put("expenses", expensesArr)
+
+    // CashTransactions
+    val cashArr = JSONArray()
+    for (item in data.cashTransactions) {
+        val obj = JSONObject()
+        obj.put("id", item.id)
+        obj.put("type", item.type)
+        obj.put("amount", item.amount)
+        obj.put("reason", item.reason)
+        obj.put("timestamp", item.timestamp)
+        obj.put("category", item.category)
+        obj.put("refId", item.refId)
+        obj.put("shiftId", item.shiftId ?: JSONObject.NULL)
+        obj.put("userId", item.userId ?: JSONObject.NULL)
+        obj.put("deviceId", item.deviceId ?: JSONObject.NULL)
+        obj.put("branchId", item.branchId ?: JSONObject.NULL)
+        obj.put("uuid", item.uuid)
+        obj.put("deletedAt", item.deletedAt ?: JSONObject.NULL)
+        obj.put("refUuid", item.refUuid ?: JSONObject.NULL)
+        cashArr.put(obj)
+    }
+    root.put("cashTransactions", cashArr)
+
+    // Customers
+    val customersArr = JSONArray()
+    for (item in data.customers) {
+        val obj = JSONObject()
+        obj.put("id", item.id)
+        obj.put("name", item.name)
+        obj.put("phone", item.phone)
+        obj.put("points", item.points)
+        obj.put("totalOrders", item.totalOrders)
+        obj.put("address", item.address)
+        obj.put("notes", item.notes)
+        obj.put("creditBalance", item.creditBalance)
+        obj.put("isActive", item.isActive)
+        obj.put("deletedAt", item.deletedAt ?: JSONObject.NULL)
+        obj.put("updatedAt", item.updatedAt)
+        obj.put("uuid", item.uuid)
+        obj.put("hlc", item.hlc)
+        customersArr.put(obj)
+    }
+    root.put("customers", customersArr)
+}
+
+internal fun appendPartiesPurchasesBackupSections(
+    root: JSONObject,
+    data: FullBackupData,
+) {
+    // Customer credit payments (قسم اختياري: غيابه في نسخ v21 يعني لا دفعات)
+    val customerPaymentsArr = JSONArray()
+    for (item in data.customerPayments) {
+        val obj = JSONObject()
+        obj.put("id", item.id)
+        obj.put("customerId", item.customerId)
+        obj.put("amount", item.amount)
+        obj.put("method", item.method)
+        obj.put("note", item.note)
+        obj.put("createdAt", item.createdAt)
+        obj.put("shiftId", item.shiftId ?: JSONObject.NULL)
+        obj.put("userId", item.userId ?: JSONObject.NULL)
+        obj.put("deviceId", item.deviceId ?: JSONObject.NULL)
+        obj.put("branchId", item.branchId ?: JSONObject.NULL)
+        obj.put("uuid", item.uuid)
+        obj.put("deletedAt", item.deletedAt ?: JSONObject.NULL)
+        customerPaymentsArr.put(obj)
+    }
+    root.put("customerPayments", customerPaymentsArr)
+
+    // Customer phones
+    val custPhonesArr = JSONArray()
+    for (item in data.customerPhones) {
+        val obj = JSONObject()
+        obj.put("id", item.id)
+        obj.put("customerId", item.customerId)
+        obj.put("phone", item.phone)
+        obj.put("uuid", item.uuid)
+        obj.put("deletedAt", item.deletedAt ?: JSONObject.NULL)
+        obj.put("updatedAt", item.updatedAt)
+        custPhonesArr.put(obj)
+    }
+    root.put("customerPhones", custPhonesArr)
+
+    // Customer addresses
+    val custAddressesArr = JSONArray()
+    for (item in data.customerAddresses) {
+        val obj = JSONObject()
+        obj.put("id", item.id)
+        obj.put("customerId", item.customerId)
+        obj.put("address", item.address)
+        obj.put("uuid", item.uuid)
+        obj.put("deletedAt", item.deletedAt ?: JSONObject.NULL)
+        obj.put("updatedAt", item.updatedAt)
+        custAddressesArr.put(obj)
+    }
+    root.put("customerAddresses", custAddressesArr)
+
+    // Suppliers
+    val suppliersArr = JSONArray()
+    for (item in data.suppliers) {
+        val obj = JSONObject()
+        obj.put("id", item.id)
+        obj.put("name", item.name)
+        obj.put("category", item.category)
+        obj.put("phone", item.phone)
+        obj.put("balance", item.balance)
+        obj.put("email", item.email)
+        obj.put("address", item.address)
+        obj.put("isActive", item.isActive)
+        obj.put("deletedAt", item.deletedAt ?: JSONObject.NULL)
+        obj.put("updatedAt", item.updatedAt)
+        obj.put("uuid", item.uuid)
+        obj.put("hlc", item.hlc)
+        suppliersArr.put(obj)
+    }
+    root.put("suppliers", suppliersArr)
+
+    val purchaseInvoicesArr = JSONArray()
+    for (item in data.purchaseInvoices) {
+        val obj = JSONObject()
+        obj.put("id", item.id)
+        obj.put("invoiceNumber", item.invoiceNumber)
+        obj.put("supplierId", item.supplierId)
+        obj.put("supplierName", item.supplierName)
+        obj.put("totalAmount", item.totalAmount)
+        obj.put("paidAmount", item.paidAmount)
+        obj.put("paymentType", item.paymentType)
+        obj.put("paymentStatus", item.paymentStatus)
+        obj.put("notes", item.notes)
+        obj.put("createdAt", item.createdAt)
+        obj.put("deviceId", item.deviceId ?: JSONObject.NULL)
+        obj.put("seq", item.seq ?: JSONObject.NULL)
+        obj.put("branchId", item.branchId ?: JSONObject.NULL)
+        obj.put("cancelledAt", item.cancelledAt ?: JSONObject.NULL)
+        obj.put("cancelledBy", item.cancelledBy ?: JSONObject.NULL)
+        obj.put("cancelReason", item.cancelReason ?: JSONObject.NULL)
+        obj.put("updatedAt", item.updatedAt)
+        obj.put("uuid", item.uuid)
+        obj.put("deletedAt", item.deletedAt ?: JSONObject.NULL)
+        purchaseInvoicesArr.put(obj)
+    }
+    root.put("purchaseInvoices", purchaseInvoicesArr)
+
+    val purchaseItemsArr = JSONArray()
+    for (item in data.purchaseItems) {
+        val obj = JSONObject()
+        obj.put("id", item.id)
+        obj.put("purchaseInvoiceId", item.purchaseInvoiceId)
+        obj.put("stockItemId", item.stockItemId)
+        obj.put("itemName", item.itemName)
+        obj.put("unit", item.unit)
+        obj.put("quantity", item.quantity)
+        obj.put("unitCost", item.unitCostMilli)
+        obj.put("totalCost", item.totalCost)
+        obj.put("batchNumber", item.batchNumber)
+        obj.put("expiryDate", item.expiryDate)
+        obj.put("uuid", item.uuid)
+        obj.put("deletedAt", item.deletedAt ?: JSONObject.NULL)
+        purchaseItemsArr.put(obj)
+    }
+    root.put("purchaseItems", purchaseItemsArr)
+
+    val returnTransactionsArr = JSONArray()
+    for (item in data.returnTransactions) {
+        val obj = JSONObject()
+        obj.put("id", item.id)
+        obj.put("returnNumber", item.returnNumber)
+        obj.put("orderId", item.orderId)
+        obj.put("orderNumber", item.orderNumber)
+        obj.put("customerName", item.customerName)
+        obj.put("totalRefundAmount", item.totalRefundAmount)
+        obj.put("settledAmount", item.settledAmount)
+        obj.put("reason", item.reason)
+        obj.put("refundMethod", item.refundMethod)
+        obj.put("restockedToInventory", item.restockedToInventory)
+        obj.put("createdAt", item.createdAt)
+        obj.put("deviceId", item.deviceId ?: JSONObject.NULL)
+        obj.put("seq", item.seq ?: JSONObject.NULL)
+        obj.put("shiftId", item.shiftId ?: JSONObject.NULL)
+        obj.put("userId", item.userId ?: JSONObject.NULL)
+        obj.put("branchId", item.branchId ?: JSONObject.NULL)
+        obj.put("uuid", item.uuid)
+        obj.put("deletedAt", item.deletedAt ?: JSONObject.NULL)
+        returnTransactionsArr.put(obj)
+    }
+    root.put("returnTransactions", returnTransactionsArr)
+
+    val returnItemsArr = JSONArray()
+    for (item in data.returnItems) {
+        val obj = JSONObject()
+        obj.put("id", item.id)
+        obj.put("returnTransactionId", item.returnTransactionId)
+        obj.put("productId", item.productId)
+        obj.put("productName", item.productName)
+        obj.put("quantityReturned", item.quantityReturned)
+        obj.put("unitPrice", item.unitPrice)
+        obj.put("refundSubtotal", item.refundSubtotal)
+        obj.put("orderItemId", item.orderItemId ?: JSONObject.NULL)
+        obj.put("variantId", item.variantId ?: JSONObject.NULL)
+        obj.put("variantName", item.variantName)
+        obj.put("addonsText", item.addonsText)
+        obj.put("uuid", item.uuid)
+        obj.put("deletedAt", item.deletedAt ?: JSONObject.NULL)
+        returnItemsArr.put(obj)
+    }
+    root.put("returnItems", returnItemsArr)
+
+    val shiftsArr = JSONArray()
+    for (item in data.shifts) {
+        val obj = JSONObject()
+        obj.put("id", item.id)
+        obj.put("shiftNumber", item.shiftNumber)
+        obj.put("cashierName", item.cashierName)
+        obj.put("startTime", item.startTime)
+        obj.put("endTime", item.endTime ?: JSONObject.NULL)
+        obj.put("openingCash", item.openingCash)
+        obj.put("expectedCash", item.expectedCash)
+        obj.put("actualCash", item.actualCash ?: JSONObject.NULL)
+        obj.put("cashDifference", item.cashDifference)
+        obj.put("totalCashSales", item.totalCashSales)
+        obj.put("totalCardSales", item.totalCardSales)
+        obj.put("totalQrSales", item.totalQrSales)
+        obj.put("totalSales", item.totalSales)
+        obj.put("totalReturns", item.totalReturns)
+        obj.put("totalExpenses", item.totalExpenses)
+        obj.put("totalTax", item.totalTax)
+        obj.put("totalDiscounts", item.totalDiscounts)
+        obj.put("orderCount", item.orderCount)
+        obj.put("status", item.status)
+        obj.put("notes", item.notes)
+        obj.put("closingNotes", item.closingNotes)
+        obj.put("deviceId", item.deviceId ?: JSONObject.NULL)
+        obj.put("seq", item.seq ?: JSONObject.NULL)
+        obj.put("branchId", item.branchId ?: JSONObject.NULL)
+        obj.put("uuid", item.uuid)
+        obj.put("deletedAt", item.deletedAt ?: JSONObject.NULL)
+        obj.put("updatedAt", item.updatedAt)
+        obj.put("hlc", item.hlc)
+        shiftsArr.put(obj)
+    }
+    root.put("shifts", shiftsArr)
+}

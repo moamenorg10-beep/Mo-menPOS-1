@@ -25,6 +25,7 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -48,6 +49,7 @@ import com.moamen.pos.ui.icons.Save
 import com.moamen.pos.ui.theme.PosPrimary
 import com.moamen.pos.ui.viewmodel.PosViewModel
 import com.moamen.pos.ui.viewmodel.SessionViewModel
+import com.moamen.pos.ui.viewmodel.SettingsViewModel
 import com.moamen.pos.util.ImageStorage
 import com.moamen.pos.util.PrinterConfigManager
 import com.moamen.pos.util.ReceiptBitmapRenderer
@@ -59,6 +61,7 @@ fun PrinterSettingsScreen(
     viewModel: PosViewModel,
     onBack: () -> Unit,
 ) {
+    val settingsViewModel: SettingsViewModel = koinViewModel()
     val context = LocalContext.current
     val sessionViewModel: SessionViewModel = koinViewModel()
     val currentSavedSettings by viewModel.printerSettings.collectAsStateWithLifecycle()
@@ -86,7 +89,7 @@ fun PrinterSettingsScreen(
             }
         }
 
-    var isScanningBluetooth by remember { mutableStateOf(false) }
+    var isScanningBluetooth by rememberSaveable { mutableStateOf(false) }
     val isTestingState = remember { mutableStateOf(false) }
 
     // Real paired Bluetooth printers from BluetoothAdapter
@@ -197,7 +200,7 @@ fun PrinterSettingsScreen(
                     // زر حفظ الإعدادات
                     IconButton(
                         onClick = {
-                            viewModel.updatePrinterSettings(activeSettings)
+                            settingsViewModel.updatePrinterSettings(activeSettings)
                             Toast.makeText(context, "تم حفظ إعدادات الطابعة بنجاح!", Toast.LENGTH_SHORT).show()
                         },
                         modifier = Modifier.testTag("save_printer_settings_btn"),

@@ -1,0 +1,128 @@
+package com.moamen.pos.sync
+
+import android.content.ContentValues
+import androidx.sqlite.db.SupportSQLiteDatabase
+import java.io.ByteArrayOutputStream
+import java.security.MessageDigest
+import java.util.zip.GZIPOutputStream
+
+internal fun SyncMergeEngine.trackAffectedEntity(
+    tableName: String,
+    id: Long,
+    values: ContentValues,
+    stockItems: MutableSet<Long>,
+    customers: MutableSet<Long>,
+    suppliers: MutableSet<Long>,
+) {
+    when (tableName) {
+        "stock_items" -> stockItems.add(id)
+        "customers" -> customers.add(id)
+        "suppliers" -> suppliers.add(id)
+        "orders" -> values.getAsLong("customerId")?.let { customers.add(it) }
+        "customer_payments" -> values.getAsLong("customerId")?.let { customers.add(it) }
+        "purchase_invoices" -> values.getAsLong("supplierId")?.let { suppliers.add(it) }
+        "purchase_return_transactions" -> values.getAsLong("supplierId")?.let { suppliers.add(it) }
+    }
+}
+
+internal fun SyncMergeEngine.insertSyncPending(
+    sqlite: SupportSQLiteDatabase,
+    tableName: String,
+    rowUuid: String,
+    payload: String,
+    missingParentUuid: String,
+) {
+    val values =
+        ContentValues().apply {
+            put("tableName", tableName)
+            put("rowUuid", rowUuid)
+            put("payload", payload)
+            put("missingParentUuid", missingParentUuid)
+            put("receivedAt", System.currentTimeMillis())
+        }
+    sqlite.insert("sync_pending", 0, values)
+}
+
+internal fun SyncMergeEngine.getPendingCount(sqlite: SupportSQLiteDatabase): Int {
+    val cursor = sqlite.query("SELECT COUNT(*) FROM sync_pending")
+    return cursor.use { if (it.moveToFirst()) it.getInt(0) else 0 }
+}
+
+internal fun SyncMergeEngine.updateSyncPeer(
+    sqlite: SupportSQLiteDatabase,
+    deviceId: String,
+    batchNo: Long,
+) {
+    val values =
+        ContentValues().apply {
+            put("deviceId", deviceId)
+            put("lastBatchApplied", batchNo)
+            put("lastSeenAt", System.currentTimeMillis())
+        }
+    val rows = sqlite.update("sync_peers", 0, values, "deviceId = ?", arrayOf(deviceId))
+    if (rows == 0) {
+        values.put("deviceCode", deviceId.take(4).uppercase())
+        sqlite.insert("sync_peers", 0, values)
+    }
+}
+
+internal fun SyncMergeEngine.getLastBatchApplied(
+    sqlite: SupportSQLiteDatabase,
+    deviceId: String,
+): Long {
+    val cursor =
+        sqlite.query(
+            "SELECT lastBatchApplied FROM sync_peers WHERE deviceId = ? LIMIT 1",
+            arrayOf(deviceId),
+        )
+    return cursor.use { if (it.moveToFirst()) it.getLong(0) else 0L }
+}
+
+internal fun SyncMergeEngine.getNextBatchNo(sqlite: SupportSQLiteDatabase): Long {
+    val cursor = sqlite.query("SELECT COALESCE(lastBatchNo, 0) + 1 FROM device_info WHERE id = 1 LIMIT 1")
+    return cursor.use { if (it.moveToFirst()) it.getLong(0) else 1L }
+}
+
+internal fun SyncMergeEngine.getStoreId(sqlite: SupportSQLiteDatabase): String {
+    val cursor = sqlite.query("SELECT storeId FROM device_info WHERE id = 1 LIMIT 1")
+    return cursor.use { if (it.moveToFirst()) it.getString(0) ?: "" else "" }
+}
+
+internal fun SyncMergeEngine.getLocalDeviceId(sqlite: SupportSQLiteDatabase): String {
+    val cursor = sqlite.query("SELECT deviceId FROM device_info WHERE id = 1 LIMIT 1")
+    return cursor.use { if (it.moveToFirst()) it.getString(0) ?: "" else "" }
+}
+
+internal fun SyncMergeEngine.setApplyingRemote(
+    sqlite: SupportSQLiteDatabase,
+    flag: Int,
+) {
+    sqlite.execSQL("UPDATE device_info SET applyingRemote = ? WHERE id = 1", arrayOf(flag))
+}
+
+internal fun SyncMergeEngine.hasColumn(
+    sqlite: SupportSQLiteDatabase,
+    table: String,
+    column: String,
+): Boolean {
+    val cursor = sqlite.query("PRAGMA table_info($table)")
+    cursor.use {
+        while (it.moveToNext()) {
+            val colIndex = it.getColumnIndex("name")
+            if (colIndex >= 0 && it.getString(colIndex) == column) return true
+        }
+    }
+    return false
+}
+
+internal fun SyncMergeEngine.compressGzip(data: ByteArray): ByteArray {
+    val byteStream = ByteArrayOutputStream()
+    GZIPOutputStream(byteStream).use { it.write(data) }
+    return byteStream.toByteArray()
+}
+
+internal fun SyncMergeEngine.computeSha256(data: ByteArray): String {
+    val digest = MessageDigest.getInstance("SHA-256")
+    val hash = digest.digest(data)
+    return hash.joinToString("") { "%02x".format(it) }
+}

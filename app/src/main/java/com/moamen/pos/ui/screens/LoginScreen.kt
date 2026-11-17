@@ -42,6 +42,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -75,7 +76,9 @@ import com.moamen.pos.ui.theme.PosDanger
 import com.moamen.pos.ui.theme.PosPrimary
 import com.moamen.pos.ui.viewmodel.LoginResult
 import com.moamen.pos.ui.viewmodel.PosViewModel
+import com.moamen.pos.ui.viewmodel.SessionViewModel
 import com.moamen.pos.util.ImageStorage
+import org.koin.androidx.compose.koinViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -86,6 +89,7 @@ fun LoginScreen(
 ) {
     val context = LocalContext.current
     val (allUsers, activeUsers, currentUser) = rememberSessionUsersState()
+    val sessionViewModel: SessionViewModel = koinViewModel()
     val appSettings by viewModel.appSettings.collectAsStateWithLifecycle()
 
     // قائمة المستخدمين النشطين
@@ -97,7 +101,7 @@ fun LoginScreen(
         )
     }
 
-    var dropdownExpanded by remember { mutableStateOf(false) }
+    var dropdownExpanded by rememberSaveable { mutableStateOf(false) }
     var passwordInput by remember { mutableStateOf("") }
     var passwordVisible by remember { mutableStateOf(false) }
     var errorMessage by remember { mutableStateOf<String?>(null) }
@@ -114,7 +118,7 @@ fun LoginScreen(
             return
         }
 
-        viewModel.login(user.username, passwordInput) { result ->
+        sessionViewModel.login(user.username, passwordInput) { result ->
             when (result) {
                 LoginResult.SUCCESS -> {
                     Toast.makeText(context, "مرحباً بك، ${user.displayName}!", Toast.LENGTH_SHORT).show()
@@ -126,7 +130,7 @@ fun LoginScreen(
                 }
 
                 LoginResult.TOO_MANY_ATTEMPTS -> {
-                    val seconds = viewModel.loginLockSecondsLeft(user.username)
+                    val seconds = sessionViewModel.loginLockSecondsLeft(user.username)
                     errorMessage = "محاولات خاطئة كثيرة. حاول مرة أخرى بعد $seconds ثانية."
                 }
             }
@@ -227,10 +231,7 @@ fun LoginScreen(
                 Spacer(modifier = Modifier.height(24.dp))
 
                 if (allUsers.isEmpty()) {
-                    InitialAdminSetupCard(
-                        viewModel = viewModel,
-                        onSetupComplete = onLoginSuccess,
-                    )
+                    InitialAdminSetupCard(onSetupComplete = onLoginSuccess)
                 } else {
                     // بطاقة تسجيل الدخول
                     Card(

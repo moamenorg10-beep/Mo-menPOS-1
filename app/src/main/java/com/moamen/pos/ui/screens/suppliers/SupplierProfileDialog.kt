@@ -194,7 +194,7 @@ fun SupplierProfileDialog(
                     amountColor = PosPrimary,
                     caption = if (remaining > 0L) "متبقي: ${Money.format(remaining)}" else null,
                     captionColor = PosDanger,
-                    onClick = { invoicePreview.showPurchase(viewModel, inv) },
+                    onClick = { invoicePreview.showPurchase(suppliersViewModel, inv) },
                 )
             }
         }

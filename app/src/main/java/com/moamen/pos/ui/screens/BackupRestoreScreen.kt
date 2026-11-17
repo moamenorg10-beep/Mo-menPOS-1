@@ -54,6 +54,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.moamen.pos.ui.components.activitySyncBackupViewModel
 import com.moamen.pos.ui.icons.ArrowBack
 import com.moamen.pos.ui.icons.CloudDownload
 import com.moamen.pos.ui.icons.CloudUpload
@@ -71,6 +72,7 @@ import com.moamen.pos.ui.viewmodel.OrdersViewModel
 import com.moamen.pos.ui.viewmodel.PosViewModel
 import com.moamen.pos.ui.viewmodel.ProductsViewModel
 import com.moamen.pos.ui.viewmodel.SuppliersViewModel
+import com.moamen.pos.ui.viewmodel.SyncBackupViewModel
 import com.moamen.pos.util.AppDateFormatter
 import com.moamen.pos.util.BackupCrypto
 import com.moamen.pos.util.BackupHelper
@@ -84,6 +86,7 @@ fun BackupRestoreScreen(
     viewModel: PosViewModel,
     onBack: () -> Unit,
 ) {
+    val syncBackupViewModel: SyncBackupViewModel = activitySyncBackupViewModel()
     val context = LocalContext.current
 
     val customersViewModel: CustomersViewModel = koinViewModel()
@@ -287,7 +290,7 @@ fun BackupRestoreScreen(
                         ) {
                             Button(
                                 onClick = {
-                                    viewModel.exportFullBackup { jsonString ->
+                                    syncBackupViewModel.exportFullBackup { jsonString ->
                                         val timestamp = AppDateFormatter("yyyyMMdd_HHmmss", Locale.US).format(Date())
                                         val fileName = "momen_pos_backup_$timestamp.json"
                                         pendingExportContent = jsonString
@@ -310,7 +313,7 @@ fun BackupRestoreScreen(
 
                             OutlinedButton(
                                 onClick = {
-                                    viewModel.exportFullBackup { jsonString ->
+                                    syncBackupViewModel.exportFullBackup { jsonString ->
                                         val timestamp = AppDateFormatter("yyyyMMdd_HHmmss", Locale.US).format(Date())
                                         val shareIntent =
                                             Intent(Intent.ACTION_SEND).apply {
@@ -465,7 +468,7 @@ fun BackupRestoreScreen(
             },
             confirmButton = {
                 Button(onClick = {
-                    viewModel.exportEncryptedBackup(passwordInput) { envelope, msg ->
+                    syncBackupViewModel.exportEncryptedBackup(passwordInput) { envelope, msg ->
                         Toast.makeText(context, msg, Toast.LENGTH_LONG).show()
                         if (envelope != null) {
                             pendingExportContent = envelope
@@ -498,7 +501,7 @@ fun BackupRestoreScreen(
             confirmButton = {
                 Button(onClick = {
                     pendingEnvelope?.let { env ->
-                        viewModel.restoreEncryptedBackup(env, passwordInput) { success, msg ->
+                        syncBackupViewModel.restoreEncryptedBackup(env, passwordInput) { success, msg ->
                             Toast.makeText(context, msg, Toast.LENGTH_LONG).show()
                         }
                     }
@@ -543,7 +546,7 @@ fun BackupRestoreScreen(
                         showRestoreConfirmDialog = false
                         pendingRestoreJson = null
                         if (json != null) {
-                            viewModel.restoreFullBackup(json) { success, msg ->
+                            syncBackupViewModel.restoreFullBackup(json) { success, msg ->
                                 Toast.makeText(context, msg, Toast.LENGTH_LONG).show()
                             }
                         }

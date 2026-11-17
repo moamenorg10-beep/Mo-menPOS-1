@@ -44,8 +44,10 @@ import com.moamen.pos.ui.theme.PosDanger
 import com.moamen.pos.ui.theme.PosPrimary
 import com.moamen.pos.ui.theme.PosSuccess
 import com.moamen.pos.ui.viewmodel.PosViewModel
+import com.moamen.pos.ui.viewmodel.SuppliersViewModel
 import com.moamen.pos.util.Money
 import com.moamen.pos.util.Qty
+import org.koin.androidx.compose.koinViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -56,6 +58,7 @@ fun PurchaseSummaryCard(
     invoiceSubtotal: Double,
     context: android.content.Context,
 ) {
+    val suppliersViewModel: SuppliersViewModel = koinViewModel()
     val appSettings by viewModel.appSettings.collectAsStateWithLifecycle()
     Card(
         modifier = Modifier.fillMaxWidth(),
@@ -203,7 +206,7 @@ fun PurchaseSummaryCard(
                         }
 
                     uiState.purchaseSaveInProgress = true
-                    viewModel.createPurchaseInvoice(
+                    suppliersViewModel.createPurchaseInvoice(
                         supplierId = supp.id,
                         supplierName = supp.name,
                         items = purchaseItems,
@@ -217,7 +220,7 @@ fun PurchaseSummaryCard(
                             uiState.notesInput = ""
                             uiState.paidAmountInput = ""
                             uiState.selectedSupplier = null
-                            viewModel.clearEditingPurchaseInvoice()
+                            suppliersViewModel.clearEditingPurchaseInvoice()
                             uiState.selectedTabIndex = 1 // Switch to history tab
                         }
                         Toast.makeText(context, msg, Toast.LENGTH_LONG).show()

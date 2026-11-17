@@ -19,8 +19,10 @@ import com.moamen.pos.ui.icons.ArrowBack
 import com.moamen.pos.ui.icons.FileDownload
 import com.moamen.pos.ui.icons.FileUpload
 import com.moamen.pos.ui.theme.PosPrimary
+import com.moamen.pos.ui.viewmodel.DataTransferViewModel
 import com.moamen.pos.ui.viewmodel.PosViewModel
 import com.moamen.pos.util.AppDateFormatter
+import org.koin.androidx.compose.koinViewModel
 import java.util.Date
 import java.util.Locale
 
@@ -33,6 +35,7 @@ fun CustomersTopBar(
     createCsvLauncher: ManagedActivityResultLauncher<String, Uri?>,
     importCsvLauncher: ManagedActivityResultLauncher<Array<String>, Uri?>,
 ) {
+    val dataTransferViewModel: DataTransferViewModel = koinViewModel()
     TopAppBar(
         title = {
             Text(
@@ -50,7 +53,7 @@ fun CustomersTopBar(
         actions = {
             IconButton(
                 onClick = {
-                    viewModel.exportCustomersExcel { csv ->
+                    dataTransferViewModel.exportCustomersExcel { csv ->
                         val timestamp = AppDateFormatter("yyyyMMdd_HHmm", Locale.US).format(Date())
                         uiState.pendingCsvContent = csv
                         createCsvLauncher.launch("customers_$timestamp.csv")

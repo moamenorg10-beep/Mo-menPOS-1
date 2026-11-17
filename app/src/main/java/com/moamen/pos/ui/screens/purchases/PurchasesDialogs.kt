@@ -10,19 +10,26 @@ import com.moamen.pos.data.model.ProductView
 import com.moamen.pos.data.model.StockItem
 import com.moamen.pos.ui.screens.ReceiptDialog
 import com.moamen.pos.ui.screens.barcode.BarcodeScannerModal
+import com.moamen.pos.ui.viewmodel.InventoryViewModel
+import com.moamen.pos.ui.viewmodel.PartiesViewModel
 import com.moamen.pos.ui.viewmodel.PosViewModel
+import com.moamen.pos.ui.viewmodel.SuppliersViewModel
 import com.moamen.pos.util.Money
 import com.moamen.pos.util.invoiceNumberLtr
+import org.koin.androidx.compose.koinViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun PurchasesDialogs(
     uiState: PurchasesScreenState,
     viewModel: PosViewModel,
+    inventoryViewModel: InventoryViewModel,
+    suppliersViewModel: SuppliersViewModel,
     stockItems: List<StockItem>,
     productViews: List<ProductView>,
     context: android.content.Context,
 ) {
+    val partiesViewModel: PartiesViewModel = koinViewModel()
     // Modal: Invoice Details / Thermal Receipt Preview
     uiState.receiptToView?.let { receipt ->
         ReceiptDialog(
@@ -39,7 +46,7 @@ fun PurchasesDialogs(
             confirmButton = {
                 TextButton(
                     onClick = {
-                        viewModel.deletePurchaseInvoice(invoice.id) { _, msg ->
+                        suppliersViewModel.deletePurchaseInvoice(invoice.id) { _, msg ->
                             Toast.makeText(context, msg, Toast.LENGTH_SHORT).show()
                         }
                         uiState.invoicePendingDelete = null
@@ -56,7 +63,7 @@ fun PurchasesDialogs(
     if (uiState.showQuickAddSupplierDialog) {
         QuickAddSupplierDialog(
             onSave = { name, category, phone ->
-                viewModel.addSupplier(name, category, phone)
+                partiesViewModel.addSupplier(name, category, phone)
                 uiState.showQuickAddSupplierDialog = false
                 Toast.makeText(context, "تمت إضافة المورد $name بنجاح!", Toast.LENGTH_SHORT).show()
             },
@@ -74,7 +81,7 @@ fun PurchasesDialogs(
                     .distinct()
                     .sorted(),
             onSave = { name, unit, cost, initialStock, alert, category ->
-                viewModel.addStockItem(name, unit, cost, initialStock, alert, category = category)
+                inventoryViewModel.addStockItem(name, unit, cost, initialStock, alert, category = category)
                 uiState.showQuickAddIngredientDialog = false
                 Toast.makeText(context, "تمت إضافة مادة $name إلى دليل المواد الخام!", Toast.LENGTH_SHORT).show()
             },
@@ -110,7 +117,7 @@ fun PurchasesDialogs(
                         if (uiState.itemQuantityInput.isBlank()) uiState.itemQuantityInput = "1"
                         onResult(true, "تم اختيار الصنف: ${matchingPV.product.name}")
                     } else {
-                        viewModel.addStockItem(
+                        inventoryViewModel.addStockItem(
                             name = matchingPV.product.name,
                             unit = matchingPV.product.unit,
                             costPerUnit = matchingPV.costPrice,

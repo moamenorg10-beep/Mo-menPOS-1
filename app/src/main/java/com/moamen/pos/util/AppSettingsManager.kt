@@ -3,6 +3,7 @@ package com.moamen.pos.util
 import android.content.Context
 import android.content.SharedPreferences
 import com.moamen.pos.data.SectorPresets
+import com.moamen.pos.domain.pricing.sanitizeStoredVatRate
 
 private const val EMPTY_STRING = ""
 

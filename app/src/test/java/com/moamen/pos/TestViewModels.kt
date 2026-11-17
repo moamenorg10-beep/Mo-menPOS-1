@@ -1,0 +1,64 @@
+package com.moamen.pos
+
+import android.app.Application
+import android.content.Context
+import com.moamen.pos.di.AppContainer
+import com.moamen.pos.ui.viewmodel.CartState
+import com.moamen.pos.ui.viewmodel.CheckoutState
+import com.moamen.pos.ui.viewmodel.DataTransferViewModel
+import com.moamen.pos.ui.viewmodel.InventoryViewModel
+import com.moamen.pos.ui.viewmodel.PartiesViewModel
+import com.moamen.pos.ui.viewmodel.PosViewModel
+import com.moamen.pos.ui.viewmodel.ProductsViewModel
+import com.moamen.pos.ui.viewmodel.ReturnsViewModel
+import com.moamen.pos.ui.viewmodel.SessionState
+import com.moamen.pos.ui.viewmodel.SessionViewModel
+import com.moamen.pos.ui.viewmodel.SettingsState
+import com.moamen.pos.ui.viewmodel.SettingsViewModel
+import com.moamen.pos.ui.viewmodel.ShiftsViewModel
+import com.moamen.pos.ui.viewmodel.SuppliersViewModel
+import com.moamen.pos.ui.viewmodel.SyncBackupViewModel
+import com.moamen.pos.util.AppSettingsManager
+import com.moamen.pos.util.PrinterConfigManager
+import org.koin.core.context.GlobalContext
+
+/**
+ * يبني الـViewModels التي كانت كلها داخل PosViewModel، بنفس [SessionState] و[SettingsState] المشتركَين
+ * (كما يفعل Koin في التطبيق)، حتى يرى كل منها المستخدم المسجّل دخوله وإعدادات التطبيق نفسها.
+ */
+class TestViewModels(
+    context: Context,
+) {
+    private val app = context as Application
+    private val container: AppContainer = GlobalContext.get().get()
+    val session = SessionState()
+    val cartState = CartState()
+    val checkoutState = CheckoutState()
+    val settings =
+        SettingsState(
+            AppSettingsManager.getSettings(app),
+            PrinterConfigManager.getSettings(app),
+        )
+
+    fun sessionVm() = SessionViewModel(app, container.posRepository, session, settings)
+
+    fun parties() = PartiesViewModel(app, container.posRepository, container.customerContactsRepository, session, cartState)
+
+    fun syncBackup() = SyncBackupViewModel(app, container.posRepository, container.databaseMaintenance, session, settings)
+
+    fun dataTransfer() = DataTransferViewModel(app, container.posRepository, container.exportRepository, session)
+
+    fun settingsVm() = SettingsViewModel(app, container.posRepository, container.lookupRepository, session, settings, checkoutState)
+
+    fun shifts() = ShiftsViewModel(app, container.posRepository, session, settings)
+
+    fun pos() = PosViewModel(app, container, session, settings, cartState, checkoutState)
+
+    fun inventory() = InventoryViewModel(container.posRepository, session)
+
+    fun products() = ProductsViewModel(app, container.posRepository, session, settings)
+
+    fun suppliers() = SuppliersViewModel(app, container.posRepository, container.lookupRepository, session, settings)
+
+    fun returns() = ReturnsViewModel(app, container.posRepository, container.lookupRepository, session, settings)
+}

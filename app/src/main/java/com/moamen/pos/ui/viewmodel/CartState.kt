@@ -12,7 +12,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
  * الـViewModel يبقي أسماءه القديمة (_cart وغيرها) مراجع لهذه الكائنات نفسها، فلا تتغير الواجهة العامة
  * ولا سلوك أي دالة تقرأ هذه الحالة أو تكتبها.
  */
-internal class CartState {
+class CartState {
     val cart = MutableStateFlow<List<CartItem>>(emptyList())
     val productVariantSelection = MutableStateFlow<ProductVariantSelection?>(null)
     val editingOrderId = MutableStateFlow<Long?>(null)
@@ -24,4 +24,16 @@ internal class CartState {
     val customerPhone = MutableStateFlow("")
     val customerAddress = MutableStateFlow("")
     val selectedCustomer = MutableStateFlow<Customer?>(null)
+
+    /** يختار العميل في السلة؛ وتغيير العميل يلغي استبدال النقاط وخصم الطلب. */
+    fun selectCustomer(customer: Customer?) {
+        if (selectedCustomer.value?.id != customer?.id && redeemedPoints.value > 0) {
+            redeemedPoints.value = 0
+            orderDiscountType.value = DiscountType.NONE
+            orderDiscountValue.value = 0.0
+        }
+        selectedCustomer.value = customer
+        customerPhone.value = customer?.phone.orEmpty()
+        customerAddress.value = customer?.address.orEmpty()
+    }
 }

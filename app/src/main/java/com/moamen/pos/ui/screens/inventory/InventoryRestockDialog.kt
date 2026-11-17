@@ -41,7 +41,7 @@ import androidx.compose.ui.window.DialogProperties
 import com.moamen.pos.data.model.Ingredient
 import com.moamen.pos.ui.theme.PosPrimary
 import com.moamen.pos.ui.theme.PosSuccess
-import com.moamen.pos.ui.viewmodel.PosViewModel
+import com.moamen.pos.ui.viewmodel.InventoryViewModel
 import com.moamen.pos.util.AppSettings
 import com.moamen.pos.util.Qty
 
@@ -50,7 +50,7 @@ import com.moamen.pos.util.Qty
 fun InventoryRestockDialog(
     ing: Ingredient,
     uiState: InventoryScreenState,
-    viewModel: PosViewModel,
+    viewModel: InventoryViewModel,
     appSettings: AppSettings,
 ) {
     val context = LocalContext.current

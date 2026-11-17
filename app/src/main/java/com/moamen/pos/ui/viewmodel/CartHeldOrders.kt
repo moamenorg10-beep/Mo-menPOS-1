@@ -1,0 +1,186 @@
+package com.moamen.pos.ui.viewmodel
+
+import com.moamen.pos.data.model.CartItem
+import com.moamen.pos.data.model.HeldInvoice
+import com.moamen.pos.data.model.HeldInvoiceWithDetails
+import com.moamen.pos.data.model.Order
+import com.moamen.pos.data.model.OrderType
+import com.moamen.pos.data.model.Product
+import com.moamen.pos.util.SoundHelper
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
+
+internal fun CartOperations.holdCurrentCart(
+    referenceNote: String,
+    onSuccess: () -> Unit,
+    onFailure: (String) -> Unit,
+) {
+    val currentCart = _cart.value
+    if (currentCart.isEmpty()) return
+    if (!appSettings().enableHoldOrders) {
+        onFailure("تعليق الفواتير معطّل من الإعدادات.")
+        return
+    }
+    if (_redeemedPoints.value > 0) {
+        onFailure("ألغِ استبدال نقاط الولاء قبل تعليق الفاتورة.")
+        return
+    }
+    if (_editingOrderId.value != null) {
+        onFailure("لا يمكن تعليق فاتورة قيد التعديل. أكمل التعديل أو ألغِه أولاً.")
+        return
+    }
+
+    scope.launch {
+        val note =
+            referenceNote.trim().ifBlank {
+                "فاتورة معلقة #${(heldInvoices().size + 1)}"
+            }
+
+        val heldInvoice =
+            HeldInvoice(
+                referenceNote = note,
+                orderType = _orderType.value,
+                deliveryFee = if (_orderType.value == OrderType.DELIVERY) _deliveryFee.value else 0L,
+                discountType = _orderDiscountType.value,
+                discountValue = _orderDiscountValue.value,
+                customerId = _selectedCustomer.value?.id,
+                customerName = _selectedCustomer.value?.name ?: "عميل نقدي عام",
+                customerPhone = _customerPhone.value,
+                customerAddress = _customerAddress.value,
+                createdAt = System.currentTimeMillis(),
+            )
+
+        val heldItems = heldItemsFrom(currentCart)
+
+        repository.insertHeldInvoiceWithItems(heldInvoice, heldItems)
+
+        // Clear active cart & reset customer details
+        clearCart()
+        _selectedCustomer.value = null
+        _customerPhone.value = ""
+        _customerAddress.value = ""
+
+        if (appSettings().enableSoundEffects) {
+            SoundHelper.playAddToCartBeep()
+        }
+
+        onSuccess()
+    }
+}
+
+internal fun CartOperations.restoreHeldInvoice(
+    details: HeldInvoiceWithDetails,
+    autoHoldCurrentCartFirst: Boolean,
+    onComplete: () -> Unit,
+) {
+    scope.launch {
+        // سلة قيد تعديل فاتورة محفوظة لا تُعلّق تلقائياً (كانت ستتحول لنسخة مكررة من الفاتورة الأصلية)
+        val wasEditing = _editingOrderId.value != null
+        if (autoHoldCurrentCartFirst && !wasEditing && _cart.value.isNotEmpty()) {
+            val autoNote = "سلة سابقة تلقائية #${System.currentTimeMillis() % 1000}"
+            val heldInvoice =
+                HeldInvoice(
+                    referenceNote = autoNote,
+                    orderType = _orderType.value,
+                    deliveryFee = if (_orderType.value == OrderType.DELIVERY) _deliveryFee.value else 0L,
+                    discountType = _orderDiscountType.value,
+                    discountValue = _orderDiscountValue.value,
+                    customerId = _selectedCustomer.value?.id,
+                    customerName = _selectedCustomer.value?.name ?: "عميل نقدي عام",
+                    customerPhone = _customerPhone.value,
+                    customerAddress = _customerAddress.value,
+                    createdAt = System.currentTimeMillis(),
+                )
+            val heldItems = heldItemsFrom(_cart.value)
+            repository.insertHeldInvoiceWithItems(heldInvoice, heldItems)
+        }
+
+        // Restore details to current cart
+        _cart.value = details.cartItems
+        // الاسترجاع يلغي وضع التعديل؛ وإلا كان الدفع التالي سيستبدل الفاتورة القديمة بمحتوى المعلقة
+        _editingOrderId.value = null
+        _redeemedPoints.value = 0
+        _orderType.value = details.heldInvoice.orderType
+        _deliveryFee.value = details.heldInvoice.deliveryFee
+        _orderDiscountType.value = details.heldInvoice.discountType
+        _orderDiscountValue.value = details.heldInvoice.discountValue
+        _customerPhone.value = details.heldInvoice.customerPhone
+        _customerAddress.value = details.heldInvoice.customerAddress
+
+        if (details.heldInvoice.customerId != null) {
+            val customer = repository.allCustomers.first().firstOrNull { it.id == details.heldInvoice.customerId }
+            _selectedCustomer.value = customer
+        } else {
+            _selectedCustomer.value = null
+        }
+
+        // Delete restored invoice from held invoices
+        repository.deleteHeldInvoice(details.heldInvoice.id)
+
+        if (appSettings().enableSoundEffects) {
+            SoundHelper.playAddToCartBeep()
+        }
+
+        onComplete()
+    }
+}
+
+internal fun CartOperations.deleteHeldInvoice(heldInvoiceId: Long) {
+    if (!permissions.has(Permission.POS)) {
+        return
+    }
+    scope.launch {
+        repository.deleteHeldInvoice(heldInvoiceId)
+    }
+}
+
+internal fun CartOperations.loadOrderForEdit(
+    order: Order,
+    onSuccess: () -> Unit,
+) {
+    scope.launch {
+        val items = lookups.getOrderItemsForOrderSync(order.id)
+        val allProds = repository.getAllProductsSync()
+        val allAddonsList = allProductAddons()
+        val newCart = mutableListOf<CartItem>()
+        for (item in items) {
+            val prod =
+                allProds.firstOrNull { it.id == item.productId } ?: Product(
+                    id = item.productId,
+                    name = item.productName,
+                    categoryId = null,
+                    price = item.unitPrice,
+                )
+            newCart.add(
+                CartItem(
+                    product = prod,
+                    quantity = item.quantity,
+                    itemDiscountType = item.discountType,
+                    itemDiscountValue = item.discountValue,
+                    itemNote = item.itemNote,
+                    selectedAddons =
+                        item.addonNames.mapNotNull { n ->
+                            allAddonsList.firstOrNull { it.name == n }
+                        },
+                ),
+            )
+        }
+        _cart.value = newCart
+        _customerPhone.value = order.customerPhone
+        _customerAddress.value = order.customerAddress
+        _orderDiscountType.value = order.discountType
+        _orderDiscountValue.value = order.discountValue
+        _redeemedPoints.value = 0
+        _orderType.value = order.orderType
+        _deliveryFee.value = order.deliveryFee
+        val cust =
+            if (order.customerId != null && order.customerId > 0) {
+                repository.allCustomers.first().firstOrNull { it.id == order.customerId }
+            } else {
+                null
+            }
+        _selectedCustomer.value = cust
+        _editingOrderId.value = order.id
+        onSuccess()
+    }
+}

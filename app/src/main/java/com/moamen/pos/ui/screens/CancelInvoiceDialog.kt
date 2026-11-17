@@ -74,6 +74,7 @@ import com.moamen.pos.ui.icons.Search
 import com.moamen.pos.ui.icons.Warning
 import com.moamen.pos.ui.theme.PosDanger
 import com.moamen.pos.ui.viewmodel.PosViewModel
+import com.moamen.pos.ui.viewmodel.ReturnsViewModel
 import com.moamen.pos.ui.viewmodel.SuppliersViewModel
 import com.moamen.pos.util.AppDateFormatter
 import com.moamen.pos.util.Money
@@ -95,6 +96,7 @@ fun CancelInvoiceDialog(
 ) {
     val context = LocalContext.current
     val suppliersViewModel: SuppliersViewModel = koinViewModel()
+    val returnsViewModel: ReturnsViewModel = koinViewModel()
     val purchaseInvoices by suppliersViewModel.purchaseInvoices.collectAsStateWithLifecycle()
     val appSettings by viewModel.appSettings.collectAsStateWithLifecycle()
 
@@ -314,7 +316,7 @@ fun CancelInvoiceDialog(
                                         currency = appSettings.currencySymbol,
                                         dateText = sdf.format(Date(order.createdAt)),
                                         onPreviewClick = {
-                                            viewModel.reprintOrder(order) { text ->
+                                            returnsViewModel.reprintOrder(order) { text ->
                                                 orderToPreview = order
                                                 receiptToView = text
                                             }
@@ -350,7 +352,7 @@ fun CancelInvoiceDialog(
                                         currency = appSettings.currencySymbol,
                                         dateText = sdf.format(Date(inv.createdAt)),
                                         onPreviewClick = {
-                                            viewModel.reprintPurchaseInvoice(inv) { text ->
+                                            suppliersViewModel.reprintPurchaseInvoice(inv) { text ->
                                                 orderToPreview = null
                                                 receiptToView = text
                                             }
@@ -370,7 +372,7 @@ fun CancelInvoiceDialog(
     purchaseInvoiceToCancel?.let { targetInvoice ->
         var previewLines by remember(targetInvoice.id) { mutableStateOf<List<CancelPreviewLine>?>(null) }
         LaunchedEffect(targetInvoice.id) {
-            viewModel.loadPurchaseItemsSync(
+            suppliersViewModel.loadPurchaseItemsSync(
                 targetInvoice.id,
                 onLoaded = { items ->
                     previewLines =
@@ -437,7 +439,7 @@ fun CancelInvoiceDialog(
                     onClick = {
                         val toCancel = targetInvoice
                         purchaseInvoiceToCancel = null
-                        viewModel.cancelPurchaseInvoice(toCancel.id, cancelReason) { success, msg ->
+                        suppliersViewModel.cancelPurchaseInvoice(toCancel.id, cancelReason) { success, msg ->
                             Toast.makeText(context, msg, Toast.LENGTH_LONG).show()
                         }
                     },
@@ -460,7 +462,7 @@ fun CancelInvoiceDialog(
     orderToCancel?.let { targetOrder ->
         var previewLines by remember(targetOrder.id) { mutableStateOf<List<CancelPreviewLine>?>(null) }
         LaunchedEffect(targetOrder.id) {
-            viewModel.loadOrderItems(targetOrder.id) { items ->
+            returnsViewModel.loadOrderItems(targetOrder.id) { items ->
                 previewLines =
                     items.map {
                         CancelPreviewLine(
@@ -522,7 +524,7 @@ fun CancelInvoiceDialog(
                     onClick = {
                         val toCancel = targetOrder
                         orderToCancel = null
-                        viewModel.cancelOrder(toCancel.id, cancelReason) { success, msg ->
+                        returnsViewModel.cancelOrder(toCancel.id, cancelReason) { success, msg ->
                             Toast.makeText(context, msg, Toast.LENGTH_LONG).show()
                         }
                     },

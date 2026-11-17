@@ -14,11 +14,14 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import com.moamen.pos.data.model.Customer
+import com.moamen.pos.ui.viewmodel.PartiesViewModel
 import com.moamen.pos.ui.viewmodel.PosViewModel
+import org.koin.androidx.compose.koinViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -27,6 +30,7 @@ fun CustomerProfileAddressDialogs(
     liveCustomer: Customer,
     uiState: CustomerProfileState,
 ) {
+    val partiesViewModel: PartiesViewModel = koinViewModel()
     val context = LocalContext.current
 
     if (uiState.showEditPrimaryAddressDialog) {
@@ -45,7 +49,7 @@ fun CustomerProfileAddressDialogs(
             },
             confirmButton = {
                 Button(onClick = {
-                    viewModel.updatePrimaryAddress(liveCustomer.id, text) { ok, message ->
+                    partiesViewModel.updatePrimaryAddress(liveCustomer.id, text) { ok, message ->
                         Toast.makeText(context, message, Toast.LENGTH_SHORT).show()
                         if (ok) uiState.showEditPrimaryAddressDialog = false
                     }
@@ -58,7 +62,7 @@ fun CustomerProfileAddressDialogs(
     }
 
     if (uiState.showAddAddressDialog) {
-        var text by remember { mutableStateOf("") }
+        var text by rememberSaveable { mutableStateOf("") }
         AlertDialog(
             onDismissRequest = { uiState.showAddAddressDialog = false },
             title = { Text("إضافة عنوان إضافي") },
@@ -74,7 +78,7 @@ fun CustomerProfileAddressDialogs(
             confirmButton = {
                 Button(onClick = {
                     if (text.isNotBlank()) {
-                        viewModel.addExtraAddress(liveCustomer.id, text)
+                        partiesViewModel.addExtraAddress(liveCustomer.id, text)
                         uiState.showAddAddressDialog = false
                     }
                 }) { Text("إضافة") }
@@ -102,7 +106,7 @@ fun CustomerProfileAddressDialogs(
             confirmButton = {
                 Button(onClick = {
                     if (text.isNotBlank()) {
-                        viewModel.updateExtraAddress(addressToEdit.id, text)
+                        partiesViewModel.updateExtraAddress(addressToEdit.id, text)
                         uiState.addressToEdit = null
                     }
                 }) { Text("حفظ") }
@@ -121,7 +125,7 @@ fun CustomerProfileAddressDialogs(
             confirmButton = {
                 Button(
                     onClick = {
-                        viewModel.deleteExtraAddress(a.id)
+                        partiesViewModel.deleteExtraAddress(a.id)
                         uiState.addressToDelete = null
                     },
                     colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error),

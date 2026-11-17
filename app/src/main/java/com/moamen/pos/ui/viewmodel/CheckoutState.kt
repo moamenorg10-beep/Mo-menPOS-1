@@ -11,7 +11,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
  * الـViewModel يبقي أسماءه القديمة (_lastCheckoutReceipt وغيرها) مراجع لهذه الكائنات نفسها، فلا تتغير
  * الواجهة العامة ولا سلوك أي دالة تقرأ هذه الحالة أو تكتبها.
  */
-internal class CheckoutState {
+class CheckoutState {
     val lastCheckoutReceipt = MutableStateFlow<String?>(null)
     val checkoutInProgress = MutableStateFlow(false)
     val lastCheckoutOrder = MutableStateFlow<Order?>(null)

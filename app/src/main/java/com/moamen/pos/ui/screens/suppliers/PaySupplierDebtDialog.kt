@@ -28,6 +28,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -53,7 +54,7 @@ fun PaySupplierDebtDialog(
     onDismiss: () -> Unit,
 ) {
     var amountInput by remember { mutableStateOf(if (supplier.balance > 0L) Money.toPounds(supplier.balance).toString() else "") }
-    var notesInput by remember { mutableStateOf("") }
+    var notesInput by rememberSaveable { mutableStateOf("") }
     val paymentAmount = amountInput.toDoubleOrNull()
 
     Dialog(

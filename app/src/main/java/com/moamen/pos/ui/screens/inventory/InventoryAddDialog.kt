@@ -40,14 +40,14 @@ import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import com.moamen.pos.ui.components.StockCategoryField
 import com.moamen.pos.ui.theme.PosPrimary
-import com.moamen.pos.ui.viewmodel.PosViewModel
+import com.moamen.pos.ui.viewmodel.InventoryViewModel
 import com.moamen.pos.util.AppSettings
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun InventoryAddDialog(
     uiState: InventoryScreenState,
-    viewModel: PosViewModel,
+    viewModel: InventoryViewModel,
     appSettings: AppSettings,
     existingCategories: List<String> = emptyList(),
 ) {

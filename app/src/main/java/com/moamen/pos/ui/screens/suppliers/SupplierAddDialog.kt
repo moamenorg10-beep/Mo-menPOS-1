@@ -38,7 +38,9 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import com.moamen.pos.ui.theme.PosPrimary
+import com.moamen.pos.ui.viewmodel.PartiesViewModel
 import com.moamen.pos.ui.viewmodel.PosViewModel
+import org.koin.androidx.compose.koinViewModel
 
 /** حوار إضافة مورد جديد. */
 @Composable
@@ -46,6 +48,7 @@ fun SupplierAddDialog(
     viewModel: PosViewModel,
     uiState: SuppliersScreenState,
 ) {
+    val partiesViewModel: PartiesViewModel = koinViewModel()
     val context = LocalContext.current
 
     // Modal: Add New Supplier
@@ -169,7 +172,7 @@ fun SupplierAddDialog(
                             Button(
                                 onClick = {
                                     if (uiState.nameInput.isNotBlank()) {
-                                        viewModel.addSupplier(
+                                        partiesViewModel.addSupplier(
                                             name = uiState.nameInput,
                                             category = uiState.categoryInput,
                                             phone = uiState.phoneInput,

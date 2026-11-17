@@ -1,7 +1,11 @@
 package com.moamen.pos
 
+import android.app.Application
+import android.content.Context
+import androidx.test.core.app.ApplicationProvider
 import com.moamen.pos.data.model.PurchaseInvoice
 import com.moamen.pos.data.model.Supplier
+import com.moamen.pos.data.repository.LookupRepository
 import com.moamen.pos.data.repository.PosRepository
 import com.moamen.pos.ui.viewmodel.SuppliersViewModel
 import kotlinx.coroutines.Dispatchers
@@ -45,7 +49,7 @@ class SuppliersViewModelTest : StockTestBase() {
                     paidAmount = 500L,
                 ),
             )
-            val viewModel = SuppliersViewModel(PosRepository(dao))
+            val viewModel = SuppliersViewModel(ApplicationProvider.getApplicationContext<Context>() as Application, PosRepository(dao), LookupRepository(dao))
 
             val supplier = viewModel.suppliers.first { suppliers -> suppliers.any { it.id == supplierId } }
             val invoices = viewModel.purchaseInvoicesForSupplier(supplierId).first { it.isNotEmpty() }

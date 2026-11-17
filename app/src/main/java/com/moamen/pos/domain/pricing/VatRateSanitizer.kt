@@ -1,4 +1,4 @@
-package com.moamen.pos.util
+package com.moamen.pos.domain.pricing
 
 /**
  * ينظّف نسبة الضريبة المخزنة. دالة نقية (بلا Android) كي تُختبر مباشرة.

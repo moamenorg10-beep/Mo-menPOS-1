@@ -17,18 +17,16 @@ import com.moamen.pos.data.model.Product
 import com.moamen.pos.data.model.StockItem
 import com.moamen.pos.ui.screens.ProductVariantsDialog
 import com.moamen.pos.ui.screens.barcode.BarcodeScannerModal
-import com.moamen.pos.ui.viewmodel.PosViewModel
 import com.moamen.pos.ui.viewmodel.ProductsViewModel
 import com.moamen.pos.util.AppSettings
 import com.moamen.pos.util.Money
 import com.moamen.pos.util.Qty
-import org.koin.androidx.compose.koinViewModel
 
 /** مضيف حوارات شاشة المنتجات بالترتيب الأصلي نفسه. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ProductsDialogsHost(
-    viewModel: PosViewModel,
+    viewModel: ProductsViewModel,
     uiState: ProductsScreenState,
     allCategories: List<String>,
     allCategoriesList: List<Category>,
@@ -56,7 +54,7 @@ fun ProductsDialogsHost(
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun ProductCrudDialogs(
-    viewModel: PosViewModel,
+    viewModel: ProductsViewModel,
     uiState: ProductsScreenState,
     allCategories: List<String>,
     allCategoriesList: List<Category>,
@@ -204,15 +202,14 @@ private fun ProductCrudDialogs(
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun ProductAuxDialogs(
-    viewModel: PosViewModel,
+    viewModel: ProductsViewModel,
     uiState: ProductsScreenState,
     allCategoriesList: List<Category>,
     allStockItems: List<StockItem>,
     appSettings: AppSettings,
 ) {
     val context = LocalContext.current
-    val productsViewModel: ProductsViewModel = koinViewModel()
-    val allProductViews by productsViewModel.productViews.collectAsStateWithLifecycle()
+    val allProductViews by viewModel.productViews.collectAsStateWithLifecycle()
 
     if (uiState.showAddCategoryDialog || uiState.categoryToEdit != null) {
         AddEditCategoryDialog(

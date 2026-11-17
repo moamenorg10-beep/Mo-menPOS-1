@@ -19,10 +19,12 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.moamen.pos.ui.viewmodel.PosViewModel
+import com.moamen.pos.ui.viewmodel.SettingsViewModel
 import com.moamen.pos.util.AppLog
 import com.moamen.pos.util.AppSettings
 import com.moamen.pos.util.ImageStorage
 import com.moamen.pos.util.withFeatureDefaults
+import org.koin.androidx.compose.koinViewModel
 
 private const val BACKUP_PATH_SAVE_FAILED = "تعذر حفظ مسار النسخ الاحتياطي"
 
@@ -33,6 +35,7 @@ fun AppSettingsScreen(
     onBack: () -> Unit,
     onOpenSyncSettings: () -> Unit = {},
 ) {
+    val settingsViewModel: SettingsViewModel = koinViewModel()
     val context = LocalContext.current
     val currentSettings by viewModel.appSettings.collectAsStateWithLifecycle()
 
@@ -76,7 +79,7 @@ fun AppSettingsScreen(
 
     /** يحفظ التعديل ويعيد true إن قُبل. عند الرفض (غير مدير) يُعرض تنبيه ولا يجوز للمستدعي إظهار رسالة نجاح. */
     fun applyAndSave(newSettings: AppSettings): Boolean =
-        if (viewModel.updateAppSettings(newSettings)) {
+        if (settingsViewModel.updateAppSettings(newSettings)) {
             settings = newSettings
             true
         } else {

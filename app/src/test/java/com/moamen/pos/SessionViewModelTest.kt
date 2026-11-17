@@ -1,5 +1,6 @@
 package com.moamen.pos
 
+import androidx.test.core.app.ApplicationProvider
 import com.moamen.pos.data.model.User
 import com.moamen.pos.data.repository.PosRepository
 import com.moamen.pos.ui.viewmodel.SessionState
@@ -33,7 +34,7 @@ class SessionViewModelTest : StockTestBase() {
     fun currentUserIsSharedFromSessionState() =
         runTest(testDispatcher) {
             val sessionState = SessionState()
-            val viewModel = SessionViewModel(PosRepository(dao), sessionState)
+            val viewModel = SessionViewModel(ApplicationProvider.getApplicationContext(), PosRepository(dao), sessionState)
             val user = User(username = "session", displayName = "Session", passwordHash = "test")
 
             sessionState.currentUser.value = user

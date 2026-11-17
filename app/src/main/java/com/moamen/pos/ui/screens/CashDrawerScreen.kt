@@ -43,6 +43,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -89,10 +90,10 @@ fun CashDrawerScreen(
     val transactions by shiftsViewModel.cashTransactions.collectAsStateWithLifecycle()
     val appSettings by viewModel.appSettings.collectAsStateWithLifecycle()
 
-    var showAdjustmentDialog by remember { mutableStateOf(false) }
-    var adjustmentType by remember { mutableStateOf("IN") }
-    var amountInput by remember { mutableStateOf("") }
-    var reasonInput by remember { mutableStateOf("") }
+    var showAdjustmentDialog by rememberSaveable { mutableStateOf(false) }
+    var adjustmentType by rememberSaveable { mutableStateOf("IN") }
+    var amountInput by rememberSaveable { mutableStateOf("") }
+    var reasonInput by rememberSaveable { mutableStateOf("") }
 
     val sdf = remember { AppDateFormatter("yyyy/MM/dd HH:mm", Locale.forLanguageTag("ar")) }
 
@@ -346,7 +347,7 @@ fun CashDrawerScreen(
                                 onClick = {
                                     val amt = amountInput.toDoubleOrNull() ?: 0.0
                                     if (amt.isFinite() && amt > 0) {
-                                        viewModel.addCashAdjustment(
+                                        shiftsViewModel.addCashAdjustment(
                                             type = adjustmentType,
                                             amount = amt,
                                             reason = reasonInput.ifBlank { if (adjustmentType == "IN") "توريد نقد" else "صرف نقد" },
