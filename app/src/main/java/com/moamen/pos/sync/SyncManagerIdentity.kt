@@ -3,10 +3,10 @@ package com.moamen.pos.sync
 import com.moamen.pos.data.model.AuditAction
 import com.moamen.pos.data.model.DeviceInfo
 import com.moamen.pos.sync.SyncManager.Companion.MAX_FLUSH_PASSES
-import java.io.IOException
-import java.util.UUID
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.update
+import java.io.IOException
+import java.util.UUID
 
 /** وسيط ثلاث قياسات لفرق الساعة عن Drive. 0 إن لم يعد أي رد وقت الخادم. */
 internal suspend fun SyncManager.measureClockOffset(): Long {

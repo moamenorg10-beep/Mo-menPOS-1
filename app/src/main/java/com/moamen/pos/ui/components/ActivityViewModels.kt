@@ -21,10 +21,8 @@ private tailrec fun Context.findComponentActivity(): ComponentActivity =
  * فلو أخذت كل شاشة نسختها لما رأى حوار التأكيد في الواجهة العلوية طلباً صدر من شاشة النسخ الاحتياطي.
  */
 @Composable
-fun activitySyncBackupViewModel(): SyncBackupViewModel =
-    koinViewModel(viewModelStoreOwner = LocalContext.current.findComponentActivity())
+fun activitySyncBackupViewModel(): SyncBackupViewModel = koinViewModel(viewModelStoreOwner = LocalContext.current.findComponentActivity())
 
 /** نسخة [PartiesViewModel] المرتبطة بالنشاط: حالة المكالمة الواردة داخلها وتصل إليها واجهة المتصل والمستقبِل معاً. */
 @Composable
-fun activityPartiesViewModel(): PartiesViewModel =
-    koinViewModel(viewModelStoreOwner = LocalContext.current.findComponentActivity())
+fun activityPartiesViewModel(): PartiesViewModel = koinViewModel(viewModelStoreOwner = LocalContext.current.findComponentActivity())

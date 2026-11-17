@@ -301,7 +301,6 @@ internal class CategoriesAndProducts(
 )
 
 internal fun readCategoriesAndProducts(root: JSONObject): CategoriesAndProducts {
-
     // الفئات أولاً: المنتجات تشير إليها بالمعرّف (والنسخ القديمة بالاسم فتُحوَّل أدناه)
     val parsedCategories = mutableListOf<Category>()
     val categoriesArr = root.optJSONArray("categories")

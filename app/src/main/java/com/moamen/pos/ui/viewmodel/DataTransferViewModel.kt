@@ -72,4 +72,5 @@ class DataTransferViewModel(
     fun exportOrdersExcel(onReady: (String) -> Unit) = dataTransfer.exportOrdersExcel(onReady)
 
     // --- Expenses Excel Export ---
-    fun exportExpensesExcel(onReady: (String) -> Unit) = dataTransfer.exportExpensesExcel(onReady)}
+    fun exportExpensesExcel(onReady: (String) -> Unit) = dataTransfer.exportExpensesExcel(onReady)
+}

@@ -64,4 +64,5 @@ class SyncBackupViewModel(
     // Reset
     // =========================================================================
 
-    fun factoryResetApp(onComplete: (Boolean) -> Unit) = backup.factoryResetApp(onComplete)}
+    fun factoryResetApp(onComplete: (Boolean) -> Unit) = backup.factoryResetApp(onComplete)
+}

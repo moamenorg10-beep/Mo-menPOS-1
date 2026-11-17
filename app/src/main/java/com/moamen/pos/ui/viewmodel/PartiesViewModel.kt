@@ -147,4 +147,5 @@ class PartiesViewModel(
         address: String,
         notes: String,
         onSaved: (Customer) -> Unit = {},
-    ) = parties.saveCustomerFromCall(name, phone, address, notes, onSaved)}
+    ) = parties.saveCustomerFromCall(name, phone, address, notes, onSaved)
+}

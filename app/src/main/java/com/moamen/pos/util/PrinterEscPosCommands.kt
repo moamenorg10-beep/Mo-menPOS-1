@@ -1,8 +1,7 @@
 package com.moamen.pos.util
 
-
 /** ثوابت أوامر ESC/POS (مقتطعة من PrinterConfigManager دون تغيير سلوك). */
-open class PrinterEscPosCommands() {
+open class PrinterEscPosCommands {
     // =========================================================================
     // ESC/POS COMMAND GENERATION WITH CUSTOMIZED PREFERENCES
     // =========================================================================

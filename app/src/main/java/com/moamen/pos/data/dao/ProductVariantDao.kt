@@ -397,5 +397,4 @@ interface ProductVariantDao : ProductVariantQueriesDao {
         }
         return productId
     }
-
 }

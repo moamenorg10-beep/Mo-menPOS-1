@@ -375,5 +375,4 @@ internal class CartOperations(
         _orderDiscountType.value = DiscountType.FIXED
         _orderDiscountValue.value = discountAmount
     }
-
 }

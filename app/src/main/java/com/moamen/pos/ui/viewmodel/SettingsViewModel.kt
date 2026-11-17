@@ -57,4 +57,5 @@ class SettingsViewModel(
     fun printProductBarcodeLabel(
         product: Product,
         onResult: (Boolean, String) -> Unit = { _, _ -> },
-    ) = settingsPrinting.printProductBarcodeLabel(product, onResult)}
+    ) = settingsPrinting.printProductBarcodeLabel(product, onResult)
+}
