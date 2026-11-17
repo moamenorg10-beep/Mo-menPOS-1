@@ -38,7 +38,7 @@ kover = "0.9.11"
 desugarJdkLibs = "2.1.5"
 androidxBenchmark = "1.5.0"
 androidxBaselineProfile = "1.5.0"
-koin = "4.2.0"
+koin = "4.2.2"
 
 
 [libraries]
