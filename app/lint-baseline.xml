@@ -19,7 +19,7 @@
         errorLine2="                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/moamen/pos/util/ImageStorage.kt"
-            line="94"
+            line="102"
             column="23"/>
     </issue>
 
@@ -30,7 +30,7 @@
         errorLine2="        ~~~~~~~~~~~~~~">
         <location
             file="build.gradle.kts"
-            line="18"
+            line="39"
             column="9"/>
     </issue>
 
@@ -41,7 +41,7 @@
         errorLine2="                                        ~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/moamen/pos/ui/screens/barcode/BarcodeScannerModal.kt"
-            line="106"
+            line="111"
             column="41"/>
     </issue>
 
@@ -52,7 +52,7 @@
         errorLine2="                                 ~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/moamen/pos/ui/screens/barcode/BarcodeScannerModal.kt"
-            line="116"
+            line="124"
             column="34"/>
     </issue>
 
@@ -63,7 +63,7 @@
         errorLine2="                             ~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/moamen/pos/ui/screens/barcode/BarcodeScannerModal.kt"
-            line="118"
+            line="126"
             column="30"/>
     </issue>
 
@@ -74,7 +74,7 @@
         errorLine2="                          ~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/moamen/pos/ui/screens/barcode/BarcodeScannerModal.kt"
-            line="119"
+            line="127"
             column="27"/>
     </issue>
 
@@ -96,7 +96,7 @@
         errorLine2="    ~~~~~~~~">
         <location
             file="src/main/java/com/moamen/pos/ui/components/SearchableDropdown.kt"
-            line="69"
+            line="71"
             column="5"/>
     </issue>
 
@@ -107,7 +107,7 @@
         errorLine2="                                                   ~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/moamen/pos/ui/screens/barcode/BarcodeScannerModal.kt"
-            line="116"
+            line="124"
             column="52"/>
     </issue>
 
@@ -125,12 +125,12 @@
     <issue
         id="AutoboxingStateCreation"
         message="Prefer `mutableIntStateOf` instead of `mutableStateOf`"
-        errorLine1="    var tick by remember { mutableStateOf(0) }"
-        errorLine2="                           ~~~~~~~~~~~~~~">
+        errorLine1="    var tick by rememberSaveable { mutableStateOf(0) }"
+        errorLine2="                                   ~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/moamen/pos/ui/screens/ActivationScreen.kt"
-            line="129"
-            column="28"/>
+            line="99"
+            column="36"/>
     </issue>
 
     <issue
@@ -140,7 +140,7 @@
         errorLine2="                                               ~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/moamen/pos/ui/screens/appsettings/AppSettingsContent.kt"
-            line="41"
+            line="46"
             column="48"/>
     </issue>
 
@@ -169,23 +169,23 @@
     <issue
         id="AutoboxingStateCreation"
         message="Prefer `mutableLongStateOf` instead of `mutableStateOf`"
-        errorLine1="    var customStartMillis by remember { mutableStateOf(savedPeriod?.startMillis ?: defaultStartMillis) }"
-        errorLine2="                                        ~~~~~~~~~~~~~~">
+        errorLine1="    var customStartMillis by rememberSaveable { mutableStateOf(savedPeriod?.startMillis ?: defaultStartMillis) }"
+        errorLine2="                                                ~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/moamen/pos/ui/screens/reports/ReportsScreen.kt"
-            line="83"
-            column="41"/>
+            line="66"
+            column="49"/>
     </issue>
 
     <issue
         id="AutoboxingStateCreation"
         message="Prefer `mutableLongStateOf` instead of `mutableStateOf`"
-        errorLine1="    var customEndMillis by remember { mutableStateOf(savedPeriod?.endMillis ?: defaultEndMillis) }"
-        errorLine2="                                      ~~~~~~~~~~~~~~">
+        errorLine1="    var customEndMillis by rememberSaveable { mutableStateOf(savedPeriod?.endMillis ?: defaultEndMillis) }"
+        errorLine2="                                              ~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/moamen/pos/ui/screens/reports/ReportsScreen.kt"
-            line="84"
-            column="39"/>
+            line="67"
+            column="47"/>
     </issue>
 
     <issue
@@ -195,19 +195,19 @@
         errorLine2="                                    ~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/moamen/pos/ui/screens/sync/SyncUiHelpers.kt"
-            line="119"
+            line="123"
             column="37"/>
     </issue>
 
     <issue
         id="AutoboxingStateCreation"
         message="Prefer `mutableLongStateOf` instead of `mutableStateOf`"
-        errorLine1="    var editingId by remember { mutableStateOf(0L) }"
-        errorLine2="                                ~~~~~~~~~~~~~~">
+        errorLine1="    var editingId by rememberSaveable { mutableStateOf(0L) }"
+        errorLine2="                                        ~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/moamen/pos/ui/screens/inventory/UnitConversionsDialog.kt"
-            line="65"
-            column="33"/>
+            line="66"
+            column="41"/>
     </issue>
 
     <issue
@@ -375,23 +375,12 @@
 
     <issue
         id="UseKtx"
-        message="Use the KTX extension function `String.toUri` instead?"
-        errorLine1="    val uri = Uri.parse(&quot;https://api.whatsapp.com/send?phone=$SUPPORT_WHATSAPP&amp;text=$message&quot;)"
-        errorLine2="              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/java/com/moamen/pos/ui/screens/ActivationScreen.kt"
-            line="109"
-            column="15"/>
-    </issue>
-
-    <issue
-        id="UseKtx"
         message="Use the KTX extension function `SharedPreferences.edit` instead?"
         errorLine1="                        prefs.edit().putString(&quot;storeLogoUri&quot;, resolved).apply()"
         errorLine2="                        ~~~~~~~~~~~~">
         <location
             file="src/main/java/com/moamen/pos/util/AppSettingsManager.kt"
-            line="179"
+            line="180"
             column="25"/>
     </issue>
 
@@ -402,7 +391,7 @@
         errorLine2="        ^">
         <location
             file="src/main/java/com/moamen/pos/util/AppSettingsManager.kt"
-            line="276"
+            line="277"
             column="9"/>
     </issue>
 
@@ -424,7 +413,7 @@
         errorLine2="                          ~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/moamen/pos/util/AutoBackupManager.kt"
-            line="150"
+            line="159"
             column="27"/>
     </issue>
 
@@ -435,7 +424,7 @@
         errorLine2="                ~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/moamen/pos/ui/viewmodel/BackupOperations.kt"
-            line="211"
+            line="290"
             column="17"/>
     </issue>
 
@@ -446,7 +435,7 @@
         errorLine2="                            ~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/moamen/pos/ui/viewmodel/BackupOperations.kt"
-            line="244"
+            line="335"
             column="29"/>
     </issue>
 
@@ -501,7 +490,7 @@
         errorLine2="                    ~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/moamen/pos/sync/FolderAuth.kt"
-            line="21"
+            line="24"
             column="21"/>
     </issue>
 
@@ -512,7 +501,7 @@
         errorLine2="                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/moamen/pos/util/ImageStorage.kt"
-            line="61"
+            line="60"
             column="24"/>
     </issue>
 
@@ -523,7 +512,7 @@
         errorLine2="                          ~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/moamen/pos/util/ImageStorage.kt"
-            line="213"
+            line="240"
             column="27"/>
     </issue>
 
@@ -578,7 +567,7 @@
         errorLine2="                        ~~~~~~~~~~~~">
         <location
             file="src/main/java/com/moamen/pos/util/PrinterConfig.kt"
-            line="116"
+            line="45"
             column="25"/>
     </issue>
 
@@ -589,7 +578,7 @@
         errorLine2="                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/moamen/pos/util/ReceiptBitmapRenderer.kt"
-            line="104"
+            line="107"
             column="27"/>
     </issue>
 
@@ -600,7 +589,7 @@
         errorLine2="                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/moamen/pos/util/ReceiptBitmapRenderer.kt"
-            line="107"
+            line="110"
             column="23"/>
     </issue>
 
@@ -611,7 +600,7 @@
         errorLine2="            ~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/moamen/pos/util/ReceiptBitmapRenderer.kt"
-            line="210"
+            line="220"
             column="13"/>
     </issue>
 
@@ -622,18 +611,7 @@
         errorLine2="            ~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/moamen/pos/util/ReceiptBitmapRenderer.kt"
-            line="233"
-            column="13"/>
-    </issue>
-
-    <issue
-        id="UseKtx"
-        message="Use the KTX extension function `Canvas.withTranslation` instead?"
-        errorLine1="            canvas.save()"
-        errorLine2="            ~~~~~~~~~~~~~">
-        <location
-            file="src/main/java/com/moamen/pos/ui/screens/reports/ReportRenderer.kt"
-            line="152"
+            line="243"
             column="13"/>
     </issue>
 
@@ -644,7 +622,7 @@
         errorLine2="                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/moamen/pos/ui/screens/reports/ReportRenderer.kt"
-            line="424"
+            line="125"
             column="26"/>
     </issue>
 
@@ -655,7 +633,7 @@
         errorLine2="                    ~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/moamen/pos/ui/screens/reports/ReportRenderer.kt"
-            line="430"
+            line="131"
             column="21"/>
     </issue>
 
@@ -666,7 +644,7 @@
         errorLine2="                    ~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/moamen/pos/ui/screens/reports/ReportRenderer.kt"
-            line="513"
+            line="213"
             column="21"/>
     </issue>
 
@@ -677,7 +655,7 @@
         errorLine2="                ~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/moamen/pos/ui/screens/reports/ReportRenderer.kt"
-            line="528"
+            line="228"
             column="17"/>
     </issue>
 
@@ -732,7 +710,7 @@
         errorLine2="               ~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/moamen/pos/sync/SafSyncTransport.kt"
-            line="38"
+            line="39"
             column="16"/>
     </issue>
 
