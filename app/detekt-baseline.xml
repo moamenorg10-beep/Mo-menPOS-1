@@ -10,7 +10,10 @@
     <ID>ComplexCondition:OrderDao.kt$OrderDao$cartItems.isEmpty() || order.totalAmount &lt; 0L || order.taxAmount &lt; 0L || order.deliveryFee &lt; 0L || order.discountAmount &lt; 0L || pointsRedeemed &lt; 0</ID>
     <ID>ComplexCondition:OrderDao.kt$OrderDao$loyaltyCustomer == null || pointsRedeemed &gt; loyaltyCustomer.points || order.discountType != DiscountType.FIXED || Money.fromPounds(order.discountValue) != redemptionValueQirsh || redemptionValueQirsh &gt; itemsSubtotal</ID>
     <ID>ComplexCondition:PartiesOperations.kt$PartiesOperations$(primaryOwner != null &amp;&amp; primaryOwner.id != customerId) || (secondaryOwner != null &amp;&amp; secondaryOwner.customerId != customerId)</ID>
+<<<<<<< HEAD
     <ID>ComplexCondition:PosRepository.kt$PosRepository$!taxRate.isFinite() || taxRate !in 0.0..1.0 || deliveryFee &lt; 0L || !orderDiscountValue.isFinite() || orderDiscountValue &lt; 0.0 || orderDiscountType !in VALID_ORDER_DISCOUNT_TYPES || (orderDiscountType == DiscountType.PERCENTAGE &amp;&amp; orderDiscountValue &gt; 100.0) || cashPaid &lt; 0L || cardPaid &lt; 0L || qrPaid &lt; 0L || creditAmount &lt; 0L || cartItems.any { item -&gt; item.quantity &lt;= 0L || item.product.price &lt; 0L || !item.itemDiscountValue.isFinite() || item.itemDiscountValue &lt; 0.0 || item.itemDiscountType !in VALID_ORDER_DISCOUNT_TYPES || (item.itemDiscountType == DiscountType.PERCENTAGE &amp;&amp; item.itemDiscountValue &gt; 100.0) }</ID>
+=======
+>>>>>>> branch 'main' of https://github.com/moamenorg10-beep/Mo-menPOS-1.git
     <ID>ComplexCondition:PosRepositoryOperations.kt$!taxRate.isFinite() || taxRate !in 0.0..1.0 || deliveryFee &lt; 0L || !orderDiscountValue.isFinite() || orderDiscountValue &lt; 0.0 || orderDiscountType !in VALID_ORDER_DISCOUNT_TYPES || (orderDiscountType == DiscountType.PERCENTAGE &amp;&amp; orderDiscountValue &gt; 100.0) || cashPaid &lt; 0L || cardPaid &lt; 0L || qrPaid &lt; 0L || creditAmount &lt; 0L || cartItems.any { item -&gt; item.quantity &lt;= 0L || item.product.price &lt; 0L || !item.itemDiscountValue.isFinite() || item.itemDiscountValue &lt; 0.0 || item.itemDiscountType !in VALID_ORDER_DISCOUNT_TYPES || (item.itemDiscountType == DiscountType.PERCENTAGE &amp;&amp; item.itemDiscountValue &gt; 100.0) }</ID>
     <ID>ComplexCondition:PosScreen.kt$(orderType == OrderType.TAKEAWAY &amp;&amp; !appSettings.enableTakeawayOrder) || (orderType == OrderType.DELIVERY &amp;&amp; !appSettings.enableDeliveryOrder)</ID>
     <ID>ComplexCondition:PrinterConfig.kt$PrinterConfigManager$settings.openCashDrawer &amp;&amp; (order.cashPaid &gt; 0L || order.paymentMethod.contains("نقد", true) || order.paymentMethod.contains("CASH", true))</ID>
@@ -29,9 +32,13 @@
     <ID>ComplexCondition:StockDao.kt$StockDao$countHistoricalOrderItemsForIngredient(id) &gt; 0 || countPurchaseItemsForIngredient(id) &gt; 0 || countProductsUsingStockItem(id) &gt; 0 || countAddonsUsingStockItem(id) &gt; 0 || countVariantsUsingStockItem(id) &gt; 0 || countVariantRecipesForIngredient(id) &gt; 0</ID>
     <ID>ComplexCondition:StockDao.kt$StockDao$countRecipesForIngredient(id) &gt; 0 || countPurchaseItemsForIngredient(id) &gt; 0 || countHistoricalOrderItemsForIngredient(id) &gt; 0 || countNonOpeningMovements(id) &gt; 0 || countVariantRecipesForIngredient(id) &gt; 0 || countVariantsUsingStockItem(id) &gt; 0 || countProductsUsingStockItem(id) &gt; 0 || countAddonsUsingStockItem(id) &gt; 0</ID>
     <ID>ComplexCondition:StockDao.kt$StockDao$ingredient.stockQuantity != 0L || countRecipesForIngredient(id) &gt; 0 || countPurchaseItemsForIngredient(id) &gt; 0 || countHistoricalOrderItemsForIngredient(id) &gt; 0</ID>
+<<<<<<< HEAD
     <ID>ComplexCondition:SyncManager.kt$SyncManager$result.error == null &amp;&amp; (gapSuspected || trigger == SyncTrigger.RESUMED || trigger == SyncTrigger.JOINED)</ID>
     <ID>ComplexCondition:SyncManagerCycle.kt$result.error == null &amp;&amp; (gapSuspected || trigger == SyncTrigger.RESUMED || trigger == SyncTrigger.JOINED)</ID>
     <ID>ComplexCondition:SyncMergeEngine.kt$SyncMergeEngine$type != null &amp;&amp; refUuid != null &amp;&amp; itemId != null &amp;&amp; type.contains("RETURN")</ID>
+=======
+    <ID>ComplexCondition:SyncManagerCycle.kt$result.error == null &amp;&amp; (gapSuspected || trigger == SyncTrigger.RESUMED || trigger == SyncTrigger.JOINED)</ID>
+>>>>>>> branch 'main' of https://github.com/moamenorg10-beep/Mo-menPOS-1.git
     <ID>ComplexCondition:SyncMergeRowApplier.kt$type != null &amp;&amp; refUuid != null &amp;&amp; itemId != null &amp;&amp; type.contains("RETURN")</ID>
     <ID>ComplexCondition:TaxSettingsDialog.kt$enableTax &amp;&amp; (rate == null || !rate.isFinite() || rate &lt; 0.0 || rate &gt; 100.0)</ID>
     <ID>CyclomaticComplexMethod:ActivationScreen.kt$@Composable fun ActivationScreen(onActivated: () -&gt; Unit)</ID>
@@ -40,15 +47,22 @@
     <ID>CyclomaticComplexMethod:AddOrEditUserDialog.kt$@Composable fun AddOrEditUserDialog( user: User?, onDismiss: () -&gt; Unit, onSave: (User) -&gt; Unit, )</ID>
     <ID>CyclomaticComplexMethod:AppSettingsScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun AppSettingsScreen( viewModel: PosViewModel, onBack: () -&gt; Unit, onOpenSyncSettings: () -&gt; Unit = {}, )</ID>
     <ID>CyclomaticComplexMethod:AppSettingsSyncSection.kt$fun LazyListScope.AppSettingsSyncSection( uiState: AppSettingsScreenState, context: Context, syncBackupViewModel: SyncBackupViewModel, sessionViewModel: SessionViewModel, onOpenSyncSettings: () -&gt; Unit, )</ID>
+<<<<<<< HEAD
     <ID>CyclomaticComplexMethod:AppSettingsSyncSection.kt$fun LazyListScope.AppSettingsSyncSection( uiState: AppSettingsScreenState, context: Context, viewModel: PosViewModel, sessionViewModel: SessionViewModel, onOpenSyncSettings: () -&gt; Unit, )</ID>
+=======
+>>>>>>> branch 'main' of https://github.com/moamenorg10-beep/Mo-menPOS-1.git
     <ID>CyclomaticComplexMethod:ArabicEscPosHelper.kt$ArabicEscPosHelper$fun shapeArabic(text: String): String</ID>
     <ID>CyclomaticComplexMethod:ArabicIngredientCard.kt$@Composable fun ArabicIngredientCard( ingredient: Ingredient, isLowStock: Boolean, currencySymbol: String = "ج.م", onRestock: () -&gt; Unit, onWaste: () -&gt; Unit, onReconcile: () -&gt; Unit, onViewHistory: () -&gt; Unit, onEditThreshold: () -&gt; Unit, onDelete: () -&gt; Unit, onManageUnits: (() -&gt; Unit)? = null, onEditCategory: (() -&gt; Unit)? = null, )</ID>
     <ID>CyclomaticComplexMethod:AuthOperations.kt$AuthOperations$fun updateUser( user: User, onComplete: (Boolean, String) -&gt; Unit, )</ID>
     <ID>CyclomaticComplexMethod:BackupDao.kt$BackupDao$@Transaction suspend fun restoreFullDatabase( ingredients: List&lt;Ingredient&gt;, products: List&lt;Product&gt;, recipes: List&lt;Recipe&gt;, orders: List&lt;Order&gt;, orderItems: List&lt;OrderItem&gt;, expenses: List&lt;Expense&gt;, cashTransactions: List&lt;CashTransaction&gt;, customers: List&lt;Customer&gt;, suppliers: List&lt;Supplier&gt;, purchaseInvoices: List&lt;PurchaseInvoice&gt; = emptyList(), purchaseItems: List&lt;PurchaseItem&gt; = emptyList(), returnTransactions: List&lt;ReturnTransaction&gt; = emptyList(), returnItems: List&lt;ReturnItem&gt; = emptyList(), shifts: List&lt;Shift&gt; = emptyList(), users: List&lt;User&gt; = emptyList(), heldInvoices: List&lt;HeldInvoice&gt; = emptyList(), heldInvoiceItems: List&lt;HeldInvoiceItem&gt; = emptyList(), orderItemIngredients: List&lt;OrderItemIngredient&gt; = emptyList(), productAddons: List&lt;ProductAddon&gt; = emptyList(), productAttributes: List&lt;ProductAttribute&gt; = emptyList(), productAttributeValues: List&lt;ProductAttributeValue&gt; = emptyList(), productVariants: List&lt;ProductVariant&gt; = emptyList(), variantAttributeValues: List&lt;VariantAttributeValue&gt; = emptyList(), variantRecipes: List&lt;VariantRecipe&gt; = emptyList(), stockMovements: List&lt;StockMovement&gt; = emptyList(), stockBatches: List&lt;StockBatch&gt; = emptyList(), categories: List&lt;Category&gt; = emptyList(), unitConversions: List&lt;UnitConversion&gt; = emptyList(), restoreExtendedData: Boolean = false, customerPayments: List&lt;CustomerPayment&gt; = emptyList(), customerPhones: List&lt;CustomerPhone&gt; = emptyList(), customerAddresses: List&lt;CustomerAddress&gt; = emptyList(), purchaseReturnTransactions: List&lt;PurchaseReturnTransaction&gt; = emptyList(), purchaseReturnItems: List&lt;PurchaseReturnItem&gt; = emptyList(), auditLogs: List&lt;AuditLog&gt; = emptyList(), )</ID>
     <ID>CyclomaticComplexMethod:BackupDao.kt$private suspend fun BackupDao.insertRestoredParentTables( restoreExtendedData: Boolean, users: List&lt;User&gt;, cleanShifts: List&lt;Shift&gt;, customers: List&lt;Customer&gt;, customerPhones: List&lt;CustomerPhone&gt;, customerAddresses: List&lt;CustomerAddress&gt;, cleanPayments: List&lt;CustomerPayment&gt;, suppliers: List&lt;Supplier&gt;, ingredients: List&lt;Ingredient&gt;, cleanUnitConversions: List&lt;UnitConversion&gt;, categories: List&lt;Category&gt;, stockMovements: List&lt;StockMovement&gt;, stockBatches: List&lt;StockBatch&gt;, cleanProducts: List&lt;Product&gt;, productAddons: List&lt;ProductAddon&gt;, recipes: List&lt;Recipe&gt;, productAttributes: List&lt;ProductAttribute&gt;, productAttributeValues: List&lt;ProductAttributeValue&gt;, cleanVariants: List&lt;ProductVariant&gt;, variantAttributeValues: List&lt;VariantAttributeValue&gt;, variantRecipes: List&lt;VariantRecipe&gt;, )</ID>
+<<<<<<< HEAD
     <ID>CyclomaticComplexMethod:BackupRestorer.kt$BackupRestorer$fun parseFullBackupJson( jsonString: String, requireAllSections: Boolean, ): FullBackupData</ID>
     <ID>CyclomaticComplexMethod:BackupSectionsCatalog.kt$internal fun readCategoriesAndProducts(root: JSONObject): CategoriesAndProducts</ID>
     <ID>CyclomaticComplexMethod:BackupSerializer.kt$BackupSerializer$fun createFullBackupJson(data: FullBackupData): String</ID>
+=======
+    <ID>CyclomaticComplexMethod:BackupSectionsCatalog.kt$internal fun readCategoriesAndProducts(root: JSONObject): CategoriesAndProducts</ID>
+>>>>>>> branch 'main' of https://github.com/moamenorg10-beep/Mo-menPOS-1.git
     <ID>CyclomaticComplexMethod:BackupSerializerSectionsA.kt$internal fun appendCoreSalesBackupSections( root: JSONObject, data: FullBackupData, )</ID>
     <ID>CyclomaticComplexMethod:BackupSerializerSectionsA.kt$internal fun appendPartiesPurchasesBackupSections( root: JSONObject, data: FullBackupData, )</ID>
     <ID>CyclomaticComplexMethod:BackupSerializerSectionsB.kt$internal fun appendCatalogPeopleBackupSections( root: JSONObject, data: FullBackupData, )</ID>
@@ -80,13 +94,14 @@
     <ID>CyclomaticComplexMethod:PastShiftItemCard.kt$@Composable fun PastShiftItemCard( shift: Shift, currencySymbol: String, onViewZReport: () -&gt; Unit, onDelete: () -&gt; Unit, )</ID>
     <ID>CyclomaticComplexMethod:PaymentSplitDialog.kt$@Composable fun PaymentSplitDialog( totalAmount: Long, currencySymbol: String, onDismiss: () -&gt; Unit, onConfirm: (Long, Long, Long, Long) -&gt; Unit, allowSplit: Boolean = true, allowCredit: Boolean = true, creditHint: String? = null, defaultMethod: String = PaymentMethod.CASH, )</ID>
     <ID>CyclomaticComplexMethod:PermissionGate.kt$PermissionGate$fun has(vararg anyOf: Permission): Boolean</ID>
+<<<<<<< HEAD
     <ID>CyclomaticComplexMethod:PosRepository.kt$PosRepository$suspend fun checkout( cartItems: List&lt;CartItem&gt;, taxRate: Double = 0.15, paymentMethod: String = PaymentMethod.CASH, customerId: Long? = null, shiftId: Long? = null, customerName: String = "عميل نقدي عام", customerPhone: String = "", customerAddress: String = "", orderType: String = OrderType.DINE_IN, deliveryFee: Long = 0L, orderDiscountType: String = DiscountType.NONE, orderDiscountValue: Double = 0.0, pointsRedeemed: Int = 0, cashPaid: Long = 0L, cardPaid: Long = 0L, qrPaid: Long = 0L, creditAmount: Long = 0L, requireShift: Boolean = false, allowNegativeStock: Boolean = false, enableAutoBomDeduction: Boolean = true, blockExpiredSales: Boolean = false, userId: Long? = null, replaceOrderId: Long? = null, enableLoyaltyPoints: Boolean = true, ): Long</ID>
+=======
+>>>>>>> branch 'main' of https://github.com/moamenorg10-beep/Mo-menPOS-1.git
     <ID>CyclomaticComplexMethod:PosRepositoryOperations.kt$internal suspend fun runCheckout( dao: PosDao, cartItems: List&lt;CartItem&gt;, taxRate: Double, paymentMethod: String, customerId: Long?, shiftId: Long?, customerName: String, customerPhone: String, customerAddress: String, orderType: String, deliveryFee: Long, orderDiscountType: String, orderDiscountValue: Double, pointsRedeemed: Int, cashPaid: Long, cardPaid: Long, qrPaid: Long, creditAmount: Long, requireShift: Boolean, allowNegativeStock: Boolean, enableAutoBomDeduction: Boolean, blockExpiredSales: Boolean, userId: Long?, replaceOrderId: Long?, enableLoyaltyPoints: Boolean, ): Long</ID>
     <ID>CyclomaticComplexMethod:PosScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun PosScreen( viewModel: PosViewModel, onBack: () -&gt; Unit, onNavigateToShifts: (() -&gt; Unit)? = null, )</ID>
     <ID>CyclomaticComplexMethod:PrinterConfig.kt$PrinterConfigManager$fun generateCustomizedEscPosBytes( order: Order, items: List&lt;OrderItem&gt;, settings: PrinterSettings, currencySymbol: String = "ج.م", cashierName: String = "", ): ByteArray</ID>
-    <ID>CyclomaticComplexMethod:PrinterConfig.kt$PrinterConfigManager$fun generatePreviewText( order: Order, items: List&lt;OrderItem&gt;, settings: PrinterSettings, currencySymbol: String = "ج.م", cashierName: String = "", ): String</ID>
     <ID>CyclomaticComplexMethod:PrinterConfig.kt$PrinterConfigManager$fun getSettings(context: Context): PrinterSettings</ID>
-    <ID>CyclomaticComplexMethod:PrinterConfig.kt$PrinterConfigManager$private fun buildKitchenLines( order: Order, items: List&lt;OrderItem&gt;, settings: PrinterSettings, ): List&lt;KitchenLine&gt;</ID>
     <ID>CyclomaticComplexMethod:PrinterSettingsScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun PrinterSettingsScreen( viewModel: PosViewModel, onBack: () -&gt; Unit, )</ID>
     <ID>CyclomaticComplexMethod:PrinterTicketsAndLabels.kt$PrinterTicketsAndLabels$internal fun buildKitchenLines( order: Order, items: List&lt;OrderItem&gt;, settings: PrinterSettings, ): List&lt;KitchenLine&gt;</ID>
     <ID>CyclomaticComplexMethod:PrinterTicketsAndLabels.kt$PrinterTicketsAndLabels$internal fun generatePreviewText( order: Order, items: List&lt;OrderItem&gt;, settings: PrinterSettings, currencySymbol: String = "ج.م", cashierName: String = "", ): String</ID>
@@ -118,14 +133,10 @@
     <ID>CyclomaticComplexMethod:SwitchCashierDialog.kt$@Composable fun SwitchCashierDialog( currentName: String, registeredUsers: List&lt;User&gt; = emptyList(), onDismiss: () -&gt; Unit, onSelect: (String) -&gt; Unit, )</ID>
     <ID>CyclomaticComplexMethod:SyncCoordinator.kt$SyncCoordinator$private suspend fun pullFromPeer( peer: String, seenMax: Long?, acc: PullAccumulator, )</ID>
     <ID>CyclomaticComplexMethod:SyncCoordinator.kt$SyncCoordinator$suspend fun pullRemoteChanges(): PullReport</ID>
-    <ID>CyclomaticComplexMethod:SyncManager.kt$SyncManager$private suspend fun &lt;T&gt; guardedDestructiveLocked( acceptUnsentLoss: Boolean, actorUserId: Long?, reason: String, reset: IdentityReset, block: suspend () -&gt; T, ): GuardedResult&lt;T&gt;</ID>
-    <ID>CyclomaticComplexMethod:SyncManager.kt$SyncManager$private suspend fun runCycleLocked(trigger: SyncTrigger): CycleOutcome</ID>
     <ID>CyclomaticComplexMethod:SyncManager.kt$SyncManager$suspend fun setEnabled( enabled: Boolean, actorUserId: Long?, ): ToggleResult</ID>
     <ID>CyclomaticComplexMethod:SyncManagerCycle.kt$internal suspend fun SyncManager.runCycleLocked(trigger: SyncTrigger): CycleOutcome</ID>
     <ID>CyclomaticComplexMethod:SyncManagerIdentity.kt$internal suspend fun &lt;T&gt; SyncManager.guardedDestructiveLocked( acceptUnsentLoss: Boolean, actorUserId: Long?, reason: String, reset: IdentityReset, block: suspend () -&gt; T, ): GuardedResult&lt;T&gt;</ID>
     <ID>CyclomaticComplexMethod:SyncMergeEngine.kt$SyncMergeEngine$fun applyIncomingBatch( sqlite: SupportSQLiteDatabase, batchJson: JSONObject, overrideLocalDeviceId: String? = null, overrideStoreId: String? = null, ): ApplyBatchResult</ID>
-    <ID>CyclomaticComplexMethod:SyncMergeEngine.kt$SyncMergeEngine$private fun applyRowByConflictPolicy( sqlite: SupportSQLiteDatabase, tableName: String, rowUuid: String, values: ContentValues, incomingHlc: Long, incomingDeviceId: String, localDeviceId: String, affectedStockItems: MutableSet&lt;Long&gt;, affectedBatches: MutableSet&lt;Long&gt;, affectedCustomers: MutableSet&lt;Long&gt;, affectedSuppliers: MutableSet&lt;Long&gt;, ): Boolean</ID>
-    <ID>CyclomaticComplexMethod:SyncMergeEngine.kt$SyncMergeEngine$private fun resolveUniqueConstraintsBeforeInsert( sqlite: SupportSQLiteDatabase, tableName: String, values: ContentValues, incomingDeviceId: String, )</ID>
     <ID>CyclomaticComplexMethod:SyncMergeEngineStage4Test.kt$SyncMergeEngineStage4Test$@Test fun convergence_twoDevicesSellingSameBatch_convergeOnIdenticalQtyRemaining()</ID>
     <ID>CyclomaticComplexMethod:SyncMergeRowApplier.kt$internal fun SyncMergeEngine.applyRowByConflictPolicy( sqlite: SupportSQLiteDatabase, tableName: String, rowUuid: String, values: ContentValues, incomingHlc: Long, incomingDeviceId: String, localDeviceId: String, affectedStockItems: MutableSet&lt;Long&gt;, affectedBatches: MutableSet&lt;Long&gt;, affectedCustomers: MutableSet&lt;Long&gt;, affectedSuppliers: MutableSet&lt;Long&gt;, ): Boolean</ID>
     <ID>CyclomaticComplexMethod:SyncMergeRowApplier.kt$internal fun SyncMergeEngine.resolveUniqueConstraintsBeforeInsert( sqlite: SupportSQLiteDatabase, tableName: String, values: ContentValues, incomingDeviceId: String, )</ID>
@@ -133,13 +144,19 @@
     <ID>CyclomaticComplexMethod:SyncPayloadConverter.kt$SyncPayloadConverter$fun rowToJson( db: SupportSQLiteDatabase, tableName: String, cursor: Cursor, ): JSONObject</ID>
     <ID>CyclomaticComplexMethod:SyncSettingsScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun SyncSettingsScreen( viewModel: PosViewModel, onBack: () -&gt; Unit, )</ID>
     <ID>CyclomaticComplexMethod:UserCardComponents.kt$@OptIn(ExperimentalLayoutApi::class) @Composable fun UserCardItem( user: User, isCurrentLoggedIn: Boolean, onEditPermissions: () -&gt; Unit, onChangePassword: () -&gt; Unit, onToggleActive: (Boolean) -&gt; Unit, onDelete: () -&gt; Unit, )</ID>
+<<<<<<< HEAD
     <ID>CyclomaticComplexMethod:VariantEditorDialog.kt$@Composable internal fun VariantEditorDialog( viewModel: PosViewModel, product: Product, existing: ProductVariantView?, stockItems: List&lt;StockItem&gt;, currencySymbol: String, onDismiss: () -&gt; Unit, onSaved: () -&gt; Unit, )</ID>
+=======
+>>>>>>> branch 'main' of https://github.com/moamenorg10-beep/Mo-menPOS-1.git
     <ID>CyclomaticComplexMethod:VariantEditorDialog.kt$@Composable internal fun VariantEditorDialog( viewModel: ProductsViewModel, product: Product, existing: ProductVariantView?, stockItems: List&lt;StockItem&gt;, currencySymbol: String, onDismiss: () -&gt; Unit, onSaved: () -&gt; Unit, )</ID>
     <ID>EmptyFunctionBlock:StockTestBase.kt$StockTestBase${ }</ID>
     <ID>FunctionNaming:ActivationScreen.kt$@Composable fun ActivationScreen(onActivated: () -&gt; Unit)</ID>
     <ID>FunctionNaming:ActiveShiftTabContent.kt$@Composable fun ActiveShiftTabContent( activeShift: Shift?, liveStats: ShiftLiveStats?, appSettings: AppSettings, onStartShiftClick: () -&gt; Unit, onCloseShiftClick: () -&gt; Unit, onPrintXReport: () -&gt; Unit, )</ID>
     <ID>FunctionNaming:AddEditAddonDialog.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun AddEditAddonDialog( addon: ProductAddon?, categoriesList: List&lt;Category&gt;, stockItems: List&lt;StockItem&gt;, currencySymbol: String, onDismiss: () -&gt; Unit, onSave: (name: String, category: String, price: Double, cost: Double, linkedStockItemId: Long?, linkedQty: Double) -&gt; Unit, )</ID>
+<<<<<<< HEAD
     <ID>FunctionNaming:AddEditCategoryDialog.kt$@Composable fun AddEditCategoryDialog( viewModel: PosViewModel, categoryToEdit: Category? = null, onDismiss: () -&gt; Unit, )</ID>
+=======
+>>>>>>> branch 'main' of https://github.com/moamenorg10-beep/Mo-menPOS-1.git
     <ID>FunctionNaming:AddEditCategoryDialog.kt$@Composable fun AddEditCategoryDialog( viewModel: ProductsViewModel, categoryToEdit: Category? = null, onDismiss: () -&gt; Unit, )</ID>
     <ID>FunctionNaming:AddEditCategoryDialog.kt$@Composable fun DeleteCategoryConfirmDialog( category: Category, productCount: Int, onConfirm: () -&gt; Unit, onDismiss: () -&gt; Unit, )</ID>
     <ID>FunctionNaming:AddEditProductDialog.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun AddEditProductDialog( productView: ProductView?, existingCategories: List&lt;String&gt;, /** اسم فئة المنتج الحالي عند التعديل (المنتج يحمل معرّفها فقط). */ initialCategoryName: String = "", currentSector: String, currencySymbol: String, /** من الإعدادات: إخفاء نوع «RECIPE» عند تعطيل محرك الوصفات. */ enableRecipes: Boolean = true, /** من الإعدادات: إخفاء نوع «BATCH» عند تعطيل تتبع الصلاحية والتشغيلات. */ enableBatchTracking: Boolean = true, onDismiss: () -&gt; Unit, onGenerateBarcode: () -&gt; String, onSave: ( name: String, cat: String, price: Double, cost: Double, wholesale: Double, stock: Double, minStock: Double, unit: String, barcode: String, expiry: String, batch: String, bType: String, desc: String, trackingMode: String, attributes: List&lt;Pair&lt;String, List&lt;String&gt;&gt;&gt;, variants: List&lt;ProductVariantDraft&gt;, /** مسار صورة المنتج المحفوظة على الجهاز، أو "" بلا صورة. */ imageUri: String, ) -&gt; Unit, )</ID>
@@ -150,7 +167,10 @@
     <ID>FunctionNaming:AppSettingsComponents.kt$@Composable internal fun SettingsCard(content: @Composable () -&gt; Unit)</ID>
     <ID>FunctionNaming:AppSettingsContent.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun AppSettingsContent( paddingValues: PaddingValues, uiState: AppSettingsScreenState, context: Context, viewModel: PosViewModel, onBack: () -&gt; Unit, applyAndSave: (AppSettings) -&gt; Boolean, pickLogoLauncher: ManagedActivityResultLauncher&lt;PickVisualMediaRequest, Uri?&gt;, pickBackupDirLauncher: ManagedActivityResultLauncher&lt;Uri?, Uri?&gt;, onOpenSyncSettings: () -&gt; Unit = {}, )</ID>
     <ID>FunctionNaming:AppSettingsFactoryResetSection.kt$@OptIn(ExperimentalMaterial3Api::class) fun LazyListScope.AppSettingsFactoryResetSection( uiState: AppSettingsScreenState, context: Context, syncBackupViewModel: SyncBackupViewModel, onBack: () -&gt; Unit, )</ID>
+<<<<<<< HEAD
     <ID>FunctionNaming:AppSettingsFactoryResetSection.kt$@OptIn(ExperimentalMaterial3Api::class) fun LazyListScope.AppSettingsFactoryResetSection( uiState: AppSettingsScreenState, context: Context, viewModel: PosViewModel, onBack: () -&gt; Unit, )</ID>
+=======
+>>>>>>> branch 'main' of https://github.com/moamenorg10-beep/Mo-menPOS-1.git
     <ID>FunctionNaming:AppSettingsHeaderItems.kt$@OptIn(ExperimentalMaterial3Api::class) fun LazyListScope.AppSettingsQuickCardItem( uiState: AppSettingsScreenState, context: Context, applyAndSave: (AppSettings) -&gt; Boolean, )</ID>
     <ID>FunctionNaming:AppSettingsHeaderItems.kt$@OptIn(ExperimentalMaterial3Api::class) fun LazyListScope.AppSettingsSearchItem( uiState: AppSettingsScreenState, )</ID>
     <ID>FunctionNaming:AppSettingsIdentitySection.kt$@OptIn(ExperimentalMaterial3Api::class) fun LazyListScope.AppSettingsIdentitySection( uiState: AppSettingsScreenState, context: Context, applyAndSave: (AppSettings) -&gt; Boolean, pickLogoLauncher: ManagedActivityResultLauncher&lt;PickVisualMediaRequest, Uri?&gt;, )</ID>
@@ -162,7 +182,10 @@
     <ID>FunctionNaming:AppSettingsPosSection.kt$@OptIn(ExperimentalMaterial3Api::class) fun LazyListScope.AppSettingsPosSection( uiState: AppSettingsScreenState, applyAndSave: (AppSettings) -&gt; Boolean, )</ID>
     <ID>FunctionNaming:AppSettingsScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun AppSettingsScreen( viewModel: PosViewModel, onBack: () -&gt; Unit, onOpenSyncSettings: () -&gt; Unit = {}, )</ID>
     <ID>FunctionNaming:AppSettingsSyncSection.kt$fun LazyListScope.AppSettingsSyncSection( uiState: AppSettingsScreenState, context: Context, syncBackupViewModel: SyncBackupViewModel, sessionViewModel: SessionViewModel, onOpenSyncSettings: () -&gt; Unit, )</ID>
+<<<<<<< HEAD
     <ID>FunctionNaming:AppSettingsSyncSection.kt$fun LazyListScope.AppSettingsSyncSection( uiState: AppSettingsScreenState, context: Context, viewModel: PosViewModel, sessionViewModel: SessionViewModel, onOpenSyncSettings: () -&gt; Unit, )</ID>
+=======
+>>>>>>> branch 'main' of https://github.com/moamenorg10-beep/Mo-menPOS-1.git
     <ID>FunctionNaming:AppSettingsTabs.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable internal fun AppSettingsTabRow( selectedIndex: Int, onSelect: (Int) -&gt; Unit, )</ID>
     <ID>FunctionNaming:AppSettingsTopBar.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun AppSettingsTopBar( uiState: AppSettingsScreenState, context: Context, onBack: () -&gt; Unit, applyAndSave: (AppSettings) -&gt; Boolean, )</ID>
     <ID>FunctionNaming:ArabicDashboardCard.kt$@Composable fun ArabicDashboardCard( item: ArabicDashboardItem, onClick: () -&gt; Unit, )</ID>
@@ -217,7 +240,10 @@
     <ID>FunctionNaming:DashboardDialogsHost.kt$@Composable fun DashboardDialogsHost( viewModel: PosViewModel, uiState: DashboardScreenState, appSettings: AppSettings, lowStockItems: List&lt;StockItem&gt;, lowStockProducts: List&lt;ProductView&gt;, nearExpiryProducts: List&lt;ProductView&gt;, onNavigate: (String) -&gt; Unit, navigateWithPermission: (String) -&gt; Unit, )</ID>
     <ID>FunctionNaming:DashboardDrawerContent.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun DashboardDrawerContent( drawerState: DrawerState, scope: CoroutineScope, viewModel: PosViewModel, appSettings: AppSettings, currentUser: User?, activeShift: Shift?, products: List&lt;Product&gt;, uiState: DashboardScreenState, context: Context, onNavigate: (String) -&gt; Unit, navigateWithPermission: (String) -&gt; Unit, )</ID>
     <ID>FunctionNaming:DashboardDrawerHeader.kt$@OptIn(ExperimentalMaterial3Api::class) fun LazyListScope.DashboardDrawerHeaderItem( settingsViewModel: SettingsViewModel, appSettings: AppSettings, currentUser: User?, drawerState: DrawerState, scope: CoroutineScope, onNavigate: (String) -&gt; Unit, navigateWithPermission: (String) -&gt; Unit, )</ID>
+<<<<<<< HEAD
     <ID>FunctionNaming:DashboardDrawerHeader.kt$@OptIn(ExperimentalMaterial3Api::class) fun LazyListScope.DashboardDrawerHeaderItem( viewModel: PosViewModel, appSettings: AppSettings, currentUser: User?, drawerState: DrawerState, scope: CoroutineScope, onNavigate: (String) -&gt; Unit, navigateWithPermission: (String) -&gt; Unit, )</ID>
+=======
+>>>>>>> branch 'main' of https://github.com/moamenorg10-beep/Mo-menPOS-1.git
     <ID>FunctionNaming:DashboardDrawerRows.kt$@Composable fun MposDrawerRow( title: String, icon: ImageVector? = null, customIcon: @Composable (() -&gt; Unit)? = null, badge: String? = null, badgeColor: Color = MaterialTheme.colorScheme.primaryContainer, badgeTextColor: Color = MaterialTheme.colorScheme.onPrimaryContainer, testTag: String = "", onClick: () -&gt; Unit, )</ID>
     <ID>FunctionNaming:DashboardDrawerRows.kt$@Composable fun MposDrawerSectionHeader(title: String)</ID>
     <ID>FunctionNaming:DashboardDrawerSections.kt$@OptIn(ExperimentalMaterial3Api::class) fun LazyListScope.DashboardDrawerBackupSection( scope: CoroutineScope, drawerState: DrawerState, appSettings: AppSettings, uiState: DashboardScreenState, onNavigate: (String) -&gt; Unit, navigateWithPermission: (String) -&gt; Unit, context: Context, )</ID>
@@ -238,6 +264,7 @@
     <ID>FunctionNaming:FullScreenCameraScanner.kt$@OptIn(ExperimentalGetImage::class) @Composable fun FullScreenCameraScanner( onBarcodeDetected: (String, (Boolean, String) -&gt; Unit) -&gt; Unit, onDismiss: () -&gt; Unit, onOpenManualInput: () -&gt; Unit, topSafeMargin: Dp, bottomSafeMargin: Dp, )</ID>
     <ID>FunctionNaming:HeldInvoicesUi.kt$@Composable fun HoldInvoiceNoteDialog( cartCount: Int, cartTotal: Long, currencySymbol: String, onConfirmHold: (String) -&gt; Unit, onDismiss: () -&gt; Unit, )</ID>
     <ID>FunctionNaming:HeldInvoicesUi.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun HeldInvoicesModalSheet( heldInvoices: List&lt;HeldInvoiceWithDetails&gt;, currencySymbol: String, onRestore: (HeldInvoiceWithDetails) -&gt; Unit, onDelete: (Long) -&gt; Unit, onDismiss: () -&gt; Unit, )</ID>
+<<<<<<< HEAD
     <ID>FunctionNaming:InitialAdminSetupCard.kt$@Composable internal fun InitialAdminSetupCard( viewModel: PosViewModel, onSetupComplete: () -&gt; Unit, )</ID>
     <ID>FunctionNaming:InitialAdminSetupCard.kt$@Composable internal fun InitialAdminSetupCard(onSetupComplete: () -&gt; Unit)</ID>
     <ID>FunctionNaming:InventoryAddDialog.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun InventoryAddDialog( uiState: InventoryScreenState, viewModel: InventoryViewModel, appSettings: AppSettings, existingCategories: List&lt;String&gt; = emptyList(), )</ID>
@@ -246,23 +273,41 @@
     <ID>FunctionNaming:InventoryCategoryDialog.kt$@Composable fun InventoryCategoryDialog( ing: Ingredient, uiState: InventoryScreenState, viewModel: PosViewModel, existingCategories: List&lt;String&gt;, )</ID>
     <ID>FunctionNaming:InventoryDeleteDialog.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun InventoryDeleteDialog( ing: Ingredient, uiState: InventoryScreenState, viewModel: InventoryViewModel, )</ID>
     <ID>FunctionNaming:InventoryDeleteDialog.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun InventoryDeleteDialog( ing: Ingredient, uiState: InventoryScreenState, viewModel: PosViewModel, )</ID>
+=======
+    <ID>FunctionNaming:InitialAdminSetupCard.kt$@Composable internal fun InitialAdminSetupCard(onSetupComplete: () -&gt; Unit)</ID>
+    <ID>FunctionNaming:InventoryAddDialog.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun InventoryAddDialog( uiState: InventoryScreenState, viewModel: InventoryViewModel, appSettings: AppSettings, existingCategories: List&lt;String&gt; = emptyList(), )</ID>
+    <ID>FunctionNaming:InventoryCategoryDialog.kt$@Composable fun InventoryCategoryDialog( ing: Ingredient, uiState: InventoryScreenState, viewModel: InventoryViewModel, existingCategories: List&lt;String&gt;, )</ID>
+    <ID>FunctionNaming:InventoryDeleteDialog.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun InventoryDeleteDialog( ing: Ingredient, uiState: InventoryScreenState, viewModel: InventoryViewModel, )</ID>
+>>>>>>> branch 'main' of https://github.com/moamenorg10-beep/Mo-menPOS-1.git
     <ID>FunctionNaming:InventoryHistoryDialog.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun InventoryHistoryDialog( ing: Ingredient, uiState: InventoryScreenState, )</ID>
     <ID>FunctionNaming:InventoryIngredientList.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun InventoryIngredientList( filteredIngredients: List&lt;Ingredient&gt;, appSettings: AppSettings, viewModel: InventoryViewModel, uiState: InventoryScreenState, )</ID>
+<<<<<<< HEAD
     <ID>FunctionNaming:InventoryIngredientList.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun InventoryIngredientList( filteredIngredients: List&lt;Ingredient&gt;, appSettings: AppSettings, viewModel: PosViewModel, uiState: InventoryScreenState, )</ID>
+=======
+>>>>>>> branch 'main' of https://github.com/moamenorg10-beep/Mo-menPOS-1.git
     <ID>FunctionNaming:InventoryIntegrityDialog.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun InventoryIntegrityDialog(uiState: InventoryScreenState)</ID>
     <ID>FunctionNaming:InventoryLowStockBanner.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun InventoryLowStockBanner( lowStockItems: List&lt;Ingredient&gt;, uiState: InventoryScreenState, )</ID>
     <ID>FunctionNaming:InventoryReconcileDialog.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun InventoryReconcileDialog( ing: Ingredient, uiState: InventoryScreenState, viewModel: InventoryViewModel, )</ID>
+<<<<<<< HEAD
     <ID>FunctionNaming:InventoryReconcileDialog.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun InventoryReconcileDialog( ing: Ingredient, uiState: InventoryScreenState, viewModel: PosViewModel, )</ID>
     <ID>FunctionNaming:InventoryRestockDialog.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun InventoryRestockDialog( ing: Ingredient, uiState: InventoryScreenState, viewModel: InventoryViewModel, appSettings: AppSettings, )</ID>
     <ID>FunctionNaming:InventoryRestockDialog.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun InventoryRestockDialog( ing: Ingredient, uiState: InventoryScreenState, viewModel: PosViewModel, appSettings: AppSettings, )</ID>
+=======
+    <ID>FunctionNaming:InventoryRestockDialog.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun InventoryRestockDialog( ing: Ingredient, uiState: InventoryScreenState, viewModel: InventoryViewModel, appSettings: AppSettings, )</ID>
+>>>>>>> branch 'main' of https://github.com/moamenorg10-beep/Mo-menPOS-1.git
     <ID>FunctionNaming:InventoryScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun InventoryScreen( viewModel: PosViewModel, onBack: () -&gt; Unit, )</ID>
     <ID>FunctionNaming:InventorySearchFilters.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun InventorySearchFilters( ingredients: List&lt;Ingredient&gt;, lowStockItems: List&lt;Ingredient&gt;, uiState: InventoryScreenState, categories: List&lt;String&gt; = emptyList(), )</ID>
     <ID>FunctionNaming:InventoryThresholdDialog.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun InventoryThresholdDialog( ing: Ingredient, uiState: InventoryScreenState, viewModel: InventoryViewModel, )</ID>
+<<<<<<< HEAD
     <ID>FunctionNaming:InventoryThresholdDialog.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun InventoryThresholdDialog( ing: Ingredient, uiState: InventoryScreenState, viewModel: PosViewModel, )</ID>
     <ID>FunctionNaming:InventoryTopBar.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun InventoryTopBar( viewModel: PosViewModel, inventoryViewModel: InventoryViewModel, uiState: InventoryScreenState, onBack: () -&gt; Unit, createCsvLauncher: ManagedActivityResultLauncher&lt;String, Uri?&gt;, importCsvLauncher: ManagedActivityResultLauncher&lt;Array&lt;String&gt;, Uri?&gt;, )</ID>
     <ID>FunctionNaming:InventoryTopBar.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun InventoryTopBar( viewModel: PosViewModel, uiState: InventoryScreenState, onBack: () -&gt; Unit, createCsvLauncher: ManagedActivityResultLauncher&lt;String, Uri?&gt;, importCsvLauncher: ManagedActivityResultLauncher&lt;Array&lt;String&gt;, Uri?&gt;, )</ID>
     <ID>FunctionNaming:InventoryWasteDialog.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun InventoryWasteDialog( ing: Ingredient, uiState: InventoryScreenState, viewModel: InventoryViewModel, )</ID>
     <ID>FunctionNaming:InventoryWasteDialog.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun InventoryWasteDialog( ing: Ingredient, uiState: InventoryScreenState, viewModel: PosViewModel, )</ID>
+=======
+    <ID>FunctionNaming:InventoryTopBar.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun InventoryTopBar( viewModel: PosViewModel, inventoryViewModel: InventoryViewModel, uiState: InventoryScreenState, onBack: () -&gt; Unit, createCsvLauncher: ManagedActivityResultLauncher&lt;String, Uri?&gt;, importCsvLauncher: ManagedActivityResultLauncher&lt;Array&lt;String&gt;, Uri?&gt;, )</ID>
+    <ID>FunctionNaming:InventoryWasteDialog.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun InventoryWasteDialog( ing: Ingredient, uiState: InventoryScreenState, viewModel: InventoryViewModel, )</ID>
+>>>>>>> branch 'main' of https://github.com/moamenorg10-beep/Mo-menPOS-1.git
     <ID>FunctionNaming:InventoryWasteLogDialog.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun InventoryWasteLogDialog( uiState: InventoryScreenState, appSettings: AppSettings, )</ID>
     <ID>FunctionNaming:InvoicePreview.kt$@Composable fun InvoicePreviewHost( state: InvoicePreviewState, viewModel: PosViewModel, )</ID>
     <ID>FunctionNaming:InvoicePreview.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun InvoiceStatusFilterChips( selectedFilter: String, onFilterSelected: (String) -&gt; Unit, activeLabel: String, doneLabel: String, accent: Color, doneKey: String, )</ID>
@@ -271,7 +316,10 @@
     <ID>FunctionNaming:LicenseActivationDialog.kt$@Composable fun LicenseActivationDialog(onDismiss: () -&gt; Unit)</ID>
     <ID>FunctionNaming:LoginScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun LoginScreen( viewModel: PosViewModel, onLoginSuccess: () -&gt; Unit, onBack: (() -&gt; Unit)? = null, )</ID>
     <ID>FunctionNaming:MainActivity.kt$@Composable fun MomenPosApp(viewModel: PosViewModel)</ID>
+<<<<<<< HEAD
     <ID>FunctionNaming:ManageCategoriesDialog.kt$@Composable fun ManageCategoriesDialog( viewModel: PosViewModel, onDismiss: () -&gt; Unit, )</ID>
+=======
+>>>>>>> branch 'main' of https://github.com/moamenorg10-beep/Mo-menPOS-1.git
     <ID>FunctionNaming:ManageCategoriesDialog.kt$@Composable fun ManageCategoriesDialog( viewModel: ProductsViewModel, onDismiss: () -&gt; Unit, )</ID>
     <ID>FunctionNaming:ManualBarcodeInputSheet.kt$@Composable fun ManualBarcodeInputSheet( onBarcodeScanned: (String, (Boolean, String) -&gt; Unit) -&gt; Unit, onClose: () -&gt; Unit, bottomSafeMargin: Dp, )</ID>
     <ID>FunctionNaming:MultiValueField.kt$@Composable fun MultiValueField( label: String, addButtonText: String, primary: String, onPrimaryChange: (String) -&gt; Unit, extras: List&lt;String&gt;, onExtrasChange: (List&lt;String&gt;) -&gt; Unit, keyboardType: KeyboardType = KeyboardType.Text, modifier: Modifier = Modifier, )</ID>
@@ -320,21 +368,32 @@
     <ID>FunctionNaming:PrinterSettingsComponents.kt$@Composable fun SettingSwitchRow( title: String, subtitle: String, checked: Boolean, modifier: Modifier = Modifier, onCheckedChange: (Boolean) -&gt; Unit, )</ID>
     <ID>FunctionNaming:PrinterSettingsScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun PrinterSettingsScreen( viewModel: PosViewModel, onBack: () -&gt; Unit, )</ID>
     <ID>FunctionNaming:ProductAddonCard.kt$@Composable fun ProductAddonCard( addon: ProductAddon, categoryHasAddons: Boolean, linkedStockItemName: String?, currencySymbol: String, onToggleAvailable: () -&gt; Unit, onEdit: () -&gt; Unit, onDelete: () -&gt; Unit, )</ID>
+<<<<<<< HEAD
     <ID>FunctionNaming:ProductAddonsTab.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun ProductAddonsTab( viewModel: PosViewModel, uiState: ProductsScreenState, filteredAddons: List&lt;ProductAddon&gt;, addonCategoryFilterOptions: List&lt;String&gt;, allCategoriesList: List&lt;Category&gt;, allStockItems: List&lt;StockItem&gt;, appSettings: AppSettings, )</ID>
+=======
+>>>>>>> branch 'main' of https://github.com/moamenorg10-beep/Mo-menPOS-1.git
     <ID>FunctionNaming:ProductAddonsTab.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun ProductAddonsTab( viewModel: ProductsViewModel, uiState: ProductsScreenState, filteredAddons: List&lt;ProductAddon&gt;, addonCategoryFilterOptions: List&lt;String&gt;, allCategoriesList: List&lt;Category&gt;, allStockItems: List&lt;StockItem&gt;, appSettings: AppSettings, )</ID>
     <ID>FunctionNaming:ProductCategoriesTab.kt$@Composable private fun CategoryItemCard( category: Category, productCount: Int, onEdit: () -&gt; Unit, onDelete: () -&gt; Unit, )</ID>
     <ID>FunctionNaming:ProductCategoriesTab.kt$@Composable private fun CategoryStatPill( label: String, count: Int, color: Color, modifier: Modifier = Modifier, )</ID>
     <ID>FunctionNaming:ProductCategoriesTab.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun ProductCategoriesTab( uiState: ProductsScreenState, categoriesList: List&lt;Category&gt;, productCountByCategoryId: Map&lt;Long, Int&gt;, onAddCategory: () -&gt; Unit, onEditCategory: (Category) -&gt; Unit, onDeleteCategory: (Category) -&gt; Unit, )</ID>
     <ID>FunctionNaming:ProductItemCard.kt$@Composable fun ProductItemCard( productView: ProductView, currencySymbol: String, categoryName: String = "", onEdit: () -&gt; Unit, onDelete: () -&gt; Unit, onManageVariants: () -&gt; Unit = {}, )</ID>
     <ID>FunctionNaming:ProductPosCard.kt$@Composable fun ArabicProductPosCard( product: Product, categoryName: String = "", inCartCount: Long = 0L, currencySymbol: String = "ج.م", onAdd: () -&gt; Unit, onCustomize: (() -&gt; Unit)? = null, )</ID>
+<<<<<<< HEAD
     <ID>FunctionNaming:ProductVariantsDialog.kt$@Composable fun ProductVariantsDialog( viewModel: PosViewModel, product: Product, stockItems: List&lt;StockItem&gt;, currencySymbol: String, onDismiss: () -&gt; Unit, )</ID>
+=======
+>>>>>>> branch 'main' of https://github.com/moamenorg10-beep/Mo-menPOS-1.git
     <ID>FunctionNaming:ProductVariantsDialog.kt$@Composable fun ProductVariantsDialog( viewModel: ProductsViewModel, product: Product, stockItems: List&lt;StockItem&gt;, currencySymbol: String, onDismiss: () -&gt; Unit, )</ID>
     <ID>FunctionNaming:ProductVariantsDialog.kt$@Composable private fun VariantManagementCard( view: ProductVariantView, product: Product, stockItems: List&lt;StockItem&gt;, currencySymbol: String, onEdit: () -&gt; Unit, onToggleActive: (Boolean) -&gt; Unit, onDelete: () -&gt; Unit, )</ID>
+<<<<<<< HEAD
     <ID>FunctionNaming:ProductsDialogsHost.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun ProductsDialogsHost( viewModel: PosViewModel, uiState: ProductsScreenState, allCategories: List&lt;String&gt;, allCategoriesList: List&lt;Category&gt;, allStockItems: List&lt;StockItem&gt;, appSettings: AppSettings, )</ID>
     <ID>FunctionNaming:ProductsDialogsHost.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun ProductsDialogsHost( viewModel: ProductsViewModel, uiState: ProductsScreenState, allCategories: List&lt;String&gt;, allCategoriesList: List&lt;Category&gt;, allStockItems: List&lt;StockItem&gt;, appSettings: AppSettings, )</ID>
     <ID>FunctionNaming:ProductsDialogsHost.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable private fun ProductAuxDialogs( viewModel: PosViewModel, uiState: ProductsScreenState, allCategoriesList: List&lt;Category&gt;, allStockItems: List&lt;StockItem&gt;, appSettings: AppSettings, )</ID>
     <ID>FunctionNaming:ProductsDialogsHost.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable private fun ProductAuxDialogs( viewModel: ProductsViewModel, uiState: ProductsScreenState, allCategoriesList: List&lt;Category&gt;, allStockItems: List&lt;StockItem&gt;, appSettings: AppSettings, )</ID>
     <ID>FunctionNaming:ProductsDialogsHost.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable private fun ProductCrudDialogs( viewModel: PosViewModel, uiState: ProductsScreenState, allCategories: List&lt;String&gt;, allCategoriesList: List&lt;Category&gt;, allStockItems: List&lt;StockItem&gt;, appSettings: AppSettings, )</ID>
+=======
+    <ID>FunctionNaming:ProductsDialogsHost.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun ProductsDialogsHost( viewModel: ProductsViewModel, uiState: ProductsScreenState, allCategories: List&lt;String&gt;, allCategoriesList: List&lt;Category&gt;, allStockItems: List&lt;StockItem&gt;, appSettings: AppSettings, )</ID>
+    <ID>FunctionNaming:ProductsDialogsHost.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable private fun ProductAuxDialogs( viewModel: ProductsViewModel, uiState: ProductsScreenState, allCategoriesList: List&lt;Category&gt;, allStockItems: List&lt;StockItem&gt;, appSettings: AppSettings, )</ID>
+>>>>>>> branch 'main' of https://github.com/moamenorg10-beep/Mo-menPOS-1.git
     <ID>FunctionNaming:ProductsDialogsHost.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable private fun ProductCrudDialogs( viewModel: ProductsViewModel, uiState: ProductsScreenState, allCategories: List&lt;String&gt;, allCategoriesList: List&lt;Category&gt;, allStockItems: List&lt;StockItem&gt;, appSettings: AppSettings, )</ID>
     <ID>FunctionNaming:ProductsFab.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun ProductsFab(uiState: ProductsScreenState)</ID>
     <ID>FunctionNaming:ProductsListTab.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun ProductsListTab( uiState: ProductsScreenState, filteredProducts: List&lt;ProductView&gt;, allCategories: List&lt;String&gt;, appSettings: AppSettings, categoryNameById: Map&lt;Long, String&gt; = emptyMap(), )</ID>
@@ -350,17 +409,26 @@
     <ID>FunctionNaming:ProfilePageComponents.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun ProfilePageScaffold( title: String, onBack: () -&gt; Unit, content: LazyListScope.() -&gt; Unit, )</ID>
     <ID>FunctionNaming:PurchaseAddItemCard.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun PurchaseAddItemCard( uiState: PurchasesScreenState, stockItems: List&lt;StockItem&gt;, addItemConversions: List&lt;UnitConversion&gt;, purchaseUnitConversionsEnabled: Boolean, context: android.content.Context, appSettings: AppSettings, )</ID>
     <ID>FunctionNaming:PurchaseDraftItemsCard.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun PurchaseDraftItemsCard( uiState: PurchasesScreenState, appSettings: AppSettings, )</ID>
+<<<<<<< HEAD
     <ID>FunctionNaming:PurchaseHistoryTab.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun PurchaseHistoryTab( uiState: PurchasesScreenState, viewModel: PosViewModel, purchaseInvoices: List&lt;PurchaseInvoice&gt;, appSettings: AppSettings, )</ID>
+=======
+>>>>>>> branch 'main' of https://github.com/moamenorg10-beep/Mo-menPOS-1.git
     <ID>FunctionNaming:PurchaseHistoryTab.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun PurchaseHistoryTab( uiState: PurchasesScreenState, viewModel: SuppliersViewModel, purchaseInvoices: List&lt;PurchaseInvoice&gt;, appSettings: AppSettings, )</ID>
     <ID>FunctionNaming:PurchaseInvoiceCard.kt$@Composable fun PurchaseInvoiceCard( invoice: PurchaseInvoice, currencySymbol: String, onClick: () -&gt; Unit, onDelete: () -&gt; Unit, )</ID>
+<<<<<<< HEAD
     <ID>FunctionNaming:PurchaseInvoiceDetailsDialog.kt$@Composable fun PurchaseInvoiceDetailsDialog( invoice: PurchaseInvoice, viewModel: PosViewModel, currencySymbol: String, onDismiss: () -&gt; Unit, )</ID>
+=======
+>>>>>>> branch 'main' of https://github.com/moamenorg10-beep/Mo-menPOS-1.git
     <ID>FunctionNaming:PurchaseInvoiceDetailsDialog.kt$@Composable fun PurchaseInvoiceDetailsDialog( invoice: PurchaseInvoice, viewModel: SuppliersViewModel, currencySymbol: String, onDismiss: () -&gt; Unit, )</ID>
     <ID>FunctionNaming:PurchaseQuickAddDialogs.kt$@Composable fun QuickAddStockItemDialog( onSave: (String, String, Double, Double, Double, String) -&gt; Unit, onDismiss: () -&gt; Unit, existingCategories: List&lt;String&gt; = emptyList(), )</ID>
     <ID>FunctionNaming:PurchaseQuickAddDialogs.kt$@Composable fun QuickAddSupplierDialog( onSave: (String, String, String) -&gt; Unit, onDismiss: () -&gt; Unit, )</ID>
     <ID>FunctionNaming:PurchaseSummaryCard.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun PurchaseSummaryCard( uiState: PurchasesScreenState, viewModel: PosViewModel, editingPurchaseInvoice: PurchaseInvoice?, invoiceSubtotal: Double, context: android.content.Context, )</ID>
     <ID>FunctionNaming:PurchaseSupplierCard.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun PurchaseSupplierCard( uiState: PurchasesScreenState, suppliers: List&lt;Supplier&gt;, appSettings: AppSettings, )</ID>
     <ID>FunctionNaming:PurchasesDialogs.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun PurchasesDialogs( uiState: PurchasesScreenState, viewModel: PosViewModel, inventoryViewModel: InventoryViewModel, suppliersViewModel: SuppliersViewModel, stockItems: List&lt;StockItem&gt;, productViews: List&lt;ProductView&gt;, context: android.content.Context, )</ID>
+<<<<<<< HEAD
     <ID>FunctionNaming:PurchasesDialogs.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun PurchasesDialogs( uiState: PurchasesScreenState, viewModel: PosViewModel, stockItems: List&lt;StockItem&gt;, productViews: List&lt;ProductView&gt;, context: android.content.Context, )</ID>
+=======
+>>>>>>> branch 'main' of https://github.com/moamenorg10-beep/Mo-menPOS-1.git
     <ID>FunctionNaming:PurchasesExpensesTab.kt$@Composable fun PurchasesAndExpensesTabContent( expenses: List&lt;Expense&gt;, purchases: List&lt;PurchaseInvoice&gt;, currencySymbol: String, viewModel: PosViewModel, showPurchases: Boolean = true, showExpenses: Boolean = true, )</ID>
     <ID>FunctionNaming:PurchasesScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun PurchasesScreen( viewModel: PosViewModel, onBack: () -&gt; Unit, )</ID>
     <ID>FunctionNaming:ReceiptDialog.kt$@Composable fun ReceiptDialog( receiptText: String, onDismiss: () -&gt; Unit, /** نص معاينة بون المطبخ؛ إذا وُجد يظهر مبدّل بين فاتورة العميل وفاتورة المطبخ. */ kitchenText: String? = null, /** طباعة فاتورة العميل فعلياً على الطابعة؛ إذا كانت null يختفي زر الطباعة. */ onPrintReceipt: (() -&gt; Unit)? = null, /** طباعة بون المطبخ فعلياً على الطابعة. */ onPrintKitchen: (() -&gt; Unit)? = null, /** يرسم صورة الفاتورة (شكل المربعات) للمعاينة؛ لو null أو رجّع null يظهر النص العادي. */ receiptImage: (suspend () -&gt; android.graphics.Bitmap?)? = null, )</ID>
@@ -393,13 +461,19 @@
     <ID>FunctionNaming:ResponsiveDialog.kt$@Composable private fun ResponsiveDialogPreview(darkTheme: Boolean)</ID>
     <ID>FunctionNaming:ResponsiveDialog.kt$@Preview(name = "نافذة تابلت RTL - داكن", widthDp = 800, heightDp = 600, showBackground = true) @Composable private fun ResponsiveDialogDarkPreview()</ID>
     <ID>FunctionNaming:ResponsiveDialog.kt$@Preview(name = "نافذة هاتف RTL - فاتح", widthDp = 360, heightDp = 640, showBackground = true) @Composable private fun ResponsiveDialogLightPreview()</ID>
+<<<<<<< HEAD
     <ID>FunctionNaming:ReturnConfirmDialog.kt$@Composable fun ReturnConfirmDialog( order: Order, orderItems: List&lt;OrderItem&gt;, returnedQuantities: MutableMap&lt;Long, Long&gt;, selectedReason: String, customReason: String, refundMethod: String, shouldRestockBOM: Boolean, viewModel: PosViewModel, onDismiss: () -&gt; Unit, onReturnProcessed: (String) -&gt; Unit, )</ID>
+=======
+>>>>>>> branch 'main' of https://github.com/moamenorg10-beep/Mo-menPOS-1.git
     <ID>FunctionNaming:ReturnConfirmDialog.kt$@Composable fun ReturnConfirmDialog( order: Order, orderItems: List&lt;OrderItem&gt;, returnedQuantities: MutableMap&lt;Long, Long&gt;, selectedReason: String, customReason: String, refundMethod: String, shouldRestockBOM: Boolean, viewModel: ReturnsViewModel, onDismiss: () -&gt; Unit, onReturnProcessed: (String) -&gt; Unit, )</ID>
     <ID>FunctionNaming:ReturnOrderPickerItems.kt$@Composable internal fun ReturnCardFooter( amountText: String, isCancelled: Boolean, canReturn: Boolean, stateLabel: String, previewTag: String?, returnTag: String?, onPreviewClick: () -&gt; Unit, onReturnClick: () -&gt; Unit, )</ID>
     <ID>FunctionNaming:ReturnOrderPickerItems.kt$@Composable internal fun ReturnSalesInvoiceCard( order: Order, currency: String, dateText: String, onPreviewClick: () -&gt; Unit, onReturnClick: () -&gt; Unit, )</ID>
     <ID>FunctionNaming:ReturnReasonItem.kt$@OptIn(ExperimentalLayoutApi::class) fun LazyListScope.ReturnReasonItem( selectedReason: String, customReason: String, refundMethod: String, shouldRestockBOM: Boolean, onSelectedReasonChange: (String) -&gt; Unit, onCustomReasonChange: (String) -&gt; Unit, onRefundMethodChange: (String) -&gt; Unit, onShouldRestockBOMChange: (Boolean) -&gt; Unit, )</ID>
     <ID>FunctionNaming:ReturnSearchItem.kt$fun LazyListScope.ReturnSearchItem( searchQuery: String, onSearchQueryChange: (String) -&gt; Unit, onScanClick: () -&gt; Unit, availableCount: Int, isOrderSelected: Boolean, selectedFilter: String = INVOICE_FILTER_ACTIVE, onFilterSelected: (String) -&gt; Unit = {}, )</ID>
+<<<<<<< HEAD
     <ID>FunctionNaming:ReturnSubmitItem.kt$fun LazyListScope.ReturnSubmitItem( order: Order, orderItems: List&lt;OrderItem&gt;, returnedQuantities: MutableMap&lt;Long, Long&gt;, currency: String, viewModel: PosViewModel, onConfirmRequest: () -&gt; Unit, )</ID>
+=======
+>>>>>>> branch 'main' of https://github.com/moamenorg10-beep/Mo-menPOS-1.git
     <ID>FunctionNaming:ReturnSubmitItem.kt$fun LazyListScope.ReturnSubmitItem( order: Order, orderItems: List&lt;OrderItem&gt;, returnedQuantities: MutableMap&lt;Long, Long&gt;, currency: String, viewModel: ReturnsViewModel, onConfirmRequest: () -&gt; Unit, )</ID>
     <ID>FunctionNaming:ReturnVoucherCard.kt$@Composable fun ReturnVoucherCard( returnTx: ReturnTransaction, currency: String, formattedDate: String, onReprint: () -&gt; Unit, /** معاينة الإشعار عند الضغط على البطاقة كلها (اختياري). */ onClick: (() -&gt; Unit)? = null, )</ID>
     <ID>FunctionNaming:ReturnWorkflowItems.kt$fun LazyListScope.ReturnInvoiceDetailsItem( order: Order, orderItems: List&lt;OrderItem&gt;, currency: String, )</ID>
@@ -438,36 +512,41 @@
     <ID>FunctionNaming:SwitchCashierDialog.kt$@Composable fun SwitchCashierDialog( currentName: String, registeredUsers: List&lt;User&gt; = emptyList(), onDismiss: () -&gt; Unit, onSelect: (String) -&gt; Unit, )</ID>
     <ID>FunctionNaming:SyncSettingsScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun SyncSettingsScreen( viewModel: PosViewModel, onBack: () -&gt; Unit, )</ID>
     <ID>FunctionNaming:SyncUiHelpers.kt$@Composable fun SyncDestructiveDialog()</ID>
+<<<<<<< HEAD
     <ID>FunctionNaming:SyncUiHelpers.kt$@Composable fun SyncDestructiveDialog(viewModel: PosViewModel)</ID>
+=======
+>>>>>>> branch 'main' of https://github.com/moamenorg10-beep/Mo-menPOS-1.git
     <ID>FunctionNaming:SyncUiHelpers.kt$@Composable fun SyncStatusBanner( viewModel: PosViewModel, modifier: Modifier = Modifier, )</ID>
     <ID>FunctionNaming:TaxSettingsDialog.kt$@Composable fun TaxSettingsDialog( viewModel: PosViewModel, onDismiss: () -&gt; Unit, )</ID>
     <ID>FunctionNaming:Theme.kt$@Composable fun MyApplicationTheme( darkTheme: Boolean = isSystemInDarkTheme(), dynamicColor: Boolean = false, content: @Composable () -&gt; Unit, )</ID>
     <ID>FunctionNaming:UnitConversionsDialog.kt$@Composable fun UnitConversionsDialog( ingredient: Ingredient, viewModel: InventoryViewModel, currencySymbol: String, onDismiss: () -&gt; Unit, )</ID>
+<<<<<<< HEAD
     <ID>FunctionNaming:UnitConversionsDialog.kt$@Composable fun UnitConversionsDialog( ingredient: Ingredient, viewModel: PosViewModel, currencySymbol: String, onDismiss: () -&gt; Unit, )</ID>
+=======
+>>>>>>> branch 'main' of https://github.com/moamenorg10-beep/Mo-menPOS-1.git
     <ID>FunctionNaming:UserCardComponents.kt$@Composable fun ChangePasswordDialog( user: User, onDismiss: () -&gt; Unit, onSave: (String) -&gt; Unit, )</ID>
     <ID>FunctionNaming:UserCardComponents.kt$@OptIn(ExperimentalLayoutApi::class) @Composable fun UserCardItem( user: User, isCurrentLoggedIn: Boolean, onEditPermissions: () -&gt; Unit, onChangePassword: () -&gt; Unit, onToggleActive: (Boolean) -&gt; Unit, onDelete: () -&gt; Unit, )</ID>
     <ID>FunctionNaming:UserPermissionsScreen.kt$@Composable fun PermissionBadge( title: String, color: Color, )</ID>
     <ID>FunctionNaming:UserPermissionsScreen.kt$@Composable fun PermissionSwitchRow( title: String, checked: Boolean, onCheckedChange: (Boolean) -&gt; Unit, )</ID>
+<<<<<<< HEAD
     <ID>FunctionNaming:UserPermissionsScreen.kt$@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class) @Composable fun UserPermissionsScreen( viewModel: PosViewModel, onBack: () -&gt; Unit, )</ID>
     <ID>FunctionNaming:UserPermissionsScreen.kt$@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class) @Composable fun UserPermissionsScreen(onBack: () -&gt; Unit)</ID>
     <ID>FunctionNaming:VariantEditorDialog.kt$@Composable internal fun VariantEditorDialog( viewModel: PosViewModel, product: Product, existing: ProductVariantView?, stockItems: List&lt;StockItem&gt;, currencySymbol: String, onDismiss: () -&gt; Unit, onSaved: () -&gt; Unit, )</ID>
+=======
+    <ID>FunctionNaming:UserPermissionsScreen.kt$@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class) @Composable fun UserPermissionsScreen(onBack: () -&gt; Unit)</ID>
+>>>>>>> branch 'main' of https://github.com/moamenorg10-beep/Mo-menPOS-1.git
     <ID>FunctionNaming:VariantEditorDialog.kt$@Composable internal fun VariantEditorDialog( viewModel: ProductsViewModel, product: Product, existing: ProductVariantView?, stockItems: List&lt;StockItem&gt;, currencySymbol: String, onDismiss: () -&gt; Unit, onSaved: () -&gt; Unit, )</ID>
     <ID>FunctionNaming:ZReportPreviewDialog.kt$@Composable fun ZReportPreviewDialog( reportText: String, onDismiss: () -&gt; Unit, onPrint: () -&gt; Unit, onShare: () -&gt; Unit, )</ID>
     <ID>ImplicitDefaultLocale:SyncTransportStage5Test.kt$SyncTransportStage5Test$String.format("%08d", i)</ID>
     <ID>ImplicitDefaultLocale:SyncTransportStage5Test.kt$SyncTransportStage5Test$String.format("%08d", it)</ID>
-    <ID>LargeClass:BackupRestorer.kt$BackupRestorer</ID>
-    <ID>LargeClass:BackupSerializer.kt$BackupSerializer</ID>
-    <ID>LargeClass:CatalogOperations.kt$CatalogOperations</ID>
-    <ID>LargeClass:PosRepository.kt$PosRepository</ID>
-    <ID>LargeClass:PosViewModel.kt$PosViewModel : AndroidViewModel</ID>
-    <ID>LargeClass:PrinterConfig.kt$PrinterConfigManager</ID>
     <ID>LargeClass:StockLedgerTest.kt$StockLedgerTest : StockTestBase</ID>
-    <ID>LargeClass:SyncManager.kt$SyncManager</ID>
-    <ID>LargeClass:SyncMergeEngine.kt$SyncMergeEngine</ID>
     <ID>LongMethod:ActivationScreen.kt$@Composable fun ActivationScreen(onActivated: () -&gt; Unit)</ID>
     <ID>LongMethod:ActiveShiftTabContent.kt$@Composable fun ActiveShiftTabContent( activeShift: Shift?, liveStats: ShiftLiveStats?, appSettings: AppSettings, onStartShiftClick: () -&gt; Unit, onCloseShiftClick: () -&gt; Unit, onPrintXReport: () -&gt; Unit, )</ID>
     <ID>LongMethod:AddEditAddonDialog.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun AddEditAddonDialog( addon: ProductAddon?, categoriesList: List&lt;Category&gt;, stockItems: List&lt;StockItem&gt;, currencySymbol: String, onDismiss: () -&gt; Unit, onSave: (name: String, category: String, price: Double, cost: Double, linkedStockItemId: Long?, linkedQty: Double) -&gt; Unit, )</ID>
+<<<<<<< HEAD
     <ID>LongMethod:AddEditCategoryDialog.kt$@Composable fun AddEditCategoryDialog( viewModel: PosViewModel, categoryToEdit: Category? = null, onDismiss: () -&gt; Unit, )</ID>
+=======
+>>>>>>> branch 'main' of https://github.com/moamenorg10-beep/Mo-menPOS-1.git
     <ID>LongMethod:AddEditCategoryDialog.kt$@Composable fun AddEditCategoryDialog( viewModel: ProductsViewModel, categoryToEdit: Category? = null, onDismiss: () -&gt; Unit, )</ID>
     <ID>LongMethod:AddEditProductDialog.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun AddEditProductDialog( productView: ProductView?, existingCategories: List&lt;String&gt;, /** اسم فئة المنتج الحالي عند التعديل (المنتج يحمل معرّفها فقط). */ initialCategoryName: String = "", currentSector: String, currencySymbol: String, /** من الإعدادات: إخفاء نوع «RECIPE» عند تعطيل محرك الوصفات. */ enableRecipes: Boolean = true, /** من الإعدادات: إخفاء نوع «BATCH» عند تعطيل تتبع الصلاحية والتشغيلات. */ enableBatchTracking: Boolean = true, onDismiss: () -&gt; Unit, onGenerateBarcode: () -&gt; String, onSave: ( name: String, cat: String, price: Double, cost: Double, wholesale: Double, stock: Double, minStock: Double, unit: String, barcode: String, expiry: String, batch: String, bType: String, desc: String, trackingMode: String, attributes: List&lt;Pair&lt;String, List&lt;String&gt;&gt;&gt;, variants: List&lt;ProductVariantDraft&gt;, /** مسار صورة المنتج المحفوظة على الجهاز، أو "" بلا صورة. */ imageUri: String, ) -&gt; Unit, )</ID>
     <ID>LongMethod:AddOrEditUserDialog.kt$@Composable fun AddOrEditUserDialog( user: User?, onDismiss: () -&gt; Unit, onSave: (User) -&gt; Unit, )</ID>
@@ -477,7 +556,10 @@
     <ID>LongMethod:AppSettingsComponents.kt$@Composable internal fun FeatureToggleItem( title: String, description: String, icon: ImageVector, iconColor: Color, checked: Boolean, onCheckedChange: (Boolean) -&gt; Unit, testTag: String, enabled: Boolean = true, )</ID>
     <ID>LongMethod:AppSettingsContent.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun AppSettingsContent( paddingValues: PaddingValues, uiState: AppSettingsScreenState, context: Context, viewModel: PosViewModel, onBack: () -&gt; Unit, applyAndSave: (AppSettings) -&gt; Boolean, pickLogoLauncher: ManagedActivityResultLauncher&lt;PickVisualMediaRequest, Uri?&gt;, pickBackupDirLauncher: ManagedActivityResultLauncher&lt;Uri?, Uri?&gt;, onOpenSyncSettings: () -&gt; Unit = {}, )</ID>
     <ID>LongMethod:AppSettingsFactoryResetSection.kt$@OptIn(ExperimentalMaterial3Api::class) fun LazyListScope.AppSettingsFactoryResetSection( uiState: AppSettingsScreenState, context: Context, syncBackupViewModel: SyncBackupViewModel, onBack: () -&gt; Unit, )</ID>
+<<<<<<< HEAD
     <ID>LongMethod:AppSettingsFactoryResetSection.kt$@OptIn(ExperimentalMaterial3Api::class) fun LazyListScope.AppSettingsFactoryResetSection( uiState: AppSettingsScreenState, context: Context, viewModel: PosViewModel, onBack: () -&gt; Unit, )</ID>
+=======
+>>>>>>> branch 'main' of https://github.com/moamenorg10-beep/Mo-menPOS-1.git
     <ID>LongMethod:AppSettingsHeaderItems.kt$@OptIn(ExperimentalMaterial3Api::class) fun LazyListScope.AppSettingsQuickCardItem( uiState: AppSettingsScreenState, context: Context, applyAndSave: (AppSettings) -&gt; Boolean, )</ID>
     <ID>LongMethod:AppSettingsIdentitySection.kt$@OptIn(ExperimentalMaterial3Api::class) fun LazyListScope.AppSettingsIdentitySection( uiState: AppSettingsScreenState, context: Context, applyAndSave: (AppSettings) -&gt; Boolean, pickLogoLauncher: ManagedActivityResultLauncher&lt;PickVisualMediaRequest, Uri?&gt;, )</ID>
     <ID>LongMethod:AppSettingsMainSections.kt$@OptIn(ExperimentalMaterial3Api::class) fun LazyListScope.AppSettingsDrawerSection( uiState: AppSettingsScreenState, applyAndSave: (AppSettings) -&gt; Boolean, )</ID>
@@ -488,7 +570,10 @@
     <ID>LongMethod:AppSettingsPosSection.kt$@OptIn(ExperimentalMaterial3Api::class) fun LazyListScope.AppSettingsPosSection( uiState: AppSettingsScreenState, applyAndSave: (AppSettings) -&gt; Boolean, )</ID>
     <ID>LongMethod:AppSettingsScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun AppSettingsScreen( viewModel: PosViewModel, onBack: () -&gt; Unit, onOpenSyncSettings: () -&gt; Unit = {}, )</ID>
     <ID>LongMethod:AppSettingsSyncSection.kt$fun LazyListScope.AppSettingsSyncSection( uiState: AppSettingsScreenState, context: Context, syncBackupViewModel: SyncBackupViewModel, sessionViewModel: SessionViewModel, onOpenSyncSettings: () -&gt; Unit, )</ID>
+<<<<<<< HEAD
     <ID>LongMethod:AppSettingsSyncSection.kt$fun LazyListScope.AppSettingsSyncSection( uiState: AppSettingsScreenState, context: Context, viewModel: PosViewModel, sessionViewModel: SessionViewModel, onOpenSyncSettings: () -&gt; Unit, )</ID>
+=======
+>>>>>>> branch 'main' of https://github.com/moamenorg10-beep/Mo-menPOS-1.git
     <ID>LongMethod:ArabicDashboardCard.kt$@Composable fun ArabicDashboardCard( item: ArabicDashboardItem, onClick: () -&gt; Unit, )</ID>
     <ID>LongMethod:ArabicIngredientCard.kt$@Composable fun ArabicIngredientCard( ingredient: Ingredient, isLowStock: Boolean, currencySymbol: String = "ج.م", onRestock: () -&gt; Unit, onWaste: () -&gt; Unit, onReconcile: () -&gt; Unit, onViewHistory: () -&gt; Unit, onEditThreshold: () -&gt; Unit, onDelete: () -&gt; Unit, onManageUnits: (() -&gt; Unit)? = null, onEditCategory: (() -&gt; Unit)? = null, )</ID>
     <ID>LongMethod:BackupDao.kt$BackupDao$@Transaction suspend fun restoreFullDatabase( ingredients: List&lt;Ingredient&gt;, products: List&lt;Product&gt;, recipes: List&lt;Recipe&gt;, orders: List&lt;Order&gt;, orderItems: List&lt;OrderItem&gt;, expenses: List&lt;Expense&gt;, cashTransactions: List&lt;CashTransaction&gt;, customers: List&lt;Customer&gt;, suppliers: List&lt;Supplier&gt;, purchaseInvoices: List&lt;PurchaseInvoice&gt; = emptyList(), purchaseItems: List&lt;PurchaseItem&gt; = emptyList(), returnTransactions: List&lt;ReturnTransaction&gt; = emptyList(), returnItems: List&lt;ReturnItem&gt; = emptyList(), shifts: List&lt;Shift&gt; = emptyList(), users: List&lt;User&gt; = emptyList(), heldInvoices: List&lt;HeldInvoice&gt; = emptyList(), heldInvoiceItems: List&lt;HeldInvoiceItem&gt; = emptyList(), orderItemIngredients: List&lt;OrderItemIngredient&gt; = emptyList(), productAddons: List&lt;ProductAddon&gt; = emptyList(), productAttributes: List&lt;ProductAttribute&gt; = emptyList(), productAttributeValues: List&lt;ProductAttributeValue&gt; = emptyList(), productVariants: List&lt;ProductVariant&gt; = emptyList(), variantAttributeValues: List&lt;VariantAttributeValue&gt; = emptyList(), variantRecipes: List&lt;VariantRecipe&gt; = emptyList(), stockMovements: List&lt;StockMovement&gt; = emptyList(), stockBatches: List&lt;StockBatch&gt; = emptyList(), categories: List&lt;Category&gt; = emptyList(), unitConversions: List&lt;UnitConversion&gt; = emptyList(), restoreExtendedData: Boolean = false, customerPayments: List&lt;CustomerPayment&gt; = emptyList(), customerPhones: List&lt;CustomerPhone&gt; = emptyList(), customerAddresses: List&lt;CustomerAddress&gt; = emptyList(), purchaseReturnTransactions: List&lt;PurchaseReturnTransaction&gt; = emptyList(), purchaseReturnItems: List&lt;PurchaseReturnItem&gt; = emptyList(), auditLogs: List&lt;AuditLog&gt; = emptyList(), )</ID>
@@ -496,7 +581,10 @@
     <ID>LongMethod:BackupRestorer.kt$BackupRestorer$fun parseFullBackupJson( jsonString: String, requireAllSections: Boolean, ): FullBackupData</ID>
     <ID>LongMethod:BackupRoundTripTest.kt$BackupRoundTripTest$@Test fun variantMetadataAndLineSnapshotsRoundTripAndLegacyBackupDefaultsEmpty()</ID>
     <ID>LongMethod:BackupSectionsCatalog.kt$internal fun readCategoriesAndProducts(root: JSONObject): CategoriesAndProducts</ID>
+<<<<<<< HEAD
     <ID>LongMethod:BackupSerializer.kt$BackupSerializer$fun createFullBackupJson(data: FullBackupData): String</ID>
+=======
+>>>>>>> branch 'main' of https://github.com/moamenorg10-beep/Mo-menPOS-1.git
     <ID>LongMethod:BackupSerializerSectionsA.kt$internal fun appendCoreSalesBackupSections( root: JSONObject, data: FullBackupData, )</ID>
     <ID>LongMethod:BackupSerializerSectionsA.kt$internal fun appendPartiesPurchasesBackupSections( root: JSONObject, data: FullBackupData, )</ID>
     <ID>LongMethod:BackupSerializerSectionsB.kt$internal fun appendCatalogPeopleBackupSections( root: JSONObject, data: FullBackupData, )</ID>
@@ -517,11 +605,16 @@
     <ID>LongMethod:CartTotalsAndActions.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun CartActionButtons( appSettings: AppSettings, uiState: PosScreenState, cart: List&lt;CartItem&gt;, activeShift: Shift?, currentOrderTotal: () -&gt; Long, viewModel: PosViewModel, context: Context, scope: CoroutineScope, sheetState: SheetState, checkoutInProgress: Boolean, )</ID>
     <ID>LongMethod:CartTotalsAndActions.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun CartTotalsSummary( cart: List&lt;CartItem&gt;, orderDiscountType: String, orderDiscountValue: Double, appSettings: AppSettings, orderType: String, deliveryFee: Long, )</ID>
     <ID>LongMethod:CashDrawerScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun CashDrawerScreen( viewModel: PosViewModel, onBack: () -&gt; Unit, )</ID>
+<<<<<<< HEAD
     <ID>LongMethod:CashExpenseReports.kt$CashExpenseReports$fun cardMovement( def: ReportDef, raw: CardMovementRaw, detailed: Boolean, hideBalance: Boolean, formats: ReportFormats, ): ReportTable</ID>
     <ID>LongMethod:CashExpenseReports.kt$CashExpenseReports$fun cashMovement( def: ReportDef, raw: CashMovementRaw, detailed: Boolean, hideBalance: Boolean, formats: ReportFormats, ): ReportTable</ID>
     <ID>LongMethod:CashMovementReports.kt$internal fun CashExpenseReports.cardMovement( def: ReportDef, raw: CardMovementRaw, detailed: Boolean, hideBalance: Boolean, formats: ReportFormats, ): ReportTable</ID>
     <ID>LongMethod:CashMovementReports.kt$internal fun CashExpenseReports.cashMovement( def: ReportDef, raw: CashMovementRaw, detailed: Boolean, hideBalance: Boolean, formats: ReportFormats, ): ReportTable</ID>
     <ID>LongMethod:CatalogOperations.kt$CatalogOperations$fun seedBusinessPreset( sector: String, onDone: (Int) -&gt; Unit = {}, )</ID>
+=======
+    <ID>LongMethod:CashMovementReports.kt$internal fun CashExpenseReports.cardMovement( def: ReportDef, raw: CardMovementRaw, detailed: Boolean, hideBalance: Boolean, formats: ReportFormats, ): ReportTable</ID>
+    <ID>LongMethod:CashMovementReports.kt$internal fun CashExpenseReports.cashMovement( def: ReportDef, raw: CashMovementRaw, detailed: Boolean, hideBalance: Boolean, formats: ReportFormats, ): ReportTable</ID>
+>>>>>>> branch 'main' of https://github.com/moamenorg10-beep/Mo-menPOS-1.git
     <ID>LongMethod:CatalogPresetSeeder.kt$internal fun CatalogOperations.seedBusinessPreset( sector: String, onDone: (Int) -&gt; Unit = {}, )</ID>
     <ID>LongMethod:CheckoutOperations.kt$CheckoutOperations$fun checkout( paymentMethod: String, cashPaid: Long, cardPaid: Long, qrPaid: Long, creditAmount: Long, customerName: String, customerPhone: String, customerAddress: String, onFailure: (String) -&gt; Unit, onSuccess: (Order, List&lt;OrderItem&gt;) -&gt; Unit, )</ID>
     <ID>LongMethod:CloseShiftDialog.kt$@Composable fun CloseShiftDialog( shift: Shift, stats: ShiftLiveStats, currencySymbol: String, onDismiss: () -&gt; Unit, onConfirm: (Double, String) -&gt; Unit, )</ID>
@@ -544,7 +637,10 @@
     <ID>LongMethod:DashboardAlertsDialog.kt$@Composable fun DashboardAlertsDialog( lowStockIngredients: List&lt;Ingredient&gt;, lowStockProducts: List&lt;ProductView&gt;, nearExpiryProducts: List&lt;ProductView&gt;, currencySymbol: String, onNavigate: (String) -&gt; Unit, onDismiss: () -&gt; Unit, )</ID>
     <ID>LongMethod:DashboardDrawerContent.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun DashboardDrawerContent( drawerState: DrawerState, scope: CoroutineScope, viewModel: PosViewModel, appSettings: AppSettings, currentUser: User?, activeShift: Shift?, products: List&lt;Product&gt;, uiState: DashboardScreenState, context: Context, onNavigate: (String) -&gt; Unit, navigateWithPermission: (String) -&gt; Unit, )</ID>
     <ID>LongMethod:DashboardDrawerHeader.kt$@OptIn(ExperimentalMaterial3Api::class) fun LazyListScope.DashboardDrawerHeaderItem( settingsViewModel: SettingsViewModel, appSettings: AppSettings, currentUser: User?, drawerState: DrawerState, scope: CoroutineScope, onNavigate: (String) -&gt; Unit, navigateWithPermission: (String) -&gt; Unit, )</ID>
+<<<<<<< HEAD
     <ID>LongMethod:DashboardDrawerHeader.kt$@OptIn(ExperimentalMaterial3Api::class) fun LazyListScope.DashboardDrawerHeaderItem( viewModel: PosViewModel, appSettings: AppSettings, currentUser: User?, drawerState: DrawerState, scope: CoroutineScope, onNavigate: (String) -&gt; Unit, navigateWithPermission: (String) -&gt; Unit, )</ID>
+=======
+>>>>>>> branch 'main' of https://github.com/moamenorg10-beep/Mo-menPOS-1.git
     <ID>LongMethod:DashboardItems.kt$fun buildDashboardItems( appSettings: AppSettings, cashBalance: Double, expenses: List&lt;Expense&gt;, ingredients: List&lt;StockItem&gt;, lowStockItems: List&lt;StockItem&gt;, ): List&lt;ArabicDashboardItem&gt;</ID>
     <ID>LongMethod:DashboardScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun DashboardScreen( viewModel: PosViewModel, onNavigate: (String) -&gt; Unit, )</ID>
     <ID>LongMethod:DashboardTopBar.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun DashboardTopBar( appSettings: AppSettings, activeShift: Shift?, totalAlertsCount: Int, drawerState: DrawerState, scope: CoroutineScope, uiState: DashboardScreenState, onNavigate: (String) -&gt; Unit, )</ID>
@@ -558,6 +654,7 @@
     <ID>LongMethod:FinancialSummaryTab.kt$@Composable fun FinancialSummaryTabContent( netProfit: Long, grossProfit: Long, grossMargin: Double, totalGrossSales: Long, totalRevenueWithoutTax: Long, totalTax: Long, totalDiscounts: Long, totalDeliveryFees: Long, totalFoodCost: Long, totalExpenses: Long, totalPurchases: Long, totalRefunds: Long, refundedRevenueWithoutTax: Long = 0L, restockedCost: Long = 0L, salesReturnsCount: Int = 0, cancelledSalesValue: Long = 0L, cancelledSalesCount: Int = 0, purchaseReturnsTotal: Long = 0L, purchaseReturnsCount: Int = 0, cancelledPurchasesValue: Long = 0L, cancelledPurchasesCount: Int = 0, purchasesCount: Int = 0, ordersCount: Int, cashSales: Long, cardSales: Long, qrSales: Long, creditSales: Long = 0L, dineInCount: Int, takeawayCount: Int, deliveryCount: Int, inventoryValuation: Long, totalSupplierDebt: Long, currencySymbol: String, onOpenPrint: () -&gt; Unit, )</ID>
     <ID>LongMethod:FullScreenCameraScanner.kt$@OptIn(ExperimentalGetImage::class) @Composable fun FullScreenCameraScanner( onBarcodeDetected: (String, (Boolean, String) -&gt; Unit) -&gt; Unit, onDismiss: () -&gt; Unit, onOpenManualInput: () -&gt; Unit, topSafeMargin: Dp, bottomSafeMargin: Dp, )</ID>
     <ID>LongMethod:HeldInvoicesUi.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun HeldInvoicesModalSheet( heldInvoices: List&lt;HeldInvoiceWithDetails&gt;, currencySymbol: String, onRestore: (HeldInvoiceWithDetails) -&gt; Unit, onDelete: (Long) -&gt; Unit, onDismiss: () -&gt; Unit, )</ID>
+<<<<<<< HEAD
     <ID>LongMethod:InitialAdminSetupCard.kt$@Composable internal fun InitialAdminSetupCard( viewModel: PosViewModel, onSetupComplete: () -&gt; Unit, )</ID>
     <ID>LongMethod:InitialAdminSetupCard.kt$@Composable internal fun InitialAdminSetupCard(onSetupComplete: () -&gt; Unit)</ID>
     <ID>LongMethod:InventoryAddDialog.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun InventoryAddDialog( uiState: InventoryScreenState, viewModel: InventoryViewModel, appSettings: AppSettings, existingCategories: List&lt;String&gt; = emptyList(), )</ID>
@@ -566,32 +663,55 @@
     <ID>LongMethod:InventoryCategoryDialog.kt$@Composable fun InventoryCategoryDialog( ing: Ingredient, uiState: InventoryScreenState, viewModel: PosViewModel, existingCategories: List&lt;String&gt;, )</ID>
     <ID>LongMethod:InventoryDeleteDialog.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun InventoryDeleteDialog( ing: Ingredient, uiState: InventoryScreenState, viewModel: InventoryViewModel, )</ID>
     <ID>LongMethod:InventoryDeleteDialog.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun InventoryDeleteDialog( ing: Ingredient, uiState: InventoryScreenState, viewModel: PosViewModel, )</ID>
+=======
+    <ID>LongMethod:InitialAdminSetupCard.kt$@Composable internal fun InitialAdminSetupCard(onSetupComplete: () -&gt; Unit)</ID>
+    <ID>LongMethod:InventoryAddDialog.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun InventoryAddDialog( uiState: InventoryScreenState, viewModel: InventoryViewModel, appSettings: AppSettings, existingCategories: List&lt;String&gt; = emptyList(), )</ID>
+    <ID>LongMethod:InventoryCategoryDialog.kt$@Composable fun InventoryCategoryDialog( ing: Ingredient, uiState: InventoryScreenState, viewModel: InventoryViewModel, existingCategories: List&lt;String&gt;, )</ID>
+    <ID>LongMethod:InventoryDeleteDialog.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun InventoryDeleteDialog( ing: Ingredient, uiState: InventoryScreenState, viewModel: InventoryViewModel, )</ID>
+>>>>>>> branch 'main' of https://github.com/moamenorg10-beep/Mo-menPOS-1.git
     <ID>LongMethod:InventoryHistoryDialog.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun InventoryHistoryDialog( ing: Ingredient, uiState: InventoryScreenState, )</ID>
     <ID>LongMethod:InventoryIngredientList.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun InventoryIngredientList( filteredIngredients: List&lt;Ingredient&gt;, appSettings: AppSettings, viewModel: InventoryViewModel, uiState: InventoryScreenState, )</ID>
+<<<<<<< HEAD
     <ID>LongMethod:InventoryIngredientList.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun InventoryIngredientList( filteredIngredients: List&lt;Ingredient&gt;, appSettings: AppSettings, viewModel: PosViewModel, uiState: InventoryScreenState, )</ID>
+=======
+>>>>>>> branch 'main' of https://github.com/moamenorg10-beep/Mo-menPOS-1.git
     <ID>LongMethod:InventoryIntegrityDialog.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun InventoryIntegrityDialog(uiState: InventoryScreenState)</ID>
     <ID>LongMethod:InventoryMovementReports.kt$InventoryMovementReports$fun productMovement( def: ReportDef, raw: ProductMovementRaw, formats: ReportFormats, ): ReportTable</ID>
     <ID>LongMethod:InventoryReconcileDialog.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun InventoryReconcileDialog( ing: Ingredient, uiState: InventoryScreenState, viewModel: InventoryViewModel, )</ID>
+<<<<<<< HEAD
     <ID>LongMethod:InventoryReconcileDialog.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun InventoryReconcileDialog( ing: Ingredient, uiState: InventoryScreenState, viewModel: PosViewModel, )</ID>
+=======
+>>>>>>> branch 'main' of https://github.com/moamenorg10-beep/Mo-menPOS-1.git
     <ID>LongMethod:InventoryReports.kt$InventoryReports$fun byCategory( def: ReportDef, all: List&lt;StocktakeRow&gt;, ): ReportTable</ID>
     <ID>LongMethod:InventoryReports.kt$InventoryReports$fun expiry( def: ReportDef, batches: List&lt;ExpiryBatchRow&gt;, formats: ReportFormats, nowMillis: Long, ): ReportTable</ID>
     <ID>LongMethod:InventoryRestockDialog.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun InventoryRestockDialog( ing: Ingredient, uiState: InventoryScreenState, viewModel: InventoryViewModel, appSettings: AppSettings, )</ID>
+<<<<<<< HEAD
     <ID>LongMethod:InventoryRestockDialog.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun InventoryRestockDialog( ing: Ingredient, uiState: InventoryScreenState, viewModel: PosViewModel, appSettings: AppSettings, )</ID>
+=======
+>>>>>>> branch 'main' of https://github.com/moamenorg10-beep/Mo-menPOS-1.git
     <ID>LongMethod:InventoryScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun InventoryScreen( viewModel: PosViewModel, onBack: () -&gt; Unit, )</ID>
     <ID>LongMethod:InventorySearchFilters.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun InventorySearchFilters( ingredients: List&lt;Ingredient&gt;, lowStockItems: List&lt;Ingredient&gt;, uiState: InventoryScreenState, categories: List&lt;String&gt; = emptyList(), )</ID>
     <ID>LongMethod:InventoryThresholdDialog.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun InventoryThresholdDialog( ing: Ingredient, uiState: InventoryScreenState, viewModel: InventoryViewModel, )</ID>
+<<<<<<< HEAD
     <ID>LongMethod:InventoryThresholdDialog.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun InventoryThresholdDialog( ing: Ingredient, uiState: InventoryScreenState, viewModel: PosViewModel, )</ID>
     <ID>LongMethod:InventoryTopBar.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun InventoryTopBar( viewModel: PosViewModel, inventoryViewModel: InventoryViewModel, uiState: InventoryScreenState, onBack: () -&gt; Unit, createCsvLauncher: ManagedActivityResultLauncher&lt;String, Uri?&gt;, importCsvLauncher: ManagedActivityResultLauncher&lt;Array&lt;String&gt;, Uri?&gt;, )</ID>
     <ID>LongMethod:InventoryTopBar.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun InventoryTopBar( viewModel: PosViewModel, uiState: InventoryScreenState, onBack: () -&gt; Unit, createCsvLauncher: ManagedActivityResultLauncher&lt;String, Uri?&gt;, importCsvLauncher: ManagedActivityResultLauncher&lt;Array&lt;String&gt;, Uri?&gt;, )</ID>
     <ID>LongMethod:InventoryWasteDialog.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun InventoryWasteDialog( ing: Ingredient, uiState: InventoryScreenState, viewModel: InventoryViewModel, )</ID>
     <ID>LongMethod:InventoryWasteDialog.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun InventoryWasteDialog( ing: Ingredient, uiState: InventoryScreenState, viewModel: PosViewModel, )</ID>
+=======
+    <ID>LongMethod:InventoryTopBar.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun InventoryTopBar( viewModel: PosViewModel, inventoryViewModel: InventoryViewModel, uiState: InventoryScreenState, onBack: () -&gt; Unit, createCsvLauncher: ManagedActivityResultLauncher&lt;String, Uri?&gt;, importCsvLauncher: ManagedActivityResultLauncher&lt;Array&lt;String&gt;, Uri?&gt;, )</ID>
+    <ID>LongMethod:InventoryWasteDialog.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun InventoryWasteDialog( ing: Ingredient, uiState: InventoryScreenState, viewModel: InventoryViewModel, )</ID>
+>>>>>>> branch 'main' of https://github.com/moamenorg10-beep/Mo-menPOS-1.git
     <ID>LongMethod:ItemCustomizationDialog.kt$@OptIn(ExperimentalLayoutApi::class) @Composable fun ItemCustomizationDialog( item: CartItem, allAddons: List&lt;ProductAddon&gt;, currencySymbol: String, onSaveCustomization: (String, List&lt;ProductAddon&gt;) -&gt; Unit, onClearCustomization: () -&gt; Unit, onDismiss: () -&gt; Unit, )</ID>
     <ID>LongMethod:LegacyReportBody.kt$@Suppress("LongParameterList") @Composable internal fun LegacyReportBody( view: LegacyReportView, summary: FinancialSummary, orders: List&lt;Order&gt;, expenses: List&lt;Expense&gt;, purchases: List&lt;PurchaseInvoice&gt;, returns: List&lt;ReturnTransaction&gt;, purchaseReturns: List&lt;PurchaseReturnEntry&gt;, customers: List&lt;Customer&gt;, inventoryValuation: Long, totalSupplierDebt: Long, currencySymbol: String, orderSearchQuery: String, onOrderSearchQueryChange: (String) -&gt; Unit, onOpenPrint: () -&gt; Unit, viewModel: PosViewModel, )</ID>
     <ID>LongMethod:LicenseActivationDialog.kt$@Composable fun LicenseActivationDialog(onDismiss: () -&gt; Unit)</ID>
     <ID>LongMethod:LoginScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun LoginScreen( viewModel: PosViewModel, onLoginSuccess: () -&gt; Unit, onBack: (() -&gt; Unit)? = null, )</ID>
     <ID>LongMethod:MainActivity.kt$@Composable fun MomenPosApp(viewModel: PosViewModel)</ID>
     <ID>LongMethod:MainActivity.kt$MainActivity$override fun onCreate(savedInstanceState: Bundle?)</ID>
+<<<<<<< HEAD
     <ID>LongMethod:ManageCategoriesDialog.kt$@Composable fun ManageCategoriesDialog( viewModel: PosViewModel, onDismiss: () -&gt; Unit, )</ID>
+=======
+>>>>>>> branch 'main' of https://github.com/moamenorg10-beep/Mo-menPOS-1.git
     <ID>LongMethod:ManageCategoriesDialog.kt$@Composable fun ManageCategoriesDialog( viewModel: ProductsViewModel, onDismiss: () -&gt; Unit, )</ID>
     <ID>LongMethod:ManualBarcodeInputSheet.kt$@Composable fun ManualBarcodeInputSheet( onBarcodeScanned: (String, (Boolean, String) -&gt; Unit) -&gt; Unit, onClose: () -&gt; Unit, bottomSafeMargin: Dp, )</ID>
     <ID>LongMethod:MultiValueField.kt$@Composable fun MultiValueField( label: String, addButtonText: String, primary: String, onPrimaryChange: (String) -&gt; Unit, extras: List&lt;String&gt;, onExtrasChange: (List&lt;String&gt;) -&gt; Unit, keyboardType: KeyboardType = KeyboardType.Text, modifier: Modifier = Modifier, )</ID>
@@ -615,8 +735,11 @@
     <ID>LongMethod:PosPaymentDialogsHost.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun PosCheckoutDialogs( uiState: PosScreenState, currentOrderTotal: () -&gt; Long, appSettings: AppSettings, selectedCustomer: Customer?, viewModel: PosViewModel, context: Context, scope: CoroutineScope, sheetState: SheetState, onNavigateToShifts: (() -&gt; Unit)?, )</ID>
     <ID>LongMethod:PosPaymentDialogsHost.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun PosCustomerHeldDialogs( uiState: PosScreenState, allCustomers: List&lt;Customer&gt;, selectedCustomer: Customer?, viewModel: PosViewModel, context: Context, cart: List&lt;CartItem&gt;, cartCount: Int, appSettings: AppSettings, scope: CoroutineScope, sheetState: SheetState, heldInvoices: List&lt;HeldInvoiceWithDetails&gt;, )</ID>
     <ID>LongMethod:PosProductGrid.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun PosProductGrid( viewModel: PosViewModel, appSettings: AppSettings, searchQuery: String, selectedCategory: String, categories: List&lt;String&gt;, products: List&lt;Product&gt;, cart: List&lt;CartItem&gt;, onBarcodeClick: () -&gt; Unit, onItemForNote: (CartItem) -&gt; Unit, )</ID>
+<<<<<<< HEAD
     <ID>LongMethod:PosRepository.kt$PosRepository$suspend fun checkout( cartItems: List&lt;CartItem&gt;, taxRate: Double = 0.15, paymentMethod: String = PaymentMethod.CASH, customerId: Long? = null, shiftId: Long? = null, customerName: String = "عميل نقدي عام", customerPhone: String = "", customerAddress: String = "", orderType: String = OrderType.DINE_IN, deliveryFee: Long = 0L, orderDiscountType: String = DiscountType.NONE, orderDiscountValue: Double = 0.0, pointsRedeemed: Int = 0, cashPaid: Long = 0L, cardPaid: Long = 0L, qrPaid: Long = 0L, creditAmount: Long = 0L, requireShift: Boolean = false, allowNegativeStock: Boolean = false, enableAutoBomDeduction: Boolean = true, blockExpiredSales: Boolean = false, userId: Long? = null, replaceOrderId: Long? = null, enableLoyaltyPoints: Boolean = true, ): Long</ID>
     <ID>LongMethod:PosRepository.kt$PosRepository$suspend fun processReturn( order: Order, itemsToReturn: List&lt;Pair&lt;OrderItem, Long&gt;&gt;, reason: String, refundMethod: String, shouldRestock: Boolean = true, shiftId: Long? = null, userId: Long? = null, ): Long</ID>
+=======
+>>>>>>> branch 'main' of https://github.com/moamenorg10-beep/Mo-menPOS-1.git
     <ID>LongMethod:PosRepositoryOperations.kt$internal suspend fun runCheckout( dao: PosDao, cartItems: List&lt;CartItem&gt;, taxRate: Double, paymentMethod: String, customerId: Long?, shiftId: Long?, customerName: String, customerPhone: String, customerAddress: String, orderType: String, deliveryFee: Long, orderDiscountType: String, orderDiscountValue: Double, pointsRedeemed: Int, cashPaid: Long, cardPaid: Long, qrPaid: Long, creditAmount: Long, requireShift: Boolean, allowNegativeStock: Boolean, enableAutoBomDeduction: Boolean, blockExpiredSales: Boolean, userId: Long?, replaceOrderId: Long?, enableLoyaltyPoints: Boolean, ): Long</ID>
     <ID>LongMethod:PosRepositoryOperations.kt$internal suspend fun runProcessReturn( dao: PosDao, order: Order, itemsToReturn: List&lt;Pair&lt;OrderItem, Long&gt;&gt;, reason: String, refundMethod: String, shouldRestock: Boolean, shiftId: Long?, userId: Long?, ): Long</ID>
     <ID>LongMethod:PosScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun PosScreen( viewModel: PosViewModel, onBack: () -&gt; Unit, onNavigateToShifts: (() -&gt; Unit)? = null, )</ID>
@@ -624,9 +747,7 @@
     <ID>LongMethod:PrinterBluetoothCard.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun PrinterBluetoothCard( uiState: PrinterSettingsScreenState, btPermissionLauncher: ManagedActivityResultLauncher&lt;String, Boolean&gt;, bluetoothPrintersState: MutableState&lt;List&lt;Pair&lt;String, String&gt;&gt;&gt;, )</ID>
     <ID>LongMethod:PrinterBluetoothCard.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun PrinterBluetoothPrinterList( bluetoothPrintersList: List&lt;Pair&lt;String, String&gt;&gt;, uiState: PrinterSettingsScreenState, )</ID>
     <ID>LongMethod:PrinterConfig.kt$PrinterConfigManager$fun generateCustomizedEscPosBytes( order: Order, items: List&lt;OrderItem&gt;, settings: PrinterSettings, currencySymbol: String = "ج.م", cashierName: String = "", ): ByteArray</ID>
-    <ID>LongMethod:PrinterConfig.kt$PrinterConfigManager$fun generatePreviewText( order: Order, items: List&lt;OrderItem&gt;, settings: PrinterSettings, currencySymbol: String = "ج.م", cashierName: String = "", ): String</ID>
     <ID>LongMethod:PrinterConfig.kt$PrinterConfigManager$fun getSettings(context: Context): PrinterSettings</ID>
-    <ID>LongMethod:PrinterConfig.kt$PrinterConfigManager$private fun buildKitchenLines( order: Order, items: List&lt;OrderItem&gt;, settings: PrinterSettings, ): List&lt;KitchenLine&gt;</ID>
     <ID>LongMethod:PrinterConnectionTab.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun PrinterNetworkCard( uiState: PrinterSettingsScreenState, viewModel: PosViewModel, activeSettings: PrinterSettings, isTestingState: MutableState&lt;Boolean&gt;, )</ID>
     <ID>LongMethod:PrinterKitchenTab.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun PrinterKitchenTab( uiState: PrinterSettingsScreenState, viewModel: PosViewModel, activeSettings: PrinterSettings, kitchenPreviewText: String, )</ID>
     <ID>LongMethod:PrinterLivePreviewTab.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun PrinterLivePreviewTab( uiState: PrinterSettingsScreenState, viewModel: PosViewModel, activeSettings: PrinterSettings, livePreviewText: String, livePreviewBitmap: android.graphics.Bitmap?, )</ID>
@@ -640,7 +761,10 @@
     <ID>LongMethod:PrinterTransport.kt$PrinterTransport$suspend fun sendBluetoothPrintJob( context: Context, macAddress: String, bytes: ByteArray, ): Result&lt;String&gt;</ID>
     <ID>LongMethod:PrinterTransport.kt$PrinterTransport$suspend fun sendUsbPrintJob( context: Context, bytes: ByteArray, ): Result&lt;String&gt;</ID>
     <ID>LongMethod:ProductAddonCard.kt$@Composable fun ProductAddonCard( addon: ProductAddon, categoryHasAddons: Boolean, linkedStockItemName: String?, currencySymbol: String, onToggleAvailable: () -&gt; Unit, onEdit: () -&gt; Unit, onDelete: () -&gt; Unit, )</ID>
+<<<<<<< HEAD
     <ID>LongMethod:ProductAddonsTab.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun ProductAddonsTab( viewModel: PosViewModel, uiState: ProductsScreenState, filteredAddons: List&lt;ProductAddon&gt;, addonCategoryFilterOptions: List&lt;String&gt;, allCategoriesList: List&lt;Category&gt;, allStockItems: List&lt;StockItem&gt;, appSettings: AppSettings, )</ID>
+=======
+>>>>>>> branch 'main' of https://github.com/moamenorg10-beep/Mo-menPOS-1.git
     <ID>LongMethod:ProductAddonsTab.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun ProductAddonsTab( viewModel: ProductsViewModel, uiState: ProductsScreenState, filteredAddons: List&lt;ProductAddon&gt;, addonCategoryFilterOptions: List&lt;String&gt;, allCategoriesList: List&lt;Category&gt;, allStockItems: List&lt;StockItem&gt;, appSettings: AppSettings, )</ID>
     <ID>LongMethod:ProductCategoriesTab.kt$@Composable private fun CategoryItemCard( category: Category, productCount: Int, onEdit: () -&gt; Unit, onDelete: () -&gt; Unit, )</ID>
     <ID>LongMethod:ProductCategoriesTab.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun ProductCategoriesTab( uiState: ProductsScreenState, categoriesList: List&lt;Category&gt;, productCountByCategoryId: Map&lt;Long, Int&gt;, onAddCategory: () -&gt; Unit, onEditCategory: (Category) -&gt; Unit, onDeleteCategory: (Category) -&gt; Unit, )</ID>
@@ -649,12 +773,19 @@
     <ID>LongMethod:ProductStockLinkValidator.kt$ProductStockLinkValidator$fun validate( product: Product, stockItem: StockItem?, recipes: List&lt;Recipe&gt; = emptyList(), ): List&lt;ProductStockViolation&gt;</ID>
     <ID>LongMethod:ProductVariantDao.kt$ProductVariantDao$@Transaction suspend fun createProductWithVariants( product: Product, attributes: List&lt;Pair&lt;String, List&lt;String&gt;&gt;&gt;, variants: List&lt;ProductVariantDraft&gt;, /** اسم الفئة (اختياري): يُحَلّ إلى معرّف الفئة وتُنشأ إن لم توجد، ويحلّ محل product.categoryId. */ categoryName: String = "", ): Long</ID>
     <ID>LongMethod:ProductVariantDao.kt$ProductVariantDao$@Transaction suspend fun saveRecipeVariant( productId: Long, variantId: Long, name: String, barcode: String, price: Long?, stockMode: String, linkedStockItemId: Long?, linkedStockItemQty: Long, recipeLines: List&lt;Pair&lt;Long, Long&gt;&gt;, ): Long</ID>
+<<<<<<< HEAD
     <ID>LongMethod:ProductVariantsDialog.kt$@Composable fun ProductVariantsDialog( viewModel: PosViewModel, product: Product, stockItems: List&lt;StockItem&gt;, currencySymbol: String, onDismiss: () -&gt; Unit, )</ID>
+=======
+>>>>>>> branch 'main' of https://github.com/moamenorg10-beep/Mo-menPOS-1.git
     <ID>LongMethod:ProductVariantsDialog.kt$@Composable fun ProductVariantsDialog( viewModel: ProductsViewModel, product: Product, stockItems: List&lt;StockItem&gt;, currencySymbol: String, onDismiss: () -&gt; Unit, )</ID>
     <ID>LongMethod:ProductionReadyPosTest.kt$ProductionReadyPosTest$@Test fun `settings and backup operations require admin permissions`()</ID>
+<<<<<<< HEAD
     <ID>LongMethod:ProductsDialogsHost.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable private fun ProductAuxDialogs( viewModel: PosViewModel, uiState: ProductsScreenState, allCategoriesList: List&lt;Category&gt;, allStockItems: List&lt;StockItem&gt;, appSettings: AppSettings, )</ID>
     <ID>LongMethod:ProductsDialogsHost.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable private fun ProductAuxDialogs( viewModel: ProductsViewModel, uiState: ProductsScreenState, allCategoriesList: List&lt;Category&gt;, allStockItems: List&lt;StockItem&gt;, appSettings: AppSettings, )</ID>
     <ID>LongMethod:ProductsDialogsHost.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable private fun ProductCrudDialogs( viewModel: PosViewModel, uiState: ProductsScreenState, allCategories: List&lt;String&gt;, allCategoriesList: List&lt;Category&gt;, allStockItems: List&lt;StockItem&gt;, appSettings: AppSettings, )</ID>
+=======
+    <ID>LongMethod:ProductsDialogsHost.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable private fun ProductAuxDialogs( viewModel: ProductsViewModel, uiState: ProductsScreenState, allCategoriesList: List&lt;Category&gt;, allStockItems: List&lt;StockItem&gt;, appSettings: AppSettings, )</ID>
+>>>>>>> branch 'main' of https://github.com/moamenorg10-beep/Mo-menPOS-1.git
     <ID>LongMethod:ProductsDialogsHost.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable private fun ProductCrudDialogs( viewModel: ProductsViewModel, uiState: ProductsScreenState, allCategories: List&lt;String&gt;, allCategoriesList: List&lt;Category&gt;, allStockItems: List&lt;StockItem&gt;, appSettings: AppSettings, )</ID>
     <ID>LongMethod:ProductsScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun ProductsScreen( viewModel: PosViewModel, onBack: () -&gt; Unit, onNavigateToInventory: () -&gt; Unit = {}, )</ID>
     <ID>LongMethod:ProfilePageComponents.kt$@Composable fun ProfileHeaderCard( icon: ImageVector, accent: Color, title: String, subtitle: String, badges: List&lt;String&gt; = emptyList(), )</ID>
@@ -663,10 +794,16 @@
     <ID>LongMethod:PurchaseDao.kt$PurchaseDao$@Transaction suspend fun executePurchaseReturnTransaction( invoiceId: Long, returnedQuantities: Map&lt;Long, Long&gt;, refundMethod: String, reason: String, userId: Long? = null, ): Long</ID>
     <ID>LongMethod:PurchaseDao.kt$PurchaseDao$@Transaction suspend fun executePurchaseTransaction( invoice: PurchaseInvoice, items: List&lt;PurchaseItem&gt;, userId: Long? = null, ): Long</ID>
     <ID>LongMethod:PurchaseDraftItemsCard.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun PurchaseDraftItemsCard( uiState: PurchasesScreenState, appSettings: AppSettings, )</ID>
+<<<<<<< HEAD
     <ID>LongMethod:PurchaseHistoryTab.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun PurchaseHistoryTab( uiState: PurchasesScreenState, viewModel: PosViewModel, purchaseInvoices: List&lt;PurchaseInvoice&gt;, appSettings: AppSettings, )</ID>
+=======
+>>>>>>> branch 'main' of https://github.com/moamenorg10-beep/Mo-menPOS-1.git
     <ID>LongMethod:PurchaseHistoryTab.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun PurchaseHistoryTab( uiState: PurchasesScreenState, viewModel: SuppliersViewModel, purchaseInvoices: List&lt;PurchaseInvoice&gt;, appSettings: AppSettings, )</ID>
     <ID>LongMethod:PurchaseInvoiceCard.kt$@Composable fun PurchaseInvoiceCard( invoice: PurchaseInvoice, currencySymbol: String, onClick: () -&gt; Unit, onDelete: () -&gt; Unit, )</ID>
+<<<<<<< HEAD
     <ID>LongMethod:PurchaseInvoiceDetailsDialog.kt$@Composable fun PurchaseInvoiceDetailsDialog( invoice: PurchaseInvoice, viewModel: PosViewModel, currencySymbol: String, onDismiss: () -&gt; Unit, )</ID>
+=======
+>>>>>>> branch 'main' of https://github.com/moamenorg10-beep/Mo-menPOS-1.git
     <ID>LongMethod:PurchaseInvoiceDetailsDialog.kt$@Composable fun PurchaseInvoiceDetailsDialog( invoice: PurchaseInvoice, viewModel: SuppliersViewModel, currencySymbol: String, onDismiss: () -&gt; Unit, )</ID>
     <ID>LongMethod:PurchaseOperations.kt$PurchaseOperations$fun createInvoice( supplierId: Long, supplierName: String, items: List&lt;PurchaseItem&gt;, paidAmount: Long, paymentType: String, notes: String, onComplete: (Boolean, String) -&gt; Unit, )</ID>
     <ID>LongMethod:PurchaseQuickAddDialogs.kt$@Composable fun QuickAddStockItemDialog( onSave: (String, String, Double, Double, Double, String) -&gt; Unit, onDismiss: () -&gt; Unit, existingCategories: List&lt;String&gt; = emptyList(), )</ID>
@@ -674,7 +811,10 @@
     <ID>LongMethod:PurchaseSummaryCard.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun PurchaseSummaryCard( uiState: PurchasesScreenState, viewModel: PosViewModel, editingPurchaseInvoice: PurchaseInvoice?, invoiceSubtotal: Double, context: android.content.Context, )</ID>
     <ID>LongMethod:PurchaseSupplierCard.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun PurchaseSupplierCard( uiState: PurchasesScreenState, suppliers: List&lt;Supplier&gt;, appSettings: AppSettings, )</ID>
     <ID>LongMethod:PurchasesDialogs.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun PurchasesDialogs( uiState: PurchasesScreenState, viewModel: PosViewModel, inventoryViewModel: InventoryViewModel, suppliersViewModel: SuppliersViewModel, stockItems: List&lt;StockItem&gt;, productViews: List&lt;ProductView&gt;, context: android.content.Context, )</ID>
+<<<<<<< HEAD
     <ID>LongMethod:PurchasesDialogs.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun PurchasesDialogs( uiState: PurchasesScreenState, viewModel: PosViewModel, stockItems: List&lt;StockItem&gt;, productViews: List&lt;ProductView&gt;, context: android.content.Context, )</ID>
+=======
+>>>>>>> branch 'main' of https://github.com/moamenorg10-beep/Mo-menPOS-1.git
     <ID>LongMethod:PurchasesExpensesTab.kt$@Composable fun PurchasesAndExpensesTabContent( expenses: List&lt;Expense&gt;, purchases: List&lt;PurchaseInvoice&gt;, currencySymbol: String, viewModel: PosViewModel, showPurchases: Boolean = true, showExpenses: Boolean = true, )</ID>
     <ID>LongMethod:PurchasesScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun PurchasesScreen( viewModel: PosViewModel, onBack: () -&gt; Unit, )</ID>
     <ID>LongMethod:ReceiptDialog.kt$@Composable fun ReceiptDialog( receiptText: String, onDismiss: () -&gt; Unit, /** نص معاينة بون المطبخ؛ إذا وُجد يظهر مبدّل بين فاتورة العميل وفاتورة المطبخ. */ kitchenText: String? = null, /** طباعة فاتورة العميل فعلياً على الطابعة؛ إذا كانت null يختفي زر الطباعة. */ onPrintReceipt: (() -&gt; Unit)? = null, /** طباعة بون المطبخ فعلياً على الطابعة. */ onPrintKitchen: (() -&gt; Unit)? = null, /** يرسم صورة الفاتورة (شكل المربعات) للمعاينة؛ لو null أو رجّع null يظهر النص العادي. */ receiptImage: (suspend () -&gt; android.graphics.Bitmap?)? = null, )</ID>
@@ -686,12 +826,18 @@
     <ID>LongMethod:ReportsDateRange.kt$fun reportFilterRange( preset: ReportDateFilterPreset, customStart: Long, customEnd: Long, ): Pair&lt;Long, Long&gt;</ID>
     <ID>LongMethod:ReportsQueriesList.kt$@Composable private fun ReportsPeriodBar( startLabel: String, endLabel: String, onPickStart: () -&gt; Unit, onPickEnd: () -&gt; Unit, onQuickPeriods: () -&gt; Unit, onSavePeriod: () -&gt; Unit, )</ID>
     <ID>LongMethod:ReportsScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun ReportsScreen( viewModel: PosViewModel, onBack: () -&gt; Unit, )</ID>
+<<<<<<< HEAD
     <ID>LongMethod:ReturnConfirmDialog.kt$@Composable fun ReturnConfirmDialog( order: Order, orderItems: List&lt;OrderItem&gt;, returnedQuantities: MutableMap&lt;Long, Long&gt;, selectedReason: String, customReason: String, refundMethod: String, shouldRestockBOM: Boolean, viewModel: PosViewModel, onDismiss: () -&gt; Unit, onReturnProcessed: (String) -&gt; Unit, )</ID>
+=======
+>>>>>>> branch 'main' of https://github.com/moamenorg10-beep/Mo-menPOS-1.git
     <ID>LongMethod:ReturnConfirmDialog.kt$@Composable fun ReturnConfirmDialog( order: Order, orderItems: List&lt;OrderItem&gt;, returnedQuantities: MutableMap&lt;Long, Long&gt;, selectedReason: String, customReason: String, refundMethod: String, shouldRestockBOM: Boolean, viewModel: ReturnsViewModel, onDismiss: () -&gt; Unit, onReturnProcessed: (String) -&gt; Unit, )</ID>
     <ID>LongMethod:ReturnOrderPickerItems.kt$@Composable internal fun ReturnCardFooter( amountText: String, isCancelled: Boolean, canReturn: Boolean, stateLabel: String, previewTag: String?, returnTag: String?, onPreviewClick: () -&gt; Unit, onReturnClick: () -&gt; Unit, )</ID>
     <ID>LongMethod:ReturnReasonItem.kt$@OptIn(ExperimentalLayoutApi::class) fun LazyListScope.ReturnReasonItem( selectedReason: String, customReason: String, refundMethod: String, shouldRestockBOM: Boolean, onSelectedReasonChange: (String) -&gt; Unit, onCustomReasonChange: (String) -&gt; Unit, onRefundMethodChange: (String) -&gt; Unit, onShouldRestockBOMChange: (Boolean) -&gt; Unit, )</ID>
     <ID>LongMethod:ReturnSearchItem.kt$fun LazyListScope.ReturnSearchItem( searchQuery: String, onSearchQueryChange: (String) -&gt; Unit, onScanClick: () -&gt; Unit, availableCount: Int, isOrderSelected: Boolean, selectedFilter: String = INVOICE_FILTER_ACTIVE, onFilterSelected: (String) -&gt; Unit = {}, )</ID>
+<<<<<<< HEAD
     <ID>LongMethod:ReturnSubmitItem.kt$fun LazyListScope.ReturnSubmitItem( order: Order, orderItems: List&lt;OrderItem&gt;, returnedQuantities: MutableMap&lt;Long, Long&gt;, currency: String, viewModel: PosViewModel, onConfirmRequest: () -&gt; Unit, )</ID>
+=======
+>>>>>>> branch 'main' of https://github.com/moamenorg10-beep/Mo-menPOS-1.git
     <ID>LongMethod:ReturnSubmitItem.kt$fun LazyListScope.ReturnSubmitItem( order: Order, orderItems: List&lt;OrderItem&gt;, returnedQuantities: MutableMap&lt;Long, Long&gt;, currency: String, viewModel: ReturnsViewModel, onConfirmRequest: () -&gt; Unit, )</ID>
     <ID>LongMethod:ReturnVoucherCard.kt$@Composable fun ReturnVoucherCard( returnTx: ReturnTransaction, currency: String, formattedDate: String, onReprint: () -&gt; Unit, /** معاينة الإشعار عند الضغط على البطاقة كلها (اختياري). */ onClick: (() -&gt; Unit)? = null, )</ID>
     <ID>LongMethod:ReturnWorkflowItems.kt$fun LazyListScope.ReturnInvoiceDetailsItem( order: Order, orderItems: List&lt;OrderItem&gt;, currency: String, )</ID>
@@ -712,7 +858,6 @@
     <ID>LongMethod:StartShiftDialog.kt$@Composable fun StartShiftDialog( defaultCashier: String, currencySymbol: String, onDismiss: () -&gt; Unit, onConfirm: (Double, String, String) -&gt; Unit, /** من الإعدادات: عند التفعيل لا تُقبل عهدة افتتاحية بقيمة صفر. */ requireOpeningCash: Boolean = false, )</ID>
     <ID>LongMethod:StockDao.kt$StockDao$@Transaction suspend fun stockOut( itemId: Long, qty: Long, type: String, refType: String, refId: Long, allowNegative: Boolean, note: String = "", userId: Long? = null, skipExpiredBefore: String? = null, ): Boolean</ID>
     <ID>LongMethod:StockLedgerTest.kt$StockLedgerTest$@Test fun checkoutUsesEachVariantStockAndKeepsVariantLinesSeparate()</ID>
-    <ID>LongMethod:StoreSalesReports.kt$SalesStoreReports$fun salesReport( def: ReportDef, buckets: List&lt;SalesBucketRow&gt;, formats: ReportFormats, ): ReportTable</ID>
     <ID>LongMethod:SupplierAddDialog.kt$@Composable fun SupplierAddDialog( viewModel: PosViewModel, uiState: SuppliersScreenState, )</ID>
     <ID>LongMethod:SupplierCard.kt$@Composable fun SupplierCard( supplier: Supplier, currencySymbol: String, onClick: () -&gt; Unit, onPayDebt: () -&gt; Unit, onEdit: () -&gt; Unit, onDelete: () -&gt; Unit, )</ID>
     <ID>LongMethod:SupplierEditDialog.kt$@Composable fun SupplierEditDialog( viewModel: PosViewModel, uiState: SuppliersScreenState, )</ID>
@@ -724,12 +869,10 @@
     <ID>LongMethod:SuppliersScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun SuppliersScreen( viewModel: PosViewModel, onBack: () -&gt; Unit, )</ID>
     <ID>LongMethod:SwitchCashierDialog.kt$@Composable fun SwitchCashierDialog( currentName: String, registeredUsers: List&lt;User&gt; = emptyList(), onDismiss: () -&gt; Unit, onSelect: (String) -&gt; Unit, )</ID>
     <ID>LongMethod:SyncCoordinator.kt$SyncCoordinator$private suspend fun pullFromPeer( peer: String, seenMax: Long?, acc: PullAccumulator, )</ID>
-    <ID>LongMethod:SyncManager.kt$SyncManager$private suspend fun runCycleLocked(trigger: SyncTrigger): CycleOutcome</ID>
     <ID>LongMethod:SyncManager.kt$SyncManager$suspend fun setEnabled( enabled: Boolean, actorUserId: Long?, ): ToggleResult</ID>
     <ID>LongMethod:SyncManagerCycle.kt$internal suspend fun SyncManager.runCycleLocked(trigger: SyncTrigger): CycleOutcome</ID>
     <ID>LongMethod:SyncMergeEngine.kt$SyncMergeEngine$fun applyIncomingBatch( sqlite: SupportSQLiteDatabase, batchJson: JSONObject, overrideLocalDeviceId: String? = null, overrideStoreId: String? = null, ): ApplyBatchResult</ID>
     <ID>LongMethod:SyncMergeEngine.kt$SyncMergeEngine$fun packageOutboxBatch( sqlite: SupportSQLiteDatabase, deviceId: String, overrideStoreId: String? = null, ): SyncOutbox?</ID>
-    <ID>LongMethod:SyncMergeEngine.kt$SyncMergeEngine$private fun applyRowByConflictPolicy( sqlite: SupportSQLiteDatabase, tableName: String, rowUuid: String, values: ContentValues, incomingHlc: Long, incomingDeviceId: String, localDeviceId: String, affectedStockItems: MutableSet&lt;Long&gt;, affectedBatches: MutableSet&lt;Long&gt;, affectedCustomers: MutableSet&lt;Long&gt;, affectedSuppliers: MutableSet&lt;Long&gt;, ): Boolean</ID>
     <ID>LongMethod:SyncMergeEngineStage4Test.kt$SyncMergeEngineStage4Test$@Test fun convergence_twoDevicesSellingSameBatch_convergeOnIdenticalQtyRemaining()</ID>
     <ID>LongMethod:SyncMergeEngineStage4Test.kt$SyncMergeEngineStage4Test$@Test fun hlcConflictResolution_lastWriteWins()</ID>
     <ID>LongMethod:SyncMergeEngineStage4Test.kt$SyncMergeEngineStage4Test$@Test fun shiftRemoteOpen_and_managerClosesRemoteShift_cannotBeReopened()</ID>
@@ -742,12 +885,19 @@
     <ID>LongMethod:SyncSettingsScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun SyncSettingsScreen( viewModel: PosViewModel, onBack: () -&gt; Unit, )</ID>
     <ID>LongMethod:TaxSettingsDialog.kt$@Composable fun TaxSettingsDialog( viewModel: PosViewModel, onDismiss: () -&gt; Unit, )</ID>
     <ID>LongMethod:UnitConversionsDialog.kt$@Composable fun UnitConversionsDialog( ingredient: Ingredient, viewModel: InventoryViewModel, currencySymbol: String, onDismiss: () -&gt; Unit, )</ID>
+<<<<<<< HEAD
     <ID>LongMethod:UnitConversionsDialog.kt$@Composable fun UnitConversionsDialog( ingredient: Ingredient, viewModel: PosViewModel, currencySymbol: String, onDismiss: () -&gt; Unit, )</ID>
+=======
+>>>>>>> branch 'main' of https://github.com/moamenorg10-beep/Mo-menPOS-1.git
     <ID>LongMethod:UserCardComponents.kt$@Composable fun ChangePasswordDialog( user: User, onDismiss: () -&gt; Unit, onSave: (String) -&gt; Unit, )</ID>
     <ID>LongMethod:UserCardComponents.kt$@OptIn(ExperimentalLayoutApi::class) @Composable fun UserCardItem( user: User, isCurrentLoggedIn: Boolean, onEditPermissions: () -&gt; Unit, onChangePassword: () -&gt; Unit, onToggleActive: (Boolean) -&gt; Unit, onDelete: () -&gt; Unit, )</ID>
+<<<<<<< HEAD
     <ID>LongMethod:UserPermissionsScreen.kt$@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class) @Composable fun UserPermissionsScreen( viewModel: PosViewModel, onBack: () -&gt; Unit, )</ID>
     <ID>LongMethod:UserPermissionsScreen.kt$@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class) @Composable fun UserPermissionsScreen(onBack: () -&gt; Unit)</ID>
     <ID>LongMethod:VariantEditorDialog.kt$@Composable internal fun VariantEditorDialog( viewModel: PosViewModel, product: Product, existing: ProductVariantView?, stockItems: List&lt;StockItem&gt;, currencySymbol: String, onDismiss: () -&gt; Unit, onSaved: () -&gt; Unit, )</ID>
+=======
+    <ID>LongMethod:UserPermissionsScreen.kt$@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class) @Composable fun UserPermissionsScreen(onBack: () -&gt; Unit)</ID>
+>>>>>>> branch 'main' of https://github.com/moamenorg10-beep/Mo-menPOS-1.git
     <ID>LongMethod:VariantEditorDialog.kt$@Composable internal fun VariantEditorDialog( viewModel: ProductsViewModel, product: Product, existing: ProductVariantView?, stockItems: List&lt;StockItem&gt;, currencySymbol: String, onDismiss: () -&gt; Unit, onSaved: () -&gt; Unit, )</ID>
     <ID>LongMethod:VariantRecipeTest.kt$VariantRecipeTest$@Test fun saveRecipeVariantValidatesInputAndSupportsEditing()</ID>
     <ID>LongMethod:ZReportPreviewDialog.kt$@Composable fun ZReportPreviewDialog( reportText: String, onDismiss: () -&gt; Unit, onPrint: () -&gt; Unit, onShare: () -&gt; Unit, )</ID>
@@ -767,7 +917,10 @@
     <ID>LongParameterList:CancelInvoiceCards.kt$( amountText: String, isCancelled: Boolean, canCancel: Boolean, stateLabel: String, buttonTag: String?, onPreviewClick: () -&gt; Unit, onCancelClick: () -&gt; Unit, )</ID>
     <ID>LongParameterList:CartItemRow.kt$( item: CartItem, currencySymbol: String = "ج.م", onIncrement: () -&gt; Unit, onDecrement: () -&gt; Unit, onRemove: () -&gt; Unit, onDiscountClick: () -&gt; Unit = {}, onNoteClick: () -&gt; Unit = {}, )</ID>
     <ID>LongParameterList:CartOperations.kt$CartOperations$( internal val scope: CoroutineScope, internal val repository: PosRepository, internal val lookups: LookupRepository, internal val permissions: PermissionGate, internal val context: Context, internal val state: CartState, internal val appSettings: () -&gt; AppSettings, internal val heldInvoices: () -&gt; List&lt;HeldInvoiceWithDetails&gt;, internal val allProductAddons: () -&gt; List&lt;ProductAddon&gt;, )</ID>
+<<<<<<< HEAD
     <ID>LongParameterList:CartOperations.kt$CartOperations$( private val scope: CoroutineScope, private val repository: PosRepository, private val lookups: LookupRepository, private val permissions: PermissionGate, private val context: Context, state: CartState, private val appSettings: () -&gt; AppSettings, private val heldInvoices: () -&gt; List&lt;HeldInvoiceWithDetails&gt;, private val allProductAddons: () -&gt; List&lt;ProductAddon&gt;, private val allCustomers: () -&gt; List&lt;Customer&gt;, )</ID>
+=======
+>>>>>>> branch 'main' of https://github.com/moamenorg10-beep/Mo-menPOS-1.git
     <ID>LongParameterList:CartPanel.kt$( uiState: PosScreenState, sheetState: SheetState, cart: List&lt;CartItem&gt;, editingOrderId: Long?, viewModel: PosViewModel, appSettings: AppSettings, orderType: String, selectedCustomer: Customer?, redeemedPoints: Int, orderDiscountType: String, orderDiscountValue: Double, deliveryFee: Long, activeShift: Shift?, currentOrderTotal: () -&gt; Long, context: Context, scope: CoroutineScope, checkoutInProgress: Boolean, )</ID>
     <ID>LongParameterList:CartTotalsAndActions.kt$( appSettings: AppSettings, uiState: PosScreenState, cart: List&lt;CartItem&gt;, activeShift: Shift?, currentOrderTotal: () -&gt; Long, viewModel: PosViewModel, context: Context, scope: CoroutineScope, sheetState: SheetState, checkoutInProgress: Boolean, )</ID>
     <ID>LongParameterList:CartTotalsAndActions.kt$( cart: List&lt;CartItem&gt;, orderDiscountType: String, orderDiscountValue: Double, appSettings: AppSettings, orderType: String, deliveryFee: Long, )</ID>
@@ -776,8 +929,11 @@
     <ID>LongParameterList:CatalogOperations.kt$CatalogOperations$( internal val scope: CoroutineScope, internal val repository: PosRepository, internal val permissions: PermissionGate, internal val categories: () -&gt; List&lt;Category&gt;, internal val appSettings: () -&gt; AppSettings, internal val updateAppSettings: (AppSettings) -&gt; Unit, internal val currentUserId: () -&gt; Long? = { null }, )</ID>
     <ID>LongParameterList:CatalogOperations.kt$CatalogOperations$( name: String, category: String, price: Long, barcode: String, description: String, wholesalePrice: Long, stockQuantity: Long, minStockAlert: Long, unit: String, trackingMode: String, costPrice: Long, expiryDate: String, batchNumber: String, recipeIngredients: List&lt;Pair&lt;Long, Long&gt;&gt;, imageUri: String = "", onResult: (Boolean, String?) -&gt; Unit = { _, _ -&gt; }, )</ID>
     <ID>LongParameterList:CatalogOperations.kt$CatalogOperations$( name: String, categoryName: String, price: Long, costPrice: Long, linkedIngredientId: Long?, linkedIngredientQty: Long, onComplete: (Boolean) -&gt; Unit, )</ID>
+<<<<<<< HEAD
     <ID>LongParameterList:CatalogOperations.kt$CatalogOperations$( private val scope: CoroutineScope, private val repository: PosRepository, private val permissions: PermissionGate, private val categories: () -&gt; List&lt;Category&gt;, private val appSettings: () -&gt; AppSettings, private val updateAppSettings: (AppSettings) -&gt; Unit, private val currentUserId: () -&gt; Long? = { null }, )</ID>
     <ID>LongParameterList:CatalogOperations.kt$PresetItem$( val name: String, val categoryName: String, val price: Double, val costPrice: Double, val wholesalePrice: Double, val stockQuantity: Double, val minStockAlert: Double, val unit: String, val barcode: String, val trackingMode: String = "SIMPLE", )</ID>
+=======
+>>>>>>> branch 'main' of https://github.com/moamenorg10-beep/Mo-menPOS-1.git
     <ID>LongParameterList:CatalogPresetSeeder.kt$PresetItem$( val name: String, val categoryName: String, val price: Double, val costPrice: Double, val wholesalePrice: Double, val stockQuantity: Double, val minStockAlert: Double, val unit: String, val barcode: String, val trackingMode: String = "SIMPLE", )</ID>
     <ID>LongParameterList:CheckoutOperations.kt$CheckoutOperations$( paymentMethod: String, cashPaid: Long, cardPaid: Long, qrPaid: Long, creditAmount: Long, customerName: String, customerPhone: String, customerAddress: String, onFailure: (String) -&gt; Unit, onSuccess: (Order, List&lt;OrderItem&gt;) -&gt; Unit, )</ID>
     <ID>LongParameterList:CheckoutOperations.kt$CheckoutOperations$( private val scope: CoroutineScope, private val repository: PosRepository, private val lookups: LookupRepository, private val permissions: PermissionGate, private val context: Context, private val customerContactsRepository: CustomerContactsRepository, cartState: CartState, checkoutState: CheckoutState, private val appSettings: () -&gt; AppSettings, private val receiptSettings: () -&gt; PrinterSettings, private val cashierNameFor: suspend (Order) -&gt; String, private val currentUserId: () -&gt; Long?, )</ID>
@@ -792,7 +948,10 @@
     <ID>LongParameterList:DashboardDialogsHost.kt$( viewModel: PosViewModel, uiState: DashboardScreenState, appSettings: AppSettings, lowStockItems: List&lt;StockItem&gt;, lowStockProducts: List&lt;ProductView&gt;, nearExpiryProducts: List&lt;ProductView&gt;, onNavigate: (String) -&gt; Unit, navigateWithPermission: (String) -&gt; Unit, )</ID>
     <ID>LongParameterList:DashboardDrawerContent.kt$( drawerState: DrawerState, scope: CoroutineScope, viewModel: PosViewModel, appSettings: AppSettings, currentUser: User?, activeShift: Shift?, products: List&lt;Product&gt;, uiState: DashboardScreenState, context: Context, onNavigate: (String) -&gt; Unit, navigateWithPermission: (String) -&gt; Unit, )</ID>
     <ID>LongParameterList:DashboardDrawerHeader.kt$( settingsViewModel: SettingsViewModel, appSettings: AppSettings, currentUser: User?, drawerState: DrawerState, scope: CoroutineScope, onNavigate: (String) -&gt; Unit, navigateWithPermission: (String) -&gt; Unit, )</ID>
+<<<<<<< HEAD
     <ID>LongParameterList:DashboardDrawerHeader.kt$( viewModel: PosViewModel, appSettings: AppSettings, currentUser: User?, drawerState: DrawerState, scope: CoroutineScope, onNavigate: (String) -&gt; Unit, navigateWithPermission: (String) -&gt; Unit, )</ID>
+=======
+>>>>>>> branch 'main' of https://github.com/moamenorg10-beep/Mo-menPOS-1.git
     <ID>LongParameterList:DashboardDrawerRows.kt$( title: String, icon: ImageVector? = null, customIcon: @Composable (() -&gt; Unit)? = null, badge: String? = null, badgeColor: Color = MaterialTheme.colorScheme.primaryContainer, badgeTextColor: Color = MaterialTheme.colorScheme.onPrimaryContainer, testTag: String = "", onClick: () -&gt; Unit, )</ID>
     <ID>LongParameterList:DashboardDrawerSections.kt$( scope: CoroutineScope, drawerState: DrawerState, appSettings: AppSettings, uiState: DashboardScreenState, onNavigate: (String) -&gt; Unit, navigateWithPermission: (String) -&gt; Unit, )</ID>
     <ID>LongParameterList:DashboardDrawerSections.kt$( scope: CoroutineScope, drawerState: DrawerState, appSettings: AppSettings, uiState: DashboardScreenState, onNavigate: (String) -&gt; Unit, navigateWithPermission: (String) -&gt; Unit, context: Context, )</ID>
@@ -841,8 +1000,8 @@
     <ID>LongParameterList:PosPaymentDialogsHost.kt$( uiState: PosScreenState, currentOrderTotal: () -&gt; Long, appSettings: AppSettings, selectedCustomer: Customer?, viewModel: PosViewModel, context: Context, scope: CoroutineScope, sheetState: SheetState, onNavigateToShifts: (() -&gt; Unit)?, allCustomers: List&lt;Customer&gt;, cart: List&lt;CartItem&gt;, cartCount: Int, heldInvoices: List&lt;HeldInvoiceWithDetails&gt;, )</ID>
     <ID>LongParameterList:PosProductGrid.kt$( viewModel: PosViewModel, appSettings: AppSettings, searchQuery: String, selectedCategory: String, categories: List&lt;String&gt;, products: List&lt;Product&gt;, cart: List&lt;CartItem&gt;, onBarcodeClick: () -&gt; Unit, onItemForNote: (CartItem) -&gt; Unit, )</ID>
     <ID>LongParameterList:PosRepository.kt$PosRepository$( cartItems: List&lt;CartItem&gt;, taxRate: Double = 0.15, paymentMethod: String = PaymentMethod.CASH, customerId: Long? = null, shiftId: Long? = null, customerName: String = "عميل نقدي عام", customerPhone: String = "", customerAddress: String = "", orderType: String = OrderType.DINE_IN, deliveryFee: Long = 0L, orderDiscountType: String = DiscountType.NONE, orderDiscountValue: Double = 0.0, pointsRedeemed: Int = 0, cashPaid: Long = 0L, cardPaid: Long = 0L, qrPaid: Long = 0L, creditAmount: Long = 0L, requireShift: Boolean = false, allowNegativeStock: Boolean = false, enableAutoBomDeduction: Boolean = true, blockExpiredSales: Boolean = false, userId: Long? = null, replaceOrderId: Long? = null, enableLoyaltyPoints: Boolean = true, )</ID>
-    <ID>LongParameterList:PosRepository.kt$PosRepository$( id: Long, qty: Long, unitCost: Long?, type: String, refType: String, refId: Long, batchNumber: String = "", expiryDate: String = "", )</ID>
     <ID>LongParameterList:PosRepository.kt$PosRepository$( order: Order, itemsToReturn: List&lt;Pair&lt;OrderItem, Long&gt;&gt;, reason: String, refundMethod: String, shouldRestock: Boolean = true, shiftId: Long? = null, userId: Long? = null, )</ID>
+<<<<<<< HEAD
     <ID>LongParameterList:PosRepository.kt$PosRepository$( product: Product, stockItem: StockItem?, openingQty: Long, recipeLines: List&lt;Pair&lt;Long, Long&gt;&gt;, batchNumber: String = "", expiryDate: String = "", categoryName: String = "", )</ID>
     <ID>LongParameterList:PosRepository.kt$PosRepository$( productId: Long, name: String, combinationKey: String, barcode: String, price: Long?, wholesalePrice: Long?, stockItem: StockItem, openingQty: Long, attributeValueIds: List&lt;Long&gt;, batchNumber: String = "", expiryDate: String = "", )</ID>
     <ID>LongParameterList:PosRepository.kt$PosRepository$( productId: Long, variantId: Long, name: String, barcode: String, price: Long?, stockMode: String, linkedStockItemId: Long?, linkedStockItemQty: Long, recipeLines: List&lt;Pair&lt;Long, Long&gt;&gt;, )</ID>
@@ -858,14 +1017,17 @@
     <ID>LongParameterList:PosViewModel.kt$PosViewModel$( name: String, unit: String, costPerUnit: Long, stockQuantity: Long, minStockAlert: Long, itemType: String = DEFAULT_ITEM_TYPE, trackingMode: String = DEFAULT_TRACKING_MODE, category: String = "", )</ID>
     <ID>LongParameterList:PosViewModel.kt$PosViewModel$( order: Order, itemsToReturn: List&lt;Pair&lt;OrderItem, Double&gt;&gt;, reason: String, refundMethod: String, shouldRestockBOM: Boolean, onResult: (Boolean, String, ReturnTransaction?, List&lt;ReturnItem&gt;?) -&gt; Unit, )</ID>
     <ID>LongParameterList:PosViewModel.kt$PosViewModel$( order: Order, itemsToReturn: List&lt;Pair&lt;OrderItem, Long&gt;&gt;, reason: String, refundMethod: String, shouldRestockBOM: Boolean, onResult: (Boolean, String, ReturnTransaction?, List&lt;ReturnItem&gt;?) -&gt; Unit, )</ID>
+=======
+    <ID>LongParameterList:PosRepositoryOperations.kt$( dao: PosDao, cartItems: List&lt;CartItem&gt;, taxRate: Double, paymentMethod: String, customerId: Long?, shiftId: Long?, customerName: String, customerPhone: String, customerAddress: String, orderType: String, deliveryFee: Long, orderDiscountType: String, orderDiscountValue: Double, pointsRedeemed: Int, cashPaid: Long, cardPaid: Long, qrPaid: Long, creditAmount: Long, requireShift: Boolean, allowNegativeStock: Boolean, enableAutoBomDeduction: Boolean, blockExpiredSales: Boolean, userId: Long?, replaceOrderId: Long?, enableLoyaltyPoints: Boolean, )</ID>
+    <ID>LongParameterList:PosRepositoryOperations.kt$( dao: PosDao, order: Order, itemsToReturn: List&lt;Pair&lt;OrderItem, Long&gt;&gt;, reason: String, refundMethod: String, shouldRestock: Boolean, shiftId: Long?, userId: Long?, )</ID>
+>>>>>>> branch 'main' of https://github.com/moamenorg10-beep/Mo-menPOS-1.git
     <ID>LongParameterList:PosViewModel.kt$PosViewModel$( paymentMethod: String = PaymentMethod.CASH, cashPaid: Long = 0L, cardPaid: Long = 0L, qrPaid: Long = 0L, creditAmount: Long = 0L, customerName: String = "عميل نقدي عام", customerPhone: String = "", customerAddress: String = "", onFailure: (String) -&gt; Unit = {}, onSuccess: (Order, List&lt;OrderItem&gt;) -&gt; Unit, )</ID>
-    <ID>LongParameterList:PosViewModel.kt$PosViewModel$( productId: Long, variantId: Long, name: String, barcode: String, price: Long?, stockMode: String, linkedStockItemId: Long?, linkedStockItemQty: Long, recipeLines: List&lt;Pair&lt;Long, Long&gt;&gt;, onResult: (Boolean, String) -&gt; Unit, )</ID>
-    <ID>LongParameterList:PosViewModel.kt$PosViewModel$( supplierId: Long, supplierName: String, items: List&lt;PurchaseItem&gt;, paidAmount: Double, paymentType: String, notes: String, onComplete: (Boolean, String) -&gt; Unit = { _, _ -&gt; }, )</ID>
-    <ID>LongParameterList:PosViewModel.kt$PosViewModel$( supplierId: Long, supplierName: String, items: List&lt;PurchaseItem&gt;, paidAmount: Long, paymentType: String, notes: String, onComplete: (Boolean, String) -&gt; Unit = { _, _ -&gt; }, )</ID>
-    <ID>LongParameterList:PosViewModel.kt$PosViewModel$( username: String, displayName: String, password: String, role: String, canAccessPos: Boolean = true, canAccessInventory: Boolean = true, canAccessReports: Boolean = true, canAccessPurchases: Boolean = true, canAccessExpenses: Boolean = true, canAccessCashSafe: Boolean = true, canAccessReturns: Boolean = true, canAccessRecipes: Boolean = true, canAccessShifts: Boolean = true, canAccessSettings: Boolean = true, canManageUsers: Boolean = true, canSellOnCredit: Boolean = true, onComplete: (Boolean, String) -&gt; Unit = { _, _ -&gt; }, )</ID>
     <ID>LongParameterList:PrinterConnectionTab.kt$( uiState: PrinterSettingsScreenState, viewModel: PosViewModel, activeSettings: PrinterSettings, btPermissionLauncher: ManagedActivityResultLauncher&lt;String, Boolean&gt;, bluetoothPrintersState: MutableState&lt;List&lt;Pair&lt;String, String&gt;&gt;&gt;, isTestingState: MutableState&lt;Boolean&gt;, )</ID>
     <ID>LongParameterList:ProductAddonCard.kt$( addon: ProductAddon, categoryHasAddons: Boolean, linkedStockItemName: String?, currencySymbol: String, onToggleAvailable: () -&gt; Unit, onEdit: () -&gt; Unit, onDelete: () -&gt; Unit, )</ID>
+<<<<<<< HEAD
     <ID>LongParameterList:ProductAddonsTab.kt$( viewModel: PosViewModel, uiState: ProductsScreenState, filteredAddons: List&lt;ProductAddon&gt;, addonCategoryFilterOptions: List&lt;String&gt;, allCategoriesList: List&lt;Category&gt;, allStockItems: List&lt;StockItem&gt;, appSettings: AppSettings, )</ID>
+=======
+>>>>>>> branch 'main' of https://github.com/moamenorg10-beep/Mo-menPOS-1.git
     <ID>LongParameterList:ProductAddonsTab.kt$( viewModel: ProductsViewModel, uiState: ProductsScreenState, filteredAddons: List&lt;ProductAddon&gt;, addonCategoryFilterOptions: List&lt;String&gt;, allCategoriesList: List&lt;Category&gt;, allStockItems: List&lt;StockItem&gt;, appSettings: AppSettings, )</ID>
     <ID>LongParameterList:ProductCategoriesTab.kt$( uiState: ProductsScreenState, categoriesList: List&lt;Category&gt;, productCountByCategoryId: Map&lt;Long, Int&gt;, onAddCategory: () -&gt; Unit, onEditCategory: (Category) -&gt; Unit, onDeleteCategory: (Category) -&gt; Unit, )</ID>
     <ID>LongParameterList:ProductItemCard.kt$( productView: ProductView, currencySymbol: String, categoryName: String = "", onEdit: () -&gt; Unit, onDelete: () -&gt; Unit, onManageVariants: () -&gt; Unit = {}, )</ID>
@@ -873,7 +1035,10 @@
     <ID>LongParameterList:ProductVariantDao.kt$ProductVariantDao$( productId: Long, name: String, combinationKey: String, barcode: String, price: Long?, wholesalePrice: Long?, stockItem: StockItem, openingQty: Long, attributeValueIds: List&lt;Long&gt;, batchNumber: String = "", expiryDate: String = "", )</ID>
     <ID>LongParameterList:ProductVariantDao.kt$ProductVariantDao$( productId: Long, variantId: Long, name: String, barcode: String, price: Long?, stockMode: String, linkedStockItemId: Long?, linkedStockItemQty: Long, recipeLines: List&lt;Pair&lt;Long, Long&gt;&gt;, )</ID>
     <ID>LongParameterList:ProductVariantsDialog.kt$( view: ProductVariantView, product: Product, stockItems: List&lt;StockItem&gt;, currencySymbol: String, onEdit: () -&gt; Unit, onToggleActive: (Boolean) -&gt; Unit, onDelete: () -&gt; Unit, )</ID>
+<<<<<<< HEAD
     <ID>LongParameterList:ProductsDialogsHost.kt$( viewModel: PosViewModel, uiState: ProductsScreenState, allCategories: List&lt;String&gt;, allCategoriesList: List&lt;Category&gt;, allStockItems: List&lt;StockItem&gt;, appSettings: AppSettings, )</ID>
+=======
+>>>>>>> branch 'main' of https://github.com/moamenorg10-beep/Mo-menPOS-1.git
     <ID>LongParameterList:ProductsDialogsHost.kt$( viewModel: ProductsViewModel, uiState: ProductsScreenState, allCategories: List&lt;String&gt;, allCategoriesList: List&lt;Category&gt;, allStockItems: List&lt;StockItem&gt;, appSettings: AppSettings, )</ID>
     <ID>LongParameterList:ProductsViewModel.kt$ProductsViewModel$( name: String, category: String, price: Double, barcode: String = "", description: String = "", wholesalePrice: Double = 0.0, stockQuantity: Double = 0.0, minStockAlert: Double = 5.0, unit: String = "قطعة", trackingMode: String = "SIMPLE", costPrice: Double = 0.0, expiryDate: String = "", batchNumber: String = "", businessType: String = "GENERAL", recipeIngredients: List&lt;Pair&lt;Long, Double&gt;&gt; = emptyList(), imageUri: String = "", onResult: (Boolean, String?) -&gt; Unit = { _, _ -&gt; }, )</ID>
     <ID>LongParameterList:ProductsViewModel.kt$ProductsViewModel$( name: String, category: String, price: Long, barcode: String = "", description: String = "", wholesalePrice: Long = 0L, stockQuantity: Long = 0L, minStockAlert: Long = 5000L, unit: String = "قطعة", trackingMode: String = "SIMPLE", costPrice: Long = 0L, expiryDate: String = "", batchNumber: String = "", businessType: String = "GENERAL", recipeIngredients: List&lt;Pair&lt;Long, Long&gt;&gt; = emptyList(), imageUri: String = "", onResult: (Boolean, String?) -&gt; Unit = { _, _ -&gt; }, )</ID>
@@ -896,12 +1061,18 @@
     <ID>LongParameterList:ReportsQueriesList.kt$( def: ReportDef, optionStates: Map&lt;String, Boolean&gt;, onOptionChange: (ReportDef, ReportOption, Boolean) -&gt; Unit, cashMethod: ReportCashMethod, onCashMethodChange: (ReportCashMethod) -&gt; Unit, onOpen: () -&gt; Unit, )</ID>
     <ID>LongParameterList:ReportsQueriesList.kt$( startLabel: String, endLabel: String, onPickStart: () -&gt; Unit, onPickEnd: () -&gt; Unit, onQuickPeriods: () -&gt; Unit, onSavePeriod: () -&gt; Unit, )</ID>
     <ID>LongParameterList:ReportsQueriesList.kt$( startLabel: String, endLabel: String, onPickStart: () -&gt; Unit, onPickEnd: () -&gt; Unit, onQuickPeriods: () -&gt; Unit, onSavePeriod: () -&gt; Unit, optionStates: Map&lt;String, Boolean&gt;, onOptionChange: (ReportDef, ReportOption, Boolean) -&gt; Unit, cashMethod: ReportCashMethod, onCashMethodChange: (ReportCashMethod) -&gt; Unit, onOpenReport: (ReportDef) -&gt; Unit, )</ID>
+<<<<<<< HEAD
     <ID>LongParameterList:ReturnConfirmDialog.kt$( order: Order, orderItems: List&lt;OrderItem&gt;, returnedQuantities: MutableMap&lt;Long, Long&gt;, selectedReason: String, customReason: String, refundMethod: String, shouldRestockBOM: Boolean, viewModel: PosViewModel, onDismiss: () -&gt; Unit, onReturnProcessed: (String) -&gt; Unit, )</ID>
+=======
+>>>>>>> branch 'main' of https://github.com/moamenorg10-beep/Mo-menPOS-1.git
     <ID>LongParameterList:ReturnConfirmDialog.kt$( order: Order, orderItems: List&lt;OrderItem&gt;, returnedQuantities: MutableMap&lt;Long, Long&gt;, selectedReason: String, customReason: String, refundMethod: String, shouldRestockBOM: Boolean, viewModel: ReturnsViewModel, onDismiss: () -&gt; Unit, onReturnProcessed: (String) -&gt; Unit, )</ID>
     <ID>LongParameterList:ReturnOrderPickerItems.kt$( amountText: String, isCancelled: Boolean, canReturn: Boolean, stateLabel: String, previewTag: String?, returnTag: String?, onPreviewClick: () -&gt; Unit, onReturnClick: () -&gt; Unit, )</ID>
     <ID>LongParameterList:ReturnReasonItem.kt$( selectedReason: String, customReason: String, refundMethod: String, shouldRestockBOM: Boolean, onSelectedReasonChange: (String) -&gt; Unit, onCustomReasonChange: (String) -&gt; Unit, onRefundMethodChange: (String) -&gt; Unit, onShouldRestockBOMChange: (Boolean) -&gt; Unit, )</ID>
     <ID>LongParameterList:ReturnSearchItem.kt$( searchQuery: String, onSearchQueryChange: (String) -&gt; Unit, onScanClick: () -&gt; Unit, availableCount: Int, isOrderSelected: Boolean, selectedFilter: String = INVOICE_FILTER_ACTIVE, onFilterSelected: (String) -&gt; Unit = {}, )</ID>
+<<<<<<< HEAD
     <ID>LongParameterList:ReturnSubmitItem.kt$( order: Order, orderItems: List&lt;OrderItem&gt;, returnedQuantities: MutableMap&lt;Long, Long&gt;, currency: String, viewModel: PosViewModel, onConfirmRequest: () -&gt; Unit, )</ID>
+=======
+>>>>>>> branch 'main' of https://github.com/moamenorg10-beep/Mo-menPOS-1.git
     <ID>LongParameterList:ReturnSubmitItem.kt$( order: Order, orderItems: List&lt;OrderItem&gt;, returnedQuantities: MutableMap&lt;Long, Long&gt;, currency: String, viewModel: ReturnsViewModel, onConfirmRequest: () -&gt; Unit, )</ID>
     <ID>LongParameterList:ReturnWorkflowItems.kt$( order: Order, orderItems: List&lt;OrderItem&gt;, returnedQuantities: MutableMap&lt;Long, Long&gt;, maxQuantities: Map&lt;Long, Long&gt;, decimalItemIds: Set&lt;Long&gt;, currency: String, )</ID>
     <ID>LongParameterList:ReturnsCustomersTab.kt$( returns: List&lt;ReturnTransaction&gt;, purchaseReturns: List&lt;PurchaseReturnEntry&gt;, customers: List&lt;Customer&gt;, orders: List&lt;Order&gt;, currencySymbol: String, viewModel: PosViewModel, showSalesReturns: Boolean = true, showPurchaseReturns: Boolean = true, showCustomerStats: Boolean = true, )</ID>
@@ -912,7 +1083,10 @@
     <ID>LongParameterList:SearchableDropdown.kt$( title: String, options: List&lt;T&gt;, selectedOption: T?, onOptionSelected: (T) -&gt; Unit, onDismiss: () -&gt; Unit, optionToString: (T) -&gt; String, searchPlaceholder: String, itemSecondaryText: ((T) -&gt; String)?, customItemContent: (@Composable (T, Boolean) -&gt; Unit)?, )</ID>
     <ID>LongParameterList:SessionViewModel.kt$SessionViewModel$( username: String, displayName: String, password: String, role: String, canAccessPos: Boolean = true, canAccessInventory: Boolean = true, canAccessReports: Boolean = true, canAccessPurchases: Boolean = true, canAccessExpenses: Boolean = true, canAccessCashSafe: Boolean = true, canAccessReturns: Boolean = true, canAccessRecipes: Boolean = true, canAccessShifts: Boolean = true, canAccessSettings: Boolean = true, canManageUsers: Boolean = true, canSellOnCredit: Boolean = true, onComplete: (Boolean, String) -&gt; Unit = { _, _ -&gt; }, )</ID>
     <ID>LongParameterList:SettingsPrintingOperations.kt$SettingsPrintingOperations$( private val scope: CoroutineScope, private val repository: PosRepository, private val lookups: LookupRepository, private val context: Context, settingsState: SettingsState, checkoutState: CheckoutState, private val currentUser: () -&gt; User?, private val store: AppSettingsStore, )</ID>
+<<<<<<< HEAD
     <ID>LongParameterList:SettingsPrintingOperations.kt$SettingsPrintingOperations$( private val scope: CoroutineScope, private val repository: PosRepository, private val lookups: LookupRepository, private val permissions: PermissionGate, private val context: Context, settingsState: SettingsState, checkoutState: CheckoutState, private val currentUser: () -&gt; User?, )</ID>
+=======
+>>>>>>> branch 'main' of https://github.com/moamenorg10-beep/Mo-menPOS-1.git
     <ID>LongParameterList:ShiftManagementDialogsHost.kt$( viewModel: PosViewModel, uiState: ShiftManagementScreenState, appSettings: AppSettings, activeShift: Shift?, liveStats: ShiftLiveStats?, activeUsers: List&lt;User&gt;, allUsers: List&lt;User&gt;, printerSettings: PrinterSettings, )</ID>
     <ID>LongParameterList:ShiftOperations.kt$ShiftOperations$( private val scope: CoroutineScope, private val repository: PosRepository, private val permissions: PermissionGate, private val orders: () -&gt; List&lt;Order&gt;, private val returns: () -&gt; List&lt;ReturnTransaction&gt;, private val expenses: () -&gt; List&lt;Expense&gt;, private val cashTransactions: () -&gt; List&lt;CashTransaction&gt;, private val appSettings: () -&gt; AppSettings, private val onCashierChanged: (String) -&gt; Unit, private val currentUserId: () -&gt; Long? = { null }, private val onShiftClosed: () -&gt; Unit = {}, )</ID>
     <ID>LongParameterList:ShiftStatMiniCard.kt$( title: String, value: String, subtitle: String, icon: androidx.compose.ui.graphics.vector.ImageVector, accentColor: Color, modifier: Modifier = Modifier, )</ID>
@@ -929,15 +1103,22 @@
     <ID>LongParameterList:SuppliersViewModel.kt$SuppliersViewModel$( supplierId: Long, supplierName: String, items: List&lt;PurchaseItem&gt;, paidAmount: Long, paymentType: String, notes: String, onComplete: (Boolean, String) -&gt; Unit = { _, _ -&gt; }, )</ID>
     <ID>LongParameterList:SyncCoordinator.kt$SyncCoordinator$( private val db: SupportSQLiteDatabase, private val engine: SyncMergeEngine, private val transport: SyncTransport, private val clockCalculator: ClockOffsetCalculator = ClockOffsetCalculator(), private val storeId: String, private val deviceId: String, private val nowMs: () -&gt; Long = { System.currentTimeMillis() }, )</ID>
     <ID>LongParameterList:SyncManager.kt$SyncManager$( internal val db: AppDatabase, internal val auth: DriveAuthManager?, internal val appVersionCode: Int, internal val transportFactory: (ClockOffsetCalculator) -&gt; SyncTransport, internal val scheduling: SyncScheduling = NoopSyncScheduling, internal val scope: CoroutineScope = CoroutineScope(SupervisorJob() + AppDispatchers.default), internal val nowMs: () -&gt; Long = { System.currentTimeMillis() }, )</ID>
+<<<<<<< HEAD
     <ID>LongParameterList:SyncManager.kt$SyncManager$( private val db: AppDatabase, private val auth: DriveAuthManager?, private val appVersionCode: Int, private val transportFactory: (ClockOffsetCalculator) -&gt; SyncTransport, private val scheduling: SyncScheduling = NoopSyncScheduling, private val scope: CoroutineScope = CoroutineScope(SupervisorJob() + AppDispatchers.default), private val nowMs: () -&gt; Long = { System.currentTimeMillis() }, )</ID>
     <ID>LongParameterList:SyncMergeDerivedState.kt$( sqlite: SupportSQLiteDatabase, incomingDeviceId: String, localDeviceId: String, affectedStockItems: MutableSet&lt;Long&gt;, affectedBatches: MutableSet&lt;Long&gt;, affectedCustomers: MutableSet&lt;Long&gt;, affectedSuppliers: MutableSet&lt;Long&gt;, )</ID>
     <ID>LongParameterList:SyncMergeEngine.kt$SyncMergeEngine$( sqlite: SupportSQLiteDatabase, incomingDeviceId: String, localDeviceId: String, affectedStockItems: MutableSet&lt;Long&gt;, affectedBatches: MutableSet&lt;Long&gt;, affectedCustomers: MutableSet&lt;Long&gt;, affectedSuppliers: MutableSet&lt;Long&gt;, )</ID>
     <ID>LongParameterList:SyncMergeEngine.kt$SyncMergeEngine$( sqlite: SupportSQLiteDatabase, tableName: String, rowUuid: String, values: ContentValues, incomingHlc: Long, incomingDeviceId: String, localDeviceId: String, affectedStockItems: MutableSet&lt;Long&gt;, affectedBatches: MutableSet&lt;Long&gt;, affectedCustomers: MutableSet&lt;Long&gt;, affectedSuppliers: MutableSet&lt;Long&gt;, )</ID>
     <ID>LongParameterList:SyncMergeEngine.kt$SyncMergeEngine$( tableName: String, id: Long, values: ContentValues, stockItems: MutableSet&lt;Long&gt;, customers: MutableSet&lt;Long&gt;, suppliers: MutableSet&lt;Long&gt;, )</ID>
+=======
+    <ID>LongParameterList:SyncMergeDerivedState.kt$( sqlite: SupportSQLiteDatabase, incomingDeviceId: String, localDeviceId: String, affectedStockItems: MutableSet&lt;Long&gt;, affectedBatches: MutableSet&lt;Long&gt;, affectedCustomers: MutableSet&lt;Long&gt;, affectedSuppliers: MutableSet&lt;Long&gt;, )</ID>
+>>>>>>> branch 'main' of https://github.com/moamenorg10-beep/Mo-menPOS-1.git
     <ID>LongParameterList:SyncMergeRowApplier.kt$( sqlite: SupportSQLiteDatabase, tableName: String, rowUuid: String, values: ContentValues, incomingHlc: Long, incomingDeviceId: String, localDeviceId: String, affectedStockItems: MutableSet&lt;Long&gt;, affectedBatches: MutableSet&lt;Long&gt;, affectedCustomers: MutableSet&lt;Long&gt;, affectedSuppliers: MutableSet&lt;Long&gt;, )</ID>
     <ID>LongParameterList:SyncMergeStorage.kt$( tableName: String, id: Long, values: ContentValues, stockItems: MutableSet&lt;Long&gt;, customers: MutableSet&lt;Long&gt;, suppliers: MutableSet&lt;Long&gt;, )</ID>
     <ID>LongParameterList:UserCardComponents.kt$( user: User, isCurrentLoggedIn: Boolean, onEditPermissions: () -&gt; Unit, onChangePassword: () -&gt; Unit, onToggleActive: (Boolean) -&gt; Unit, onDelete: () -&gt; Unit, )</ID>
+<<<<<<< HEAD
     <ID>LongParameterList:VariantEditorDialog.kt$( viewModel: PosViewModel, product: Product, existing: ProductVariantView?, stockItems: List&lt;StockItem&gt;, currencySymbol: String, onDismiss: () -&gt; Unit, onSaved: () -&gt; Unit, )</ID>
+=======
+>>>>>>> branch 'main' of https://github.com/moamenorg10-beep/Mo-menPOS-1.git
     <ID>LongParameterList:VariantEditorDialog.kt$( viewModel: ProductsViewModel, product: Product, existing: ProductVariantView?, stockItems: List&lt;StockItem&gt;, currencySymbol: String, onDismiss: () -&gt; Unit, onSaved: () -&gt; Unit, )</ID>
     <ID>LongParameterList:VariantRecipeOperations.kt$VariantRecipeOperations$( private val scope: CoroutineScope, private val repository: PosRepository, private val permissions: PermissionGate, private val getProductById: suspend (Long) -&gt; Product?, private val loadProductCostAnalysis: (Product) -&gt; Unit, private val logFailure: (Throwable) -&gt; Unit, private val userMessage: (Throwable?, String) -&gt; String, )</ID>
     <ID>LongParameterList:VariantRecipeOperations.kt$VariantRecipeOperations$( productId: Long, variantId: Long, name: String, barcode: String, price: Long?, stockMode: String, linkedStockItemId: Long?, linkedStockItemQty: Long, recipeLines: List&lt;Pair&lt;Long, Long&gt;&gt;, onResult: (Boolean, String) -&gt; Unit, )</ID>
@@ -948,7 +1129,10 @@
     <ID>LoopWithTooManyJumpStatements:SyncCoordinator.kt$SyncCoordinator$for</ID>
     <ID>LoopWithTooManyJumpStatements:SyncCoordinator.kt$SyncCoordinator$while</ID>
     <ID>LoopWithTooManyJumpStatements:SyncJoinService.kt$SyncJoinService$for</ID>
+<<<<<<< HEAD
     <ID>LoopWithTooManyJumpStatements:SyncManager.kt$SyncManager$for</ID>
+=======
+>>>>>>> branch 'main' of https://github.com/moamenorg10-beep/Mo-menPOS-1.git
     <ID>LoopWithTooManyJumpStatements:SyncManagerCycle.kt$for</ID>
     <ID>LoopWithTooManyJumpStatements:SyncMergeEngine.kt$SyncMergeEngine$for</ID>
     <ID>LoopWithTooManyJumpStatements:SyncPayloadConverter.kt$SyncPayloadConverter$for</ID>
@@ -987,7 +1171,10 @@
     <ID>MagicNumber:BackupCsv.kt$BackupCsv$4</ID>
     <ID>MagicNumber:BackupCsv.kt$BackupCsv$5</ID>
     <ID>MagicNumber:BackupCsv.kt$BackupCsv$6</ID>
+<<<<<<< HEAD
     <ID>MagicNumber:BackupRestorer.kt$BackupRestorer$1000L</ID>
+=======
+>>>>>>> branch 'main' of https://github.com/moamenorg10-beep/Mo-menPOS-1.git
     <ID>MagicNumber:BackupSectionsCatalog.kt$1000L</ID>
     <ID>MagicNumber:BackupSectionsSales.kt$1000L</ID>
     <ID>MagicNumber:BarcodeDao.kt$BarcodeDao$1_000_000L</ID>
@@ -1000,7 +1187,6 @@
     <ID>MagicNumber:CartHeldOrders.kt$1000</ID>
     <ID>MagicNumber:CartOperations.kt$CartOperations$10.0</ID>
     <ID>MagicNumber:CartOperations.kt$CartOperations$100.0</ID>
-    <ID>MagicNumber:CartOperations.kt$CartOperations$1000</ID>
     <ID>MagicNumber:CartOperations.kt$CartOperations$1000L</ID>
     <ID>MagicNumber:CartSheetSections.kt$1000L</ID>
     <ID>MagicNumber:CartState.kt$CartState$1500L</ID>
@@ -1009,7 +1195,6 @@
     <ID>MagicNumber:CashExpenseReports.kt$CashExpenseReports$0.8f</ID>
     <ID>MagicNumber:CashExpenseReports.kt$CashExpenseReports$1.1f</ID>
     <ID>MagicNumber:CashExpenseReports.kt$CashExpenseReports$1.2f</ID>
-    <ID>MagicNumber:CashExpenseReports.kt$CashExpenseReports$1.3f</ID>
     <ID>MagicNumber:CashExpenseReports.kt$CashExpenseReports$1.4f</ID>
     <ID>MagicNumber:CashExpenseReports.kt$CashExpenseReports$1.5f</ID>
     <ID>MagicNumber:CashExpenseReports.kt$CashExpenseReports$1.7f</ID>
@@ -1282,31 +1467,12 @@
     <ID>MagicNumber:PosRepository.kt$PosRepository$999L</ID>
     <ID>MagicNumber:PosRepositoryOperations.kt$100.0</ID>
     <ID>MagicNumber:PosScreen.kt$100.0</ID>
-    <ID>MagicNumber:PosViewModel.kt$PosViewModel$10</ID>
-    <ID>MagicNumber:PosViewModel.kt$PosViewModel$100000000</ID>
     <ID>MagicNumber:PosViewModel.kt$PosViewModel$1000L</ID>
-    <ID>MagicNumber:PosViewModel.kt$PosViewModel$12</ID>
-    <ID>MagicNumber:PosViewModel.kt$PosViewModel$3</ID>
     <ID>MagicNumber:PosViewModel.kt$PosViewModel$30L</ID>
     <ID>MagicNumber:PosViewModel.kt$PosViewModel$5000</ID>
     <ID>MagicNumber:PosViewModel.kt$PosViewModel$86400000L</ID>
-    <ID>MagicNumber:PosViewModel.kt$PosViewModel$999999999</ID>
-    <ID>MagicNumber:PrinterConfig.kt$PrinterConfigManager$0x0A</ID>
-    <ID>MagicNumber:PrinterConfig.kt$PrinterConfigManager$0x11</ID>
-    <ID>MagicNumber:PrinterConfig.kt$PrinterConfigManager$0x19</ID>
-    <ID>MagicNumber:PrinterConfig.kt$PrinterConfigManager$0x1B</ID>
-    <ID>MagicNumber:PrinterConfig.kt$PrinterConfigManager$0x21</ID>
-    <ID>MagicNumber:PrinterConfig.kt$PrinterConfigManager$0x40</ID>
-    <ID>MagicNumber:PrinterConfig.kt$PrinterConfigManager$0x42</ID>
-    <ID>MagicNumber:PrinterConfig.kt$PrinterConfigManager$0x45</ID>
-    <ID>MagicNumber:PrinterConfig.kt$PrinterConfigManager$0x56</ID>
-    <ID>MagicNumber:PrinterConfig.kt$PrinterConfigManager$0x61</ID>
-    <ID>MagicNumber:PrinterConfig.kt$PrinterConfigManager$0x70</ID>
-    <ID>MagicNumber:PrinterConfig.kt$PrinterConfigManager$0x74</ID>
-    <ID>MagicNumber:PrinterConfig.kt$PrinterConfigManager$0xFA</ID>
     <ID>MagicNumber:PrinterConfig.kt$PrinterConfigManager$100</ID>
     <ID>MagicNumber:PrinterConfig.kt$PrinterConfigManager$160</ID>
-    <ID>MagicNumber:PrinterConfig.kt$PrinterConfigManager$22</ID>
     <ID>MagicNumber:PrinterConfig.kt$PrinterConfigManager$220</ID>
     <ID>MagicNumber:PrinterConfig.kt$PrinterConfigManager$32</ID>
     <ID>MagicNumber:PrinterConfig.kt$PrinterConfigManager$42</ID>
@@ -1315,7 +1481,6 @@
     <ID>MagicNumber:PrinterConfig.kt$PrinterConfigManager$576</ID>
     <ID>MagicNumber:PrinterConfig.kt$PrinterConfigManager$58</ID>
     <ID>MagicNumber:PrinterConfig.kt$PrinterConfigManager$65535</ID>
-    <ID>MagicNumber:PrinterConfig.kt$PrinterConfigManager$70</ID>
     <ID>MagicNumber:PrinterConfig.kt$PrinterConfigManager$80</ID>
     <ID>MagicNumber:PrinterConfig.kt$PrinterConfigManager$9100</ID>
     <ID>MagicNumber:PrinterEscPosCommands.kt$PrinterEscPosCommands$0x0A</ID>
@@ -1533,14 +1698,8 @@
     <ID>MagicNumber:SoundHelper.kt$SoundHelper$200</ID>
     <ID>MagicNumber:StartShiftDialog.kt$1.5f</ID>
     <ID>MagicNumber:StockStrategy.kt$RecipeStockStrategy$1000</ID>
-    <ID>MagicNumber:StoreSalesReports.kt$SalesStoreReports$0.8f</ID>
-    <ID>MagicNumber:StoreSalesReports.kt$SalesStoreReports$0.9f</ID>
     <ID>MagicNumber:StoreSalesReports.kt$SalesStoreReports$1.1f</ID>
-    <ID>MagicNumber:StoreSalesReports.kt$SalesStoreReports$1.2f</ID>
-    <ID>MagicNumber:StoreSalesReports.kt$SalesStoreReports$1.3f</ID>
-    <ID>MagicNumber:StoreSalesReports.kt$SalesStoreReports$1.4f</ID>
     <ID>MagicNumber:StoreSalesReports.kt$SalesStoreReports$1.5f</ID>
-    <ID>MagicNumber:StoreSalesReports.kt$SalesStoreReports$1.6f</ID>
     <ID>MagicNumber:SupplierPaymentReports.kt$SupplierPaymentReports$0.9f</ID>
     <ID>MagicNumber:SupplierPaymentReports.kt$SupplierPaymentReports$1.1f</ID>
     <ID>MagicNumber:SupplierPaymentReports.kt$SupplierPaymentReports$1.2f</ID>
@@ -1559,13 +1718,11 @@
     <ID>MagicNumber:SupplierStatementReports.kt$SupplierStatementReports$1.7f</ID>
     <ID>MagicNumber:SwitchCashierDialog.kt$4</ID>
     <ID>MagicNumber:SyncCoordinator.kt$SyncCoordinator$3</ID>
-    <ID>MagicNumber:SyncManager.kt$SyncManager$3</ID>
     <ID>MagicNumber:SyncManager.kt$SyncManager$5_000</ID>
     <ID>MagicNumber:SyncManagerIdentity.kt$3</ID>
     <ID>MagicNumber:SyncMergeDerivedState.kt$3</ID>
     <ID>MagicNumber:SyncMergeDerivedState.kt$4</ID>
     <ID>MagicNumber:SyncMergeEngine.kt$SyncMergeEngine$3</ID>
-    <ID>MagicNumber:SyncMergeEngine.kt$SyncMergeEngine$4</ID>
     <ID>MagicNumber:SyncMergeEngine.kt$SyncMergeEngine$999</ID>
     <ID>MagicNumber:SyncMergeRowApplier.kt$4</ID>
     <ID>MagicNumber:SyncMergeStorage.kt$4</ID>
@@ -1785,8 +1942,11 @@
     <ID>MaxLineLength:CashDrawerScreen.kt$containerColor = if (adjustmentType == "IN") PosSuccess else MaterialTheme.colorScheme.surfaceVariant</ID>
     <ID>MaxLineLength:CashDrawerScreen.kt$containerColor = if (adjustmentType == "OUT") PosDanger else MaterialTheme.colorScheme.surfaceVariant</ID>
     <ID>MaxLineLength:CashDrawerScreen.kt$label = { Text("المبلغ (${appSettings.currencySymbol})", maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false) }</ID>
+<<<<<<< HEAD
     <ID>MaxLineLength:CashExpenseReports.kt$CashExpenseReports$"كل حركات الدرج النقدي: وارد (إيداع، مبيعات نقدية، عهدة افتتاحية، سداد عملاء...) وصادر (سحب، مصروفات، مرتجعات نقدية، سداد موردين، إغلاق وردية...)."</ID>
     <ID>MaxLineLength:CashExpenseReports.kt$CashExpenseReports$"لا يوجد دفتر حركات للبطاقة، فتُشتق حركتها من الفواتير (الجزء المدفوع بالبطاقة) ودفعات سداد العملاء والمرتجعات المردودة على البطاقة."</ID>
+=======
+>>>>>>> branch 'main' of https://github.com/moamenorg10-beep/Mo-menPOS-1.git
     <ID>MaxLineLength:CashMovementReports.kt$"كل حركات الدرج النقدي: وارد (إيداع، مبيعات نقدية، عهدة افتتاحية، سداد عملاء...) وصادر (سحب، مصروفات، مرتجعات نقدية، سداد موردين، إغلاق وردية...)."</ID>
     <ID>MaxLineLength:CashMovementReports.kt$"لا يوجد دفتر حركات للبطاقة، فتُشتق حركتها من الفواتير (الجزء المدفوع بالبطاقة) ودفعات سداد العملاء والمرتجعات المردودة على البطاقة."</ID>
     <ID>MaxLineLength:CheckoutOperations.kt$CheckoutOperations$_printErrorNotification.value = "تنبيه: فشلت الطباعة التلقائية للفاتورة #${order.orderNumber} ($err)"</ID>
@@ -1918,11 +2078,8 @@
     <ID>MaxLineLength:PosPaymentDialogsHost.kt$Text("عفواً، لا يمكن إتمام أي عملية بيع بدون وجود وردية عمل نشطة ومفتوحة. يرجى التوجه لصفحة الورديات وفتح وردية جديدة أولاً.")</ID>
     <ID>MaxLineLength:PosPaymentDialogsHost.kt$creditHint = if (appSettings.enableCreditSales &amp;&amp; selectedCustomer == null) "اختر عميلاً مسجلاً من السلة لإتاحة البيع الآجل." else null</ID>
     <ID>MaxLineLength:PosRepository.kt$PosRepository$suspend fun getUnitConversionsForStockItemSync(stockItemId: Long): List&lt;UnitConversion&gt;</ID>
-    <ID>MaxLineLength:PosRepository.kt$PosRepository$suspend fun updateStockItem(item: StockItem)</ID>
     <ID>MaxLineLength:PosScreen.kt$Text("تنبيه: لا توجد وردية مفتوحة حالياً (انقر هنا لفتح وردية)", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = Red800)</ID>
     <ID>MaxLineLength:PosScreen.kt$val taxRatePercent = if (appSettings.taxRate &lt;= 1.0 &amp;&amp; appSettings.taxRate &gt; 0.0) appSettings.taxRate * 100.0 else appSettings.taxRate</ID>
-    <ID>MaxLineLength:PosViewModel.kt$PosViewModel$fun getPurchaseInvoicesForSupplier(supplierId: Long): Flow&lt;List&lt;PurchaseInvoice&gt;&gt;</ID>
-    <ID>MaxLineLength:PosViewModel.kt$PosViewModel$fun observeExtraAddresses(customerId: Long): kotlinx.coroutines.flow.Flow&lt;List&lt;CustomerAddress&gt;&gt;</ID>
     <ID>MaxLineLength:PrinterBluetoothCard.kt$ContextCompat.checkSelfPermission(context, Manifest.permission.BLUETOOTH_CONNECT) != PackageManager.PERMISSION_GRANTED</ID>
     <ID>MaxLineLength:PrinterBluetoothCard.kt$Toast.makeText(context, "لم يتم العثور على أجهزة مقترنة. تأكد من تشغيل البلوتوث وإقران الطابعة أولاً", Toast.LENGTH_LONG).show()</ID>
     <ID>MaxLineLength:PrinterKitchenTab.kt$SettingSwitchRow("طباعة بون المطبخ تلقائياً", "يُطبع مع كل فاتورة بعد إنهاء الدفع على نفس الطابعة", kitchenAutoPrint) { kitchenAutoPrint = it }</ID>
@@ -1995,7 +2152,6 @@
     <ID>MaxLineLength:ReturnsCustomersTab.kt$suppliersViewModel.getPurchaseInvoiceById(entry.purchaseInvoiceId)?.let { invoicePreview.showPurchase(suppliersViewModel, it) }</ID>
     <ID>MaxLineLength:ReturnsCustomersTab.kt$text = "مرتجعات المبيعات في الفترة (${returns.size}) — ${Money.format(returns.sumOf { it.totalRefundAmount })} $currencySymbol"</ID>
     <ID>MaxLineLength:ReturnsCustomersTab.kt$text = "مرتجعات المشتريات للموردين (${purchaseReturns.size}) — ${Money.format(purchaseReturns.sumOf { it.amount })} $currencySymbol"</ID>
-    <ID>MaxLineLength:ReturnsCustomersTab.kt$viewModel.getPurchaseInvoiceById(entry.purchaseInvoiceId)?.let { invoicePreview.showPurchase(viewModel, it) }</ID>
     <ID>MaxLineLength:ReturnsScreen.kt$// كمية الإرجاع بثلاث منازل عشرية كحد أقصى بدون الأصفار الزائدة. يبقى في هذا الملف لأن حارس NoRawMilliFormatTest يعرف القيمة المزدوجة بالاسم ReturnsScreen.kt</ID>
     <ID>MaxLineLength:ReturnsScreen.kt$Text("مرتجع مشتريات", fontWeight = if (selectedTab == 1) FontWeight.Bold else FontWeight.Normal, fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)</ID>
     <ID>MaxLineLength:SafSyncTransport.kt$SafSyncTransport$private fun rootDocumentUri(tree: Uri): Uri</ID>
@@ -2009,7 +2165,6 @@
     <ID>MaxLineLength:ShiftOperations.kt$ShiftOperations$"توجد وردية مفتوحة بالفعل (رقم: ${currentOpenShift.shiftNumber} - الكاشير: ${currentOpenShift.cashierName}). يرجى إغلاقها أولاً قبل فتح وردية جديدة."</ID>
     <ID>MaxLineLength:ShiftOperations.kt$ShiftOperations$"توجد وردية مفتوحة بالفعل (رقم: ${it.shiftNumber} - الكاشير: ${it.cashierName}). يرجى إغلاقها أولاً قبل فتح وردية جديدة."</ID>
     <ID>MaxLineLength:SplitPaymentCreditSalesTest.kt$SplitPaymentCreditSalesTest$private suspend fun openShift(): Long</ID>
-    <ID>MaxLineLength:StockDao.kt$StockDao$"SELECT * FROM stock_batches WHERE itemId = :itemId AND qtyRemaining &gt; 0 ORDER BY CASE WHEN expiryDate='' THEN 1 ELSE 0 END, expiryDate ASC, receivedAt ASC"</ID>
     <ID>MaxLineLength:StockLedgerTest.kt$StockLedgerTest$StockItem(name = "Butter", unit = "kg", costPerUnitMilli = c(10.0), stockQuantity = 0L, minStockAlert = 0L, trackingMode = "BATCH")</ID>
     <ID>MaxLineLength:StockLedgerTest.kt$StockLedgerTest$StockItem(name = "Cheese", unit = "kg", costPerUnitMilli = c(10.0), stockQuantity = 0L, minStockAlert = 0L, trackingMode = "BATCH")</ID>
     <ID>MaxLineLength:StockLedgerTest.kt$StockLedgerTest$StockItem(name = "Coffee Beans", unit = "kg", costPerUnitMilli = c(25.0), stockQuantity = 0L, minStockAlert = q(2.0), trackingMode = "BATCH")</ID>
@@ -2050,9 +2205,13 @@
     <ID>MaxLineLength:SyncJoinPolicy.kt$DeviceCodeClaims$fun</ID>
     <ID>MaxLineLength:SyncJoinPolicy.kt$StoreDescriptor.Companion$fun</ID>
     <ID>MaxLineLength:SyncJoinService.kt$SyncJoinService$private fun currentDeviceCode(): Char</ID>
+<<<<<<< HEAD
     <ID>MaxLineLength:SyncManager.kt$SyncManager$"UPDATE device_info SET deviceId = ?, deviceCode = ?, storeId = '', syncEnabled = 0, lastBatchNo = 0, applyingRemote = 0 WHERE id = 1"</ID>
     <ID>MaxLineLength:SyncManagerIdentity.kt$"UPDATE device_info SET deviceId = ?, deviceCode = ?, storeId = '', syncEnabled = 0, lastBatchNo = 0, applyingRemote = 0 WHERE id = 1"</ID>
     <ID>MaxLineLength:SyncMergeEngine.kt$SyncMergeEngine$if</ID>
+=======
+    <ID>MaxLineLength:SyncManagerIdentity.kt$"UPDATE device_info SET deviceId = ?, deviceCode = ?, storeId = '', syncEnabled = 0, lastBatchNo = 0, applyingRemote = 0 WHERE id = 1"</ID>
+>>>>>>> branch 'main' of https://github.com/moamenorg10-beep/Mo-menPOS-1.git
     <ID>MaxLineLength:SyncMergeEngineStage4Test.kt$SyncMergeEngineStage4Test$StockBatch(itemId = initialStockA, batchNumber = "BATCH-1", expiryDate = "2027-01-01", qtyRemaining = 50000L, unitCostMilli = 20000L, uuid = batchUuid)</ID>
     <ID>MaxLineLength:SyncMergeEngineStage4Test.kt$SyncMergeEngineStage4Test$StockBatch(itemId = initialStockB, batchNumber = "BATCH-1", expiryDate = "2027-01-01", qtyRemaining = 50000L, unitCostMilli = 20000L, uuid = batchUuid)</ID>
     <ID>MaxLineLength:SyncMergeEngineStage4Test.kt$SyncMergeEngineStage4Test$StockItem(name = "أرز فاخر", unit = "كجم", costPerUnitMilli = 20000L, stockQuantity = 50000L, minStockAlert = 0L, uuid = stockUuid)</ID>
@@ -2078,9 +2237,6 @@
     <ID>MayBeConst:EscPosHelper.kt$EscPosHelper$private val ESC: Byte = 0x1B</ID>
     <ID>MayBeConst:EscPosHelper.kt$EscPosHelper$private val GS: Byte = 0x1D</ID>
     <ID>MayBeConst:EscPosHelper.kt$EscPosHelper$private val LF: Byte = 0x0A</ID>
-    <ID>MayBeConst:PrinterConfig.kt$PrinterConfigManager$private val ESC: Byte = 0x1B</ID>
-    <ID>MayBeConst:PrinterConfig.kt$PrinterConfigManager$private val GS: Byte = 0x1D</ID>
-    <ID>MayBeConst:PrinterConfig.kt$PrinterConfigManager$private val LF: Byte = 0x0A</ID>
     <ID>MayBeConst:Qty.kt$Qty$val ONE = 1000L</ID>
     <ID>MayBeConst:Qty.kt$Qty$val ZERO = 0L</ID>
     <ID>NestedBlockDepth:AppSettingsSearch.kt$internal fun sanitizeDecimalInput( raw: String, maxIntegerDigits: Int = 3, maxDecimals: Int = 2, ): String</ID>
@@ -2092,10 +2248,16 @@
     <ID>NestedBlockDepth:SnapshotWriter.kt$SnapshotWriter$private fun buildSnapshot( storeId: String, deviceId: String, createdAt: Long, ): JSONObject</ID>
     <ID>NestedBlockDepth:SyncCoordinator.kt$SyncCoordinator$suspend fun pullRemoteChanges(): PullReport</ID>
     <ID>NestedBlockDepth:SyncJoinService.kt$SyncJoinService$private fun shiftLocalClockOnce(measuredOffsetMs: Long)</ID>
+<<<<<<< HEAD
     <ID>NestedBlockDepth:SyncManager.kt$SyncManager$private suspend fun &lt;T&gt; guardedDestructiveLocked( acceptUnsentLoss: Boolean, actorUserId: Long?, reason: String, reset: IdentityReset, block: suspend () -&gt; T, ): GuardedResult&lt;T&gt;</ID>
+=======
+>>>>>>> branch 'main' of https://github.com/moamenorg10-beep/Mo-menPOS-1.git
     <ID>NestedBlockDepth:SyncManagerIdentity.kt$internal suspend fun &lt;T&gt; SyncManager.guardedDestructiveLocked( acceptUnsentLoss: Boolean, actorUserId: Long?, reason: String, reset: IdentityReset, block: suspend () -&gt; T, ): GuardedResult&lt;T&gt;</ID>
     <ID>NestedBlockDepth:SyncMergeEngine.kt$SyncMergeEngine$fun applyIncomingBatch( sqlite: SupportSQLiteDatabase, batchJson: JSONObject, overrideLocalDeviceId: String? = null, overrideStoreId: String? = null, ): ApplyBatchResult</ID>
+<<<<<<< HEAD
     <ID>NestedBlockDepth:SyncMergeEngine.kt$SyncMergeEngine$private fun applyRowByConflictPolicy( sqlite: SupportSQLiteDatabase, tableName: String, rowUuid: String, values: ContentValues, incomingHlc: Long, incomingDeviceId: String, localDeviceId: String, affectedStockItems: MutableSet&lt;Long&gt;, affectedBatches: MutableSet&lt;Long&gt;, affectedCustomers: MutableSet&lt;Long&gt;, affectedSuppliers: MutableSet&lt;Long&gt;, ): Boolean</ID>
+=======
+>>>>>>> branch 'main' of https://github.com/moamenorg10-beep/Mo-menPOS-1.git
     <ID>NestedBlockDepth:SyncMergeRowApplier.kt$internal fun SyncMergeEngine.applyRowByConflictPolicy( sqlite: SupportSQLiteDatabase, tableName: String, rowUuid: String, values: ContentValues, incomingHlc: Long, incomingDeviceId: String, localDeviceId: String, affectedStockItems: MutableSet&lt;Long&gt;, affectedBatches: MutableSet&lt;Long&gt;, affectedCustomers: MutableSet&lt;Long&gt;, affectedSuppliers: MutableSet&lt;Long&gt;, ): Boolean</ID>
     <ID>NestedBlockDepth:SyncPayloadConverter.kt$SyncPayloadConverter$fun jsonToRowValues( db: SupportSQLiteDatabase, tableName: String, json: JSONObject, ): DeserializedRowResult</ID>
     <ID>NestedBlockDepth:SyncPayloadConverter.kt$SyncPayloadConverter$fun rowToJson( db: SupportSQLiteDatabase, tableName: String, cursor: Cursor, ): JSONObject</ID>
@@ -2105,11 +2267,13 @@
     <ID>ReturnCount:AppSettingsSearch.kt$internal fun parseVatPercentInput(text: String): Double?</ID>
     <ID>ReturnCount:AutoBackupManager.kt$AutoBackupWorker$private fun writeToChosenFolder( context: Context, treeUriString: String, fileName: String, json: String, ): Boolean</ID>
     <ID>ReturnCount:BackupCrypto.kt$BackupCrypto$fun decrypt( encryptedData: String, password: String, ): String?</ID>
+<<<<<<< HEAD
     <ID>ReturnCount:BackupRestorer.kt$BackupRestorer$fun resolveProductCategory(raw: Any?): Long?</ID>
+=======
+>>>>>>> branch 'main' of https://github.com/moamenorg10-beep/Mo-menPOS-1.git
     <ID>ReturnCount:BackupSectionsCatalog.kt$fun resolveProductCategory(raw: Any?): Long?</ID>
     <ID>ReturnCount:CartHeldOrders.kt$internal fun CartOperations.holdCurrentCart( referenceNote: String, onSuccess: () -&gt; Unit, onFailure: (String) -&gt; Unit, )</ID>
     <ID>ReturnCount:CartOperations.kt$CartOperations$fun addSelectedProductVariant(variant: ProductVariantView)</ID>
-    <ID>ReturnCount:CartOperations.kt$CartOperations$fun holdCurrentCart( referenceNote: String, onSuccess: () -&gt; Unit, onFailure: (String) -&gt; Unit, )</ID>
     <ID>ReturnCount:CartOperations.kt$CartOperations$fun redeemPointsForDiscount(points: Int)</ID>
     <ID>ReturnCount:CatalogDao.kt$CatalogDao$@Transaction suspend fun adjustProductStock( productId: Long, delta: Long, ): Boolean</ID>
     <ID>ReturnCount:CatalogDao.kt$CatalogDao$@Transaction suspend fun ensureCategoryId( rawName: String, defaultTrackingMode: String = "SIMPLE", ): Long?</ID>
@@ -2136,8 +2300,11 @@
     <ID>ReturnCount:PasswordHasher.kt$PasswordHasher$fun verify( password: String, storedValue: String, ): Boolean</ID>
     <ID>ReturnCount:PaymentSplitDialog.kt$private fun parseQirsh(text: String): Long?</ID>
     <ID>ReturnCount:PermissionGate.kt$PermissionGate$fun has(vararg anyOf: Permission): Boolean</ID>
+<<<<<<< HEAD
     <ID>ReturnCount:PosRepository.kt$PosRepository$suspend fun checkout( cartItems: List&lt;CartItem&gt;, taxRate: Double = 0.15, paymentMethod: String = PaymentMethod.CASH, customerId: Long? = null, shiftId: Long? = null, customerName: String = "عميل نقدي عام", customerPhone: String = "", customerAddress: String = "", orderType: String = OrderType.DINE_IN, deliveryFee: Long = 0L, orderDiscountType: String = DiscountType.NONE, orderDiscountValue: Double = 0.0, pointsRedeemed: Int = 0, cashPaid: Long = 0L, cardPaid: Long = 0L, qrPaid: Long = 0L, creditAmount: Long = 0L, requireShift: Boolean = false, allowNegativeStock: Boolean = false, enableAutoBomDeduction: Boolean = true, blockExpiredSales: Boolean = false, userId: Long? = null, replaceOrderId: Long? = null, enableLoyaltyPoints: Boolean = true, ): Long</ID>
     <ID>ReturnCount:PosRepository.kt$PosRepository$suspend fun processReturn( order: Order, itemsToReturn: List&lt;Pair&lt;OrderItem, Long&gt;&gt;, reason: String, refundMethod: String, shouldRestock: Boolean = true, shiftId: Long? = null, userId: Long? = null, ): Long</ID>
+=======
+>>>>>>> branch 'main' of https://github.com/moamenorg10-beep/Mo-menPOS-1.git
     <ID>ReturnCount:PosRepositoryOperations.kt$internal suspend fun runCheckout( dao: PosDao, cartItems: List&lt;CartItem&gt;, taxRate: Double, paymentMethod: String, customerId: Long?, shiftId: Long?, customerName: String, customerPhone: String, customerAddress: String, orderType: String, deliveryFee: Long, orderDiscountType: String, orderDiscountValue: Double, pointsRedeemed: Int, cashPaid: Long, cardPaid: Long, qrPaid: Long, creditAmount: Long, requireShift: Boolean, allowNegativeStock: Boolean, enableAutoBomDeduction: Boolean, blockExpiredSales: Boolean, userId: Long?, replaceOrderId: Long?, enableLoyaltyPoints: Boolean, ): Long</ID>
     <ID>ReturnCount:PosRepositoryOperations.kt$internal suspend fun runProcessReturn( dao: PosDao, order: Order, itemsToReturn: List&lt;Pair&lt;OrderItem, Long&gt;&gt;, reason: String, refundMethod: String, shouldRestock: Boolean, shiftId: Long?, userId: Long?, ): Long</ID>
     <ID>ReturnCount:PrinterConfig.kt$PrinterConfigManager$fun getPairedBluetoothPrinters(context: Context): List&lt;Pair&lt;String, String&gt;&gt;</ID>
@@ -2176,17 +2343,23 @@
     <ID>ReturnCount:SyncJoinService.kt$SyncJoinService$suspend fun joinOrCreate(clockOffsetMs: Long): JoinOutcome</ID>
     <ID>ReturnCount:SyncJoinService.kt$SyncJoinService$suspend fun rebuildFromNewestSnapshot(storeId: String): Boolean</ID>
     <ID>ReturnCount:SyncMaintenance.kt$SyncMaintenance$suspend fun cleanup(storeId: String): CleanupReport</ID>
+<<<<<<< HEAD
     <ID>ReturnCount:SyncManager.kt$SyncManager$private suspend fun rebuildIfGapped( storeId: String, deviceId: String, coord: SyncCoordinator, ): Boolean</ID>
     <ID>ReturnCount:SyncManager.kt$SyncManager$private suspend fun runCycleLocked(trigger: SyncTrigger): CycleOutcome</ID>
     <ID>ReturnCount:SyncManager.kt$SyncManager$suspend fun runWorkerCycles(): WorkerVerdict</ID>
+=======
+>>>>>>> branch 'main' of https://github.com/moamenorg10-beep/Mo-menPOS-1.git
     <ID>ReturnCount:SyncManagerCycle.kt$internal suspend fun SyncManager.rebuildIfGapped( storeId: String, deviceId: String, coord: SyncCoordinator, ): Boolean</ID>
     <ID>ReturnCount:SyncManagerCycle.kt$internal suspend fun SyncManager.runCycleLocked(trigger: SyncTrigger): CycleOutcome</ID>
     <ID>ReturnCount:SyncManagerWorker.kt$internal suspend fun SyncManager.runWorkerCycles(): WorkerVerdict</ID>
     <ID>ReturnCount:SyncMergeEngine.kt$SyncMergeEngine$fun applyIncomingBatch( sqlite: SupportSQLiteDatabase, batchJson: JSONObject, overrideLocalDeviceId: String? = null, overrideStoreId: String? = null, ): ApplyBatchResult</ID>
     <ID>ReturnCount:SyncMergeEngine.kt$SyncMergeEngine$fun closeRemoteShiftByManager( sqlite: SupportSQLiteDatabase, shiftUuid: String, closingNotes: String = "أُغلقت بواسطة المدير", ): Boolean</ID>
     <ID>ReturnCount:SyncMergeEngine.kt$SyncMergeEngine$fun packageOutboxBatch( sqlite: SupportSQLiteDatabase, deviceId: String, overrideStoreId: String? = null, ): SyncOutbox?</ID>
+<<<<<<< HEAD
     <ID>ReturnCount:SyncMergeEngine.kt$SyncMergeEngine$private fun applyRowByConflictPolicy( sqlite: SupportSQLiteDatabase, tableName: String, rowUuid: String, values: ContentValues, incomingHlc: Long, incomingDeviceId: String, localDeviceId: String, affectedStockItems: MutableSet&lt;Long&gt;, affectedBatches: MutableSet&lt;Long&gt;, affectedCustomers: MutableSet&lt;Long&gt;, affectedSuppliers: MutableSet&lt;Long&gt;, ): Boolean</ID>
     <ID>ReturnCount:SyncMergeEngine.kt$SyncMergeEngine$private fun applyShiftOwnerWins( sqlite: SupportSQLiteDatabase, existingId: Long?, values: ContentValues, incomingDeviceId: String, localDeviceId: String, ): Boolean</ID>
+=======
+>>>>>>> branch 'main' of https://github.com/moamenorg10-beep/Mo-menPOS-1.git
     <ID>ReturnCount:SyncMergeRowApplier.kt$internal fun SyncMergeEngine.applyRowByConflictPolicy( sqlite: SupportSQLiteDatabase, tableName: String, rowUuid: String, values: ContentValues, incomingHlc: Long, incomingDeviceId: String, localDeviceId: String, affectedStockItems: MutableSet&lt;Long&gt;, affectedBatches: MutableSet&lt;Long&gt;, affectedCustomers: MutableSet&lt;Long&gt;, affectedSuppliers: MutableSet&lt;Long&gt;, ): Boolean</ID>
     <ID>ReturnCount:SyncMergeRowApplier.kt$internal fun SyncMergeEngine.applyShiftOwnerWins( sqlite: SupportSQLiteDatabase, existingId: Long?, values: ContentValues, incomingDeviceId: String, localDeviceId: String, ): Boolean</ID>
     <ID>ReturnCount:SyncPayloadConverter.kt$SyncPayloadConverter$fun jsonToRowValues( db: SupportSQLiteDatabase, tableName: String, json: JSONObject, ): DeserializedRowResult</ID>
@@ -2199,7 +2372,10 @@
     <ID>SwallowedException:InventoryReports.kt$InventoryReports$e: IllegalArgumentException</ID>
     <ID>SwallowedException:LicenseManager.kt$LicenseManager$e: IllegalArgumentException</ID>
     <ID>SwallowedException:PaymentSplitDialog.kt$e: ArithmeticException</ID>
+<<<<<<< HEAD
     <ID>SwallowedException:PosRepository.kt$PosRepository$e: IllegalStateException</ID>
+=======
+>>>>>>> branch 'main' of https://github.com/moamenorg10-beep/Mo-menPOS-1.git
     <ID>SwallowedException:PosRepositoryOperations.kt$e: IllegalStateException</ID>
     <ID>SwallowedException:StockLedgerTest.kt$StockLedgerTest$e: Exception</ID>
     <ID>SwallowedException:StockOperations.kt$StockOperations$e: android.database.sqlite.SQLiteConstraintException</ID>
@@ -2209,12 +2385,17 @@
     <ID>TooGenericExceptionCaught:PrinterTransport.kt$PrinterTransport$e1: Exception</ID>
     <ID>TooGenericExceptionCaught:PrinterTransport.kt$PrinterTransport$e2: Exception</ID>
     <ID>TooGenericExceptionCaught:PrinterTransport.kt$PrinterTransport$e3: Exception</ID>
+<<<<<<< HEAD
     <ID>TooGenericExceptionCaught:SyncManager.kt$SyncManager$e: Exception</ID>
+=======
+>>>>>>> branch 'main' of https://github.com/moamenorg10-beep/Mo-menPOS-1.git
     <ID>TooGenericExceptionCaught:SyncManagerCycle.kt$e: Exception</ID>
     <ID>TooManyFunctions:AppDatabase.kt$AppDatabase$Companion</ID>
     <ID>TooManyFunctions:AuditDao.kt$AuditDao : NumberingDao</ID>
     <ID>TooManyFunctions:BackupCsv.kt$BackupCsv</ID>
     <ID>TooManyFunctions:BackupHelper.kt$BackupHelper</ID>
+    <ID>TooManyFunctions:BackupSectionsCatalog.kt$com.moamen.pos.util.BackupSectionsCatalog.kt</ID>
+    <ID>TooManyFunctions:BackupSectionsParties.kt$com.moamen.pos.util.BackupSectionsParties.kt</ID>
     <ID>TooManyFunctions:CartOperations.kt$CartOperations</ID>
     <ID>TooManyFunctions:CashExpenseReports.kt$CashExpenseReports</ID>
     <ID>TooManyFunctions:CatalogDao.kt$CatalogDao : RecipeDaoStockDaoBarcodeDao</ID>
@@ -2236,11 +2417,17 @@
     <ID>TooManyFunctions:PartiesOperations.kt$PartiesOperations</ID>
     <ID>TooManyFunctions:PartiesViewModel.kt$PartiesViewModel : AndroidViewModel</ID>
     <ID>TooManyFunctions:PosCatalogRepository.kt$PosCatalogRepository</ID>
+<<<<<<< HEAD
     <ID>TooManyFunctions:PosRepository.kt$PosRepository</ID>
+=======
+>>>>>>> branch 'main' of https://github.com/moamenorg10-beep/Mo-menPOS-1.git
     <ID>TooManyFunctions:PosRepository.kt$PosRepository : PosCatalogRepository</ID>
     <ID>TooManyFunctions:PosViewModel.kt$PosViewModel : AndroidViewModel</ID>
+<<<<<<< HEAD
     <ID>TooManyFunctions:PrinterConfig.kt$PrinterConfigManager</ID>
     <ID>TooManyFunctions:ProductVariantDao.kt$ProductVariantDao : CatalogDao</ID>
+=======
+>>>>>>> branch 'main' of https://github.com/moamenorg10-beep/Mo-menPOS-1.git
     <ID>TooManyFunctions:ProductVariantQueriesDao.kt$ProductVariantQueriesDao : CatalogDao</ID>
     <ID>TooManyFunctions:ProductsViewModel.kt$ProductsViewModel : AndroidViewModel</ID>
     <ID>TooManyFunctions:PurchaseDao.kt$PurchaseDao : StockDaoSupplierDaoNumberingDao</ID>
@@ -2255,11 +2442,17 @@
     <ID>TooManyFunctions:SettingsPrintingOperations.kt$SettingsPrintingOperations</ID>
     <ID>TooManyFunctions:ShiftDao.kt$ShiftDao : ExpenseCashDaoNumberingDao</ID>
     <ID>TooManyFunctions:ShiftsViewModel.kt$ShiftsViewModel : AndroidViewModel</ID>
+<<<<<<< HEAD
     <ID>TooManyFunctions:StockDao.kt$StockDao : ExpenseCashDao</ID>
+=======
+>>>>>>> branch 'main' of https://github.com/moamenorg10-beep/Mo-menPOS-1.git
     <ID>TooManyFunctions:StockDao.kt$StockDao : StockQueriesDao</ID>
     <ID>TooManyFunctions:StockOperations.kt$StockOperations</ID>
     <ID>TooManyFunctions:StockQueriesDao.kt$StockQueriesDao : ExpenseCashDao</ID>
+<<<<<<< HEAD
     <ID>TooManyFunctions:StoreSalesReports.kt$SalesStoreReports</ID>
+=======
+>>>>>>> branch 'main' of https://github.com/moamenorg10-beep/Mo-menPOS-1.git
     <ID>TooManyFunctions:SupplierDao.kt$SupplierDao : ExpenseCashDao</ID>
     <ID>TooManyFunctions:SupplierReports.kt$SupplierReports</ID>
     <ID>TooManyFunctions:SuppliersViewModel.kt$SuppliersViewModel : AndroidViewModel</ID>
@@ -2267,7 +2460,7 @@
     <ID>TooManyFunctions:SyncDao.kt$SyncDao</ID>
     <ID>TooManyFunctions:SyncJoinService.kt$SyncJoinService</ID>
     <ID>TooManyFunctions:SyncManager.kt$SyncManager</ID>
-    <ID>TooManyFunctions:SyncMergeEngine.kt$SyncMergeEngine</ID>
+    <ID>TooManyFunctions:SyncMergeStorage.kt$com.moamen.pos.sync.SyncMergeStorage.kt</ID>
     <ID>TooManyFunctions:SyncOperations.kt$SyncOperations : SyncDestructiveGuard</ID>
     <ID>TooManyFunctions:SyncSwitchPolicy.kt$SyncSwitchPolicy</ID>
     <ID>TooManyFunctions:SyncTransport.kt$DriveSyncTransport : SyncTransport</ID>
@@ -2289,7 +2482,10 @@
     <ID>UnusedParameter:OrderItemsReturnSelector.kt$order: Order</ID>
     <ID>UnusedParameter:OrdersListComponents.kt$isAdmin: Boolean = false</ID>
     <ID>UnusedParameter:OrdersListComponents.kt$onCancelOrder: () -&gt; Unit = {}</ID>
+<<<<<<< HEAD
     <ID>UnusedParameter:PosViewModel.kt$PosViewModel$businessType: String = "GENERAL"</ID>
+=======
+>>>>>>> branch 'main' of https://github.com/moamenorg10-beep/Mo-menPOS-1.git
     <ID>UnusedParameter:PrinterConnectionTab.kt$viewModel: PosViewModel</ID>
     <ID>UnusedParameter:PrinterKitchenTab.kt$viewModel: PosViewModel</ID>
     <ID>UnusedParameter:PrinterLivePreviewTab.kt$viewModel: PosViewModel</ID>
@@ -2314,12 +2510,18 @@
     <ID>UnusedPrivateMember:ResponsiveDialog.kt$@Preview(name = "نافذة هاتف RTL - فاتح", widthDp = 360, heightDp = 640, showBackground = true) @Composable private fun ResponsiveDialogLightPreview()</ID>
     <ID>UnusedPrivateMember:SearchableDropdown.kt$@Preview(name = "قائمة قابلة للبحث - داكن RTL", showBackground = true) @Composable private fun SearchableStringDropdownDarkPreview()</ID>
     <ID>UnusedPrivateMember:SearchableDropdown.kt$@Preview(name = "قائمة قابلة للبحث - فاتح RTL", showBackground = true) @Composable private fun SearchableStringDropdownLightPreview()</ID>
+<<<<<<< HEAD
     <ID>UnusedPrivateProperty:AddEditProductDialog.kt$var categoryExpanded by remember { mutableStateOf(false) }</ID>
+=======
+>>>>>>> branch 'main' of https://github.com/moamenorg10-beep/Mo-menPOS-1.git
     <ID>UnusedPrivateProperty:AddEditProductDialog.kt$var categoryExpanded by rememberSaveable { mutableStateOf(false) }</ID>
     <ID>UnusedPrivateProperty:CloseShiftDialog.kt$val isSurplus = diff &gt; 0.01</ID>
     <ID>UnusedPrivateProperty:DashboardScreen.kt$val createBackupLauncher = rememberLauncherForActivityResult( contract = ActivityResultContracts.CreateDocument("application/json"), ) { uri: Uri? -&gt; val backupJson = uiState.pendingBackupJson if (uri != null &amp;&amp; backupJson != null) { val success = BackupHelper.writeTextToUri(context, uri, backupJson) if (success) { Toast.makeText(context, "تم حفظ النسخة الاحتياطية بنجاح على الهاتف / جوجل درايف!", Toast.LENGTH_LONG).show() } } uiState.pendingBackupJson = null }</ID>
     <ID>UnusedPrivateProperty:DashboardScreen.kt$val restoreBackupLauncher = rememberLauncherForActivityResult( contract = ActivityResultContracts.OpenDocument(), ) { uri: Uri? -&gt; if (uri != null) { val content = BackupHelper.readTextFromUri(context, uri) if (!content.isNullOrBlank()) { syncBackupViewModel.restoreFullBackup(content) { success, msg -&gt; Toast.makeText(context, msg, Toast.LENGTH_LONG).show() } } } }</ID>
+<<<<<<< HEAD
     <ID>UnusedPrivateProperty:DashboardScreen.kt$val restoreBackupLauncher = rememberLauncherForActivityResult( contract = ActivityResultContracts.OpenDocument(), ) { uri: Uri? -&gt; if (uri != null) { val content = BackupHelper.readTextFromUri(context, uri) if (!content.isNullOrBlank()) { viewModel.restoreFullBackup(content) { success, msg -&gt; Toast.makeText(context, msg, Toast.LENGTH_LONG).show() } } } }</ID>
+=======
+>>>>>>> branch 'main' of https://github.com/moamenorg10-beep/Mo-menPOS-1.git
     <ID>UnusedPrivateProperty:EscPosHelper.kt$EscPosHelper$private val CMD_ALIGN_CENTER = byteArrayOf(ESC, 0x61, 0x01)</ID>
     <ID>UnusedPrivateProperty:EscPosHelper.kt$EscPosHelper$private val CMD_ALIGN_LEFT = byteArrayOf(ESC, 0x61, 0x00)</ID>
     <ID>UnusedPrivateProperty:EscPosHelper.kt$EscPosHelper$private val CMD_ALIGN_RIGHT = byteArrayOf(ESC, 0x61, 0x02)</ID>
@@ -2330,12 +2532,19 @@
     <ID>UnusedPrivateProperty:EscPosHelper.kt$EscPosHelper$private val CMD_INIT = byteArrayOf(ESC, 0x40)</ID>
     <ID>UnusedPrivateProperty:EscPosHelper.kt$EscPosHelper$private val LF: Byte = 0x0A</ID>
     <ID>UnusedPrivateProperty:FinancialMathComprehensiveTest.kt$FinancialMathComprehensiveTest.Companion$private const val CATEGORY_MEALS_AND_BURGERS = "الوجبات والبرجر"</ID>
+<<<<<<< HEAD
     <ID>UnusedPrivateProperty:LoginScreen.kt$var dropdownExpanded by remember { mutableStateOf(false) }</ID>
+=======
+>>>>>>> branch 'main' of https://github.com/moamenorg10-beep/Mo-menPOS-1.git
     <ID>UnusedPrivateProperty:LoginScreen.kt$var dropdownExpanded by rememberSaveable { mutableStateOf(false) }</ID>
     <ID>UnusedPrivateProperty:PastShiftItemCard.kt$val isSurplus = diff &gt; 0.01</ID>
+<<<<<<< HEAD
     <ID>UnusedPrivateProperty:PosViewModel.kt$PosViewModel$private val reports = ReportOperations { _appSettings.value }</ID>
     <ID>UnusedPrivateProperty:PrinterConfig.kt$PrinterConfigManager$private val CMD_ALIGN_LEFT = byteArrayOf(ESC, 0x61, 0x00)</ID>
     <ID>UnusedPrivateProperty:PrinterConfig.kt$PrinterConfigManager$private val CMD_SELECT_CODEPAGE_CP864 = byteArrayOf(ESC, 0x74, 22) // CP864 (Arabic)</ID>
+=======
+    <ID>UnusedPrivateProperty:PosViewModel.kt$PosViewModel$// نصوص التقارير في ReportOperations؛ هنا واجهة عامة ثابتة تفوّض إليه. private val reports = ReportOperations { _appSettings.value }</ID>
+>>>>>>> branch 'main' of https://github.com/moamenorg10-beep/Mo-menPOS-1.git
     <ID>UnusedPrivateProperty:ProductionReadyPosTest.kt$ProductionReadyPosTest$val adminUser = User( id = 1, username = "admin", displayName = "Admin", passwordHash = PasswordHasher.hash("Password123"), role = "ADMIN", canAccessSettings = true, isActive = true, )</ID>
     <ID>UnusedPrivateProperty:ProductionReadyPosTest.kt$ProductionReadyPosTest$val cashierUser = User( id = 2, username = "cashier", displayName = "Cashier", passwordHash = PasswordHasher.hash("Password123"), role = "CASHIER", canAccessSettings = false, isActive = true, )</ID>
     <ID>UnusedPrivateProperty:ProductionReadyPosTest.kt$ProductionReadyPosTest$val customerPoints = 200 // 1 point = 0.5 currency unit (example)</ID>
@@ -2344,12 +2553,14 @@
     <ID>UnusedPrivateProperty:ProductionReadyPosTest.kt$ProductionReadyPosTest$val refundAmount = 200.0</ID>
     <ID>UnusedPrivateProperty:ReceiptBitmapRenderer.kt$ReceiptBitmapRenderer$copy</ID>
     <ID>UnusedPrivateProperty:RecipeEngineScreen.kt$val context = LocalContext.current</ID>
+<<<<<<< HEAD
     <ID>UnusedPrivateProperty:RecipeEngineScreen.kt$var expanded by remember { mutableStateOf(false) }</ID>
+=======
+>>>>>>> branch 'main' of https://github.com/moamenorg10-beep/Mo-menPOS-1.git
     <ID>UnusedPrivateProperty:RecipeEngineScreen.kt$var expanded by rememberSaveable { mutableStateOf(false) }</ID>
     <ID>UnusedPrivateProperty:ReportsDateRange.kt$val now = Calendar.getInstance()</ID>
     <ID>UnusedPrivateProperty:ReturnsScreen.kt$val context = LocalContext.current</ID>
     <ID>UnusedPrivateProperty:ScannerViewfinderOverlay.kt$val animatedBoxWidth by animateDpAsState( targetValue = targetWidthDp, animationSpec = tween(durationMillis = 300), label = "box_width", )</ID>
-    <ID>UnusedPrivateProperty:SyncMergeEngine.kt$SyncMergeEngine$private val db: AppDatabase</ID>
     <ID>UseCheckOrError:QueriesPhase8PdfTest.kt$QueriesPhase8PdfTest.ShadowPdfDocument$throw IllegalStateException("document is closed!")</ID>
     <ID>UseCheckOrError:StockLedgerTest.kt$StockLedgerTest$throw IllegalStateException("Order not found with id $orderId")</ID>
     <ID>UseCheckOrError:StockLedgerTest.kt$StockLedgerTest$throw IllegalStateException("Product not found for id $prodId")</ID>
@@ -2386,8 +2597,12 @@
     <ID>VariableNaming:PrinterEscPosCommands.kt$PrinterEscPosCommands$internal val GS: Byte = 0x1D</ID>
     <ID>VariableNaming:PrinterEscPosCommands.kt$PrinterEscPosCommands$internal val LF: Byte = 0x0A</ID>
     <ID>VariableNaming:PrinterEscPosCommands.kt$PrinterEscPosCommands$internal val SPACE = " "</ID>
+<<<<<<< HEAD
     <ID>VariableNaming:SyncMergeEngine.kt$Error.SyncMergeEngine$internal val TABLE_DEPENDENCY_ORDER: List&lt;String&gt; = listOf( // المستوى 0: جداول مرجعية بلا مفاتيح أجنبية لغيرها "categories", "suppliers", "stock_items", "users", "shifts", "product_attributes", // المستوى 1: تتبع المستوى 0 "product_attribute_values", "products", "stock_batches", // المستوى 2: تتبع المنتجات والسمات "product_variants", "product_addons", "recipes", "unit_conversions", "customers", // المستوى 3: تتبع المتغيرات والعملاء "variant_attribute_values", "variant_recipes", "customer_phones", "customer_addresses", // المستوى 4: مستندات رئيسية "purchase_invoices", "orders", // المستوى 5: بنود المستندات وحركات الإرجاع "purchase_items", "order_items", "return_transactions", "purchase_return_transactions", "expenses", "customer_payments", // المستوى 6: بنود الإرجاع ومكونات الطلب "order_item_ingredients", "return_items", "purchase_return_items", // المستوى 7: حركات المخزون والصندوق (تتبع كل ما سبق) "stock_movements", "cash_transactions", )</ID>
     <ID>VariableNaming:SyncMergeEngine.kt$SyncMergeEngine$/** * ترتيب التبعية للأمان عند تطبيق الصفوف (الآباء قبل الأبناء). */ private val TABLE_DEPENDENCY_ORDER: List&lt;String&gt; = listOf( // المستوى 0: جداول مرجعية بلا مفاتيح أجنبية لغيرها "categories", "suppliers", "stock_items", "users", "shifts", "product_attributes", // المستوى 1: تتبع المستوى 0 "product_attribute_values", "products", "stock_batches", // المستوى 2: تتبع المنتجات والسمات "product_variants", "product_addons", "recipes", "unit_conversions", "customers", // المستوى 3: تتبع المتغيرات والعملاء "variant_attribute_values", "variant_recipes", "customer_phones", "customer_addresses", // المستوى 4: مستندات رئيسية "purchase_invoices", "orders", // المستوى 5: بنود المستندات وحركات الإرجاع "purchase_items", "order_items", "return_transactions", "purchase_return_transactions", "expenses", "customer_payments", // المستوى 6: بنود الإرجاع ومكونات الطلب "order_item_ingredients", "return_items", "purchase_return_items", // المستوى 7: حركات المخزون والصندوق (تتبع كل ما سبق) "stock_movements", "cash_transactions", )</ID>
+=======
+    <ID>VariableNaming:SyncMergeEngine.kt$SyncMergeEngine$/** * ترتيب التبعية للأمان عند تطبيق الصفوف (الآباء قبل الأبناء). */ internal val TABLE_DEPENDENCY_ORDER: List&lt;String&gt; = listOf( // المستوى 0: جداول مرجعية بلا مفاتيح أجنبية لغيرها "categories", "suppliers", "stock_items", "users", "shifts", "product_attributes", // المستوى 1: تتبع المستوى 0 "product_attribute_values", "products", "stock_batches", // المستوى 2: تتبع المنتجات والسمات "product_variants", "product_addons", "recipes", "unit_conversions", "customers", // المستوى 3: تتبع المتغيرات والعملاء "variant_attribute_values", "variant_recipes", "customer_phones", "customer_addresses", // المستوى 4: مستندات رئيسية "purchase_invoices", "orders", // المستوى 5: بنود المستندات وحركات الإرجاع "purchase_items", "order_items", "return_transactions", "purchase_return_transactions", "expenses", "customer_payments", // المستوى 6: بنود الإرجاع ومكونات الطلب "order_item_ingredients", "return_items", "purchase_return_items", // المستوى 7: حركات المخزون والصندوق (تتبع كل ما سبق) "stock_movements", "cash_transactions", )</ID>
+>>>>>>> branch 'main' of https://github.com/moamenorg10-beep/Mo-menPOS-1.git
     <ID>WildcardImport:BackupRoundTripTest.kt$import com.moamen.pos.data.model.*</ID>
     <ID>WildcardImport:BackupRoundTripTest.kt$import org.junit.Assert.*</ID>
     <ID>WildcardImport:CartCustomerCard.kt$import androidx.compose.material.icons.filled.*</ID>
