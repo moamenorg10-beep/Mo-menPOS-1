@@ -26,7 +26,7 @@ cameraCamera2 = "1.5.0"
 cameraLifecycle = "1.5.0"
 cameraView = "1.5.0"
 cameraCore = "1.5.0"
-robolectric = "4.17"
+robolectric = "4.18"
 mlkitBarcodeScanning = "17.3.0"
 workRuntimeKtx = "2.12.0"
 playServicesAuth = "22.0.0"
@@ -38,7 +38,7 @@ kover = "0.9.11"
 desugarJdkLibs = "2.1.5"
 androidxBenchmark = "1.5.0"
 androidxBaselineProfile = "1.5.0"
-koin = "4.2.0"
+koin = "4.2.2"
 
 
 [libraries]

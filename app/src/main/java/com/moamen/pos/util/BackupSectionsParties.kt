@@ -1,3 +1,5 @@
+@file:Suppress("TooManyFunctions")
+
 package com.moamen.pos.util
 
 import com.moamen.pos.data.model.AuditLog

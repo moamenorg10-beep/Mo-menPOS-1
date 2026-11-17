@@ -1,3 +1,5 @@
+@file:Suppress("TooManyFunctions")
+
 package com.moamen.pos.sync
 
 import android.content.ContentValues
