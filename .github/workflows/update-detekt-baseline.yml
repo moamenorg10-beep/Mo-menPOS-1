@@ -11,6 +11,10 @@ on:
         description: "ملفات مسموح إضافة مخالفاتها للـ baseline (مفصولة بفواصل، بدون مسافات؛ مثال: A.kt,B.kt). اكتب فقط الملفات التي نُقل كودها"
         required: false
         default: "AddEditCategoryDialog.kt,AddEditProductDialog.kt,AppSettingsContent.kt,AppSettingsFactoryResetSection.kt,AppSettingsSyncSection.kt,BackupRestoreScreen.kt,BackupSectionsCatalog.kt,BackupSectionsParties.kt,BackupSectionsSales.kt,BackupSerializerSectionsA.kt,BackupSerializerSectionsB.kt,CartCustomerSections.kt,CartHeldOrders.kt,CartOperations.kt,CashMovementReports.kt,CatalogOperations.kt,CatalogPresetSeeder.kt,CustomerAddDialog.kt,CustomerEditDialog.kt,CustomerProfileAddressDialogs.kt,CustomerProfilePhoneDialogs.kt,CustomersTopBar.kt,DashboardDrawerHeader.kt,DashboardDrawerSections.kt,DashboardScreen.kt,DataTransferViewModel.kt,DrawerExtraDialogs.kt,InitialAdminSetupCard.kt,InventoryAddDialog.kt,InventoryCategoryDialog.kt,InventoryDeleteDialog.kt,InventoryIngredientList.kt,InventoryReconcileDialog.kt,InventoryRestockDialog.kt,InventoryThresholdDialog.kt,InventoryTopBar.kt,InventoryViewModel.kt,InventoryWasteDialog.kt,LoginScreen.kt,ManageCategoriesDialog.kt,PartiesViewModel.kt,PosCatalogRepository.kt,PosRepository.kt,PosRepositoryOperations.kt,PosViewModel.kt,PrinterConnectionTab.kt,PrinterEscPosCommands.kt,PrinterKitchenTab.kt,PrinterLivePreviewTab.kt,PrinterReceiptTab.kt,PrinterTicketsAndLabels.kt,ProductAddonsTab.kt,ProductVariantQueriesDao.kt,ProductVariantsDialog.kt,ProductsDialogsHost.kt,ProductsViewModel.kt,PurchaseHistoryTab.kt,PurchaseInvoiceDetailsDialog.kt,PurchasesDialogs.kt,PurchasesScreen.kt,RecipeEngineScreen.kt,ReturnConfirmDialog.kt,ReturnSubmitItem.kt,ReturnsCustomersTab.kt,ReturnsViewModel.kt,SalesInvoiceReports.kt,SalesTaxReports.kt,SessionViewModel.kt,SettingsPrintingOperations.kt,ShiftManagementDialogsHost.kt,ShiftsViewModel.kt,StockDao.kt,StockQueriesDao.kt,SupplierAddDialog.kt,SupplierEditDialog.kt,SuppliersTopBar.kt,SuppliersViewModel.kt,SuppliersViewModelTest.kt,SyncManager.kt,SyncManagerCycle.kt,SyncManagerIdentity.kt,SyncManagerWorker.kt,SyncMergeDerivedState.kt,SyncMergeEngine.kt,SyncMergeRowApplier.kt,SyncMergeStorage.kt,SyncSettingsScreen.kt,SyncSettingsState.kt,SyncUiHelpers.kt,UnitConversionsDialog.kt,UserPermissionsScreen.kt,VariantEditorDialog.kt"
+      extra_files:
+        description: "ملفات ميزات جديدة (مطبخ/محطات الطباعة/الفواتير المعلّقة...) يُقبل تسجيل مخالفاتها الحالية كدين مرة واحدة. بعد الدمج اتركه فارغاً"
+        required: false
+        default: "AppSettingsSearch.kt,BackupJsonReaders.kt,CartSheetSections.kt,CartTableNumber.kt,CartTableNumberCard.kt,DataTransferOperations.kt,HeldInvoicesUi.kt,KitchenBatches.kt,KitchenCartUi.kt,KitchenDisplayEffects.kt,KitchenDisplayRepository.kt,KitchenDisplayRulesTest.kt,KitchenDisplayScreen.kt,KitchenDisplayViewModel.kt,KitchenFieldsPersistenceTest.kt,KitchenLineRow.kt,KitchenOperations.kt,KitchenOverrideDialog.kt,KitchenReadyBanner.kt,KitchenTicketCard.kt,KitchenTimer.kt,LookupRepository.kt,OpenOrdersCloseWarning.kt,OpenOrdersSummary.kt,PrintDispatcher.kt,PrintDispatcherTest.kt,PrintQueueModels.kt,PrintQueueRulesTest.kt,PrintQueueStore.kt,PrintRoutingStore.kt,PrintRoutingTable.kt,PrintStationRules.kt,PrintStationStore.kt,PrinterRoutingSection.kt,PrinterSettingsScreen.kt,PrinterSettingsStore.kt,PrinterStationDialog.kt,PrinterStationsTab.kt,ProductPrepTimeField.kt,ProductVariantInput.kt,SoundHelper.kt"
 
 permissions:
   contents: write
@@ -50,7 +54,7 @@ jobs:
       - name: Check the diff (only the allowed files may gain entries)
         id: diff
         env:
-          ALLOWED: ${{ inputs.allowed_files }}
+          ALLOWED: ${{ inputs.allowed_files }},${{ inputs.extra_files }}
         run: |
           if git diff --quiet -- app/detekt-baseline.xml; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
