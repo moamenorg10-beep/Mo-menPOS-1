@@ -6,6 +6,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalView
 import com.moamen.pos.domain.kitchen.KitchenQueue
@@ -31,12 +32,13 @@ fun KitchenNewOrderAlert(
     tickets: List<KitchenTicket>?,
     soundEnabled: () -> Boolean,
 ) {
+    val currentSoundEnabled by rememberUpdatedState(soundEnabled)
     var seen by remember { mutableStateOf<Set<String>?>(null) }
     LaunchedEffect(tickets) {
         if (tickets != null) {
             val ids = KitchenQueue.openLineIds(tickets)
             val previous = seen
-            if (previous != null && (ids - previous).isNotEmpty() && soundEnabled()) SoundHelper.playKitchenNewOrderBeep()
+            if (previous != null && (ids - previous).isNotEmpty() && currentSoundEnabled()) SoundHelper.playKitchenNewOrderBeep()
             seen = ids
         }
     }
