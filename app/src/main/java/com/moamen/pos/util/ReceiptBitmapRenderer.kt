@@ -394,6 +394,7 @@ object ReceiptBitmapRenderer {
             val info =
                 buildList {
                     add("التاريخ والوقت" to "$dateStr  -  $timeStr")
+                    settings.tableNumberFor(order)?.let { add(settings.tableLabel to it) }
                     add("العميل / الطاولة" to order.customerName.ifBlank { "عميل نقدي" })
                     if (settings.receiptShowCustomerInfo && order.customerPhone.isNotBlank()) {
                         add("رقم الهاتف" to order.customerPhone)
@@ -406,7 +407,6 @@ object ReceiptBitmapRenderer {
                     }
                     if (cashierName.isNotBlank()) add("المستخدم" to cashierName)
                 }
-
             val labelW = inner * 0.30f
             val valueW = inner - labelW - 3 * pad
             val rowLayouts =

@@ -7,6 +7,8 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
+import com.moamen.pos.R
 import com.moamen.pos.ui.icons.AccessTime
 import com.moamen.pos.ui.icons.AccountBalanceWallet
 import com.moamen.pos.ui.icons.Assessment
@@ -15,6 +17,7 @@ import com.moamen.pos.ui.icons.Inventory
 import com.moamen.pos.ui.icons.LocalAtm
 import com.moamen.pos.ui.icons.MenuBook
 import com.moamen.pos.ui.icons.NotificationsActive
+import com.moamen.pos.ui.icons.Print
 import com.moamen.pos.ui.icons.ReceiptLong
 import com.moamen.pos.ui.icons.Warning
 import com.moamen.pos.ui.theme.Amber500
@@ -231,6 +234,17 @@ fun LazyListScope.AppSettingsInvoicesSection(
                     checked = settings.autoShowReceiptDialog,
                     onCheckedChange = { applyAndSave(settings.copy(autoShowReceiptDialog = it)) },
                     testTag = "toggle_auto_receipt_dialog",
+                )
+                HorizontalDivider(color = Slate100)
+
+                FeatureToggleItem(
+                    title = stringResource(R.string.settings_multi_print_stations_title),
+                    description = stringResource(R.string.settings_multi_print_stations_desc),
+                    icon = Icons.Default.Print,
+                    iconColor = Indigo500,
+                    checked = settings.enableMultiPrintStations,
+                    onCheckedChange = { applyAndSave(settings.copy(enableMultiPrintStations = it)) },
+                    testTag = "toggle_multi_print_stations",
                 )
             }
         }

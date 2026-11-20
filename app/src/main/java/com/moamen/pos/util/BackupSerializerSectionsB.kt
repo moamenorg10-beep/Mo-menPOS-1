@@ -55,6 +55,8 @@ internal fun appendCatalogPeopleBackupSections(
         obj.put("customerPhone", item.customerPhone)
         obj.put("customerAddress", item.customerAddress)
         obj.put("createdAt", item.createdAt)
+        obj.put("tableNumber", item.tableNumber ?: JSONObject.NULL)
+        obj.put("prepSecondsOverride", item.prepSecondsOverride ?: JSONObject.NULL)
         heldInvoicesArr.put(obj)
     }
     root.put("heldInvoices", heldInvoicesArr)
@@ -72,6 +74,11 @@ internal fun appendCatalogPeopleBackupSections(
         obj.put("addonIds", item.addonIds)
         obj.put("variantId", item.variantId ?: JSONObject.NULL)
         obj.put("variantName", item.variantName)
+        obj.put("kitchenBatch", item.kitchenBatch)
+        obj.put("kitchenStatus", item.kitchenStatus)
+        obj.put("kitchenSentAt", item.kitchenSentAt ?: JSONObject.NULL)
+        obj.put("kitchenReadyAt", item.kitchenReadyAt ?: JSONObject.NULL)
+        obj.put("kitchenCancelledAt", item.kitchenCancelledAt ?: JSONObject.NULL)
         heldInvoiceItemsArr.put(obj)
     }
     root.put("heldInvoiceItems", heldInvoiceItemsArr)

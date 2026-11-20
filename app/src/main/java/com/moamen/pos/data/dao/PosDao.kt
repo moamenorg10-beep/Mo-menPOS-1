@@ -12,6 +12,7 @@ interface PosDao :
     CustomerDao,
     ExpenseCashDao,
     HeldInvoiceDao,
+    KitchenDisplayDao,
     NumberingDao,
     OrderDao,
     ProductVariantDao,

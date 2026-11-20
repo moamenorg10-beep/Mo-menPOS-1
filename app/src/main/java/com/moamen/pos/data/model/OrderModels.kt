@@ -100,6 +100,10 @@ data class Order(
     val uuid: String = newRowUuid(),
     /** حذف منطقي للمزامنة (المرحلة 5-د): null = غير محذوف. */
     val deletedAt: Long? = null,
+    /** رقم الطاولة (صالة). نص علشان يقبل أرقام وحروف (VIP1)؛ null = من غير طاولة. التنظيف عبر [TableNumbers.normalize]. */
+    val tableNumber: String? = null,
+    /** وقت تحضير الطلب بالثواني لو الشيف عدّله يدوياً (من غير ما يمس وقت المنتج). null = محسوب من أطول بند. */
+    val prepSecondsOverride: Int? = null,
 ) {
     companion object {
         private const val EMPTY_STRING = ""
@@ -157,6 +161,18 @@ data class OrderItem(
     @ColumnInfo(defaultValue = "") val variantName: String = "",
     val uuid: String = newRowUuid(),
     val deletedAt: Long? = null,
+    /** رقم دفعة الإرسال للمطبخ (1، 2...). صفر = البند ما اتبعتش للمطبخ لسه. */
+    @ColumnInfo(defaultValue = "0")
+    val kitchenBatch: Int = 0,
+    /** حالة البند في المطبخ (انظر [KitchenItemStatus]). */
+    @ColumnInfo(defaultValue = KitchenItemStatus.NEW)
+    val kitchenStatus: String = KitchenItemStatus.NEW,
+    /** وقت إرسال البند للمطبخ (بداية العدّاد). null = ما اتبعتش. */
+    val kitchenSentAt: Long? = null,
+    /** وقت ما البند بقى جاهز. null = لسه. */
+    val kitchenReadyAt: Long? = null,
+    /** وقت إلغاء البند بعد إرساله للمطبخ. البند ما بيتمسحش ويفضل ظاهر ملغي (المسؤول والسبب في سجل التدقيق). null = مش ملغي. */
+    val kitchenCancelledAt: Long? = null,
 ) {
     /** قائمة أسماء الإضافات بعد فك التجميع. */
     val addonNames: List<String>
@@ -206,7 +222,24 @@ data class CartItem(
     val itemNote: String = "",
     val selectedAddons: List<ProductAddon> = emptyList(),
     val variant: ProductVariant? = null,
+    /**
+     * حقول المطبخ (خطة الطاولات، المرحلة 5). السطر الواحد في السلة = صف واحد في الطلب المفتوح والمدفوع:
+     * [kitchenBatch] صفر = ما اتبعتش للمطبخ، وبعد الإرسال السطر بيتقفل (ما بيتعدّلش ولا بيتدمج مع إضافة جديدة)
+     * والإضافة بتبقى سطر جديد.
+     */
+    val kitchenBatch: Int = 0,
+    val kitchenStatus: String = KitchenItemStatus.NEW,
+    val kitchenSentAt: Long? = null,
+    val kitchenReadyAt: Long? = null,
+    /** السطر اتلغى بعد إرساله للمطبخ: بيفضل ظاهر ملغي في الطلب المفتوح وما بيدخلش في الإجمالي ولا في الفاتورة. */
+    val kitchenCancelledAt: Long? = null,
 ) {
+    /** اتبعت للمطبخ في دفعة؟ */
+    val isSent: Boolean get() = kitchenBatch > 0
+
+    /** اتلغى بعد الإرسال؟ (بيتحسب بصفر في الإجمالي) */
+    val isCancelled: Boolean get() = kitchenCancelledAt != null
+
     val addonsPrice: Long get() = selectedAddons.sumOf { it.price }
     val addonsCost: Long get() = selectedAddons.sumOf { it.costPrice }
     val unitEffectivePrice: Long get() = (variant?.price ?: product.price) + addonsPrice
@@ -228,6 +261,7 @@ data class CartItem(
         get() = selectedAddons.filter { it.linkedStockItemId == null }.sumOf { it.costPrice }
 
     val itemDiscountAmount: Long get() {
+        if (isCancelled) return 0L
         val gross = Money.multiplyPriceByQty(unitEffectivePrice, quantity)
         if (gross <= 0L) return 0L
         return when (itemDiscountType) {
@@ -236,7 +270,7 @@ data class CartItem(
             else -> 0L
         }
     }
-    val subtotalBeforeDiscount: Long get() = Money.multiplyPriceByQty(unitEffectivePrice, quantity)
+    val subtotalBeforeDiscount: Long get() = if (isCancelled) 0L else Money.multiplyPriceByQty(unitEffectivePrice, quantity)
     val subtotal: Long get() = (subtotalBeforeDiscount - itemDiscountAmount).coerceAtLeast(0L)
 
     fun toOrderItem(orderId: Long): OrderItem =
@@ -254,6 +288,11 @@ data class CartItem(
             addonsText = addonsStorageText,
             variantId = variant?.id,
             variantName = variant?.name.orEmpty(),
+            kitchenBatch = kitchenBatch,
+            kitchenStatus = kitchenStatus,
+            kitchenSentAt = kitchenSentAt,
+            kitchenReadyAt = kitchenReadyAt,
+            kitchenCancelledAt = kitchenCancelledAt,
         )
 
     /** أسماء الإضافات مجمعة للتخزين مع بند الفاتورة. */

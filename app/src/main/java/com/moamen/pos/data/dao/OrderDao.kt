@@ -304,6 +304,11 @@ interface OrderDao :
                     addonsText = ci.addonsStorageText,
                     variantId = ci.variant?.id,
                     variantName = ci.variant?.name.orEmpty(),
+                    kitchenBatch = ci.kitchenBatch,
+                    kitchenStatus = ci.kitchenStatus,
+                    kitchenSentAt = ci.kitchenSentAt,
+                    kitchenReadyAt = ci.kitchenReadyAt,
+                    kitchenCancelledAt = ci.kitchenCancelledAt,
                 )
             }
         val orderItemIds = insertOrderItems(orderItems)

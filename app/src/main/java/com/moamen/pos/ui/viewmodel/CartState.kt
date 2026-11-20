@@ -25,6 +25,12 @@ class CartState {
     val customerAddress = MutableStateFlow("")
     val selectedCustomer = MutableStateFlow<Customer?>(null)
 
+    /** رقم الطاولة على السلة (صالة بس). null = من غير طاولة. */
+    val tableNumber = MutableStateFlow<String?>(null)
+
+    /** تعديل الشيف لوقت تحضير الطلب بالثواني (شاشة التحضير). null = محسوب من أطول صنف. بيتنقل مع التعليق والدفع. */
+    val prepSecondsOverride = MutableStateFlow<Int?>(null)
+
     /** يختار العميل في السلة؛ وتغيير العميل يلغي استبدال النقاط وخصم الطلب. */
     fun selectCustomer(customer: Customer?) {
         if (selectedCustomer.value?.id != customer?.id && redeemedPoints.value > 0) {

@@ -8,12 +8,15 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.moamen.pos.data.model.Shift
 import com.moamen.pos.data.model.ShiftLiveStats
 import com.moamen.pos.data.model.User
+import com.moamen.pos.domain.shift.OpenOrdersSummary
 import com.moamen.pos.ui.theme.PosDanger
 import com.moamen.pos.ui.viewmodel.PosViewModel
 import com.moamen.pos.ui.viewmodel.SettingsViewModel
@@ -69,6 +72,21 @@ fun ShiftManagementDialogsHost(
 
     // --- نافذة تقفيل الوردية واعتماد Z-Report ---
     val shiftForClose = activeShift
+    val heldInvoices by viewModel.heldInvoicesWithDetails.collectAsStateWithLifecycle()
+    val openOrders = OpenOrdersSummary.of(heldInvoices.map { it.heldInvoice.tableNumber })
+    val closeActiveShift = { actualCash: Double, closingNotes: String ->
+        shiftForClose?.let { shift ->
+            shiftsViewModel.closeShift(shift, actualCash, closingNotes) { closed, zReportReceipt, error ->
+                if (closed != null) {
+                    uiState.showCloseShiftDialog = false
+                    uiState.viewingZReportText = zReportReceipt
+                    Toast.makeText(context, "تم إغلاق وتقفيل الوردية واعتماد تقرير Z بنجاح!", Toast.LENGTH_LONG).show()
+                } else if (error != null) {
+                    Toast.makeText(context, error, Toast.LENGTH_LONG).show()
+                }
+            }
+        }
+    }
     if (uiState.showCloseShiftDialog && shiftForClose != null && liveStats != null) {
         CloseShiftDialog(
             shift = shiftForClose,
@@ -76,16 +94,24 @@ fun ShiftManagementDialogsHost(
             currencySymbol = appSettings.currencySymbol,
             onDismiss = { uiState.showCloseShiftDialog = false },
             onConfirm = { actualCash, closingNotes ->
-                shiftsViewModel.closeShift(shiftForClose, actualCash, closingNotes) { closed, zReportReceipt, error ->
-                    if (closed != null) {
-                        uiState.showCloseShiftDialog = false
-                        uiState.viewingZReportText = zReportReceipt
-                        Toast.makeText(context, "تم إغلاق وتقفيل الوردية واعتماد تقرير Z بنجاح!", Toast.LENGTH_LONG).show()
-                    } else if (error != null) {
-                        Toast.makeText(context, error, Toast.LENGTH_LONG).show()
-                    }
+                // طلبات مفتوحة لسه ما اتدفعتش: تنبيه وتأكيد قبل القفل (مش منع)
+                if (appSettings.enableTableNumbers && openOrders.hasOpenOrders) {
+                    uiState.pendingClose = actualCash to closingNotes
+                } else {
+                    closeActiveShift(actualCash, closingNotes)
                 }
             },
+        )
+    }
+
+    uiState.pendingClose?.let { (actualCash, closingNotes) ->
+        OpenOrdersCloseWarning(
+            summary = openOrders,
+            onConfirm = {
+                uiState.pendingClose = null
+                closeActiveShift(actualCash, closingNotes)
+            },
+            onDismiss = { uiState.pendingClose = null },
         )
     }
 

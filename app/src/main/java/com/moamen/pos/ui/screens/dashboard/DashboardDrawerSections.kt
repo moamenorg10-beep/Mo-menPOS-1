@@ -13,9 +13,12 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.moamen.pos.R
 import com.moamen.pos.data.model.Product
 import com.moamen.pos.data.model.Shift
+import com.moamen.pos.ui.icons.AccessTime
 import com.moamen.pos.ui.icons.Build
 import com.moamen.pos.ui.icons.Close
 import com.moamen.pos.ui.icons.Edit
@@ -148,6 +151,18 @@ fun LazyListScope.DashboardDrawerOperationsSection(
                 onClick = {
                     scope.launch { drawerState.close() }
                     navigateWithPermission("recipe_bom")
+                },
+            )
+        }
+
+        if (appSettings.enableKitchenDisplay) {
+            MposDrawerRow(
+                title = stringResource(R.string.kitchen_display_title),
+                icon = Icons.Default.AccessTime,
+                testTag = "drawer_kitchen_display",
+                onClick = {
+                    scope.launch { drawerState.close() }
+                    navigateWithPermission("kitchen_display")
                 },
             )
         }

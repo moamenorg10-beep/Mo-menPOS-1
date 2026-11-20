@@ -1,6 +1,7 @@
 package com.moamen.pos.ui.viewmodel
 
 import android.content.Context
+import com.moamen.pos.R
 import com.moamen.pos.data.model.Order
 import com.moamen.pos.data.model.OrderItem
 import com.moamen.pos.data.model.OrderStatus
@@ -12,6 +13,9 @@ import com.moamen.pos.data.repository.LookupRepository
 import com.moamen.pos.data.repository.PosRepository
 import com.moamen.pos.util.AppDispatchers
 import com.moamen.pos.util.AppSettings
+import com.moamen.pos.util.PrintDispatcher
+import com.moamen.pos.util.PrintDocType
+import com.moamen.pos.util.PrintRouter
 import com.moamen.pos.util.PrinterConfigManager
 import com.moamen.pos.util.PrinterSettings
 import com.moamen.pos.util.ReceiptBitmapRenderer
@@ -60,7 +64,7 @@ internal class SettingsPrintingOperations(
 
     fun resetAppSettings() = store.resetAppSettings()
 
-    private val receiptContext = ReceiptContext(settingsState, repository, currentUser)
+    private val receiptContext = ReceiptContext(settingsState, repository, currentUser, context.getString(R.string.receipt_table_label))
 
     /** إعدادات الطابعة + حالة تفعيل الضريبة/الخصم الحالية من إعدادات التطبيق (لإخفاء ما هو معطّل في الفاتورة). */
     fun receiptSettings(): PrinterSettings = receiptContext.receiptSettings()
@@ -97,7 +101,8 @@ internal class SettingsPrintingOperations(
 
             val sampleCashier = currentUser()?.let { it.displayName.ifBlank { it.username } } ?: ""
             val bytes = PrinterConfigManager.generateReceiptBytes(sampleOrder, sampleItems, settings, cashierName = sampleCashier)
-            val res = PrinterConfigManager.printReceipt(context, settings, bytes)
+            // طباعة تجريبية لإعدادات الاتصال قبل الحفظ: مباشرة على الطابعة الحالية من غير توجيه ولا طابور
+            val res = PrintRouter.sendDirect(context, settings, bytes)
             if (res.isSuccess) {
                 val targetInfo =
                     if (settings.connectionType == "NETWORK") {
@@ -135,7 +140,7 @@ internal class SettingsPrintingOperations(
                     OrderItem(id = 2, orderId = 9999, productId = 2, productName = "برجر كلاسيك بالجبن", quantity = 1000L, unitPrice = 3200L, itemNote = "بدون بصل", addonsText = "جبن زيادة|صلصة"),
                 )
             val bytes = PrinterConfigManager.generateKitchenEscPosBytes(sampleOrder, sampleItems, settings)
-            val res = PrinterConfigManager.printReceipt(context, settings, bytes)
+            val res = PrintRouter.sendDirect(context, settings, bytes)
             withContext(Dispatchers.Main) {
                 if (res.isSuccess) {
                     onResult(true, "تم إرسال بون المطبخ التجريبي للطابعة")
@@ -150,7 +155,7 @@ internal class SettingsPrintingOperations(
     fun kitchenPreviewText(
         order: Order,
         items: List<OrderItem>,
-    ): String = PrinterConfigManager.generateKitchenTicketText(order, items, _printerSettings.value)
+    ): String = PrinterConfigManager.generateKitchenTicketText(order, items, receiptSettings())
 
     /** طباعة بون المطبخ لطلب محفوظ (يدوياً من سجل الفواتير أو من نافذة الفاتورة). */
     fun printKitchenTicket(
@@ -160,14 +165,23 @@ internal class SettingsPrintingOperations(
         scope.launch(AppDispatchers.io) {
             try {
                 val items = lookups.getOrderItemsForOrderSync(order.id)
-                val settings = _printerSettings.value
-                val bytes = PrinterConfigManager.generateKitchenEscPosBytes(order, items, settings)
-                val res = PrinterConfigManager.printReceipt(context, settings, bytes)
+                val settings = receiptSettings()
+                val categories = lookups.getProductCategoryIds(items.map { it.productId })
+                val outcome =
+                    PrintDispatcher.printKitchen(context, settings, items, categoryOf = { categories[it.productId] }) { s, part, title ->
+                        PrinterConfigManager.generateKitchenEscPosBytes(order, part, s, title)
+                    }
+                val res = outcome.result
+                val notice = outcome.notice(context)
                 withContext(Dispatchers.Main) {
                     if (res.isSuccess) {
-                        onResult(true, "تم إرسال بون المطبخ للطلب #${order.orderNumber}")
+                        onResult(true, "تم إرسال بون المطبخ للطلب #${order.orderNumber}" + (notice?.let { "\n$it" } ?: ""))
                     } else {
-                        onResult(false, "فشل طباعة بون المطبخ: ${res.exceptionOrNull()?.localizedMessage ?: "فشل الاتصال بالطابعة"}")
+                        onResult(
+                            false,
+                            "فشل طباعة بون المطبخ: ${res.exceptionOrNull()?.localizedMessage ?: "فشل الاتصال بالطابعة"}" +
+                                (notice?.let { "\n$it" } ?: ""),
+                        )
                     }
                 }
             } catch (e: kotlinx.coroutines.CancellationException) {
@@ -219,17 +233,22 @@ internal class SettingsPrintingOperations(
         scope.launch(AppDispatchers.io) {
             val settings = PrinterConfigManager.getSettings(context).also { _printerSettings.value = it }
             val appSet = _appSettings.value
-            val bytes = PrinterConfigManager.generateReceiptBytes(order, items, settings, appSet.currencySymbol, cashierNameFor(order))
-            val printRes = PrinterConfigManager.printReceipt(context, settings, bytes)
+            val cashier = cashierNameFor(order)
+            val outcome =
+                PrintDispatcher.print(context, PrintDocType.CUSTOMER_RECEIPT, settings) { s ->
+                    PrinterConfigManager.generateReceiptBytes(order, items, s, appSet.currencySymbol, cashier)
+                }
+            val printRes = outcome.result
+            val notice = outcome.notice(context)
             val invoiceNumber = "#${order.orderNumber}"
             withContext(Dispatchers.Main) {
                 if (printRes.isSuccess) {
-                    _printErrorNotification.value = null
-                    onResult(true, "تمت إعادة إرسال أمر طباعة الفاتورة $invoiceNumber بنجاح!")
+                    _printErrorNotification.value = notice
+                    onResult(true, "تمت إعادة إرسال أمر طباعة الفاتورة $invoiceNumber بنجاح!" + (notice?.let { "\n$it" } ?: ""))
                 } else {
                     val err = printRes.exceptionOrNull()?.localizedMessage ?: "فشل الاتصال بالطابعة"
-                    _printErrorNotification.value = "تنبيه: فشلت طباعة الفاتورة $invoiceNumber ($err)"
-                    onResult(false, "فشل الطباعة: $err")
+                    _printErrorNotification.value = "تنبيه: فشلت طباعة الفاتورة $invoiceNumber ($err)" + (notice?.let { "\n$it" } ?: "")
+                    onResult(false, "فشل الطباعة: $err" + (notice?.let { "\n$it" } ?: ""))
                 }
             }
         }
@@ -248,14 +267,19 @@ internal class SettingsPrintingOperations(
                 val items = lookups.getOrderItemsForOrderSync(order.id)
                 val settings = PrinterConfigManager.getSettings(context).also { _printerSettings.value = it }
                 val appSet = _appSettings.value
-                val bytes = PrinterConfigManager.generateReceiptBytes(order, items, settings, appSet.currencySymbol, cashierNameFor(order))
-                val printRes = PrinterConfigManager.printReceipt(context, settings, bytes)
+                val cashier = cashierNameFor(order)
+                val outcome =
+                    PrintDispatcher.print(context, PrintDocType.CUSTOMER_RECEIPT, settings) { s ->
+                        PrinterConfigManager.generateReceiptBytes(order, items, s, appSet.currencySymbol, cashier)
+                    }
+                val printRes = outcome.result
+                val notice = outcome.notice(context)
                 withContext(Dispatchers.Main) {
                     if (printRes.isSuccess) {
-                        onResult(true, "تم إرسال الفاتورة #${order.orderNumber} إلى الطابعة بنجاح!")
+                        onResult(true, "تم إرسال الفاتورة #${order.orderNumber} إلى الطابعة بنجاح!" + (notice?.let { "\n$it" } ?: ""))
                     } else {
                         val err = printRes.exceptionOrNull()?.localizedMessage ?: "فشل الاتصال بالطابعة"
-                        onResult(false, "فشل الطباعة: $err")
+                        onResult(false, "فشل الطباعة: $err" + (notice?.let { "\n$it" } ?: ""))
                     }
                 }
             } catch (e: kotlinx.coroutines.CancellationException) {
@@ -276,21 +300,24 @@ internal class SettingsPrintingOperations(
             val settings = _printerSettings.value
             val appSet = _appSettings.value
             val categoryName = product.categoryId?.let { lookups.getCategoryById(it)?.name }.orEmpty()
-            val bytes =
-                PrinterConfigManager.generateProductBarcodeLabelBytes(
-                    product = product,
-                    settings = settings,
-                    storeName = appSet.storeName,
-                    currencySymbol = appSet.currencySymbol,
-                    categoryName = categoryName,
-                )
-            val printRes = PrinterConfigManager.printReceipt(context, settings, bytes)
+            val outcome =
+                PrintDispatcher.print(context, PrintDocType.BARCODE_LABEL, settings) { s ->
+                    PrinterConfigManager.generateProductBarcodeLabelBytes(
+                        product = product,
+                        settings = s,
+                        storeName = appSet.storeName,
+                        currencySymbol = appSet.currencySymbol,
+                        categoryName = categoryName,
+                    )
+                }
+            val printRes = outcome.result
+            val notice = outcome.notice(context)
             withContext(Dispatchers.Main) {
                 if (printRes.isSuccess) {
-                    onResult(true, "تمت طباعة ملصق الباركود للصنف (${product.name}) بنجاح!")
+                    onResult(true, "تمت طباعة ملصق الباركود للصنف (${product.name}) بنجاح!" + (notice?.let { "\n$it" } ?: ""))
                 } else {
                     val err = printRes.exceptionOrNull()?.localizedMessage ?: "فشل الاتصال بالطابعة"
-                    onResult(false, "فشل طباعة الملصق: $err")
+                    onResult(false, "فشل طباعة الملصق: $err" + (notice?.let { "\n$it" } ?: ""))
                 }
             }
         }

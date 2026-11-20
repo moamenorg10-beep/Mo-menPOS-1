@@ -70,6 +70,7 @@ open class PrinterTicketsAndLabels : PrinterEscPosCommands() {
         sb.appendLine("رقم الفاتورة:   ${order.orderNumber}")
         sb.appendLine("تاريخ الطلب:   $dateStr")
         sb.appendLine("نوع الطلب:     $typeLabel")
+        settings.tableNumberFor(order)?.let { sb.appendLine("${settings.tableLabel}:   $it") }
         sb.appendLine("العميل/الطاولة: ${order.customerName}")
         if (settings.receiptShowCustomerInfo) {
             if (order.customerPhone.isNotBlank()) sb.appendLine("رقم الهاتف:    ${order.customerPhone}")
@@ -268,6 +269,7 @@ open class PrinterTicketsAndLabels : PrinterEscPosCommands() {
         order: Order,
         items: List<OrderItem>,
         settings: PrinterSettings,
+        sectionTitle: String = "",
     ): List<KitchenLine> {
         val totalChars = if (settings.paperWidth == 58) 32 else 42
         val sepLine = "-".repeat(totalChars)
@@ -276,9 +278,20 @@ open class PrinterTicketsAndLabels : PrinterEscPosCommands() {
 
         lines += KitchenLine(doubleSepLine)
         lines += KitchenLine("أوردر المطبخ / التحضير", bold = true, center = true)
+        // لما البون يتقسم على أكتر من محطة، اسم المحطة بيبان فوق كل جزء
+        if (sectionTitle.isNotBlank()) lines += KitchenLine(sectionTitle, bold = true, big = true, center = true)
+        // الإرسال بدفعات (المرحلة 5): بون إلغاء أصناف، أو بون إضافة على طلب اتبعت قبل كده
+        val kitchenBatch = items.maxOfOrNull { it.kitchenBatch } ?: 0
+        val onlyCancelled = items.isNotEmpty() && items.all { it.kitchenCancelledAt != null }
+        if (onlyCancelled && settings.kitchenCancelHeader.isNotBlank()) {
+            lines += KitchenLine(settings.kitchenCancelHeader, bold = true, big = true, center = true)
+        } else if (kitchenBatch > 1 && settings.kitchenAdditionLabel.isNotBlank()) {
+            lines += KitchenLine("${settings.kitchenAdditionLabel} $kitchenBatch", bold = true, big = true, center = true)
+        }
         lines += KitchenLine(doubleSepLine)
 
-        if (settings.kitchenShowOrderNumber) {
+        // الطلب لسه ما اتدفعش (إرسال من السلة) ملوش رقم فاتورة: السطر بيتشال بدل ما يطلع فاضي
+        if (settings.kitchenShowOrderNumber && order.orderNumber.isNotBlank()) {
             lines += KitchenLine("رقم الطلب: ${order.orderNumber}", bold = true)
         }
         if (settings.kitchenShowDateTime) {
@@ -294,6 +307,8 @@ open class PrinterTicketsAndLabels : PrinterEscPosCommands() {
                 }
             lines += KitchenLine("نوع الطلب: $typeLabel", bold = true)
         }
+        // رقم الطاولة أهم سطر للمطبخ، فبيظهر كبير ومن غير ما يتحكم فيه إعداد «إظهار اسم العميل»
+        settings.tableNumberFor(order)?.let { lines += KitchenLine("${settings.tableLabel}: $it", bold = true, big = true) }
         if (settings.kitchenShowCustomerName) {
             lines += KitchenLine("العميل/الطاولة: ${order.customerName}")
         }
@@ -306,7 +321,13 @@ open class PrinterTicketsAndLabels : PrinterEscPosCommands() {
         lines += KitchenLine(sepLine)
 
         items.forEachIndexed { index, item ->
-            val itemPrefix = "${index + 1}. [${item.quantity.formatQty()}×]  "
+            val cancelMark =
+                if (item.kitchenCancelledAt != null && settings.kitchenCancelledLabel.isNotBlank()) {
+                    "${settings.kitchenCancelledLabel} "
+                } else {
+                    ""
+                }
+            val itemPrefix = "${index + 1}. $cancelMark[${item.quantity.formatQty()}×]  "
             for (rowLine in ReceiptLayout.wrapWithPrefix(
                 itemPrefix,
                 ReceiptLayout.itemTitle(item.productName, item.variantName),
@@ -342,6 +363,7 @@ open class PrinterTicketsAndLabels : PrinterEscPosCommands() {
         order: Order,
         items: List<OrderItem>,
         settings: PrinterSettings,
+        sectionTitle: String = "",
     ): String {
         val totalChars = if (settings.paperWidth == 58) 32 else 42
 
@@ -351,7 +373,7 @@ open class PrinterTicketsAndLabels : PrinterEscPosCommands() {
             return " ".repeat(leftPad) + text
         }
         val sb = StringBuilder()
-        for (l in buildKitchenLines(order, items, settings)) {
+        for (l in buildKitchenLines(order, items, settings, sectionTitle)) {
             sb.appendLine(if (l.center) center(l.text) else l.text)
         }
         return sb.toString()
@@ -362,6 +384,7 @@ open class PrinterTicketsAndLabels : PrinterEscPosCommands() {
         order: Order,
         items: List<OrderItem>,
         settings: PrinterSettings,
+        sectionTitle: String = "",
     ): ByteArray {
         val out = ByteArrayOutputStream()
 
@@ -384,7 +407,7 @@ open class PrinterTicketsAndLabels : PrinterEscPosCommands() {
 
         writeBytes(CMD_INIT)
         writeBytes(CMD_SELECT_CODEPAGE_W1256)
-        for (l in buildKitchenLines(order, items, settings)) {
+        for (l in buildKitchenLines(order, items, settings, sectionTitle)) {
             writeBytes(if (l.center) CMD_ALIGN_CENTER else CMD_ALIGN_RIGHT)
             if (l.bold) writeBytes(CMD_BOLD_ON)
             if (l.big) writeBytes(CMD_DOUBLE_SIZE_ON)

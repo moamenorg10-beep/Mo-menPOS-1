@@ -76,7 +76,7 @@ fun DashboardScreen(
         }
         val allowed =
             when (route) {
-                "sales_pos" -> user.canAccessPos
+                "sales_pos", "kitchen_display" -> user.canAccessPos
                 "inventory", "products" -> user.canAccessInventory
                 "reports" -> user.canAccessReports
                 "purchases" -> user.canAccessPurchases

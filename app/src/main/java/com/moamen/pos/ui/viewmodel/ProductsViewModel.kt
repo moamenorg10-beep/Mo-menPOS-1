@@ -111,6 +111,7 @@ class ProductsViewModel(
         )
 
     // --- Products & Recipes ---
+    @Suppress("LongParameterList") // نفس حقول نموذج المنتج؛ الجديدة ليها قيمة افتراضية
     fun addProduct(
         name: String,
         category: String,
@@ -128,6 +129,7 @@ class ProductsViewModel(
         businessType: String = "GENERAL",
         recipeIngredients: List<Pair<Long, Long>> = emptyList(),
         imageUri: String = "",
+        prepTimeSeconds: Int? = null,
         onResult: (Boolean, String?) -> Unit = { _, _ -> },
     ) = catalog.addProduct(
         name,
@@ -145,6 +147,7 @@ class ProductsViewModel(
         batchNumber,
         recipeIngredients,
         imageUri,
+        prepTimeSeconds,
         onResult,
     )
 

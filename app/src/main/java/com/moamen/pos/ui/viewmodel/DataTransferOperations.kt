@@ -9,6 +9,7 @@ import com.moamen.pos.data.model.StockItem
 import com.moamen.pos.data.model.Supplier
 import com.moamen.pos.data.repository.ExportRepository
 import com.moamen.pos.data.repository.PosRepository
+import com.moamen.pos.domain.kitchen.PrepTimeInput
 import com.moamen.pos.util.AppDispatchers
 import com.moamen.pos.util.AppLog
 import com.moamen.pos.util.BackupHelper
@@ -18,6 +19,11 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+
+/** ترويسة ملف المنتجات CSV. العمود الأخير (PrepTimeMinutes) اختياري عند الاستيراد، فالملفات القديمة بتتقري عادي. */
+private const val PRODUCTS_CSV_HEADER =
+    "ID,Name,Category,Price,CostPrice,WholesalePrice,StockQuantity,MinStockAlert,Unit,Barcode,TrackingMode," +
+        "PrepTimeMinutes"
 
 /**
  * استيراد وتصدير البيانات: المنتجات بصيغة CSV (تصدير واستيراد مع التحقق من ربط المخزون) وملفات Excel/CSV
@@ -47,7 +53,7 @@ internal class DataTransferOperations(
             val productViews = repository.getAllProductViewsSync()
             val categoryNameById = repository.getAllCategoriesSync().associate { it.id to it.name }
             val sb = java.lang.StringBuilder()
-            sb.appendLine("ID,Name,Category,Price,CostPrice,WholesalePrice,StockQuantity,MinStockAlert,Unit,Barcode,TrackingMode")
+            sb.appendLine(PRODUCTS_CSV_HEADER)
             for (pv in productViews) {
                 val p = pv.product
                 val cleanName = p.name.replace(",", " ")
@@ -56,9 +62,22 @@ internal class DataTransferOperations(
                         ?.let { categoryNameById[it] }
                         .orEmpty()
                         .replace(",", " ")
-                sb.appendLine(
-                    "${p.id},$cleanName,$cleanCat,${p.price},${pv.costPrice},${p.wholesalePrice},${pv.stockQuantity},${pv.minStockAlert},${p.unit},${p.barcode.orEmpty()},${p.trackingMode}",
-                )
+                val fields =
+                    listOf(
+                        p.id,
+                        cleanName,
+                        cleanCat,
+                        p.price,
+                        pv.costPrice,
+                        p.wholesalePrice,
+                        pv.stockQuantity,
+                        pv.minStockAlert,
+                        p.unit,
+                        p.barcode.orEmpty(),
+                        p.trackingMode,
+                        PrepTimeInput.toMinutesText(p.prepTimeSeconds),
+                    )
+                sb.appendLine(fields.joinToString(","))
             }
             withContext(Dispatchers.Main) {
                 onReady(sb.toString())
@@ -102,6 +121,8 @@ internal class DataTransferOperations(
                                 .orEmpty()
                                 .ifBlank { repository.generateUniqueBarcode() }
                         val trackingMode = cols.getOrNull(10)?.trim()?.ifBlank { "SIMPLE" } ?: "SIMPLE"
+                        // عمود اختياري (وقت التحضير بالدقايق): الفاضي أو الغلط = من غير وقت
+                        val prepSeconds = PrepTimeInput.secondsOrNull(cols.getOrNull(11).orEmpty())
 
                         val isSimpleOrBatch = trackingMode == "SIMPLE" || trackingMode == "BATCH"
                         val stockItem =
@@ -128,6 +149,7 @@ internal class DataTransferOperations(
                                 unit = unit,
                                 trackingMode = trackingMode,
                                 stockItemId = if (isSimpleOrBatch) 1L else null,
+                                prepTimeSeconds = prepSeconds,
                             )
                         val violations =
                             ProductStockLinkValidator.validate(

@@ -7,6 +7,7 @@ import com.moamen.pos.data.model.DiscountType
 import com.moamen.pos.data.model.Expense
 import com.moamen.pos.data.model.HeldInvoice
 import com.moamen.pos.data.model.HeldInvoiceItem
+import com.moamen.pos.data.model.KitchenItemStatus
 import com.moamen.pos.data.model.Order
 import com.moamen.pos.data.model.OrderItem
 import com.moamen.pos.data.model.OrderItemIngredient
@@ -17,6 +18,7 @@ import com.moamen.pos.data.model.ReturnItem
 import com.moamen.pos.data.model.ReturnTransaction
 import com.moamen.pos.data.model.Shift
 import com.moamen.pos.data.model.ShiftStatus
+import com.moamen.pos.data.model.TableNumbers
 import org.json.JSONObject
 
 /** قراءة أقسام المبيعات والورديات والمصروفات من JSON النسخة الاحتياطية (انظر [BackupRestorer.parseFullBackupJson]). */
@@ -71,6 +73,8 @@ internal fun readOrders(root: JSONObject): MutableList<Order> {
                     updatedAt = obj.optLong("updatedAt", System.currentTimeMillis()),
                     uuid = optUuid(obj),
                     deletedAt = optLongOrNull(obj, "deletedAt"),
+                    tableNumber = TableNumbers.normalize(optStringOrNull(obj, "tableNumber")),
+                    prepSecondsOverride = optNonNegativeIntOrNull(obj, "prepSecondsOverride"),
                 ),
             )
         }
@@ -102,6 +106,11 @@ internal fun readOrderItems(root: JSONObject): MutableList<OrderItem> {
                     variantName = obj.optString("variantName", ""),
                     uuid = optUuid(obj),
                     deletedAt = optLongOrNull(obj, "deletedAt"),
+                    kitchenBatch = obj.optInt("kitchenBatch", 0).coerceAtLeast(0),
+                    kitchenStatus = KitchenItemStatus.normalize(obj.optString("kitchenStatus", KitchenItemStatus.NEW)),
+                    kitchenSentAt = optLongOrNull(obj, "kitchenSentAt"),
+                    kitchenReadyAt = optLongOrNull(obj, "kitchenReadyAt"),
+                    kitchenCancelledAt = optLongOrNull(obj, "kitchenCancelledAt"),
                 ),
             )
         }
@@ -215,6 +224,8 @@ internal fun readHeldInvoices(root: JSONObject): MutableList<HeldInvoice> {
                     customerPhone = obj.optString("customerPhone", ""),
                     customerAddress = obj.optString("customerAddress", ""),
                     createdAt = obj.optLong("createdAt", System.currentTimeMillis()),
+                    tableNumber = TableNumbers.normalize(optStringOrNull(obj, "tableNumber")),
+                    prepSecondsOverride = optNonNegativeIntOrNull(obj, "prepSecondsOverride"),
                 ),
             )
         }
@@ -240,6 +251,11 @@ internal fun readHeldInvoiceItems(root: JSONObject): MutableList<HeldInvoiceItem
                     addonIds = obj.optString("addonIds", ""),
                     variantId = if (obj.isNull("variantId")) null else obj.optLong("variantId"),
                     variantName = obj.optString("variantName", ""),
+                    kitchenBatch = obj.optInt("kitchenBatch", 0).coerceAtLeast(0),
+                    kitchenStatus = KitchenItemStatus.normalize(obj.optString("kitchenStatus", KitchenItemStatus.NEW)),
+                    kitchenSentAt = optLongOrNull(obj, "kitchenSentAt"),
+                    kitchenReadyAt = optLongOrNull(obj, "kitchenReadyAt"),
+                    kitchenCancelledAt = optLongOrNull(obj, "kitchenCancelledAt"),
                 ),
             )
         }

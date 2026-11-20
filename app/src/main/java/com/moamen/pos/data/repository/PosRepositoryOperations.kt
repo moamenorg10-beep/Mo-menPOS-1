@@ -12,6 +12,7 @@ import com.moamen.pos.data.model.OrderType
 import com.moamen.pos.data.model.PaymentMethod
 import com.moamen.pos.data.model.ReturnItem
 import com.moamen.pos.data.model.ReturnTransaction
+import com.moamen.pos.data.model.TableNumbers
 import com.moamen.pos.util.BackupHelper
 import com.moamen.pos.util.Money
 
@@ -52,6 +53,8 @@ internal suspend fun runCheckout(
     userId: Long?,
     replaceOrderId: Long?,
     enableLoyaltyPoints: Boolean,
+    tableNumber: String?,
+    prepSecondsOverride: Int?,
 ): Long {
     if (cartItems.isEmpty()) return -1L
     if (!taxRate.isFinite() || taxRate !in 0.0..1.0 ||
@@ -125,6 +128,9 @@ internal suspend fun runCheckout(
             cardPaid = cardPaid,
             qrPaid = qrPaid,
             creditAmount = creditAmount,
+            // الطاولة للصالة بس (السفري والدليفري بيعرضوا الاسم أو رقم الفاتورة)
+            tableNumber = if (orderType == OrderType.DINE_IN) TableNumbers.normalize(tableNumber) else null,
+            prepSecondsOverride = prepSecondsOverride?.takeIf { it > 0 },
         )
 
     return try {

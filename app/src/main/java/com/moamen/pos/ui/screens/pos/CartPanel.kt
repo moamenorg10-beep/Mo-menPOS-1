@@ -80,6 +80,13 @@ fun CartPanel(
                     viewModel = viewModel,
                 )
 
+                CartTableNumberCard(
+                    appSettings = appSettings,
+                    orderType = orderType,
+                    editingOrderId = editingOrderId,
+                    viewModel = viewModel,
+                )
+
                 CartDeliveryFeeCard(
                     orderType = orderType,
                     uiState = uiState,
@@ -96,6 +103,7 @@ fun CartPanel(
                     appSettings = appSettings,
                     viewModel = viewModel,
                     uiState = uiState,
+                    editingOrderId = editingOrderId,
                 )
 
                 Spacer(modifier = Modifier.height(12.dp))
@@ -148,6 +156,8 @@ fun CartPanel(
                 )
 
                 Spacer(modifier = Modifier.height(16.dp))
+
+                KitchenSendControls(cart, appSettings, editingOrderId, viewModel)
 
                 CartActionButtons(
                     appSettings = appSettings,

@@ -49,10 +49,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.moamen.pos.R
 import com.moamen.pos.data.model.HeldInvoiceWithDetails
 import com.moamen.pos.data.model.OrderType
 import com.moamen.pos.ui.components.LazyKeys
@@ -157,6 +159,7 @@ fun HeldInvoicesModalSheet(
     onRestore: (HeldInvoiceWithDetails) -> Unit,
     onDelete: (Long) -> Unit,
     onDismiss: () -> Unit,
+    showTableNumbers: Boolean = false,
 ) {
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     val timeFormat = remember { AppDateFormatter("hh:mm a", Locale.forLanguageTag("ar")) }
@@ -266,6 +269,21 @@ fun HeldInvoicesModalSheet(
                                                 )
                                             }
                                             Spacer(modifier = Modifier.width(8.dp))
+                                            val tableLabel = if (showTableNumbers) held.tableNumber else null
+                                            if (tableLabel != null) {
+                                                Surface(shape = RoundedCornerShape(6.dp), color = Amber100) {
+                                                    Text(
+                                                        text = stringResource(R.string.cart_table_value, tableLabel),
+                                                        fontSize = 11.sp,
+                                                        fontWeight = FontWeight.Bold,
+                                                        color = Amber700,
+                                                        modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp),
+                                                        maxLines = 1,
+                                                        softWrap = false,
+                                                    )
+                                                }
+                                                Spacer(modifier = Modifier.width(6.dp))
+                                            }
                                             val typeLabel =
                                                 when (held.orderType) {
                                                     OrderType.DELIVERY -> "دليفري 🛵"

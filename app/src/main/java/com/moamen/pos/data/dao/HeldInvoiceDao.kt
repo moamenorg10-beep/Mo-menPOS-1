@@ -6,6 +6,7 @@ import androidx.room.Query
 import androidx.room.Transaction
 import com.moamen.pos.data.model.HeldInvoice
 import com.moamen.pos.data.model.HeldInvoiceItem
+import com.moamen.pos.data.model.TableNumbers
 import kotlinx.coroutines.flow.Flow
 
 /** الفواتير المعلّقة. جزء من PosDao (خطة التقسيم، المرحلة 3.1). */
@@ -40,6 +41,24 @@ interface HeldInvoiceDao {
         val heldInvoiceId = insertHeldInvoice(heldInvoice)
         insertHeldInvoiceItems(items.map { it.copy(heldInvoiceId = heldInvoiceId) })
         return heldInvoiceId
+    }
+
+    /** أرقام الطاولات اللي عليها طلبات مفتوحة دلوقتي. */
+    @Query("SELECT tableNumber FROM held_invoices WHERE tableNumber IS NOT NULL")
+    suspend fun getHeldTableNumbers(): List<String>
+
+    /**
+     * بيحفظ الفاتورة المعلقة لو رقم طاولتها (إن وُجد) مش مأخوذ بطلب مفتوح تاني، وإلا بيرجع
+     * [TableNumbers.HELD_TABLE_TAKEN] من غير ما يكتب حاجة. الفحص والحفظ في معاملة واحدة.
+     */
+    @Transaction
+    suspend fun insertHeldInvoiceWithItemsIfTableFree(
+        heldInvoice: HeldInvoice,
+        items: List<HeldInvoiceItem>,
+    ): Long {
+        val table = heldInvoice.tableNumber
+        if (table != null && TableNumbers.isTaken(table, getHeldTableNumbers())) return TableNumbers.HELD_TABLE_TAKEN
+        return insertHeldInvoiceWithItems(heldInvoice, items)
     }
 
     @Query("DELETE FROM held_invoices WHERE id = :id")

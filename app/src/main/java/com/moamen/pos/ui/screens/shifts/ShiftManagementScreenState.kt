@@ -17,4 +17,7 @@ class ShiftManagementScreenState {
     var showSwitchCashierDialog by mutableStateOf(false)
     var viewingZReportText by mutableStateOf<String?>(null)
     var shiftToDelete by mutableStateOf<Shift?>(null)
+
+    /** إغلاق وردية مستني تأكيد المستخدم بسبب طلبات مفتوحة: (النقدية الفعلية، ملاحظات الإغلاق). */
+    var pendingClose by mutableStateOf<Pair<Double, String>?>(null)
 }

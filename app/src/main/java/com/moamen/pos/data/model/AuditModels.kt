@@ -48,6 +48,12 @@ data class AuditLog(
 /** أنواع الإجراءات الموثَّقة. تُخزَّن كنص في `audit_log.action`. */
 object AuditAction {
     const val ORDER_CANCEL = "ORDER_CANCEL"
+
+    /** إلغاء صنف بعد إرساله للمطبخ (الطلب لسه مفتوح، فمفيش رقم طلب). */
+    const val KITCHEN_ITEM_CANCEL = "KITCHEN_ITEM_CANCEL"
+
+    /** حذف طلب مفتوح (فاتورة معلّقة) فيه أصناف اتبعتت للمطبخ. */
+    const val KITCHEN_ORDER_DISCARD = "KITCHEN_ORDER_DISCARD"
     const val PURCHASE_CANCEL = "PURCHASE_CANCEL"
     const val SALE_RETURN = "SALE_RETURN"
     const val PURCHASE_RETURN = "PURCHASE_RETURN"
@@ -83,6 +89,9 @@ object AuditAction {
 /** أنواع الكيانات في `audit_log.entityType` (اسم الجدول). */
 object AuditEntity {
     const val ORDER = "orders"
+
+    /** أصناف الطلب المفتوح اللي اتبعتت للمطبخ (قبل ما يبقى ليها صف في جدول). */
+    const val KITCHEN_ITEM = "kitchen_items"
     const val PURCHASE_INVOICE = "purchase_invoices"
     const val RETURN = "return_transactions"
     const val PURCHASE_RETURN = "purchase_return_transactions"

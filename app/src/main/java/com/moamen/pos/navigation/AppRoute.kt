@@ -60,6 +60,9 @@ data object SyncSettingsRoute : AppRoute
 data object ShiftsRoute : AppRoute
 
 @Serializable
+data object KitchenDisplayRoute : AppRoute
+
+@Serializable
 data object LoginRoute : AppRoute
 
 @Serializable
@@ -85,6 +88,7 @@ private val routesByKey =
         "app_settings" to AppSettingsRoute,
         "sync_settings" to SyncSettingsRoute,
         "shifts" to ShiftsRoute,
+        "kitchen_display" to KitchenDisplayRoute,
         "login" to LoginRoute,
         "user_permissions" to UserPermissionsRoute,
     )

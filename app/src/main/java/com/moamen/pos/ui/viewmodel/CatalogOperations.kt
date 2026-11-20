@@ -36,6 +36,7 @@ internal class CatalogOperations(
 ) {
     // --- المنتجات ---
 
+    @Suppress("LongParameterList") // نفس حقول نموذج المنتج؛ الجديدة ليها قيمة افتراضية
     fun addProduct(
         name: String,
         category: String,
@@ -52,6 +53,7 @@ internal class CatalogOperations(
         batchNumber: String,
         recipeIngredients: List<Pair<Long, Long>>,
         imageUri: String = "",
+        prepTimeSeconds: Int? = null,
         onResult: (Boolean, String?) -> Unit = { _, _ -> },
     ) {
         if (!permissions.has(Permission.INVENTORY)) return
@@ -67,6 +69,7 @@ internal class CatalogOperations(
                             wholesalePrice = wholesalePrice,
                             barcode = generatedBarcode,
                             imageUri = imageUri,
+                            prepTimeSeconds = prepTimeSeconds,
                             description = description.trim(),
                             unit = unit,
                             trackingMode = trackingMode,

@@ -40,6 +40,11 @@ internal suspend fun buildHeldInvoicesWithDetails(
                         itemNote = item.itemNote,
                         selectedAddons = matchedAddons,
                         variant = item.variantId?.let { repository.getProductVariant(it) },
+                        kitchenBatch = item.kitchenBatch,
+                        kitchenStatus = item.kitchenStatus,
+                        kitchenSentAt = item.kitchenSentAt,
+                        kitchenReadyAt = item.kitchenReadyAt,
+                        kitchenCancelledAt = item.kitchenCancelledAt,
                     )
                 } else {
                     null

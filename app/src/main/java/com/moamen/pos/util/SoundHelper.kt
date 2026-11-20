@@ -88,4 +88,36 @@ object SoundHelper {
             AppLog.e("SoundHelper", "Failed to play error beep", e)
         }
     }
+
+    /**
+     * نغمة وصول صنف جديد للمطبخ (شاشة التحضير)
+     */
+    fun playKitchenNewOrderBeep() {
+        try {
+            if (toneGenerator == null) {
+                initToneGenerator()
+            }
+            toneGenerator?.startTone(ToneGenerator.TONE_PROP_BEEP2, 300)
+        } catch (e: IllegalArgumentException) {
+            AppLog.e(TAG, "Invalid kitchen new-order beep request", e)
+        } catch (e: IllegalStateException) {
+            AppLog.e(TAG, "Failed to play kitchen new-order beep", e)
+        }
+    }
+
+    /**
+     * نغمة جهاز طلب في المطبخ (تنبيه الكاشير)
+     */
+    fun playKitchenReadyBeep() {
+        try {
+            if (toneGenerator == null) {
+                initToneGenerator()
+            }
+            toneGenerator?.startTone(ToneGenerator.TONE_PROP_PROMPT, 400)
+        } catch (e: IllegalArgumentException) {
+            AppLog.e(TAG, "Invalid kitchen ready beep request", e)
+        } catch (e: IllegalStateException) {
+            AppLog.e(TAG, "Failed to play kitchen ready beep", e)
+        }
+    }
 }

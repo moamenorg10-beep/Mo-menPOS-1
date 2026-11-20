@@ -22,11 +22,14 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.moamen.pos.R
+import com.moamen.pos.ui.icons.AccessTime
 import com.moamen.pos.ui.icons.AccountBalanceWallet
 import com.moamen.pos.ui.icons.Calculate
 import com.moamen.pos.ui.icons.CallSplit
@@ -215,6 +218,42 @@ fun LazyListScope.AppSettingsPosSection(
                     checked = settings.enableHoldOrders,
                     onCheckedChange = { applyAndSave(settings.copy(enableHoldOrders = it)) },
                     testTag = "toggle_hold_orders",
+                )
+                HorizontalDivider(color = Slate100)
+
+                // رقم الطاولة على الطلب المفتوح
+                FeatureToggleItem(
+                    title = stringResource(R.string.settings_table_numbers_title),
+                    description = stringResource(R.string.settings_table_numbers_desc),
+                    icon = Icons.Default.Restaurant,
+                    iconColor = Amber600,
+                    checked = settings.enableTableNumbers,
+                    onCheckedChange = { applyAndSave(settings.copy(enableTableNumbers = it)) },
+                    testTag = "toggle_table_numbers",
+                )
+                HorizontalDivider(color = Slate100)
+
+                // الإرسال للمطبخ بدفعات
+                FeatureToggleItem(
+                    title = stringResource(R.string.settings_kitchen_batches_title),
+                    description = stringResource(R.string.settings_kitchen_batches_desc),
+                    icon = Icons.Default.Restaurant,
+                    iconColor = Emerald600,
+                    checked = settings.enableKitchenBatches,
+                    onCheckedChange = { applyAndSave(settings.copy(enableKitchenBatches = it)) },
+                    testTag = "toggle_kitchen_batches",
+                )
+                HorizontalDivider(color = Slate100)
+
+                // شاشة التحضير
+                FeatureToggleItem(
+                    title = stringResource(R.string.settings_kitchen_display_title),
+                    description = stringResource(R.string.settings_kitchen_display_desc),
+                    icon = Icons.Default.AccessTime,
+                    iconColor = Emerald600,
+                    checked = settings.enableKitchenDisplay,
+                    onCheckedChange = { applyAndSave(settings.copy(enableKitchenDisplay = it)) },
+                    testTag = "toggle_kitchen_display",
                 )
                 HorizontalDivider(color = Slate100)
 

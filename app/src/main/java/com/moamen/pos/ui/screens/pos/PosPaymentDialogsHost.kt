@@ -234,6 +234,7 @@ fun PosCustomerHeldDialogs(
                 Toast.makeText(context, "تم حذف الفاتورة المعلقة", Toast.LENGTH_SHORT).show()
             },
             onDismiss = { uiState.showHeldInvoicesSheet = false },
+            showTableNumbers = appSettings.enableTableNumbers,
         )
     }
 

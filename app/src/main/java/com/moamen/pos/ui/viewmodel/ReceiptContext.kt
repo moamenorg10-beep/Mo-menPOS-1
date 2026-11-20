@@ -17,14 +17,20 @@ internal class ReceiptContext(
     private val settingsState: SettingsState,
     private val repository: PosRepository,
     private val currentUser: () -> User?,
+    private val tableLabel: String = "",
 ) {
     fun appSettings(): AppSettings = settingsState.appSettings.value
 
-    /** إعدادات الطابعة + حالة تفعيل الضريبة/الخصم الحالية من إعدادات التطبيق (لإخفاء ما هو معطّل في الفاتورة). */
+    /**
+     * إعدادات الطابعة + حالة تفعيل الضريبة والخصم ورقم الطاولة الحالية من إعدادات التطبيق (لإخفاء ما هو معطّل في الفاتورة).
+     * [tableLabel] عنوان سطر الطاولة من `strings.xml` (بيجي من اللي بيبني الكلاس لأنه بيحتاج Context).
+     */
     fun receiptSettings(): PrinterSettings =
         settingsState.printerSettings.value.copy(
             appTaxEnabled = settingsState.appSettings.value.enableVatTax,
             appDiscountEnabled = settingsState.appSettings.value.enableManualDiscount,
+            appTableNumbersEnabled = settingsState.appSettings.value.enableTableNumbers,
+            tableLabel = tableLabel,
         )
 
     /** اسم المستخدم (الكاشير) الذي أنشأ الطلب؛ وإن لم يوجد يُستخدم المستخدم الحالي. */

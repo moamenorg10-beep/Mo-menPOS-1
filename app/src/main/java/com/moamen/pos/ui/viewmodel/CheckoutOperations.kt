@@ -8,10 +8,14 @@ import com.moamen.pos.data.model.OrderType
 import com.moamen.pos.data.repository.CustomerContactsRepository
 import com.moamen.pos.data.repository.LookupRepository
 import com.moamen.pos.data.repository.PosRepository
+import com.moamen.pos.domain.kitchen.KitchenBatches
 import com.moamen.pos.util.AppDispatchers
 import com.moamen.pos.util.AppSettings
+import com.moamen.pos.util.PrintDispatcher
+import com.moamen.pos.util.PrintDocType
 import com.moamen.pos.util.PrinterConfigManager
 import com.moamen.pos.util.PrinterSettings
+import com.moamen.pos.util.withKitchenLabels
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -61,6 +65,8 @@ internal class CheckoutOperations(
     private val _customerPhone = cartState.customerPhone
     private val _customerAddress = cartState.customerAddress
     private val _selectedCustomer = cartState.selectedCustomer
+    private val _tableNumber = cartState.tableNumber
+    private val _prepSecondsOverride = cartState.prepSecondsOverride
 
     private val _lastCheckoutReceipt = checkoutState.lastCheckoutReceipt
     private val _checkoutInProgress = checkoutState.checkoutInProgress
@@ -91,7 +97,8 @@ internal class CheckoutOperations(
             var checkoutResult: Pair<Order, List<OrderItem>>? = null
             var failureMessage: String? = null
             try {
-                val currentCart = _cart.value
+                // الأصناف الملغية بعد إرسالها للمطبخ بتفضل ظاهرة في السلة بس ما بتدخلش الفاتورة (المرحلة 5)
+                val currentCart = KitchenBatches.activeLines(_cart.value)
                 val customerId = _selectedCustomer.value?.id
                 val gateSettings = appSettings()
                 val paidPartsCount = listOf(cashPaid, cardPaid, qrPaid).count { it > 0L }
@@ -124,9 +131,27 @@ internal class CheckoutOperations(
                         val effectiveDiscountType = if (manualDiscountBlocked) DiscountType.NONE else _orderDiscountType.value
                         val effectiveDiscountValue = if (manualDiscountBlocked) 0.0 else _orderDiscountValue.value
 
+                        // الإرسال بدفعات: الأصناف اللي لسه ما اتبعتتش بتتختم دفعة أخيرة لو بون التحضير هيتطبع مع الفاتورة
+                        val printPlan = receiptSettings()
+                        val kitchenBatchesOn = appSet.enableKitchenBatches && _editingOrderId.value == null
+                        val kitchenWillPrint =
+                            printPlan.autoPrintOnCheckout && printPlan.connectionType != "NONE" && printPlan.kitchenAutoPrint
+                        val finalBatch =
+                            if (kitchenBatchesOn && kitchenWillPrint && KitchenBatches.hasPending(currentCart)) {
+                                KitchenBatches.nextBatch(currentCart)
+                            } else {
+                                0
+                            }
+                        val checkoutCart =
+                            if (finalBatch > 0) {
+                                KitchenBatches.stampPending(currentCart, finalBatch, System.currentTimeMillis())
+                            } else {
+                                currentCart
+                            }
+
                         val orderId =
                             repository.checkout(
-                                cartItems = currentCart,
+                                cartItems = checkoutCart,
                                 taxRate = effectiveTaxRate,
                                 paymentMethod = paymentMethod,
                                 customerId = customerId,
@@ -149,6 +174,8 @@ internal class CheckoutOperations(
                                 userId = currentUserId(),
                                 replaceOrderId = _editingOrderId.value,
                                 enableLoyaltyPoints = appSet.enableLoyaltyPoints,
+                                tableNumber = _tableNumber.value,
+                                prepSecondsOverride = _prepSecondsOverride.value,
                             )
 
                         if (orderId <= 0) {
@@ -164,6 +191,8 @@ internal class CheckoutOperations(
                             _selectedCustomer.value = null
                             _customerPhone.value = ""
                             _customerAddress.value = ""
+                            _tableNumber.value = null
+                            _prepSecondsOverride.value = null
                             _lastCheckoutReceipt.value = null
 
                             val order = lookups.getOrderById(orderId)
@@ -183,21 +212,52 @@ internal class CheckoutOperations(
 
                                 if (settings.autoPrintOnCheckout && settings.connectionType != "NONE") {
                                     launch(AppDispatchers.io) {
-                                        val bytes = PrinterConfigManager.generateReceiptBytes(order, items, settings, appSet.currencySymbol, cashier)
-                                        val printRes = PrinterConfigManager.printReceipt(context, settings, bytes)
+                                        val printOutcome =
+                                            PrintDispatcher.print(context, PrintDocType.CUSTOMER_RECEIPT, settings) { s ->
+                                                PrinterConfigManager.generateReceiptBytes(order, items, s, appSet.currencySymbol, cashier)
+                                            }
+                                        val printRes = printOutcome.result
                                         if (printRes.isFailure) {
                                             withContext(Dispatchers.Main) {
                                                 val err = printRes.exceptionOrNull()?.localizedMessage ?: PRINTER_CONNECTION_FAILED
-                                                _printErrorNotification.value = "تنبيه: فشلت الطباعة التلقائية للفاتورة #${order.orderNumber} ($err)"
+                                                _printErrorNotification.value =
+                                                    "تنبيه: فشلت الطباعة التلقائية للفاتورة #${order.orderNumber} ($err)" +
+                                                    (printOutcome.notice(context)?.let { "\n$it" } ?: "")
+                                            }
+                                        } else {
+                                            printOutcome.notice(context)?.let { notice ->
+                                                withContext(Dispatchers.Main) { _printErrorNotification.value = notice }
                                             }
                                         }
-                                        if (settings.kitchenAutoPrint) {
-                                            val kBytes = PrinterConfigManager.generateKitchenEscPosBytes(order, items, settings)
-                                            val kRes = PrinterConfigManager.printReceipt(context, settings, kBytes)
+                                        // بدفعات: بون الدفعة الأخيرة بس (اللي اتبعت قبل كده ما بيتكررش)
+                                        val kitchenItems =
+                                            if (kitchenBatchesOn) {
+                                                items.filter { finalBatch > 0 && it.kitchenBatch == finalBatch }
+                                            } else {
+                                                items
+                                            }
+                                        if (settings.kitchenAutoPrint && kitchenItems.isNotEmpty()) {
+                                            val categories = lookups.getProductCategoryIds(kitchenItems.map { it.productId })
+                                            val kOutcome =
+                                                PrintDispatcher.printKitchen(
+                                                    context,
+                                                    settings.withKitchenLabels(context),
+                                                    kitchenItems,
+                                                    categoryOf = { categories[it.productId] },
+                                                ) { s, part, title ->
+                                                    PrinterConfigManager.generateKitchenEscPosBytes(order, part, s, title)
+                                                }
+                                            val kRes = kOutcome.result
                                             if (kRes.isFailure) {
                                                 withContext(Dispatchers.Main) {
                                                     val err = kRes.exceptionOrNull()?.localizedMessage ?: PRINTER_CONNECTION_FAILED
-                                                    _printErrorNotification.value = "تنبيه: فشلت طباعة بون المطبخ للفاتورة #${order.orderNumber} ($err)"
+                                                    _printErrorNotification.value =
+                                                        "تنبيه: فشلت طباعة بون المطبخ للفاتورة #${order.orderNumber} ($err)" +
+                                                        (kOutcome.notice(context)?.let { "\n$it" } ?: "")
+                                                }
+                                            } else {
+                                                kOutcome.notice(context)?.let { notice ->
+                                                    withContext(Dispatchers.Main) { _printErrorNotification.value = notice }
                                                 }
                                             }
                                         }

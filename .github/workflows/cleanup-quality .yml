@@ -1,0 +1,165 @@
+name: Cleanup quality baselines (no AI)
+
+# يُشغَّل يدوياً فقط ولا يحتاج أي مفتاح ذكاء اصطناعي. ينظّف آلياً كل ما يمكن تنظيفه ميكانيكياً دون إعادة هيكلة:
+#  0) (اختياري lint_fix) lintFix: يطبّق إصلاحات lint الآلية على كل الملفات حتى المسجَّلة في الـ baseline
+#     (UseKtx وAutoboxingStateCreation وUnusedResources ...).
+#  1) spotlessApply: تنسيق كل ملفات Kotlin وgradle.kts (ktlint + قواعد Compose) وترتيب الاستيرادات وحذف غير المستخدم.
+#  2) detektBaseline: حذف مدخلات الـ baseline التي لم يعد لها وجود في الكود (الـ ratchet: يُرفض أي مدخل مضاف).
+#  3) updateLintBaseline: حذف مدخلات lint المنتهية (يُرفض أي ازدياد في العدد).
+#  4) سكربتات الـ ratchet: تثبيت أي تحسّن في عدّادات المعمارية وأطوال الملفات (بلا --allow-increase).
+#  5) تقرير بالدَّين المتبقي (حسب القاعدة والملف) في ملخص التشغيل.
+# ثم يتحقق (detekt وlint وبناء الاختبارات) ويدفع إلى فرع مراجعة cleanup/quality-<run_id>.
+# لا يفتح Pull Request ولا يُدمج شيء: افتح الـ PR يدوياً من الرابط الظاهر في ملخص التشغيل.
+# لا يقسّم ملفات ولا ينقل أعضاء بين الـ ViewModels؛ هذا عمل phase3-refactor.yml (وكيل ذكاء اصطناعي).
+on:
+  workflow_dispatch:
+    inputs:
+      lint_fix:
+        description: "طبّق إصلاحات lint الآلية على كل الملفات (يغيّر الكود؛ راجع الـ PR جيداً). الافتراضي: لا"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: cleanup-quality
+  cancel-in-progress: false
+
+jobs:
+  cleanup:
+    name: Cleanup baselines and formatting
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      GRADLE_OPTS: "-Dorg.gradle.jvmargs=-Xmx4096m -XX:MaxMetaspaceSize=1024m -Dfile.encoding=UTF-8"
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@77dd5b2ce225ea11469928ac317850245a74ae78 # v6
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+          cache: 'gradle'
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6
+
+      - name: Make gradlew executable
+        run: chmod +x gradlew
+
+      - name: Count baseline entries before
+        run: |
+          grep -c "<ID>" app/detekt-baseline.xml > /tmp/detekt.before || true
+          grep -c "<issue" app/lint-baseline.xml > /tmp/lint-app.before || true
+          grep -c "<issue" keygen/lint-baseline.xml > /tmp/lint-keygen.before || true
+
+      - name: Apply lint auto-fixes (opt-in)
+        if: ${{ inputs.lint_fix }}
+        run: |
+          # الـ baseline يُعزل مؤقتاً كي يشمل الإصلاح المشكلات المسجَّلة فيه أيضاً؛ يُعاد توليده لاحقاً بما تبقّى.
+          mv app/lint-baseline.xml /tmp/app-lint-baseline.xml
+          mv keygen/lint-baseline.xml /tmp/keygen-lint-baseline.xml
+          ./gradlew :app:lintFix :keygen:lintFix --continue --no-daemon || echo "lintFix انتهى بأخطاء متبقية (متوقع)؛ ما أمكن إصلاحه طُبّق."
+          ./gradlew :app:compileDebugKotlin --no-daemon -q
+
+      - name: Format (spotlessApply)
+        run: ./gradlew spotlessApply --no-daemon
+
+      - name: Prune detekt baseline
+        run: ./gradlew :app:detektBaseline --no-daemon
+
+      - name: Prune lint baselines
+        run: ./gradlew :app:updateLintBaseline :keygen:updateLintBaseline --no-daemon
+
+      - name: Lock in ratchet improvements (never increases)
+        run: |
+          python3 scripts/check_architecture.py --update-baseline
+          python3 scripts/check_file_length.py --update-baseline
+
+      - name: Refuse to push if any baseline grew
+        run: |
+          python3 - <<'PY'
+          import re, sys
+
+          def count(path, pat):
+              try:
+                  return len(re.findall(pat, open(path, encoding="utf-8").read()))
+              except FileNotFoundError:
+                  return 0
+
+          def before(name):
+              return int(open(f"/tmp/{name}.before").read().strip() or 0)
+
+          checks = [
+              ("detekt", "app/detekt-baseline.xml", r"<ID>"),
+              ("lint-app", "app/lint-baseline.xml", r"<issue"),
+              ("lint-keygen", "keygen/lint-baseline.xml", r"<issue"),
+          ]
+          bad = False
+          for name, path, pat in checks:
+              b, a = before(name), count(path, pat)
+              print(f"{name}: {b} -> {a}")
+              if a > b:
+                  print(f"::error::{name} baseline grew ({b} -> {a}); nothing will be pushed.")
+                  bad = True
+          sys.exit(1 if bad else 0)
+          PY
+
+      - name: Remaining debt report (what needs the agent workflow)
+        run: |
+          python3 - <<'PY'
+          import collections, html, os, re
+
+          out = ["### الدَّين المتبقي بعد التنظيف", ""]
+          ids = [html.unescape(x) for x in re.findall(r"<ID>(.*?)</ID>", open("app/detekt-baseline.xml", encoding="utf-8").read())]
+          rules = collections.Counter(i.split(":", 1)[0] for i in ids)
+          files = collections.Counter(i.split(":", 1)[1].split("$", 1)[0] for i in ids if ":" in i)
+          out += [f"detekt: {len(ids)} مدخلاً", ""]
+          out += [f"- {r}: {n}" for r, n in rules.most_common(12)]
+          out += ["", "أكثر الملفات:", ""]
+          out += [f"- `{f}`: {n}" for f, n in files.most_common(10)]
+          lint = open("app/lint-baseline.xml", encoding="utf-8").read() if os.path.exists("app/lint-baseline.xml") else ""
+          lc = collections.Counter(re.findall(r'<issue\s+id="(\w+)"', lint))
+          out += ["", f"lint (app): {sum(lc.values())} مدخلاً", ""] + [f"- {r}: {n}" for r, n in lc.most_common(8)]
+          text = "\n".join(out)
+          print(text)
+          path = os.environ.get("GITHUB_STEP_SUMMARY")
+          if path:
+              open(path, "a", encoding="utf-8").write(text + "\n")
+          PY
+
+      - name: Verify the result (gate scripts, detekt, lint, compile)
+        run: |
+          python3 scripts/check_architecture.py
+          python3 scripts/check_file_length.py
+          ./gradlew spotlessCheck --no-daemon
+          ./gradlew :app:detekt :keygen:detekt :baselineprofile:detekt --no-daemon
+          ./gradlew lint --continue --no-daemon
+          ./gradlew :app:compileDebugUnitTestKotlin --no-daemon -q
+
+      - name: Commit and push the review branch
+        run: |
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "لا شيء للتنظيف: كل شيء محدَّث بالفعل." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          branch="cleanup/quality-${GITHUB_RUN_ID}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$branch"
+          # مجلدات build (مثل baselineprofile/build) لا تُرفع أبداً حتى لو غاب سطرها من .gitignore
+          git add -A -- . ':(exclude,glob)**/build/**'
+          git commit -m "chore(quality): prune stale baselines and apply formatting" \
+            -m "Automated by .github/workflows/cleanup-quality.yml. Baselines only shrank; detekt, lint and compile passed."
+          git push origin "$branch"
+          {
+            echo "### تم دفع فرع التنظيف"
+            echo ""
+            echo "افتح الـ Pull Request يدوياً من هنا:"
+            echo ""
+            echo "https://github.com/${GITHUB_REPOSITORY}/pull/new/${branch}"
+          } >> "$GITHUB_STEP_SUMMARY"

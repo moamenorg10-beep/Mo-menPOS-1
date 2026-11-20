@@ -1,10 +1,13 @@
 package com.moamen.pos.di
 
+import com.moamen.pos.data.repository.KitchenDisplayRepository
 import com.moamen.pos.ui.viewmodel.CartState
 import com.moamen.pos.ui.viewmodel.CheckoutState
 import com.moamen.pos.ui.viewmodel.CustomersViewModel
 import com.moamen.pos.ui.viewmodel.DataTransferViewModel
 import com.moamen.pos.ui.viewmodel.InventoryViewModel
+import com.moamen.pos.ui.viewmodel.KitchenDisplayViewModel
+import com.moamen.pos.ui.viewmodel.KitchenReadyNotifier
 import com.moamen.pos.ui.viewmodel.OrdersViewModel
 import com.moamen.pos.ui.viewmodel.PartiesViewModel
 import com.moamen.pos.ui.viewmodel.PosViewModel
@@ -32,6 +35,8 @@ val appModule =
         single { get<AppContainer>().reportRepository }
         single { SessionState() }
         single { CartState() }
+        single { KitchenReadyNotifier() }
+        single { KitchenDisplayRepository(get<AppContainer>().database.posDao()) }
         single { CheckoutState() }
         single {
             SettingsState(
@@ -43,6 +48,7 @@ val appModule =
         viewModel { ReturnsViewModel(androidApplication(), get(), get<AppContainer>().lookupRepository, get(), get()) }
         viewModel { SessionViewModel(androidApplication(), get(), get(), get()) }
         viewModel { OrdersViewModel(get()) }
+        viewModel { KitchenDisplayViewModel(get(), get(), get(), get(), get()) }
         viewModel { InventoryViewModel(get(), get()) }
         viewModel { ProductsViewModel(androidApplication(), get(), get(), get()) }
         viewModel { ShiftsViewModel(androidApplication(), get(), get(), get()) }

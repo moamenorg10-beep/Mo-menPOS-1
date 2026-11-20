@@ -6,6 +6,8 @@ import com.moamen.pos.data.dao.PosDao
 import com.moamen.pos.data.dao.ReconciliationDao
 import com.moamen.pos.data.dao.ReportDao
 import com.moamen.pos.data.model.AppResult
+import com.moamen.pos.data.model.AuditAction
+import com.moamen.pos.data.model.AuditEntity
 import com.moamen.pos.data.model.CartItem
 import com.moamen.pos.data.model.CashTransaction
 import com.moamen.pos.data.model.Category
@@ -32,6 +34,7 @@ import com.moamen.pos.data.model.ReturnTransaction
 import com.moamen.pos.data.model.Shift
 import com.moamen.pos.data.model.StockItem
 import com.moamen.pos.data.model.Supplier
+import com.moamen.pos.data.model.TableNumbers
 import com.moamen.pos.data.model.UnitConversion
 import com.moamen.pos.data.model.User
 import com.moamen.pos.data.model.appResultOf
@@ -64,6 +67,20 @@ class PosRepository(
     val ordersCount: Flow<Int> = dao.observeOrdersCount()
 
     suspend fun updateOrder(order: Order) = dao.updateOrder(order)
+
+    /** يسجّل في سجل التدقيق إلغاء صنف بعد إرساله للمطبخ (خطة الطاولات، المرحلة 5). */
+    suspend fun logKitchenItemCancelled(
+        userId: Long?,
+        itemText: String,
+        details: String,
+    ): Long = dao.logAudit(AuditAction.KITCHEN_ITEM_CANCEL, AuditEntity.KITCHEN_ITEM, null, userId, before = itemText, details = details)
+
+    /** يسجّل في سجل التدقيق حذف طلب مفتوح فيه أصناف اتبعتت للمطبخ. */
+    suspend fun logKitchenOrderDiscarded(
+        userId: Long?,
+        itemsText: String,
+        details: String,
+    ): Long = dao.logAudit(AuditAction.KITCHEN_ORDER_DISCARD, AuditEntity.KITCHEN_ITEM, null, userId, before = itemsText, details = details)
 
     suspend fun updateCustomerCreditBalance(
         customerId: Long,
@@ -298,6 +315,8 @@ class PosRepository(
         userId: Long? = null,
         replaceOrderId: Long? = null,
         enableLoyaltyPoints: Boolean = true,
+        tableNumber: String? = null,
+        prepSecondsOverride: Int? = null,
     ): Long =
         runCheckout(
             dao,
@@ -325,6 +344,8 @@ class PosRepository(
             userId,
             replaceOrderId,
             enableLoyaltyPoints,
+            tableNumber,
+            prepSecondsOverride,
         )
 
     /**
@@ -364,6 +385,12 @@ class PosRepository(
         heldInvoice: HeldInvoice,
         items: List<HeldInvoiceItem>,
     ): Long = dao.insertHeldInvoiceWithItems(heldInvoice, items)
+
+    /** نفس اللي فوق، بس بيرفض ([TableNumbers.HELD_TABLE_TAKEN]) لو فيه طلب مفتوح على نفس رقم الطاولة. */
+    suspend fun insertHeldInvoiceWithItemsIfTableFree(
+        heldInvoice: HeldInvoice,
+        items: List<HeldInvoiceItem>,
+    ): Long = dao.insertHeldInvoiceWithItemsIfTableFree(heldInvoice, items)
 
     suspend fun deleteHeldInvoice(id: Long) {
         dao.deleteHeldInvoiceItems(id)

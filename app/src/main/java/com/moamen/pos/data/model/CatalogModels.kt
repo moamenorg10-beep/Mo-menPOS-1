@@ -62,6 +62,8 @@ data class Product(
     val updatedAt: Long = System.currentTimeMillis(),
     val uuid: String = newRowUuid(),
     val hlc: Long = 0L,
+    /** وقت التحضير بالثواني (اختياري). null = المنتج ما بيدخلش في حساب وقت الطلب في شاشة التحضير. */
+    val prepTimeSeconds: Int? = null,
 )
 
 /**

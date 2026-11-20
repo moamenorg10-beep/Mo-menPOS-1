@@ -56,6 +56,7 @@ import coil.compose.AsyncImage
 import com.moamen.pos.data.CategoryNames
 import com.moamen.pos.data.model.ProductVariantDraft
 import com.moamen.pos.data.model.ProductView
+import com.moamen.pos.domain.kitchen.PrepTimeInput
 import com.moamen.pos.ui.components.SearchableStringDropdown
 import com.moamen.pos.ui.icons.QrCodeScanner
 import com.moamen.pos.ui.icons.Refresh
@@ -68,51 +69,10 @@ import com.moamen.pos.util.Money
 import com.moamen.pos.util.Qty
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import java.util.Locale
-
-private data class VariantEditorValues(
-    val barcode: String = "",
-    val price: String = "",
-    val cost: String = "",
-    val quantity: String = "",
-    val minStock: String = "",
-)
-
-private fun parseVariantAttributes(input: String): List<Pair<String, List<String>>> {
-    if (input.isBlank()) return emptyList()
-    val parsed =
-        input.split(';').map { section ->
-            val parts = section.split(':', limit = 2)
-            if (parts.size != 2) return emptyList()
-            parts[0].trim() to
-                parts[1]
-                    .split(',')
-                    .map(String::trim)
-                    .filter(String::isNotBlank)
-                    .distinct()
-        }
-    if (parsed.any { it.first.isBlank() || it.second.isEmpty() } ||
-        parsed.map { it.first.lowercase(Locale.ROOT) }.distinct().size != parsed.size
-    ) {
-        return emptyList()
-    }
-    return parsed
-}
-
-private fun buildVariantCombinations(attributes: List<Pair<String, List<String>>>): List<Map<String, String>> {
-    if (attributes.isEmpty()) return emptyList()
-    var combinations = listOf(emptyMap<String, String>())
-    for ((attribute, values) in attributes) {
-        combinations =
-            combinations.flatMap { current ->
-                values.map { value -> current + (attribute to value) }
-            }
-    }
-    return combinations
-}
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
+@Suppress("LongParameterList") // حوار نموذج بحقول كتير؛ أي حقل جديد بيزوّد الـ baseline بتوقيع جديد
 fun AddEditProductDialog(
     productView: ProductView?,
     existingCategories: List<String>,
@@ -124,6 +84,8 @@ fun AddEditProductDialog(
     enableRecipes: Boolean = true,
     /** من الإعدادات: إخفاء نوع «BATCH» عند تعطيل تتبع الصلاحية والتشغيلات. */
     enableBatchTracking: Boolean = true,
+    /** من الإعدادات: إظهار حقل «وقت التحضير» لما شاشة التحضير تكون مفعّلة. */
+    enableKitchenDisplay: Boolean = false,
     onDismiss: () -> Unit,
     onGenerateBarcode: () -> String,
     onSave: (
@@ -145,6 +107,8 @@ fun AddEditProductDialog(
         variants: List<ProductVariantDraft>,
         /** مسار صورة المنتج المحفوظة على الجهاز، أو "" بلا صورة. */
         imageUri: String,
+        /** وقت التحضير بالثواني، أو null من غير وقت. */
+        prepTimeSeconds: Int?,
     ) -> Unit,
 ) {
     val product = productView?.product
@@ -160,6 +124,8 @@ fun AddEditProductDialog(
     var expiryDate by rememberSaveable { mutableStateOf("") }
     var batchNumber by rememberSaveable { mutableStateOf("") }
     var description by remember { mutableStateOf(product?.description ?: "") }
+    var prepTimeInput by remember { mutableStateOf(PrepTimeInput.toMinutesText(product?.prepTimeSeconds)) }
+    val prepTime = PrepTimeInput.parse(prepTimeInput)
     var trackingMode by remember { mutableStateOf(product?.trackingMode ?: "SIMPLE") }
     var variantsEnabled by rememberSaveable { mutableStateOf(false) }
     var variantAttributesInput by rememberSaveable { mutableStateOf("") }
@@ -423,6 +389,9 @@ fun AddEditProductDialog(
                         },
                     )
                 }
+                if (enableKitchenDisplay) {
+                    item { ProductPrepTimeField(prepTimeInput) { prepTimeInput = it } }
+                }
             }
         },
         confirmButton = {
@@ -468,8 +437,9 @@ fun AddEditProductDialog(
                     if (variantsEnabled) variantAttributes else emptyList(),
                     drafts,
                     imagePath,
+                    (prepTime as? PrepTimeInput.Parsed.Value)?.seconds,
                 )
-            }, enabled = canSaveVariants && !imageBusy) {
+            }, enabled = canSaveVariants && !imageBusy && prepTime !is PrepTimeInput.Parsed.Invalid) {
                 Text("حفظ")
             }
         },

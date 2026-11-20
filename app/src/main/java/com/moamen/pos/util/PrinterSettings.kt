@@ -1,5 +1,7 @@
 package com.moamen.pos.util
 
+import com.moamen.pos.data.model.Order
+
 data class PrinterSettings(
     val connectionType: String = "NONE", // "NONE" (لا طابعة)، "BLUETOOTH", "NETWORK", "USB"
     val bluetoothDeviceName: String = "XP-58C Bluetooth Thermal",
@@ -54,10 +56,26 @@ data class PrinterSettings(
     val appTaxEnabled: Boolean = true,
     /** الخصم اليدوي مفعّل في إعدادات التطبيق؟ لو لأ، سطر الخصم ما بيظهرش في الفاتورة. */
     val appDiscountEnabled: Boolean = true,
+    /** رقم الطاولة مفعّل في إعدادات التطبيق؟ لو لأ، سطر الطاولة ما بيظهرش في الفاتورة ولا بون التحضير. */
+    val appTableNumbersEnabled: Boolean = false,
+    /** عنوان سطر الطاولة (من `strings.xml` وقت القراءة، علشان كود التوليد ما بيحملش نصوص). */
+    val tableLabel: String = DEFAULT_EMPTY_STRING,
+    /** عنوان بون الدفعة الإضافية (من `strings.xml` وقت الطباعة، غير مخزّن). فاضي = من غير عنوان. */
+    val kitchenAdditionLabel: String = DEFAULT_EMPTY_STRING,
+    /** علامة البند الملغي على بون المطبخ (غير مخزّنة). */
+    val kitchenCancelledLabel: String = DEFAULT_EMPTY_STRING,
+    /** عنوان بون إلغاء أصناف اتبعتت للمطبخ (غير مخزّن). */
+    val kitchenCancelHeader: String = DEFAULT_EMPTY_STRING,
 ) {
     /** سطر الضريبة يظهر فقط لو مفعّل في إعدادات التطبيق وفي إعدادات الفاتورة. */
     val showTaxRow: Boolean get() = receiptShowTax && appTaxEnabled
 
     /** سطر الخصم يظهر فقط لو مفعّل في إعدادات التطبيق وفي إعدادات الفاتورة. */
     val showDiscountRow: Boolean get() = receiptShowDiscount && appDiscountEnabled
+
+    /** سطر رقم الطاولة يظهر لو الميزة مفعّلة وعنوانه متوفر. */
+    val showTableRow: Boolean get() = appTableNumbersEnabled && tableLabel.isNotBlank()
+
+    /** رقم الطاولة اللي يتكتب على [order]، أو null لو الميزة مقفولة أو الطلب من غير طاولة. */
+    fun tableNumberFor(order: Order): String? = order.tableNumber?.takeIf { showTableRow && it.isNotBlank() }
 }

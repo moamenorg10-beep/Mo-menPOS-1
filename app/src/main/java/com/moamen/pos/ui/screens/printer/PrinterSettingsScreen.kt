@@ -31,11 +31,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.moamen.pos.R
 import com.moamen.pos.data.model.Order
 import com.moamen.pos.data.model.OrderItem
 import com.moamen.pos.data.model.OrderStatus
@@ -51,6 +53,7 @@ import com.moamen.pos.ui.viewmodel.PosViewModel
 import com.moamen.pos.ui.viewmodel.SessionViewModel
 import com.moamen.pos.ui.viewmodel.SettingsViewModel
 import com.moamen.pos.util.ImageStorage
+import com.moamen.pos.util.PrintStation
 import com.moamen.pos.util.PrinterConfigManager
 import com.moamen.pos.util.ReceiptBitmapRenderer
 import org.koin.androidx.compose.koinViewModel
@@ -65,6 +68,7 @@ fun PrinterSettingsScreen(
     val context = LocalContext.current
     val sessionViewModel: SessionViewModel = koinViewModel()
     val currentSavedSettings by viewModel.printerSettings.collectAsStateWithLifecycle()
+    val allCategories by viewModel.allCategories.collectAsStateWithLifecycle()
 
     var selectedTab by remember { mutableIntStateOf(0) } // 0: الاتصال والربط, 1: تخصيص الفاتورة, 2: المعاينة الحية
 
@@ -248,6 +252,25 @@ fun PrinterSettingsScreen(
                     text = { Text("المطبخ", fontWeight = if (selectedTab == 3) FontWeight.Bold else FontWeight.Normal, fontSize = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false) },
                     icon = { Icon(Icons.Default.Print, contentDescription = null, modifier = Modifier.size(18.dp)) },
                 )
+                // تبويب المحطات بيظهر بس لما زر «محطات الطباعة المتعددة» مفعّل
+                if (appSettings.enableMultiPrintStations) {
+                    Tab(
+                        selected = selectedTab == 4,
+                        onClick = { selectedTab = 4 },
+                        text = {
+                            Text(
+                                stringResource(R.string.printer_tab_stations),
+                                fontWeight = if (selectedTab == 4) FontWeight.Bold else FontWeight.Normal,
+                                fontSize = 13.sp,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                                softWrap = false,
+                            )
+                        },
+                        icon = { Icon(Icons.Default.Print, contentDescription = null, modifier = Modifier.size(18.dp)) },
+                        modifier = Modifier.testTag("printer_stations_tab"),
+                    )
+                }
             }
 
             when (selectedTab) {
@@ -288,6 +311,18 @@ fun PrinterSettingsScreen(
                         activeSettings = activeSettings,
                         kitchenPreviewText = kitchenPreviewText,
                     )
+                }
+
+                4 -> {
+                    if (appSettings.enableMultiPrintStations) {
+                        PrinterStationsTab(
+                            defaultStation = PrintStation.fromSettings(currentSavedSettings),
+                            printerSettings = currentSavedSettings,
+                            categories = allCategories,
+                            btPermissionLauncher = btPermissionLauncher,
+                            bluetoothPrintersState = bluetoothPrintersState,
+                        )
+                    }
                 }
             }
         }

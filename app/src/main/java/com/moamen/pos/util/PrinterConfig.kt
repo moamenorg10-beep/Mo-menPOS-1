@@ -17,127 +17,13 @@ import java.util.Locale
 internal const val DEFAULT_EMPTY_STRING = ""
 
 object PrinterConfigManager : PrinterTicketsAndLabels() {
-    private const val PREFS_NAME = "momen_pos_printer_prefs"
-    private const val SAMPLE_TAX_NUMBER = "300987654300003"
-    private const val SAMPLE_PHONE = "01000000000"
-    private const val SAMPLE_ADDRESS = "القاهرة - مصر"
-    private const val SAMPLE_FOOTER_NOTE = "فاتورة ضريبية مبسطة صالحة للاسترجاع خلال 14 يوم"
-
-    fun getSettings(context: Context): PrinterSettings {
-        val prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
-        return PrinterSettings(
-            connectionType = prefs.getString("connectionType", "NONE") ?: "NONE",
-            bluetoothDeviceName = prefs.getString("bluetoothDeviceName", "XP-58C Bluetooth Thermal") ?: "XP-58C Bluetooth Thermal",
-            bluetoothMacAddress = prefs.getString("bluetoothMacAddress", "") ?: "",
-            networkIpAddress = prefs.getString("networkIpAddress", "192.168.1.100") ?: "192.168.1.100",
-            networkPort = prefs.getInt("networkPort", 9100).takeIf { it in 1..65535 } ?: 9100,
-            paperWidth = prefs.getInt("paperWidth", 80).let { if (it == 58) 58 else 80 },
-            showLogo = prefs.getBoolean("showLogo", true),
-            logoUri =
-                run {
-                    val raw = prefs.getString("logoUri", "") ?: ""
-                    var resolved = ImageStorage.resolveImagePath(context, raw, "invoice_logo")
-                    if (resolved.isBlank()) {
-                        val appLogo = AppSettingsManager.getSettings(context).storeLogoUri
-                        resolved = ImageStorage.resolveImagePath(context, appLogo, "store_logo")
-                    }
-                    if (resolved != raw && resolved.isNotBlank()) {
-                        prefs.edit().putString("logoUri", resolved).apply()
-                    }
-                    resolved
-                },
-            logoPreset = prefs.getString("logoPreset", "RESTAURANT") ?: "RESTAURANT",
-            storeName = prefs.getString("storeName", "المتجر") ?: "المتجر",
-            storeSubtitle = prefs.getString("storeSubtitle", "مطعم وكافيه - مأكولات ومشروبات") ?: "مطعم وكافيه - مأكولات ومشروبات",
-            branchName = prefs.getString("branchName", "الفرع الرئيسي") ?: "الفرع الرئيسي",
-            taxNumber = prefs.getString("taxNumber", "")?.takeUnless { it == SAMPLE_TAX_NUMBER }.orEmpty(),
-            phone = prefs.getString("phone", "")?.takeUnless { it == SAMPLE_PHONE }.orEmpty(),
-            address = prefs.getString("address", "")?.takeUnless { it == SAMPLE_ADDRESS }.orEmpty(),
-            welcomeMessage =
-                prefs.getString("welcomeMessage", "أهلاً وسهلاً بكم في مطعمنا! نتشرف بخدمتكم دائماً")
-                    ?: "أهلاً وسهلاً بكم في مطعمنا! نتشرف بخدمتكم دائماً",
-            footerMessage =
-                prefs.getString("footerMessage", "شكراً لزيارتكم! نتشرف بخدمتكم دائماً") ?: "شكراً لزيارتكم! نتشرف بخدمتكم دائماً",
-            footerNote = prefs.getString("footerNote", "")?.takeUnless { it == SAMPLE_FOOTER_NOTE }.orEmpty(),
-            autoPrintOnCheckout = prefs.getBoolean("autoPrintOnCheckout", true),
-            openCashDrawer = prefs.getBoolean("openCashDrawer", true),
-            autoCutPaper = prefs.getBoolean("autoCutPaper", true),
-            printFoodCostMerchantCopy = prefs.getBoolean("printFoodCostMerchantCopy", false),
-            copiesCount = prefs.getInt("copiesCount", 1).coerceIn(1, 5),
-            receiptStyle = if (prefs.getString("receiptStyle", "BOXED") == "TEXT") "TEXT" else "BOXED",
-            rasterWidthDots = prefs.getInt("rasterWidthDots", 576).let { if (it == 512) 512 else 576 },
-            rasterMode = if (prefs.getString("rasterMode", "GSV0") == "ESC_STAR") "ESC_STAR" else "GSV0",
-            rasterThreshold = prefs.getInt("rasterThreshold", 160).coerceIn(100, 220),
-            receiptShowAddons = prefs.getBoolean("receiptShowAddons", true),
-            receiptShowItemNotes = prefs.getBoolean("receiptShowItemNotes", false),
-            receiptShowItemDiscount = prefs.getBoolean("receiptShowItemDiscount", true),
-            receiptShowCustomerInfo = prefs.getBoolean("receiptShowCustomerInfo", true),
-            receiptShowPaymentMethod = prefs.getBoolean("receiptShowPaymentMethod", true),
-            receiptShowTax = prefs.getBoolean("receiptShowTax", true),
-            receiptShowDiscount = prefs.getBoolean("receiptShowDiscount", true),
-            kitchenAutoPrint = prefs.getBoolean("kitchenAutoPrint", false),
-            kitchenShowOrderNumber = prefs.getBoolean("kitchenShowOrderNumber", true),
-            kitchenShowDateTime = prefs.getBoolean("kitchenShowDateTime", true),
-            kitchenShowOrderType = prefs.getBoolean("kitchenShowOrderType", true),
-            kitchenShowCustomerName = prefs.getBoolean("kitchenShowCustomerName", true),
-            kitchenShowDeliveryInfo = prefs.getBoolean("kitchenShowDeliveryInfo", false),
-            kitchenShowAddons = prefs.getBoolean("kitchenShowAddons", true),
-            kitchenShowItemNotes = prefs.getBoolean("kitchenShowItemNotes", true),
-            appTaxEnabled = AppSettingsManager.isTaxEnabled(context),
-            appDiscountEnabled = AppSettingsManager.isManualDiscountEnabled(context),
-        )
-    }
+    fun getSettings(context: Context): PrinterSettings = PrinterSettingsStore.getSettings(context)
 
     fun saveSettings(
         context: Context,
         settings: PrinterSettings,
     ) {
-        val prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
-        prefs.edit().apply {
-            putString("connectionType", settings.connectionType)
-            putString("bluetoothDeviceName", settings.bluetoothDeviceName)
-            putString("bluetoothMacAddress", settings.bluetoothMacAddress)
-            putString("networkIpAddress", settings.networkIpAddress)
-            putInt("networkPort", settings.networkPort)
-            putInt("paperWidth", settings.paperWidth)
-            putBoolean("showLogo", settings.showLogo)
-            putString("logoUri", settings.logoUri)
-            putString("logoPreset", settings.logoPreset)
-            putString("storeName", settings.storeName)
-            putString("storeSubtitle", settings.storeSubtitle)
-            putString("branchName", settings.branchName)
-            putString("taxNumber", settings.taxNumber)
-            putString("phone", settings.phone)
-            putString("address", settings.address)
-            putString("welcomeMessage", settings.welcomeMessage)
-            putString("footerMessage", settings.footerMessage)
-            putString("footerNote", settings.footerNote)
-            putBoolean("autoPrintOnCheckout", settings.autoPrintOnCheckout)
-            putBoolean("openCashDrawer", settings.openCashDrawer)
-            putBoolean("autoCutPaper", settings.autoCutPaper)
-            putBoolean("printFoodCostMerchantCopy", settings.printFoodCostMerchantCopy)
-            putInt("copiesCount", settings.copiesCount)
-            putString("receiptStyle", settings.receiptStyle)
-            putInt("rasterWidthDots", settings.rasterWidthDots)
-            putString("rasterMode", settings.rasterMode)
-            putInt("rasterThreshold", settings.rasterThreshold)
-            putBoolean("receiptShowAddons", settings.receiptShowAddons)
-            putBoolean("receiptShowItemNotes", settings.receiptShowItemNotes)
-            putBoolean("receiptShowItemDiscount", settings.receiptShowItemDiscount)
-            putBoolean("receiptShowCustomerInfo", settings.receiptShowCustomerInfo)
-            putBoolean("receiptShowPaymentMethod", settings.receiptShowPaymentMethod)
-            putBoolean("receiptShowTax", settings.receiptShowTax)
-            putBoolean("receiptShowDiscount", settings.receiptShowDiscount)
-            putBoolean("kitchenAutoPrint", settings.kitchenAutoPrint)
-            putBoolean("kitchenShowOrderNumber", settings.kitchenShowOrderNumber)
-            putBoolean("kitchenShowDateTime", settings.kitchenShowDateTime)
-            putBoolean("kitchenShowOrderType", settings.kitchenShowOrderType)
-            putBoolean("kitchenShowCustomerName", settings.kitchenShowCustomerName)
-            putBoolean("kitchenShowDeliveryInfo", settings.kitchenShowDeliveryInfo)
-            putBoolean("kitchenShowAddons", settings.kitchenShowAddons)
-            putBoolean("kitchenShowItemNotes", settings.kitchenShowItemNotes)
-            apply()
-        }
+        PrinterSettingsStore.saveSettings(context, settings)
     }
 
     fun generateCustomizedEscPosBytes(
@@ -243,6 +129,7 @@ object PrinterConfigManager : PrinterTicketsAndLabels() {
             writeLine("رقم الفاتورة:   ${order.orderNumber}")
             writeLine("تاريخ الطلب:   $dateStr")
             writeLine("نوع الطلب:     $typeLabel")
+            settings.tableNumberFor(order)?.let { writeLine("${settings.tableLabel}:   $it") }
             writeLine("العميل/الطاولة: ${order.customerName}")
             if (settings.receiptShowCustomerInfo) {
                 if (order.customerPhone.isNotBlank()) writeLine("رقم الهاتف:    ${order.customerPhone}")

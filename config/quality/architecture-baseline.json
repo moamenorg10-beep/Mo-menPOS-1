@@ -292,7 +292,7 @@
     "app/src/main/java/com/moamen/pos/util/BidiText.kt": 3,
     "app/src/main/java/com/moamen/pos/util/EscPosHelper.kt": 121,
     "app/src/main/java/com/moamen/pos/util/Money.kt": 3,
-    "app/src/main/java/com/moamen/pos/util/PrinterConfig.kt": 48,
+    "app/src/main/java/com/moamen/pos/util/PrinterConfig.kt": 36,
     "app/src/main/java/com/moamen/pos/util/PrinterSettings.kt": 5,
     "app/src/main/java/com/moamen/pos/util/PrinterTicketsAndLabels.kt": 68,
     "app/src/main/java/com/moamen/pos/util/PrinterTransport.kt": 15,

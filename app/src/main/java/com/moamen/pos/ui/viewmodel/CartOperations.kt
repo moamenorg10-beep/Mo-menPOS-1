@@ -15,6 +15,7 @@ import com.moamen.pos.data.model.ProductVariantView
 import com.moamen.pos.data.repository.LookupRepository
 import com.moamen.pos.data.repository.PosRepository
 import com.moamen.pos.util.AppSettings
+import com.moamen.pos.util.PrinterSettings
 import com.moamen.pos.util.SoundHelper
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -46,7 +47,13 @@ internal class CartOperations(
     internal val appSettings: () -> AppSettings,
     internal val heldInvoices: () -> List<HeldInvoiceWithDetails>,
     internal val allProductAddons: () -> List<ProductAddon>,
+    receiptSettings: () -> PrinterSettings = { PrinterSettings() },
+    currentUserId: () -> Long? = { null },
 ) {
+    /** الإرسال للمطبخ بدفعات (المرحلة 5): بيشارك السلة والصلاحيات مع باقي عمليات السلة. */
+    internal val kitchen =
+        KitchenOperations(scope, repository, lookups, permissions, context, state, appSettings, receiptSettings, currentUserId)
+
     internal val _cart = state.cart
     internal val _productVariantSelection = state.productVariantSelection
     internal val _editingOrderId = state.editingOrderId
@@ -64,6 +71,16 @@ internal class CartOperations(
         appSettings().enableWeightSales &&
             product.categoryId?.let { id -> lookups.getCategoryById(id)?.allowDecimalQty } == true
 
+    /**
+     * السطر اللي عمليات السلة (إضافة، كمية، ملاحظة، خصم، حذف) بتتطبق عليه لـ(صنف، حجم): المعلّق، يعني اللي
+     * لسه ما اتبعتش للمطبخ. السطر المرسل مقفول (الإضافة بعد الإرسال بتبقى سطر جديد). وقت تعديل فاتورة مدفوعة
+     * مفيش قفل. من غير زر الإرسال بدفعات مفيش أسطر مرسلة، فالسلوك زي ما كان بالظبط.
+     */
+    private fun List<CartItem>.indexOfLine(
+        productId: Long,
+        variantId: Long?,
+    ): Int = indexOfFirst { it.product.id == productId && it.variant?.id == variantId && (!it.isSent || _editingOrderId.value != null) }
+
     internal fun heldItemsFrom(cartItems: List<CartItem>): List<HeldInvoiceItem> =
         cartItems.map { item ->
             HeldInvoiceItem(
@@ -76,6 +93,11 @@ internal class CartOperations(
                 addonIds = item.selectedAddons.joinToString(",") { it.id.toString() },
                 variantId = item.variant?.id,
                 variantName = item.variant?.name.orEmpty(),
+                kitchenBatch = item.kitchenBatch,
+                kitchenStatus = item.kitchenStatus,
+                kitchenSentAt = item.kitchenSentAt,
+                kitchenReadyAt = item.kitchenReadyAt,
+                kitchenCancelledAt = item.kitchenCancelledAt,
             )
         }
 
@@ -146,7 +168,7 @@ internal class CartOperations(
         variantId: Long?,
     ) {
         val current = _cart.value.toMutableList()
-        val index = current.indexOfFirst { it.product.id == productId && it.variant?.id == variantId }
+        val index = current.indexOfLine(productId, variantId)
         if (index >= 0) {
             current[index] =
                 current[index].copy(
@@ -162,7 +184,7 @@ internal class CartOperations(
         variantId: Long?,
     ) {
         val current = _cart.value.toMutableList()
-        val index = current.indexOfFirst { it.product.id == productId && it.variant?.id == variantId }
+        val index = current.indexOfLine(productId, variantId)
         if (index >= 0) {
             current[index] =
                 current[index].copy(
@@ -211,7 +233,7 @@ internal class CartOperations(
         variant: ProductVariant? = null,
     ) {
         val current = _cart.value.toMutableList()
-        val index = current.indexOfFirst { it.product.id == product.id && it.variant?.id == variant?.id }
+        val index = current.indexOfLine(product.id, variant?.id)
         if (index >= 0) {
             val existing = current[index]
             current[index] = existing.copy(quantity = existing.quantity + 1000L)
@@ -231,7 +253,7 @@ internal class CartOperations(
         variantId: Long?,
     ) {
         val current = _cart.value.toMutableList()
-        val index = current.indexOfFirst { it.product.id == productId && it.variant?.id == variantId }
+        val index = current.indexOfLine(productId, variantId)
         if (index >= 0) {
             val item = current[index]
             if (quantity % 1000L != 0L) {
@@ -242,7 +264,7 @@ internal class CartOperations(
                         }
                     } else {
                         val list = _cart.value.toMutableList()
-                        val idx = list.indexOfFirst { it.product.id == productId && it.variant?.id == variantId }
+                        val idx = list.indexOfLine(productId, variantId)
                         if (idx >= 0) {
                             if (quantity <= 0L) {
                                 list.removeAt(idx)
@@ -270,7 +292,7 @@ internal class CartOperations(
         variantId: Long?,
     ) {
         val current = _cart.value.toMutableList()
-        val index = current.indexOfFirst { it.product.id == productId && it.variant?.id == variantId }
+        val index = current.indexOfLine(productId, variantId)
         if (index >= 0) {
             current[index] = current[index].copy(itemNote = note.trim())
             _cart.value = current
@@ -283,7 +305,7 @@ internal class CartOperations(
         variantId: Long?,
     ) {
         val current = _cart.value.toMutableList()
-        val index = current.indexOfFirst { it.product.id == productId && it.variant?.id == variantId }
+        val index = current.indexOfLine(productId, variantId)
         if (index >= 0) {
             current[index] = current[index].copy(selectedAddons = addons)
             _cart.value = current
@@ -297,7 +319,7 @@ internal class CartOperations(
         variantId: Long?,
     ) {
         val current = _cart.value.toMutableList()
-        val index = current.indexOfFirst { it.product.id == productId && it.variant?.id == variantId }
+        val index = current.indexOfLine(productId, variantId)
         if (index >= 0) {
             current[index] =
                 current[index].copy(
@@ -312,7 +334,8 @@ internal class CartOperations(
         productId: Long,
         variantId: Long?,
     ) {
-        _cart.value = _cart.value.filterNot { it.product.id == productId && it.variant?.id == variantId }
+        val index = _cart.value.indexOfLine(productId, variantId)
+        if (index >= 0) _cart.value = _cart.value.toMutableList().also { it.removeAt(index) }
     }
 
     fun clearCart() {
@@ -321,6 +344,8 @@ internal class CartOperations(
         _orderDiscountValue.value = 0.0
         _redeemedPoints.value = 0
         _editingOrderId.value = null
+        state.tableNumber.value = null
+        state.prepSecondsOverride.value = null
     }
 
     fun onBarcodeScanned(

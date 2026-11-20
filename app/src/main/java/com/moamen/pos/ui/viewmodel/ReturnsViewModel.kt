@@ -3,6 +3,7 @@ package com.moamen.pos.ui.viewmodel
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import com.moamen.pos.R
 import com.moamen.pos.data.model.Order
 import com.moamen.pos.data.model.OrderItem
 import com.moamen.pos.data.model.ReturnItem
@@ -28,7 +29,8 @@ class ReturnsViewModel(
     settingsState: SettingsState,
 ) : AndroidViewModel(application) {
     private val permissions = PermissionGate { sessionState.currentUser.value }
-    private val receipt = ReceiptContext(settingsState, repository, { sessionState.currentUser.value })
+    private val receipt =
+        ReceiptContext(settingsState, repository, { sessionState.currentUser.value }, application.getString(R.string.receipt_table_label))
 
     private val orderOps =
         OrderOperations(

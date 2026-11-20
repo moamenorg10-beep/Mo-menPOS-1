@@ -49,6 +49,7 @@ import com.moamen.pos.navigation.CustomersRoute
 import com.moamen.pos.navigation.DashboardRoute
 import com.moamen.pos.navigation.ExpensesRoute
 import com.moamen.pos.navigation.InventoryRoute
+import com.moamen.pos.navigation.KitchenDisplayRoute
 import com.moamen.pos.navigation.LoginRoute
 import com.moamen.pos.navigation.OrdersHistoryRoute
 import com.moamen.pos.navigation.PrinterSettingsRoute
@@ -63,6 +64,7 @@ import com.moamen.pos.navigation.SuppliersRoute
 import com.moamen.pos.navigation.SyncSettingsRoute
 import com.moamen.pos.navigation.UserPermissionsRoute
 import com.moamen.pos.navigation.appRouteFromKey
+import com.moamen.pos.navigation.isRouteAllowed
 import com.moamen.pos.navigation.navigateTo
 import com.moamen.pos.ui.components.activityPartiesViewModel
 import com.moamen.pos.ui.screens.ActivationScreen
@@ -79,6 +81,8 @@ import com.moamen.pos.ui.screens.appsettings.AppSettingsScreen
 import com.moamen.pos.ui.screens.customers.CustomersScreen
 import com.moamen.pos.ui.screens.dashboard.DashboardScreen
 import com.moamen.pos.ui.screens.inventory.InventoryScreen
+import com.moamen.pos.ui.screens.kitchen.KitchenDisplayScreen
+import com.moamen.pos.ui.screens.kitchen.KitchenReadyBanner
 import com.moamen.pos.ui.screens.pos.PosScreen
 import com.moamen.pos.ui.screens.printer.PrinterSettingsScreen
 import com.moamen.pos.ui.screens.products.ProductsScreen
@@ -302,23 +306,7 @@ fun MomenPosApp(viewModel: PosViewModel) {
     }
 
     fun navigateWithPermission(route: AppRoute) {
-        val user = currentUser
-        val allowed =
-            when (route) {
-                SalesPosRoute -> user?.canAccessPos == true
-                InventoryRoute, ProductsRoute -> user?.canAccessInventory == true
-                ReportsRoute, OrdersHistoryRoute -> user?.canAccessReports == true
-                PurchasesRoute -> user?.canAccessPurchases == true
-                ExpensesRoute -> user?.canAccessExpenses == true
-                CashSafeRoute -> user?.canAccessCashSafe == true
-                ReturnsRoute -> user?.canAccessReturns == true
-                RecipeBomRoute -> user?.canAccessRecipes == true
-                ShiftsRoute -> user?.canAccessShifts == true
-                AppSettingsRoute, PrinterSettingsRoute, BackupRestoreRoute, SyncSettingsRoute -> user?.canAccessSettings == true
-                UserPermissionsRoute -> user?.canManageUsers == true
-                CustomersRoute, SuppliersRoute -> user?.canAccessPos == true
-                else -> user != null
-            }
+        val allowed = isRouteAllowed(currentUser, route)
         if (allowed) {
             navController.navigateTo(route)
         } else {
@@ -465,6 +453,9 @@ fun MomenPosApp(viewModel: PosViewModel) {
                         onBack = { navController.popBackStack() },
                     )
                 }
+                composable<KitchenDisplayRoute> {
+                    KitchenDisplayScreen(onBack = { navController.popBackStack() })
+                }
                 composable<LoginRoute> {
                     LoginScreen(
                         viewModel = viewModel,
@@ -491,6 +482,8 @@ fun MomenPosApp(viewModel: PosViewModel) {
                         navigateWithPermission(SalesPosRoute)
                     },
                 )
+                // تنبيه الكاشير لما طلب يجهز في شاشة التحضير
+                KitchenReadyBanner()
                 // «استعادة على أي حال» بتأكيد مزدوج حين مُنعت استعادة أو إعادة تهيئة لوجود عمليات لم تُرفع
                 SyncDestructiveDialog()
             }

@@ -24,6 +24,10 @@ data class HeldInvoice(
     val customerPhone: String = "",
     val customerAddress: String = "",
     val createdAt: Long = System.currentTimeMillis(),
+    /** رقم الطاولة (انظر [Order.tableNumber]). null = من غير طاولة. */
+    val tableNumber: String? = null,
+    /** وقت تحضير الطلب بالثواني لو الشيف عدّله يدوياً (انظر [Order.prepSecondsOverride]). */
+    val prepSecondsOverride: Int? = null,
 )
 
 @Entity(
@@ -62,6 +66,14 @@ data class HeldInvoiceItem(
     val addonIds: String = "",
     val variantId: Long? = null,
     @ColumnInfo(defaultValue = "") val variantName: String = "",
+    /** حقول المطبخ (انظر [OrderItem]): الطلب المفتوح هو اللي بيتبعت منه للمطبخ قبل الدفع. */
+    @ColumnInfo(defaultValue = "0")
+    val kitchenBatch: Int = 0,
+    @ColumnInfo(defaultValue = KitchenItemStatus.NEW)
+    val kitchenStatus: String = KitchenItemStatus.NEW,
+    val kitchenSentAt: Long? = null,
+    val kitchenReadyAt: Long? = null,
+    val kitchenCancelledAt: Long? = null,
 )
 
 data class HeldInvoiceWithDetails(
@@ -69,5 +81,5 @@ data class HeldInvoiceWithDetails(
     val cartItems: List<CartItem>,
 ) {
     val totalAmount: Long get() = cartItems.sumOf { it.subtotal }
-    val totalItemsCount: Long get() = cartItems.sumOf { it.quantity }
+    val totalItemsCount: Long get() = cartItems.filterNot { it.isCancelled }.sumOf { it.quantity }
 }

@@ -148,7 +148,7 @@ fun PosProductGrid(
             }
         }
         items(products, key = { LazyKeys.product(it.id) }) { product ->
-            val inCartQuantity = cart.filter { it.product.id == product.id }.sumOf { it.quantity }
+            val inCartQuantity = cart.filter { it.product.id == product.id && !it.isCancelled }.sumOf { it.quantity }
             ArabicProductPosCard(
                 product = product,
                 categoryName = product.categoryId?.let { categoryNameById[it] }.orEmpty(),

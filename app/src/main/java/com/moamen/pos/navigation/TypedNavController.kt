@@ -22,6 +22,7 @@ private val routeNavigators: Map<AppRoute, NavController.() -> Unit> =
         AppSettingsRoute to { navigate(AppSettingsRoute) },
         SyncSettingsRoute to { navigate(SyncSettingsRoute) },
         ShiftsRoute to { navigate(ShiftsRoute) },
+        KitchenDisplayRoute to { navigate(KitchenDisplayRoute) },
         LoginRoute to { navigate(LoginRoute) },
         UserPermissionsRoute to { navigate(UserPermissionsRoute) },
     )

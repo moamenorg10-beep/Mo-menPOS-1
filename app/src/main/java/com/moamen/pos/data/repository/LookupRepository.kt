@@ -22,6 +22,10 @@ class LookupRepository(
 
     suspend fun getCategoryById(id: Long): Category? = dao.getCategoryById(id)
 
+    /** تصنيف كل منتج من [productIds] (null = منتج بلا تصنيف أو اتحذف). بيتستخدم لتوزيع بون التحضير على المحطات. */
+    suspend fun getProductCategoryIds(productIds: Collection<Long>): Map<Long, Long?> =
+        productIds.distinct().associateWith { dao.getProductById(it)?.categoryId }
+
     suspend fun getReturnTransactionById(returnId: Long): ReturnTransaction? = dao.getReturnTransactionById(returnId)
 
     suspend fun getReturnTransactionsForOrderSync(orderId: Long): List<ReturnTransaction> = dao.getReturnTransactionsForOrderSync(orderId)

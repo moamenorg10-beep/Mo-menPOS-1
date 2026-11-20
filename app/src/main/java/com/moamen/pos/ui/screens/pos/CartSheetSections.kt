@@ -59,6 +59,7 @@ fun CartSheetHeader(
     editingOrderId: Long?,
     viewModel: PosViewModel,
 ) {
+    val requestClearCart = rememberClearCartAction(cart, editingOrderId, uiState)
     Row(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.SpaceBetween,
@@ -70,7 +71,7 @@ fun CartSheetHeader(
             fontWeight = FontWeight.Bold,
         )
         IconButton(
-            onClick = { uiState.showClearCartConfirmation = true },
+            onClick = requestClearCart,
             enabled = cart.isNotEmpty(),
         ) {
             Icon(Icons.Default.Delete, contentDescription = "تفريغ السلة", tint = Color.Gray)
@@ -306,6 +307,7 @@ fun CartItemsList(
     appSettings: AppSettings,
     viewModel: PosViewModel,
     uiState: PosScreenState,
+    editingOrderId: Long? = null,
 ) {
     // قائمة أصناف السلة
     Text("قائمة الأصناف المطلوبة:", fontSize = 13.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface)
@@ -342,15 +344,7 @@ fun CartItemsList(
         }
     } else {
         cart.forEach { item ->
-            ArabicCartItemRow(
-                item = item,
-                currencySymbol = appSettings.currencySymbol,
-                onIncrement = { viewModel.addToCart(item.product, variant = item.variant) },
-                onDecrement = { viewModel.updateCartQuantity(item.product.id, item.quantity - 1000L, item.variant?.id) },
-                onRemove = { viewModel.removeFromCart(item.product.id, item.variant?.id) },
-                onDiscountClick = { uiState.selectedItemForDiscount = item },
-                onNoteClick = { uiState.selectedItemForNote = item },
-            )
+            KitchenAwareCartItem(item, appSettings, viewModel, uiState, editingOrderId)
         }
     }
 }

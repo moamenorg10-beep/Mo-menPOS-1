@@ -189,7 +189,12 @@ class PosViewModel(
             appSettings = { _appSettings.value },
             heldInvoices = { _heldInvoicesWithDetails.value },
             allProductAddons = { _allProductAddons.value },
+            receiptSettings = { receiptSettings() },
+            currentUserId = { _currentUser.value?.id },
         )
+
+    /** الإرسال للمطبخ بدفعات والإلغاء بعد الإرسال (المرحلة 5). */
+    internal val kitchen get() = cartOps.kitchen
 
     private val _cart = cartState.cart
     val cart: StateFlow<List<CartItem>> = _cart.asStateFlow()
@@ -207,6 +212,10 @@ class PosViewModel(
     val editingOrderId: StateFlow<Long?> = _editingOrderId.asStateFlow()
 
     fun cancelOrderEdit() = cartOps.cancelOrderEdit()
+
+    val tableNumber: StateFlow<String?> = cartState.tableNumber.asStateFlow()
+
+    fun setTableNumber(raw: String?) = cartOps.setTableNumber(raw)
 
     val cartTotal: StateFlow<Long> =
         _cart
@@ -473,8 +482,6 @@ class PosViewModel(
                         .filter { it.isNotEmpty() }
                 (listOf("الكل") + fromDb + fromCustom).distinct()
             }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), listOf("الكل"))
-
-    private fun loadInitialAddons(): List<ProductAddon> = emptyList()
 
     // --- الطلبات والمرتجعات ---
     // إعادة الطباعة والإلغاء والمرتجعات في ReturnsViewModel؛ تحميل الطلب للتعديل هنا لأنه يكتب حالة السلة.

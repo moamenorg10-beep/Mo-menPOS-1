@@ -54,6 +54,7 @@ object EscPosHelper {
         items: List<OrderItem>,
         storeName: String = DEFAULT_STORE_NAME,
         currencySymbol: String = DEFAULT_CURRENCY_SYMBOL,
+        settings: PrinterSettings? = null,
     ): String {
         val sdf = AppDateFormatter("yyyy/MM/dd HH:mm", Locale.forLanguageTag("ar"))
         val dateStr = sdf.format(Date(order.createdAt))
@@ -72,6 +73,7 @@ object EscPosHelper {
         sb.appendLine("رقم الفاتورة:  ${order.orderNumber}")
         sb.appendLine("التاريخ:       $dateStr")
         sb.appendLine("نوع الطلب:     $typeLabel")
+        settings?.tableNumberFor(order)?.let { sb.appendLine("${settings.tableLabel}:   $it") }
         sb.appendLine("العميل/الطاولة: ${order.customerName}")
         if (order.customerPhone.isNotBlank()) sb.appendLine("رقم الهاتف:    ${order.customerPhone}")
         if (order.customerAddress.isNotBlank()) sb.appendLine("عنوان التوصيل: ${order.customerAddress}")

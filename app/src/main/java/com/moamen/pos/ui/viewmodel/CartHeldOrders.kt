@@ -1,11 +1,13 @@
 package com.moamen.pos.ui.viewmodel
 
+import com.moamen.pos.R
 import com.moamen.pos.data.model.CartItem
 import com.moamen.pos.data.model.HeldInvoice
 import com.moamen.pos.data.model.HeldInvoiceWithDetails
 import com.moamen.pos.data.model.Order
 import com.moamen.pos.data.model.OrderType
 import com.moamen.pos.data.model.Product
+import com.moamen.pos.data.model.TableNumbers
 import com.moamen.pos.util.SoundHelper
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
@@ -31,9 +33,10 @@ internal fun CartOperations.holdCurrentCart(
     }
 
     scope.launch {
+        val table = tableNumberToPersist()
         val note =
             referenceNote.trim().ifBlank {
-                "فاتورة معلقة #${(heldInvoices().size + 1)}"
+                table?.let { context.getString(R.string.table_held_note, it) } ?: "فاتورة معلقة #${(heldInvoices().size + 1)}"
             }
 
         val heldInvoice =
@@ -48,11 +51,17 @@ internal fun CartOperations.holdCurrentCart(
                 customerPhone = _customerPhone.value,
                 customerAddress = _customerAddress.value,
                 createdAt = System.currentTimeMillis(),
+                tableNumber = table,
+                prepSecondsOverride = state.prepSecondsOverride.value,
             )
 
         val heldItems = heldItemsFrom(currentCart)
 
-        repository.insertHeldInvoiceWithItems(heldInvoice, heldItems)
+        // الطاولة اتاخدت بطلب مفتوح تاني: السلة تفضل زي ما هي ومفيش تعليق
+        if (repository.insertHeldInvoiceWithItemsIfTableFree(heldInvoice, heldItems) == TableNumbers.HELD_TABLE_TAKEN) {
+            onFailure(context.getString(R.string.table_error_occupied, table.orEmpty()))
+            return@launch
+        }
 
         // Clear active cart & reset customer details
         clearCart()
@@ -90,9 +99,14 @@ internal fun CartOperations.restoreHeldInvoice(
                     customerPhone = _customerPhone.value,
                     customerAddress = _customerAddress.value,
                     createdAt = System.currentTimeMillis(),
+                    tableNumber = tableNumberToPersist(),
+                    prepSecondsOverride = state.prepSecondsOverride.value,
                 )
             val heldItems = heldItemsFrom(_cart.value)
-            repository.insertHeldInvoiceWithItems(heldInvoice, heldItems)
+            // لو الطاولة اتاخدت في الأثناء السلة تتعلّق من غير طاولة بدل ما تضيع
+            if (repository.insertHeldInvoiceWithItemsIfTableFree(heldInvoice, heldItems) == TableNumbers.HELD_TABLE_TAKEN) {
+                repository.insertHeldInvoiceWithItems(heldInvoice.copy(tableNumber = null), heldItems)
+            }
         }
 
         // Restore details to current cart
@@ -106,6 +120,9 @@ internal fun CartOperations.restoreHeldInvoice(
         _orderDiscountValue.value = details.heldInvoice.discountValue
         _customerPhone.value = details.heldInvoice.customerPhone
         _customerAddress.value = details.heldInvoice.customerAddress
+        // الطاولة بتتنقل زي ما هي حتى لو الزر اتقفل بعد التعليق (مفيش فقد بيانات)
+        state.tableNumber.value = details.heldInvoice.tableNumber
+        state.prepSecondsOverride.value = details.heldInvoice.prepSecondsOverride
 
         if (details.heldInvoice.customerId != null) {
             val customer = repository.allCustomers.first().firstOrNull { it.id == details.heldInvoice.customerId }
@@ -130,6 +147,10 @@ internal fun CartOperations.deleteHeldInvoice(heldInvoiceId: Long) {
         return
     }
     scope.launch {
+        // طلب مفتوح فيه أصناف اتبعتت للمطبخ: الحذف بيتسجّل في سجل التدقيق قبل ما يتمسح
+        heldInvoices().firstOrNull { it.heldInvoice.id == heldInvoiceId }?.let {
+            kitchen.logDiscardedOpenOrder(it.cartItems, it.heldInvoice.tableNumber)
+        }
         repository.deleteHeldInvoice(heldInvoiceId)
     }
 }
@@ -162,6 +183,11 @@ internal fun CartOperations.loadOrderForEdit(
                         item.addonNames.mapNotNull { n ->
                             allAddonsList.firstOrNull { it.name == n }
                         },
+                    kitchenBatch = item.kitchenBatch,
+                    kitchenStatus = item.kitchenStatus,
+                    kitchenSentAt = item.kitchenSentAt,
+                    kitchenReadyAt = item.kitchenReadyAt,
+                    kitchenCancelledAt = item.kitchenCancelledAt,
                 ),
             )
         }
@@ -173,6 +199,8 @@ internal fun CartOperations.loadOrderForEdit(
         _redeemedPoints.value = 0
         _orderType.value = order.orderType
         _deliveryFee.value = order.deliveryFee
+        state.tableNumber.value = order.tableNumber
+        state.prepSecondsOverride.value = order.prepSecondsOverride
         val cust =
             if (order.customerId != null && order.customerId > 0) {
                 repository.allCustomers.first().firstOrNull { it.id == order.customerId }

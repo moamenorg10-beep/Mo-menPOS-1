@@ -107,6 +107,7 @@ private fun ProductCrudDialogs(
             currencySymbol = appSettings.currencySymbol,
             enableRecipes = appSettings.enableRecipes,
             enableBatchTracking = appSettings.enableBatchTracking,
+            enableKitchenDisplay = appSettings.enableKitchenDisplay,
             onDismiss = {
                 uiState.showAddProductDialog = false
                 uiState.productToEdit = null
@@ -130,6 +131,7 @@ private fun ProductCrudDialogs(
                 attributes,
                 variants,
                 imageUri,
+                prepTime,
                 ->
                 val editedProduct = uiState.productToEdit
                 if (editedProduct != null) {
@@ -144,6 +146,7 @@ private fun ProductCrudDialogs(
                                 description = desc,
                                 trackingMode = tMode,
                                 imageUri = imageUri,
+                                prepTimeSeconds = prepTime,
                             ),
                         categoryName = cat,
                         onResult = { ok, msg ->
@@ -162,6 +165,7 @@ private fun ProductCrudDialogs(
                                 unit = unit,
                                 trackingMode = tMode,
                                 imageUri = imageUri,
+                                prepTimeSeconds = prepTime,
                             ),
                         attributes = attributes,
                         variants = variants,
@@ -186,6 +190,7 @@ private fun ProductCrudDialogs(
                         batchNumber = batch,
                         businessType = bType,
                         imageUri = imageUri,
+                        prepTimeSeconds = prepTime,
                         onResult = { ok, msg ->
                             if (!ok && msg != null) Toast.makeText(context, msg, Toast.LENGTH_LONG).show()
                         },

@@ -43,6 +43,12 @@ internal fun optLongOrNull(
     key: String,
 ): Long? = if (!obj.has(key) || obj.isNull(key)) null else obj.optLong(key)
 
+// المرحلة 3 (المطبخ): أعمدة رقمية اختيارية (وقت التحضير بالثواني). الغائب أو null أو السالب يصير null.
+internal fun optNonNegativeIntOrNull(
+    obj: JSONObject,
+    key: String,
+): Int? = if (!obj.has(key) || obj.isNull(key)) null else obj.optInt(key, -1).takeIf { it >= 0 }
+
 internal fun optStringOrNull(
     obj: JSONObject,
     key: String,

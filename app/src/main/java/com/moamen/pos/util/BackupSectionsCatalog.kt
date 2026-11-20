@@ -382,6 +382,7 @@ internal fun readCategoriesAndProducts(root: JSONObject): CategoriesAndProducts 
                     updatedAt = obj.optLong("updatedAt", System.currentTimeMillis()),
                     uuid = optUuid(obj),
                     hlc = obj.optLong("hlc", 0L),
+                    prepTimeSeconds = optNonNegativeIntOrNull(obj, "prepTimeSeconds"),
                 ),
             )
         }

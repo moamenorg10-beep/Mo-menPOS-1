@@ -16,6 +16,8 @@ import com.moamen.pos.util.AppDateFormatter
 import com.moamen.pos.util.AppDispatchers
 import com.moamen.pos.util.AppLog
 import com.moamen.pos.util.BackupHelper
+import com.moamen.pos.util.PrintDispatcher
+import com.moamen.pos.util.PrintDocType
 import com.moamen.pos.util.PrinterConfigManager
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
@@ -110,13 +112,15 @@ internal fun ReportExportHost(
     fun printThermal(job: ReportExportJob) {
         scope.launch {
             val settings = PrinterConfigManager.getSettings(context)
+            var notice: String? = null
             val result: Result<String> =
                 try {
-                    val bytes =
-                        withContext(AppDispatchers.default) {
-                            ReportRenderer.buildThermalBytes(job.table, job.meta, settings)
+                    val outcome =
+                        PrintDispatcher.print(context, PrintDocType.REPORT, settings) { s ->
+                            ReportRenderer.buildThermalBytes(job.table, job.meta, s)
                         }
-                    PrinterConfigManager.printReceipt(context, settings, bytes)
+                    notice = outcome.notice(context)
+                    outcome.result
                 } catch (e: CancellationException) {
                     throw e
                 } catch (e: java.io.IOException) {
@@ -132,7 +136,7 @@ internal fun ReportExportHost(
                 result.fold(
                     onSuccess = { "تم إرسال التقرير إلى الطابعة" },
                     onFailure = { it.message ?: "تعذّرت الطباعة" },
-                )
+                ) + (notice?.let { "\n$it" } ?: "")
             Toast.makeText(context, message, Toast.LENGTH_LONG).show()
         }
     }

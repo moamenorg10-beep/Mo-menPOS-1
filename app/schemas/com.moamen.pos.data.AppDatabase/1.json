@@ -447,7 +447,7 @@
       },
       {
         "tableName": "products",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `name` TEXT NOT NULL, `categoryId` INTEGER, `price` INTEGER NOT NULL, `wholesalePrice` INTEGER NOT NULL, `barcode` TEXT, `imageUri` TEXT NOT NULL, `description` TEXT NOT NULL, `unit` TEXT NOT NULL, `trackingMode` TEXT NOT NULL DEFAULT 'SIMPLE', `stockItemId` INTEGER, `isActive` INTEGER NOT NULL DEFAULT 1, `deletedAt` INTEGER, `updatedAt` INTEGER NOT NULL, `uuid` TEXT NOT NULL, `hlc` INTEGER NOT NULL, FOREIGN KEY(`categoryId`) REFERENCES `categories`(`id`) ON UPDATE NO ACTION ON DELETE RESTRICT , FOREIGN KEY(`stockItemId`) REFERENCES `stock_items`(`id`) ON UPDATE NO ACTION ON DELETE RESTRICT )",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `name` TEXT NOT NULL, `categoryId` INTEGER, `price` INTEGER NOT NULL, `wholesalePrice` INTEGER NOT NULL, `barcode` TEXT, `imageUri` TEXT NOT NULL, `description` TEXT NOT NULL, `unit` TEXT NOT NULL, `trackingMode` TEXT NOT NULL DEFAULT 'SIMPLE', `stockItemId` INTEGER, `isActive` INTEGER NOT NULL DEFAULT 1, `deletedAt` INTEGER, `updatedAt` INTEGER NOT NULL, `uuid` TEXT NOT NULL, `hlc` INTEGER NOT NULL, `prepTimeSeconds` INTEGER, FOREIGN KEY(`categoryId`) REFERENCES `categories`(`id`) ON UPDATE NO ACTION ON DELETE RESTRICT , FOREIGN KEY(`stockItemId`) REFERENCES `stock_items`(`id`) ON UPDATE NO ACTION ON DELETE RESTRICT )",
         "fields": [
           {
             "fieldPath": "id",
@@ -542,6 +542,11 @@
             "columnName": "hlc",
             "affinity": "INTEGER",
             "notNull": true
+          },
+          {
+            "fieldPath": "prepTimeSeconds",
+            "columnName": "prepTimeSeconds",
+            "affinity": "INTEGER"
           }
         ],
         "primaryKey": {
@@ -1389,7 +1394,7 @@
       },
       {
         "tableName": "orders",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `orderNumber` TEXT NOT NULL, `customerId` INTEGER, `shiftId` INTEGER, `totalAmount` INTEGER NOT NULL, `taxAmount` INTEGER NOT NULL, `totalFoodCost` INTEGER NOT NULL, `status` TEXT NOT NULL, `paymentMethod` TEXT NOT NULL, `customerName` TEXT NOT NULL, `customerPhone` TEXT NOT NULL, `customerAddress` TEXT NOT NULL, `orderType` TEXT NOT NULL, `deliveryFee` INTEGER NOT NULL, `discountAmount` INTEGER NOT NULL, `discountType` TEXT NOT NULL, `discountValue` REAL NOT NULL, `createdAt` INTEGER NOT NULL, `userId` INTEGER, `pointsEarned` INTEGER NOT NULL, `pointsRedeemed` INTEGER NOT NULL, `cashPaid` INTEGER NOT NULL, `cardPaid` INTEGER NOT NULL, `qrPaid` INTEGER NOT NULL, `creditAmount` INTEGER NOT NULL, `deviceId` TEXT, `seq` INTEGER, `branchId` TEXT, `cancelledAt` INTEGER, `cancelledBy` INTEGER, `cancelReason` TEXT, `updatedAt` INTEGER NOT NULL, `uuid` TEXT NOT NULL, `deletedAt` INTEGER, FOREIGN KEY(`shiftId`) REFERENCES `shifts`(`id`) ON UPDATE NO ACTION ON DELETE SET NULL , FOREIGN KEY(`customerId`) REFERENCES `customers`(`id`) ON UPDATE NO ACTION ON DELETE SET NULL , FOREIGN KEY(`userId`) REFERENCES `users`(`id`) ON UPDATE NO ACTION ON DELETE SET NULL , FOREIGN KEY(`cancelledBy`) REFERENCES `users`(`id`) ON UPDATE NO ACTION ON DELETE SET NULL )",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `orderNumber` TEXT NOT NULL, `customerId` INTEGER, `shiftId` INTEGER, `totalAmount` INTEGER NOT NULL, `taxAmount` INTEGER NOT NULL, `totalFoodCost` INTEGER NOT NULL, `status` TEXT NOT NULL, `paymentMethod` TEXT NOT NULL, `customerName` TEXT NOT NULL, `customerPhone` TEXT NOT NULL, `customerAddress` TEXT NOT NULL, `orderType` TEXT NOT NULL, `deliveryFee` INTEGER NOT NULL, `discountAmount` INTEGER NOT NULL, `discountType` TEXT NOT NULL, `discountValue` REAL NOT NULL, `createdAt` INTEGER NOT NULL, `userId` INTEGER, `pointsEarned` INTEGER NOT NULL, `pointsRedeemed` INTEGER NOT NULL, `cashPaid` INTEGER NOT NULL, `cardPaid` INTEGER NOT NULL, `qrPaid` INTEGER NOT NULL, `creditAmount` INTEGER NOT NULL, `deviceId` TEXT, `seq` INTEGER, `branchId` TEXT, `cancelledAt` INTEGER, `cancelledBy` INTEGER, `cancelReason` TEXT, `updatedAt` INTEGER NOT NULL, `uuid` TEXT NOT NULL, `deletedAt` INTEGER, `tableNumber` TEXT, `prepSecondsOverride` INTEGER, FOREIGN KEY(`shiftId`) REFERENCES `shifts`(`id`) ON UPDATE NO ACTION ON DELETE SET NULL , FOREIGN KEY(`customerId`) REFERENCES `customers`(`id`) ON UPDATE NO ACTION ON DELETE SET NULL , FOREIGN KEY(`userId`) REFERENCES `users`(`id`) ON UPDATE NO ACTION ON DELETE SET NULL , FOREIGN KEY(`cancelledBy`) REFERENCES `users`(`id`) ON UPDATE NO ACTION ON DELETE SET NULL )",
         "fields": [
           {
             "fieldPath": "id",
@@ -1584,6 +1589,16 @@
             "fieldPath": "deletedAt",
             "columnName": "deletedAt",
             "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "tableNumber",
+            "columnName": "tableNumber",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "prepSecondsOverride",
+            "columnName": "prepSecondsOverride",
+            "affinity": "INTEGER"
           }
         ],
         "primaryKey": {
@@ -1726,7 +1741,7 @@
       },
       {
         "tableName": "order_items",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `orderId` INTEGER NOT NULL, `productId` INTEGER NOT NULL, `productName` TEXT NOT NULL, `quantity` INTEGER NOT NULL, `unitPrice` INTEGER NOT NULL, `unitCostQirsh` INTEGER NOT NULL, `discountAmount` INTEGER NOT NULL, `discountType` TEXT NOT NULL, `discountValue` REAL NOT NULL, `itemNote` TEXT NOT NULL DEFAULT '', `addonsText` TEXT NOT NULL DEFAULT '', `variantId` INTEGER, `variantName` TEXT NOT NULL DEFAULT '', `uuid` TEXT NOT NULL, `deletedAt` INTEGER, FOREIGN KEY(`orderId`) REFERENCES `orders`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE , FOREIGN KEY(`productId`) REFERENCES `products`(`id`) ON UPDATE NO ACTION ON DELETE RESTRICT )",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `orderId` INTEGER NOT NULL, `productId` INTEGER NOT NULL, `productName` TEXT NOT NULL, `quantity` INTEGER NOT NULL, `unitPrice` INTEGER NOT NULL, `unitCostQirsh` INTEGER NOT NULL, `discountAmount` INTEGER NOT NULL, `discountType` TEXT NOT NULL, `discountValue` REAL NOT NULL, `itemNote` TEXT NOT NULL DEFAULT '', `addonsText` TEXT NOT NULL DEFAULT '', `variantId` INTEGER, `variantName` TEXT NOT NULL DEFAULT '', `uuid` TEXT NOT NULL, `deletedAt` INTEGER, `kitchenBatch` INTEGER NOT NULL DEFAULT 0, `kitchenStatus` TEXT NOT NULL DEFAULT 'NEW', `kitchenSentAt` INTEGER, `kitchenReadyAt` INTEGER, `kitchenCancelledAt` INTEGER, FOREIGN KEY(`orderId`) REFERENCES `orders`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE , FOREIGN KEY(`productId`) REFERENCES `products`(`id`) ON UPDATE NO ACTION ON DELETE RESTRICT )",
         "fields": [
           {
             "fieldPath": "id",
@@ -1823,6 +1838,35 @@
           {
             "fieldPath": "deletedAt",
             "columnName": "deletedAt",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "kitchenBatch",
+            "columnName": "kitchenBatch",
+            "affinity": "INTEGER",
+            "notNull": true,
+            "defaultValue": "0"
+          },
+          {
+            "fieldPath": "kitchenStatus",
+            "columnName": "kitchenStatus",
+            "affinity": "TEXT",
+            "notNull": true,
+            "defaultValue": "'NEW'"
+          },
+          {
+            "fieldPath": "kitchenSentAt",
+            "columnName": "kitchenSentAt",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "kitchenReadyAt",
+            "columnName": "kitchenReadyAt",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "kitchenCancelledAt",
+            "columnName": "kitchenCancelledAt",
             "affinity": "INTEGER"
           }
         ],
@@ -3536,7 +3580,7 @@
       },
       {
         "tableName": "held_invoices",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `referenceNote` TEXT NOT NULL, `orderType` TEXT NOT NULL, `deliveryFee` INTEGER NOT NULL, `discountType` TEXT NOT NULL, `discountValue` REAL NOT NULL, `customerId` INTEGER, `customerName` TEXT NOT NULL, `customerPhone` TEXT NOT NULL, `customerAddress` TEXT NOT NULL, `createdAt` INTEGER NOT NULL)",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `referenceNote` TEXT NOT NULL, `orderType` TEXT NOT NULL, `deliveryFee` INTEGER NOT NULL, `discountType` TEXT NOT NULL, `discountValue` REAL NOT NULL, `customerId` INTEGER, `customerName` TEXT NOT NULL, `customerPhone` TEXT NOT NULL, `customerAddress` TEXT NOT NULL, `createdAt` INTEGER NOT NULL, `tableNumber` TEXT, `prepSecondsOverride` INTEGER)",
         "fields": [
           {
             "fieldPath": "id",
@@ -3602,6 +3646,16 @@
             "columnName": "createdAt",
             "affinity": "INTEGER",
             "notNull": true
+          },
+          {
+            "fieldPath": "tableNumber",
+            "columnName": "tableNumber",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "prepSecondsOverride",
+            "columnName": "prepSecondsOverride",
+            "affinity": "INTEGER"
           }
         ],
         "primaryKey": {
@@ -3613,7 +3667,7 @@
       },
       {
         "tableName": "held_invoice_items",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `heldInvoiceId` INTEGER NOT NULL, `productId` INTEGER NOT NULL, `quantity` INTEGER NOT NULL, `itemDiscountType` TEXT NOT NULL, `itemDiscountValue` REAL NOT NULL, `itemNote` TEXT NOT NULL DEFAULT '', `addonIds` TEXT NOT NULL DEFAULT '', `variantId` INTEGER, `variantName` TEXT NOT NULL DEFAULT '', FOREIGN KEY(`heldInvoiceId`) REFERENCES `held_invoices`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE , FOREIGN KEY(`productId`) REFERENCES `products`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `heldInvoiceId` INTEGER NOT NULL, `productId` INTEGER NOT NULL, `quantity` INTEGER NOT NULL, `itemDiscountType` TEXT NOT NULL, `itemDiscountValue` REAL NOT NULL, `itemNote` TEXT NOT NULL DEFAULT '', `addonIds` TEXT NOT NULL DEFAULT '', `variantId` INTEGER, `variantName` TEXT NOT NULL DEFAULT '', `kitchenBatch` INTEGER NOT NULL DEFAULT 0, `kitchenStatus` TEXT NOT NULL DEFAULT 'NEW', `kitchenSentAt` INTEGER, `kitchenReadyAt` INTEGER, `kitchenCancelledAt` INTEGER, FOREIGN KEY(`heldInvoiceId`) REFERENCES `held_invoices`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE , FOREIGN KEY(`productId`) REFERENCES `products`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
         "fields": [
           {
             "fieldPath": "id",
@@ -3676,6 +3730,35 @@
             "affinity": "TEXT",
             "notNull": true,
             "defaultValue": "''"
+          },
+          {
+            "fieldPath": "kitchenBatch",
+            "columnName": "kitchenBatch",
+            "affinity": "INTEGER",
+            "notNull": true,
+            "defaultValue": "0"
+          },
+          {
+            "fieldPath": "kitchenStatus",
+            "columnName": "kitchenStatus",
+            "affinity": "TEXT",
+            "notNull": true,
+            "defaultValue": "'NEW'"
+          },
+          {
+            "fieldPath": "kitchenSentAt",
+            "columnName": "kitchenSentAt",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "kitchenReadyAt",
+            "columnName": "kitchenReadyAt",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "kitchenCancelledAt",
+            "columnName": "kitchenCancelledAt",
+            "affinity": "INTEGER"
           }
         ],
         "primaryKey": {

@@ -65,10 +65,18 @@ data class AppSettings(
     val enableHoldOrders: Boolean = true,
     val enableDeliveryOrder: Boolean = true,
     val enableTakeawayOrder: Boolean = true,
+    // --- 4.3 رقم الطاولة على الطلب المفتوح: افتراضيها false فيبقى السلوك الحالي كما هو ---
+    val enableTableNumbers: Boolean = false,
+    // --- 4.4 الإرسال للمطبخ بدفعات (خطة الطاولات، المرحلة 5): افتراضيها false فيبقى السلوك الحالي كما هو ---
+    val enableKitchenBatches: Boolean = false,
+    // --- 4.5 شاشة التحضير (خطة الطاولات، المرحلة 6): افتراضيها false فيبقى السلوك الحالي كما هو ---
+    val enableKitchenDisplay: Boolean = false,
     // --- 5. Cash Safe & Accounting ---
     val requireExpenseNotes: Boolean = false,
     // --- 6. Printing & Receipts ---
     val autoShowReceiptDialog: Boolean = true,
+    // --- 6.1 محطات الطباعة المتعددة: افتراضيها false فيبقى سلوك الطباعة الحالي (طابعة واحدة) كما هو ---
+    val enableMultiPrintStations: Boolean = false,
     // --- 7. Automatic Backup ---
     val autoBackupEnabled: Boolean = false,
     val autoBackupOnLaunch: Boolean = true,
@@ -114,6 +122,14 @@ object AppSettingsManager {
 
     /** هل الخصم اليدوي مفعّل؟ قراءة خفيفة للفاتورة (بدون تحميل كل الإعدادات). */
     fun isManualDiscountEnabled(context: Context): Boolean = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE).getBoolean("enableManualDiscount", true)
+
+    /** هل محطات الطباعة المتعددة مفعّلة؟ قراءة خفيفة لمسار الطباعة (بدون تحميل كل الإعدادات). */
+    fun isMultiPrintStationsEnabled(context: Context): Boolean =
+        context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE).getBoolean("enableMultiPrintStations", false)
+
+    /** هل رقم الطاولة مفعّل؟ قراءة خفيفة لمسار الطباعة (بدون تحميل كل الإعدادات). */
+    fun isTableNumbersEnabled(context: Context): Boolean =
+        context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE).getBoolean("enableTableNumbers", false)
 
     fun getSettings(context: Context): AppSettings {
         val prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
@@ -163,8 +179,12 @@ object AppSettingsManager {
             enableHoldOrders = prefs.getBoolean("enableHoldOrders", true),
             enableDeliveryOrder = prefs.getBoolean("enableDeliveryOrder", true),
             enableTakeawayOrder = prefs.getBoolean("enableTakeawayOrder", true),
+            enableTableNumbers = prefs.getBoolean("enableTableNumbers", false),
+            enableKitchenBatches = prefs.getBoolean("enableKitchenBatches", false),
+            enableKitchenDisplay = prefs.getBoolean("enableKitchenDisplay", false),
             requireExpenseNotes = prefs.getBoolean("requireExpenseNotes", false),
             autoShowReceiptDialog = prefs.getBoolean("autoShowReceiptDialog", true),
+            enableMultiPrintStations = prefs.getBoolean("enableMultiPrintStations", false),
             autoBackupEnabled = prefs.getBoolean("autoBackupEnabled", false),
             autoBackupOnLaunch = prefs.getBoolean("autoBackupOnLaunch", true),
             autoBackupOnExit = prefs.getBoolean("autoBackupOnExit", false),
@@ -243,10 +263,14 @@ object AppSettingsManager {
             putBoolean("enableHoldOrders", settings.enableHoldOrders)
             putBoolean("enableDeliveryOrder", settings.enableDeliveryOrder)
             putBoolean("enableTakeawayOrder", settings.enableTakeawayOrder)
+            putBoolean("enableTableNumbers", settings.enableTableNumbers)
+            putBoolean("enableKitchenBatches", settings.enableKitchenBatches)
+            putBoolean("enableKitchenDisplay", settings.enableKitchenDisplay)
 
             putBoolean("requireExpenseNotes", settings.requireExpenseNotes)
 
             putBoolean("autoShowReceiptDialog", settings.autoShowReceiptDialog)
+            putBoolean("enableMultiPrintStations", settings.enableMultiPrintStations)
 
             putBoolean("autoBackupEnabled", settings.autoBackupEnabled)
             putBoolean("autoBackupOnLaunch", settings.autoBackupOnLaunch)

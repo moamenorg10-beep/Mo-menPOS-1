@@ -27,11 +27,14 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.moamen.pos.R
 import com.moamen.pos.data.model.Order
 import com.moamen.pos.data.model.OrderStatus
 import com.moamen.pos.data.model.OrderType
@@ -43,6 +46,7 @@ import com.moamen.pos.ui.theme.PosDanger
 import com.moamen.pos.ui.theme.PosPrimary
 import com.moamen.pos.ui.theme.PosSuccess
 import com.moamen.pos.ui.theme.Sky600
+import com.moamen.pos.util.AppSettingsManager
 import com.moamen.pos.util.Money
 import com.moamen.pos.util.asLtr
 import com.moamen.pos.util.invoiceNumberLtr
@@ -56,6 +60,7 @@ fun ArabicOrderCard(
     onReprint: () -> Unit,
     onCancelOrder: () -> Unit = {},
 ) {
+    val showTable = AppSettingsManager.isTableNumbersEnabled(LocalContext.current)
     val isCancelled = order.status == OrderStatus.CANCELLED
     val isRefunded = order.status == OrderStatus.REFUNDED || order.status == OrderStatus.PARTIALLY_REFUNDED
 
@@ -178,6 +183,15 @@ fun ArabicOrderCard(
                         fontSize = 12.sp,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
+
+                    order.tableNumber?.takeIf { showTable }?.let { table ->
+                        Text(
+                            text = stringResource(R.string.cart_table_value, table),
+                            fontWeight = FontWeight.Bold,
+                            fontSize = 12.sp,
+                            color = Amber600,
+                        )
+                    }
 
                     if (order.customerAddress.isNotBlank()) {
                         Text(

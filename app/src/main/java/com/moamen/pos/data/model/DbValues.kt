@@ -233,6 +233,22 @@ object UserRole {
     ): String = DbValues.matchOrFallback(raw, ALL, fallback)
 }
 
+/** `order_items.kitchenStatus` و`held_invoice_items.kitchenStatus`: حالة البند في المطبخ (NEW = لسه ما اتبدأش). */
+object KitchenItemStatus {
+    const val NEW = "NEW"
+    const val PREPARING = "PREPARING"
+    const val READY = "READY"
+
+    val ALL: Set<String> = setOf(NEW, PREPARING, READY)
+
+    fun isValid(value: String?): Boolean = value in ALL
+
+    fun normalize(
+        raw: String?,
+        fallback: String = NEW,
+    ): String = DbValues.matchOrFallback(raw, ALL, fallback)
+}
+
 /**
  * قواعد القاعدة المجمَّعة: مصدر واحد تبني منه `AppDatabase.installValueTriggers` المشغّلات
  * ويقرؤها اختبار المرحلة 6 للتأكد أن كل مجموعة في الكود هي نفسها المفروضة في القاعدة.
@@ -256,6 +272,8 @@ object DbValues {
             EnumRule("orders", "orderType", OrderType.ALL),
             EnumRule("orders", "discountType", DiscountType.ALL),
             EnumRule("order_items", "discountType", DiscountType.ALL),
+            EnumRule("order_items", "kitchenStatus", KitchenItemStatus.ALL),
+            EnumRule("held_invoice_items", "kitchenStatus", KitchenItemStatus.ALL),
             EnumRule("purchase_invoices", "paymentType", PurchasePaymentType.ALL),
             EnumRule("purchase_invoices", "paymentStatus", PurchasePaymentStatus.ALL),
             EnumRule("cash_transactions", "type", CashTxType.ALL),
@@ -292,6 +310,12 @@ object DbValues {
             NumericRule("orders", "creditAmount"),
             NumericRule("order_items", "unitPrice"),
             NumericRule("order_items", "unitCostQirsh"),
+            // المطبخ (المرحلة 3): رقم الدفعة صفر أو أكبر (صفر = ما اتبعتش). الأعمدة الاختيارية الفاضية (NULL) بتعدّي.
+            NumericRule("order_items", "kitchenBatch"),
+            NumericRule("held_invoice_items", "kitchenBatch"),
+            NumericRule("products", "prepTimeSeconds"),
+            NumericRule("orders", "prepSecondsOverride"),
+            NumericRule("held_invoices", "prepSecondsOverride"),
             NumericRule("purchase_invoices", "totalAmount"),
             NumericRule("purchase_invoices", "paidAmount"),
             NumericRule("purchase_items", "unitCostMilli"),

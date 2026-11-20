@@ -50,6 +50,7 @@ internal fun appendCoreSalesBackupSections(
         obj.put("updatedAt", item.updatedAt)
         obj.put("uuid", item.uuid)
         obj.put("hlc", item.hlc)
+        obj.put("prepTimeSeconds", item.prepTimeSeconds ?: JSONObject.NULL)
         productsArr.put(obj)
     }
     root.put("products", productsArr)
@@ -107,6 +108,8 @@ internal fun appendCoreSalesBackupSections(
         obj.put("updatedAt", item.updatedAt)
         obj.put("uuid", item.uuid)
         obj.put("deletedAt", item.deletedAt ?: JSONObject.NULL)
+        obj.put("tableNumber", item.tableNumber ?: JSONObject.NULL)
+        obj.put("prepSecondsOverride", item.prepSecondsOverride ?: JSONObject.NULL)
         ordersArr.put(obj)
     }
     root.put("orders", ordersArr)
@@ -131,6 +134,11 @@ internal fun appendCoreSalesBackupSections(
         obj.put("variantName", item.variantName)
         obj.put("uuid", item.uuid)
         obj.put("deletedAt", item.deletedAt ?: JSONObject.NULL)
+        obj.put("kitchenBatch", item.kitchenBatch)
+        obj.put("kitchenStatus", item.kitchenStatus)
+        obj.put("kitchenSentAt", item.kitchenSentAt ?: JSONObject.NULL)
+        obj.put("kitchenReadyAt", item.kitchenReadyAt ?: JSONObject.NULL)
+        obj.put("kitchenCancelledAt", item.kitchenCancelledAt ?: JSONObject.NULL)
         orderItemsArr.put(obj)
     }
     root.put("orderItems", orderItemsArr)
