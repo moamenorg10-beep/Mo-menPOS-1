@@ -13,7 +13,6 @@ data class OpenOrdersSummary(
     val hasOpenOrders: Boolean get() = count > 0
 
     companion object {
-        fun of(openTableNumbers: List<String?>): OpenOrdersSummary =
-            OpenOrdersSummary(openTableNumbers.size, TableNumbers.occupied(openTableNumbers))
+        fun of(openTableNumbers: List<String?>): OpenOrdersSummary = OpenOrdersSummary(openTableNumbers.size, TableNumbers.occupied(openTableNumbers))
     }
 }

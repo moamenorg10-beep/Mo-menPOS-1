@@ -22,8 +22,7 @@ object KitchenTimer {
     fun startedAt(ticket: KitchenTicket): Long? = KitchenDisplayRules.openLines(ticket).mapNotNull { it.sentAt }.minOrNull()
 
     /** الوقت المتوقع للطلب بالثواني، أو null لو مفيش. */
-    fun expectedSeconds(ticket: KitchenTicket): Int? =
-        ticket.overrideSeconds ?: KitchenDisplayRules.openLines(ticket).mapNotNull { it.prepSeconds }.maxOrNull()
+    fun expectedSeconds(ticket: KitchenTicket): Int? = ticket.overrideSeconds ?: KitchenDisplayRules.openLines(ticket).mapNotNull { it.prepSeconds }.maxOrNull()
 
     /** الوقت اللي عدّى من بداية العدّاد بالثواني (مش سالب). */
     fun elapsedSeconds(

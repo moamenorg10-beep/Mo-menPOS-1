@@ -2,8 +2,8 @@ package com.moamen.pos
 
 import com.moamen.pos.util.PrintDocType
 import com.moamen.pos.util.PrintFallback
-import com.moamen.pos.util.PrintRoutingTable
 import com.moamen.pos.util.PrintRouter
+import com.moamen.pos.util.PrintRoutingTable
 import com.moamen.pos.util.PrintStation
 import com.moamen.pos.util.PrinterSettings
 import org.junit.Assert.assertEquals

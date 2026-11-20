@@ -82,8 +82,7 @@ class PrintDispatcherTest {
 
     private fun closedPort(): Int = ServerSocket(0).use { it.localPort }
 
-    private fun settingsFor(printer: FakePrinter) =
-        PrinterSettings(connectionType = "NETWORK", networkIpAddress = "127.0.0.1", networkPort = printer.port, paperWidth = 58)
+    private fun settingsFor(printer: FakePrinter) = PrinterSettings(connectionType = "NETWORK", networkIpAddress = "127.0.0.1", networkPort = printer.port, paperWidth = 58)
 
     private fun station(
         id: String,
@@ -108,7 +107,8 @@ class PrintDispatcherTest {
     fun setup() {
         context = ApplicationProvider.getApplicationContext()
         AppSettingsManager.clearAll(context)
-        context.getSharedPreferences("momen_pos_printer_prefs", Context.MODE_PRIVATE).edit().clear().commit()
+        val printerPrefs = context.getSharedPreferences("momen_pos_printer_prefs", Context.MODE_PRIVATE)
+        printerPrefs.edit().clear().commit()
         File(context.filesDir, "print_queue").deleteRecursively()
     }
 
@@ -117,7 +117,8 @@ class PrintDispatcherTest {
         servers.forEach { it.close() }
         servers.clear()
         AppSettingsManager.clearAll(context)
-        context.getSharedPreferences("momen_pos_printer_prefs", Context.MODE_PRIVATE).edit().clear().commit()
+        val printerPrefs = context.getSharedPreferences("momen_pos_printer_prefs", Context.MODE_PRIVATE)
+        printerPrefs.edit().clear().commit()
         File(context.filesDir, "print_queue").deleteRecursively()
     }
 

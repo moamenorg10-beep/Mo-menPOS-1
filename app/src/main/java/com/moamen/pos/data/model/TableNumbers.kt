@@ -42,7 +42,12 @@ object TableNumbers {
     private val allowedChars = Regex("[\\p{L}\\p{Nd}-]+")
 
     /** بيشيل المسافات من الأطراف. الفاضي أو null بيرجع null (من غير طاولة)، والأطول من [MAX_LENGTH] بيتقصّ. */
-    fun normalize(raw: String?): String? = raw?.trim()?.take(MAX_LENGTH)?.trim()?.takeIf { it.isNotEmpty() }
+    fun normalize(raw: String?): String? =
+        raw
+            ?.trim()
+            ?.take(MAX_LENGTH)
+            ?.trim()
+            ?.takeIf { it.isNotEmpty() }
 
     /**
      * الصيغة الموحّدة للمقارنة والتخزين: بيشيل كل المسافات، ويحوّل الأرقام العربية والفارسية للاتينية،

@@ -17,7 +17,10 @@ object PrintQueueStore {
     private const val KEY_QUEUE = "printQueue"
     private const val DIR_NAME = "print_queue"
 
-    fun newJobId(): String = "j_" + UUID.randomUUID().toString().replace("-", "").take(12)
+    fun newJobId(): String {
+        val raw = UUID.randomUUID().toString().replace("-", "")
+        return "j_" + raw.take(12)
+    }
 
     @Synchronized
     fun load(context: Context): List<PrintJobRecord> {
@@ -97,7 +100,8 @@ object PrintQueueStore {
         val prefs = context.getSharedPreferences(PrinterSettingsStore.PREFS_NAME, Context.MODE_PRIVATE)
         prefs.edit().putString(KEY_QUEUE, encode(trimmed.kept)).apply()
         // بايتات المستند محتاجها بس لو لسه فاشل؛ أي ملف غير كده (تمّت أو اتحذفت أو يتيم) بيتحذف
-        val needed = trimmed.kept.filter { it.status == PrintJobStatus.FAILED }.map { it.id }.toSet()
+        val failed = trimmed.kept.filter { it.status == PrintJobStatus.FAILED }
+        val needed = failed.map { it.id }.toSet()
         queueDir(context).listFiles()?.forEach { file ->
             if (file.name.removeSuffix(".bin") !in needed) file.delete()
         }

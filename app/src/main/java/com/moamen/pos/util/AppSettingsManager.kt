@@ -124,12 +124,10 @@ object AppSettingsManager {
     fun isManualDiscountEnabled(context: Context): Boolean = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE).getBoolean("enableManualDiscount", true)
 
     /** هل محطات الطباعة المتعددة مفعّلة؟ قراءة خفيفة لمسار الطباعة (بدون تحميل كل الإعدادات). */
-    fun isMultiPrintStationsEnabled(context: Context): Boolean =
-        context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE).getBoolean("enableMultiPrintStations", false)
+    fun isMultiPrintStationsEnabled(context: Context): Boolean = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE).getBoolean("enableMultiPrintStations", false)
 
     /** هل رقم الطاولة مفعّل؟ قراءة خفيفة لمسار الطباعة (بدون تحميل كل الإعدادات). */
-    fun isTableNumbersEnabled(context: Context): Boolean =
-        context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE).getBoolean("enableTableNumbers", false)
+    fun isTableNumbersEnabled(context: Context): Boolean = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE).getBoolean("enableTableNumbers", false)
 
     fun getSettings(context: Context): AppSettings {
         val prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)

@@ -29,7 +29,8 @@ class PrintRoutingAndQueueStoreTest {
     private lateinit var context: Context
 
     private fun reset() {
-        context.getSharedPreferences("momen_pos_printer_prefs", Context.MODE_PRIVATE).edit().clear().commit()
+        val printerPrefs = context.getSharedPreferences("momen_pos_printer_prefs", Context.MODE_PRIVATE)
+        printerPrefs.edit().clear().commit()
         File(context.filesDir, "print_queue").deleteRecursively()
     }
 

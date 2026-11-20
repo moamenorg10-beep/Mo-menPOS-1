@@ -195,8 +195,7 @@ internal class KitchenOperations(
             else -> null
         }
 
-    private fun describe(line: CartItem): String =
-        listOfNotNull(line.product.name, line.variant?.name).joinToString(" / ") + " × " + line.quantity.formatQty()
+    private fun describe(line: CartItem): String = listOfNotNull(line.product.name, line.variant?.name).joinToString(" / ") + " × " + line.quantity.formatQty()
 
     private fun tableSuffix(): String = persistedTable()?.let { " | $it" }.orEmpty()
 

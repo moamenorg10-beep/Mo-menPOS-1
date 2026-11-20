@@ -18,8 +18,7 @@ class KitchenDisplayRepository(
 
     fun observeOrdersWithSentItems(sinceMillis: Long): Flow<List<Order>> = dao.observeOrdersWithSentItems(sinceMillis)
 
-    suspend fun getKitchenOrderItems(orderIds: List<Long>): List<OrderItem> =
-        if (orderIds.isEmpty()) emptyList() else dao.getKitchenOrderItems(orderIds)
+    suspend fun getKitchenOrderItems(orderIds: List<Long>): List<OrderItem> = if (orderIds.isEmpty()) emptyList() else dao.getKitchenOrderItems(orderIds)
 
     suspend fun setHeldItemStatus(
         heldInvoiceId: Long,

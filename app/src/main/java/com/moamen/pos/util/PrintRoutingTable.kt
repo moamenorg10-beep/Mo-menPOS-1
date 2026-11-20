@@ -30,8 +30,7 @@ data class PrintRoutingTable(
     fun withCategoryRoute(
         categoryId: Long,
         stationId: String?,
-    ): PrintRoutingTable =
-        copy(categoryRoutes = if (stationId == null) categoryRoutes - categoryId else categoryRoutes + (categoryId to stationId))
+    ): PrintRoutingTable = copy(categoryRoutes = if (stationId == null) categoryRoutes - categoryId else categoryRoutes + (categoryId to stationId))
 
     /** بيشيل كل توجيه لمحطة اتحذفت. */
     fun withoutStation(stationId: String): PrintRoutingTable =

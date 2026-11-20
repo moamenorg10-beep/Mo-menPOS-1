@@ -26,7 +26,8 @@ class PrintStationStoreTest {
     private val settings = PrinterSettings(connectionType = "NETWORK", networkIpAddress = "192.168.1.50", paperWidth = 58)
 
     private fun clearPrinterPrefs() {
-        context.getSharedPreferences("momen_pos_printer_prefs", Context.MODE_PRIVATE).edit().clear().commit()
+        val printerPrefs = context.getSharedPreferences("momen_pos_printer_prefs", Context.MODE_PRIVATE)
+        printerPrefs.edit().clear().commit()
     }
 
     private val kitchen = PrintStation("st_k", "NETWORK", "", "", "192.168.1.60", 9100, 80, "مطبخ")
