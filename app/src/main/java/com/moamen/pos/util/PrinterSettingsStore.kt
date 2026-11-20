@@ -1,6 +1,7 @@
 package com.moamen.pos.util
 
 import android.content.Context
+import androidx.core.content.edit
 import com.moamen.pos.R
 
 /**
@@ -39,7 +40,7 @@ object PrinterSettingsStore {
                         resolved = ImageStorage.resolveImagePath(context, appLogo, "store_logo")
                     }
                     if (resolved != raw && resolved.isNotBlank()) {
-                        prefs.edit().putString("logoUri", resolved).apply()
+                        prefs.edit { putString("logoUri", resolved) }
                     }
                     resolved
                 },

@@ -1,6 +1,7 @@
 package com.moamen.pos.util
 
 import android.content.Context
+import androidx.core.content.edit
 import org.json.JSONArray
 import org.json.JSONException
 import org.json.JSONObject
@@ -29,7 +30,7 @@ object PrintStationStore {
         extras: List<PrintStation>,
     ) {
         val prefs = context.getSharedPreferences(PrinterSettingsStore.PREFS_NAME, Context.MODE_PRIVATE)
-        prefs.edit().putString(KEY_STATIONS, encode(sanitize(extras))).apply()
+        prefs.edit { putString(KEY_STATIONS, encode(sanitize(extras))) }
     }
 
     /**

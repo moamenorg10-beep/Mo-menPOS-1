@@ -1,6 +1,7 @@
 package com.moamen.pos.ui.screens.printer
 
 import android.Manifest
+import android.annotation.SuppressLint
 import android.content.pm.PackageManager
 import android.os.Build
 import android.widget.Toast
@@ -38,6 +39,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -99,7 +101,7 @@ fun PrinterStationDialog(
     var btMac by rememberSaveable { mutableStateOf(initial?.bluetoothMacAddress.orEmpty()) }
     var ip by rememberSaveable { mutableStateOf(initial?.networkIpAddress.orEmpty()) }
     var portText by rememberSaveable { mutableStateOf((initial?.networkPort ?: 9100).toString()) }
-    var paper by rememberSaveable { mutableStateOf(initial?.paperWidth ?: 80) }
+    var paper by rememberSaveable { mutableIntStateOf(initial?.paperWidth ?: 80) }
     var showErrors by rememberSaveable { mutableStateOf(false) }
 
     val candidate =
@@ -250,6 +252,7 @@ private fun StationChoiceChip(
     )
 }
 
+@SuppressLint("InlinedApi")
 @Composable
 private fun StationBluetoothFields(
     btName: String,
@@ -261,6 +264,7 @@ private fun StationBluetoothFields(
     bluetoothPrintersState: MutableState<List<Pair<String, String>>>,
 ) {
     val context = LocalContext.current
+    val noPrintersMessage = stringResource(R.string.printer_station_bt_none)
     var printers by bluetoothPrintersState
 
     Row(
@@ -280,7 +284,7 @@ private fun StationBluetoothFields(
                 } else {
                     printers = PrinterConfigManager.getPairedBluetoothPrinters(context)
                     if (printers.isEmpty()) {
-                        Toast.makeText(context, context.getString(R.string.printer_station_bt_none), Toast.LENGTH_LONG).show()
+                        Toast.makeText(context, noPrintersMessage, Toast.LENGTH_LONG).show()
                     }
                 }
             },

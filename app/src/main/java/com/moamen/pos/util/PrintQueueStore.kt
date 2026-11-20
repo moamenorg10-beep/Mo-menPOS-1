@@ -1,6 +1,7 @@
 package com.moamen.pos.util
 
 import android.content.Context
+import androidx.core.content.edit
 import org.json.JSONArray
 import org.json.JSONException
 import org.json.JSONObject
@@ -98,7 +99,7 @@ object PrintQueueStore {
     ) {
         val trimmed = PrintQueueRules.trim(records)
         val prefs = context.getSharedPreferences(PrinterSettingsStore.PREFS_NAME, Context.MODE_PRIVATE)
-        prefs.edit().putString(KEY_QUEUE, encode(trimmed.kept)).apply()
+        prefs.edit { putString(KEY_QUEUE, encode(trimmed.kept)) }
         // بايتات المستند محتاجها بس لو لسه فاشل؛ أي ملف غير كده (تمّت أو اتحذفت أو يتيم) بيتحذف
         val failed = trimmed.kept.filter { it.status == PrintJobStatus.FAILED }
         val needed = failed.map { it.id }.toSet()

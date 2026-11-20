@@ -40,6 +40,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.LayoutDirection
@@ -59,7 +60,7 @@ import com.moamen.pos.util.AppLog
  * وتوفر إطار رؤية بحجم مثالي متناسق مع الشاشة مع إمكانية التبديل بين أحجام الباركود وQR.
  */
 // نقرأ ارتفاع شريط التنقل كاحتياط للأجهزة التي لا تُرجع inset صحيحاً لنافذة Dialog.
-@SuppressLint("InternalInsetResource")
+@SuppressLint("InternalInsetResource", "DiscouragedApi")
 // نقطة Compose واحدة تحفظ دورة حياة الماسح والأذونات والـ insets معاً.
 @Suppress("FunctionNaming", "LongMethod", "CyclomaticComplexMethod")
 @Composable
@@ -68,6 +69,7 @@ fun BarcodeScannerModal(
     onBarcodeScanned: (String, (Boolean, String) -> Unit) -> Unit,
 ) {
     val context = LocalContext.current
+    val resources = LocalResources.current
     val density = LocalDensity.current
 
     var hasCameraPermission by remember {
@@ -101,14 +103,14 @@ fun BarcodeScannerModal(
     val systemBarsBottom = WindowInsets.systemBars.asPaddingValues().calculateBottomPadding()
 
     val activityNavInset =
-        remember(context) {
+        remember(context, resources) {
             try {
                 val activity = context as? Activity
                 val rootInsets = activity?.window?.decorView?.let { ViewCompat.getRootWindowInsets(it) }
                 val nav = rootInsets?.getInsets(WindowInsetsCompat.Type.navigationBars())?.bottom ?: 0
                 val gestures = rootInsets?.getInsets(WindowInsetsCompat.Type.systemGestures())?.bottom ?: 0
                 val maxPx = maxOf(nav, gestures)
-                if (maxPx > 0) (maxPx / context.resources.displayMetrics.density).dp else 0.dp
+                if (maxPx > 0) (maxPx / resources.displayMetrics.density).dp else 0.dp
             } catch (e: IllegalArgumentException) {
                 AppLog.w("BarcodeScanner", "insets lookup failed: ${e.javaClass.simpleName}")
                 0.dp
@@ -119,12 +121,12 @@ fun BarcodeScannerModal(
         }
 
     val resourceNavBarHeight =
-        remember(context) {
+        remember(resources) {
             try {
-                val resourceId = context.resources.getIdentifier("navigation_bar_height", "dimen", "android")
+                val resourceId = resources.getIdentifier("navigation_bar_height", "dimen", "android")
                 if (resourceId > 0) {
-                    val px = context.resources.getDimensionPixelSize(resourceId)
-                    (px / context.resources.displayMetrics.density).dp
+                    val px = resources.getDimensionPixelSize(resourceId)
+                    (px / resources.displayMetrics.density).dp
                 } else {
                     48.dp
                 }

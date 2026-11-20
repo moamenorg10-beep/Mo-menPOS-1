@@ -5,6 +5,7 @@ import android.accounts.AccountManager
 import android.content.Context
 import android.content.Intent
 import android.content.SharedPreferences
+import androidx.core.content.edit
 import com.google.android.gms.auth.GoogleAuthException
 import com.google.android.gms.auth.GoogleAuthUtil
 import com.google.android.gms.auth.UserRecoverableAuthException
@@ -69,12 +70,11 @@ class DriveAuthStore(
 
     /** يُستدعى بعد نجاح الحصول على رمز لهذا الحساب. يمسح علامة «يلزم الربط من جديد». */
     fun link(email: String) {
-        prefs
-            .edit()
-            .putString(KEY_EMAIL, email)
-            .remove(KEY_LABEL)
-            .putBoolean(KEY_NEEDS_RELINK, false)
-            .apply()
+        prefs.edit {
+            putString(KEY_EMAIL, email)
+            remove(KEY_LABEL)
+            putBoolean(KEY_NEEDS_RELINK, false)
+        }
     }
 
     /** ربط مجلد مزامنة: [identity] عنوان المجلد، و[label] اسمه للعرض. */
@@ -82,25 +82,23 @@ class DriveAuthStore(
         identity: String,
         label: String,
     ) {
-        prefs
-            .edit()
-            .putString(KEY_EMAIL, identity)
-            .putString(KEY_LABEL, label)
-            .putBoolean(KEY_NEEDS_RELINK, false)
-            .apply()
+        prefs.edit {
+            putString(KEY_EMAIL, identity)
+            putString(KEY_LABEL, label)
+            putBoolean(KEY_NEEDS_RELINK, false)
+        }
     }
 
     fun markNeedsRelink() {
-        prefs.edit().putBoolean(KEY_NEEDS_RELINK, true).apply()
+        prefs.edit { putBoolean(KEY_NEEDS_RELINK, true) }
     }
 
     fun unlink() {
-        prefs
-            .edit()
-            .remove(KEY_EMAIL)
-            .remove(KEY_LABEL)
-            .remove(KEY_NEEDS_RELINK)
-            .apply()
+        prefs.edit {
+            remove(KEY_EMAIL)
+            remove(KEY_LABEL)
+            remove(KEY_NEEDS_RELINK)
+        }
     }
 
     private companion object {

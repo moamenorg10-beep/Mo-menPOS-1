@@ -1,5 +1,7 @@
 package com.moamen.pos.util
 
+import androidx.core.graphics.get
+
 /**
  * محرك تشكيل وعكس النصوص العربية المتوافق مع طابعات الإيصالات الحرارية ESC/POS
  * (Bluetooth / Network / USB).
@@ -171,7 +173,7 @@ object ArabicEscPosHelper {
                 for (bit in 0 until 8) {
                     val x = xByte * 8 + bit
                     if (x < width) {
-                        val pixel = bitmap.getPixel(x, y)
+                        val pixel = bitmap[x, y]
                         val r = (pixel shr 16) and 0xFF
                         val g = (pixel shr 8) and 0xFF
                         val b = pixel and 0xFF

@@ -3,6 +3,7 @@ package com.moamen.pos.util
 import android.content.Context
 import android.net.Uri
 import android.provider.DocumentsContract
+import androidx.core.net.toUri
 import androidx.work.BackoffPolicy
 import androidx.work.Constraints
 import androidx.work.CoroutineWorker
@@ -156,7 +157,7 @@ class AutoBackupWorker(
     ): Boolean {
         return try {
             val resolver = context.contentResolver
-            val treeUri = Uri.parse(treeUriString)
+            val treeUri = treeUriString.toUri()
             val parentUri =
                 DocumentsContract.buildDocumentUriUsingTree(
                     treeUri,

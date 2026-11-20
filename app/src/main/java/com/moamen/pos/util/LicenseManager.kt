@@ -1,9 +1,11 @@
 package com.moamen.pos.util
 
+import android.annotation.SuppressLint
 import android.content.Context
 import android.os.SystemClock
 import android.provider.Settings
 import android.util.Base64
+import androidx.core.content.edit
 import java.security.KeyFactory
 import java.security.MessageDigest
 import java.security.Signature
@@ -86,6 +88,7 @@ object LicenseManager {
     )
 
     /** الكود الذي يرسله العميل لك، مثل A1B2-C3D4-E5F6. */
+    @SuppressLint("HardwareIds")
     fun deviceCode(context: Context): String {
         val androidId =
             Settings.Secure.getString(
@@ -125,7 +128,7 @@ object LicenseManager {
         val state = evaluate(context, input, commitClock = false)
         if (state.result == Result.VALID) {
             val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
-            prefs.edit().putString(K_TOKEN, input.filterNot { it.isWhitespace() }).apply()
+            prefs.edit { putString(K_TOKEN, input.filterNot { it.isWhitespace() }) }
             evaluate(context, input, commitClock = true)
         }
         return state
@@ -150,7 +153,7 @@ object LicenseManager {
 
         if (expiry != "NEVER") {
             if (now + DAY_MS < lastSeen) return State(Result.CLOCK_TAMPERED, expiry, plan)
-            if (commitClock && now > lastSeen) prefs.edit().putLong(K_LAST_SEEN, now).apply()
+            if (commitClock && now > lastSeen) prefs.edit { putLong(K_LAST_SEEN, now) }
             val exp = expiry.toIntOrNull() ?: return State(Result.INVALID)
             if (todayAsInt() > exp) return State(Result.EXPIRED, expiry, plan)
         }
@@ -170,16 +173,14 @@ object LicenseManager {
         if (start <= 0L || end < start || serverNow < start) return false
         val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
         val local = System.currentTimeMillis()
-        val edit =
-            prefs
-                .edit()
-                .putLong(K_TRIAL_END, end)
-                .putLong(K_TRIAL_SRV_NOW, serverNow)
-                .putLong(K_TRIAL_SYNC, local)
-                .putLong(K_TRIAL_SYNC_MONO, SystemClock.elapsedRealtime())
-        // ساعة الجهاز مطابقة للخادم تقريباً ← نصفّر "آخر وقت شوهد" (يعالج تقديم التاريخ ثم إرجاعه)
-        if (abs(serverNow - local) < CLOCK_OK_MS) edit.putLong(K_LAST_SEEN, local)
-        edit.apply()
+        prefs.edit {
+            putLong(K_TRIAL_END, end)
+            putLong(K_TRIAL_SRV_NOW, serverNow)
+            putLong(K_TRIAL_SYNC, local)
+            putLong(K_TRIAL_SYNC_MONO, SystemClock.elapsedRealtime())
+            // ساعة الجهاز مطابقة للخادم تقريباً ← نصفّر "آخر وقت شوهد" (يعالج تقديم التاريخ ثم إرجاعه)
+            if (abs(serverNow - local) < CLOCK_OK_MS) putLong(K_LAST_SEEN, local)
+        }
         return true
     }
 
@@ -193,7 +194,7 @@ object LicenseManager {
         val now = System.currentTimeMillis()
         val lastSeen = prefs.getLong(K_LAST_SEEN, 0L)
         if (now + TRIAL_CLOCK_SLACK_MS < lastSeen) return State(Result.CLOCK_TAMPERED)
-        if (now > lastSeen) prefs.edit().putLong(K_LAST_SEEN, now).apply()
+        if (now > lastSeen) prefs.edit { putLong(K_LAST_SEEN, now) }
 
         // الزمن المنقضي منذ آخر مزامنة = الأكبر من ساعة الجهاز والعدّاد الداخلي.
         // العدّاد لا يتأثر بتغيير التاريخ (ويتصفّر عند إعادة تشغيل الجهاز فقط).

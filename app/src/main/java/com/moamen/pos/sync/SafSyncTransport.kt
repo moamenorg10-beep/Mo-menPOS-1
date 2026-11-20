@@ -3,6 +3,7 @@ package com.moamen.pos.sync
 import android.content.Context
 import android.net.Uri
 import android.provider.DocumentsContract
+import androidx.core.net.toUri
 import com.moamen.pos.util.AppDispatchers
 import com.moamen.pos.util.AppLog
 import kotlinx.coroutines.withContext
@@ -36,7 +37,7 @@ class SafSyncTransport(
 
     private fun tree(): Uri {
         val raw = treeUriProvider()?.takeIf { it.isNotBlank() } ?: throw IOException("لم يُختر مجلد المزامنة")
-        return Uri.parse(raw)
+        return raw.toUri()
     }
 
     private fun rootDocumentUri(tree: Uri): Uri = DocumentsContract.buildDocumentUriUsingTree(tree, DocumentsContract.getTreeDocumentId(tree))

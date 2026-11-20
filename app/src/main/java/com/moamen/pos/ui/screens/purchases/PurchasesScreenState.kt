@@ -1,6 +1,7 @@
 package com.moamen.pos.ui.screens.purchases
 
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -21,7 +22,7 @@ data class DraftPurchaseItem(
 }
 
 class PurchasesScreenState {
-    var selectedTabIndex by mutableStateOf(0)
+    var selectedTabIndex by mutableIntStateOf(0)
     var showBarcodeScannerForPurchase by mutableStateOf(false)
     var selectedSupplier by mutableStateOf<Supplier?>(null)
     val draftItems = mutableStateListOf<DraftPurchaseItem>()

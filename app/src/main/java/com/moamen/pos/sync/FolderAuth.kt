@@ -3,6 +3,7 @@ package com.moamen.pos.sync
 import android.content.Context
 import android.net.Uri
 import android.provider.DocumentsContract
+import androidx.core.net.toUri
 import com.moamen.pos.util.AppDispatchers
 import com.moamen.pos.util.AppLog
 import kotlinx.coroutines.withContext
@@ -21,7 +22,7 @@ class FolderTokenSource(
         withContext(AppDispatchers.io) {
             val tree =
                 try {
-                    Uri.parse(accountEmail)
+                    accountEmail.toUri()
                 } catch (e: IllegalArgumentException) {
                     AppLog.w("FolderTokenSource", "Invalid selected folder URI: ${e.javaClass.simpleName}")
                     return@withContext DriveTokenResult.Invalid("عنوان المجلد غير صالح")

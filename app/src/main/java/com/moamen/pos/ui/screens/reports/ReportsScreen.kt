@@ -10,6 +10,7 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
@@ -63,8 +64,8 @@ fun ReportsScreen(
                 ?: ReportDateFilterPreset.TODAY,
         )
     }
-    var customStartMillis by rememberSaveable { mutableStateOf(savedPeriod?.startMillis ?: defaultStartMillis) }
-    var customEndMillis by rememberSaveable { mutableStateOf(savedPeriod?.endMillis ?: defaultEndMillis) }
+    var customStartMillis by rememberSaveable { mutableLongStateOf(savedPeriod?.startMillis ?: defaultStartMillis) }
+    var customEndMillis by rememberSaveable { mutableLongStateOf(savedPeriod?.endMillis ?: defaultEndMillis) }
 
     var showCustomRangeDialog by rememberSaveable { mutableStateOf(false) }
     var showQuickPeriodsDialog by rememberSaveable { mutableStateOf(false) }

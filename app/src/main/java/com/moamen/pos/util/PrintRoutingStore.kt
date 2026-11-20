@@ -1,6 +1,7 @@
 package com.moamen.pos.util
 
 import android.content.Context
+import androidx.core.content.edit
 import org.json.JSONException
 import org.json.JSONObject
 
@@ -22,7 +23,7 @@ object PrintRoutingStore {
         table: PrintRoutingTable,
     ) {
         val prefs = context.getSharedPreferences(PrinterSettingsStore.PREFS_NAME, Context.MODE_PRIVATE)
-        prefs.edit().putString(KEY_ROUTING, encode(table)).apply()
+        prefs.edit { putString(KEY_ROUTING, encode(table)) }
     }
 
     internal fun encode(table: PrintRoutingTable): String {

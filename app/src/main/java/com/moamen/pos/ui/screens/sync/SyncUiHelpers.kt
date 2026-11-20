@@ -12,7 +12,7 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
@@ -120,7 +120,7 @@ fun SyncDestructiveDialog() {
     val syncBackupViewModel: SyncBackupViewModel = activitySyncBackupViewModel()
     val pending by syncBackupViewModel.sync.pendingDestructive.collectAsStateWithLifecycle()
     val current = pending ?: return
-    var step by remember(current) { mutableStateOf(1) }
+    var step by remember(current) { mutableIntStateOf(1) }
 
     AlertDialog(
         onDismissRequest = { syncBackupViewModel.sync.dismissPendingDestructive() },

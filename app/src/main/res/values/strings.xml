@@ -40,7 +40,7 @@
     <string name="printer_station_paper_mm">%1$s مم</string>
     <string name="printer_station_dialog_add_title">إضافة محطة طباعة</string>
     <string name="printer_station_dialog_edit_title">تعديل المحطة</string>
-    <string name="printer_station_name_label">اسم المحطة (مطبخ، بار...)</string>
+    <string name="printer_station_name_label">اسم المحطة (مطبخ، بار…)</string>
     <string name="printer_station_connection_label">نوع الاتصال</string>
     <string name="printer_station_conn_bluetooth">بلوتوث</string>
     <string name="printer_station_conn_network">شبكة / Wi-Fi</string>
@@ -123,7 +123,6 @@
     <string name="kitchen_ticket_cancelled_item">[ملغي]</string>
     <string name="kitchen_ticket_cancel_header">*** إلغاء أصناف ***</string>
     <string name="cart_kitchen_send">إرسال للمطبخ</string>
-    <string name="cart_kitchen_sending">جارٍ الإرسال…</string>
     <string name="cart_kitchen_batch_badge">دفعة %1$d</string>
     <string name="cart_kitchen_addition_badge">إضافة (دفعة %1$d)</string>
     <string name="cart_kitchen_cancelled_badge">ملغي</string>
@@ -177,13 +176,9 @@
     <string name="kitchen_display_expected">المتوقع %1$s</string>
     <string name="kitchen_display_no_expected">من غير وقت متوقع</string>
     <string name="kitchen_display_late">متأخر %1$s</string>
-    <string name="kitchen_display_remaining">باقي %1$s</string>
     <string name="kitchen_display_start_now">ابدأ دلوقتي</string>
     <string name="kitchen_display_start_after">ابدأ بعد %1$s</string>
     <string name="kitchen_display_addition">إضافة</string>
-    <string name="kitchen_display_status_new">جديد</string>
-    <string name="kitchen_display_status_preparing">قيد التحضير</string>
-    <string name="kitchen_display_status_ready">جاهز</string>
     <string name="kitchen_display_action_start">ابدأ</string>
     <string name="kitchen_display_action_ready">جاهز</string>
     <string name="kitchen_display_action_undo">تراجع</string>

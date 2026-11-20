@@ -3,6 +3,7 @@ package com.moamen.keygen.util
 import android.content.Context
 import android.content.SharedPreferences
 import android.util.Base64
+import androidx.core.content.edit
 import java.security.KeyFactory
 import java.security.MessageDigest
 import java.security.PrivateKey
@@ -85,11 +86,10 @@ object LicenseAdmin {
         // تأكد أن الخاص والعام المضمّنين زوج واحد قبل حفظ أي شيء
         check(isMatchingPair(der)) { "المفتاح الخاص لا يطابق العام" }
         val sealed = seal(der, passphrase)
-        prefs(context)
-            .edit()
-            .putString(K_SEALED, sealed)
-            .putString(K_PUBLIC, LicenseKeyring.PUBLIC_KEY_B64)
-            .apply()
+        prefs(context).edit {
+            putString(K_SEALED, sealed)
+            putString(K_PUBLIC, LicenseKeyring.PUBLIC_KEY_B64)
+        }
         return LicenseKeyring.PUBLIC_KEY_B64
     }
 
@@ -206,7 +206,7 @@ object LicenseAdmin {
                 .orEmpty()
                 .lines()
                 .filter { it.isNotBlank() }
-        prefs(context).edit().putString(K_LOG, (listOf(line) + old).take(LOG_LIMIT).joinToString("\n")).apply()
+        prefs(context).edit { putString(K_LOG, (listOf(line) + old).take(LOG_LIMIT).joinToString("\n")) }
     }
 
     fun history(context: Context): List<Issued> =

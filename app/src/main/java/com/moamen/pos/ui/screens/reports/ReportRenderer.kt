@@ -5,6 +5,8 @@ import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.pdf.PdfDocument
 import android.text.Layout
+import androidx.core.graphics.createBitmap
+import androidx.core.graphics.withTranslation
 import com.moamen.pos.util.PrinterSettings
 import com.moamen.pos.util.RasterEncoder
 import com.moamen.pos.util.ReceiptBitmapRenderer
@@ -122,16 +124,13 @@ object ReportRenderer {
             val top = if (index == 0) margin else 0
             val bottom = if (index == chunks.size - 1) margin else 0
             val height = (chunk.sumOf { it.height } + top + bottom).coerceAtLeast(1)
-            val bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)
+            val bitmap = createBitmap(width, height)
             try {
                 val canvas = Canvas(bitmap)
                 canvas.drawColor(Color.WHITE)
                 var y = top.toFloat()
                 for (block in chunk) {
-                    canvas.save()
-                    canvas.translate(margin.toFloat(), y)
-                    block.draw(canvas)
-                    canvas.restore()
+                    canvas.withTranslation(margin.toFloat(), y) { block.draw(canvas) }
                     y += block.height
                 }
                 action(bitmap)
@@ -210,10 +209,7 @@ object ReportRenderer {
                 val canvas = page.canvas
                 var y = PDF_MARGIN.toFloat()
                 for (block in pageBlocks) {
-                    canvas.save()
-                    canvas.translate(PDF_MARGIN.toFloat(), y)
-                    block.draw(canvas)
-                    canvas.restore()
+                    canvas.withTranslation(PDF_MARGIN.toFloat(), y) { block.draw(canvas) }
                     y += block.height
                 }
                 val footer =
@@ -225,10 +221,7 @@ object ReportRenderer {
                         Layout.Alignment.ALIGN_CENTER,
                         style.muted,
                     )
-                canvas.save()
-                canvas.translate(PDF_MARGIN.toFloat(), (pageH - PDF_MARGIN - PDF_FOOTER_H + 4).toFloat())
-                footer.draw(canvas)
-                canvas.restore()
+                canvas.withTranslation(PDF_MARGIN.toFloat(), (pageH - PDF_MARGIN - PDF_FOOTER_H + 4).toFloat()) { footer.draw(canvas) }
                 document.finishPage(page)
             }
             document.writeTo(out)

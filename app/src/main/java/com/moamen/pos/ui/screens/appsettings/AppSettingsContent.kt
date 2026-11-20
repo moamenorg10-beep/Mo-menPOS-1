@@ -16,7 +16,7 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
@@ -43,7 +43,7 @@ fun AppSettingsContent(
     val sessionViewModel: SessionViewModel = koinViewModel()
     val syncBackupViewModel = activitySyncBackupViewModel()
     // التبويب المختار يبقى عند تدوير الشاشة.
-    var selectedTabIndex by rememberSaveable { mutableStateOf(0) }
+    var selectedTabIndex by rememberSaveable { mutableIntStateOf(0) }
     // عند البحث تظهر الأقسام المطابقة من كل التبويبات، ويختفي شريط التبويبات.
     val isSearching = uiState.searchQuery.value.isNotBlank()
     val selectedTab = AppSettingsTab.entries[selectedTabIndex.coerceIn(0, AppSettingsTab.entries.lastIndex)]

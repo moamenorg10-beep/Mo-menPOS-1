@@ -9,6 +9,8 @@ import android.graphics.Color
 import android.graphics.Matrix
 import android.media.ExifInterface
 import android.net.Uri
+import androidx.core.graphics.createBitmap
+import androidx.core.net.toUri
 import java.io.File
 import java.io.FileOutputStream
 
@@ -57,7 +59,7 @@ object ImageStorage {
             val transformed = Bitmap.createBitmap(decoded, 0, 0, decoded.width, decoded.height, matrix, true)
 
             // JPEG بلا شفافية: الخلفية البيضاء بدل الأسود
-            val flat = Bitmap.createBitmap(transformed.width, transformed.height, Bitmap.Config.ARGB_8888)
+            val flat = createBitmap(transformed.width, transformed.height)
             Canvas(flat).apply {
                 drawColor(Color.WHITE)
                 drawBitmap(transformed, 0f, 0f, null)
@@ -237,7 +239,7 @@ object ImageStorage {
 
         if (imageUriOrPath.startsWith("content://")) {
             try {
-                val uri = Uri.parse(imageUriOrPath)
+                val uri = imageUriOrPath.toUri()
                 val savedPath = saveImageToInternalStorage(context, uri, fileNameFallback)
                 if (savedPath != null) {
                     return savedPath

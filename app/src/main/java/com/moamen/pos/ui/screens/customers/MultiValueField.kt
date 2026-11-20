@@ -37,8 +37,8 @@ fun MultiValueField(
     onPrimaryChange: (String) -> Unit,
     extras: List<String>,
     onExtrasChange: (List<String>) -> Unit,
-    keyboardType: KeyboardType = KeyboardType.Text,
     modifier: Modifier = Modifier,
+    keyboardType: KeyboardType = KeyboardType.Text,
 ) {
     Column(modifier = modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         OutlinedTextField(

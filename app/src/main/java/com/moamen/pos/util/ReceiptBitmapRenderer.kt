@@ -13,6 +13,9 @@ import android.text.Layout
 import android.text.StaticLayout
 import android.text.TextDirectionHeuristics
 import android.text.TextPaint
+import androidx.core.graphics.createBitmap
+import androidx.core.graphics.withSave
+import androidx.core.graphics.withTranslation
 import com.moamen.pos.data.model.Order
 import com.moamen.pos.data.model.OrderItem
 import java.io.ByteArrayOutputStream
@@ -104,10 +107,10 @@ object ReceiptBitmapRenderer {
             }
         try {
             // المرور الأول لحساب الطول فقط (الرسم خارج حدود الصورة بيتجاهل)، والتاني للرسم الفعلي.
-            val scratch = Bitmap.createBitmap(1, 1, Bitmap.Config.ARGB_8888)
+            val scratch = createBitmap(1, 1)
             val height = draw(Canvas(scratch), width, order, items, settings, currencySymbol, cashierName, logoBmp)
             scratch.recycle()
-            val bmp = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)
+            val bmp = createBitmap(width, height)
             val canvas = Canvas(bmp)
             canvas.drawColor(WHITE)
             draw(canvas, width, order, items, settings, currencySymbol, cashierName, logoBmp)
@@ -217,10 +220,7 @@ object ReceiptBitmapRenderer {
             x: Float,
             top: Float,
         ) {
-            canvas.save()
-            canvas.translate(x, top)
-            l.draw(canvas)
-            canvas.restore()
+            canvas.withTranslation(x, top) { l.draw(canvas) }
         }
 
         fun roundBorder(
@@ -240,11 +240,11 @@ object ReceiptBitmapRenderer {
             b: Float,
             block: () -> Unit,
         ) {
-            canvas.save()
             val path = Path().apply { addRoundRect(RectF(l, t, r, b), radius, radius, Path.Direction.CW) }
-            canvas.clipPath(path)
-            block()
-            canvas.restore()
+            canvas.withSave {
+                clipPath(path)
+                block()
+            }
         }
 
         fun fillRect(

@@ -1,6 +1,7 @@
 package com.moamen.pos.ui.viewmodel
 
 import android.content.Context
+import androidx.core.content.edit
 import com.moamen.pos.R
 import com.moamen.pos.data.ProductStockLinkValidator
 import com.moamen.pos.data.repository.PosRepository
@@ -287,7 +288,7 @@ internal class BackupOperations(
                 }
                 AppSettingsManager.clearAll(context)
                 val printerPrefs = context.getSharedPreferences("momen_pos_printer_prefs", android.content.Context.MODE_PRIVATE)
-                printerPrefs.edit().clear().apply()
+                printerPrefs.edit { clear() }
                 clearCurrentUser()
                 val defaultSettings = AppSettingsManager.resetToDefaults(context)
                 setAppSettings(defaultSettings)
@@ -332,7 +333,7 @@ internal class BackupOperations(
                             clearAllTables()
                             AppSettingsManager.clearAll(context)
                             val printerPrefs = context.getSharedPreferences("momen_pos_printer_prefs", android.content.Context.MODE_PRIVATE)
-                            printerPrefs.edit().clear().apply()
+                            printerPrefs.edit { clear() }
                             true
                         }
                     } catch (e: kotlinx.coroutines.CancellationException) {

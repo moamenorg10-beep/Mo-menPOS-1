@@ -64,7 +64,13 @@ jobs:
           mv app/lint-baseline.xml /tmp/app-lint-baseline.xml
           mv keygen/lint-baseline.xml /tmp/keygen-lint-baseline.xml
           ./gradlew :app:lintFix :keygen:lintFix --continue --no-daemon || echo "lintFix انتهى بأخطاء متبقية (متوقع)؛ ما أمكن إصلاحه طُبّق."
-          ./gradlew :app:compileDebugKotlin --no-daemon -q
+          # إصلاحات lint الآلية (UseKtx خصوصاً) قد تُنتج كوداً لا يُبنى (استيرادات ناقصة مثل androidx.core.content.edit).
+          # نتحقق من بناء app وkeygen معاً؛ وإن فشل البناء نتراجع عن تعديلات lintFix كلها ونكمل بقية التنظيف بدل إفشال التشغيل.
+          if ! ./gradlew :app:compileDebugKotlin :keygen:compileDebugKotlin --no-daemon -q; then
+            echo "::warning::lintFix produced code that does not compile; its edits were reverted. Fix the reported lint issues by hand."
+            git checkout -- app/src keygen/src
+            git clean -fdq -- app/src keygen/src
+          fi
 
       - name: Format (spotlessApply)
         run: ./gradlew spotlessApply --no-daemon

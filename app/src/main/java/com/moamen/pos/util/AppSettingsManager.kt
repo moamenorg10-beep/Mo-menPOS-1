@@ -2,6 +2,7 @@ package com.moamen.pos.util
 
 import android.content.Context
 import android.content.SharedPreferences
+import androidx.core.content.edit
 import com.moamen.pos.data.SectorPresets
 import com.moamen.pos.domain.pricing.sanitizeStoredVatRate
 
@@ -195,7 +196,7 @@ object AppSettingsManager {
                     val raw = prefs.getString("storeLogoUri", "") ?: ""
                     val resolved = ImageStorage.resolveImagePath(context, raw, "store_logo")
                     if (resolved != raw && resolved.isNotBlank()) {
-                        prefs.edit().putString("storeLogoUri", resolved).apply()
+                        prefs.edit { putString("storeLogoUri", resolved) }
                     }
                     resolved
                 },
@@ -293,14 +294,10 @@ object AppSettingsManager {
     fun clearAll(context: Context) {
         context
             .getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
-            .edit()
-            .clear()
-            .apply()
+            .edit { clear() }
         context
             .getSharedPreferences(LEGACY_PREFS_NAME, Context.MODE_PRIVATE)
-            .edit()
-            .clear()
-            .apply()
+            .edit { clear() }
         ReportsPrefs.clear(context)
     }
 }

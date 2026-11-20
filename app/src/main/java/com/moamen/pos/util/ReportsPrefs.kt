@@ -1,6 +1,7 @@
 package com.moamen.pos.util
 
 import android.content.Context
+import androidx.core.content.edit
 
 /** الفترة التي حفظها المستخدم كافتراضية لصفحة الاستعلامات. [presetName] اسم عنصر ReportDateFilterPreset. */
 data class SavedReportPeriod(
@@ -39,11 +40,11 @@ object ReportsPrefs {
     ) {
         context
             .getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
-            .edit()
-            .putString(KEY_PERIOD_PRESET, period.presetName)
-            .putLong(KEY_PERIOD_START, period.startMillis)
-            .putLong(KEY_PERIOD_END, period.endMillis)
-            .apply()
+            .edit {
+                putString(KEY_PERIOD_PRESET, period.presetName)
+                putLong(KEY_PERIOD_START, period.startMillis)
+                putLong(KEY_PERIOD_END, period.endMillis)
+            }
     }
 
     /** [stateKey] بصيغة "<reportId>.<optionKey>" (انظر reportOptionStateKey). */
@@ -60,9 +61,7 @@ object ReportsPrefs {
     ) {
         context
             .getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
-            .edit()
-            .putBoolean(OPTION_PREFIX + stateKey, value)
-            .apply()
+            .edit { putBoolean(OPTION_PREFIX + stateKey, value) }
     }
 
     fun getCashMethodName(context: Context): String? = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE).getString(KEY_CASH_METHOD, null)
@@ -73,16 +72,12 @@ object ReportsPrefs {
     ) {
         context
             .getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
-            .edit()
-            .putString(KEY_CASH_METHOD, name)
-            .apply()
+            .edit { putString(KEY_CASH_METHOD, name) }
     }
 
     fun clear(context: Context) {
         context
             .getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
-            .edit()
-            .clear()
-            .apply()
+            .edit { clear() }
     }
 }

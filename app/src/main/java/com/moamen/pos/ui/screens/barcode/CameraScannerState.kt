@@ -6,6 +6,7 @@ import androidx.camera.core.ImageAnalysis
 import androidx.camera.core.Preview
 import androidx.camera.lifecycle.ProcessCameraProvider
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -17,7 +18,7 @@ import androidx.compose.runtime.setValue
 class CameraScannerState {
     var camera by mutableStateOf<Camera?>(null)
     var isTorchEnabled by mutableStateOf(false)
-    var lensFacing by mutableStateOf(CameraSelector.LENS_FACING_BACK)
+    var lensFacing by mutableIntStateOf(CameraSelector.LENS_FACING_BACK)
     var isContinuousMode by mutableStateOf(true)
     var targetMode by mutableStateOf(ScannerTargetMode.AUTO)
 
