@@ -160,7 +160,7 @@ fun PrinterStationDialog(
                     }
 
                     when (connection) {
-                        "BLUETOOTH" ->
+                        "BLUETOOTH" -> {
                             StationBluetoothFields(
                                 btName = btName,
                                 btMac = btMac,
@@ -173,7 +173,9 @@ fun PrinterStationDialog(
                                 btPermissionLauncher = btPermissionLauncher,
                                 bluetoothPrintersState = bluetoothPrintersState,
                             )
-                        "NETWORK" ->
+                        }
+
+                        "NETWORK" -> {
                             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                 OutlinedTextField(
                                     value = ip,
@@ -192,12 +194,15 @@ fun PrinterStationDialog(
                                     modifier = Modifier.weight(1f).testTag("station_port_field"),
                                 )
                             }
-                        "USB" ->
+                        }
+
+                        "USB" -> {
                             Text(
                                 stringResource(R.string.printer_station_usb_note),
                                 fontSize = 12.sp,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
+                        }
                     }
 
                     Text(stringResource(R.string.printer_station_paper_label), fontWeight = FontWeight.SemiBold, fontSize = 13.sp)

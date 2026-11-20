@@ -92,16 +92,19 @@ private fun KitchenLineButtons(
     val tag = "${ticket.key.source}_${ticket.key.id}_${line.productId}_${line.batch}"
     Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         when (line.status) {
-            KitchenItemStatus.NEW ->
+            KitchenItemStatus.NEW -> {
                 OutlinedButton(
                     onClick = { onLineStatus(ticket, line, KitchenItemStatus.PREPARING) },
                     modifier = Modifier.testTag("kitchen_start_$tag"),
                 ) { Text(stringResource(R.string.kitchen_display_action_start)) }
-            KitchenItemStatus.READY ->
+            }
+
+            KitchenItemStatus.READY -> {
                 OutlinedButton(
                     onClick = { onLineStatus(ticket, line, KitchenItemStatus.PREPARING) },
                     modifier = Modifier.testTag("kitchen_undo_$tag"),
                 ) { Text(stringResource(R.string.kitchen_display_action_undo)) }
+            }
         }
         if (!line.isReady) {
             Button(

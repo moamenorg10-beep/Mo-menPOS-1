@@ -41,15 +41,18 @@ object PrintStationRules {
         if (candidate.paperWidth !in SUPPORTED_PAPER_WIDTHS) return Problem.BAD_PAPER_WIDTH
         return when (candidate.connectionType) {
             "BLUETOOTH" -> if (candidate.bluetoothMacAddress.isBlank()) Problem.MISSING_BLUETOOTH_ADDRESS else null
-            "NETWORK" ->
-                when {
-                    candidate.networkIpAddress.isBlank() || candidate.networkIpAddress.any { it.isWhitespace() } ->
-                        Problem.BAD_NETWORK_ADDRESS
-                    candidate.networkPort !in 1..65535 -> Problem.BAD_PORT
-                    else -> null
-                }
+            "NETWORK" -> networkProblem(candidate)
             "USB" -> if (others.any { it.connectionType == "USB" }) Problem.USB_ALREADY_USED else null
             else -> Problem.BAD_CONNECTION
+        }
+    }
+
+    private fun networkProblem(candidate: PrintStation): Problem? {
+        val ipInvalid = candidate.networkIpAddress.isBlank() || candidate.networkIpAddress.any { it.isWhitespace() }
+        return when {
+            ipInvalid -> Problem.BAD_NETWORK_ADDRESS
+            candidate.networkPort !in 1..65535 -> Problem.BAD_PORT
+            else -> null
         }
     }
 }

@@ -78,9 +78,12 @@ class KitchenDisplayViewModel(
             val id = ticket.key.id
             runUpdate {
                 when (ticket.key.source) {
-                    KitchenTicketSource.CART ->
+                    KitchenTicketSource.CART -> {
                         cartState.cart.update { cart -> KitchenCartStatus.setStatus(cart, ref, status, now) ?: cart }
+                    }
+
                     KitchenTicketSource.HELD -> kitchenRepository.setHeldItemStatus(id, ref, status)
+
                     KitchenTicketSource.ORDER -> kitchenRepository.setOrderItemStatus(id, ref, status)
                 }
             }

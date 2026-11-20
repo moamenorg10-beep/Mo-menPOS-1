@@ -16,8 +16,9 @@ object PrintRouter {
         settings: PrinterSettings,
     ): PrintStation =
         when (docType) {
-            PrintDocType.CUSTOMER_RECEIPT, PrintDocType.KITCHEN_TICKET, PrintDocType.BARCODE_LABEL, PrintDocType.REPORT ->
+            PrintDocType.CUSTOMER_RECEIPT, PrintDocType.KITCHEN_TICKET, PrintDocType.BARCODE_LABEL, PrintDocType.REPORT -> {
                 PrintStation.fromSettings(settings)
+            }
         }
 
     /** محطة مستند من النوع [docType] حسب [table]. محطة مش موجودة (اتحذفت) بترجع للافتراضية. */

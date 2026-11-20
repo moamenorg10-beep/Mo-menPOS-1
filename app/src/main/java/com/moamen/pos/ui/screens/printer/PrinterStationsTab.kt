@@ -248,13 +248,17 @@ fun PrinterStationsTab(
 @Composable
 private fun stationSummary(station: PrintStation): String =
     when (station.connectionType) {
-        "BLUETOOTH" ->
+        "BLUETOOTH" -> {
             stringResource(
                 R.string.printer_station_summary_bluetooth,
                 station.bluetoothDeviceName.ifBlank { station.bluetoothMacAddress },
             )
+        }
+
         "NETWORK" -> stringResource(R.string.printer_station_summary_network, station.networkIpAddress, station.networkPort.toString())
+
         "USB" -> stringResource(R.string.printer_station_summary_usb)
+
         else -> stringResource(R.string.printer_station_summary_none)
     }
 
