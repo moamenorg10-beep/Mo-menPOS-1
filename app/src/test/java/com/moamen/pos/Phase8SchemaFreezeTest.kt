@@ -2,6 +2,7 @@ package com.moamen.pos
 
 import android.content.Context
 import android.database.sqlite.SQLiteConstraintException
+import androidx.sqlite.db.SupportSQLiteDatabase
 import androidx.test.core.app.ApplicationProvider
 import com.moamen.pos.data.AppDatabase
 import com.moamen.pos.data.SyncPolicy
@@ -219,27 +220,33 @@ class Phase8SchemaFreezeTest : StockTestBase() {
         }
     }
 
-    /** 7. بصمة مخطط Room الفعلية وقت التشغيل تطابق بصمة الملف المصدَّر 1.json */
+    /**
+     * 7. مخطط قاعدة البيانات الفعلي وقت التشغيل يطابق الملف المصدَّر 1.json: نفس الجداول، ونفس الأعمدة (الاسم والنوع و NOT NULL)،
+     * ونفس الفهارس. لا نقارن identity_hash: من Room 2.7 بقى الـ hash المخزّن في room_master_table بصمة جديدة،
+     * أما identityHash في ملف JSON فهو البصمة القديمة (legacy) فمش هيتطابقوا حتى لو المخطط سليم.
+     */
     @Test
-    fun runtimeSchemaHash_equalsTheCommittedSchemaFile() {
-        val runtimeHash =
-            db.openHelper.readableDatabase
-                .query(
-                    "SELECT identity_hash FROM room_master_table WHERE id = 42",
-                ).use { cursor ->
-                    if (cursor.moveToFirst()) cursor.getString(0) else ""
-                }
-        assertTrue("بصمة وقت التشغيل غير موجودة في room_master_table", runtimeHash.isNotBlank())
-
+    fun runtimeSchema_matchesTheCommittedSchemaFile() {
         val schemaFile =
             File("schemas/com.moamen.pos.data.AppDatabase/1.json").takeIf { it.exists() }
                 ?: File("app/schemas/com.moamen.pos.data.AppDatabase/1.json")
         assertTrue("ملف المخطط 1.json غير موجود", schemaFile.exists())
 
-        val json = JSONObject(schemaFile.readText())
-        val committedHash = json.getJSONObject("database").getString("identityHash")
+        val entities = JSONObject(schemaFile.readText()).getJSONObject("database").getJSONArray("entities")
+        val sqlite = db.openHelper.readableDatabase
+        val problems = mutableListOf<String>()
+        val expectedTables = mutableSetOf<String>()
 
-        assertEquals("بصمة المخطط الفعلي لا تطابق ملف 1.json المعتمد", committedHash, runtimeHash)
+        for (i in 0 until entities.length()) {
+            val entity = entities.getJSONObject(i)
+            val table = entity.getString("tableName")
+            expectedTables += table
+            if (sqlite.actualColumns(table) != entity.expectedColumns()) problems += "أعمدة الجدول $table لا تطابق 1.json"
+            if (sqlite.actualIndices(table) != entity.expectedIndices()) problems += "فهارس الجدول $table لا تطابق 1.json"
+        }
+        problems += sqlite.unexpectedTables(expectedTables).map { "جدول غير موجود في 1.json: $it" }
+
+        assertTrue("مخطط القاعدة الفعلي لا يطابق ملف 1.json المعتمد: $problems", problems.isEmpty())
     }
 
     /** 8. التحقق من خلو معمارية بناء القاعدة من fallbackToDestructiveMigration */
@@ -254,5 +261,49 @@ class Phase8SchemaFreezeTest : StockTestBase() {
             "قاعدة البيانات تحتوي على fallbackToDestructiveMigration وهذا ممنوع منعاً باتاً",
             content.contains(".fallbackToDestructiveMigration"),
         )
+    }
+}
+
+/** (النوع، NOT NULL) لكل عمود في الجدول كما هو في القاعدة الفعلية. */
+private fun SupportSQLiteDatabase.actualColumns(table: String): Map<String, Pair<String, Boolean>> =
+    query("PRAGMA table_info(`$table`)").use { c ->
+        val name = c.getColumnIndexOrThrow("name")
+        val type = c.getColumnIndexOrThrow("type")
+        val notNull = c.getColumnIndexOrThrow("notnull")
+        buildMap { while (c.moveToNext()) put(c.getString(name), c.getString(type).uppercase() to (c.getInt(notNull) == 1)) }
+    }
+
+/** اسم كل فهرس وهل هو UNIQUE، بدون الفهارس التلقائية الخاصة بـ SQLite. */
+private fun SupportSQLiteDatabase.actualIndices(table: String): Map<String, Boolean> =
+    query("PRAGMA index_list(`$table`)").use { c ->
+        val name = c.getColumnIndexOrThrow("name")
+        val unique = c.getColumnIndexOrThrow("unique")
+        buildMap {
+            while (c.moveToNext()) {
+                val indexName = c.getString(name)
+                if (!indexName.startsWith("sqlite_autoindex")) put(indexName, c.getInt(unique) == 1)
+            }
+        }
+    }
+
+/** أي جدول في القاعدة غير موجود في [expected] (بدون جداول SQLite وRoom الداخلية). */
+private fun SupportSQLiteDatabase.unexpectedTables(expected: Set<String>): Set<String> =
+    query("SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%'").use { c ->
+        buildSet { while (c.moveToNext()) add(c.getString(0)) }
+    } - expected - setOf("android_metadata", "room_master_table")
+
+private fun JSONObject.expectedColumns(): Map<String, Pair<String, Boolean>> {
+    val fields = getJSONArray("fields")
+    return (0 until fields.length()).associate { i ->
+        val field = fields.getJSONObject(i)
+        field.getString("columnName") to (field.getString("affinity").uppercase() to field.optBoolean("notNull", false))
+    }
+}
+
+private fun JSONObject.expectedIndices(): Map<String, Boolean> {
+    val indices = optJSONArray("indices") ?: return emptyMap()
+    return (0 until indices.length()).associate { i ->
+        val index = indices.getJSONObject(i)
+        index.getString("name") to index.optBoolean("unique", false)
     }
 }

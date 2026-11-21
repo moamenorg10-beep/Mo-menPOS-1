@@ -1,6 +1,5 @@
 package com.moamen.pos.domain.kitchen
 
-import java.util.Locale
 import kotlin.math.roundToInt
 
 /**
@@ -12,6 +11,7 @@ object PrepTimeInput {
     const val MAX_MINUTES = 1_440
 
     private const val SECONDS_PER_MINUTE = 60
+    private const val DECIMAL_BASE = 10
     private const val ARABIC_INDIC_ZERO = '\u0660'
     private const val EXTENDED_INDIC_ZERO = '\u06F0'
     private const val ARABIC_DECIMAL_SEPARATOR = '\u066B'
@@ -50,7 +50,11 @@ object PrepTimeInput {
         when {
             seconds == null || seconds <= 0 -> ""
             seconds % SECONDS_PER_MINUTE == 0 -> (seconds / SECONDS_PER_MINUTE).toString()
-            else -> String.format(Locale.US, "%.1f", seconds / SECONDS_PER_MINUTE.toDouble())
+            else -> {
+                // أعشار الدقيقة بتقريب لأقرب عُشر (نفس نتيجة "%.1f") من غير String.format الخام.
+                val tenths = (seconds * DECIMAL_BASE + SECONDS_PER_MINUTE / 2) / SECONDS_PER_MINUTE
+                "${tenths / DECIMAL_BASE}.${tenths % DECIMAL_BASE}"
+            }
         }
 
     private fun normalize(text: String): String =

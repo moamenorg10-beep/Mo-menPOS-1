@@ -31,17 +31,20 @@ class TextReceiptTableTest {
     @Test
     fun hidesTableLine_whenFeatureDisabled() {
         val off = enabled.copy(appTableNumbersEnabled = false)
-        assertFalse(EscPosHelper.buildTextReceipt(withTable, items, settings = off).contains("طاولة:"))
+        assertFalse(hasTableLine(EscPosHelper.buildTextReceipt(withTable, items, settings = off)))
     }
 
     @Test
     fun hidesTableLine_whenNoSettingsPassed() {
-        assertFalse(EscPosHelper.buildTextReceipt(withTable, items).contains("طاولة:"))
+        assertFalse(hasTableLine(EscPosHelper.buildTextReceipt(withTable, items)))
     }
 
     @Test
     fun hidesTableLine_whenOrderHasNoTable() {
         val order = withTable.copy(tableNumber = null)
-        assertFalse(EscPosHelper.buildTextReceipt(order, items, settings = enabled).contains("طاولة:"))
+        assertFalse(hasTableLine(EscPosHelper.buildTextReceipt(order, items, settings = enabled)))
     }
+
+    /** سطر الطاولة بيبدأ بالعنوان؛ سطر «العميل/الطاولة:» القديم بيحتوي نفس الكلمة فمنقارنش بـ contains. */
+    private fun hasTableLine(text: String): Boolean = text.lines().any { it.trim().startsWith("طاولة:") }
 }
