@@ -50,12 +50,14 @@ object PrepTimeInput {
         when {
             seconds == null || seconds <= 0 -> ""
             seconds % SECONDS_PER_MINUTE == 0 -> (seconds / SECONDS_PER_MINUTE).toString()
-            else -> {
-                // أعشار الدقيقة بتقريب لأقرب عُشر (نفس نتيجة "%.1f") من غير String.format الخام.
-                val tenths = (seconds * DECIMAL_BASE + SECONDS_PER_MINUTE / 2) / SECONDS_PER_MINUTE
-                "${tenths / DECIMAL_BASE}.${tenths % DECIMAL_BASE}"
-            }
+            else -> fractionalMinutesText(seconds)
         }
+
+    /** دقايق بكسر عشري واحد، بتقريب لأقرب عُشر (بديل "%.1f" من غير String.format الخام). */
+    private fun fractionalMinutesText(seconds: Int): String {
+        val tenths = (seconds * DECIMAL_BASE + SECONDS_PER_MINUTE / 2) / SECONDS_PER_MINUTE
+        return "${tenths / DECIMAL_BASE}.${tenths % DECIMAL_BASE}"
+    }
 
     private fun normalize(text: String): String =
         text
