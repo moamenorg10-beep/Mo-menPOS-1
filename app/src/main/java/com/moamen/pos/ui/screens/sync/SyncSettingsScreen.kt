@@ -34,10 +34,12 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.moamen.pos.R
 import com.moamen.pos.data.model.Shift
 import com.moamen.pos.sync.DriveFolder
 import com.moamen.pos.sync.DriveTokenResult
@@ -147,7 +149,7 @@ fun SyncSettingsScreen(
     val folderLauncher =
         rememberLauncherForActivityResult(ActivityResultContracts.OpenDocumentTree()) { folder ->
             if (folder == null) {
-                toast("لم يُختر مجلد")
+                toast(context.getString(R.string.sync_settings_screen_43))
             } else {
                 val granted =
                     try {
@@ -162,7 +164,7 @@ fun SyncSettingsScreen(
                 if (granted) {
                     onFolderChosen(folder, thenPeek = state.mode == SyncMode.UNLINKED)
                 } else {
-                    toast("تعذّر الحصول على صلاحية دائمة على المجلد. اختر مجلداً آخر.")
+                    toast(context.getString(R.string.sync_settings_screen_27))
                 }
             }
         }
@@ -170,10 +172,10 @@ fun SyncSettingsScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("إعدادات المزامنة", fontWeight = FontWeight.Bold) },
+                title = { Text(stringResource(R.string.appsettings_app_settings_sync_1), fontWeight = FontWeight.Bold) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "رجوع")
+                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.common_back))
                     }
                 },
             )
@@ -191,28 +193,28 @@ fun SyncSettingsScreen(
             item {
                 SettingsCard {
                     Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                        Text("الحالة", fontWeight = FontWeight.Bold, fontSize = 15.sp)
-                        Text("المزامنة: ${syncModeLabel(state.mode)}", fontSize = 13.sp)
+                        Text(stringResource(R.string.sync_settings_screen_21), fontWeight = FontWeight.Bold, fontSize = 15.sp)
+                        Text(stringResource(R.string.sync_settings_screen_24, syncModeLabel(state.mode)), fontSize = 13.sp)
                         Text("مجلد Drive: ${state.linkedLabel ?: if (state.linkedEmail != null) "مربوط" else "غير مربوط"}", fontSize = 13.sp)
                         if (state.storeId.isNotBlank()) {
-                            Text("رقم المتجر: ${state.storeId.takeLast(8)}", fontSize = 13.sp)
+                            Text(stringResource(R.string.sync_settings_screen_34, state.storeId.takeLast(8)), fontSize = 13.sp)
                         }
-                        Text("آخر مزامنة: ${formatSyncTime(state.lastSyncAt)}", fontSize = 13.sp)
-                        Text("عمليات لم تُرسل: ${state.unsentOperations}", fontSize = 13.sp)
-                        if (state.running) Text("جارٍ تنفيذ دورة مزامنة...", fontSize = 13.sp)
+                        Text(stringResource(R.string.sync_settings_screen_10, formatSyncTime(state.lastSyncAt)), fontSize = 13.sp)
+                        Text(stringResource(R.string.sync_settings_screen_38, state.unsentOperations), fontSize = 13.sp)
+                        if (state.running) Text(stringResource(R.string.sync_settings_screen_33), fontSize = 13.sp)
                         state.lastError?.let {
-                            Text("آخر خطأ: $it", fontSize = 12.sp, color = PosDanger)
+                            Text(stringResource(R.string.sync_settings_screen_9, it), fontSize = 12.sp, color = PosDanger)
                         }
                         if (state.clockSkewed) {
                             Text(
-                                "ساعة هذا الجهاز تختلف عن وقت Drive بأكثر من دقيقتين. اضبط التاريخ والوقت.",
+                                stringResource(R.string.sync_settings_screen_35),
                                 fontSize = 12.sp,
                                 color = PosDanger,
                             )
                         }
                         if (!canChange) {
                             Text(
-                                "الربط والانضمام والمغادرة للمدير صاحب صلاحية الإعدادات فقط.",
+                                stringResource(R.string.sync_settings_screen_22),
                                 fontSize = 11.sp,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
@@ -225,20 +227,20 @@ fun SyncSettingsScreen(
             item {
                 SettingsCard {
                     Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                        Text("مجلد Drive والمتجر", fontWeight = FontWeight.Bold, fontSize = 15.sp)
+                        Text(stringResource(R.string.sync_settings_screen_44), fontWeight = FontWeight.Bold, fontSize = 15.sp)
                         Text(
-                            "سجّل الدخول في تطبيق Drive بحساب Google نفسه على كل أجهزة المتجر، ثم أنشئ مجلداً واحداً " +
-                                "(مثلاً «مزامنة المتجر») واختره من هنا على كل جهاز. تُحفظ فيه ملفات المزامنة؛ لا تعدّل ما بداخله ولا تحذفه. " +
-                                "قد يتأخر وصول تغييرات جهاز إلى آخر حتى يحدّث Drive المجلد.",
+                            stringResource(R.string.sync_settings_screen_5) +
+                                stringResource(R.string.sync_settings_screen_1) +
+                                stringResource(R.string.sync_settings_screen_40),
                             fontSize = 12.sp,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
                         if (state.needsRelink && state.linkedEmail != null) {
-                            Text("يلزم ربط المجلد من جديد (سُحبت الصلاحية أو حُذف المجلد).", fontSize = 12.sp, color = PosDanger)
+                            Text(stringResource(R.string.sync_settings_screen_54), fontSize = 12.sp, color = PosDanger)
                             Button(
                                 enabled = canChange && !busy,
                                 onClick = { folderLauncher.launch(null) },
-                            ) { Text("إعادة الربط") }
+                            ) { Text(stringResource(R.string.sync_settings_screen_11)) }
                         }
                         OutlinedButton(
                             enabled = canChange && !busy,
@@ -247,7 +249,7 @@ fun SyncSettingsScreen(
 
                         if (state.mode == SyncMode.UNLINKED && state.linkedEmail != null && !state.needsRelink) {
                             Button(enabled = canChange && !busy, onClick = { startPeek() }) {
-                                Text("الانضمام إلى المتجر أو إنشاؤه")
+                                Text(stringResource(R.string.sync_settings_screen_18))
                             }
                         }
                         if (state.mode == SyncMode.ENABLED) {
@@ -293,7 +295,7 @@ fun SyncSettingsScreen(
                 item {
                     SettingsCard {
                         Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                            Text("الأجهزة الأخرى في المتجر", fontWeight = FontWeight.Bold, fontSize = 15.sp)
+                            Text(stringResource(R.string.sync_settings_screen_17), fontWeight = FontWeight.Bold, fontSize = 15.sp)
                             if (state.peers.isEmpty()) {
                                 Text("لم يظهر جهاز آخر بعد.", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                             }
@@ -313,10 +315,10 @@ fun SyncSettingsScreen(
                 item {
                     SettingsCard {
                         Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                            Text("ورديات مفتوحة على أجهزة أخرى", fontWeight = FontWeight.Bold, fontSize = 15.sp)
+                            Text(stringResource(R.string.sync_settings_screen_52), fontWeight = FontWeight.Bold, fontSize = 15.sp)
                             Text(
-                                "إن ضاع جهاز أو تعطل وفي ورديته مبيعات، يمكن للمدير إغلاق ورديته من هنا. " +
-                                    "تبقى مطابقة الدرج فارغة وتظهر الوردية «غير مطابَقة» في التقارير، والإغلاق نهائي.",
+                                stringResource(R.string.sync_settings_screen_2) +
+                                    stringResource(R.string.sync_settings_screen_26),
                                 fontSize = 11.sp,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
@@ -329,7 +331,7 @@ fun SyncSettingsScreen(
                             Text("وردية ${shift.shiftNumber} — ${shift.cashierName}", fontWeight = FontWeight.Bold, fontSize = 13.sp)
                             Text("بدأت: ${formatSyncTime(shift.startTime)}  •  فواتير: ${shift.orderCount}", fontSize = 12.sp)
                             OutlinedButton(enabled = canChange, onClick = { shiftToClose = shift }) {
-                                Text("إغلاق وردية الجهاز الغائب", fontSize = 12.sp)
+                                Text(stringResource(R.string.sync_settings_screen_13), fontSize = 12.sp)
                             }
                         }
                     }
@@ -343,8 +345,8 @@ fun SyncSettingsScreen(
                         Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                             Text("مغادرة المتجر", fontWeight = FontWeight.Bold, fontSize = 15.sp, color = PosDanger)
                             Text(
-                                "يتوقف هذا الجهاز عن المزامنة نهائياً ويبقى بياناته المحلية كما هي. تختلف عن «إيقاف المزامنة مؤقتاً». " +
-                                    "تُرفع عملياتك غير المرسلة أولاً، وإن تعذّر ذلك تُمنع المغادرة إلا بتأكيد مزدوج.",
+                                stringResource(R.string.sync_settings_screen_8) +
+                                    stringResource(R.string.sync_settings_screen_30),
                                 fontSize = 11.sp,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
@@ -352,7 +354,7 @@ fun SyncSettingsScreen(
                                 enabled = canChange,
                                 colors = ButtonDefaults.buttonColors(containerColor = PosDanger),
                                 onClick = { showLeaveConfirm = true },
-                            ) { Text("مغادرة المتجر") }
+                            ) { Text(stringResource(R.string.sync_settings_screen_47)) }
                         }
                     }
                 }
@@ -371,7 +373,7 @@ fun SyncSettingsScreen(
             AlertDialog(
                 onDismissRequest = {},
                 title = { Text(if (ui == JoinUi.Checking) "جاري فحص Drive..." else "جاري الانضمام...") },
-                text = { Text("لا تغلق الشاشة. قد يستغرق الأمر دقيقة إن كان في المتجر بيانات كثيرة.", fontSize = 13.sp) },
+                text = { Text(stringResource(R.string.sync_settings_screen_41), fontSize = 13.sp) },
                 confirmButton = {},
             )
         }
@@ -379,11 +381,11 @@ fun SyncSettingsScreen(
         JoinUi.ConfirmCreate -> {
             AlertDialog(
                 onDismissRequest = { joinUi = null },
-                title = { Text("هل هذا أول جهاز للمتجر؟", fontWeight = FontWeight.Bold) },
+                title = { Text(stringResource(R.string.sync_settings_screen_51), fontWeight = FontWeight.Bold) },
                 text = {
                     Text(
-                        "لا يوجد متجر في المجلد ${state.linkedLabel ?: ""}. إن أكّدت يُنشأ متجر جديد وتُرفع بيانات هذا الجهاز كلقطة أولى. " +
-                            "إن كان لمتجرك جهاز آخر مربوط فتأكد أنك اخترت الحساب نفسه بدل إنشاء متجر ثانٍ.",
+                        stringResource(R.string.sync_settings_screen_6, state.linkedLabel ?: "") +
+                            stringResource(R.string.sync_settings_screen_15),
                         fontSize = 13.sp,
                     )
                 },
@@ -391,20 +393,20 @@ fun SyncSettingsScreen(
                     Button(onClick = {
                         joinUi = JoinUi.Working
                         syncBackupViewModel.sync.joinOrCreate { result -> joinUi = joinResultUi(result) }
-                    }) { Text("نعم، هذا أول جهاز") }
+                    }) { Text(stringResource(R.string.sync_settings_screen_50)) }
                 },
-                dismissButton = { OutlinedButton(onClick = { joinUi = null }) { Text("إلغاء") } },
+                dismissButton = { OutlinedButton(onClick = { joinUi = null }) { Text(stringResource(R.string.common_cancel)) } },
             )
         }
 
         is JoinUi.ConfirmJoin -> {
             AlertDialog(
                 onDismissRequest = { joinUi = null },
-                title = { Text("الانضمام إلى متجر موجود", fontWeight = FontWeight.Bold) },
+                title = { Text(stringResource(R.string.sync_settings_screen_19), fontWeight = FontWeight.Bold) },
                 text = {
                     Text(
-                        "وُجد متجر في المجلد ${state.linkedLabel ?: ""} (رقم ${ui.storeId.takeLast(8)}). " +
-                            "الانضمام ينزّل بيانات المتجر ويدمجها مع بيانات هذا الجهاز بلا حذف، ويحتاج إنترنت مرة واحدة.",
+                        stringResource(R.string.sync_settings_screen_7, state.linkedLabel ?: "", ui.storeId.takeLast(8)) +
+                            stringResource(R.string.sync_settings_screen_20),
                         fontSize = 13.sp,
                     )
                 },
@@ -412,18 +414,18 @@ fun SyncSettingsScreen(
                     Button(onClick = {
                         joinUi = JoinUi.Working
                         syncBackupViewModel.sync.joinOrCreate { result -> joinUi = joinResultUi(result) }
-                    }) { Text("انضمام") }
+                    }) { Text(stringResource(R.string.sync_settings_screen_25)) }
                 },
-                dismissButton = { OutlinedButton(onClick = { joinUi = null }) { Text("إلغاء") } },
+                dismissButton = { OutlinedButton(onClick = { joinUi = null }) { Text(stringResource(R.string.common_cancel)) } },
             )
         }
 
         is JoinUi.Message -> {
             AlertDialog(
                 onDismissRequest = { joinUi = null },
-                title = { Text("المزامنة") },
+                title = { Text(stringResource(R.string.sync_settings_screen_23)) },
                 text = { Text(ui.text, fontSize = 13.sp) },
-                confirmButton = { Button(onClick = { joinUi = null }) { Text("حسناً") } },
+                confirmButton = { Button(onClick = { joinUi = null }) { Text(stringResource(R.string.common_28)) } },
             )
         }
     }
@@ -431,10 +433,10 @@ fun SyncSettingsScreen(
     if (showLeaveConfirm) {
         AlertDialog(
             onDismissRequest = { showLeaveConfirm = false },
-            title = { Text("مغادرة المتجر؟", fontWeight = FontWeight.Bold) },
+            title = { Text(stringResource(R.string.sync_settings_screen_48), fontWeight = FontWeight.Bold) },
             text = {
                 Text(
-                    "سيتوقف هذا الجهاز عن المزامنة وتبقى بياناته المحلية. للعودة تنضم إلى المتجر من جديد.",
+                    stringResource(R.string.sync_settings_screen_37),
                     fontSize = 13.sp,
                 )
             },
@@ -459,19 +461,19 @@ fun SyncSettingsScreen(
                             }
                         }
                     },
-                ) { Text("نعم، غادر") }
+                ) { Text(stringResource(R.string.sync_settings_screen_49)) }
             },
-            dismissButton = { OutlinedButton(onClick = { showLeaveConfirm = false }) { Text("إلغاء") } },
+            dismissButton = { OutlinedButton(onClick = { showLeaveConfirm = false }) { Text(stringResource(R.string.common_cancel)) } },
         )
     }
 
     shiftToClose?.let { shift ->
         AlertDialog(
             onDismissRequest = { shiftToClose = null },
-            title = { Text("إغلاق وردية جهاز آخر؟", fontWeight = FontWeight.Bold) },
+            title = { Text(stringResource(R.string.sync_settings_screen_14), fontWeight = FontWeight.Bold) },
             text = {
                 Text(
-                    "ستُغلق الوردية ${shift.shiftNumber} (${shift.cashierName}) نهائياً، ولن يُحسب فرق الدرج لها. لا يمكن التراجع.",
+                    stringResource(R.string.sync_settings_screen_36, shift.shiftNumber, shift.cashierName),
                     fontSize = 13.sp,
                 )
             },
@@ -484,9 +486,9 @@ fun SyncSettingsScreen(
                             toast(if (closed) "أُغلقت الوردية" else "تعذّر إغلاق الوردية")
                         }
                     },
-                ) { Text("إغلاق الوردية") }
+                ) { Text(stringResource(R.string.sync_settings_screen_12)) }
             },
-            dismissButton = { OutlinedButton(onClick = { shiftToClose = null }) { Text("إلغاء") } },
+            dismissButton = { OutlinedButton(onClick = { shiftToClose = null }) { Text(stringResource(R.string.common_cancel)) } },
         )
     }
 }

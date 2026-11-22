@@ -8,6 +8,8 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.res.stringResource
+import com.moamen.pos.R
 import com.moamen.pos.ui.viewmodel.CustomersViewModel
 import com.moamen.pos.ui.viewmodel.PartiesViewModel
 import com.moamen.pos.ui.viewmodel.PosViewModel
@@ -26,8 +28,8 @@ fun CustomersDialogsHost(
     uiState.customerToDelete?.let { customer ->
         AlertDialog(
             onDismissRequest = { uiState.customerToDelete = null },
-            title = { Text("تأكيد حذف العميل") },
-            text = { Text("هل تريد حذف العميل «${customer.name}»؟") },
+            title = { Text(stringResource(R.string.customers_dialogs_host_1)) },
+            text = { Text(stringResource(R.string.customers_dialogs_host_3, customer.name)) },
             confirmButton = {
                 Button(
                     onClick = {
@@ -41,10 +43,10 @@ fun CustomersDialogsHost(
                         uiState.customerToDelete = null
                     },
                     colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error),
-                ) { Text("حذف العميل") }
+                ) { Text(stringResource(R.string.customers_dialogs_host_2)) }
             },
             dismissButton = {
-                TextButton(onClick = { uiState.customerToDelete = null }) { Text("إلغاء") }
+                TextButton(onClick = { uiState.customerToDelete = null }) { Text(stringResource(R.string.common_cancel)) }
             },
         )
     }

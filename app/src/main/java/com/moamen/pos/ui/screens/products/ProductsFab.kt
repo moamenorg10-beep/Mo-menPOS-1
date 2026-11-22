@@ -10,7 +10,9 @@ import androidx.compose.material3.SmallFloatingActionButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.moamen.pos.R
 import com.moamen.pos.ui.icons.Add
 import com.moamen.pos.ui.icons.Category
 import com.moamen.pos.ui.theme.PosPrimary
@@ -27,7 +29,7 @@ fun ProductsFab(uiState: ProductsScreenState) {
                 containerColor = PosPrimary,
                 contentColor = Color.White,
             ) {
-                Icon(Icons.Default.Add, contentDescription = "إضافة صنف")
+                Icon(Icons.Default.Add, contentDescription = stringResource(R.string.products_add_edit_product_1))
             }
         }
 
@@ -37,7 +39,7 @@ fun ProductsFab(uiState: ProductsScreenState) {
                 containerColor = PosPrimary,
                 contentColor = Color.White,
             ) {
-                Icon(Icons.Default.Add, contentDescription = "إضافة فئة")
+                Icon(Icons.Default.Add, contentDescription = stringResource(R.string.products_fab_1))
             }
         }
 
@@ -47,7 +49,7 @@ fun ProductsFab(uiState: ProductsScreenState) {
                 containerColor = PosPrimary,
                 contentColor = Color.White,
             ) {
-                Icon(Icons.Default.Add, contentDescription = "إضافة خيار أو مكوّن إضافي")
+                Icon(Icons.Default.Add, contentDescription = stringResource(R.string.products_add_edit_addon_dialog_1))
             }
         }
     }

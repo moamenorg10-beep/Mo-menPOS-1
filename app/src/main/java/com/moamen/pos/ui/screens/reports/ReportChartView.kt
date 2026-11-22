@@ -25,9 +25,11 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.moamen.pos.R
 import com.moamen.pos.util.Money
 import kotlin.math.abs
 import kotlin.math.max
@@ -74,8 +76,8 @@ fun ReportChartView(
             Spacer(modifier = Modifier.height(4.dp))
             Text(
                 text =
-                    "أعلى قيمة: " + Money.format(maxValue) +
-                        if (minValue < 0L) "   |   أدنى قيمة: " + Money.format(minValue) else "",
+                    stringResource(R.string.reports_report_chart_view_2) + Money.format(maxValue) +
+                        if (minValue < 0L) stringResource(R.string.reports_report_chart_view_1) + Money.format(minValue) else "",
                 fontSize = 10.sp,
                 color = labelColor,
             )

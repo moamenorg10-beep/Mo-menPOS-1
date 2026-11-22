@@ -29,12 +29,14 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
+import com.moamen.pos.R
 import com.moamen.pos.data.model.Ingredient
 import com.moamen.pos.ui.components.StockCategoryField
 import com.moamen.pos.ui.theme.PosPrimary
@@ -72,14 +74,14 @@ fun InventoryCategoryDialog(
                             .verticalScroll(rememberScrollState()),
                 ) {
                     Text(
-                        text = "تصنيف المادة: ${ing.name}",
+                        text = stringResource(R.string.inventory_category_dialog_1, ing.name),
                         fontWeight = FontWeight.Bold,
                         fontSize = 16.sp,
                         color = MaterialTheme.colorScheme.onSurface,
                     )
                     Spacer(modifier = Modifier.height(6.dp))
                     Text(
-                        text = "يُستخدم التصنيف في تقارير الجرد حسب التصنيف. اتركه فارغاً لإزالة التصنيف.",
+                        text = stringResource(R.string.inventory_category_dialog_3),
                         fontSize = 12.sp,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -98,7 +100,7 @@ fun InventoryCategoryDialog(
                         horizontalArrangement = Arrangement.End,
                     ) {
                         TextButton(onClick = { uiState.categoryEditIngredient = null }) {
-                            Text("إلغاء", color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Text(stringResource(R.string.common_cancel), color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                         Spacer(modifier = Modifier.width(8.dp))
                         Button(
@@ -111,7 +113,7 @@ fun InventoryCategoryDialog(
                             colors = ButtonDefaults.buttonColors(containerColor = PosPrimary),
                             modifier = Modifier.testTag("save_category_button"),
                         ) {
-                            Text("حفظ التصنيف", color = Color.White)
+                            Text(stringResource(R.string.inventory_category_dialog_2), color = Color.White)
                         }
                     }
                 }

@@ -25,10 +25,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.moamen.pos.R
 import com.moamen.pos.data.model.Product
 import com.moamen.pos.ui.icons.Add
 import com.moamen.pos.ui.icons.Restaurant
@@ -117,7 +119,7 @@ fun ArabicProductPosCard(
             )
 
             Text(
-                text = product.description.ifBlank { "وصفة ومكونات مسجلة" },
+                text = product.description.ifBlank { stringResource(R.string.pos_product_pos_card_2) },
                 fontSize = 11.sp,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 maxLines = 1,
@@ -157,7 +159,7 @@ fun ArabicProductPosCard(
                             Box(contentAlignment = Alignment.Center) {
                                 Icon(
                                     Icons.Default.Restaurant,
-                                    contentDescription = "تخصيص وإضافات",
+                                    contentDescription = stringResource(R.string.pos_product_pos_card_1),
                                     tint = PosPrimary,
                                     modifier = Modifier.size(15.dp),
                                 )
@@ -176,7 +178,7 @@ fun ArabicProductPosCard(
                         Box(contentAlignment = Alignment.Center) {
                             Icon(
                                 Icons.Default.Add,
-                                contentDescription = "إضافة",
+                                contentDescription = stringResource(R.string.common_add),
                                 tint = Color.White,
                                 modifier = Modifier.size(17.dp),
                             )

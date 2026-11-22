@@ -32,11 +32,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.moamen.pos.R
 import com.moamen.pos.data.model.Shift
 import com.moamen.pos.data.model.ShiftLiveStats
 import com.moamen.pos.ui.icons.AccountBalanceWallet
@@ -117,14 +119,14 @@ fun ActiveShiftTabContent(
                         }
                         Spacer(modifier = Modifier.height(16.dp))
                         Text(
-                            text = "لا توجد وردية كاشير مفتوحة حالياً",
+                            text = stringResource(R.string.shifts_active_shift_tab_16),
                             fontWeight = FontWeight.ExtraBold,
                             fontSize = 18.sp,
                             color = MaterialTheme.colorScheme.onSurface,
                         )
                         Spacer(modifier = Modifier.height(6.dp))
                         Text(
-                            text = "يجب فتح وردية جديدة وتحديد عهدة البداية لبدء تسجيل المبيعات وحساب تقفيل الكاشير بدقة.",
+                            text = stringResource(R.string.shifts_active_shift_tab_25),
                             fontSize = 13.sp,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             textAlign = TextAlign.Center,
@@ -143,7 +145,14 @@ fun ActiveShiftTabContent(
                         ) {
                             Icon(Icons.Default.PlayArrow, contentDescription = null)
                             Spacer(modifier = Modifier.width(8.dp))
-                            Text("بدء وردية جديدة", fontWeight = FontWeight.Bold, fontSize = 15.sp, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+                            Text(
+                                stringResource(R.string.shifts_active_shift_tab_7),
+                                fontWeight = FontWeight.Bold,
+                                fontSize = 15.sp,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                                softWrap = false,
+                            )
                         }
                     }
                 }
@@ -174,7 +183,7 @@ fun ActiveShiftTabContent(
                                 )
                                 Spacer(modifier = Modifier.width(6.dp))
                                 Text(
-                                    text = "الوردية مفتوحة ومباشرة",
+                                    text = stringResource(R.string.shifts_active_shift_tab_6),
                                     color = PosSuccess,
                                     fontWeight = FontWeight.Bold,
                                     fontSize = 12.sp,
@@ -220,7 +229,11 @@ fun ActiveShiftTabContent(
                                 val startTimeFormatted =
                                     AppDateFormatter("yyyy/MM/dd hh:mm a", Locale.US).format(Date(activeShift.startTime))
                                 Text(
-                                    text = "بدأت: $startTimeFormatted (${liveStats?.durationFormatted ?: ""})",
+                                    text = stringResource(
+                                        R.string.shifts_active_shift_tab_8,
+                                        startTimeFormatted,
+                                        liveStats?.durationFormatted ?: "",
+                                    ),
                                     fontSize = 11.sp,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 )
@@ -235,7 +248,7 @@ fun ActiveShiftTabContent(
                                 modifier = Modifier.fillMaxWidth(),
                             ) {
                                 Text(
-                                    text = "ملاحظة: ${activeShift.notes}",
+                                    text = stringResource(R.string.common_32, activeShift.notes),
                                     fontSize = 11.sp,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                                     modifier = Modifier.padding(8.dp),
@@ -270,7 +283,7 @@ fun ActiveShiftTabContent(
                                     Icon(Icons.Default.AccountBalanceWallet, contentDescription = null, tint = Sky400, modifier = Modifier.size(20.dp))
                                     Spacer(modifier = Modifier.width(8.dp))
                                     Text(
-                                        text = "النقدية المتوقعة حالياً بالدرج",
+                                        text = stringResource(R.string.shifts_active_shift_tab_5),
                                         fontWeight = FontWeight.Bold,
                                         fontSize = 13.sp,
                                         color = Slate400,
@@ -281,7 +294,7 @@ fun ActiveShiftTabContent(
                                     color = Sky400.copy(alpha = 0.2f),
                                 ) {
                                     Text(
-                                        text = "جرد لحظي",
+                                        text = stringResource(R.string.shifts_active_shift_tab_11),
                                         color = Sky400,
                                         fontSize = 10.sp,
                                         fontWeight = FontWeight.Bold,
@@ -304,7 +317,13 @@ fun ActiveShiftTabContent(
                             Spacer(modifier = Modifier.height(6.dp))
 
                             Text(
-                                text = "= عهدة البداية (${Money.format(activeShift.openingCash)}) + نقدية المبيعات (${Money.format(liveStats.currentCashSales)}) - المرتجعات (${Money.format(liveStats.currentReturns)}) - المصروفات (${Money.format(liveStats.currentExpenses)})",
+                                text = stringResource(
+                                    R.string.shifts_active_shift_tab_2,
+                                    Money.format(activeShift.openingCash),
+                                    Money.format(liveStats.currentCashSales),
+                                    Money.format(liveStats.currentReturns),
+                                    Money.format(liveStats.currentExpenses),
+                                ),
                                 fontSize = 11.sp,
                                 color = Slate400,
                                 lineHeight = 16.sp,
@@ -316,7 +335,7 @@ fun ActiveShiftTabContent(
                 // شبكة تفاصيل ومؤشرات الوردية الحالية
                 item {
                     Text(
-                        text = "تفاصيل مبيعات الوردية (X-Report Live)",
+                        text = stringResource(R.string.shifts_active_shift_tab_9),
                         fontSize = 14.sp,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.onBackground,
@@ -330,17 +349,17 @@ fun ActiveShiftTabContent(
                         horizontalArrangement = Arrangement.spacedBy(10.dp),
                     ) {
                         ShiftStatMiniCard(
-                            title = "إجمالي المبيعات",
+                            title = stringResource(R.string.orders_screen_1),
                             value = "${Money.format(liveStats.currentTotalSales)} ${appSettings.currencySymbol}",
-                            subtitle = "${liveStats.currentOrdersCount} فواتير",
+                            subtitle = stringResource(R.string.shifts_active_shift_tab_1, liveStats.currentOrdersCount),
                             icon = Icons.AutoMirrored.Filled.TrendingUp,
                             accentColor = PosPrimary,
                             modifier = Modifier.weight(1f),
                         )
                         ShiftStatMiniCard(
-                            title = "عهدة البداية",
+                            title = stringResource(R.string.shifts_active_shift_tab_14),
                             value = "${Money.format(activeShift.openingCash)} ${appSettings.currencySymbol}",
-                            subtitle = "رصيد افتتاحي",
+                            subtitle = stringResource(R.string.inventory_history_dialog_2),
                             icon = Icons.Default.Payments,
                             accentColor = Amber600,
                             modifier = Modifier.weight(1f),
@@ -354,17 +373,17 @@ fun ActiveShiftTabContent(
                         horizontalArrangement = Arrangement.spacedBy(10.dp),
                     ) {
                         ShiftStatMiniCard(
-                            title = "مبيعات نقدية (Cash)",
+                            title = stringResource(R.string.shifts_active_shift_tab_21),
                             value = "${Money.format(liveStats.currentCashSales)} ${appSettings.currencySymbol}",
-                            subtitle = "مستلم كاش بالدرج",
+                            subtitle = stringResource(R.string.shifts_active_shift_tab_22),
                             icon = Icons.Default.Payments,
                             accentColor = PosSuccess,
                             modifier = Modifier.weight(1f),
                         )
                         ShiftStatMiniCard(
-                            title = "مبيعات شبكة / فيزا",
+                            title = stringResource(R.string.shifts_active_shift_tab_20),
                             value = "${Money.format(liveStats.currentCardSales)} ${appSettings.currencySymbol}",
-                            subtitle = "دفع إلكتروني",
+                            subtitle = stringResource(R.string.shifts_active_shift_tab_12),
                             icon = Icons.Default.CreditCard,
                             accentColor = Sky600,
                             modifier = Modifier.weight(1f),
@@ -375,9 +394,9 @@ fun ActiveShiftTabContent(
                 if (liveStats.currentQrSales > 0L) {
                     item {
                         ShiftStatMiniCard(
-                            title = "مبيعات باركود / محفظة (QR)",
+                            title = stringResource(R.string.shifts_active_shift_tab_19),
                             value = "${Money.format(liveStats.currentQrSales)} ${appSettings.currencySymbol}",
-                            subtitle = "دفع إلكتروني محفظة",
+                            subtitle = stringResource(R.string.shifts_active_shift_tab_13),
                             icon = Icons.Default.QrCode,
                             accentColor = Violet600,
                             modifier = Modifier.fillMaxWidth(),
@@ -388,9 +407,9 @@ fun ActiveShiftTabContent(
                 if (liveStats.currentCreditSales > 0L) {
                     item {
                         ShiftStatMiniCard(
-                            title = "مبيعات آجلة (على العملاء)",
+                            title = stringResource(R.string.shifts_active_shift_tab_18),
                             value = "${Money.format(liveStats.currentCreditSales)} ${appSettings.currencySymbol}",
-                            subtitle = "غير مستلمة بالدرج",
+                            subtitle = stringResource(R.string.shifts_active_shift_tab_15),
                             icon = Icons.Default.AccountBalanceWallet,
                             accentColor = Rose700,
                             modifier = Modifier.fillMaxWidth(),
@@ -404,17 +423,17 @@ fun ActiveShiftTabContent(
                         horizontalArrangement = Arrangement.spacedBy(10.dp),
                     ) {
                         ShiftStatMiniCard(
-                            title = "المرتجعات أثناء الوردية",
+                            title = stringResource(R.string.shifts_active_shift_tab_3),
                             value = "${Money.format(liveStats.currentReturns)} ${appSettings.currencySymbol}",
-                            subtitle = "مبالغ مستردة",
+                            subtitle = stringResource(R.string.shifts_active_shift_tab_17),
                             icon = Icons.AutoMirrored.Filled.AssignmentReturn,
                             accentColor = PosDanger,
                             modifier = Modifier.weight(1f),
                         )
                         ShiftStatMiniCard(
-                            title = "المصروفات من الصندوق",
+                            title = stringResource(R.string.shifts_active_shift_tab_4),
                             value = "${Money.format(liveStats.currentExpenses)} ${appSettings.currencySymbol}",
-                            subtitle = "نثريات مسحوبة",
+                            subtitle = stringResource(R.string.shifts_active_shift_tab_24),
                             icon = Icons.Default.AccountBalanceWallet,
                             accentColor = Rose700,
                             modifier = Modifier.weight(1f),
@@ -441,7 +460,14 @@ fun ActiveShiftTabContent(
                         ) {
                             Icon(Icons.Default.Print, contentDescription = null, tint = PosPrimary)
                             Spacer(modifier = Modifier.width(6.dp))
-                            Text("معاينة تقرير X", fontWeight = FontWeight.Bold, color = PosPrimary, fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                            Text(
+                                stringResource(R.string.shifts_active_shift_tab_23),
+                                fontWeight = FontWeight.Bold,
+                                color = PosPrimary,
+                                fontSize = 12.sp,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                            )
                         }
 
                         Button(
@@ -456,7 +482,14 @@ fun ActiveShiftTabContent(
                         ) {
                             Icon(Icons.Default.Lock, contentDescription = null, tint = Color.White)
                             Spacer(modifier = Modifier.width(6.dp))
-                            Text("تقفيل الوردية", fontWeight = FontWeight.Bold, color = Color.White, fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                            Text(
+                                stringResource(R.string.shifts_active_shift_tab_10),
+                                fontWeight = FontWeight.Bold,
+                                color = Color.White,
+                                fontSize = 12.sp,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                            )
                         }
                     }
                     Spacer(modifier = Modifier.height(20.dp))

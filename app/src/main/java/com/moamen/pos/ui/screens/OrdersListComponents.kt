@@ -95,7 +95,7 @@ fun ArabicOrderCard(
             ) {
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        text = "فاتورة ${invoiceNumberLtr(order.orderNumber)}",
+                        text = stringResource(R.string.common_1, invoiceNumberLtr(order.orderNumber)),
                         fontWeight = FontWeight.Bold,
                         fontSize = 15.sp,
                         color = if (isCancelled) PosDanger else PosPrimary,
@@ -121,9 +121,9 @@ fun ArabicOrderCard(
                             Text(
                                 text =
                                     when {
-                                        isCancelled -> "ملغاة"
-                                        isRefunded -> "مرتجعة"
-                                        else -> "مكتملة"
+                                        isCancelled -> stringResource(R.string.common_2)
+                                        isRefunded -> stringResource(R.string.common_5)
+                                        else -> stringResource(R.string.common_6)
                                     },
                                 color = Color.White,
                                 fontWeight = FontWeight.Bold,
@@ -147,9 +147,9 @@ fun ArabicOrderCard(
                             Text(
                                 text =
                                     when (order.orderType) {
-                                        OrderType.DELIVERY -> "دليفري"
-                                        OrderType.TAKEAWAY -> "سفري"
-                                        else -> "صالة"
+                                        OrderType.DELIVERY -> stringResource(R.string.orders_list_components_1)
+                                        OrderType.TAKEAWAY -> stringResource(R.string.common_29)
+                                        else -> stringResource(R.string.common_30)
                                     },
                                 color = Color.White,
                                 fontWeight = FontWeight.Bold,
@@ -195,7 +195,7 @@ fun ArabicOrderCard(
 
                     if (order.customerAddress.isNotBlank()) {
                         Text(
-                            text = "العنوان: ${order.customerAddress}",
+                            text = stringResource(R.string.common_9, order.customerAddress),
                             fontSize = 11.sp,
                             color = MaterialTheme.colorScheme.primary,
                         )
@@ -212,7 +212,7 @@ fun ArabicOrderCard(
                         color = if (isCancelled) PosDanger else MaterialTheme.colorScheme.onSurface,
                     )
                     Text(
-                        text = "الضريبة: ${Money.format(order.taxAmount)} $currencySymbol",
+                        text = stringResource(R.string.orders_list_components_2, Money.format(order.taxAmount), currencySymbol),
                         fontSize = 10.sp,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -237,7 +237,13 @@ fun ArabicOrderCard(
                 ) {
                     Icon(Icons.Default.Print, contentDescription = null, modifier = Modifier.size(14.dp))
                     Spacer(modifier = Modifier.width(4.dp))
-                    Text("طباعة الفاتورة", fontSize = 11.sp, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(
+                        stringResource(R.string.orders_list_components_4),
+                        fontSize = 11.sp,
+                        fontWeight = FontWeight.Bold,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
                 }
             }
         }
@@ -258,8 +264,8 @@ fun FilterDropdownMenu(
         options = options,
         selectedOption = selectedValue,
         onOptionSelected = onOptionSelected,
-        placeholder = "الكل",
-        searchPlaceholder = "تصفية...",
+        placeholder = stringResource(R.string.common_all),
+        searchPlaceholder = stringResource(R.string.orders_list_components_3),
         modifier = modifier,
     )
 }

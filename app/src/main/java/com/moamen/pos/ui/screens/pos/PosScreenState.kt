@@ -25,6 +25,7 @@ class PosScreenState(
     var showCustomerPickerSheet by mutableStateOf(false)
     var showQuickAddCustomerDialog by mutableStateOf(false)
     var showHeldInvoicesSheet by mutableStateOf(false)
+    var showTableMap by mutableStateOf(false)
     var showHoldNoteDialog by mutableStateOf(false)
     var showNoShiftDialog by mutableStateOf(false)
     var showPaymentSplitDialog by mutableStateOf(false)

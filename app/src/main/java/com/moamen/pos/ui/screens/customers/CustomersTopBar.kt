@@ -13,8 +13,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
+import com.moamen.pos.R
 import com.moamen.pos.ui.icons.ArrowBack
 import com.moamen.pos.ui.icons.FileDownload
 import com.moamen.pos.ui.icons.FileUpload
@@ -39,7 +41,7 @@ fun CustomersTopBar(
     TopAppBar(
         title = {
             Text(
-                text = "إدارة العملاء والولاء والمبيعات",
+                text = stringResource(R.string.customers_top_bar_1),
                 fontWeight = FontWeight.Bold,
                 color = Color.White,
                 fontSize = 18.sp,
@@ -47,7 +49,7 @@ fun CustomersTopBar(
         },
         navigationIcon = {
             IconButton(onClick = onBack, modifier = Modifier.testTag("customers_back_button")) {
-                Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "رجوع", tint = Color.White)
+                Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.common_back), tint = Color.White)
             }
         },
         actions = {
@@ -60,14 +62,14 @@ fun CustomersTopBar(
                     }
                 },
             ) {
-                Icon(Icons.Default.FileUpload, contentDescription = "تصدير إكسيل", tint = Color.White)
+                Icon(Icons.Default.FileUpload, contentDescription = stringResource(R.string.common_26), tint = Color.White)
             }
             IconButton(
                 onClick = {
                     importCsvLauncher.launch(arrayOf("text/csv", "text/comma-separated-values", "text/plain", "*/*"))
                 },
             ) {
-                Icon(Icons.Default.FileDownload, contentDescription = "استيراد إكسيل", tint = Color.White)
+                Icon(Icons.Default.FileDownload, contentDescription = stringResource(R.string.common_19), tint = Color.White)
             }
         },
         colors = TopAppBarDefaults.topAppBarColors(containerColor = PosPrimary),

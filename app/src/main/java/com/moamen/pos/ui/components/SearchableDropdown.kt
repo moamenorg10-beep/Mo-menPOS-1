@@ -39,12 +39,14 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.moamen.pos.R
 import com.moamen.pos.ui.components.ResponsiveDialog
 import com.moamen.pos.ui.icons.ArrowDropDown
 import com.moamen.pos.ui.icons.Check
@@ -90,7 +92,7 @@ fun <T> SearchableDropdown(
             trailingIcon = {
                 Icon(
                     Icons.Default.ArrowDropDown,
-                    contentDescription = "فتح القائمة",
+                    contentDescription = stringResource(R.string.components_searchable_dropdown_3),
                     tint = if (enabled) MaterialTheme.colorScheme.onSurfaceVariant else Color.Gray,
                 )
             },
@@ -201,7 +203,7 @@ fun <T> SearchableSelectionDialog(
                         IconButton(onClick = onDismiss, modifier = Modifier.size(28.dp)) {
                             Icon(
                                 Icons.Default.Close,
-                                contentDescription = "إغلاق",
+                                contentDescription = stringResource(R.string.common_close),
                                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
                         }
@@ -217,7 +219,7 @@ fun <T> SearchableSelectionDialog(
                         leadingIcon = {
                             Icon(
                                 Icons.Default.Search,
-                                contentDescription = "بحث",
+                                contentDescription = stringResource(R.string.common_search),
                                 tint = PosPrimary,
                                 modifier = Modifier.size(20.dp),
                             )
@@ -227,7 +229,7 @@ fun <T> SearchableSelectionDialog(
                                 IconButton(onClick = { searchQuery = "" }) {
                                     Icon(
                                         Icons.Default.Clear,
-                                        contentDescription = "مسح",
+                                        contentDescription = stringResource(R.string.common_clear),
                                         modifier = Modifier.size(18.dp),
                                     )
                                 }
@@ -257,7 +259,7 @@ fun <T> SearchableSelectionDialog(
                             contentAlignment = Alignment.Center,
                         ) {
                             Text(
-                                text = "لا توجد نتائج مطابقة للبحث",
+                                text = stringResource(R.string.components_searchable_dropdown_4),
                                 fontSize = 13.sp,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
@@ -315,7 +317,7 @@ fun <T> SearchableSelectionDialog(
                                             if (isSelected) {
                                                 Icon(
                                                     Icons.Default.Check,
-                                                    contentDescription = "الخيار المحدد",
+                                                    contentDescription = stringResource(R.string.components_searchable_dropdown_1),
                                                     tint = PosPrimary,
                                                     modifier = Modifier.size(18.dp),
                                                 )
@@ -378,9 +380,13 @@ private fun SearchableDropdownPreview(darkTheme: Boolean) {
     MyApplicationTheme(darkTheme = darkTheme) {
         CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
             SearchableStringDropdown(
-                label = "التصنيف",
-                options = listOf("مشروبات", "وجبات", "حلويات"),
-                selectedOption = "مشروبات",
+                label = stringResource(R.string.common_8),
+                options = listOf(
+                    stringResource(R.string.components_searchable_dropdown_5),
+                    stringResource(R.string.components_searchable_dropdown_6),
+                    stringResource(R.string.components_searchable_dropdown_2),
+                ),
+                selectedOption = stringResource(R.string.components_searchable_dropdown_5),
                 onOptionSelected = {},
                 modifier = Modifier.padding(UiSpacing.large),
             )

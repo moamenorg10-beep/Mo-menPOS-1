@@ -45,8 +45,8 @@ fun LazyListScope.AppSettingsRecipesSection(
     if (searchQuery.isBlank() || matchesSettingsSearch(searchQuery, AppSettingsKeywords.RECIPES)) {
         item {
             CategoryHeader(
-                title = "محرك الوصفات والمخزون والتكاليف (BOM)",
-                subtitle = "إدارة خصم المقادير وحساب تكلفة الأطباق وهامش الربح الحقيقي",
+                title = stringResource(R.string.appsettings_app_settings_ops_27),
+                subtitle = stringResource(R.string.appsettings_app_settings_ops_3),
                 icon = Icons.AutoMirrored.Filled.MenuBook,
                 iconColor = Violet500,
             )
@@ -55,8 +55,8 @@ fun LazyListScope.AppSettingsRecipesSection(
         item {
             SettingsCard {
                 FeatureToggleItem(
-                    title = "تفعيل محرك الوصفات والتركيبات (Recipes/BOM)",
-                    description = "إظهار نوع منتج «وصفة» وشاشة الوصفات في الرئيسية والقائمة الجانبية. عند التعطيل لا يمكن إنشاء منتجات جديدة بوصفة",
+                    title = stringResource(R.string.appsettings_app_settings_ops_21),
+                    description = stringResource(R.string.appsettings_app_settings_ops_8),
                     icon = Icons.AutoMirrored.Filled.MenuBook,
                     iconColor = Indigo500,
                     checked = settings.enableRecipes,
@@ -66,8 +66,8 @@ fun LazyListScope.AppSettingsRecipesSection(
                 HorizontalDivider(color = Slate100)
 
                 FeatureToggleItem(
-                    title = "تفعيل تتبع الصلاحية والتشغيلات (Batch Tracking)",
-                    description = "إتاحة نوع منتج «تشغيلات» (FEFO) وإظهار تنبيهات قرب الانتهاء في الرئيسية",
+                    title = stringResource(R.string.appsettings_app_settings_ops_19),
+                    description = stringResource(R.string.appsettings_app_settings_ops_2),
                     icon = Icons.Default.AccessTime,
                     iconColor = Amber500,
                     checked = settings.enableBatchTracking,
@@ -77,8 +77,8 @@ fun LazyListScope.AppSettingsRecipesSection(
                 HorizontalDivider(color = Slate100)
 
                 FeatureToggleItem(
-                    title = "دعم الموازين والبيع بالوزن (Weight Scales)",
-                    description = "السماح بالكميات العشرية (وزن) للأصناف في فئات «وزن / عشري». عند التعطيل تُقبل كميات صحيحة فقط",
+                    title = stringResource(R.string.appsettings_app_settings_ops_23),
+                    description = stringResource(R.string.appsettings_app_settings_ops_16),
                     icon = Icons.Default.Calculate,
                     iconColor = Teal600,
                     checked = settings.enableWeightSales,
@@ -88,8 +88,8 @@ fun LazyListScope.AppSettingsRecipesSection(
                 HorizontalDivider(color = Slate100)
 
                 FeatureToggleItem(
-                    title = "منع بيع الأصناف منتهية الصلاحية",
-                    description = "رفض البيع من التشغيلات التي انتهت صلاحيتها (يفيد الصيدليات والأغذية)",
+                    title = stringResource(R.string.appsettings_app_settings_ops_28),
+                    description = stringResource(R.string.appsettings_app_settings_ops_24),
                     icon = Icons.Default.Warning,
                     iconColor = Amber600,
                     checked = settings.blockExpiredSales,
@@ -99,8 +99,8 @@ fun LazyListScope.AppSettingsRecipesSection(
                 HorizontalDivider(color = Slate100)
 
                 FeatureToggleItem(
-                    title = "تفعيل تحويل الوحدات للمخزون",
-                    description = "إتاحة إدارة وحدات التحويل للخامات (كيلو/جرام، كرتونة/قطعة...)",
+                    title = stringResource(R.string.appsettings_app_settings_ops_20),
+                    description = stringResource(R.string.appsettings_app_settings_ops_1),
                     icon = Icons.Default.Calculate,
                     iconColor = Teal600,
                     checked = settings.enableUnitConversion,
@@ -110,8 +110,8 @@ fun LazyListScope.AppSettingsRecipesSection(
                 HorizontalDivider(color = Slate100)
 
                 FeatureToggleItem(
-                    title = "استخدام تحويل الوحدات في المشتريات",
-                    description = "إدخال كميات الشراء بوحدة مختلفة عن وحدة المخزون. يتطلب تفعيل تحويل الوحدات",
+                    title = stringResource(R.string.appsettings_app_settings_ops_12),
+                    description = stringResource(R.string.appsettings_app_settings_ops_4),
                     icon = Icons.Default.Calculate,
                     iconColor = Teal600,
                     checked = settings.enablePurchaseUnitConversion && settings.enableUnitConversion,
@@ -122,8 +122,8 @@ fun LazyListScope.AppSettingsRecipesSection(
                 HorizontalDivider(color = Slate100)
 
                 FeatureToggleItem(
-                    title = "الخصم التلقائي للمكونات من المخزون فور البيع",
-                    description = "إنقاص كميات المواد الخام تلقائياً بناءً على شجرة الوصفة المحددة للوجبة",
+                    title = stringResource(R.string.appsettings_app_settings_ops_15),
+                    description = stringResource(R.string.appsettings_app_settings_ops_11),
                     icon = Icons.Default.Inventory,
                     iconColor = Violet500,
                     checked = settings.enableAutoBomDeduction,
@@ -133,8 +133,8 @@ fun LazyListScope.AppSettingsRecipesSection(
                 HorizontalDivider(color = Slate100)
 
                 FeatureToggleItem(
-                    title = "إظهار تكلفة المواد وهامش الربح الفعلي",
-                    description = "عرض التكلفة المقدرة ونسبة الربح في شاشات الإدارة وشجرة الوصفات",
+                    title = stringResource(R.string.appsettings_app_settings_ops_5),
+                    description = stringResource(R.string.appsettings_app_settings_ops_26),
                     icon = Icons.Default.Assessment,
                     iconColor = Emerald600,
                     checked = settings.showFoodCostAndMargins,
@@ -144,8 +144,8 @@ fun LazyListScope.AppSettingsRecipesSection(
                 HorizontalDivider(color = Slate100)
 
                 FeatureToggleItem(
-                    title = "شارة وتنبيهات نواقص المخزون في شريط التطبيق",
-                    description = "إظهار عداد بالأصناف التي أوشكت على النفاد في الترويسة الرئيسية",
+                    title = stringResource(R.string.appsettings_app_settings_ops_25),
+                    description = stringResource(R.string.appsettings_app_settings_ops_6),
                     icon = Icons.Default.NotificationsActive,
                     iconColor = Red500,
                     checked = settings.enableLowStockBadge,
@@ -170,8 +170,8 @@ fun LazyListScope.AppSettingsTreasurySection(
     if (searchQuery.isBlank() || matchesSettingsSearch(searchQuery, AppSettingsKeywords.TREASURY)) {
         item {
             CategoryHeader(
-                title = "الخزينة والصندوق والرقابة المالية",
-                subtitle = "التحكم في حركة السيولة النقدية وتسجيل المصروفات",
+                title = stringResource(R.string.appsettings_app_settings_ops_14),
+                subtitle = stringResource(R.string.appsettings_app_settings_ops_13),
                 icon = Icons.Default.LocalAtm,
                 iconColor = Amber500,
             )
@@ -180,8 +180,8 @@ fun LazyListScope.AppSettingsTreasurySection(
         item {
             SettingsCard {
                 FeatureToggleItem(
-                    title = "إلزام إدخال عهدة افتتاحية عند بدء الوردية",
-                    description = "منع فتح وردية بعهدة صفر؛ يجب إدخال مبلغ أكبر من صفر",
+                    title = stringResource(R.string.appsettings_app_settings_ops_9),
+                    description = stringResource(R.string.appsettings_app_settings_ops_30),
                     icon = Icons.Default.LocalAtm,
                     iconColor = Amber500,
                     checked = settings.requireOpeningCash,
@@ -191,8 +191,8 @@ fun LazyListScope.AppSettingsTreasurySection(
                 HorizontalDivider(color = Slate100)
 
                 FeatureToggleItem(
-                    title = "إلزام كتابة سبب وملاحظات عند تسجيل المصروفات",
-                    description = "منع تسجيل أي حركة صرف بدون إيضاح البيان والملاحظات لزيادة التدقيق",
+                    title = stringResource(R.string.appsettings_app_settings_ops_10),
+                    description = stringResource(R.string.appsettings_app_settings_ops_29),
                     icon = Icons.Default.AccountBalanceWallet,
                     iconColor = Red600,
                     checked = settings.requireExpenseNotes,
@@ -217,8 +217,8 @@ fun LazyListScope.AppSettingsInvoicesSection(
     if (searchQuery.isBlank() || matchesSettingsSearch(searchQuery, AppSettingsKeywords.INVOICES)) {
         item {
             CategoryHeader(
-                title = "الفواتير والطباعة والإيصالات",
-                subtitle = "خيارات ظهور نافذة الإيصال بعد كل عملية بيع",
+                title = stringResource(R.string.appsettings_app_settings_ops_18),
+                subtitle = stringResource(R.string.appsettings_app_settings_ops_22),
                 icon = Icons.AutoMirrored.Filled.ReceiptLong,
                 iconColor = Sky600,
             )
@@ -227,8 +227,8 @@ fun LazyListScope.AppSettingsInvoicesSection(
         item {
             SettingsCard {
                 FeatureToggleItem(
-                    title = "الفتح التلقائي لنافذة الإيصال الحراري بعد كل عملية بيع",
-                    description = "إظهار معاينة الإيصال وزر الطباعة ومشاركة الفاتورة فور الدفع",
+                    title = stringResource(R.string.appsettings_app_settings_ops_17),
+                    description = stringResource(R.string.appsettings_app_settings_ops_7),
                     icon = Icons.AutoMirrored.Filled.ReceiptLong,
                     iconColor = Sky600,
                     checked = settings.autoShowReceiptDialog,
@@ -245,6 +245,39 @@ fun LazyListScope.AppSettingsInvoicesSection(
                     checked = settings.enableMultiPrintStations,
                     onCheckedChange = { applyAndSave(settings.copy(enableMultiPrintStations = it)) },
                     testTag = "toggle_multi_print_stations",
+                )
+                HorizontalDivider(color = Slate100)
+
+                FeatureToggleItem(
+                    title = stringResource(R.string.settings_a4_printing_title),
+                    description = stringResource(R.string.settings_a4_printing_desc),
+                    icon = Icons.Default.Print,
+                    iconColor = Indigo500,
+                    checked = settings.enableA4Printing,
+                    onCheckedChange = { applyAndSave(settings.copy(enableA4Printing = it)) },
+                    testTag = "toggle_a4_printing",
+                )
+                HorizontalDivider(color = Slate100)
+
+                FeatureToggleItem(
+                    title = stringResource(R.string.settings_warehouse_printing_title),
+                    description = stringResource(R.string.settings_warehouse_printing_desc),
+                    icon = Icons.Default.Print,
+                    iconColor = Indigo500,
+                    checked = settings.enableWarehousePrinting,
+                    onCheckedChange = { applyAndSave(settings.copy(enableWarehousePrinting = it)) },
+                    testTag = "toggle_warehouse_printing",
+                )
+                HorizontalDivider(color = Slate100)
+
+                FeatureToggleItem(
+                    title = stringResource(R.string.settings_auto_discovery_title),
+                    description = stringResource(R.string.settings_auto_discovery_desc),
+                    icon = Icons.Default.Print,
+                    iconColor = Indigo500,
+                    checked = settings.enableAutoDiscovery,
+                    onCheckedChange = { applyAndSave(settings.copy(enableAutoDiscovery = it)) },
+                    testTag = "toggle_auto_discovery",
                 )
             }
         }

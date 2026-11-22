@@ -25,12 +25,14 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
+import com.moamen.pos.R
 import com.moamen.pos.ui.components.StockCategoryField
 import com.moamen.pos.ui.theme.PosPrimary
 
@@ -55,7 +57,7 @@ fun QuickAddSupplierDialog(
             ) {
                 Column(modifier = Modifier.padding(16.dp)) {
                     Text(
-                        "إضافة مورد جديد",
+                        stringResource(R.string.purchases_purchase_quick_add_1),
                         fontWeight = FontWeight.Bold,
                         fontSize = 16.sp,
                         color = PosPrimary,
@@ -67,7 +69,7 @@ fun QuickAddSupplierDialog(
                     OutlinedTextField(
                         value = name,
                         onValueChange = { name = it },
-                        label = { Text("اسم المورد", maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                        label = { Text(stringResource(R.string.common_21), maxLines = 1, overflow = TextOverflow.Ellipsis) },
                         singleLine = true,
                         modifier = Modifier.fillMaxWidth(),
                     )
@@ -77,7 +79,9 @@ fun QuickAddSupplierDialog(
                     OutlinedTextField(
                         value = category,
                         onValueChange = { category = it },
-                        label = { Text("تصنيف المواد (مثال: بن)", maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                        label = {
+                            Text(stringResource(R.string.purchases_purchase_quick_add_4), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        },
                         singleLine = true,
                         modifier = Modifier.fillMaxWidth(),
                     )
@@ -87,7 +91,7 @@ fun QuickAddSupplierDialog(
                     OutlinedTextField(
                         value = phone,
                         onValueChange = { phone = it },
-                        label = { Text("رقم الهاتف", maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                        label = { Text(stringResource(R.string.common_3), maxLines = 1, overflow = TextOverflow.Ellipsis) },
                         singleLine = true,
                         modifier = Modifier.fillMaxWidth(),
                     )
@@ -99,7 +103,7 @@ fun QuickAddSupplierDialog(
                         horizontalArrangement = Arrangement.End,
                     ) {
                         TextButton(onClick = onDismiss, modifier = Modifier.height(44.dp)) {
-                            Text("إلغاء", maxLines = 1, overflow = TextOverflow.Ellipsis)
+                            Text(stringResource(R.string.common_cancel), maxLines = 1, overflow = TextOverflow.Ellipsis)
                         }
                         Spacer(modifier = Modifier.width(8.dp))
                         Button(
@@ -112,7 +116,7 @@ fun QuickAddSupplierDialog(
                             shape = RoundedCornerShape(8.dp),
                             modifier = Modifier.height(44.dp),
                         ) {
-                            Text("حفظ", maxLines = 1, overflow = TextOverflow.Ellipsis)
+                            Text(stringResource(R.string.common_save), maxLines = 1, overflow = TextOverflow.Ellipsis)
                         }
                     }
                 }
@@ -146,7 +150,7 @@ fun QuickAddStockItemDialog(
             ) {
                 Column(modifier = Modifier.padding(16.dp)) {
                     Text(
-                        "إضافة مادة خام جديدة",
+                        stringResource(R.string.inventory_add_dialog_1),
                         fontWeight = FontWeight.Bold,
                         fontSize = 16.sp,
                         color = PosPrimary,
@@ -158,7 +162,9 @@ fun QuickAddStockItemDialog(
                     OutlinedTextField(
                         value = name,
                         onValueChange = { name = it },
-                        label = { Text("اسم المادة (مثال: بن)", maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                        label = {
+                            Text(stringResource(R.string.purchases_purchase_quick_add_2), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        },
                         singleLine = true,
                         modifier = Modifier.fillMaxWidth(),
                     )
@@ -168,7 +174,9 @@ fun QuickAddStockItemDialog(
                     OutlinedTextField(
                         value = unit,
                         onValueChange = { unit = it },
-                        label = { Text("الوحدة (كجم، لتر، حبة)", maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                        label = {
+                            Text(stringResource(R.string.purchases_purchase_quick_add_3), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        },
                         singleLine = true,
                         modifier = Modifier.fillMaxWidth(),
                     )
@@ -179,14 +187,18 @@ fun QuickAddStockItemDialog(
                         OutlinedTextField(
                             value = cost,
                             onValueChange = { cost = it },
-                            label = { Text("التكلفة", maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                            label = {
+                                Text(stringResource(R.string.products_add_edit_product_2), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                            },
                             singleLine = true,
                             modifier = Modifier.weight(1f),
                         )
                         OutlinedTextField(
                             value = alert,
                             onValueChange = { alert = it },
-                            label = { Text("حد التنبيه", maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                            label = {
+                                Text(stringResource(R.string.products_add_edit_product_3), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                            },
                             singleLine = true,
                             modifier = Modifier.weight(1f),
                         )
@@ -207,7 +219,7 @@ fun QuickAddStockItemDialog(
                         horizontalArrangement = Arrangement.End,
                     ) {
                         TextButton(onClick = onDismiss, modifier = Modifier.height(44.dp)) {
-                            Text("إلغاء", maxLines = 1, overflow = TextOverflow.Ellipsis)
+                            Text(stringResource(R.string.common_cancel), maxLines = 1, overflow = TextOverflow.Ellipsis)
                         }
                         Spacer(modifier = Modifier.width(8.dp))
                         Button(
@@ -223,7 +235,7 @@ fun QuickAddStockItemDialog(
                             shape = RoundedCornerShape(8.dp),
                             modifier = Modifier.height(44.dp),
                         ) {
-                            Text("حفظ", maxLines = 1, overflow = TextOverflow.Ellipsis)
+                            Text(stringResource(R.string.common_save), maxLines = 1, overflow = TextOverflow.Ellipsis)
                         }
                     }
                 }

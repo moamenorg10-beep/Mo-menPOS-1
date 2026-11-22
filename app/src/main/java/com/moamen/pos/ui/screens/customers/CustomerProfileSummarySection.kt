@@ -3,6 +3,8 @@ package com.moamen.pos.ui.screens.customers
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
+import androidx.compose.ui.res.stringResource
+import com.moamen.pos.R
 import com.moamen.pos.data.model.Customer
 import com.moamen.pos.data.model.CustomerPayment
 import com.moamen.pos.data.model.Order
@@ -26,16 +28,16 @@ fun LazyListScope.customerProfileSummaryItems(
         item(key = "customer_balance") {
             val balance = liveCustomer.creditBalance
             ProfileBalanceCard(
-                title = "الرصيد الآجل",
+                title = stringResource(R.string.customers_customer_profile_11),
                 amountText = "${Money.format(if (balance >= 0L) balance else -balance)} $currencySymbol",
                 caption =
                     when {
-                        balance > 0L -> "مستحق علينا تحصيله من العميل"
-                        balance < 0L -> "رصيد لصالح العميل"
-                        else -> "لا يوجد رصيد آجل"
+                        balance > 0L -> stringResource(R.string.customers_customer_profile_29)
+                        balance < 0L -> stringResource(R.string.customers_customer_profile_20)
+                        else -> stringResource(R.string.customers_customer_profile_28)
                     },
                 tone = if (balance > 0L) PosDanger else PosSuccess,
-                actionLabel = if (balance > 0L) "سداد" else null,
+                actionLabel = if (balance > 0L) stringResource(R.string.customers_customer_profile_22) else null,
                 onAction =
                     if (balance > 0L) {
                         { uiState.showDebtPaymentDialog = true }
@@ -49,9 +51,9 @@ fun LazyListScope.customerProfileSummaryItems(
     item(key = "customer_stats") {
         ProfileStatsRow(
             listOf(
-                Triple("عدد الفواتير", "${customerOrders.size}", PosPrimary),
-                Triple("إجمالي المشتريات", "${Money.format(totalSpent)} $currencySymbol", PosSuccess),
-                Triple("نقاط الولاء", "⭐ ${liveCustomer.points}", PosPrimary),
+                Triple(stringResource(R.string.customers_customer_profile_4), "${customerOrders.size}", PosPrimary),
+                Triple(stringResource(R.string.customers_customer_profile_6), "${Money.format(totalSpent)} $currencySymbol", PosSuccess),
+                Triple(stringResource(R.string.customers_customer_profile_32), "⭐ ${liveCustomer.points}", PosPrimary),
             ),
         )
     }
@@ -65,18 +67,18 @@ fun LazyListScope.customerProfilePaymentItems(
     if (customerPayments.isEmpty()) return
 
     item(key = "customer_payments_header") {
-        ProfileSectionHeader("سندات السداد", customerPayments.size)
+        ProfileSectionHeader(stringResource(R.string.customers_customer_profile_24), customerPayments.size)
     }
     items(customerPayments, key = { "customer_payment_${it.id}" }) { p ->
         ProfileRecordRow(
             icon = Icons.Default.Payments,
             tone = PosSuccess,
-            title = "سند سداد #${p.id}",
+            title = stringResource(R.string.customers_customer_profile_23, p.id),
             subtitle = formatProfileDate(p.createdAt),
             detail = listOf(p.method, p.note).filter { it.isNotBlank() }.joinToString(" • "),
             amount = "${Money.format(p.amount)} $currencySymbol",
             amountColor = PosSuccess,
-            caption = "دفعة مستلمة",
+            caption = stringResource(R.string.customers_customer_profile_18),
         )
     }
 }

@@ -51,6 +51,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
@@ -62,6 +63,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil.compose.AsyncImage
+import com.moamen.pos.R
 import com.moamen.pos.data.model.UserRole
 import com.moamen.pos.ui.components.SearchableDropdown
 import com.moamen.pos.ui.icons.AdminPanelSettings
@@ -142,7 +144,7 @@ fun LoginScreen(
             TopAppBar(
                 title = {
                     Text(
-                        text = "تسجيل الدخول وصلاحيات المستخدم",
+                        text = stringResource(R.string.login_screen_11),
                         fontWeight = FontWeight.Bold,
                         color = Color.White,
                         fontSize = 18.sp,
@@ -151,7 +153,11 @@ fun LoginScreen(
                 navigationIcon = {
                     if (onBack != null) {
                         IconButton(onClick = onBack) {
-                            Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "رجوع", tint = Color.White)
+                            Icon(
+                                Icons.AutoMirrored.Filled.ArrowBack,
+                                contentDescription = stringResource(R.string.common_back),
+                                tint = Color.White,
+                            )
                         }
                     }
                 },
@@ -192,14 +198,14 @@ fun LoginScreen(
                         if (resolvedLogo.isNotBlank()) {
                             AsyncImage(
                                 model = resolvedLogo,
-                                contentDescription = "لوجو المتجر",
+                                contentDescription = stringResource(R.string.login_screen_2),
                                 contentScale = ContentScale.Crop,
                                 modifier = Modifier.fillMaxSize(),
                             )
                         } else {
                             Icon(
                                 Icons.Default.Storefront,
-                                contentDescription = "أيقونة المتجر",
+                                contentDescription = stringResource(R.string.login_screen_1),
                                 tint = PosPrimary,
                                 modifier = Modifier.size(48.dp),
                             )
@@ -220,7 +226,7 @@ fun LoginScreen(
                 )
 
                 Text(
-                    text = "نظام نقاط البيع وإدارة الصلاحيات والمطاعم",
+                    text = stringResource(R.string.login_screen_14),
                     fontSize = 13.sp,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     textAlign = TextAlign.Center,
@@ -251,13 +257,13 @@ fun LoginScreen(
                                     .padding(20.dp),
                         ) {
                             Text(
-                                text = "تسجيل دخول المستخدم",
+                                text = stringResource(R.string.login_screen_12),
                                 fontWeight = FontWeight.Bold,
                                 fontSize = 17.sp,
                                 color = PosPrimary,
                             )
                             Text(
-                                text = "اختر المستخدم من القائمة ثم اكتب كلمة المرور يدوياً",
+                                text = stringResource(R.string.login_screen_5),
                                 fontSize = 12.sp,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
@@ -266,7 +272,7 @@ fun LoginScreen(
 
                             // 1. القائمة المنسدلة لاختيار اسم المستخدم (Dropdown Menu)
                             Text(
-                                text = "اسم المستخدم (قائمة منسدلة):",
+                                text = stringResource(R.string.login_screen_7),
                                 fontSize = 13.sp,
                                 fontWeight = FontWeight.Bold,
                                 color = MaterialTheme.colorScheme.onSurface,
@@ -274,7 +280,7 @@ fun LoginScreen(
                             Spacer(modifier = Modifier.height(6.dp))
 
                             SearchableDropdown(
-                                label = "اسم المستخدم",
+                                label = stringResource(R.string.common_20),
                                 options = availableUsers,
                                 selectedOption = selectedUser,
                                 onOptionSelected = { user ->
@@ -284,8 +290,8 @@ fun LoginScreen(
                                 },
                                 optionToString = { it.displayName },
                                 itemSecondaryText = { "@${it.username}" },
-                                placeholder = "اختر المستخدم...",
-                                searchPlaceholder = "بحث بالاسم أو اسم المستخدم...",
+                                placeholder = stringResource(R.string.login_screen_6),
+                                searchPlaceholder = stringResource(R.string.login_screen_9),
                                 leadingIcon = { Icon(Icons.Default.Person, contentDescription = null, tint = PosPrimary) },
                                 modifier =
                                     Modifier
@@ -335,10 +341,10 @@ fun LoginScreen(
                                             Text(
                                                 text =
                                                     when (user.role) {
-                                                        "ADMIN" -> "مدير عام"
-                                                        "SUPERVISOR" -> "مشرف"
-                                                        "INVENTORY_MANAGER" -> "مخازن"
-                                                        else -> "كاشير"
+                                                        "ADMIN" -> stringResource(R.string.add_or_edit_user_dialog_3)
+                                                        "SUPERVISOR" -> stringResource(R.string.add_or_edit_user_dialog_4)
+                                                        "INVENTORY_MANAGER" -> stringResource(R.string.add_or_edit_user_dialog_2)
+                                                        else -> stringResource(R.string.common_31)
                                                     },
                                                 fontSize = 11.sp,
                                                 fontWeight = FontWeight.Bold,
@@ -361,7 +367,7 @@ fun LoginScreen(
 
                             // 2. كتابة كلمة المرور يدوياً (Manual Password Entry)
                             Text(
-                                text = "كلمة المرور (كتابة يدوية):",
+                                text = stringResource(R.string.login_screen_13),
                                 fontSize = 13.sp,
                                 fontWeight = FontWeight.Bold,
                                 color = MaterialTheme.colorScheme.onSurface,
@@ -374,8 +380,10 @@ fun LoginScreen(
                                     passwordInput = it
                                     errorMessage = null
                                 },
-                                label = { Text("كلمة المرور", maxLines = 1, overflow = TextOverflow.Ellipsis) },
-                                placeholder = { Text("اكتب كلمة المرور...", maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                                label = { Text(stringResource(R.string.common_14), maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                                placeholder = {
+                                    Text(stringResource(R.string.login_screen_8), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                },
                                 singleLine = true,
                                 leadingIcon = {
                                     Icon(Icons.Default.Lock, contentDescription = null, tint = PosPrimary)
@@ -384,7 +392,9 @@ fun LoginScreen(
                                     IconButton(onClick = { passwordVisible = !passwordVisible }) {
                                         Icon(
                                             if (passwordVisible) Icons.Default.VisibilityOff else Icons.Default.Visibility,
-                                            contentDescription = if (passwordVisible) "إخفاء كلمة المرور" else "إظهار كلمة المرور",
+                                            contentDescription = if (passwordVisible) stringResource(
+                                                R.string.login_screen_3,
+                                            ) else stringResource(R.string.login_screen_4),
                                             tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                         )
                                     }
@@ -444,7 +454,7 @@ fun LoginScreen(
                                 Icon(Icons.AutoMirrored.Filled.Login, contentDescription = null)
                                 Spacer(modifier = Modifier.width(8.dp))
                                 Text(
-                                    text = "تسجيل الدخول",
+                                    text = stringResource(R.string.login_screen_10),
                                     fontWeight = FontWeight.Bold,
                                     fontSize = 15.sp,
                                     maxLines = 1,

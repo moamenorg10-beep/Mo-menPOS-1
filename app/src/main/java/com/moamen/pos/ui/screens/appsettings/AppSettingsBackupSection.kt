@@ -26,11 +26,13 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.moamen.pos.R
 import com.moamen.pos.ui.icons.Refresh
 import com.moamen.pos.ui.icons.RestartAlt
 import com.moamen.pos.ui.icons.SettingsBackupRestore
@@ -56,8 +58,8 @@ fun LazyListScope.AppSettingsBackupSection(
     if (searchQuery.isBlank() || matchesSettingsSearch(searchQuery, AppSettingsKeywords.BACKUP)) {
         item {
             CategoryHeader(
-                title = "النسخ الاحتياطي التلقائي",
-                subtitle = "جدولة النسخ الاحتياطي وحفظه في مسار ثابت مع التفعيل عند الفتح أو الخروج",
+                title = stringResource(R.string.appsettings_app_settings_14),
+                subtitle = stringResource(R.string.appsettings_app_settings_30),
                 icon = Icons.Default.SettingsBackupRestore,
                 iconColor = Emerald500,
             )
@@ -66,8 +68,8 @@ fun LazyListScope.AppSettingsBackupSection(
         item {
             SettingsCard {
                 FeatureToggleItem(
-                    title = "تفعيل النسخ الاحتياطي التلقائي",
-                    description = "تشغيل النسخ الاحتياطي الدوري والجدول عند فتح التطبيق أو إغلاقه",
+                    title = stringResource(R.string.appsettings_app_settings_24),
+                    description = stringResource(R.string.appsettings_app_settings_20),
                     icon = Icons.Default.SettingsBackupRestore,
                     iconColor = Emerald500,
                     checked = settings.autoBackupEnabled,
@@ -77,8 +79,8 @@ fun LazyListScope.AppSettingsBackupSection(
                 HorizontalDivider(color = Slate100)
 
                 FeatureToggleItem(
-                    title = "نسخ عند فتح التطبيق",
-                    description = "إنشاء نسخة احتياطية تلقائياً فور دخول المستخدم إلى التطبيق",
+                    title = stringResource(R.string.appsettings_app_settings_47),
+                    description = stringResource(R.string.appsettings_app_settings_5),
                     icon = Icons.Default.Refresh,
                     iconColor = Sky600,
                     checked = settings.autoBackupOnLaunch,
@@ -88,8 +90,8 @@ fun LazyListScope.AppSettingsBackupSection(
                 HorizontalDivider(color = Slate100)
 
                 FeatureToggleItem(
-                    title = "نسخ عند خروج التطبيق",
-                    description = "إنشاء نسخة احتياطية عند إخفاء التطبيق أو الخروج من الشاشة الرئيسية",
+                    title = stringResource(R.string.appsettings_app_settings_46),
+                    description = stringResource(R.string.appsettings_app_settings_6),
                     icon = Icons.Default.RestartAlt,
                     iconColor = Amber500,
                     checked = settings.autoBackupOnExit,
@@ -125,7 +127,15 @@ fun LazyListScope.AppSettingsBackupSection(
                                     applyAndSave(settings.copy(autoBackupIntervalHours = hours))
                                 }
                             },
-                            label = { Text("الفترة (1–168 ساعة)", fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false) },
+                            label = {
+                                Text(
+                                    stringResource(R.string.appsettings_app_settings_13),
+                                    fontSize = 12.sp,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                    softWrap = false,
+                                )
+                            },
                             isError = intervalInvalid,
                             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                             singleLine = true,
@@ -133,7 +143,7 @@ fun LazyListScope.AppSettingsBackupSection(
                             shape = RoundedCornerShape(10.dp),
                         )
                         Text(
-                            text = "كل ${settings.autoBackupIntervalHours} ساعة",
+                            text = stringResource(R.string.appsettings_app_settings_38, settings.autoBackupIntervalHours),
                             fontSize = 12.sp,
                             fontWeight = FontWeight.Bold,
                             color = Emerald600,
@@ -147,7 +157,9 @@ fun LazyListScope.AppSettingsBackupSection(
                         colors = ButtonDefaults.buttonColors(containerColor = PosPrimary),
                     ) {
                         Text(
-                            text = if (settings.backupDirectoryUri.isBlank()) "اختيار مجلد النسخ الاحتياطي" else "تغيير مجلد النسخ الاحتياطي",
+                            text = if (settings.backupDirectoryUri.isBlank()) stringResource(
+                                R.string.appsettings_app_settings_8,
+                            ) else stringResource(R.string.appsettings_app_settings_21),
                             fontSize = 12.sp,
                             fontWeight = FontWeight.Bold,
                         )

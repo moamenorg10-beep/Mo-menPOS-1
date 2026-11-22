@@ -28,10 +28,12 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.moamen.pos.R
 import com.moamen.pos.data.model.StockItem
 import com.moamen.pos.data.model.UnitConversion
 import com.moamen.pos.domain.stock.UnitConversionCalculator
@@ -75,7 +77,7 @@ fun PurchaseAddItemCard(
                     Icon(Icons.Default.Add, contentDescription = null, tint = PosPrimary)
                     Spacer(modifier = Modifier.width(8.dp))
                     Text(
-                        text = "2. إضافة أصناف ومواد الفاتورة:",
+                        text = stringResource(R.string.purchases_purchase_add_item_2),
                         fontWeight = FontWeight.Bold,
                         fontSize = 15.sp,
                         color = MaterialTheme.colorScheme.onSurface,
@@ -94,7 +96,13 @@ fun PurchaseAddItemCard(
                     ) {
                         Icon(Icons.Default.QrCodeScanner, contentDescription = null, modifier = Modifier.size(14.dp))
                         Spacer(modifier = Modifier.width(4.dp))
-                        Text("مسح", fontSize = 11.sp, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        Text(
+                            stringResource(R.string.common_clear),
+                            fontSize = 11.sp,
+                            fontWeight = FontWeight.Bold,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
                     }
 
                     OutlinedButton(
@@ -105,7 +113,13 @@ fun PurchaseAddItemCard(
                     ) {
                         Icon(Icons.Default.Add, contentDescription = null, modifier = Modifier.size(14.dp))
                         Spacer(modifier = Modifier.width(4.dp))
-                        Text("+ مادة", fontSize = 11.sp, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        Text(
+                            stringResource(R.string.purchases_purchase_add_item_1),
+                            fontSize = 11.sp,
+                            fontWeight = FontWeight.Bold,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
                     }
                 }
             }
@@ -113,7 +127,7 @@ fun PurchaseAddItemCard(
             Spacer(modifier = Modifier.height(10.dp))
 
             SearchableDropdown(
-                label = "المادة / الصنف",
+                label = stringResource(R.string.purchases_purchase_add_item_7),
                 options = stockItems,
                 selectedOption = uiState.selectedStockItemForAdd,
                 onOptionSelected = { ing ->
@@ -123,8 +137,8 @@ fun PurchaseAddItemCard(
                 },
                 optionToString = { "${it.name} (${it.unit}) - ${Money.format(Money.milliQirshToQirsh(it.costPerUnitMilli), true, appSettings.currencySymbol)}" },
                 itemSecondaryText = { "${it.stockQuantity.formatQty(it.unit)} • ${Money.format(Money.milliQirshToQirsh(it.costPerUnitMilli), true, appSettings.currencySymbol)}" },
-                placeholder = "اختر المادة لتوريدها...",
-                searchPlaceholder = "بحث عن مادة خام أو صنف...",
+                placeholder = stringResource(R.string.purchases_purchase_add_item_4),
+                searchPlaceholder = stringResource(R.string.purchases_purchase_add_item_8),
                 modifier = Modifier.fillMaxWidth(),
             )
 
@@ -141,7 +155,7 @@ fun PurchaseAddItemCard(
                             conversionFactor = 1000L,
                         )
                     SearchableDropdown(
-                        label = "وحدة الشراء",
+                        label = stringResource(R.string.purchases_purchase_add_item_12),
                         options = listOf(baseUnitOption) + activeConversions,
                         selectedOption = uiState.selectedPurchaseUnit ?: baseUnitOption,
                         onOptionSelected = { chosenUnit ->
@@ -162,8 +176,8 @@ fun PurchaseAddItemCard(
                                 "${it.unitName} = ${Qty.format(it.conversionFactor, addItemForUnits.unit)}"
                             }
                         },
-                        placeholder = "اختر وحدة الشراء...",
-                        searchPlaceholder = "بحث عن وحدة...",
+                        placeholder = stringResource(R.string.purchases_purchase_add_item_5),
+                        searchPlaceholder = stringResource(R.string.purchases_purchase_add_item_9),
                         modifier = Modifier.fillMaxWidth(),
                     )
                 }
@@ -175,7 +189,18 @@ fun PurchaseAddItemCard(
                 OutlinedTextField(
                     value = uiState.itemQuantityInput,
                     onValueChange = { uiState.itemQuantityInput = it },
-                    label = { Text("الكمية (${selectedPurchaseUnit?.unitName ?: selectedStockItemForAdd?.unit ?: "وحدة"})", maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                    label = {
+                        Text(
+                            stringResource(
+                                R.string.purchases_purchase_add_item_6,
+                                selectedPurchaseUnit?.unitName ?: selectedStockItemForAdd?.unit ?: stringResource(
+                                    R.string.purchases_purchase_add_item_11,
+                                ),
+                            ),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                    },
                     singleLine = true,
                     modifier = Modifier.weight(1f),
                 )
@@ -183,7 +208,17 @@ fun PurchaseAddItemCard(
                 OutlinedTextField(
                     value = uiState.itemCostInput,
                     onValueChange = { uiState.itemCostInput = it },
-                    label = { Text("سعر الشراء${selectedPurchaseUnit?.let { " لكل ${it.unitName}" } ?: ""} (${appSettings.currencySymbol})", maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                    label = {
+                        Text(
+                            stringResource(
+                                R.string.purchases_purchase_add_item_10,
+                                selectedPurchaseUnit?.let { " لكل ${it.unitName}" } ?: "",
+                                appSettings.currencySymbol,
+                            ),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                    },
                     singleLine = true,
                     modifier = Modifier.weight(1f),
                 )
@@ -231,7 +266,12 @@ fun PurchaseAddItemCard(
             ) {
                 Icon(Icons.Default.Add, contentDescription = null, modifier = Modifier.size(16.dp))
                 Spacer(modifier = Modifier.width(4.dp))
-                Text("إدراج الصنف", fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(
+                    stringResource(R.string.purchases_purchase_add_item_3),
+                    fontWeight = FontWeight.Bold,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
             }
         }
     }

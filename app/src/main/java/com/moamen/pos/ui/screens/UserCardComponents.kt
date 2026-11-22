@@ -46,12 +46,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
+import com.moamen.pos.R
 import com.moamen.pos.data.model.User
 import com.moamen.pos.ui.icons.AdminPanelSettings
 import com.moamen.pos.ui.icons.Delete
@@ -139,7 +141,7 @@ fun UserCardItem(
                                     color = PosSuccess.copy(alpha = 0.15f),
                                 ) {
                                     Text(
-                                        text = "المستخدم الحالي",
+                                        text = stringResource(R.string.user_card_components_11),
                                         color = PosSuccess,
                                         fontSize = 10.sp,
                                         fontWeight = FontWeight.Bold,
@@ -152,7 +154,7 @@ fun UserCardItem(
                         }
 
                         Text(
-                            text = "اسم الدخول: @${user.username} | الدور: ${getRoleArabicName(user.role)}",
+                            text = stringResource(R.string.user_card_components_3, user.username, getRoleArabicName(user.role)),
                             fontSize = 11.sp,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -179,7 +181,7 @@ fun UserCardItem(
             Spacer(modifier = Modifier.height(10.dp))
 
             // شارات الصلاحيات المفعلة
-            Text("الصلاحيات الممنوحة:", fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(stringResource(R.string.user_card_components_7), fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
             Spacer(modifier = Modifier.height(4.dp))
 
             FlowRow(
@@ -187,18 +189,21 @@ fun UserCardItem(
                 verticalArrangement = Arrangement.spacedBy(4.dp),
                 modifier = Modifier.fillMaxWidth(),
             ) {
-                if (user.canAccessPos) PermissionBadge("نقطة البيع 🛒", PosPrimary)
-                if (user.canAccessInventory) PermissionBadge("المخزون 📦", Emerald600)
-                if (user.canAccessReports) PermissionBadge("التقارير 📊", Violet600)
-                if (user.canAccessPurchases) PermissionBadge("المشتريات 🛍️", Amber600)
-                if (user.canAccessCashSafe) PermissionBadge("الصندوق 💰", Sky600)
-                if (user.canAccessExpenses) PermissionBadge("المصروفات 💸", Rose600)
-                if (user.canAccessReturns) PermissionBadge("المرتجعات 🔄", Pink600)
-                if (user.canAccessRecipes) PermissionBadge("الرسيبي 📖", Indigo700)
-                if (user.canAccessShifts) PermissionBadge("الورديات ⏱️", Teal600)
-                if (user.canAccessSettings) PermissionBadge("الإعدادات ⚙️", MaterialTheme.colorScheme.onSurfaceVariant)
-                if (user.canSellOnCredit) PermissionBadge("بيع آجل 📒", Rose600)
-                if (user.canManageUsers) PermissionBadge("إدارة المستخدمين 👥", Amber700)
+                if (user.canAccessPos) PermissionBadge(stringResource(R.string.user_card_components_19), PosPrimary)
+                if (user.canAccessInventory) PermissionBadge(stringResource(R.string.user_card_components_9), Emerald600)
+                if (user.canAccessReports) PermissionBadge(stringResource(R.string.user_card_components_5), Violet600)
+                if (user.canAccessPurchases) PermissionBadge(stringResource(R.string.user_card_components_12), Amber600)
+                if (user.canAccessCashSafe) PermissionBadge(stringResource(R.string.user_card_components_8), Sky600)
+                if (user.canAccessExpenses) PermissionBadge(stringResource(R.string.user_card_components_13), Rose600)
+                if (user.canAccessReturns) PermissionBadge(stringResource(R.string.user_card_components_10), Pink600)
+                if (user.canAccessRecipes) PermissionBadge(stringResource(R.string.user_card_components_6), Indigo700)
+                if (user.canAccessShifts) PermissionBadge(stringResource(R.string.user_card_components_14), Teal600)
+                if (user.canAccessSettings) PermissionBadge(
+                    stringResource(R.string.user_card_components_4),
+                    MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                if (user.canSellOnCredit) PermissionBadge(stringResource(R.string.user_card_components_15), Rose600)
+                if (user.canManageUsers) PermissionBadge(stringResource(R.string.user_card_components_2), Amber700)
             }
 
             Spacer(modifier = Modifier.height(12.dp))
@@ -221,7 +226,13 @@ fun UserCardItem(
                 ) {
                     Icon(Icons.Default.Key, contentDescription = null, modifier = Modifier.size(14.dp))
                     Spacer(modifier = Modifier.width(4.dp))
-                    Text("كلمة المرور", fontSize = 11.sp, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+                    Text(
+                        stringResource(R.string.common_14),
+                        fontSize = 11.sp,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        softWrap = false,
+                    )
                 }
 
                 Button(
@@ -232,12 +243,23 @@ fun UserCardItem(
                 ) {
                     Icon(Icons.Default.Tune, contentDescription = null, modifier = Modifier.size(14.dp))
                     Spacer(modifier = Modifier.width(4.dp))
-                    Text("الصلاحيات", fontSize = 11.sp, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+                    Text(
+                        stringResource(R.string.user_card_components_1),
+                        fontSize = 11.sp,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        softWrap = false,
+                    )
                 }
 
                 if (user.username != "admin") {
                     IconButton(onClick = onDelete, modifier = Modifier.size(36.dp)) {
-                        Icon(Icons.Default.Delete, contentDescription = "حذف", tint = PosDanger.copy(alpha = 0.8f), modifier = Modifier.size(18.dp))
+                        Icon(
+                            Icons.Default.Delete,
+                            contentDescription = stringResource(R.string.common_delete),
+                            tint = PosDanger.copy(alpha = 0.8f),
+                            modifier = Modifier.size(18.dp),
+                        )
                     }
                 }
             }
@@ -269,7 +291,7 @@ fun ChangePasswordDialog(
             ) {
                 Column(modifier = Modifier.padding(16.dp)) {
                     Text(
-                        text = "تغيير كلمة المرور: ${user.displayName}",
+                        text = stringResource(R.string.user_card_components_17, user.displayName),
                         fontWeight = FontWeight.Bold,
                         fontSize = 16.sp,
                         color = PosPrimary,
@@ -282,7 +304,14 @@ fun ChangePasswordDialog(
                             newPassword = it
                             errorText = null
                         },
-                        label = { Text("كلمة المرور الجديدة", maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false) },
+                        label = {
+                            Text(
+                                stringResource(R.string.user_card_components_18),
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                                softWrap = false,
+                            )
+                        },
                         singleLine = true,
                         shape = RoundedCornerShape(10.dp),
                         modifier = Modifier.fillMaxWidth(),
@@ -303,7 +332,14 @@ fun ChangePasswordDialog(
                             confirmPassword = it
                             errorText = null
                         },
-                        label = { Text("تأكيد كلمة المرور", maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false) },
+                        label = {
+                            Text(
+                                stringResource(R.string.user_card_components_16),
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                                softWrap = false,
+                            )
+                        },
                         singleLine = true,
                         shape = RoundedCornerShape(10.dp),
                         modifier = Modifier.fillMaxWidth(),
@@ -328,7 +364,7 @@ fun ChangePasswordDialog(
                         horizontalArrangement = Arrangement.End,
                     ) {
                         TextButton(onClick = onDismiss) {
-                            Text("إلغاء", maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+                            Text(stringResource(R.string.common_cancel), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
                         }
                         Spacer(modifier = Modifier.width(8.dp))
                         Button(
@@ -343,7 +379,7 @@ fun ChangePasswordDialog(
                             },
                             colors = ButtonDefaults.buttonColors(containerColor = PosPrimary),
                         ) {
-                            Text("حفظ", maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+                            Text(stringResource(R.string.common_save), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
                         }
                     }
                 }

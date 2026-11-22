@@ -25,10 +25,12 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.moamen.pos.R
 import com.moamen.pos.data.model.Customer
 import com.moamen.pos.ui.icons.Delete
 import com.moamen.pos.ui.icons.Edit
@@ -69,7 +71,11 @@ fun CustomerCard(
                     modifier = Modifier.size(40.dp),
                 ) {
                     Box(contentAlignment = Alignment.Center) {
-                        Icon(Icons.Default.Person, contentDescription = "عميل", tint = PosPrimary)
+                        Icon(
+                            Icons.Default.Person,
+                            contentDescription = stringResource(R.string.customers_customer_card_4),
+                            tint = PosPrimary,
+                        )
                     }
                 }
 
@@ -83,13 +89,13 @@ fun CustomerCard(
                         color = MaterialTheme.colorScheme.onSurface,
                     )
                     Text(
-                        text = "جوال: ${customer.phone.ifBlank { "غير مسجل" }}",
+                        text = stringResource(R.string.common_12, customer.phone.ifBlank { "غير مسجل" }),
                         fontSize = 11.sp,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                     if (customer.address.isNotBlank()) {
                         Text(
-                            text = "العنوان: ${customer.address}",
+                            text = stringResource(R.string.common_9, customer.address),
                             fontSize = 11.sp,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             maxLines = 1,
@@ -98,7 +104,7 @@ fun CustomerCard(
                     }
                     if (customer.notes.isNotBlank()) {
                         Text(
-                            text = "ملاحظة: ${customer.notes}",
+                            text = stringResource(R.string.common_32, customer.notes),
                             fontSize = 11.sp,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             maxLines = 2,
@@ -115,7 +121,7 @@ fun CustomerCard(
                         color = PosPrimary.copy(alpha = 0.12f),
                     ) {
                         Text(
-                            text = "${customer.points} نقطة",
+                            text = stringResource(R.string.customers_customer_card_2, customer.points),
                             color = PosPrimary,
                             fontSize = 11.sp,
                             fontWeight = FontWeight.Bold,
@@ -126,13 +132,16 @@ fun CustomerCard(
                     }
                     Spacer(modifier = Modifier.height(2.dp))
                     Text(
-                        text = "${customer.totalOrders} طلبات",
+                        text = stringResource(R.string.customers_customer_card_1, customer.totalOrders),
                         fontSize = 10.sp,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                     if (customer.creditBalance != 0L) {
                         Text(
-                            text = if (customer.creditBalance > 0L) "عليه: ${Money.format(customer.creditBalance)}" else "له: ${Money.format(-customer.creditBalance)}",
+                            text = if (customer.creditBalance > 0L) stringResource(
+                                R.string.customers_customer_card_3,
+                                Money.format(customer.creditBalance),
+                            ) else stringResource(R.string.customers_customer_card_5, Money.format(-customer.creditBalance)),
                             fontSize = 10.sp,
                             fontWeight = FontWeight.Bold,
                             color = if (customer.creditBalance > 0L) PosDanger else PosSuccess,
@@ -144,7 +153,7 @@ fun CustomerCard(
                     IconButton(onClick = onEdit) {
                         Icon(
                             Icons.Default.Edit,
-                            contentDescription = "تعديل",
+                            contentDescription = stringResource(R.string.common_edit),
                             tint = PosPrimary.copy(alpha = 0.8f),
                             modifier = Modifier.size(18.dp),
                         )
@@ -152,7 +161,7 @@ fun CustomerCard(
                     IconButton(onClick = onDelete) {
                         Icon(
                             Icons.Default.Delete,
-                            contentDescription = "حذف",
+                            contentDescription = stringResource(R.string.common_delete),
                             tint = MaterialTheme.colorScheme.error.copy(alpha = 0.7f),
                             modifier = Modifier.size(18.dp),
                         )

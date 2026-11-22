@@ -26,10 +26,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.moamen.pos.R
 import com.moamen.pos.data.model.CartItem
 import com.moamen.pos.data.model.DiscountType
 import com.moamen.pos.data.model.OrderType
@@ -109,14 +111,14 @@ fun PosOrderSummaryBar(
                         }
                         Spacer(modifier = Modifier.width(8.dp))
                         Text(
-                            text = "أصناف بالسلة",
+                            text = stringResource(R.string.pos_order_summary_bar_2),
                             color = Color.White.copy(alpha = 0.9f),
                             fontSize = 12.5.sp,
                             fontWeight = FontWeight.SemiBold,
                         )
                     }
                     Text(
-                        text = "${Money.format(estimatedTotal)} ${appSettings.currencySymbol} شامل",
+                        text = stringResource(R.string.pos_order_summary_bar_1, Money.format(estimatedTotal), appSettings.currencySymbol),
                         color = Color.White,
                         fontWeight = FontWeight.ExtraBold,
                         fontSize = 16.5.sp,
@@ -163,7 +165,13 @@ fun PosOrderSummaryBar(
                                     .weight(0.42f)
                                     .height(48.dp),
                         ) {
-                            Text("كاش فوري ⚡", fontWeight = FontWeight.Bold, fontSize = 12.5.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                            Text(
+                                stringResource(R.string.pos_order_summary_bar_4),
+                                fontWeight = FontWeight.Bold,
+                                fontSize = 12.5.sp,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                            )
                         }
                     }
                     Button(
@@ -183,7 +191,7 @@ fun PosOrderSummaryBar(
                             Icon(Icons.Default.ShoppingCart, contentDescription = null, modifier = Modifier.size(18.dp))
                             Spacer(modifier = Modifier.width(6.dp))
                             Text(
-                                text = "إتمام الدفع والفاتورة",
+                                text = stringResource(R.string.pos_order_summary_bar_3),
                                 fontWeight = FontWeight.Bold,
                                 fontSize = 13.5.sp,
                                 maxLines = 1,

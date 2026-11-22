@@ -33,10 +33,12 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.moamen.pos.R
 import com.moamen.pos.ui.icons.Bluetooth
 import com.moamen.pos.ui.icons.Lan
 import com.moamen.pos.ui.icons.NetworkCheck
@@ -130,7 +132,7 @@ fun PrinterConnectionTypeCard(
     ) {
         Column(modifier = Modifier.padding(14.dp)) {
             Text(
-                text = "نوع اتصال الطابعة الحرارية:",
+                text = stringResource(R.string.printer_connection_tab_11),
                 fontWeight = FontWeight.Bold,
                 fontSize = 15.sp,
                 color = MaterialTheme.colorScheme.onSurface,
@@ -142,7 +144,7 @@ fun PrinterConnectionTypeCard(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 ConnectionTypeChip(
-                    title = "طابعة بلوتوث",
+                    title = stringResource(R.string.printer_connection_tab_7),
                     icon = Icons.Default.Bluetooth,
                     selected = connectionType == "BLUETOOTH",
                     onClick = { connectionType = "BLUETOOTH" },
@@ -150,7 +152,7 @@ fun PrinterConnectionTypeCard(
                 )
 
                 ConnectionTypeChip(
-                    title = "شبكة / Wi-Fi",
+                    title = stringResource(R.string.printer_connection_tab_5),
                     icon = Icons.Default.Wifi,
                     selected = connectionType == "NETWORK",
                     onClick = { connectionType = "NETWORK" },
@@ -158,7 +160,7 @@ fun PrinterConnectionTypeCard(
                 )
 
                 ConnectionTypeChip(
-                    title = "طابعة USB",
+                    title = stringResource(R.string.printer_connection_tab_6),
                     icon = Icons.Default.Usb,
                     selected = connectionType == "USB",
                     onClick = { connectionType = "USB" },
@@ -194,7 +196,7 @@ fun PrinterNetworkCard(
                 Icon(Icons.Default.Lan, contentDescription = null, tint = PosPrimary)
                 Spacer(modifier = Modifier.width(6.dp))
                 Text(
-                    text = "إعدادات طابعة الشبكة (Ethernet / Wi-Fi)",
+                    text = stringResource(R.string.printer_connection_tab_1),
                     fontWeight = FontWeight.Bold,
                     fontSize = 14.sp,
                     color = MaterialTheme.colorScheme.onSurface,
@@ -206,8 +208,22 @@ fun PrinterNetworkCard(
             OutlinedTextField(
                 value = networkIpAddress,
                 onValueChange = { networkIpAddress = it },
-                label = { Text("عنوان IP الطابعة", maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false) },
-                placeholder = { Text("مثال: 192.168.1.100", maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false) },
+                label = {
+                    Text(
+                        stringResource(R.string.printer_connection_tab_8),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        softWrap = false,
+                    )
+                },
+                placeholder = {
+                    Text(
+                        stringResource(R.string.printer_connection_tab_10),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        softWrap = false,
+                    )
+                },
                 singleLine = true,
                 modifier = Modifier.fillMaxWidth(),
             )
@@ -217,8 +233,22 @@ fun PrinterNetworkCard(
             OutlinedTextField(
                 value = networkPortText,
                 onValueChange = { networkPortText = it },
-                label = { Text("رقم المنفذ (Port)", maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false) },
-                placeholder = { Text("الافتراضي: 9100", maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false) },
+                label = {
+                    Text(
+                        stringResource(R.string.printer_connection_tab_4),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        softWrap = false,
+                    )
+                },
+                placeholder = {
+                    Text(
+                        stringResource(R.string.printer_connection_tab_2),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        softWrap = false,
+                    )
+                },
                 singleLine = true,
                 modifier = Modifier.fillMaxWidth(),
             )
@@ -239,7 +269,13 @@ fun PrinterNetworkCard(
             ) {
                 Icon(Icons.Default.NetworkCheck, contentDescription = null, modifier = Modifier.size(18.dp))
                 Spacer(modifier = Modifier.width(6.dp))
-                Text("فحص الاتصال (Ping)", fontSize = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+                Text(
+                    stringResource(R.string.printer_connection_tab_9),
+                    fontSize = 13.sp,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    softWrap = false,
+                )
             }
         }
     }
@@ -270,7 +306,13 @@ fun PrinterSaveTestRow(
         ) {
             Icon(Icons.Default.Save, contentDescription = null, modifier = Modifier.size(18.dp))
             Spacer(modifier = Modifier.width(6.dp))
-            Text("حفظ", fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+            Text(
+                stringResource(R.string.common_save),
+                fontWeight = FontWeight.Bold,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                softWrap = false,
+            )
         }
 
         Button(
@@ -285,7 +327,13 @@ fun PrinterSaveTestRow(
         ) {
             Icon(Icons.Default.Print, contentDescription = null, modifier = Modifier.size(18.dp))
             Spacer(modifier = Modifier.width(6.dp))
-            Text("تجربة الطباعة", fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+            Text(
+                stringResource(R.string.printer_connection_tab_3),
+                fontWeight = FontWeight.Bold,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                softWrap = false,
+            )
         }
     }
 }

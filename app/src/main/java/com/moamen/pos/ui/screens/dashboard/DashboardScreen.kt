@@ -29,6 +29,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.moamen.pos.R
 import com.moamen.pos.data.model.CashTxType
 import com.moamen.pos.data.model.ProductView
 import com.moamen.pos.data.model.StockItem
@@ -121,7 +122,7 @@ fun DashboardScreen(
             if (uri != null && backupJson != null) {
                 val success = BackupHelper.writeTextToUri(context, uri, backupJson)
                 if (success) {
-                    Toast.makeText(context, "تم حفظ النسخة الاحتياطية بنجاح على الهاتف / جوجل درايف!", Toast.LENGTH_LONG).show()
+                    Toast.makeText(context, context.getString(R.string.dashboard_screen_1), Toast.LENGTH_LONG).show()
                 }
             }
             uiState.pendingBackupJson = null

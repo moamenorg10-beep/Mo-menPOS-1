@@ -27,9 +27,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.moamen.pos.R
 import com.moamen.pos.data.model.Shift
 import com.moamen.pos.ui.icons.Menu
 import com.moamen.pos.ui.icons.Notifications
@@ -63,7 +65,7 @@ fun DashboardTopBar(
                 modifier = Modifier.fillMaxWidth(),
             ) {
                 Text(
-                    text = appSettings.storeName.ifBlank { "المتجر" },
+                    text = appSettings.storeName.ifBlank { stringResource(R.string.dashboard_top_bar_2) },
                     fontWeight = FontWeight.ExtraBold,
                     fontSize = 18.sp,
                     color = Color.White,
@@ -119,7 +121,7 @@ fun DashboardTopBar(
                 },
                 modifier = Modifier.testTag("menu_drawer_button"),
             ) {
-                Icon(Icons.Default.Menu, contentDescription = "القائمة الجانبية", tint = Color.White)
+                Icon(Icons.Default.Menu, contentDescription = stringResource(R.string.dashboard_top_bar_1), tint = Color.White)
             }
         },
         actions = {
@@ -145,7 +147,7 @@ fun DashboardTopBar(
                 ) {
                     Icon(
                         imageVector = if (totalAlertsCount > 0) Icons.Default.NotificationsActive else Icons.Default.Notifications,
-                        contentDescription = "مركز التنبيهات والإشعارات",
+                        contentDescription = stringResource(R.string.dashboard_alerts_dialog_1),
                         tint = if (totalAlertsCount > 0) Rose50 else Color.White,
                         modifier = Modifier.size(20.dp),
                     )

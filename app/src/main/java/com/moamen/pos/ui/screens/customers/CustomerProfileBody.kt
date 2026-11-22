@@ -2,6 +2,8 @@ package com.moamen.pos.ui.screens.customers
 
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.material.icons.Icons
+import androidx.compose.ui.res.stringResource
+import com.moamen.pos.R
 import com.moamen.pos.data.model.Customer
 import com.moamen.pos.data.model.CustomerAddress
 import com.moamen.pos.data.model.CustomerPayment
@@ -28,7 +30,7 @@ fun LazyListScope.customerProfileContent(
             icon = Icons.Default.Person,
             accent = PosPrimary,
             title = liveCustomer.name,
-            subtitle = "جوال: ${liveCustomer.phone.ifBlank { "غير مسجل" }}",
+            subtitle = stringResource(R.string.common_12, liveCustomer.phone.ifBlank { "غير مسجل" }),
         )
     }
 
@@ -41,7 +43,7 @@ fun LazyListScope.customerProfileContent(
         uiState = uiState,
     )
 
-    item(key = "customer_contacts_header") { ProfileSectionHeader("بيانات الاتصال") }
+    item(key = "customer_contacts_header") { ProfileSectionHeader(stringResource(R.string.customers_customer_profile_15)) }
     item(key = "customer_contacts") {
         CustomerProfileContactsCard(
             liveCustomer = liveCustomer,
@@ -52,7 +54,7 @@ fun LazyListScope.customerProfileContent(
     }
     if (liveCustomer.notes.isNotBlank()) {
         item(key = "customer_notes") {
-            ProfileEmptyState("ملاحظات العميل: ${liveCustomer.notes}")
+            ProfileEmptyState(stringResource(R.string.customers_customer_profile_30, liveCustomer.notes))
         }
     }
 

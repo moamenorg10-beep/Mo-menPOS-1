@@ -52,6 +52,7 @@ import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
+import com.moamen.pos.R
 import com.moamen.pos.util.AppLog
 
 /**
@@ -85,7 +86,7 @@ fun BarcodeScannerModal(
         ) { isGranted ->
             hasCameraPermission = isGranted
             if (!isGranted) {
-                Toast.makeText(context, "لم يتم منح إذن الكاميرا، يمكنك استخدام الإدخال اليدوي", Toast.LENGTH_SHORT).show()
+                Toast.makeText(context, context.getString(R.string.barcode_permission_denied_toast), Toast.LENGTH_SHORT).show()
                 showManualInputSheet = true
             }
         }

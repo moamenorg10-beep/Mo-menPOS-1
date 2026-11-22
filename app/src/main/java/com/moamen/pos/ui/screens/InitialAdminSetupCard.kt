@@ -23,12 +23,14 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.moamen.pos.R
 import com.moamen.pos.ui.theme.PosDanger
 import com.moamen.pos.ui.theme.PosPrimary
 import com.moamen.pos.ui.viewmodel.SessionViewModel
@@ -50,12 +52,12 @@ internal fun InitialAdminSetupCard(onSetupComplete: () -> Unit) {
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
     ) {
         Column(modifier = Modifier.fillMaxWidth().padding(20.dp)) {
-            Text("إعداد حساب المدير", fontWeight = FontWeight.Bold, fontSize = 17.sp, color = PosPrimary)
+            Text(stringResource(R.string.initial_admin_setup_card_1), fontWeight = FontWeight.Bold, fontSize = 17.sp, color = PosPrimary)
             Spacer(modifier = Modifier.height(8.dp))
             OutlinedTextField(
                 value = displayName,
                 onValueChange = { displayName = it },
-                label = { Text("اسم المدير", maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                label = { Text(stringResource(R.string.initial_admin_setup_card_3), maxLines = 1, overflow = TextOverflow.Ellipsis) },
                 singleLine = true,
                 modifier = Modifier.fillMaxWidth(),
             )
@@ -63,7 +65,7 @@ internal fun InitialAdminSetupCard(onSetupComplete: () -> Unit) {
             OutlinedTextField(
                 value = username,
                 onValueChange = { username = it },
-                label = { Text("اسم المستخدم", maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                label = { Text(stringResource(R.string.common_20), maxLines = 1, overflow = TextOverflow.Ellipsis) },
                 singleLine = true,
                 modifier = Modifier.fillMaxWidth(),
             )
@@ -74,7 +76,7 @@ internal fun InitialAdminSetupCard(onSetupComplete: () -> Unit) {
                     password = it
                     errorMessage = null
                 },
-                label = { Text("كلمة المرور (8 أحرف فأكثر)", maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                label = { Text(stringResource(R.string.initial_admin_setup_card_4), maxLines = 1, overflow = TextOverflow.Ellipsis) },
                 singleLine = true,
                 visualTransformation = PasswordVisualTransformation(),
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
@@ -95,7 +97,12 @@ internal fun InitialAdminSetupCard(onSetupComplete: () -> Unit) {
                 colors = ButtonDefaults.buttonColors(containerColor = PosPrimary),
                 shape = RoundedCornerShape(10.dp),
             ) {
-                Text("إنشاء الحساب", fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(
+                    stringResource(R.string.initial_admin_setup_card_2),
+                    fontWeight = FontWeight.Bold,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
             }
         }
     }

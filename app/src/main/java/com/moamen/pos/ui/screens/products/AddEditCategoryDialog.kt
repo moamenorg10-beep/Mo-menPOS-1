@@ -29,9 +29,11 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.moamen.pos.R
 import com.moamen.pos.data.CategoryNames
 import com.moamen.pos.data.model.Category
 import com.moamen.pos.ui.icons.Warning
@@ -68,7 +70,9 @@ fun AddEditCategoryDialog(
         onDismissRequest = onDismiss,
         title = {
             Text(
-                text = if (isEditMode) "تعديل الفئة" else "إضافة فئة جديدة",
+                text = if (isEditMode) stringResource(
+                    R.string.products_add_edit_category_2,
+                ) else stringResource(R.string.products_add_edit_category_1),
                 fontWeight = FontWeight.Bold,
                 fontSize = 18.sp,
             )
@@ -84,8 +88,8 @@ fun AddEditCategoryDialog(
                         categoryName = it
                         errorMessage = null
                     },
-                    label = { Text("اسم الفئة *") },
-                    placeholder = { Text("مثال: مشروبات ساخنة، خضروات...") },
+                    label = { Text(stringResource(R.string.products_add_edit_category_5)) },
+                    placeholder = { Text(stringResource(R.string.products_add_edit_category_12)) },
                     modifier = Modifier.fillMaxWidth(),
                     singleLine = true,
                     isError = errorMessage != null,
@@ -109,12 +113,12 @@ fun AddEditCategoryDialog(
                     Spacer(modifier = Modifier.width(6.dp))
                     Column {
                         Text(
-                            text = "تدعم البيع بالوزن (كميات عشرية)",
+                            text = stringResource(R.string.products_add_edit_category_8),
                             fontWeight = FontWeight.Medium,
                             fontSize = 13.sp,
                         )
                         Text(
-                            text = "تسمح ببيع الأصناف بكسور (مثل 0.250 أو 1.500 كجم)",
+                            text = stringResource(R.string.products_add_edit_category_9),
                             fontSize = 11.sp,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -137,12 +141,12 @@ fun AddEditCategoryDialog(
                     Spacer(modifier = Modifier.width(6.dp))
                     Column {
                         Text(
-                            text = "تدعم الإضافات ومكونات التحضير",
+                            text = stringResource(R.string.products_add_edit_category_7),
                             fontWeight = FontWeight.Medium,
                             fontSize = 13.sp,
                         )
                         Text(
-                            text = "تسمح بربط إضافات وتخصيصات للأصناف التابعة لها",
+                            text = stringResource(R.string.products_add_edit_category_10),
                             fontSize = 11.sp,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -193,12 +197,15 @@ fun AddEditCategoryDialog(
                 colors = ButtonDefaults.buttonColors(containerColor = PosPrimary),
                 shape = RoundedCornerShape(8.dp),
             ) {
-                Text(if (isEditMode) "حفظ التعديلات" else "إضافة الفئة", fontWeight = FontWeight.Bold)
+                Text(
+                    if (isEditMode) stringResource(R.string.common_save_changes) else stringResource(R.string.products_add_edit_category_4),
+                    fontWeight = FontWeight.Bold,
+                )
             }
         },
         dismissButton = {
             TextButton(onClick = onDismiss) {
-                Text("إلغاء")
+                Text(stringResource(R.string.common_cancel))
             }
         },
     )
@@ -224,17 +231,17 @@ fun DeleteCategoryConfirmDialog(
             )
         },
         title = {
-            Text(text = "تأكيد حذف الفئة", fontWeight = FontWeight.Bold, fontSize = 17.sp)
+            Text(text = stringResource(R.string.products_add_edit_category_6), fontWeight = FontWeight.Bold, fontSize = 17.sp)
         },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(
-                    text = "هل أنت متأكد من رغبتك في حذف الفئة «${category.name}»؟",
+                    text = stringResource(R.string.products_add_edit_category_13, category.name),
                     fontSize = 14.sp,
                 )
                 if (productCount > 0) {
                     Text(
-                        text = "تنبيه: يوجد $productCount صنف مرتبط بهذه الفئة. بحذف الفئة ستصبح هذه الأصناف بلا فئة محددة وستظهر في تبويب «الكل».",
+                        text = stringResource(R.string.products_add_edit_category_11, productCount),
                         fontSize = 12.sp,
                         color = MaterialTheme.colorScheme.error,
                         fontWeight = FontWeight.Medium,
@@ -248,12 +255,12 @@ fun DeleteCategoryConfirmDialog(
                 colors = ButtonDefaults.buttonColors(containerColor = PosDanger),
                 shape = RoundedCornerShape(8.dp),
             ) {
-                Text("حذف الفئة", fontWeight = FontWeight.Bold)
+                Text(stringResource(R.string.products_add_edit_category_3), fontWeight = FontWeight.Bold)
             }
         },
         dismissButton = {
             TextButton(onClick = onDismiss) {
-                Text("إلغاء")
+                Text(stringResource(R.string.common_cancel))
             }
         },
     )

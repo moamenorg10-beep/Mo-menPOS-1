@@ -7,6 +7,7 @@ import androidx.room.RoomDatabase
 import com.moamen.pos.data.dao.CustomerContactsDao
 import com.moamen.pos.data.dao.PosDao
 import com.moamen.pos.data.model.AuditLog
+import com.moamen.pos.data.model.CartDraftRow
 import com.moamen.pos.data.model.CashTransaction
 import com.moamen.pos.data.model.Category
 import com.moamen.pos.data.model.Customer
@@ -77,6 +78,7 @@ import com.moamen.pos.data.model.VariantRecipe
         User::class,
         HeldInvoice::class,
         HeldInvoiceItem::class,
+        CartDraftRow::class,
         OrderItemIngredient::class,
         UnitConversion::class,
         CustomerPayment::class,

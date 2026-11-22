@@ -27,9 +27,11 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.moamen.pos.R
 import com.moamen.pos.data.model.CartItem
 import com.moamen.pos.data.model.DiscountType
 import com.moamen.pos.ui.components.ResponsiveDialog
@@ -65,12 +67,12 @@ fun ItemDiscountDialog(
                         .verticalScroll(rememberScrollState()),
             ) {
                 Text(
-                    text = "خصم خاص على المنتج: ${item.product.name}",
+                    text = stringResource(R.string.pos_discount_dialogs_4, item.product.name),
                     fontWeight = FontWeight.Bold,
                     style = MaterialTheme.typography.titleMedium,
                 )
                 Spacer(modifier = Modifier.height(UiSpacing.small))
-                Text("اختر نوع الخصم المطبق على هذا الصنف:", fontSize = 12.sp, color = Color.Gray)
+                Text(stringResource(R.string.pos_discount_dialogs_1), fontSize = 12.sp, color = Color.Gray)
                 Spacer(modifier = Modifier.height(UiSpacing.small))
                 Row(
                     modifier = Modifier.fillMaxWidth(),
@@ -79,19 +81,25 @@ fun ItemDiscountDialog(
                     FilterChip(
                         selected = discountType == DiscountType.PERCENTAGE,
                         onClick = { discountType = DiscountType.PERCENTAGE },
-                        label = { Text("نسبة مئوية (%)") },
+                        label = { Text(stringResource(R.string.pos_discount_dialogs_10)) },
                     )
                     FilterChip(
                         selected = discountType == DiscountType.FIXED,
                         onClick = { discountType = DiscountType.FIXED },
-                        label = { Text("مبلغ ثابت ($currencySymbol)") },
+                        label = { Text(stringResource(R.string.pos_discount_dialogs_7, currencySymbol)) },
                     )
                 }
                 Spacer(modifier = Modifier.height(UiSpacing.small))
                 OutlinedTextField(
                     value = discountValueInput,
                     onValueChange = { discountValueInput = it },
-                    label = { Text(if (discountType == DiscountType.PERCENTAGE) "نسبة الخصم (%)" else "قيمة الخصم ($currencySymbol)") },
+                    label = {
+                        Text(
+                            if (discountType == DiscountType.PERCENTAGE) stringResource(
+                                R.string.pos_discount_dialogs_9,
+                            ) else stringResource(R.string.pos_discount_dialogs_5, currencySymbol),
+                        )
+                    },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth(),
                 )
@@ -110,18 +118,18 @@ fun ItemDiscountDialog(
                         colors = ButtonDefaults.buttonColors(containerColor = PosPrimary),
                         modifier = Modifier.weight(1f),
                     ) {
-                        Text("تطبيق الخصم")
+                        Text(stringResource(R.string.pos_discount_dialogs_2))
                     }
                     if (item.itemDiscountType != DiscountType.NONE) {
                         TextButton(onClick = {
                             onRemoveDiscount()
                             onDismiss()
                         }) {
-                            Text("إلغاء الخصم", color = Red600)
+                            Text(stringResource(R.string.pos_cart_customer_sections_2), color = Red600)
                         }
                     } else {
                         TextButton(onClick = onDismiss) {
-                            Text("إلغاء")
+                            Text(stringResource(R.string.common_cancel))
                         }
                     }
                 }
@@ -157,13 +165,13 @@ fun OrderDiscountDialog(
                         .verticalScroll(rememberScrollState()),
             ) {
                 Text(
-                    text = "إضافة خصم على الفاتورة بالكامل",
+                    text = stringResource(R.string.pos_cart_customer_sections_1),
                     fontWeight = FontWeight.Bold,
                     style = MaterialTheme.typography.titleMedium,
                 )
                 Spacer(modifier = Modifier.height(UiSpacing.small))
                 Text(
-                    text = "مجموع أصناف الفاتورة: ${Money.format(subtotal)} $currencySymbol",
+                    text = stringResource(R.string.pos_discount_dialogs_8, Money.format(subtotal), currencySymbol),
                     fontWeight = FontWeight.Bold,
                     fontSize = 13.sp,
                 )
@@ -175,19 +183,25 @@ fun OrderDiscountDialog(
                     FilterChip(
                         selected = discountType == DiscountType.PERCENTAGE,
                         onClick = { discountType = DiscountType.PERCENTAGE },
-                        label = { Text("نسبة مئوية (%)") },
+                        label = { Text(stringResource(R.string.pos_discount_dialogs_10)) },
                     )
                     FilterChip(
                         selected = discountType == DiscountType.FIXED,
                         onClick = { discountType = DiscountType.FIXED },
-                        label = { Text("مبلغ ثابت ($currencySymbol)") },
+                        label = { Text(stringResource(R.string.pos_discount_dialogs_7, currencySymbol)) },
                     )
                 }
                 Spacer(modifier = Modifier.height(UiSpacing.small))
                 OutlinedTextField(
                     value = discountValueInput,
                     onValueChange = { discountValueInput = it },
-                    label = { Text(if (discountType == DiscountType.PERCENTAGE) "نسبة الخصم (%)" else "مبلغ الخصم ($currencySymbol)") },
+                    label = {
+                        Text(
+                            if (discountType == DiscountType.PERCENTAGE) stringResource(
+                                R.string.pos_discount_dialogs_9,
+                            ) else stringResource(R.string.pos_discount_dialogs_6, currencySymbol),
+                        )
+                    },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth(),
                 )
@@ -206,18 +220,18 @@ fun OrderDiscountDialog(
                         colors = ButtonDefaults.buttonColors(containerColor = PosPrimary),
                         modifier = Modifier.weight(1f),
                     ) {
-                        Text("تطبيق على الفاتورة")
+                        Text(stringResource(R.string.pos_discount_dialogs_3))
                     }
                     if (currentType != DiscountType.NONE) {
                         TextButton(onClick = {
                             onClearDiscount()
                             onDismiss()
                         }) {
-                            Text("إلغاء الخصم", color = Red600)
+                            Text(stringResource(R.string.pos_cart_customer_sections_2), color = Red600)
                         }
                     } else {
                         TextButton(onClick = onDismiss) {
-                            Text("إلغاء")
+                            Text(stringResource(R.string.common_cancel))
                         }
                     }
                 }

@@ -33,10 +33,12 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.moamen.pos.R
 import com.moamen.pos.ui.icons.CheckCircle
 import com.moamen.pos.ui.icons.Refresh
 import com.moamen.pos.ui.icons.Search
@@ -88,13 +90,13 @@ fun LazyListScope.AppSettingsQuickCardItem(
                         Spacer(modifier = Modifier.width(12.dp))
                         Column {
                             Text(
-                                text = "مركز التحكم بالوحدات",
+                                text = stringResource(R.string.appsettings_app_settings_43),
                                 fontWeight = FontWeight.Bold,
                                 fontSize = 15.sp,
                                 color = MaterialTheme.colorScheme.onSurface,
                             )
                             Text(
-                                text = "تفعيل أو تعطيل أي زر أو شاشة فوراً",
+                                text = stringResource(R.string.appsettings_app_settings_22),
                                 fontSize = 12.sp,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
@@ -107,7 +109,7 @@ fun LazyListScope.AppSettingsQuickCardItem(
                         color = PosSuccess.copy(alpha = 0.15f),
                     ) {
                         Text(
-                            text = "حفظ تلقائي",
+                            text = stringResource(R.string.appsettings_app_settings_33),
                             color = PosSuccess,
                             fontSize = 11.sp,
                             fontWeight = FontWeight.Bold,
@@ -184,7 +186,14 @@ fun LazyListScope.AppSettingsQuickCardItem(
                     ) {
                         Icon(Icons.Default.CheckCircle, contentDescription = null, modifier = Modifier.size(16.dp))
                         Spacer(modifier = Modifier.width(6.dp))
-                        Text("تفعيل الكل", fontSize = 12.sp, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+                        Text(
+                            stringResource(R.string.appsettings_app_settings_23),
+                            fontSize = 12.sp,
+                            fontWeight = FontWeight.Bold,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                            softWrap = false,
+                        )
                     }
 
                     OutlinedButton(
@@ -198,7 +207,14 @@ fun LazyListScope.AppSettingsQuickCardItem(
                     ) {
                         Icon(Icons.Default.Refresh, contentDescription = null, modifier = Modifier.size(16.dp), tint = Slate600)
                         Spacer(modifier = Modifier.width(6.dp))
-                        Text("الافتراضي", fontSize = 12.sp, color = Slate600, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+                        Text(
+                            stringResource(R.string.appsettings_app_settings_12),
+                            fontSize = 12.sp,
+                            color = Slate600,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                            softWrap = false,
+                        )
                     }
                 }
             }
@@ -216,7 +232,15 @@ fun LazyListScope.AppSettingsSearchItem(
         OutlinedTextField(
             value = searchQuery,
             onValueChange = { searchQuery = it },
-            placeholder = { Text("بحث عن ميزة معينة...", fontSize = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false) },
+            placeholder = {
+                Text(
+                    stringResource(R.string.appsettings_app_settings_16),
+                    fontSize = 13.sp,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    softWrap = false,
+                )
+            },
             leadingIcon = { Icon(Icons.Default.Search, contentDescription = null, tint = Slate500) },
             modifier =
                 Modifier

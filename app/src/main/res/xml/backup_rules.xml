@@ -6,4 +6,7 @@
     <exclude domain="database" path="micropos_database"/>
     <exclude domain="database" path="micropos_database-wal"/>
     <exclude domain="database" path="micropos_database-shm"/>
+    <exclude domain="file" path="cart_draft.json"/>
+    <exclude domain="file" path="cart_draft.json.new"/>
+    <exclude domain="file" path="cart_draft.json.bak"/>
 </full-backup-content>

@@ -44,11 +44,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.moamen.pos.R
 import com.moamen.pos.data.DocumentNumbers
 import com.moamen.pos.data.model.Order
 import com.moamen.pos.data.model.OrderStatus
@@ -102,7 +104,7 @@ fun OrdersScreen(
     var searchQuery by remember { mutableStateOf("") }
     var statusFilter by remember { mutableStateOf("الكل") } // الكل, مكتملة, ملغاة, مرتجعة
     var typeFilter by remember { mutableStateOf("الكل") } // الكل, صالة, سفري, دليفري
-    val currentShiftPreset = "الشفت الحالي"
+    val currentShiftPreset = stringResource(R.string.orders_screen_10)
     var datePreset by remember { mutableStateOf(currentShiftPreset) } // الشفت الحالي, اليوم, الأمس, آخر 7 أيام, هذا الشهر, الكل, تاريخ مخصص
     val dateFormater = remember { AppDateFormatter("yyyy/MM/dd", Locale.US) }
     val todayStr = remember { dateFormater.format(Date()) }
@@ -224,7 +226,7 @@ fun OrdersScreen(
             TopAppBar(
                 title = {
                     Text(
-                        text = "الاستعلامات وسجل الفواتير",
+                        text = stringResource(R.string.orders_screen_3),
                         fontWeight = FontWeight.Bold,
                         color = Color.White,
                         fontSize = 18.sp,
@@ -282,7 +284,7 @@ fun OrdersScreen(
                             trailingIcon = {
                                 if (searchQuery.isNotEmpty()) {
                                     IconButton(onClick = { searchQuery = "" }) {
-                                        Icon(Icons.Default.Close, contentDescription = "مسح")
+                                        Icon(Icons.Default.Close, contentDescription = stringResource(R.string.common_clear))
                                     }
                                 }
                             },
@@ -313,7 +315,7 @@ fun OrdersScreen(
                             ) {
                                 Icon(
                                     imageVector = Icons.Default.RestartAlt,
-                                    contentDescription = "إعادة ضبط الفلاتر",
+                                    contentDescription = stringResource(R.string.orders_screen_7),
                                     tint = PosPrimary,
                                 )
                             }
@@ -327,7 +329,7 @@ fun OrdersScreen(
                     ) {
                         // 1. Date Period Dropdown
                         FilterDropdownMenu(
-                            label = "الفترة",
+                            label = stringResource(R.string.orders_screen_11),
                             selectedValue = datePreset,
                             options = listOf(currentShiftPreset, "اليوم", "الأمس", "آخر 7 أيام", "هذا الشهر", "الكل", "تاريخ مخصص"),
                             onOptionSelected = { selected ->
@@ -342,7 +344,7 @@ fun OrdersScreen(
 
                         // 2. Status Dropdown
                         FilterDropdownMenu(
-                            label = "حالة الفاتورة",
+                            label = stringResource(R.string.orders_screen_17),
                             selectedValue = statusFilter,
                             options = listOf("الكل", "مكتملة", "ملغاة", "مرتجعة"),
                             onOptionSelected = { statusFilter = it },
@@ -356,7 +358,7 @@ fun OrdersScreen(
                         horizontalArrangement = Arrangement.spacedBy(8.dp),
                     ) {
                         FilterDropdownMenu(
-                            label = "نوع الطلب",
+                            label = stringResource(R.string.orders_screen_5),
                             selectedValue = typeFilter,
                             options = listOf("الكل", "صالة", "سفري", "دليفري"),
                             onOptionSelected = { typeFilter = it },
@@ -433,13 +435,13 @@ fun OrdersScreen(
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            text = "الفواتير: ${filteredOrders.size}",
+                            text = stringResource(R.string.orders_screen_12, filteredOrders.size),
                             fontWeight = FontWeight.Bold,
                             fontSize = 12.sp,
                             color = MaterialTheme.colorScheme.onSurface,
                         )
                         Text(
-                            text = "توصيل: ${Money.format(totalDeliverySum)} ${appSettings.currencySymbol}",
+                            text = stringResource(R.string.orders_screen_16, Money.format(totalDeliverySum), appSettings.currencySymbol),
                             fontSize = 11.sp,
                             color = MaterialTheme.colorScheme.primary,
                         )
@@ -447,7 +449,7 @@ fun OrdersScreen(
 
                     Column(horizontalAlignment = Alignment.End) {
                         Text(
-                            text = "إجمالي المبيعات",
+                            text = stringResource(R.string.orders_screen_1),
                             fontSize = 11.sp,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -472,13 +474,13 @@ fun OrdersScreen(
                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
                         Icon(
                             Icons.Default.Receipt,
-                            contentDescription = "لا توجد نتائج",
+                            contentDescription = stringResource(R.string.orders_screen_4),
                             tint = MaterialTheme.colorScheme.outline,
                             modifier = Modifier.size(64.dp),
                         )
                         Spacer(modifier = Modifier.height(8.dp))
                         Text(
-                            text = "لا توجد فواتير تتطابق مع فلاتر البحث المحددة",
+                            text = stringResource(R.string.orders_screen_19),
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             fontSize = 14.sp,
                         )
@@ -563,7 +565,7 @@ fun OrdersScreen(
             },
             title = {
                 Text(
-                    text = "إلغاء الفاتورة ${invoiceNumberLtr(targetOrder.orderNumber)}",
+                    text = stringResource(R.string.orders_screen_8, invoiceNumberLtr(targetOrder.orderNumber)),
                     fontWeight = FontWeight.Bold,
                     fontSize = 17.sp,
                 )
@@ -571,13 +573,13 @@ fun OrdersScreen(
             text = {
                 Column {
                     Text(
-                        text = "القيمة: ${Money.format(targetOrder.totalAmount)} ${appSettings.currencySymbol}",
+                        text = stringResource(R.string.orders_screen_13, Money.format(targetOrder.totalAmount), appSettings.currencySymbol),
                         fontWeight = FontWeight.Bold,
                         color = PosDanger,
                     )
                     Spacer(modifier = Modifier.height(6.dp))
                     Text(
-                        text = "سيتم إلغاء الفاتورة وإرجاع جميع المواد الخام إلى المخزون وتسوية حركة الصندوق فوراً.",
+                        text = stringResource(R.string.orders_screen_18),
                         fontSize = 12.sp,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -616,7 +618,7 @@ fun OrdersScreen(
             },
             dismissButton = {
                 TextButton(onClick = { orderToCancel = null }) {
-                    Text("تراجع", maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+                    Text(stringResource(R.string.cancel_invoice_dialog_2), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
                 }
             },
         )

@@ -18,6 +18,8 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import com.moamen.pos.R
 import com.moamen.pos.data.model.Customer
 import com.moamen.pos.ui.viewmodel.PartiesViewModel
 import com.moamen.pos.ui.viewmodel.PosViewModel
@@ -37,12 +39,12 @@ fun CustomerProfileAddressDialogs(
         var text by remember(liveCustomer.address) { mutableStateOf(liveCustomer.address) }
         AlertDialog(
             onDismissRequest = { uiState.showEditPrimaryAddressDialog = false },
-            title = { Text("تعديل العنوان الرئيسي") },
+            title = { Text(stringResource(R.string.customers_customer_profile_2)) },
             text = {
                 OutlinedTextField(
                     value = text,
                     onValueChange = { text = it },
-                    label = { Text("العنوان الرئيسي") },
+                    label = { Text(stringResource(R.string.common_23)) },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth(),
                 )
@@ -53,10 +55,10 @@ fun CustomerProfileAddressDialogs(
                         Toast.makeText(context, message, Toast.LENGTH_SHORT).show()
                         if (ok) uiState.showEditPrimaryAddressDialog = false
                     }
-                }) { Text("حفظ") }
+                }) { Text(stringResource(R.string.common_save)) }
             },
             dismissButton = {
-                TextButton(onClick = { uiState.showEditPrimaryAddressDialog = false }) { Text("إلغاء") }
+                TextButton(onClick = { uiState.showEditPrimaryAddressDialog = false }) { Text(stringResource(R.string.common_cancel)) }
             },
         )
     }
@@ -65,12 +67,12 @@ fun CustomerProfileAddressDialogs(
         var text by rememberSaveable { mutableStateOf("") }
         AlertDialog(
             onDismissRequest = { uiState.showAddAddressDialog = false },
-            title = { Text("إضافة عنوان إضافي") },
+            title = { Text(stringResource(R.string.common_18)) },
             text = {
                 OutlinedTextField(
                     value = text,
                     onValueChange = { text = it },
-                    label = { Text("العنوان") },
+                    label = { Text(stringResource(R.string.customers_customer_profile_13)) },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth(),
                 )
@@ -81,10 +83,10 @@ fun CustomerProfileAddressDialogs(
                         partiesViewModel.addExtraAddress(liveCustomer.id, text)
                         uiState.showAddAddressDialog = false
                     }
-                }) { Text("إضافة") }
+                }) { Text(stringResource(R.string.common_add)) }
             },
             dismissButton = {
-                TextButton(onClick = { uiState.showAddAddressDialog = false }) { Text("إلغاء") }
+                TextButton(onClick = { uiState.showAddAddressDialog = false }) { Text(stringResource(R.string.common_cancel)) }
             },
         )
     }
@@ -93,12 +95,12 @@ fun CustomerProfileAddressDialogs(
         var text by remember(addressToEdit) { mutableStateOf(addressToEdit.address) }
         AlertDialog(
             onDismissRequest = { uiState.addressToEdit = null },
-            title = { Text("تعديل العنوان") },
+            title = { Text(stringResource(R.string.customers_customer_profile_16)) },
             text = {
                 OutlinedTextField(
                     value = text,
                     onValueChange = { text = it },
-                    label = { Text("العنوان") },
+                    label = { Text(stringResource(R.string.customers_customer_profile_13)) },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth(),
                 )
@@ -109,10 +111,10 @@ fun CustomerProfileAddressDialogs(
                         partiesViewModel.updateExtraAddress(addressToEdit.id, text)
                         uiState.addressToEdit = null
                     }
-                }) { Text("حفظ") }
+                }) { Text(stringResource(R.string.common_save)) }
             },
             dismissButton = {
-                TextButton(onClick = { uiState.addressToEdit = null }) { Text("إلغاء") }
+                TextButton(onClick = { uiState.addressToEdit = null }) { Text(stringResource(R.string.common_cancel)) }
             },
         )
     }
@@ -120,8 +122,8 @@ fun CustomerProfileAddressDialogs(
     uiState.addressToDelete?.let { a ->
         AlertDialog(
             onDismissRequest = { uiState.addressToDelete = null },
-            title = { Text("تأكيد الحذف") },
-            text = { Text("هل تريد حذف العنوان «${a.address}»؟") },
+            title = { Text(stringResource(R.string.customers_customer_profile_1)) },
+            text = { Text(stringResource(R.string.customers_customer_profile_33, a.address)) },
             confirmButton = {
                 Button(
                     onClick = {
@@ -129,10 +131,10 @@ fun CustomerProfileAddressDialogs(
                         uiState.addressToDelete = null
                     },
                     colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error),
-                ) { Text("حذف") }
+                ) { Text(stringResource(R.string.common_delete)) }
             },
             dismissButton = {
-                TextButton(onClick = { uiState.addressToDelete = null }) { Text("إلغاء") }
+                TextButton(onClick = { uiState.addressToDelete = null }) { Text(stringResource(R.string.common_cancel)) }
             },
         )
     }

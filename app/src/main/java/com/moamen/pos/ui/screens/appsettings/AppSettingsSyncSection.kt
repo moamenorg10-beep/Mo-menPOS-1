@@ -19,10 +19,12 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.moamen.pos.R
 import com.moamen.pos.sync.CycleOutcome
 import com.moamen.pos.sync.SkipReason
 import com.moamen.pos.sync.SyncMode
@@ -51,8 +53,8 @@ fun LazyListScope.AppSettingsSyncSection(
     if (searchQuery.isBlank() || matchesSettingsSearch(searchQuery, AppSettingsKeywords.SYNC)) {
         item {
             CategoryHeader(
-                title = "المزامنة بين الأجهزة",
-                subtitle = "ربط أجهزة المتجر عبر Google Drive وتفعيل المزامنة أو إيقافها مؤقتاً على هذا الجهاز",
+                title = stringResource(R.string.appsettings_app_settings_sync_8),
+                subtitle = stringResource(R.string.appsettings_app_settings_sync_11),
                 icon = Icons.Default.Sync,
                 iconColor = Sky600,
             )
@@ -76,9 +78,9 @@ fun LazyListScope.AppSettingsSyncSection(
                         horizontalArrangement = Arrangement.SpaceBetween,
                     ) {
                         Column(modifier = Modifier.weight(1f)) {
-                            Text("تفعيل المزامنة", fontWeight = FontWeight.Bold, fontSize = 14.sp)
+                            Text(stringResource(R.string.appsettings_app_settings_sync_10), fontWeight = FontWeight.Bold, fontSize = 14.sp)
                             Text(
-                                "الحالة: ${syncModeLabel(state.mode)}",
+                                stringResource(R.string.appsettings_app_settings_sync_7, syncModeLabel(state.mode)),
                                 fontSize = 12.sp,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
@@ -100,22 +102,26 @@ fun LazyListScope.AppSettingsSyncSection(
 
                     if (!canChange) {
                         Text(
-                            "تغيير المزامنة للمدير صاحب صلاحية الإعدادات فقط.",
+                            stringResource(R.string.appsettings_app_settings_sync_9),
                             fontSize = 11.sp,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
                     }
                     if (state.mode != SyncMode.UNLINKED) {
                         Text(
-                            "آخر مزامنة: ${formatSyncTime(state.lastSyncAt)}  •  عمليات لم تُرسل: ${state.unsentOperations}",
+                            stringResource(
+                                R.string.appsettings_app_settings_sync_4,
+                                formatSyncTime(state.lastSyncAt),
+                                state.unsentOperations,
+                            ),
                             fontSize = 12.sp,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
                     }
                     if (state.mode == SyncMode.PAUSED) {
                         Text(
-                            "أثناء الإيقاف لا يخرج أي طلب شبكة، وتبقى كل تغييراتك محفوظة وتُرسل كلها عند التفعيل. " +
-                                "الإيقاف الطويل يجعل هذا الجهاز يتأخر عن بقية المتجر، والمزامنة ليست بديلاً عن النسخ الاحتياطي.",
+                            stringResource(R.string.appsettings_app_settings_sync_5) +
+                                stringResource(R.string.appsettings_app_settings_sync_6),
                             fontSize = 11.sp,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -123,7 +129,7 @@ fun LazyListScope.AppSettingsSyncSection(
 
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         OutlinedButton(onClick = onOpenSyncSettings, modifier = Modifier.testTag("sync_open_settings")) {
-                            Text("إعدادات المزامنة", fontSize = 12.sp)
+                            Text(stringResource(R.string.appsettings_app_settings_sync_1), fontSize = 12.sp)
                         }
                         if (state.mode == SyncMode.ENABLED) {
                             Button(
@@ -149,7 +155,12 @@ fun LazyListScope.AppSettingsSyncSection(
                                         Toast.makeText(context, message, Toast.LENGTH_SHORT).show()
                                     }
                                 },
-                            ) { Text(if (state.running) "جارية..." else "زامن الآن", fontSize = 12.sp) }
+                            ) { Text(
+                                if (state.running) stringResource(
+                                    R.string.appsettings_app_settings_sync_2,
+                                ) else stringResource(R.string.appsettings_app_settings_sync_3),
+                                fontSize = 12.sp,
+                            ) }
                         }
                     }
                 }

@@ -44,11 +44,13 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
+import com.moamen.pos.R
 import com.moamen.pos.ui.icons.AddPhotoAlternate
 import com.moamen.pos.ui.icons.Delete
 import com.moamen.pos.ui.icons.Restaurant
@@ -80,7 +82,7 @@ fun PrinterLogoCard(
             ) {
                 Icon(Icons.Default.Restaurant, contentDescription = null, tint = PosPrimary)
                 Text(
-                    text = "شعار المطعم واسم الفرع",
+                    text = stringResource(R.string.printer_logo_card_7),
                     fontWeight = FontWeight.Bold,
                     fontSize = 14.sp,
                     color = MaterialTheme.colorScheme.onSurface,
@@ -91,8 +93,8 @@ fun PrinterLogoCard(
 
             // المفتاح الخاص بإظهار/إخفاء الشعار
             SettingSwitchRow(
-                title = "إظهار شعار المطعم أعلى الفاتورة",
-                subtitle = "طباعة اللوجو/الشعار في ترويسة الفاتورة الحرارية",
+                title = stringResource(R.string.printer_logo_card_2),
+                subtitle = stringResource(R.string.printer_logo_card_9),
                 checked = showLogo,
                 onCheckedChange = { showLogo = it },
                 modifier = Modifier.testTag("toggle_show_logo_switch"),
@@ -111,8 +113,12 @@ fun PrinterLogoCard(
             OutlinedTextField(
                 value = branchName,
                 onValueChange = { branchName = it },
-                label = { Text("اسم الفرع", maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false) },
-                placeholder = { Text("مثال: الفرع الرئيسي", maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false) },
+                label = {
+                    Text(stringResource(R.string.printer_logo_card_4), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+                },
+                placeholder = {
+                    Text(stringResource(R.string.printer_logo_card_11), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+                },
                 singleLine = true,
                 modifier = Modifier.fillMaxWidth(),
             )
@@ -154,7 +160,7 @@ fun PrinterLogoPickerSection(
                 ) {
                     AsyncImage(
                         model = resolvedInvoiceLogo,
-                        contentDescription = "شعار المطعم",
+                        contentDescription = stringResource(R.string.printer_logo_card_6),
                         modifier = Modifier.fillMaxSize(),
                         contentScale = ContentScale.Crop,
                     )
@@ -174,7 +180,9 @@ fun PrinterLogoPickerSection(
                 Icon(Icons.Default.AddPhotoAlternate, contentDescription = null, modifier = Modifier.size(18.dp))
                 Spacer(modifier = Modifier.width(6.dp))
                 Text(
-                    text = if (logoUri.isBlank()) "اختيار شعار المطعم من المعرض" else "تغيير الشعار المحدد",
+                    text = if (logoUri.isBlank()) stringResource(
+                        R.string.printer_logo_card_3,
+                    ) else stringResource(R.string.printer_logo_card_5),
                     fontSize = 12.sp,
                 )
             }
@@ -186,13 +194,18 @@ fun PrinterLogoPickerSection(
                         Toast.makeText(context, "تم إزالة الشعار الخاص", Toast.LENGTH_SHORT).show()
                     },
                 ) {
-                    Icon(Icons.Default.Delete, contentDescription = "مسح الشعار", tint = PosDanger)
+                    Icon(Icons.Default.Delete, contentDescription = stringResource(R.string.printer_logo_card_12), tint = PosDanger)
                 }
             }
         }
 
         Spacer(modifier = Modifier.height(10.dp))
-        Text("أو اختر أيقونة الشعار المعتمدة للطباعة:", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, fontWeight = FontWeight.Medium)
+        Text(
+            stringResource(R.string.printer_logo_card_1),
+            fontSize = 12.sp,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            fontWeight = FontWeight.Medium,
+        )
         Spacer(modifier = Modifier.height(6.dp))
 
         Row(
@@ -201,10 +214,10 @@ fun PrinterLogoPickerSection(
         ) {
             val presets =
                 listOf(
-                    Triple("RESTAURANT", "مطعم 🍽️", Icons.Default.Restaurant),
-                    Triple("BURGER", "وجبات 🍔", Icons.Default.Restaurant),
-                    Triple("COFFEE", "كافيه ☕", Icons.Default.Storefront),
-                    Triple("CHEF", "شيف 👨‍🍳", Icons.Default.Restaurant),
+                    Triple("RESTAURANT", stringResource(R.string.printer_logo_card_13), Icons.Default.Restaurant),
+                    Triple("BURGER", stringResource(R.string.printer_logo_card_14), Icons.Default.Restaurant),
+                    Triple("COFFEE", stringResource(R.string.printer_logo_card_10), Icons.Default.Storefront),
+                    Triple("CHEF", stringResource(R.string.printer_logo_card_8), Icons.Default.Restaurant),
                 )
 
             presets.forEach { (presetKey, label, _) ->

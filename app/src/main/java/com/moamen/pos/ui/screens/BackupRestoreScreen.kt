@@ -48,12 +48,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.moamen.pos.R
 import com.moamen.pos.ui.components.activitySyncBackupViewModel
 import com.moamen.pos.ui.icons.ArrowBack
 import com.moamen.pos.ui.icons.CloudDownload
@@ -120,9 +122,9 @@ fun BackupRestoreScreen(
             if (uri != null && exportContent != null) {
                 val success = BackupHelper.writeTextToUri(context, uri, exportContent)
                 if (success) {
-                    Toast.makeText(context, "تم حفظ الملف بنجاح على الهاتف / جوجل درايف!", Toast.LENGTH_LONG).show()
+                    Toast.makeText(context, context.getString(R.string.backup_restore_screen_20), Toast.LENGTH_LONG).show()
                 } else {
-                    Toast.makeText(context, "حدث خطأ أثناء كتابة وحفظ الملف", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(context, context.getString(R.string.backup_restore_screen_23), Toast.LENGTH_SHORT).show()
                 }
             }
             pendingExportContent = null
@@ -143,7 +145,7 @@ fun BackupRestoreScreen(
                         showRestoreConfirmDialog = true
                     }
                 } else {
-                    Toast.makeText(context, "الملف المحدد فارغ أو غير صالح", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(context, context.getString(R.string.backup_restore_screen_10), Toast.LENGTH_SHORT).show()
                 }
             }
         }
@@ -153,7 +155,7 @@ fun BackupRestoreScreen(
             TopAppBar(
                 title = {
                     Text(
-                        text = "النسخ الاحتياطي واسترجاع البيانات",
+                        text = stringResource(R.string.backup_restore_screen_13),
                         fontWeight = FontWeight.Bold,
                         color = Color.White,
                         fontSize = 18.sp,
@@ -163,7 +165,7 @@ fun BackupRestoreScreen(
                     IconButton(onClick = onBack, modifier = Modifier.testTag("backup_back_button")) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = "رجوع",
+                            contentDescription = stringResource(R.string.common_back),
                             tint = Color.White,
                         )
                     }
@@ -195,7 +197,7 @@ fun BackupRestoreScreen(
                             horizontalArrangement = Arrangement.SpaceBetween,
                         ) {
                             Text(
-                                text = "حالة قاعدة البيانات الحالية",
+                                text = stringResource(R.string.backup_restore_screen_22),
                                 fontWeight = FontWeight.Bold,
                                 fontSize = 14.sp,
                                 color = MaterialTheme.colorScheme.onSurface,
@@ -205,7 +207,7 @@ fun BackupRestoreScreen(
                                 color = PosSuccess.copy(alpha = 0.12f),
                             ) {
                                 Text(
-                                    text = "محدثة ومحفوظة محلياً",
+                                    text = stringResource(R.string.backup_restore_screen_29),
                                     color = PosSuccess,
                                     fontWeight = FontWeight.Bold,
                                     fontSize = 11.sp,
@@ -222,11 +224,11 @@ fun BackupRestoreScreen(
                             modifier = Modifier.fillMaxWidth(),
                             horizontalArrangement = Arrangement.SpaceBetween,
                         ) {
-                            DataStatItem(title = "المنتجات", count = "${products.size}")
-                            DataStatItem(title = "المخزون", count = "${ingredients.size}")
-                            DataStatItem(title = "العملاء", count = "${customers.size}")
-                            DataStatItem(title = "الموردين", count = "${suppliers.size}")
-                            DataStatItem(title = "الفواتير", count = "$ordersCount")
+                            DataStatItem(title = stringResource(R.string.backup_restore_screen_11), count = "${products.size}")
+                            DataStatItem(title = stringResource(R.string.backup_restore_screen_1), count = "${ingredients.size}")
+                            DataStatItem(title = stringResource(R.string.backup_restore_screen_8), count = "${customers.size}")
+                            DataStatItem(title = stringResource(R.string.backup_restore_screen_12), count = "${suppliers.size}")
+                            DataStatItem(title = stringResource(R.string.backup_restore_screen_9), count = "$ordersCount")
                         }
                     }
                 }
@@ -260,13 +262,13 @@ fun BackupRestoreScreen(
                             Spacer(modifier = Modifier.width(12.dp))
                             Column {
                                 Text(
-                                    text = "حفظ نسخة احتياطية كاملة",
+                                    text = stringResource(R.string.backup_restore_screen_25),
                                     fontWeight = FontWeight.Bold,
                                     fontSize = 16.sp,
                                     color = MaterialTheme.colorScheme.onSurface,
                                 )
                                 Text(
-                                    text = "على ذاكرة الهاتف أو مجلد Google Drive مباشرة",
+                                    text = stringResource(R.string.backup_restore_screen_26),
                                     fontSize = 12.sp,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 )
@@ -276,7 +278,7 @@ fun BackupRestoreScreen(
                         Spacer(modifier = Modifier.height(12.dp))
 
                         Text(
-                            text = "تقوم هذه العملية بإنشاء ملف نسخة احتياطية آمن وشامل يحتوي على كل المنتجات، المكونات، شجرة الوصفات، الفواتير، العملاء، الموردين، والمصروفات. يمكنك حفظه في Google Drive أو الهاتف ومشاركته.",
+                            text = stringResource(R.string.backup_restore_screen_18),
                             fontSize = 12.sp,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             lineHeight = 18.sp,
@@ -374,7 +376,7 @@ fun BackupRestoreScreen(
                             Spacer(modifier = Modifier.width(12.dp))
                             Column {
                                 Text(
-                                    text = "استرجاع نسخة احتياطية",
+                                    text = stringResource(R.string.backup_restore_screen_7),
                                     fontWeight = FontWeight.Bold,
                                     fontSize = 16.sp,
                                     color = MaterialTheme.colorScheme.onSurface,
@@ -382,7 +384,7 @@ fun BackupRestoreScreen(
                                     overflow = TextOverflow.Ellipsis,
                                 )
                                 Text(
-                                    text = "من الهاتف أو Google Drive (ملفات .json)",
+                                    text = stringResource(R.string.backup_restore_screen_30),
                                     fontSize = 12.sp,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                                     maxLines = 1,
@@ -394,7 +396,7 @@ fun BackupRestoreScreen(
                         Spacer(modifier = Modifier.height(12.dp))
 
                         Text(
-                            text = "اختر ملف النسخة الاحتياطية المحفوظ سابقاً لاستعادة جميع بيانات النظام بدقة. سيتم استبدال البيانات الحالية بالبيانات المسترجعة.",
+                            text = stringResource(R.string.backup_restore_screen_4),
                             fontSize = 12.sp,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             lineHeight = 18.sp,
@@ -410,9 +412,9 @@ fun BackupRestoreScreen(
                                 modifier = Modifier.fillMaxWidth().height(48.dp).testTag("restore_backup_button"),
                                 colors = ButtonDefaults.buttonColors(containerColor = Amber600),
                                 shape = RoundedCornerShape(10.dp),
-                            ) { Text("استرجاع نسخة") }
+                            ) { Text(stringResource(R.string.backup_restore_screen_6)) }
                             Text(
-                                text = "يُكتشف تشفير النسخة تلقائيًا ويُطلب رمزها عند الحاجة.",
+                                text = stringResource(R.string.backup_restore_screen_31),
                                 modifier = Modifier.padding(top = 8.dp),
                                 fontSize = 12.sp,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -436,7 +438,7 @@ fun BackupRestoreScreen(
                         Icon(Icons.Default.Info, contentDescription = null, tint = PosPrimary, modifier = Modifier.size(20.dp))
                         Spacer(modifier = Modifier.width(8.dp))
                         Text(
-                            text = "تلميح: عند الضغط على حفظ، يمكنك اختيار مجلد Google Drive من القائمة الجانبية لنافذة حفظ الملفات في أندرويد لحفظها مباشرة في السحابة.",
+                            text = stringResource(R.string.backup_restore_screen_19),
                             fontSize = 11.sp,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             lineHeight = 16.sp,
@@ -453,15 +455,15 @@ fun BackupRestoreScreen(
                 showEncryptPasswordDialog = false
                 passwordInput = ""
             },
-            title = { Text("تشفير النسخة الاحتياطية", fontWeight = FontWeight.Bold) },
+            title = { Text(stringResource(R.string.backup_restore_screen_16), fontWeight = FontWeight.Bold) },
             text = {
                 Column {
-                    Text("أدخل كلمة مرور قوية لتشفير النسخة الاحتياطية. لا يمكن استعادة النسخة بدونها.")
+                    Text(stringResource(R.string.backup_restore_screen_3))
                     Spacer(modifier = Modifier.height(8.dp))
                     OutlinedTextField(
                         value = passwordInput,
                         onValueChange = { passwordInput = it },
-                        label = { Text("كلمة المرور") },
+                        label = { Text(stringResource(R.string.common_14)) },
                         singleLine = true,
                     )
                 }
@@ -479,7 +481,7 @@ fun BackupRestoreScreen(
                     }
                     showEncryptPasswordDialog = false
                     passwordInput = ""
-                }) { Text("تشفير") }
+                }) { Text(stringResource(R.string.backup_restore_screen_15)) }
             },
         )
     }
@@ -491,10 +493,10 @@ fun BackupRestoreScreen(
                 passwordInput = ""
                 pendingEnvelope = null
             },
-            title = { Text("فك تشفير النسخة") },
+            title = { Text(stringResource(R.string.backup_restore_screen_28)) },
             text = {
                 Column {
-                    Text("أدخل كلمة المرور لفك تشفير هذه النسخة.")
+                    Text(stringResource(R.string.backup_restore_screen_2))
                     OutlinedTextField(value = passwordInput, onValueChange = { passwordInput = it })
                 }
             },
@@ -507,7 +509,7 @@ fun BackupRestoreScreen(
                     }
                     showDecryptPasswordDialog = false
                     passwordInput = ""
-                }) { Text("فك التشفير") }
+                }) { Text(stringResource(R.string.backup_restore_screen_27)) }
             },
         )
     }
@@ -523,7 +525,7 @@ fun BackupRestoreScreen(
             },
             title = {
                 Text(
-                    text = "تأكيد استرجاع النسخة الاحتياطية",
+                    text = stringResource(R.string.backup_restore_screen_14),
                     fontWeight = FontWeight.Bold,
                     fontSize = 17.sp,
                     textAlign = TextAlign.Center,
@@ -533,7 +535,7 @@ fun BackupRestoreScreen(
             },
             text = {
                 Text(
-                    text = "تنبيه: سيتم استبدال كافة البيانات المسجلة حالياً بالبيانات الموجودة في ملف النسخة الاحتياطية المسترجعة.\n\nهل أنت متأكد من رغبتك في المتابعة؟",
+                    text = stringResource(R.string.backup_restore_screen_21),
                     fontSize = 13.sp,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     lineHeight = 20.sp,
@@ -566,7 +568,7 @@ fun BackupRestoreScreen(
                     },
                     modifier = Modifier.height(44.dp),
                 ) {
-                    Text("إلغاء", maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(stringResource(R.string.common_cancel), maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
             },
         )

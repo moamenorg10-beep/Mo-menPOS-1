@@ -79,6 +79,7 @@ object SyncPolicy {
             // محلية بقرار
             "held_invoices" to TablePolicy(Scope.LOCAL_ONLY, Conflict.NONE),
             "held_invoice_items" to TablePolicy(Scope.LOCAL_ONLY, Conflict.NONE),
+            "cart_drafts" to TablePolicy(Scope.LOCAL_ONLY, Conflict.NONE),
             "device_info" to TablePolicy(Scope.LOCAL_ONLY, Conflict.NONE),
             "number_sequences" to TablePolicy(Scope.LOCAL_ONLY, Conflict.NONE),
             "sync_state" to TablePolicy(Scope.LOCAL_ONLY, Conflict.NONE),

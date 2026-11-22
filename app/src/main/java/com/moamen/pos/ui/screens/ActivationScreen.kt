@@ -55,11 +55,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.moamen.pos.R
 import com.moamen.pos.ui.icons.CheckCircle
 import com.moamen.pos.ui.icons.Clear
 import com.moamen.pos.ui.icons.ContentCopy
@@ -106,15 +108,15 @@ fun ActivationScreen(onActivated: () -> Unit) {
     val notice =
         when (state.result) {
             LicenseManager.Result.TRIAL_EXPIRED -> {
-                "انتهت الفترة التجريبية للنظام. للحصول على تفعيل دائم يرجى التواصل معنا وتزويدنا بكود الجهاز."
+                stringResource(R.string.activation_screen_6)
             }
 
             LicenseManager.Result.NEEDS_INTERNET -> {
-                "يلزم اتصال بالإنترنت لبدء الفترة التجريبية التلقائية. اتصل بالإنترنت ثم اضغط زر إعادة المحاولة."
+                stringResource(R.string.activation_screen_15)
             }
 
             LicenseManager.Result.CLOCK_TAMPERED -> {
-                "تم رصد اختلاف في ساعة أو تاريخ الجهاز. اضبط وقت الجهاز تلقائياً ثم اضغط إعادة المحاولة."
+                stringResource(R.string.activation_screen_9)
             }
 
             else -> {
@@ -188,14 +190,14 @@ fun ActivationScreen(onActivated: () -> Unit) {
                     Spacer(Modifier.height(16.dp))
 
                     Text(
-                        text = "تفعيل برنامج Mo'menPOS",
+                        text = stringResource(R.string.activation_screen_8),
                         style = MaterialTheme.typography.headlineSmall,
                         fontWeight = FontWeight.Bold,
                         color = Color.White,
                     )
 
                     Text(
-                        text = "نظام إدارة نقاط البيع والمطاعم والكافيهات",
+                        text = stringResource(R.string.activation_screen_14),
                         fontSize = 12.sp,
                         color = Slate400,
                         modifier = Modifier.padding(top = 4.dp),
@@ -278,11 +280,11 @@ fun ActivationScreen(onActivated: () -> Unit) {
                                     color = Sky400,
                                 )
                                 Spacer(Modifier.width(8.dp))
-                                Text("جارٍ التحقق من الخادم السحابي...", fontSize = 13.sp)
+                                Text(stringResource(R.string.activation_screen_10), fontSize = 13.sp)
                             } else {
                                 Icon(Icons.Default.Refresh, contentDescription = null, modifier = Modifier.size(18.dp))
                                 Spacer(Modifier.width(8.dp))
-                                Text("إعادة المحاولة والمزامنة", fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+                                Text(stringResource(R.string.activation_screen_4), fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
                             }
                         }
                     }
@@ -314,7 +316,7 @@ fun ActivationScreen(onActivated: () -> Unit) {
                                     )
                                     Spacer(Modifier.width(6.dp))
                                     Text(
-                                        text = "كود الجهاز التعريفي:",
+                                        text = stringResource(R.string.activation_screen_11),
                                         fontSize = 12.sp,
                                         fontWeight = FontWeight.Medium,
                                         color = Slate400,
@@ -331,7 +333,7 @@ fun ActivationScreen(onActivated: () -> Unit) {
                                 ) {
                                     Icon(
                                         Icons.Default.ContentCopy,
-                                        contentDescription = "نسخ الكود",
+                                        contentDescription = stringResource(R.string.activation_screen_13),
                                         tint = Slate400,
                                         modifier = Modifier.size(16.dp),
                                     )
@@ -353,7 +355,7 @@ fun ActivationScreen(onActivated: () -> Unit) {
 
                             Spacer(Modifier.height(6.dp))
                             Text(
-                                text = "بصمة الترخيص: " + LicenseManager.keyFingerprint(),
+                                text = stringResource(R.string.activation_screen_2) + LicenseManager.keyFingerprint(),
                                 style = MaterialTheme.typography.labelSmall,
                                 fontFamily = FontFamily.Monospace,
                                 color = Slate400,
@@ -384,7 +386,7 @@ fun ActivationScreen(onActivated: () -> Unit) {
                         )
                         Spacer(Modifier.width(8.dp))
                         Text(
-                            text = "مشاركة وإرسال الكود عبر واتساب",
+                            text = stringResource(R.string.activation_screen_12),
                             color = Color.White,
                             fontWeight = FontWeight.Bold,
                             fontSize = 14.sp,
@@ -406,7 +408,7 @@ fun ActivationScreen(onActivated: () -> Unit) {
                                     .background(Slate700),
                         )
                         Text(
-                            text = "إدخال ترخيص التفعيل",
+                            text = stringResource(R.string.activation_screen_3),
                             fontSize = 11.sp,
                             color = Slate500,
                             modifier = Modifier.padding(horizontal = 12.dp),
@@ -429,7 +431,7 @@ fun ActivationScreen(onActivated: () -> Unit) {
                             key = it
                             error = null
                         },
-                        label = { Text("الصق مفتاح التفعيل هنا") },
+                        label = { Text(stringResource(R.string.activation_screen_1)) },
                         placeholder = { Text("XXXX.XXXX...", color = Slate600) },
                         leadingIcon = {
                             Icon(
@@ -446,7 +448,7 @@ fun ActivationScreen(onActivated: () -> Unit) {
                                 }) {
                                     Icon(
                                         Icons.Default.Clear,
-                                        contentDescription = "مسح",
+                                        contentDescription = stringResource(R.string.common_clear),
                                         tint = Slate500,
                                     )
                                 }
@@ -515,7 +517,7 @@ fun ActivationScreen(onActivated: () -> Unit) {
                         )
                         Spacer(Modifier.width(8.dp))
                         Text(
-                            text = "تأكيد وتفعيل البرنامج",
+                            text = stringResource(R.string.activation_screen_7),
                             fontSize = 15.sp,
                             fontWeight = FontWeight.Bold,
                         )
@@ -524,7 +526,7 @@ fun ActivationScreen(onActivated: () -> Unit) {
                     Spacer(Modifier.height(12.dp))
 
                     Text(
-                        text = "الترخيص يتم إصداره بتشفير رقمي متوافق مع نظام أندرويد",
+                        text = stringResource(R.string.activation_screen_5),
                         fontSize = 10.sp,
                         color = Slate500,
                         textAlign = TextAlign.Center,

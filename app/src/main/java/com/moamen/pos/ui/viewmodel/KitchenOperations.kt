@@ -66,6 +66,8 @@ internal class KitchenOperations(
         val snapshot = KitchenBatches.pending(cart)
         if (snapshot.isEmpty()) return false to context.getString(R.string.kitchen_error_nothing)
 
+        // المسودة على القرص قبل الطباعة: لو التطبيق اتقفل أثناءها الأصناف ما تضيعش
+        state.draftFlush()
         val batch = KitchenBatches.nextBatch(cart)
         val now = System.currentTimeMillis()
         val toPrint = KitchenBatches.stampPending(cart, batch, now).filter { it.kitchenBatch == batch && !it.isCancelled }
@@ -78,6 +80,7 @@ internal class KitchenOperations(
         }
         // السلة ممكن اتغيّرت وقت الطباعة: بنختم بس الأسطر اللي اتطبعت بنفس الكمية
         state.cart.value = KitchenBatches.stampPending(state.cart.value, batch, now, only = snapshot)
+        state.draftFlush()
         return true to context.getString(R.string.kitchen_msg_sent, batch) + noticeSuffix(outcome)
     }
 
@@ -122,6 +125,7 @@ internal class KitchenOperations(
                 return@launch
             }
             state.cart.value = updated
+            state.draftFlush()
             val outcome = printTicket(listOf(line.copy(kitchenCancelledAt = System.currentTimeMillis()).toOrderItem(0L)))
             val printError = outcome.result.exceptionOrNull()
             if (printError != null && outcome.queuedStations.isEmpty()) {

@@ -13,8 +13,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
+import com.moamen.pos.R
 import com.moamen.pos.ui.icons.ArrowBack
 import com.moamen.pos.ui.icons.CheckCircle
 import com.moamen.pos.ui.icons.FileDownload
@@ -25,6 +27,7 @@ import com.moamen.pos.ui.viewmodel.DataTransferViewModel
 import com.moamen.pos.ui.viewmodel.InventoryViewModel
 import com.moamen.pos.ui.viewmodel.PosViewModel
 import com.moamen.pos.util.AppDateFormatter
+import com.moamen.pos.util.AppSettings
 import org.koin.androidx.compose.koinViewModel
 import java.util.Date
 import java.util.Locale
@@ -35,6 +38,7 @@ fun InventoryTopBar(
     viewModel: PosViewModel,
     inventoryViewModel: InventoryViewModel,
     uiState: InventoryScreenState,
+    appSettings: AppSettings,
     onBack: () -> Unit,
     createCsvLauncher: ManagedActivityResultLauncher<String, Uri?>,
     importCsvLauncher: ManagedActivityResultLauncher<Array<String>, Uri?>,
@@ -43,7 +47,7 @@ fun InventoryTopBar(
     TopAppBar(
         title = {
             Text(
-                text = "إدارة وتنبيهات المخزون الآلية",
+                text = stringResource(R.string.inventory_top_bar_1),
                 fontWeight = FontWeight.Bold,
                 color = Color.White,
                 fontSize = 18.sp,
@@ -51,7 +55,7 @@ fun InventoryTopBar(
         },
         navigationIcon = {
             IconButton(onClick = onBack, modifier = Modifier.testTag("inventory_back_button")) {
-                Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "رجوع", tint = Color.White)
+                Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.common_back), tint = Color.White)
             }
         },
         actions = {
@@ -65,7 +69,11 @@ fun InventoryTopBar(
                     }
                 },
             ) {
-                Icon(Icons.Default.History, contentDescription = "سجل الهالك", tint = Color.White)
+                Icon(Icons.Default.History, contentDescription = stringResource(R.string.inventory_top_bar_2), tint = Color.White)
+            }
+            // كشف الأرصدة والنواقص (المرحلة 8): بيظهر لما زر «طباعة مستندات المخزن» مفعّل
+            if (appSettings.enableWarehousePrinting) {
+                InventoryPrintMenu(inventoryViewModel = inventoryViewModel, currencySymbol = appSettings.currencySymbol)
             }
             IconButton(
                 onClick = {
@@ -76,14 +84,14 @@ fun InventoryTopBar(
                     }
                 },
             ) {
-                Icon(Icons.Default.FileUpload, contentDescription = "تصدير إكسيل", tint = Color.White)
+                Icon(Icons.Default.FileUpload, contentDescription = stringResource(R.string.common_26), tint = Color.White)
             }
             IconButton(
                 onClick = {
                     importCsvLauncher.launch(arrayOf("text/csv", "text/comma-separated-values", "text/plain", "*/*"))
                 },
             ) {
-                Icon(Icons.Default.FileDownload, contentDescription = "استيراد إكسيل", tint = Color.White)
+                Icon(Icons.Default.FileDownload, contentDescription = stringResource(R.string.common_19), tint = Color.White)
             }
             IconButton(
                 onClick = {
@@ -94,7 +102,7 @@ fun InventoryTopBar(
                 },
                 modifier = Modifier.testTag("inventory_audit_button"),
             ) {
-                Icon(Icons.Default.CheckCircle, contentDescription = "فحص سلامة المخزون", tint = Color.White)
+                Icon(Icons.Default.CheckCircle, contentDescription = stringResource(R.string.inventory_top_bar_3), tint = Color.White)
             }
         },
         colors = TopAppBarDefaults.topAppBarColors(containerColor = PosPrimary),

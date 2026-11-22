@@ -20,11 +20,13 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.moamen.pos.R
 import com.moamen.pos.ui.icons.Add
 import com.moamen.pos.ui.icons.Delete
 import com.moamen.pos.ui.theme.PosPrimary
@@ -69,7 +71,14 @@ fun MultiValueField(
                     onValueChange = { new ->
                         onExtrasChange(extras.toMutableList().also { it[index] = new })
                     },
-                    label = { Text("$label إضافي ${index + 1}", maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false) },
+                    label = {
+                        Text(
+                            stringResource(R.string.customers_multi_value_field_1, label, index + 1),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                            softWrap = false,
+                        )
+                    },
                     singleLine = true,
                     maxLines = 1,
                     keyboardOptions = KeyboardOptions(keyboardType = keyboardType),
@@ -89,7 +98,7 @@ fun MultiValueField(
                 }) {
                     Icon(
                         imageVector = Icons.Default.Delete,
-                        contentDescription = "حذف الحقل",
+                        contentDescription = stringResource(R.string.customers_multi_value_field_2),
                         tint = MaterialTheme.colorScheme.error.copy(alpha = 0.8f),
                     )
                 }

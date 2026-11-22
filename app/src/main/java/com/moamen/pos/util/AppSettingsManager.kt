@@ -68,16 +68,26 @@ data class AppSettings(
     val enableTakeawayOrder: Boolean = true,
     // --- 4.3 رقم الطاولة على الطلب المفتوح: افتراضيها false فيبقى السلوك الحالي كما هو ---
     val enableTableNumbers: Boolean = false,
+    // --- 4.3.1 خريطة الطاولات (مرحلة 11): افتراضيها false، وبتشتغل بس لو رقم الطاولة مفعّل كمان ---
+    val enableTableMap: Boolean = false,
     // --- 4.4 الإرسال للمطبخ بدفعات (خطة الطاولات، المرحلة 5): افتراضيها false فيبقى السلوك الحالي كما هو ---
     val enableKitchenBatches: Boolean = false,
     // --- 4.5 شاشة التحضير (خطة الطاولات، المرحلة 6): افتراضيها false فيبقى السلوك الحالي كما هو ---
     val enableKitchenDisplay: Boolean = false,
+    // --- 4.6 حفظ السلة تلقائياً على الجهاز (مسودة) واسترجاعها بعد قفل التطبيق: افتراضيها false فيبقى السلوك الحالي كما هو ---
+    val enableCartDraft: Boolean = false,
     // --- 5. Cash Safe & Accounting ---
     val requireExpenseNotes: Boolean = false,
     // --- 6. Printing & Receipts ---
     val autoShowReceiptDialog: Boolean = true,
     // --- 6.1 محطات الطباعة المتعددة: افتراضيها false فيبقى سلوك الطباعة الحالي (طابعة واحدة) كما هو ---
     val enableMultiPrintStations: Boolean = false,
+    // --- 6.2 الطباعة على A4 (خطة الطاولات، المرحلة 7): افتراضيها false فيبقى السلوك الحالي كما هو. بتحتاج محطات الطباعة المتعددة كمان ---
+    val enableA4Printing: Boolean = false,
+    // --- 6.3 طباعة مستندات المخزن (خطة الطاولات، المرحلة 8): افتراضيها false فيبقى السلوك الحالي كما هو ---
+    val enableWarehousePrinting: Boolean = false,
+    // --- 6.4 اكتشاف الطابعات تلقائياً (خطة الطاولات، المرحلة 9): افتراضيها false فيبقى السلوك الحالي كما هو. بتحتاج محطات الطباعة المتعددة كمان ---
+    val enableAutoDiscovery: Boolean = false,
     // --- 7. Automatic Backup ---
     val autoBackupEnabled: Boolean = false,
     val autoBackupOnLaunch: Boolean = true,
@@ -126,6 +136,12 @@ object AppSettingsManager {
 
     /** هل محطات الطباعة المتعددة مفعّلة؟ قراءة خفيفة لمسار الطباعة (بدون تحميل كل الإعدادات). */
     fun isMultiPrintStationsEnabled(context: Context): Boolean = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE).getBoolean("enableMultiPrintStations", false)
+
+    /** هل الطباعة على A4 مفعّلة؟ قراءة خفيفة لمسار الطباعة (بدون تحميل كل الإعدادات). */
+    fun isA4PrintingEnabled(context: Context): Boolean = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE).getBoolean("enableA4Printing", false)
+
+    /** هل طباعة مستندات المخزن مفعّلة؟ قراءة خفيفة لمسار الطباعة (بدون تحميل كل الإعدادات). */
+    fun isWarehousePrintingEnabled(context: Context): Boolean = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE).getBoolean("enableWarehousePrinting", false)
 
     /** هل رقم الطاولة مفعّل؟ قراءة خفيفة لمسار الطباعة (بدون تحميل كل الإعدادات). */
     fun isTableNumbersEnabled(context: Context): Boolean = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE).getBoolean("enableTableNumbers", false)
@@ -179,11 +195,16 @@ object AppSettingsManager {
             enableDeliveryOrder = prefs.getBoolean("enableDeliveryOrder", true),
             enableTakeawayOrder = prefs.getBoolean("enableTakeawayOrder", true),
             enableTableNumbers = prefs.getBoolean("enableTableNumbers", false),
+            enableTableMap = prefs.getBoolean("enableTableMap", false),
             enableKitchenBatches = prefs.getBoolean("enableKitchenBatches", false),
             enableKitchenDisplay = prefs.getBoolean("enableKitchenDisplay", false),
+            enableCartDraft = prefs.getBoolean("enableCartDraft", false),
             requireExpenseNotes = prefs.getBoolean("requireExpenseNotes", false),
             autoShowReceiptDialog = prefs.getBoolean("autoShowReceiptDialog", true),
             enableMultiPrintStations = prefs.getBoolean("enableMultiPrintStations", false),
+            enableA4Printing = prefs.getBoolean("enableA4Printing", false),
+            enableWarehousePrinting = prefs.getBoolean("enableWarehousePrinting", false),
+            enableAutoDiscovery = prefs.getBoolean("enableAutoDiscovery", false),
             autoBackupEnabled = prefs.getBoolean("autoBackupEnabled", false),
             autoBackupOnLaunch = prefs.getBoolean("autoBackupOnLaunch", true),
             autoBackupOnExit = prefs.getBoolean("autoBackupOnExit", false),
@@ -263,13 +284,18 @@ object AppSettingsManager {
             putBoolean("enableDeliveryOrder", settings.enableDeliveryOrder)
             putBoolean("enableTakeawayOrder", settings.enableTakeawayOrder)
             putBoolean("enableTableNumbers", settings.enableTableNumbers)
+            putBoolean("enableTableMap", settings.enableTableMap)
             putBoolean("enableKitchenBatches", settings.enableKitchenBatches)
             putBoolean("enableKitchenDisplay", settings.enableKitchenDisplay)
+            putBoolean("enableCartDraft", settings.enableCartDraft)
 
             putBoolean("requireExpenseNotes", settings.requireExpenseNotes)
 
             putBoolean("autoShowReceiptDialog", settings.autoShowReceiptDialog)
             putBoolean("enableMultiPrintStations", settings.enableMultiPrintStations)
+            putBoolean("enableA4Printing", settings.enableA4Printing)
+            putBoolean("enableWarehousePrinting", settings.enableWarehousePrinting)
+            putBoolean("enableAutoDiscovery", settings.enableAutoDiscovery)
 
             putBoolean("autoBackupEnabled", settings.autoBackupEnabled)
             putBoolean("autoBackupOnLaunch", settings.autoBackupOnLaunch)

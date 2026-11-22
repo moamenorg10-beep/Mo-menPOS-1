@@ -26,10 +26,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.moamen.pos.R
 import com.moamen.pos.data.model.ReturnTransaction
 import com.moamen.pos.ui.icons.AssignmentReturn
 import com.moamen.pos.ui.icons.CheckCircle
@@ -88,7 +90,7 @@ fun ReturnVoucherCard(
                     Spacer(modifier = Modifier.width(10.dp))
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            text = "إشعار مرتجع ${invoiceNumberLtr(returnTx.returnNumber)}",
+                            text = stringResource(R.string.returns_return_voucher_card_1, invoiceNumberLtr(returnTx.returnNumber)),
                             fontWeight = FontWeight.Bold,
                             fontSize = 14.sp,
                             color = MaterialTheme.colorScheme.onSurface,
@@ -97,7 +99,11 @@ fun ReturnVoucherCard(
                         )
                         Spacer(modifier = Modifier.height(2.dp))
                         Text(
-                            text = "فاتورة أصلية: ${invoiceNumberLtr(returnTx.orderNumber)} • ${formattedDate.asLtr()}",
+                            text = stringResource(
+                                R.string.returns_return_voucher_card_4,
+                                invoiceNumberLtr(returnTx.orderNumber),
+                                formattedDate.asLtr(),
+                            ),
                             fontSize = 11.sp,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             maxLines = 1,
@@ -146,13 +152,13 @@ fun ReturnVoucherCard(
             ) {
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        text = "العميل: ${returnTx.customerName}",
+                        text = stringResource(R.string.common_22, returnTx.customerName),
                         fontSize = 12.sp,
                         color = MaterialTheme.colorScheme.onSurface,
                         fontWeight = FontWeight.Medium,
                     )
                     Text(
-                        text = "السبب: ${returnTx.reason}",
+                        text = stringResource(R.string.reports_returns_customers_tab_1, returnTx.reason),
                         fontSize = 11.sp,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -176,7 +182,7 @@ fun ReturnVoucherCard(
                                 )
                                 Spacer(modifier = Modifier.width(4.dp))
                                 Text(
-                                    text = "تمت إعادة المكونات للمخزون",
+                                    text = stringResource(R.string.returns_return_voucher_card_2),
                                     fontSize = 10.sp,
                                     color = PosSuccess,
                                     fontWeight = FontWeight.Bold,
@@ -195,7 +201,7 @@ fun ReturnVoucherCard(
                     ) {
                         Icon(
                             Icons.Default.Print,
-                            contentDescription = "طباعة إشعار المرتجع",
+                            contentDescription = stringResource(R.string.returns_return_voucher_card_3),
                             tint = PosPrimary,
                             modifier = Modifier.size(20.dp),
                         )

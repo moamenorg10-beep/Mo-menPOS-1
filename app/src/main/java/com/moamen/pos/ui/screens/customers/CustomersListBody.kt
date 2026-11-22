@@ -30,10 +30,12 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.moamen.pos.R
 import com.moamen.pos.data.model.Customer
 import com.moamen.pos.ui.components.LazyKeys
 import com.moamen.pos.ui.icons.Close
@@ -72,9 +74,13 @@ fun CustomersListBody(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
-                        Text("إجمالي العملاء المسجلين", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         Text(
-                            "${customers.size} عميل",
+                            stringResource(R.string.customers_list_body_2),
+                            fontSize = 12.sp,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                        Text(
+                            stringResource(R.string.customers_list_body_1, customers.size),
                             fontWeight = FontWeight.Bold,
                             fontSize = 20.sp,
                             color = PosPrimary,
@@ -85,7 +91,7 @@ fun CustomersListBody(
                         color = PosSuccess.copy(alpha = 0.12f),
                     ) {
                         Text(
-                            text = "نقاط ولاء ومبيعات مرتبطة",
+                            text = stringResource(R.string.customers_list_body_6),
                             color = PosSuccess,
                             fontWeight = FontWeight.Bold,
                             fontSize = 12.sp,
@@ -104,12 +110,12 @@ fun CustomersListBody(
         OutlinedTextField(
             value = uiState.searchQuery,
             onValueChange = { uiState.searchQuery = it },
-            placeholder = { Text("بحث عن عميل بالاسم أو الهاتف...", maxLines = 1, overflow = TextOverflow.Ellipsis) },
-            leadingIcon = { Icon(Icons.Default.Search, contentDescription = "بحث", tint = PosPrimary) },
+            placeholder = { Text(stringResource(R.string.customers_list_body_3), maxLines = 1, overflow = TextOverflow.Ellipsis) },
+            leadingIcon = { Icon(Icons.Default.Search, contentDescription = stringResource(R.string.common_search), tint = PosPrimary) },
             trailingIcon = {
                 if (uiState.searchQuery.isNotEmpty()) {
                     IconButton(onClick = { uiState.searchQuery = "" }) {
-                        Icon(Icons.Default.Close, contentDescription = "مسح")
+                        Icon(Icons.Default.Close, contentDescription = stringResource(R.string.common_clear))
                     }
                 }
             },
@@ -129,7 +135,7 @@ fun CustomersListBody(
         Spacer(modifier = Modifier.height(12.dp))
 
         Text(
-            "قائمة العملاء:",
+            stringResource(R.string.customers_list_body_4),
             fontWeight = FontWeight.Bold,
             fontSize = 14.sp,
             color = MaterialTheme.colorScheme.onBackground,
@@ -145,7 +151,7 @@ fun CustomersListBody(
                         .weight(1f),
                 contentAlignment = Alignment.Center,
             ) {
-                Text("لا يوجد عملاء مطابقين للبحث", color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 13.sp)
+                Text(stringResource(R.string.customers_list_body_5), color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 13.sp)
             }
         } else {
             LazyColumn(

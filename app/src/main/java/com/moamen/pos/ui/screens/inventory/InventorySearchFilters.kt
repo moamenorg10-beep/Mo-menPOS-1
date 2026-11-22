@@ -22,8 +22,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.moamen.pos.R
 import com.moamen.pos.data.StockCategories
 import com.moamen.pos.data.model.Ingredient
 import com.moamen.pos.ui.icons.Search
@@ -49,7 +51,7 @@ fun InventorySearchFilters(
         OutlinedTextField(
             value = uiState.searchQuery,
             onValueChange = { uiState.searchQuery = it },
-            placeholder = { Text("بحث باسم المادة الخام...") },
+            placeholder = { Text(stringResource(R.string.inventory_search_filters_1)) },
             leadingIcon = { Icon(Icons.Default.Search, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant) },
             singleLine = true,
             shape = RoundedCornerShape(10.dp),
@@ -76,7 +78,7 @@ fun InventorySearchFilters(
                 FilterChip(
                     selected = uiState.selectedFilter == "ALL",
                     onClick = { uiState.selectedFilter = "ALL" },
-                    label = { Text("كافة المواد (${ingredients.size})") },
+                    label = { Text(stringResource(R.string.inventory_search_filters_2, ingredients.size)) },
                     colors =
                         FilterChipDefaults.filterChipColors(
                             selectedContainerColor = PosPrimary,
@@ -90,7 +92,7 @@ fun InventorySearchFilters(
                 FilterChip(
                     selected = uiState.selectedFilter == "LOW_STOCK",
                     onClick = { uiState.selectedFilter = "LOW_STOCK" },
-                    label = { Text("⚠️ المنخفضة (${lowStockItems.size})", fontWeight = FontWeight.Bold) },
+                    label = { Text(stringResource(R.string.inventory_search_filters_4, lowStockItems.size), fontWeight = FontWeight.Bold) },
                     colors =
                         FilterChipDefaults.filterChipColors(
                             selectedContainerColor = PosDanger,
@@ -104,7 +106,7 @@ fun InventorySearchFilters(
                 FilterChip(
                     selected = uiState.selectedFilter == "IN_STOCK",
                     onClick = { uiState.selectedFilter = "IN_STOCK" },
-                    label = { Text("✅ متوفرة بكثرة (${ingredients.size - lowStockItems.size})") },
+                    label = { Text(stringResource(R.string.inventory_search_filters_5, ingredients.size - lowStockItems.size)) },
                     colors =
                         FilterChipDefaults.filterChipColors(
                             selectedContainerColor = PosSuccess,
@@ -129,7 +131,7 @@ fun InventorySearchFilters(
                     FilterChip(
                         selected = uiState.selectedCategory == null,
                         onClick = { uiState.selectedCategory = null },
-                        label = { Text("كل التصنيفات") },
+                        label = { Text(stringResource(R.string.inventory_search_filters_3)) },
                         colors =
                             FilterChipDefaults.filterChipColors(
                                 selectedContainerColor = PosPrimary,

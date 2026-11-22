@@ -28,10 +28,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.moamen.pos.R
 import com.moamen.pos.ui.icons.Keyboard
 import com.moamen.pos.ui.icons.Sync
 import com.moamen.pos.ui.theme.PosPrimary
@@ -91,7 +93,7 @@ fun BoxScope.ScannerBottomBar(
                     )
                     Spacer(modifier = Modifier.width(6.dp))
                     Text(
-                        text = "مسح متتالي",
+                        text = stringResource(R.string.barcode_continuous_scan),
                         color = if (uiState.isContinuousMode) Color.White else Slate400,
                         fontSize = 12.sp,
                         fontWeight = FontWeight.Bold,
@@ -131,7 +133,7 @@ fun BoxScope.ScannerBottomBar(
                     )
                     Spacer(modifier = Modifier.width(6.dp))
                     Text(
-                        text = "إدخال يدوي",
+                        text = stringResource(R.string.barcode_manual_entry),
                         fontSize = 12.sp,
                         fontWeight = FontWeight.Bold,
                     )

@@ -9,6 +9,8 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import com.moamen.pos.R
 import com.moamen.pos.ui.viewmodel.PartiesViewModel
 import com.moamen.pos.ui.viewmodel.PosViewModel
 import com.moamen.pos.ui.viewmodel.SuppliersViewModel
@@ -29,9 +31,9 @@ fun SuppliersDialogsHost(
     uiState.supplierToDelete?.let { supplier ->
         AlertDialog(
             onDismissRequest = { uiState.supplierToDelete = null },
-            title = { Text("تأكيد حذف المورد") },
+            title = { Text(stringResource(R.string.suppliers_dialogs_host_1)) },
             text = {
-                Text("هل تريد حذف المورد «${supplier.name}»؟ لا يمكن حذف مورد لديه فواتير توريد أو رصيد مستحق.")
+                Text(stringResource(R.string.suppliers_dialogs_host_3, supplier.name))
             },
             confirmButton = {
                 Button(
@@ -42,10 +44,10 @@ fun SuppliersDialogsHost(
                         }
                     },
                     colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error),
-                ) { Text("حذف المورد") }
+                ) { Text(stringResource(R.string.suppliers_dialogs_host_2)) }
             },
             dismissButton = {
-                TextButton(onClick = { uiState.supplierToDelete = null }) { Text("إلغاء") }
+                TextButton(onClick = { uiState.supplierToDelete = null }) { Text(stringResource(R.string.common_cancel)) }
             },
         )
     }

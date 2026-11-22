@@ -32,12 +32,14 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
+import com.moamen.pos.R
 import com.moamen.pos.ui.components.StockCategoryField
 import com.moamen.pos.ui.theme.PosPrimary
 import com.moamen.pos.ui.viewmodel.InventoryViewModel
@@ -76,7 +78,7 @@ fun InventoryAddDialog(
                             .verticalScroll(rememberScrollState()),
                 ) {
                     Text(
-                        text = "إضافة مادة خام جديدة",
+                        text = stringResource(R.string.inventory_add_dialog_1),
                         fontWeight = FontWeight.Bold,
                         fontSize = 17.sp,
                         color = PosPrimary,
@@ -86,7 +88,7 @@ fun InventoryAddDialog(
                     OutlinedTextField(
                         value = uiState.nameInput,
                         onValueChange = { uiState.nameInput = it },
-                        label = { Text("اسم المادة الخام (مثال: بن أرابيكا)") },
+                        label = { Text(stringResource(R.string.inventory_add_dialog_2)) },
                         singleLine = true,
                         shape = RoundedCornerShape(10.dp),
                         modifier =
@@ -108,7 +110,7 @@ fun InventoryAddDialog(
                         OutlinedTextField(
                             value = uiState.unitInput,
                             onValueChange = { uiState.unitInput = it },
-                            label = { Text("الوحدة (جرام/مل/قطعة)") },
+                            label = { Text(stringResource(R.string.inventory_add_dialog_4)) },
                             singleLine = true,
                             shape = RoundedCornerShape(10.dp),
                             modifier = Modifier.weight(1f),
@@ -124,7 +126,7 @@ fun InventoryAddDialog(
                         OutlinedTextField(
                             value = uiState.costInput,
                             onValueChange = { uiState.costInput = it },
-                            label = { Text("سعر الوحدة (${appSettings.currencySymbol})") },
+                            label = { Text(stringResource(R.string.inventory_add_dialog_7, appSettings.currencySymbol)) },
                             singleLine = true,
                             shape = RoundedCornerShape(10.dp),
                             modifier = Modifier.weight(1f),
@@ -144,7 +146,7 @@ fun InventoryAddDialog(
                         OutlinedTextField(
                             value = uiState.stockInput,
                             onValueChange = { uiState.stockInput = it },
-                            label = { Text("الكمية المبدئية") },
+                            label = { Text(stringResource(R.string.inventory_add_dialog_3)) },
                             singleLine = true,
                             shape = RoundedCornerShape(10.dp),
                             modifier = Modifier.weight(1f),
@@ -160,7 +162,7 @@ fun InventoryAddDialog(
                         OutlinedTextField(
                             value = uiState.alertInput,
                             onValueChange = { uiState.alertInput = it },
-                            label = { Text("حد التنبيه الأدنى") },
+                            label = { Text(stringResource(R.string.inventory_add_dialog_5)) },
                             singleLine = true,
                             shape = RoundedCornerShape(10.dp),
                             modifier = Modifier.weight(1f),
@@ -189,7 +191,7 @@ fun InventoryAddDialog(
                         horizontalArrangement = Arrangement.End,
                     ) {
                         TextButton(onClick = { uiState.showAddDialog = false }) {
-                            Text("إلغاء", color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Text(stringResource(R.string.common_cancel), color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                         Spacer(modifier = Modifier.width(8.dp))
                         Button(
@@ -216,7 +218,7 @@ fun InventoryAddDialog(
                             colors = ButtonDefaults.buttonColors(containerColor = PosPrimary),
                             modifier = Modifier.testTag("save_ingredient_button"),
                         ) {
-                            Text("حفظ المادة", color = Color.White)
+                            Text(stringResource(R.string.inventory_add_dialog_6), color = Color.White)
                         }
                     }
                 }

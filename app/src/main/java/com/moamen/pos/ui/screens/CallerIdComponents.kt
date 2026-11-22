@@ -51,11 +51,13 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.moamen.pos.R
 import com.moamen.pos.data.model.Customer
 import com.moamen.pos.data.model.OrderType
 import com.moamen.pos.ui.components.activityPartiesViewModel
@@ -151,7 +153,7 @@ fun CallerIdOverlay(
                                     Box(contentAlignment = Alignment.Center) {
                                         Icon(
                                             imageVector = Icons.Default.PhoneInTalk,
-                                            contentDescription = "مكالمة واردة",
+                                            contentDescription = stringResource(R.string.caller_id_components_20),
                                             tint = Color.White,
                                             modifier = Modifier.size(24.dp),
                                         )
@@ -163,7 +165,7 @@ fun CallerIdOverlay(
                                 Column {
                                     Row(verticalAlignment = Alignment.CenterVertically) {
                                         Text(
-                                            text = "مكالمة واردة: ${state.phoneNumber}",
+                                            text = stringResource(R.string.caller_id_components_21, state.phoneNumber),
                                             fontWeight = FontWeight.Black,
                                             fontSize = 15.sp,
                                             color = MaterialTheme.colorScheme.onSurface,
@@ -189,7 +191,7 @@ fun CallerIdOverlay(
                                     Spacer(modifier = Modifier.height(2.dp))
 
                                     Text(
-                                        text = if (isRegistered) customer?.name ?: "" else "اضغط لتسجيل بيانات وعنوان العميل الفوري",
+                                        text = if (isRegistered) customer?.name ?: "" else stringResource(R.string.caller_id_components_6),
                                         fontWeight = FontWeight.Bold,
                                         fontSize = 13.sp,
                                         color = if (isRegistered) PosPrimary else Amber600,
@@ -213,7 +215,7 @@ fun CallerIdOverlay(
                                 Box(contentAlignment = Alignment.Center) {
                                     Icon(
                                         Icons.Default.Close,
-                                        contentDescription = "إغلاق النافذة",
+                                        contentDescription = stringResource(R.string.caller_id_components_5),
                                         tint = PosDanger,
                                         modifier = Modifier.size(18.dp),
                                     )
@@ -250,7 +252,7 @@ fun CallerIdOverlay(
                                     Icon(Icons.Default.Star, contentDescription = null, tint = Amber500, modifier = Modifier.size(16.dp))
                                     Spacer(modifier = Modifier.width(6.dp))
                                     Text(
-                                        text = "ملاحظات: ${customer?.notes}",
+                                        text = stringResource(R.string.common_16, customer?.notes),
                                         fontSize = 11.sp,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                                     )
@@ -266,7 +268,7 @@ fun CallerIdOverlay(
                                     Icon(Icons.Default.History, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(14.dp))
                                     Spacer(modifier = Modifier.width(4.dp))
                                     Text(
-                                        text = "الطلبات السابقة: ${state.pastOrdersCount}",
+                                        text = stringResource(R.string.caller_id_components_8, state.pastOrdersCount),
                                         fontSize = 11.sp,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                                     )
@@ -389,7 +391,7 @@ fun CallerIdOverlay(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Text(
-                        text = "تسجيل عميل جديد",
+                        text = stringResource(R.string.caller_id_components_2),
                         fontWeight = FontWeight.Bold,
                         fontSize = 17.sp,
                         color = MaterialTheme.colorScheme.onSurface,
@@ -403,14 +405,14 @@ fun CallerIdOverlay(
                         },
                         modifier = Modifier.size(28.dp),
                     ) {
-                        Icon(Icons.Default.Close, contentDescription = "إغلاق", tint = PosDanger)
+                        Icon(Icons.Default.Close, contentDescription = stringResource(R.string.common_close), tint = PosDanger)
                     }
                 }
             },
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     Text(
-                        text = "تم التقاط رقم الهاتف آلياً من المكالمة الواردة. يرجى إدخال الاسم والعنوان لحفظ العميل مباشرة:",
+                        text = stringResource(R.string.caller_id_components_12),
                         fontSize = 12.sp,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -418,7 +420,7 @@ fun CallerIdOverlay(
                     OutlinedTextField(
                         value = newCustomerPhone,
                         onValueChange = { newCustomerPhone = it },
-                        label = { Text("رقم الهاتف", maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                        label = { Text(stringResource(R.string.common_3), maxLines = 1, overflow = TextOverflow.Ellipsis) },
                         leadingIcon = {
                             Icon(Icons.Default.Phone, contentDescription = null, tint = PosPrimary)
                         },
@@ -435,7 +437,7 @@ fun CallerIdOverlay(
                     OutlinedTextField(
                         value = newCustomerName,
                         onValueChange = { newCustomerName = it },
-                        label = { Text("اسم العميل *", maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                        label = { Text(stringResource(R.string.caller_id_components_1), maxLines = 1, overflow = TextOverflow.Ellipsis) },
                         placeholder = { Text("مثال: محمد عبد الله", maxLines = 1, overflow = TextOverflow.Ellipsis) },
                         leadingIcon = {
                             Icon(Icons.Default.Person, contentDescription = null, tint = PosPrimary)
@@ -453,7 +455,7 @@ fun CallerIdOverlay(
                     OutlinedTextField(
                         value = newCustomerAddress,
                         onValueChange = { newCustomerAddress = it },
-                        label = { Text("عنوان التوصيل *", maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                        label = { Text(stringResource(R.string.caller_id_components_15), maxLines = 1, overflow = TextOverflow.Ellipsis) },
                         placeholder = { Text("الشارع، رقم العمارة، رقم الشقة", maxLines = 1, overflow = TextOverflow.Ellipsis) },
                         leadingIcon = {
                             Icon(Icons.Default.Home, contentDescription = null, tint = PosPrimary)
@@ -471,7 +473,7 @@ fun CallerIdOverlay(
                     OutlinedTextField(
                         value = newCustomerNotes,
                         onValueChange = { newCustomerNotes = it },
-                        label = { Text("ملاحظات إضافية", maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                        label = { Text(stringResource(R.string.caller_id_components_3), maxLines = 1, overflow = TextOverflow.Ellipsis) },
                         placeholder = { Text("مثال: يفضل عدم الاتصال بعد 10", maxLines = 1, overflow = TextOverflow.Ellipsis) },
                         singleLine = true,
                         shape = RoundedCornerShape(10.dp),
@@ -542,7 +544,7 @@ fun CallerIdOverlay(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Text(
-                        text = "تحديث بيانات العميل",
+                        text = stringResource(R.string.caller_id_components_10),
                         fontWeight = FontWeight.Bold,
                         fontSize = 17.sp,
                         color = MaterialTheme.colorScheme.onSurface,
@@ -553,7 +555,7 @@ fun CallerIdOverlay(
                         onClick = { showEditDialog = false },
                         modifier = Modifier.size(28.dp),
                     ) {
-                        Icon(Icons.Default.Close, contentDescription = "إغلاق", tint = PosDanger)
+                        Icon(Icons.Default.Close, contentDescription = stringResource(R.string.common_close), tint = PosDanger)
                     }
                 }
             },
@@ -562,7 +564,7 @@ fun CallerIdOverlay(
                     OutlinedTextField(
                         value = editName,
                         onValueChange = { editName = it },
-                        label = { Text("اسم العميل", maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                        label = { Text(stringResource(R.string.common_7), maxLines = 1, overflow = TextOverflow.Ellipsis) },
                         singleLine = true,
                         shape = RoundedCornerShape(10.dp),
                         modifier = Modifier.fillMaxWidth(),
@@ -570,7 +572,7 @@ fun CallerIdOverlay(
                     OutlinedTextField(
                         value = editPhone,
                         onValueChange = { editPhone = it },
-                        label = { Text("رقم الهاتف", maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                        label = { Text(stringResource(R.string.common_3), maxLines = 1, overflow = TextOverflow.Ellipsis) },
                         singleLine = true,
                         shape = RoundedCornerShape(10.dp),
                         modifier = Modifier.fillMaxWidth(),
@@ -578,7 +580,7 @@ fun CallerIdOverlay(
                     OutlinedTextField(
                         value = editAddress,
                         onValueChange = { editAddress = it },
-                        label = { Text("العنوان بالتفصيل", maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                        label = { Text(stringResource(R.string.caller_id_components_9), maxLines = 1, overflow = TextOverflow.Ellipsis) },
                         singleLine = true,
                         shape = RoundedCornerShape(10.dp),
                         modifier = Modifier.fillMaxWidth(),
@@ -586,7 +588,7 @@ fun CallerIdOverlay(
                     OutlinedTextField(
                         value = editNotes,
                         onValueChange = { editNotes = it },
-                        label = { Text("ملاحظات / علامة مميزة", maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                        label = { Text(stringResource(R.string.caller_id_components_22), maxLines = 1, overflow = TextOverflow.Ellipsis) },
                         singleLine = true,
                         shape = RoundedCornerShape(10.dp),
                         modifier = Modifier.fillMaxWidth(),

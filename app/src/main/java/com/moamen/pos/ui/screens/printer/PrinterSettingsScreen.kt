@@ -86,9 +86,9 @@ fun PrinterSettingsScreen(
                 if (localPath != null) {
                     logoUri = localPath
                     showLogo = true
-                    Toast.makeText(context, "تم حفظ شعار الفاتورة بنجاح!", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(context, context.getString(R.string.printer_settings_screen_8), Toast.LENGTH_SHORT).show()
                 } else {
-                    Toast.makeText(context, "تعذر حفظ الصورة المختارة", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(context, context.getString(R.string.appsettings_app_settings_2), Toast.LENGTH_SHORT).show()
                 }
             }
         }
@@ -111,12 +111,16 @@ fun PrinterSettingsScreen(
             if (isGranted) {
                 bluetoothPrintersList = PrinterConfigManager.getPairedBluetoothPrinters(context)
                 if (bluetoothPrintersList.isEmpty()) {
-                    Toast.makeText(context, "لم يتم العثور على أجهزة بلوتوث مقترنة. قم بإقران الطابعة أولاً من إعدادات الهاتف", Toast.LENGTH_LONG).show()
+                    Toast.makeText(context, context.getString(R.string.printer_settings_screen_9), Toast.LENGTH_LONG).show()
                 } else {
-                    Toast.makeText(context, "تم العثور على ${bluetoothPrintersList.size} طابعة مقترنة بنجاح!", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(
+                        context,
+                        context.getString(R.string.printer_settings_screen_7, bluetoothPrintersList.size),
+                        Toast.LENGTH_SHORT,
+                    ).show()
                 }
             } else {
-                Toast.makeText(context, "يلزم منح إذن البلوتوث للبحث عن الطابعات المقترنة", Toast.LENGTH_LONG).show()
+                Toast.makeText(context, context.getString(R.string.printer_settings_screen_10), Toast.LENGTH_LONG).show()
             }
         }
 
@@ -156,7 +160,9 @@ fun PrinterSettingsScreen(
         }
 
     val currentUserForPreview by sessionViewModel.currentUser.collectAsStateWithLifecycle()
-    val previewCashier = currentUserForPreview?.let { it.displayName.ifBlank { it.username } } ?: "المستخدم"
+    val previewCashier = currentUserForPreview?.let { it.displayName.ifBlank { it.username } } ?: stringResource(
+        R.string.printer_settings_screen_3,
+    )
     val livePreviewText = PrinterConfigManager.generatePreviewText(previewOrder, previewItems, activeSettings, appSettings.currencySymbol, previewCashier)
     // نفس صورة الفاتورة اللي بتتطبع (تصميم الجدول) تظهر في المعاينة الحية؛ النص فقط لو اختار "نص عادي".
     val livePreviewBitmap by produceState<android.graphics.Bitmap?>(
@@ -189,7 +195,7 @@ fun PrinterSettingsScreen(
             TopAppBar(
                 title = {
                     Text(
-                        text = "إعدادات الطابعات الحرارية (ESC/POS)",
+                        text = stringResource(R.string.printer_settings_screen_1),
                         fontWeight = FontWeight.Bold,
                         color = Color.White,
                         fontSize = 17.sp,
@@ -197,7 +203,11 @@ fun PrinterSettingsScreen(
                 },
                 navigationIcon = {
                     IconButton(onClick = onBack, modifier = Modifier.testTag("printer_settings_back")) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "رجوع", tint = Color.White)
+                        Icon(
+                            Icons.AutoMirrored.Filled.ArrowBack,
+                            contentDescription = stringResource(R.string.common_back),
+                            tint = Color.White,
+                        )
                     }
                 },
                 actions = {
@@ -209,7 +219,7 @@ fun PrinterSettingsScreen(
                         },
                         modifier = Modifier.testTag("save_printer_settings_btn"),
                     ) {
-                        Icon(Icons.Default.Save, contentDescription = "حفظ الإعدادات", tint = Color.White)
+                        Icon(Icons.Default.Save, contentDescription = stringResource(R.string.printer_receipt_tab_1), tint = Color.White)
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(containerColor = PosPrimary),
@@ -231,25 +241,61 @@ fun PrinterSettingsScreen(
                 Tab(
                     selected = selectedTab == 0,
                     onClick = { selectedTab = 0 },
-                    text = { Text("الربط والاتصال", fontWeight = if (selectedTab == 0) FontWeight.Bold else FontWeight.Normal, fontSize = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false) },
+                    text = {
+                        Text(
+                            stringResource(R.string.printer_settings_screen_2),
+                            fontWeight = if (selectedTab == 0) FontWeight.Bold else FontWeight.Normal,
+                            fontSize = 13.sp,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                            softWrap = false,
+                        )
+                    },
                     icon = { Icon(Icons.Default.Print, contentDescription = null, modifier = Modifier.size(18.dp)) },
                 )
                 Tab(
                     selected = selectedTab == 1,
                     onClick = { selectedTab = 1 },
-                    text = { Text("تخصيص الفاتورة", fontWeight = if (selectedTab == 1) FontWeight.Bold else FontWeight.Normal, fontSize = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false) },
+                    text = {
+                        Text(
+                            stringResource(R.string.printer_settings_screen_6),
+                            fontWeight = if (selectedTab == 1) FontWeight.Bold else FontWeight.Normal,
+                            fontSize = 13.sp,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                            softWrap = false,
+                        )
+                    },
                     icon = { Icon(Icons.Default.Edit, contentDescription = null, modifier = Modifier.size(18.dp)) },
                 )
                 Tab(
                     selected = selectedTab == 2,
                     onClick = { selectedTab = 2 },
-                    text = { Text("المعاينة الحية", fontWeight = if (selectedTab == 2) FontWeight.Bold else FontWeight.Normal, fontSize = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false) },
+                    text = {
+                        Text(
+                            stringResource(R.string.printer_settings_screen_5),
+                            fontWeight = if (selectedTab == 2) FontWeight.Bold else FontWeight.Normal,
+                            fontSize = 13.sp,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                            softWrap = false,
+                        )
+                    },
                     icon = { Icon(Icons.Default.Preview, contentDescription = null, modifier = Modifier.size(18.dp)) },
                 )
                 Tab(
                     selected = selectedTab == 3,
                     onClick = { selectedTab = 3 },
-                    text = { Text("المطبخ", fontWeight = if (selectedTab == 3) FontWeight.Bold else FontWeight.Normal, fontSize = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false) },
+                    text = {
+                        Text(
+                            stringResource(R.string.printer_settings_screen_4),
+                            fontWeight = if (selectedTab == 3) FontWeight.Bold else FontWeight.Normal,
+                            fontSize = 13.sp,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                            softWrap = false,
+                        )
+                    },
                     icon = { Icon(Icons.Default.Print, contentDescription = null, modifier = Modifier.size(18.dp)) },
                 )
                 // تبويب المحطات بيظهر بس لما زر «محطات الطباعة المتعددة» مفعّل
@@ -319,6 +365,9 @@ fun PrinterSettingsScreen(
                             defaultStation = PrintStation.fromSettings(currentSavedSettings),
                             printerSettings = currentSavedSettings,
                             categories = allCategories,
+                            a4Enabled = appSettings.enableA4Printing,
+                            warehouseEnabled = appSettings.enableWarehousePrinting,
+                            discoveryEnabled = appSettings.enableAutoDiscovery,
                             btPermissionLauncher = btPermissionLauncher,
                             bluetoothPrintersState = bluetoothPrintersState,
                         )

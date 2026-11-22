@@ -24,9 +24,11 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.moamen.pos.R
 import com.moamen.pos.data.model.Customer
 import com.moamen.pos.data.model.CustomerAddress
 import com.moamen.pos.data.model.CustomerPhone
@@ -58,13 +60,18 @@ fun CustomerProfileContactsCard(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Text("أرقام الهاتف", fontWeight = FontWeight.Bold, fontSize = 12.sp, color = PosPrimary)
+                Text(
+                    stringResource(R.string.customers_customer_profile_5),
+                    fontWeight = FontWeight.Bold,
+                    fontSize = 12.sp,
+                    color = PosPrimary,
+                )
                 TextButton(
                     onClick = { uiState.showAddPhoneDialog = true },
                 ) {
                     Icon(Icons.Default.Add, contentDescription = null, modifier = Modifier.size(14.dp))
                     Spacer(modifier = Modifier.width(2.dp))
-                    Text("إضافة رقم", fontSize = 11.sp)
+                    Text(stringResource(R.string.customers_customer_profile_8), fontSize = 11.sp)
                 }
             }
 
@@ -79,7 +86,7 @@ fun CustomerProfileContactsCard(
                 Icon(Icons.Default.Phone, contentDescription = null, modifier = Modifier.size(14.dp), tint = PosPrimary)
                 Spacer(modifier = Modifier.width(6.dp))
                 Text(
-                    text = liveCustomer.phone.ifBlank { "غير مسجل" },
+                    text = liveCustomer.phone.ifBlank { stringResource(R.string.customers_customer_profile_25) },
                     fontSize = 12.sp,
                     fontWeight = FontWeight.Medium,
                     color = MaterialTheme.colorScheme.onSurface,
@@ -90,7 +97,7 @@ fun CustomerProfileContactsCard(
                     color = PosPrimary.copy(alpha = 0.15f),
                 ) {
                     Text(
-                        text = "رئيسي",
+                        text = stringResource(R.string.customers_customer_profile_19),
                         fontSize = 9.sp,
                         color = PosPrimary,
                         fontWeight = FontWeight.Bold,
@@ -101,7 +108,12 @@ fun CustomerProfileContactsCard(
                 }
                 Spacer(modifier = Modifier.weight(1f))
                 IconButton(onClick = { uiState.showEditPrimaryPhoneDialog = true }, modifier = Modifier.size(24.dp)) {
-                    Icon(Icons.Default.Edit, contentDescription = "تعديل الهاتف الرئيسي", modifier = Modifier.size(14.dp), tint = PosPrimary.copy(alpha = 0.8f))
+                    Icon(
+                        Icons.Default.Edit,
+                        contentDescription = stringResource(R.string.customers_customer_profile_3),
+                        modifier = Modifier.size(14.dp),
+                        tint = PosPrimary.copy(alpha = 0.8f),
+                    )
                 }
             }
 
@@ -122,10 +134,20 @@ fun CustomerProfileContactsCard(
                     }
                     Row {
                         IconButton(onClick = { uiState.phoneToEdit = p }, modifier = Modifier.size(24.dp)) {
-                            Icon(Icons.Default.Edit, contentDescription = "تعديل", modifier = Modifier.size(14.dp), tint = PosPrimary.copy(alpha = 0.8f))
+                            Icon(
+                                Icons.Default.Edit,
+                                contentDescription = stringResource(R.string.common_edit),
+                                modifier = Modifier.size(14.dp),
+                                tint = PosPrimary.copy(alpha = 0.8f),
+                            )
                         }
                         IconButton(onClick = { uiState.phoneToDelete = p }, modifier = Modifier.size(24.dp)) {
-                            Icon(Icons.Default.Delete, contentDescription = "حذف", modifier = Modifier.size(14.dp), tint = MaterialTheme.colorScheme.error.copy(alpha = 0.8f))
+                            Icon(
+                                Icons.Default.Delete,
+                                contentDescription = stringResource(R.string.common_delete),
+                                modifier = Modifier.size(14.dp),
+                                tint = MaterialTheme.colorScheme.error.copy(alpha = 0.8f),
+                            )
                         }
                     }
                 }
@@ -139,13 +161,18 @@ fun CustomerProfileContactsCard(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Text("العناوين", fontWeight = FontWeight.Bold, fontSize = 12.sp, color = PosPrimary)
+                Text(
+                    stringResource(R.string.customers_customer_profile_12),
+                    fontWeight = FontWeight.Bold,
+                    fontSize = 12.sp,
+                    color = PosPrimary,
+                )
                 TextButton(
                     onClick = { uiState.showAddAddressDialog = true },
                 ) {
                     Icon(Icons.Default.Add, contentDescription = null, modifier = Modifier.size(14.dp))
                     Spacer(modifier = Modifier.width(2.dp))
-                    Text("إضافة عنوان", fontSize = 11.sp)
+                    Text(stringResource(R.string.customers_customer_profile_9), fontSize = 11.sp)
                 }
             }
 
@@ -172,7 +199,7 @@ fun CustomerProfileContactsCard(
                         color = PosPrimary.copy(alpha = 0.15f),
                     ) {
                         Text(
-                            text = "رئيسي",
+                            text = stringResource(R.string.customers_customer_profile_19),
                             fontSize = 9.sp,
                             color = PosPrimary,
                             fontWeight = FontWeight.Bold,
@@ -183,7 +210,12 @@ fun CustomerProfileContactsCard(
                     }
                     Spacer(modifier = Modifier.weight(1f))
                     IconButton(onClick = { uiState.showEditPrimaryAddressDialog = true }, modifier = Modifier.size(24.dp)) {
-                        Icon(Icons.Default.Edit, contentDescription = "تعديل العنوان الرئيسي", modifier = Modifier.size(14.dp), tint = PosPrimary.copy(alpha = 0.8f))
+                        Icon(
+                            Icons.Default.Edit,
+                            contentDescription = stringResource(R.string.customers_customer_profile_2),
+                            modifier = Modifier.size(14.dp),
+                            tint = PosPrimary.copy(alpha = 0.8f),
+                        )
                     }
                 }
             } else {
@@ -192,9 +224,18 @@ fun CustomerProfileContactsCard(
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Text("العنوان الرئيسي: غير مسجل", fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text(
+                        stringResource(R.string.customers_customer_profile_14),
+                        fontSize = 11.sp,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
                     IconButton(onClick = { uiState.showEditPrimaryAddressDialog = true }, modifier = Modifier.size(24.dp)) {
-                        Icon(Icons.Default.Edit, contentDescription = "إضافة العنوان الرئيسي", modifier = Modifier.size(14.dp), tint = PosPrimary.copy(alpha = 0.8f))
+                        Icon(
+                            Icons.Default.Edit,
+                            contentDescription = stringResource(R.string.customers_customer_profile_7),
+                            modifier = Modifier.size(14.dp),
+                            tint = PosPrimary.copy(alpha = 0.8f),
+                        )
                     }
                 }
             }
@@ -216,10 +257,20 @@ fun CustomerProfileContactsCard(
                     }
                     Row {
                         IconButton(onClick = { uiState.addressToEdit = a }, modifier = Modifier.size(24.dp)) {
-                            Icon(Icons.Default.Edit, contentDescription = "تعديل", modifier = Modifier.size(14.dp), tint = PosPrimary.copy(alpha = 0.8f))
+                            Icon(
+                                Icons.Default.Edit,
+                                contentDescription = stringResource(R.string.common_edit),
+                                modifier = Modifier.size(14.dp),
+                                tint = PosPrimary.copy(alpha = 0.8f),
+                            )
                         }
                         IconButton(onClick = { uiState.addressToDelete = a }, modifier = Modifier.size(24.dp)) {
-                            Icon(Icons.Default.Delete, contentDescription = "حذف", modifier = Modifier.size(14.dp), tint = MaterialTheme.colorScheme.error.copy(alpha = 0.8f))
+                            Icon(
+                                Icons.Default.Delete,
+                                contentDescription = stringResource(R.string.common_delete),
+                                modifier = Modifier.size(14.dp),
+                                tint = MaterialTheme.colorScheme.error.copy(alpha = 0.8f),
+                            )
                         }
                     }
                 }

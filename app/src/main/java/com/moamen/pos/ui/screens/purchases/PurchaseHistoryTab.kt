@@ -29,8 +29,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.moamen.pos.R
 import com.moamen.pos.data.DocumentNumbers
 import com.moamen.pos.data.model.PurchaseInvoice
 import com.moamen.pos.ui.components.LazyKeys
@@ -76,12 +78,18 @@ fun PurchaseHistoryTab(
                 Modifier
                     .fillMaxWidth()
                     .padding(bottom = 6.dp),
-            placeholder = { Text("بحث برقم الفاتورة أو اسم المورد...", fontSize = 12.sp) },
-            leadingIcon = { Icon(Icons.Default.Search, contentDescription = "بحث", modifier = Modifier.size(18.dp)) },
+            placeholder = { Text(stringResource(R.string.purchases_purchase_history_tab_1), fontSize = 12.sp) },
+            leadingIcon = {
+                Icon(Icons.Default.Search, contentDescription = stringResource(R.string.common_search), modifier = Modifier.size(18.dp))
+            },
             trailingIcon = {
                 if (historySearchQuery.isNotEmpty()) {
                     IconButton(onClick = { historySearchQuery = "" }) {
-                        Icon(Icons.Default.Close, contentDescription = "مسح", modifier = Modifier.size(18.dp))
+                        Icon(
+                            Icons.Default.Close,
+                            contentDescription = stringResource(R.string.common_clear),
+                            modifier = Modifier.size(18.dp),
+                        )
                     }
                 }
             },
@@ -102,9 +110,9 @@ fun PurchaseHistoryTab(
                     Spacer(modifier = Modifier.height(8.dp))
                     Text(
                         if (historySearchQuery.isBlank()) {
-                            "لا توجد فواتير مشتريات وتوريد مسجلة حتى الآن"
+                            stringResource(R.string.purchases_purchase_history_tab_3)
                         } else {
-                            "لا توجد فواتير تطابق البحث"
+                            stringResource(R.string.purchases_purchase_history_tab_2)
                         },
                         color = Color.Gray,
                         fontSize = 13.sp,

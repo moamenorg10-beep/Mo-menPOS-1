@@ -33,6 +33,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextOverflow
@@ -41,6 +42,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
+import com.moamen.pos.R
 import com.moamen.pos.ui.theme.PosPrimary
 import com.moamen.pos.ui.viewmodel.PartiesViewModel
 import com.moamen.pos.ui.viewmodel.PosViewModel
@@ -78,7 +80,7 @@ fun CustomerAddDialog(
                             .verticalScroll(rememberScrollState()),
                 ) {
                     Text(
-                        text = "تسجيل عميل جديد",
+                        text = stringResource(R.string.caller_id_components_2),
                         fontWeight = FontWeight.Bold,
                         fontSize = 17.sp,
                         color = PosPrimary,
@@ -88,7 +90,9 @@ fun CustomerAddDialog(
                     OutlinedTextField(
                         value = uiState.nameInput,
                         onValueChange = { uiState.nameInput = it },
-                        label = { Text("اسم العميل", maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false) },
+                        label = {
+                            Text(stringResource(R.string.common_7), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+                        },
                         singleLine = true,
                         maxLines = 1,
                         shape = RoundedCornerShape(10.dp),
@@ -105,8 +109,8 @@ fun CustomerAddDialog(
                     Spacer(modifier = Modifier.height(8.dp))
 
                     MultiValueField(
-                        label = "الهاتف الرئيسي",
-                        addButtonText = "إضافة رقم هاتف إضافي",
+                        label = stringResource(R.string.customers_customer_add_dialog_1),
+                        addButtonText = stringResource(R.string.common_17),
                         primary = uiState.phoneInput,
                         onPrimaryChange = { uiState.phoneInput = it },
                         extras = uiState.extraPhonesInput,
@@ -117,8 +121,8 @@ fun CustomerAddDialog(
                     Spacer(modifier = Modifier.height(10.dp))
 
                     MultiValueField(
-                        label = "العنوان الرئيسي",
-                        addButtonText = "إضافة عنوان إضافي",
+                        label = stringResource(R.string.common_23),
+                        addButtonText = stringResource(R.string.common_18),
                         primary = uiState.addressInput,
                         onPrimaryChange = { uiState.addressInput = it },
                         extras = uiState.extraAddressesInput,
@@ -130,7 +134,7 @@ fun CustomerAddDialog(
                     OutlinedTextField(
                         value = uiState.notesInput,
                         onValueChange = { uiState.notesInput = it },
-                        label = { Text("ملاحظات العميل (اختياري)") },
+                        label = { Text(stringResource(R.string.customers_customer_add_dialog_2)) },
                         minLines = 2,
                         maxLines = 3,
                         shape = RoundedCornerShape(10.dp),
@@ -152,7 +156,7 @@ fun CustomerAddDialog(
                     ) {
                         TextButton(onClick = { uiState.showAddDialog = false }) {
                             Text(
-                                "إلغاء",
+                                stringResource(R.string.common_cancel),
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis,
@@ -185,7 +189,13 @@ fun CustomerAddDialog(
                             shape = RoundedCornerShape(10.dp),
                             colors = ButtonDefaults.buttonColors(containerColor = PosPrimary),
                         ) {
-                            Text("حفظ", fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+                            Text(
+                                stringResource(R.string.common_save),
+                                fontWeight = FontWeight.Bold,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                                softWrap = false,
+                            )
                         }
                     }
                 }

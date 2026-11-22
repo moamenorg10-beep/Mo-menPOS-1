@@ -9,7 +9,9 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import com.moamen.pos.R
 import com.moamen.pos.ui.theme.PosPrimary
 
 /** الفترات السريعة (الفلاتر الزمنية القديمة) بعد أن حلّ شريط «من / إلى» محل شرائح الفلترة. */
@@ -21,7 +23,7 @@ internal fun ReportQuickPeriodsDialog(
 ) {
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text(text = "فترات سريعة", fontWeight = FontWeight.Bold) },
+        title = { Text(text = stringResource(R.string.reports_report_quick_periods_1), fontWeight = FontWeight.Bold) },
         text = {
             Column(modifier = Modifier.fillMaxWidth()) {
                 ReportDateFilterPreset.values().forEach { preset ->
@@ -42,7 +44,7 @@ internal fun ReportQuickPeriodsDialog(
             }
         },
         confirmButton = {
-            TextButton(onClick = onDismiss) { Text(text = "إغلاق") }
+            TextButton(onClick = onDismiss) { Text(text = stringResource(R.string.common_close)) }
         },
     )
 }

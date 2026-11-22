@@ -16,11 +16,13 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.moamen.pos.R
 import com.moamen.pos.data.model.Order
 import com.moamen.pos.data.model.OrderItem
 import com.moamen.pos.ui.icons.Warning
@@ -57,7 +59,7 @@ fun ReturnConfirmDialog(
         },
         title = {
             Text(
-                text = "تأكيد إرجاع الفاتورة ${invoiceNumberLtr(order.orderNumber)}",
+                text = stringResource(R.string.returns_return_confirm_dialog_2, invoiceNumberLtr(order.orderNumber)),
                 fontWeight = FontWeight.Bold,
                 fontSize = 16.sp,
                 textAlign = TextAlign.Center,
@@ -66,24 +68,27 @@ fun ReturnConfirmDialog(
         text = {
             Column {
                 Text(
-                    text = "هل أنت متأكد من تنفيذ استرداد المرتجع؟",
+                    text = stringResource(R.string.returns_return_confirm_dialog_4),
                     fontSize = 13.sp,
                     color = Slate700,
                 )
                 Spacer(modifier = Modifier.height(6.dp))
                 Text(
-                    text = "• طريقة الاسترداد: $refundMethod",
+                    text = stringResource(R.string.returns_return_confirm_dialog_7, refundMethod),
                     fontSize = 12.sp,
                     color = Color.Gray,
                 )
                 Text(
-                    text = "• السبب: ${if (selectedReason == "أخرى") customReason else selectedReason}",
+                    text = stringResource(
+                        R.string.returns_return_confirm_dialog_5,
+                        if (selectedReason == stringResource(R.string.returns_return_confirm_dialog_1)) customReason else selectedReason,
+                    ),
                     fontSize = 12.sp,
                     color = Color.Gray,
                 )
                 if (shouldRestockBOM) {
                     Text(
-                        text = "• سيتم إعادة احتساب وإضافة المواد الخام للمخزون",
+                        text = stringResource(R.string.returns_return_confirm_dialog_6),
                         fontSize = 12.sp,
                         color = PosSuccess,
                         fontWeight = FontWeight.Bold,
@@ -121,12 +126,18 @@ fun ReturnConfirmDialog(
                 },
                 colors = ButtonDefaults.buttonColors(containerColor = Rose600),
             ) {
-                Text("تأكيد الاسترجاع", fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+                Text(
+                    stringResource(R.string.returns_return_confirm_dialog_3),
+                    fontWeight = FontWeight.Bold,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    softWrap = false,
+                )
             }
         },
         dismissButton = {
             OutlinedButton(onClick = { onDismiss() }) {
-                Text("إلغاء", maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+                Text(stringResource(R.string.common_cancel), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
             }
         },
     )

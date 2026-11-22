@@ -13,9 +13,11 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.moamen.pos.R
 import com.moamen.pos.data.model.Supplier
 import com.moamen.pos.ui.components.LazyKeys
 import com.moamen.pos.util.AppSettings
@@ -27,7 +29,12 @@ fun ColumnScope.SuppliersListBody(
     filteredSuppliers: List<Supplier>,
     appSettings: AppSettings,
 ) {
-    Text("قائمة الموردين المعتمدين (اضغط لعرض كشف الحساب وفواتير التوريد):", fontWeight = FontWeight.Bold, fontSize = 13.sp, color = MaterialTheme.colorScheme.onBackground)
+    Text(
+        stringResource(R.string.suppliers_list_body_1),
+        fontWeight = FontWeight.Bold,
+        fontSize = 13.sp,
+        color = MaterialTheme.colorScheme.onBackground,
+    )
 
     Spacer(modifier = Modifier.height(8.dp))
 
@@ -39,7 +46,7 @@ fun ColumnScope.SuppliersListBody(
                     .weight(1f),
             contentAlignment = Alignment.Center,
         ) {
-            Text("لا يوجد موردين مطابقين للبحث", color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 13.sp)
+            Text(stringResource(R.string.suppliers_list_body_2), color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 13.sp)
         }
     } else {
         LazyColumn(

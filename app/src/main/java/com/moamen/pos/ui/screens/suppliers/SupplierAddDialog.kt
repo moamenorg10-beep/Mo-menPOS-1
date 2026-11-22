@@ -30,6 +30,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.LayoutDirection
@@ -37,6 +38,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
+import com.moamen.pos.R
 import com.moamen.pos.ui.theme.PosPrimary
 import com.moamen.pos.ui.viewmodel.PartiesViewModel
 import com.moamen.pos.ui.viewmodel.PosViewModel
@@ -76,7 +78,7 @@ fun SupplierAddDialog(
                                 .verticalScroll(rememberScrollState()),
                     ) {
                         Text(
-                            text = "إضافة مورد جديد",
+                            text = stringResource(R.string.purchases_purchase_quick_add_1),
                             fontWeight = FontWeight.Bold,
                             fontSize = 17.sp,
                             color = PosPrimary,
@@ -86,7 +88,9 @@ fun SupplierAddDialog(
                         OutlinedTextField(
                             value = uiState.nameInput,
                             onValueChange = { uiState.nameInput = it },
-                            label = { Text("اسم المورد", maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false) },
+                            label = {
+                                Text(stringResource(R.string.common_21), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+                            },
                             singleLine = true,
                             shape = RoundedCornerShape(10.dp),
                             modifier = Modifier.fillMaxWidth(),
@@ -104,7 +108,9 @@ fun SupplierAddDialog(
                         OutlinedTextField(
                             value = uiState.categoryInput,
                             onValueChange = { uiState.categoryInput = it },
-                            label = { Text("التصنيف", maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false) },
+                            label = {
+                                Text(stringResource(R.string.common_8), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+                            },
                             singleLine = true,
                             shape = RoundedCornerShape(10.dp),
                             modifier = Modifier.fillMaxWidth(),
@@ -122,7 +128,9 @@ fun SupplierAddDialog(
                         OutlinedTextField(
                             value = uiState.phoneInput,
                             onValueChange = { uiState.phoneInput = it },
-                            label = { Text("رقم الهاتف", maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false) },
+                            label = {
+                                Text(stringResource(R.string.common_3), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+                            },
                             singleLine = true,
                             shape = RoundedCornerShape(10.dp),
                             modifier = Modifier.fillMaxWidth(),
@@ -140,7 +148,14 @@ fun SupplierAddDialog(
                         OutlinedTextField(
                             value = uiState.addressInput,
                             onValueChange = { uiState.addressInput = it },
-                            label = { Text("العنوان (اختياري)", maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false) },
+                            label = {
+                                Text(
+                                    stringResource(R.string.suppliers_supplier_add_dialog_1),
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                    softWrap = false,
+                                )
+                            },
                             singleLine = true,
                             shape = RoundedCornerShape(10.dp),
                             modifier = Modifier.fillMaxWidth(),
@@ -161,7 +176,7 @@ fun SupplierAddDialog(
                         ) {
                             TextButton(onClick = { uiState.showAddDialog = false }) {
                                 Text(
-                                    "إلغاء",
+                                    stringResource(R.string.common_cancel),
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                                     maxLines = 1,
                                     overflow = TextOverflow.Ellipsis,
@@ -191,7 +206,13 @@ fun SupplierAddDialog(
                                 shape = RoundedCornerShape(10.dp),
                                 colors = ButtonDefaults.buttonColors(containerColor = PosPrimary),
                             ) {
-                                Text("حفظ", color = Color.White, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+                                Text(
+                                    stringResource(R.string.common_save),
+                                    color = Color.White,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                    softWrap = false,
+                                )
                             }
                         }
                     }

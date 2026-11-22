@@ -41,12 +41,14 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.moamen.pos.R
 import com.moamen.pos.ui.icons.Clear
 import com.moamen.pos.ui.icons.Close
 import com.moamen.pos.ui.icons.Keyboard
@@ -135,13 +137,13 @@ fun ManualBarcodeInputSheet(
                     Spacer(modifier = Modifier.width(10.dp))
                     Column {
                         Text(
-                            text = "الإدخال اليدوي للباركود",
+                            text = stringResource(R.string.barcode_manual_title),
                             color = Color.White,
                             fontSize = 16.sp,
                             fontWeight = FontWeight.Bold,
                         )
                         Text(
-                            text = "اكتب رقم الباركود أو كود QR للبحث والإضافة مباشرة",
+                            text = stringResource(R.string.barcode_manual_hint),
                             color = Slate400,
                             fontSize = 11.sp,
                         )
@@ -156,7 +158,7 @@ fun ManualBarcodeInputSheet(
                     IconButton(onClick = onClose) {
                         Icon(
                             Icons.Default.Close,
-                            contentDescription = "إغلاق",
+                            contentDescription = stringResource(R.string.barcode_manual_close),
                             tint = Color.White,
                             modifier = Modifier.size(18.dp),
                         )
@@ -169,15 +171,21 @@ fun ManualBarcodeInputSheet(
             OutlinedTextField(
                 value = barcodeInput,
                 onValueChange = { barcodeInput = it },
-                label = { Text("رقم الباركود أو رمز QR", maxLines = 1, overflow = TextOverflow.Ellipsis) },
-                placeholder = { Text("اكتب رقم الباركود هنا...", maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                label = { Text(stringResource(R.string.barcode_manual_field_label), maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                placeholder = {
+                    Text(
+                        stringResource(R.string.barcode_manual_field_placeholder),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                },
                 leadingIcon = {
                     Icon(Icons.Default.QrCode, contentDescription = null, tint = PosSecondary)
                 },
                 trailingIcon = {
                     if (barcodeInput.isNotEmpty()) {
                         IconButton(onClick = { barcodeInput = "" }) {
-                            Icon(Icons.Default.Clear, contentDescription = "مسح", tint = Slate400)
+                            Icon(Icons.Default.Clear, contentDescription = stringResource(R.string.barcode_manual_clear), tint = Slate400)
                         }
                     }
                 },
@@ -225,12 +233,12 @@ fun ManualBarcodeInputSheet(
             Button(
                 onClick = {
                     if (barcodeInput.isBlank()) {
-                        Toast.makeText(context, "الرجاء كتابة رقم الباركود", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(context, context.getString(R.string.barcode_manual_empty_toast), Toast.LENGTH_SHORT).show()
                         return@Button
                     }
                     onBarcodeScanned(barcodeInput) { success, msg ->
                         isSuccessStatus = success
-                        statusMessage = if (success) "✅ $msg" else "❌ لم يتم العثور على صنف: $barcodeInput"
+                        statusMessage = if (success) "✅ $msg" else context.getString(R.string.barcode_manual_not_found, barcodeInput)
                         Toast.makeText(context, statusMessage, Toast.LENGTH_SHORT).show()
                         if (success) {
                             barcodeInput = ""
@@ -247,7 +255,13 @@ fun ManualBarcodeInputSheet(
             ) {
                 Icon(Icons.Default.Search, contentDescription = null, modifier = Modifier.size(20.dp))
                 Spacer(modifier = Modifier.width(8.dp))
-                Text("بحث وإضافة للسلة", fontWeight = FontWeight.Bold, fontSize = 14.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(
+                    stringResource(R.string.barcode_manual_submit),
+                    fontWeight = FontWeight.Bold,
+                    fontSize = 14.sp,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
             }
         }
     }

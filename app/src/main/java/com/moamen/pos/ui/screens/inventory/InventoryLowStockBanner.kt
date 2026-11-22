@@ -23,9 +23,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.moamen.pos.R
 import com.moamen.pos.data.model.Ingredient
 import com.moamen.pos.ui.icons.NotificationsActive
 import com.moamen.pos.ui.theme.PosDanger
@@ -52,20 +54,20 @@ fun InventoryLowStockBanner(
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Icon(
                         Icons.Default.NotificationsActive,
-                        contentDescription = "تنبيه آلي",
+                        contentDescription = stringResource(R.string.inventory_low_stock_banner_2),
                         tint = PosDanger,
                         modifier = Modifier.size(24.dp),
                     )
                     Spacer(modifier = Modifier.width(10.dp))
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            text = "تنبيه آلي: نقص حرج في ${lowStockItems.size} مواد خام!",
+                            text = stringResource(R.string.inventory_low_stock_banner_3, lowStockItems.size),
                             fontWeight = FontWeight.ExtraBold,
                             color = PosDanger,
                             fontSize = 14.sp,
                         )
                         Text(
-                            text = "انخفض الرصيد المتوفر عن حد الأمان المحدد لكل مادة",
+                            text = stringResource(R.string.inventory_low_stock_banner_1),
                             fontSize = 11.sp,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -76,7 +78,12 @@ fun InventoryLowStockBanner(
                         shape = RoundedCornerShape(8.dp),
                         modifier = Modifier.height(34.dp),
                     ) {
-                        Text("عرض المنخفضة", fontSize = 11.sp, fontWeight = FontWeight.Bold, color = Color.White)
+                        Text(
+                            stringResource(R.string.inventory_low_stock_banner_4),
+                            fontSize = 11.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = Color.White,
+                        )
                     }
                 }
             }

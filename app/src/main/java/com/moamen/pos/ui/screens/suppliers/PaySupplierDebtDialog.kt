@@ -33,6 +33,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.LayoutDirection
@@ -40,6 +41,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
+import com.moamen.pos.R
 import com.moamen.pos.data.model.Supplier
 import com.moamen.pos.ui.theme.PosDanger
 import com.moamen.pos.ui.theme.PosPrimary
@@ -80,7 +82,7 @@ fun PaySupplierDebtDialog(
                             .verticalScroll(rememberScrollState()),
                 ) {
                     Text(
-                        text = "سداد دفعة: ${supplier.name}",
+                        text = stringResource(R.string.suppliers_pay_supplier_debt_3, supplier.name),
                         fontWeight = FontWeight.Bold,
                         fontSize = 16.sp,
                         color = PosPrimary,
@@ -90,7 +92,7 @@ fun PaySupplierDebtDialog(
                     )
                     Spacer(modifier = Modifier.height(4.dp))
                     Text(
-                        text = "الرصيد المستحق الحالي: ${Money.format(supplier.balance)} $currencySymbol",
+                        text = stringResource(R.string.suppliers_pay_supplier_debt_1, Money.format(supplier.balance), currencySymbol),
                         fontSize = 12.sp,
                         color = PosDanger,
                         fontWeight = FontWeight.Bold,
@@ -106,7 +108,7 @@ fun PaySupplierDebtDialog(
                         onValueChange = { amountInput = it },
                         label = {
                             Text(
-                                "المبلغ المراد سداده ($currencySymbol)",
+                                stringResource(R.string.suppliers_pay_supplier_debt_2, currencySymbol),
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis,
                                 softWrap = false,
@@ -129,7 +131,14 @@ fun PaySupplierDebtDialog(
                     OutlinedTextField(
                         value = notesInput,
                         onValueChange = { notesInput = it },
-                        label = { Text("ملاحظات / رقم السند", maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false) },
+                        label = {
+                            Text(
+                                stringResource(R.string.suppliers_pay_supplier_debt_4),
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                                softWrap = false,
+                            )
+                        },
                         singleLine = true,
                         shape = RoundedCornerShape(10.dp),
                         modifier = Modifier.fillMaxWidth(),
@@ -150,7 +159,7 @@ fun PaySupplierDebtDialog(
                     ) {
                         TextButton(onClick = onDismiss) {
                             Text(
-                                "إلغاء",
+                                stringResource(R.string.common_cancel),
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis,
@@ -168,7 +177,13 @@ fun PaySupplierDebtDialog(
                             shape = RoundedCornerShape(10.dp),
                             colors = ButtonDefaults.buttonColors(containerColor = PosSuccess),
                         ) {
-                            Text("تأكيد السداد", color = Color.White, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+                            Text(
+                                stringResource(R.string.customers_customer_debt_2),
+                                color = Color.White,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                                softWrap = false,
+                            )
                         }
                     }
                 }

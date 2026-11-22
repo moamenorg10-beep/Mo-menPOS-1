@@ -36,12 +36,14 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
+import com.moamen.pos.R
 import com.moamen.pos.data.model.User
 import com.moamen.pos.data.model.UserRole
 import com.moamen.pos.ui.theme.PosPrimary
@@ -156,7 +158,9 @@ fun AddOrEditUserDialog(
                             .verticalScroll(rememberScrollState()),
                 ) {
                     Text(
-                        text = if (isEdit) "تعديل مستخدم وصلاحياته" else "إضافة مستخدم جديد",
+                        text = if (isEdit) stringResource(
+                            R.string.add_or_edit_user_dialog_18,
+                        ) else stringResource(R.string.add_or_edit_user_dialog_1),
                         fontWeight = FontWeight.Bold,
                         fontSize = 17.sp,
                         color = PosPrimary,
@@ -166,7 +170,14 @@ fun AddOrEditUserDialog(
                     OutlinedTextField(
                         value = displayName,
                         onValueChange = { displayName = it },
-                        label = { Text("الاسم الظاهر", maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false) },
+                        label = {
+                            Text(
+                                stringResource(R.string.add_or_edit_user_dialog_10),
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                                softWrap = false,
+                            )
+                        },
                         singleLine = true,
                         shape = RoundedCornerShape(10.dp),
                         modifier = Modifier.fillMaxWidth(),
@@ -184,7 +195,9 @@ fun AddOrEditUserDialog(
                     OutlinedTextField(
                         value = username,
                         onValueChange = { username = it },
-                        label = { Text("اسم المستخدم", maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false) },
+                        label = {
+                            Text(stringResource(R.string.common_20), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+                        },
                         singleLine = true,
                         enabled = !isEdit || user.username != "admin",
                         shape = RoundedCornerShape(10.dp),
@@ -203,7 +216,9 @@ fun AddOrEditUserDialog(
                         OutlinedTextField(
                             value = password,
                             onValueChange = { password = it },
-                            label = { Text("كلمة المرور", maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false) },
+                            label = {
+                                Text(stringResource(R.string.common_14), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+                            },
                             singleLine = true,
                             shape = RoundedCornerShape(10.dp),
                             modifier = Modifier.fillMaxWidth(),
@@ -220,17 +235,25 @@ fun AddOrEditUserDialog(
                     Spacer(modifier = Modifier.height(14.dp))
 
                     // قوالب الأدوار السريعة
-                    Text("قوالب الصلاحيات الجاهزة:", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+                    Text(
+                        stringResource(R.string.add_or_edit_user_dialog_19),
+                        fontSize = 12.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        softWrap = false,
+                    )
                     Spacer(modifier = Modifier.height(6.dp))
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.spacedBy(6.dp),
                     ) {
                         listOf(
-                            "ADMIN" to "مدير عام",
-                            "CASHIER" to "كاشير",
-                            "SUPERVISOR" to "مشرف",
-                            "INVENTORY_MANAGER" to "مخازن",
+                            "ADMIN" to stringResource(R.string.add_or_edit_user_dialog_3),
+                            "CASHIER" to stringResource(R.string.common_31),
+                            "SUPERVISOR" to stringResource(R.string.add_or_edit_user_dialog_4),
+                            "INVENTORY_MANAGER" to stringResource(R.string.add_or_edit_user_dialog_2),
                         ).forEach { (rKey, rLabel) ->
                             FilterChip(
                                 selected = role == rKey,
@@ -251,21 +274,29 @@ fun AddOrEditUserDialog(
                     HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
                     Spacer(modifier = Modifier.height(10.dp))
 
-                    Text("تخصيص الصلاحيات الفردية بالتفصيل:", fontSize = 13.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+                    Text(
+                        stringResource(R.string.add_or_edit_user_dialog_16),
+                        fontSize = 13.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.onSurface,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        softWrap = false,
+                    )
                     Spacer(modifier = Modifier.height(8.dp))
 
-                    PermissionSwitchRow("نقطة البيع والكاشير (POS)", canAccessPos) { canAccessPos = it }
-                    PermissionSwitchRow("المخزون والمواد الخام وتنبيهات النقص", canAccessInventory) { canAccessInventory = it }
-                    PermissionSwitchRow("الاستعلامات والتقارير المالية والأرباح", canAccessReports) { canAccessReports = it }
-                    PermissionSwitchRow("المشتريات وفواتير الموردين", canAccessPurchases) { canAccessPurchases = it }
-                    PermissionSwitchRow("الصندوق وحركة الخزينة والدرج", canAccessCashSafe) { canAccessCashSafe = it }
-                    PermissionSwitchRow("تسجيل المصروفات النثرية", canAccessExpenses) { canAccessExpenses = it }
-                    PermissionSwitchRow("المرتجعات واسترجاع الفواتير", canAccessReturns) { canAccessReturns = it }
-                    PermissionSwitchRow("محرك الرسيبي وحساب تكلفة الوجبات BOM", canAccessRecipes) { canAccessRecipes = it }
-                    PermissionSwitchRow("إدارة الورديات وتقارير Z و X", canAccessShifts) { canAccessShifts = it }
-                    PermissionSwitchRow("الإعدادات العامة والنسخ الاحتياطي", canAccessSettings) { canAccessSettings = it }
-                    PermissionSwitchRow("البيع الآجل على حساب العميل", canSellOnCredit) { canSellOnCredit = it }
-                    PermissionSwitchRow("إدارة المستخدمين وتعديل الصلاحيات", canManageUsers) { canManageUsers = it }
+                    PermissionSwitchRow(stringResource(R.string.add_or_edit_user_dialog_21), canAccessPos) { canAccessPos = it }
+                    PermissionSwitchRow(stringResource(R.string.add_or_edit_user_dialog_13), canAccessInventory) { canAccessInventory = it }
+                    PermissionSwitchRow(stringResource(R.string.add_or_edit_user_dialog_9), canAccessReports) { canAccessReports = it }
+                    PermissionSwitchRow(stringResource(R.string.add_or_edit_user_dialog_15), canAccessPurchases) { canAccessPurchases = it }
+                    PermissionSwitchRow(stringResource(R.string.add_or_edit_user_dialog_12), canAccessCashSafe) { canAccessCashSafe = it }
+                    PermissionSwitchRow(stringResource(R.string.add_or_edit_user_dialog_17), canAccessExpenses) { canAccessExpenses = it }
+                    PermissionSwitchRow(stringResource(R.string.add_or_edit_user_dialog_14), canAccessReturns) { canAccessReturns = it }
+                    PermissionSwitchRow(stringResource(R.string.add_or_edit_user_dialog_20), canAccessRecipes) { canAccessRecipes = it }
+                    PermissionSwitchRow(stringResource(R.string.add_or_edit_user_dialog_6), canAccessShifts) { canAccessShifts = it }
+                    PermissionSwitchRow(stringResource(R.string.add_or_edit_user_dialog_8), canAccessSettings) { canAccessSettings = it }
+                    PermissionSwitchRow(stringResource(R.string.add_or_edit_user_dialog_11), canSellOnCredit) { canSellOnCredit = it }
+                    PermissionSwitchRow(stringResource(R.string.add_or_edit_user_dialog_5), canManageUsers) { canManageUsers = it }
 
                     Spacer(modifier = Modifier.height(18.dp))
 
@@ -274,7 +305,13 @@ fun AddOrEditUserDialog(
                         horizontalArrangement = Arrangement.End,
                     ) {
                         TextButton(onClick = onDismiss) {
-                            Text("إلغاء", color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+                            Text(
+                                stringResource(R.string.common_cancel),
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                                softWrap = false,
+                            )
                         }
                         Spacer(modifier = Modifier.width(8.dp))
                         Button(
@@ -320,7 +357,14 @@ fun AddOrEditUserDialog(
                             },
                             colors = ButtonDefaults.buttonColors(containerColor = PosPrimary),
                         ) {
-                            Text(if (isEdit) "حفظ التعديلات" else "إضافة المستخدم", maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+                            Text(
+                                if (isEdit) stringResource(
+                                    R.string.common_save_changes,
+                                ) else stringResource(R.string.add_or_edit_user_dialog_7),
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                                softWrap = false,
+                            )
                         }
                     }
                 }

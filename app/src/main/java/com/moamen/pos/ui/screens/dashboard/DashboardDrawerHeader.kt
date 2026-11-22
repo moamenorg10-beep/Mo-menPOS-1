@@ -30,11 +30,13 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
+import com.moamen.pos.R
 import com.moamen.pos.data.model.User
 import com.moamen.pos.ui.icons.DarkMode
 import com.moamen.pos.ui.icons.LightMode
@@ -88,14 +90,14 @@ fun LazyListScope.DashboardDrawerHeaderItem(
                             if (resolvedLogo.isNotBlank()) {
                                 AsyncImage(
                                     model = resolvedLogo,
-                                    contentDescription = "شعار المتجر",
+                                    contentDescription = stringResource(R.string.dashboard_drawer_header_6),
                                     contentScale = ContentScale.Crop,
                                     modifier = Modifier.fillMaxSize(),
                                 )
                             } else {
                                 Icon(
                                     Icons.Default.Storefront,
-                                    contentDescription = "أيقونة المتجر",
+                                    contentDescription = stringResource(R.string.login_screen_1),
                                     tint = Color.White,
                                     modifier = Modifier.size(24.dp),
                                 )
@@ -145,13 +147,17 @@ fun LazyListScope.DashboardDrawerHeaderItem(
                     ) {
                         Icon(
                             imageVector = if (appSettings.isDarkMode) Icons.Default.DarkMode else Icons.Default.LightMode,
-                            contentDescription = if (appSettings.isDarkMode) "تفعيل الوضع الفاتح" else "تفعيل الوضع الداكن",
+                            contentDescription = if (appSettings.isDarkMode) stringResource(
+                                R.string.dashboard_drawer_header_4,
+                            ) else stringResource(R.string.dashboard_drawer_header_3),
                             tint = if (appSettings.isDarkMode) CarbonYellow30 else Color.White,
                             modifier = Modifier.size(16.dp),
                         )
                         Spacer(modifier = Modifier.width(5.dp))
                         Text(
-                            text = if (appSettings.isDarkMode) "داكن" else "فاتح",
+                            text = if (appSettings.isDarkMode) stringResource(
+                                R.string.dashboard_drawer_header_5,
+                            ) else stringResource(R.string.dashboard_drawer_header_1),
                             color = Color.White,
                             fontSize = 11.5.sp,
                             fontWeight = FontWeight.Bold,
@@ -193,7 +199,7 @@ fun LazyListScope.DashboardDrawerHeaderItem(
 
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text(
-                        text = "تبديل",
+                        text = stringResource(R.string.dashboard_drawer_header_2),
                         color = MaterialTheme.colorScheme.primary,
                         fontSize = 11.sp,
                         fontWeight = FontWeight.Bold,
@@ -205,7 +211,7 @@ fun LazyListScope.DashboardDrawerHeaderItem(
                                 }.padding(4.dp),
                     )
                     Text(
-                        text = "الصلاحيات",
+                        text = stringResource(R.string.user_card_components_1),
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         fontSize = 11.sp,
                         fontWeight = FontWeight.Bold,

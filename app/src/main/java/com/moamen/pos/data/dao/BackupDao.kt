@@ -42,6 +42,7 @@ import com.moamen.pos.data.model.VariantRecipe
 
 /** الاستعادة الكاملة لقاعدة البيانات. جزء من PosDao (خطة التقسيم، المرحلة 3.1). */
 interface BackupDao :
+    CartDraftDao,
     HeldInvoiceDao,
     PurchaseDao,
     ReturnsDao,
@@ -262,6 +263,7 @@ interface BackupDao :
 }
 
 private suspend fun BackupDao.clearTablesForRestore(restoreExtendedData: Boolean) {
+    clearCartDraftRow() // المسودة خاصة بالجهاز وبمعرّفات القاعدة القديمة: ما ترجعش بعد الاستعادة أو التهيئة
     deleteAllCustomerPhones()
     deleteAllCustomerAddresses()
     deleteAllCustomerPayments()

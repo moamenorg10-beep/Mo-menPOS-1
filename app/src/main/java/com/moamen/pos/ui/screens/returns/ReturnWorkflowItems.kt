@@ -27,10 +27,12 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.moamen.pos.R
 import com.moamen.pos.data.model.Order
 import com.moamen.pos.data.model.OrderItem
 import com.moamen.pos.data.model.OrderType
@@ -70,7 +72,7 @@ fun LazyListScope.ReturnSelectedOrderBanner(
                 // button until their text wrapped letter by letter.
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        text = "الفاتورة المحددة",
+                        text = stringResource(R.string.returns_return_workflow_items_4),
                         fontWeight = FontWeight.Bold,
                         fontSize = 12.sp,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -104,14 +106,14 @@ fun LazyListScope.ReturnSelectedOrderBanner(
                     }
                     Spacer(modifier = Modifier.height(4.dp))
                     Text(
-                        text = "العميل: ${order.customerName}",
+                        text = stringResource(R.string.common_22, order.customerName),
                         fontSize = 12.sp,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                     )
                     Text(
-                        text = "الإجمالي: ${Money.format(order.totalAmount)} $currency",
+                        text = stringResource(R.string.returns_return_workflow_items_2, Money.format(order.totalAmount), currency),
                         fontSize = 12.sp,
                         fontWeight = FontWeight.SemiBold,
                         color = MaterialTheme.colorScheme.onSurface,
@@ -129,7 +131,14 @@ fun LazyListScope.ReturnSelectedOrderBanner(
                     shape = RoundedCornerShape(8.dp),
                     contentPadding = PaddingValues(horizontal = 14.dp, vertical = 6.dp),
                 ) {
-                    Text("تغيير", fontSize = 12.sp, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+                    Text(
+                        stringResource(R.string.common_27),
+                        fontSize = 12.sp,
+                        fontWeight = FontWeight.Bold,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        softWrap = false,
+                    )
                 }
             }
         }
@@ -149,9 +158,9 @@ fun LazyListScope.ReturnInvoiceDetailsItem(
             }
         val typeLabel =
             when (order.orderType) {
-                OrderType.DELIVERY -> "دليفري (توصيل)"
-                OrderType.TAKEAWAY -> "سفري"
-                else -> "صالة"
+                OrderType.DELIVERY -> stringResource(R.string.returns_return_workflow_items_9)
+                OrderType.TAKEAWAY -> stringResource(R.string.common_29)
+                else -> stringResource(R.string.common_30)
             }
 
         Card(
@@ -162,21 +171,33 @@ fun LazyListScope.ReturnInvoiceDetailsItem(
         ) {
             Column(modifier = Modifier.padding(14.dp)) {
                 Text(
-                    text = "تفاصيل الحساب والرسوم بالفاتورة الأصلية",
+                    text = stringResource(R.string.returns_return_workflow_items_6),
                     fontWeight = FontWeight.Bold,
                     fontSize = 13.sp,
                     color = PosPrimary,
                 )
                 Spacer(modifier = Modifier.height(8.dp))
                 Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                    Text("نوع الطلب: $typeLabel", fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text(
+                        stringResource(R.string.returns_return_workflow_items_11, typeLabel),
+                        fontSize = 11.sp,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
                     if (order.customerPhone.isNotBlank()) {
-                        Text("الهاتف: ${order.customerPhone}", fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        Text(
+                            stringResource(R.string.returns_return_workflow_items_5, order.customerPhone),
+                            fontSize = 11.sp,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
                     }
                 }
                 if (order.customerAddress.isNotBlank()) {
                     Spacer(modifier = Modifier.height(2.dp))
-                    Text("العنوان: ${order.customerAddress}", fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text(
+                        stringResource(R.string.common_9, order.customerAddress),
+                        fontSize = 11.sp,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
                 }
 
                 Spacer(modifier = Modifier.height(8.dp))
@@ -184,27 +205,43 @@ fun LazyListScope.ReturnInvoiceDetailsItem(
                 Spacer(modifier = Modifier.height(8.dp))
 
                 Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                    Text("مجموع الأصناف:", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text(
+                        stringResource(R.string.pos_cart_totals_and_actions_1),
+                        fontSize = 12.sp,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
                     Text("${Money.format(itemsSubtotal)} $currency", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface)
                 }
                 if (order.discountAmount > 0L) {
                     Spacer(modifier = Modifier.height(4.dp))
                     Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                        Text("خصم الفاتورة:", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        Text(
+                            stringResource(R.string.returns_return_workflow_items_8),
+                            fontSize = 12.sp,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
                         Text("-${Money.format(order.discountAmount)} $currency", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = PosDanger)
                     }
                 }
                 if (order.deliveryFee > 0L) {
                     Spacer(modifier = Modifier.height(4.dp))
                     Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                        Text("رسوم التوصيل:", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        Text(
+                            stringResource(R.string.returns_return_workflow_items_10),
+                            fontSize = 12.sp,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
                         Text("+${Money.format(order.deliveryFee)} $currency", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface)
                     }
                 }
                 if (order.taxAmount > 0L) {
                     Spacer(modifier = Modifier.height(4.dp))
                     Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                        Text("الضريبة:", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        Text(
+                            stringResource(R.string.returns_return_workflow_items_3),
+                            fontSize = 12.sp,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
                         Text("${Money.format(order.taxAmount)} $currency", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface)
                     }
                 }
@@ -212,7 +249,12 @@ fun LazyListScope.ReturnInvoiceDetailsItem(
                 HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
                 Spacer(modifier = Modifier.height(6.dp))
                 Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                    Text("الإجمالي الكلي للفاتورة:", fontSize = 13.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface)
+                    Text(
+                        stringResource(R.string.returns_return_workflow_items_1),
+                        fontSize = 13.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.onSurface,
+                    )
                     Text("${Money.format(order.totalAmount)} $currency", fontSize = 14.sp, fontWeight = FontWeight.Black, color = PosPrimary)
                 }
             }
@@ -255,13 +297,13 @@ fun LazyListScope.ReturnItemsSelectionItem(
                     Spacer(modifier = Modifier.width(10.dp))
                     Column {
                         Text(
-                            text = "حدد كمية الأصناف المراد إرجاعها",
+                            text = stringResource(R.string.returns_return_workflow_items_7),
                             fontWeight = FontWeight.Bold,
                             fontSize = 15.sp,
                             color = MaterialTheme.colorScheme.onSurface,
                         )
                         Text(
-                            text = "يمكنك إرجاع الفاتورة كاملة أو أصناف محددة منها",
+                            text = stringResource(R.string.returns_return_workflow_items_12),
                             fontSize = 11.sp,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )

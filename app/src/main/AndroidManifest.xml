@@ -10,11 +10,14 @@
     <uses-permission android:name="android.permission.BLUETOOTH" android:maxSdkVersion="30" />
     <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" android:maxSdkVersion="30" />
     <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
-    <!-- BLUETOOTH_SCAN is only used to cancel discovery before connecting to a paired printer; the app never derives location from Bluetooth scans. -->
+    <!-- BLUETOOTH_SCAN: cancels discovery before connecting to a paired printer, and (printer auto-discovery, plan phase 9) searches for nearby unpaired printers; the app never derives location from Bluetooth scans. -->
     <uses-permission
         android:name="android.permission.BLUETOOTH_SCAN"
         android:usesPermissionFlags="neverForLocation"
         tools:targetApi="s" />
+    <!-- Android 11 and older only: the system requires a location permission to search for nearby Bluetooth devices (printer auto-discovery). The app never reads the location. -->
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" android:maxSdkVersion="30" />
+    <uses-feature android:name="android.hardware.location" android:required="false" />
 
     <!-- Telephony & Caller ID Permissions -->
     <uses-permission android:name="android.permission.READ_PHONE_STATE" />

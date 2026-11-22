@@ -38,9 +38,11 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.moamen.pos.R
 import com.moamen.pos.data.model.CartItem
 import com.moamen.pos.data.model.ProductAddon
 import com.moamen.pos.ui.components.ResponsiveDialog
@@ -101,7 +103,7 @@ fun ItemCustomizationDialog(
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Icon(Icons.Default.Restaurant, contentDescription = null, tint = PosPrimary, modifier = Modifier.size(28.dp))
                     Spacer(modifier = Modifier.width(UiSpacing.small))
-                    Text("إضافات وملاحظات الصنف", fontWeight = FontWeight.Bold, fontSize = 16.sp)
+                    Text(stringResource(R.string.pos_item_customization_dialog_2), fontWeight = FontWeight.Bold, fontSize = 16.sp)
                 }
 
                 Spacer(modifier = Modifier.height(UiSpacing.small))
@@ -124,7 +126,7 @@ fun ItemCustomizationDialog(
                                 color = PosPrimary,
                             )
                             Text(
-                                text = "الكمية: ${item.quantity.formatQty()}",
+                                text = stringResource(R.string.pos_item_customization_dialog_7, item.quantity.formatQty()),
                                 fontWeight = FontWeight.Bold,
                                 fontSize = 12.sp,
                                 color = MaterialTheme.colorScheme.onSurface,
@@ -138,12 +140,16 @@ fun ItemCustomizationDialog(
                             horizontalArrangement = Arrangement.SpaceBetween,
                         ) {
                             Text(
-                                text = "السعر الأساسي: ${Money.format(basePrice)} $currencySymbol",
+                                text = stringResource(R.string.pos_item_customization_dialog_6, Money.format(basePrice), currencySymbol),
                                 fontSize = 11.5.sp,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
                             Text(
-                                text = if (addonsExtraUnit > 0) "+ إضافات: ${Money.format(addonsExtraUnit)} $currencySymbol" else "بدون إضافات",
+                                text = if (addonsExtraUnit > 0) stringResource(
+                                    R.string.pos_item_customization_dialog_1,
+                                    Money.format(addonsExtraUnit),
+                                    currencySymbol,
+                                ) else stringResource(R.string.pos_item_customization_dialog_8),
                                 fontSize = 11.5.sp,
                                 fontWeight = FontWeight.Bold,
                                 color = if (addonsExtraUnit > 0) PosSuccess else MaterialTheme.colorScheme.onSurfaceVariant,
@@ -155,7 +161,7 @@ fun ItemCustomizationDialog(
                             horizontalArrangement = Arrangement.SpaceBetween,
                         ) {
                             Text(
-                                text = "الإجمالي للصنف:",
+                                text = stringResource(R.string.pos_item_customization_dialog_5),
                                 fontSize = 12.5.sp,
                                 fontWeight = FontWeight.Bold,
                                 color = MaterialTheme.colorScheme.onSurface,
@@ -173,7 +179,7 @@ fun ItemCustomizationDialog(
                 if (allAddons.isNotEmpty()) {
                     Spacer(modifier = Modifier.height(14.dp))
                     Text(
-                        text = "اختر الإضافات المطلوبة (تُضاف للسعر وتُخصم من المخزون):",
+                        text = stringResource(R.string.pos_item_customization_dialog_3),
                         fontSize = 12.5.sp,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.onSurface,
@@ -228,7 +234,7 @@ fun ItemCustomizationDialog(
 
                 Spacer(modifier = Modifier.height(14.dp))
                 Text(
-                    text = "تعليمات وملاحظات التحضير للمطبخ:",
+                    text = stringResource(R.string.pos_item_customization_dialog_14),
                     fontSize = 12.5.sp,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.onSurface,
@@ -238,8 +244,8 @@ fun ItemCustomizationDialog(
                 OutlinedTextField(
                     value = noteInput,
                     onValueChange = { noteInput = it },
-                    label = { Text("ملاحظة المطبخ") },
-                    placeholder = { Text("مثال: بدون بصل، سبايسي، زياده صوص...") },
+                    label = { Text(stringResource(R.string.pos_item_customization_dialog_21)) },
+                    placeholder = { Text(stringResource(R.string.pos_item_customization_dialog_18)) },
                     modifier = Modifier.fillMaxWidth(),
                     maxLines = 3,
                     singleLine = false,
@@ -247,7 +253,12 @@ fun ItemCustomizationDialog(
                 )
 
                 Spacer(modifier = Modifier.height(10.dp))
-                Text("اختيارات سريعة مجهزة:", fontSize = 11.5.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(
+                    stringResource(R.string.pos_item_customization_dialog_4),
+                    fontSize = 11.5.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
                 Spacer(modifier = Modifier.height(6.dp))
 
                 FlowRow(
@@ -255,7 +266,16 @@ fun ItemCustomizationDialog(
                     horizontalArrangement = Arrangement.spacedBy(6.dp),
                     verticalArrangement = Arrangement.spacedBy(6.dp),
                 ) {
-                    listOf("بدون بصل", "سبايسي / حار", "بدون مخلل", "زيادة صوص", "مستوي جيداً", "بدون ثوم", "بدون طماطم", "بدون شطة").forEach { preset ->
+                    listOf(
+                        stringResource(R.string.pos_item_customization_dialog_9),
+                        stringResource(R.string.pos_item_customization_dialog_17),
+                        stringResource(R.string.pos_item_customization_dialog_13),
+                        stringResource(R.string.pos_item_customization_dialog_16),
+                        stringResource(R.string.pos_item_customization_dialog_19),
+                        stringResource(R.string.pos_item_customization_dialog_10),
+                        stringResource(R.string.pos_item_customization_dialog_12),
+                        stringResource(R.string.pos_item_customization_dialog_11),
+                    ).forEach { preset ->
                         val isPresetSelected = noteInput.contains(preset)
                         FilterChip(
                             selected = isPresetSelected,
@@ -295,7 +315,11 @@ fun ItemCustomizationDialog(
                         modifier = Modifier.weight(1f),
                     ) {
                         Text(
-                            text = if (addonsExtraUnit > 0) "حفظ وتطبيق (${Money.format(lineSubtotal)} $currencySymbol)" else "حفظ التعديلات",
+                            text = if (addonsExtraUnit > 0) stringResource(
+                                R.string.pos_item_customization_dialog_15,
+                                Money.format(lineSubtotal),
+                                currencySymbol,
+                            ) else stringResource(R.string.common_save_changes),
                             fontWeight = FontWeight.Bold,
                         )
                     }
@@ -308,11 +332,11 @@ fun ItemCustomizationDialog(
                                 },
                                 colors = ButtonDefaults.textButtonColors(contentColor = PosDanger),
                             ) {
-                                Text("مسح الإضافات والملاحظة")
+                                Text(stringResource(R.string.pos_item_customization_dialog_20))
                             }
                         }
                         TextButton(onClick = onDismiss) {
-                            Text("إلغاء")
+                            Text(stringResource(R.string.common_cancel))
                         }
                     }
                 }

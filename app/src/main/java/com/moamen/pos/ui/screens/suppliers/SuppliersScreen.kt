@@ -23,8 +23,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.moamen.pos.R
 import com.moamen.pos.ui.icons.Add
 import com.moamen.pos.ui.theme.PosPrimary
 import com.moamen.pos.ui.viewmodel.DataTransferViewModel
@@ -74,7 +76,7 @@ fun SuppliersScreen(
             if (uri != null && csvContent != null) {
                 val success = BackupHelper.writeTextToUri(context, uri, csvContent)
                 if (success) {
-                    Toast.makeText(context, "تم تصدير الموردين إلى ملف Excel بنجاح!", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(context, context.getString(R.string.suppliers_screen_2), Toast.LENGTH_SHORT).show()
                 }
             }
             uiState.pendingCsvContent = null
@@ -111,7 +113,7 @@ fun SuppliersScreen(
                 contentColor = Color.White,
                 modifier = Modifier.testTag("add_supplier_fab"),
             ) {
-                Icon(Icons.Default.Add, contentDescription = "إضافة مورد")
+                Icon(Icons.Default.Add, contentDescription = stringResource(R.string.suppliers_screen_1))
             }
         },
     ) { innerPadding ->

@@ -37,10 +37,12 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.moamen.pos.R
 import com.moamen.pos.data.model.Product
 import com.moamen.pos.data.model.ProductVariantView
 import com.moamen.pos.data.model.StockItem
@@ -101,7 +103,11 @@ internal fun VariantEditorDialog(
     AlertDialog(
         onDismissRequest = onDismiss,
         title = {
-            Text(if (old == null) "إضافة متغير" else "تعديل المتغير", fontWeight = FontWeight.Bold, fontSize = 17.sp)
+            Text(
+                if (old == null) stringResource(R.string.product_variants_dialog_1) else stringResource(R.string.variant_editor_dialog_11),
+                fontWeight = FontWeight.Bold,
+                fontSize = 17.sp,
+            )
         },
         text = {
             LazyColumn(verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -109,7 +115,7 @@ internal fun VariantEditorDialog(
                     OutlinedTextField(
                         value = name,
                         onValueChange = { name = it },
-                        label = { Text("اسم المتغير (مثال: جبنة موتزاريلا)") },
+                        label = { Text(stringResource(R.string.variant_editor_dialog_5)) },
                         modifier = Modifier.fillMaxWidth(),
                         singleLine = true,
                     )
@@ -118,7 +124,7 @@ internal fun VariantEditorDialog(
                     OutlinedTextField(
                         value = priceText,
                         onValueChange = { priceText = it },
-                        label = { Text("سعر المتغير ($currencySymbol) - فارغ = سعر المنتج") },
+                        label = { Text(stringResource(R.string.variant_editor_dialog_15, currencySymbol)) },
                         isError = !priceValid,
                         modifier = Modifier.fillMaxWidth(),
                         singleLine = true,
@@ -129,26 +135,26 @@ internal fun VariantEditorDialog(
                     OutlinedTextField(
                         value = barcode,
                         onValueChange = { barcode = it },
-                        label = { Text("باركود المتغير (اختياري)") },
+                        label = { Text(stringResource(R.string.variant_editor_dialog_9)) },
                         modifier = Modifier.fillMaxWidth(),
                         singleLine = true,
                     )
                 }
                 item {
                     Column {
-                        Text("وصفة المتغير", fontWeight = FontWeight.Bold, fontSize = 13.sp)
+                        Text(stringResource(R.string.variant_editor_dialog_20), fontWeight = FontWeight.Bold, fontSize = 13.sp)
                         Row(
                             modifier = Modifier.fillMaxWidth().clickable { mode = VariantStockMode.PRODUCT_RECIPE },
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
                             RadioButton(selected = mode == VariantStockMode.PRODUCT_RECIPE, onClick = { mode = VariantStockMode.PRODUCT_RECIPE })
                             Column(modifier = Modifier.weight(1f)) {
-                                Text("استخدام وصفة المنتج", fontSize = 13.sp)
+                                Text(stringResource(R.string.variant_editor_dialog_4), fontSize = 13.sp)
                                 Text(
                                     if (product.trackingMode == "RECIPE") {
-                                        "تُخصم مكونات وصفة «${product.name}» كما هي"
+                                        stringResource(R.string.variant_editor_dialog_12, product.name)
                                     } else {
-                                        "يُخصم مخزون المنتج نفسه كما هو"
+                                        stringResource(R.string.variant_editor_dialog_22)
                                     },
                                     fontSize = 11.sp,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -161,9 +167,9 @@ internal fun VariantEditorDialog(
                         ) {
                             RadioButton(selected = mode == VariantStockMode.OWN_RECIPE, onClick = { mode = VariantStockMode.OWN_RECIPE })
                             Column {
-                                Text("وصفة خاصة بهذا المتغير", fontSize = 13.sp)
+                                Text(stringResource(R.string.variant_editor_dialog_21), fontSize = 13.sp)
                                 Text(
-                                    "تحل محل وصفة المنتج بمكونات وكميات هذا المتغير فقط",
+                                    stringResource(R.string.variant_editor_dialog_10),
                                     fontSize = 11.sp,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 )
@@ -175,15 +181,19 @@ internal fun VariantEditorDialog(
                 if (mode == VariantStockMode.OWN_RECIPE) {
                     item {
                         Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                            Text("مكونات وصفة المتغير", fontWeight = FontWeight.Bold, fontSize = 13.sp)
+                            Text(stringResource(R.string.variant_editor_dialog_19), fontWeight = FontWeight.Bold, fontSize = 13.sp)
                             if (lines.isEmpty()) {
-                                Text("لم تُضف مكونات بعد.", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                Text(
+                                    stringResource(R.string.variant_editor_dialog_17),
+                                    fontSize = 12.sp,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                )
                             }
                             lines.forEachIndexed { index, line ->
                                 val item = stockItems.firstOrNull { it.id == line.stockItemId }
                                 Row(verticalAlignment = Alignment.CenterVertically) {
                                     Text(
-                                        item?.let { "${it.name} (${it.unit})" } ?: "صنف غير موجود",
+                                        item?.let { "${it.name} (${it.unit})" } ?: stringResource(R.string.variant_editor_dialog_16),
                                         modifier = Modifier.weight(1f),
                                         fontSize = 13.sp,
                                     )
@@ -196,28 +206,32 @@ internal fun VariantEditorDialog(
                                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                                     )
                                     IconButton(onClick = { lines.removeAt(index) }) {
-                                        Icon(Icons.Default.Delete, contentDescription = "حذف المكون", tint = PosDanger)
+                                        Icon(
+                                            Icons.Default.Delete,
+                                            contentDescription = stringResource(R.string.variant_editor_dialog_13),
+                                            tint = PosDanger,
+                                        )
                                     }
                                 }
                             }
                             HorizontalDivider()
                             val available = stockItems.filter { s -> lines.none { it.stockItemId == s.id } }
                             SearchableDropdown(
-                                label = "إضافة مكون",
+                                label = stringResource(R.string.recipe_engine_screen_1),
                                 options = available,
                                 selectedOption = available.firstOrNull { it.id == pickItemId },
                                 onOptionSelected = { pickItemId = it.id },
                                 optionToString = { it.name },
                                 itemSecondaryText = { it.unit },
-                                placeholder = "اختر المكون...",
-                                searchPlaceholder = "بحث عن مكون...",
+                                placeholder = stringResource(R.string.recipe_engine_screen_2),
+                                searchPlaceholder = stringResource(R.string.recipe_engine_screen_5),
                                 modifier = Modifier.fillMaxWidth(),
                             )
                             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                 OutlinedTextField(
                                     value = pickQty,
                                     onValueChange = { pickQty = it },
-                                    label = { Text("الكمية للوحدة") },
+                                    label = { Text(stringResource(R.string.variant_editor_dialog_8)) },
                                     modifier = Modifier.weight(1f),
                                     singleLine = true,
                                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
@@ -232,7 +246,7 @@ internal fun VariantEditorDialog(
                                         }
                                     },
                                     enabled = pickItemId != null && (pickQty.toDoubleOrNull() ?: 0.0) > 0.0,
-                                ) { Text("إضافة") }
+                                ) { Text(stringResource(R.string.common_add)) }
                             }
                         }
                     }
@@ -251,9 +265,9 @@ internal fun VariantEditorDialog(
                                 horizontalArrangement = Arrangement.SpaceBetween,
                             ) {
                                 Column(modifier = Modifier.weight(1f)) {
-                                    Text("خصم صنف من المخزون عند بيع المتغير", fontWeight = FontWeight.Bold, fontSize = 12.sp)
+                                    Text(stringResource(R.string.variant_editor_dialog_14), fontWeight = FontWeight.Bold, fontSize = 12.sp)
                                     Text(
-                                        "مثل الإضافات: تُخصم الكمية فوق الوصفة (مثلاً جبنة موتزاريلا 0.05 كجم)",
+                                        stringResource(R.string.variant_editor_dialog_18),
                                         fontSize = 10.sp,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                                     )
@@ -268,19 +282,19 @@ internal fun VariantEditorDialog(
                             }
                             if (linkToStock) {
                                 SearchableDropdown(
-                                    label = "الصنف من المخزون",
+                                    label = stringResource(R.string.variant_editor_dialog_6),
                                     options = stockItems,
                                     selectedOption = stockItems.firstOrNull { it.id == linkedItemId },
                                     onOptionSelected = { linkedItemId = it.id },
                                     optionToString = { "${it.name} (${it.unit})" },
-                                    placeholder = "اختر الصنف...",
-                                    searchPlaceholder = "ابحث بالمخزون...",
+                                    placeholder = stringResource(R.string.variant_editor_dialog_3),
+                                    searchPlaceholder = stringResource(R.string.variant_editor_dialog_1),
                                     modifier = Modifier.fillMaxWidth(),
                                 )
                                 OutlinedTextField(
                                     value = linkedQtyText,
                                     onValueChange = { linkedQtyText = it },
-                                    label = { Text("الكمية المخصومة لكل وحدة مباعة") },
+                                    label = { Text(stringResource(R.string.variant_editor_dialog_7)) },
                                     isError = (linkedQtyText.toDoubleOrNull() ?: 0.0) <= 0.0,
                                     modifier = Modifier.fillMaxWidth(),
                                     singleLine = true,
@@ -292,7 +306,7 @@ internal fun VariantEditorDialog(
                 }
                 if (!hasDeduction) {
                     item {
-                        Text("أضف مكوناً واحداً على الأقل أو اربط صنفاً من المخزون.", color = PosDanger, fontSize = 12.sp)
+                        Text(stringResource(R.string.variant_editor_dialog_2), color = PosDanger, fontSize = 12.sp)
                     }
                 }
             }
@@ -325,8 +339,8 @@ internal fun VariantEditorDialog(
                         if (ok) onSaved()
                     }
                 },
-            ) { Text("حفظ") }
+            ) { Text(stringResource(R.string.common_save)) }
         },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("إلغاء") } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.common_cancel)) } },
     )
 }

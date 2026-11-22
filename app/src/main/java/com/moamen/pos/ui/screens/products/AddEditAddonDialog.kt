@@ -31,10 +31,12 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.moamen.pos.R
 import com.moamen.pos.data.CategoryNames
 import com.moamen.pos.data.model.Category
 import com.moamen.pos.data.model.ProductAddon
@@ -92,7 +94,9 @@ fun AddEditAddonDialog(
                 Icon(Icons.Default.Extension, contentDescription = null, tint = PosPrimary)
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(
-                    text = if (addon == null) "إضافة خيار أو مكوّن إضافي" else "تعديل الإضافة",
+                    text = if (addon == null) stringResource(
+                        R.string.products_add_edit_addon_dialog_1,
+                    ) else stringResource(R.string.products_add_edit_addon_dialog_10),
                     fontWeight = FontWeight.Bold,
                     fontSize = 17.sp,
                 )
@@ -107,7 +111,7 @@ fun AddEditAddonDialog(
                     OutlinedTextField(
                         value = name,
                         onValueChange = { name = it },
-                        label = { Text("اسم الإضافة (مثال: جبن إضافي، صوص خاص...)") },
+                        label = { Text(stringResource(R.string.products_add_edit_addon_dialog_6)) },
                         modifier = Modifier.fillMaxWidth(),
                         singleLine = true,
                     )
@@ -116,17 +120,17 @@ fun AddEditAddonDialog(
                 item {
                     val catObj = categoriesList.firstOrNull { it.name == category }
                     SearchableStringDropdown(
-                        label = "الفئة المرتبطة",
+                        label = stringResource(R.string.products_add_edit_addon_dialog_7),
                         options = categoryNames,
                         selectedOption = category.ifBlank { CategoryNames.NONE_LABEL },
                         onOptionSelected = { category = if (it == CategoryNames.NONE_LABEL) "" else it },
-                        placeholder = "اختر الفئة...",
-                        searchPlaceholder = "بحث عن فئة...",
+                        placeholder = stringResource(R.string.products_add_edit_addon_dialog_2),
+                        searchPlaceholder = stringResource(R.string.products_add_edit_addon_dialog_3),
                         modifier = Modifier.fillMaxWidth(),
                     )
                     if (catObj?.hasAddons == true) {
                         Text(
-                            text = "✓ هذه الفئة تدعم الإضافات في شاشة المبيعات",
+                            text = stringResource(R.string.products_add_edit_addon_dialog_14),
                             fontSize = 11.sp,
                             color = PosSuccess,
                             modifier = Modifier.padding(top = 2.dp, start = 4.dp),
@@ -142,7 +146,7 @@ fun AddEditAddonDialog(
                         OutlinedTextField(
                             value = priceInput,
                             onValueChange = { priceInput = it },
-                            label = { Text("سعر البيع ($currencySymbol)") },
+                            label = { Text(stringResource(R.string.products_add_edit_addon_dialog_4, currencySymbol)) },
                             modifier = Modifier.weight(1f),
                             singleLine = true,
                             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
@@ -150,7 +154,7 @@ fun AddEditAddonDialog(
                         OutlinedTextField(
                             value = costInput,
                             onValueChange = { costInput = it },
-                            label = { Text("سعر التكلفة ($currencySymbol)") },
+                            label = { Text(stringResource(R.string.products_add_edit_addon_dialog_13, currencySymbol)) },
                             modifier = Modifier.weight(1f),
                             singleLine = true,
                             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
@@ -171,9 +175,13 @@ fun AddEditAddonDialog(
                                 horizontalArrangement = Arrangement.SpaceBetween,
                             ) {
                                 Column(modifier = Modifier.weight(1f)) {
-                                    Text("ربط بمادة خام من المخزون", fontWeight = FontWeight.Bold, fontSize = 12.sp)
                                     Text(
-                                        "خصم الكمية آلياً عند بيع هذه الإضافة",
+                                        stringResource(R.string.products_add_edit_addon_dialog_12),
+                                        fontWeight = FontWeight.Bold,
+                                        fontSize = 12.sp,
+                                    )
+                                    Text(
+                                        stringResource(R.string.products_add_edit_addon_dialog_11),
                                         fontSize = 10.sp,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                                     )
@@ -192,22 +200,22 @@ fun AddEditAddonDialog(
                                 val selectedStockName =
                                     stockItems.firstOrNull { it.id == selectedStockItemId }?.let { "${it.name} (${it.unit})" } ?: ""
                                 SearchableStringDropdown(
-                                    label = "المادة الخام من المخزون",
+                                    label = stringResource(R.string.products_add_edit_addon_dialog_9),
                                     options = stockOptions,
                                     selectedOption = selectedStockName,
                                     onOptionSelected = { chosen ->
                                         val item = stockItems.firstOrNull { "${it.name} (${it.unit})" == chosen }
                                         selectedStockItemId = item?.id
                                     },
-                                    placeholder = "اختر المادة الخام...",
-                                    searchPlaceholder = "ابحث بالمخزون...",
+                                    placeholder = stringResource(R.string.products_add_edit_addon_dialog_5),
+                                    searchPlaceholder = stringResource(R.string.variant_editor_dialog_1),
                                     modifier = Modifier.fillMaxWidth(),
                                 )
 
                                 OutlinedTextField(
                                     value = stockQtyInput,
                                     onValueChange = { stockQtyInput = it },
-                                    label = { Text("الكمية المخصومة لكل طلب") },
+                                    label = { Text(stringResource(R.string.products_add_edit_addon_dialog_8)) },
                                     modifier = Modifier.fillMaxWidth(),
                                     singleLine = true,
                                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
@@ -232,12 +240,12 @@ fun AddEditAddonDialog(
                     onSave(n, category, price, cost, if (linkToStock) selectedStockItemId else null, linkedQty)
                 },
             ) {
-                Text("حفظ")
+                Text(stringResource(R.string.common_save))
             }
         },
         dismissButton = {
             TextButton(onClick = onDismiss) {
-                Text("إلغاء")
+                Text(stringResource(R.string.common_cancel))
             }
         },
     )

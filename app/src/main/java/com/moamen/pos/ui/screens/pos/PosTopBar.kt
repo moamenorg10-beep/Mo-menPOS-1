@@ -17,11 +17,14 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.moamen.pos.R
 import com.moamen.pos.ui.icons.ArrowBack
 import com.moamen.pos.ui.icons.PauseCircle
+import com.moamen.pos.ui.icons.Restaurant
 import com.moamen.pos.ui.icons.ShoppingCart
 import com.moamen.pos.ui.theme.PosPrimary
 import com.moamen.pos.ui.theme.Red500
@@ -36,11 +39,13 @@ fun PosTopBar(
     cartCount: Int,
     onOpenHeldInvoices: () -> Unit,
     onOpenCart: () -> Unit,
+    showTableMap: Boolean = false,
+    onOpenTableMap: () -> Unit = {},
 ) {
     TopAppBar(
         title = {
             Text(
-                text = "نقطة البيع والكاشير",
+                text = stringResource(R.string.pos_top_bar_3),
                 fontWeight = FontWeight.Bold,
                 color = Color.White,
                 fontSize = 18.sp,
@@ -48,11 +53,21 @@ fun PosTopBar(
         },
         navigationIcon = {
             IconButton(onClick = onBack, modifier = Modifier.testTag("pos_back_button")) {
-                Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "رجوع", tint = Color.White)
+                Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.common_back), tint = Color.White)
             }
         },
         actions = {
             Spacer(modifier = Modifier.width(16.dp))
+            // خريطة الطاولات (لما تكون مفعّلة من الإعدادات)
+            if (showTableMap) {
+                IconButton(onClick = onOpenTableMap, modifier = Modifier.testTag("open_table_map_button")) {
+                    Icon(
+                        Icons.Default.Restaurant,
+                        contentDescription = stringResource(R.string.table_map_open),
+                        tint = Color.White,
+                    )
+                }
+            }
             // الفواتير المعلقة
             BadgedBox(
                 badge = {
@@ -73,7 +88,7 @@ fun PosTopBar(
             ) {
                 Icon(
                     Icons.Default.PauseCircle,
-                    contentDescription = "الفواتير المعلقة",
+                    contentDescription = stringResource(R.string.pos_top_bar_2),
                     tint = Color.White,
                 )
             }
@@ -100,7 +115,7 @@ fun PosTopBar(
             ) {
                 Icon(
                     Icons.Default.ShoppingCart,
-                    contentDescription = "السلة",
+                    contentDescription = stringResource(R.string.pos_top_bar_1),
                     tint = Color.White,
                 )
             }

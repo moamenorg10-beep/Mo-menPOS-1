@@ -14,6 +14,7 @@ import com.moamen.pos.util.AppSettingsManager
 import com.moamen.pos.util.BackupCrypto
 import com.moamen.pos.util.BackupHelper
 import com.moamen.pos.util.PreRestoreBackup
+import com.moamen.pos.util.TableMapStore
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -289,6 +290,7 @@ internal class BackupOperations(
                 AppSettingsManager.clearAll(context)
                 val printerPrefs = context.getSharedPreferences("momen_pos_printer_prefs", android.content.Context.MODE_PRIVATE)
                 printerPrefs.edit { clear() }
+                context.getSharedPreferences(TableMapStore.PREFS_NAME, android.content.Context.MODE_PRIVATE).edit { clear() }
                 clearCurrentUser()
                 val defaultSettings = AppSettingsManager.resetToDefaults(context)
                 setAppSettings(defaultSettings)
@@ -334,6 +336,7 @@ internal class BackupOperations(
                             AppSettingsManager.clearAll(context)
                             val printerPrefs = context.getSharedPreferences("momen_pos_printer_prefs", android.content.Context.MODE_PRIVATE)
                             printerPrefs.edit { clear() }
+                            context.getSharedPreferences(TableMapStore.PREFS_NAME, android.content.Context.MODE_PRIVATE).edit { clear() }
                             true
                         }
                     } catch (e: kotlinx.coroutines.CancellationException) {

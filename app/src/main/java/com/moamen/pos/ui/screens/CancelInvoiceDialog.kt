@@ -52,6 +52,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -61,6 +62,7 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.moamen.pos.R
 import com.moamen.pos.data.DocumentNumbers
 import com.moamen.pos.data.model.Order
 import com.moamen.pos.data.model.OrderStatus
@@ -213,7 +215,7 @@ fun CancelInvoiceDialog(
                                     .size(36.dp)
                                     .background(Color.White.copy(alpha = 0.2f), CircleShape),
                         ) {
-                            Icon(Icons.Default.Close, contentDescription = "إغلاق", tint = Color.White)
+                            Icon(Icons.Default.Close, contentDescription = stringResource(R.string.common_close), tint = Color.White)
                         }
                     }
 
@@ -283,8 +285,8 @@ fun CancelInvoiceDialog(
                         InvoiceStatusFilterChips(
                             selectedFilter = selectedFilter,
                             onFilterSelected = { selectedFilter = it },
-                            activeLabel = "قابلة للإلغاء",
-                            doneLabel = "ملغاة",
+                            activeLabel = stringResource(R.string.cancel_invoice_dialog_18),
+                            doneLabel = stringResource(R.string.common_2),
                             accent = PosDanger,
                             doneKey = INVOICE_FILTER_CANCELLED,
                         )
@@ -294,7 +296,7 @@ fun CancelInvoiceDialog(
                         // Orders List (Sales)
                         if (filteredOrders.isEmpty()) {
                             CancelEmptyState(
-                                message = "لا توجد فواتير مبيعات مطابقة لخيارات البحث",
+                                message = stringResource(R.string.cancel_invoice_dialog_6),
                                 modifier =
                                     Modifier
                                         .fillMaxWidth()
@@ -330,7 +332,7 @@ fun CancelInvoiceDialog(
                         // Purchase Invoices List
                         if (filteredPurchases.isEmpty()) {
                             CancelEmptyState(
-                                message = "لا توجد فواتير مشتريات مطابقة لخيارات البحث",
+                                message = stringResource(R.string.cancel_invoice_dialog_7),
                                 modifier =
                                     Modifier
                                         .fillMaxWidth()
@@ -395,7 +397,7 @@ fun CancelInvoiceDialog(
             },
             title = {
                 Text(
-                    text = "تأكيد إلغاء فاتورة مشتريات ${invoiceNumberLtr(targetInvoice.invoiceNumber)}",
+                    text = stringResource(R.string.cancel_invoice_dialog_15, invoiceNumberLtr(targetInvoice.invoiceNumber)),
                     fontWeight = FontWeight.Bold,
                     fontSize = 17.sp,
                     textAlign = TextAlign.Center,
@@ -406,7 +408,7 @@ fun CancelInvoiceDialog(
             text = {
                 Column {
                     Text(
-                        text = "المورد: ${targetInvoice.supplierName}",
+                        text = stringResource(R.string.common_4, targetInvoice.supplierName),
                         fontWeight = FontWeight.Bold,
                         fontSize = 13.sp,
                     )
@@ -428,7 +430,7 @@ fun CancelInvoiceDialog(
                     OutlinedTextField(
                         value = cancelReason,
                         onValueChange = { cancelReason = it },
-                        label = { Text("سبب الإلغاء", maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                        label = { Text(stringResource(R.string.cancel_invoice_dialog_3), maxLines = 1, overflow = TextOverflow.Ellipsis) },
                         singleLine = true,
                         modifier = Modifier.fillMaxWidth(),
                     )
@@ -452,7 +454,7 @@ fun CancelInvoiceDialog(
             },
             dismissButton = {
                 TextButton(onClick = { purchaseInvoiceToCancel = null }, modifier = Modifier.height(44.dp)) {
-                    Text("تراجع", maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(stringResource(R.string.cancel_invoice_dialog_2), maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
             },
         )
@@ -485,7 +487,7 @@ fun CancelInvoiceDialog(
             },
             title = {
                 Text(
-                    text = "تأكيد إلغاء الفاتورة ${invoiceNumberLtr(targetOrder.orderNumber)}",
+                    text = stringResource(R.string.cancel_invoice_dialog_14, invoiceNumberLtr(targetOrder.orderNumber)),
                     fontWeight = FontWeight.Bold,
                     fontSize = 17.sp,
                     textAlign = TextAlign.Center,
@@ -504,7 +506,7 @@ fun CancelInvoiceDialog(
                     CancelItemsPreview(lines = previewLines, currency = appSettings.currencySymbol)
                     Spacer(modifier = Modifier.height(8.dp))
                     Text(
-                        text = "عند تأكيد الإلغاء سيتم فوراً:\n1. إرجاع جميع كميات المواد المباعة إلى المخزون تلقائياً.\n2. خصم المبلغ من رصيد الصندوق وإثبات حركة استرداد نقدية.\n3. تغيير حالة الفاتورة إلى 'ملغاة'.",
+                        text = stringResource(R.string.cancel_invoice_dialog_16),
                         fontSize = 12.sp,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         lineHeight = 18.sp,
@@ -513,7 +515,7 @@ fun CancelInvoiceDialog(
                     OutlinedTextField(
                         value = cancelReason,
                         onValueChange = { cancelReason = it },
-                        label = { Text("سبب الإلغاء", maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                        label = { Text(stringResource(R.string.cancel_invoice_dialog_3), maxLines = 1, overflow = TextOverflow.Ellipsis) },
                         singleLine = true,
                         modifier = Modifier.fillMaxWidth(),
                     )
@@ -537,7 +539,7 @@ fun CancelInvoiceDialog(
             },
             dismissButton = {
                 TextButton(onClick = { orderToCancel = null }, modifier = Modifier.height(44.dp)) {
-                    Text("تراجع", maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(stringResource(R.string.cancel_invoice_dialog_2), maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
             },
         )

@@ -45,6 +45,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.LayoutDirection
@@ -53,6 +54,7 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.moamen.pos.R
 import com.moamen.pos.data.DocumentNumbers
 import com.moamen.pos.data.model.OrderStatus
 import com.moamen.pos.data.model.PurchasePaymentStatus
@@ -139,7 +141,9 @@ fun EditInvoiceDialog(
                             Spacer(modifier = Modifier.width(10.dp))
                             Column {
                                 Text(
-                                    text = if (selectedTab == 0) "تعديل فاتورة مبيعات" else "تعديل فاتورة مشتريات",
+                                    text = if (selectedTab == 0) stringResource(
+                                        R.string.drawer_extra_dialogs_3,
+                                    ) else stringResource(R.string.drawer_extra_dialogs_4),
                                     fontWeight = FontWeight.Bold,
                                     fontSize = 17.sp,
                                     color = Color.White,
@@ -149,9 +153,9 @@ fun EditInvoiceDialog(
                                         if (selectedTab ==
                                             0
                                         ) {
-                                            "استرجاع الفاتورة للبيع وإعادة احتساب البنود"
+                                            stringResource(R.string.drawer_extra_dialogs_1)
                                         } else {
-                                            "تعديل بنود وتوريد فاتورة المشتريات والمخزون"
+                                            stringResource(R.string.drawer_extra_dialogs_2)
                                         },
                                     fontSize = 11.sp,
                                     color = Color.White.copy(alpha = 0.85f),
@@ -159,7 +163,7 @@ fun EditInvoiceDialog(
                             }
                         }
                         IconButton(onClick = onDismiss) {
-                            Icon(Icons.Default.Close, contentDescription = "إغلاق", tint = Color.White)
+                            Icon(Icons.Default.Close, contentDescription = stringResource(R.string.common_close), tint = Color.White)
                         }
                     }
 
@@ -176,7 +180,10 @@ fun EditInvoiceDialog(
                             },
                             text = {
                                 Text(
-                                    text = "فواتير المبيعات (${orders.count { it.status == OrderStatus.COMPLETED }})",
+                                    text = stringResource(
+                                        R.string.cancel_invoice_dialog_4,
+                                        orders.count { it.status == OrderStatus.COMPLETED },
+                                    ),
                                     fontWeight = FontWeight.Bold,
                                     fontSize = 13.sp,
                                 )
@@ -190,9 +197,9 @@ fun EditInvoiceDialog(
                             },
                             text = {
                                 Text(
-                                    text = "فواتير المشتريات (${purchaseInvoices.count {
+                                    text = stringResource(R.string.cancel_invoice_dialog_5, purchaseInvoices.count {
                                         it.paymentStatus != PurchasePaymentStatus.CANCELLED
-                                    }})",
+                                    }),
                                     fontWeight = FontWeight.Bold,
                                     fontSize = 13.sp,
                                 )
@@ -206,9 +213,9 @@ fun EditInvoiceDialog(
                         placeholder = {
                             Text(
                                 if (selectedTab == 0) {
-                                    "بحث برقم الفاتورة أو العميل..."
+                                    stringResource(R.string.common_11)
                                 } else {
-                                    "بحث برقم الفاتورة أو المورد..."
+                                    stringResource(R.string.common_24)
                                 },
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis,
@@ -218,7 +225,7 @@ fun EditInvoiceDialog(
                         trailingIcon = {
                             if (searchQuery.isNotEmpty()) {
                                 IconButton(onClick = { searchQuery = "" }) {
-                                    Icon(Icons.Default.Close, contentDescription = "مسح")
+                                    Icon(Icons.Default.Close, contentDescription = stringResource(R.string.common_clear))
                                 }
                             }
                         },
@@ -232,7 +239,7 @@ fun EditInvoiceDialog(
                     if (selectedTab == 0) {
                         if (activeOrders.isEmpty()) {
                             Box(modifier = Modifier.fillMaxSize().weight(1f), contentAlignment = Alignment.Center) {
-                                Text("لا توجد فواتير مبيعات نشطة متاحة للتعديل", color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                Text(stringResource(R.string.drawer_extra_dialogs_5), color = MaterialTheme.colorScheme.onSurfaceVariant)
                             }
                         } else {
                             LazyColumn(
@@ -261,7 +268,7 @@ fun EditInvoiceDialog(
                                         ) {
                                             Column(modifier = Modifier.weight(1f)) {
                                                 Text(
-                                                    "فاتورة ${invoiceNumberLtr(order.orderNumber)}",
+                                                    stringResource(R.string.common_1, invoiceNumberLtr(order.orderNumber)),
                                                     fontWeight = FontWeight.Bold,
                                                     fontSize = 14.sp,
                                                     color = MaterialTheme.colorScheme.primary,
@@ -291,7 +298,7 @@ fun EditInvoiceDialog(
                                                 modifier = Modifier.height(36.dp),
                                             ) {
                                                 Text(
-                                                    "تعديل",
+                                                    stringResource(R.string.common_edit),
                                                     fontWeight = FontWeight.Bold,
                                                     fontSize = 12.sp,
                                                     maxLines = 1,
@@ -306,7 +313,7 @@ fun EditInvoiceDialog(
                     } else {
                         if (activePurchases.isEmpty()) {
                             Box(modifier = Modifier.fillMaxSize().weight(1f), contentAlignment = Alignment.Center) {
-                                Text("لا توجد فواتير مشتريات نشطة متاحة للتعديل", color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                Text(stringResource(R.string.drawer_extra_dialogs_6), color = MaterialTheme.colorScheme.onSurfaceVariant)
                             }
                         } else {
                             LazyColumn(
@@ -321,9 +328,9 @@ fun EditInvoiceDialog(
                                 items(activePurchases, key = { LazyKeys.purchase(it.id) }) { inv ->
                                     val payTypeLabel =
                                         when (inv.paymentType) {
-                                            PurchasePaymentType.CREDIT -> "آجل"
-                                            PurchasePaymentType.BANK -> "تحويل بنكي"
-                                            else -> "نقدي"
+                                            PurchasePaymentType.CREDIT -> stringResource(R.string.common_credit)
+                                            PurchasePaymentType.BANK -> stringResource(R.string.common_25)
+                                            else -> stringResource(R.string.common_cash)
                                         }
                                     Card(
                                         shape = RoundedCornerShape(12.dp),
@@ -341,20 +348,24 @@ fun EditInvoiceDialog(
                                         ) {
                                             Column(modifier = Modifier.weight(1f)) {
                                                 Text(
-                                                    "فاتورة توريد ${invoiceNumberLtr(inv.invoiceNumber)}",
+                                                    stringResource(R.string.common_13, invoiceNumberLtr(inv.invoiceNumber)),
                                                     fontWeight = FontWeight.Bold,
                                                     fontSize = 14.sp,
                                                     color = MaterialTheme.colorScheme.primary,
                                                 )
                                                 Text(
-                                                    "المورد: ${inv.supplierName} • ${sdf.format(Date(inv.createdAt)).asLtr()}",
+                                                    stringResource(
+                                                        R.string.common_10,
+                                                        inv.supplierName,
+                                                        sdf.format(Date(inv.createdAt)).asLtr(),
+                                                    ),
                                                     fontSize = 11.sp,
                                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                                                 )
                                                 Text(
-                                                    "نوع الدفع: $payTypeLabel • الإجمالي: ${Money.format(
+                                                    stringResource(R.string.drawer_extra_dialogs_7, payTypeLabel, Money.format(
                                                         inv.totalAmount,
-                                                    )} ${appSettings.currencySymbol}",
+                                                    ), appSettings.currencySymbol),
                                                     fontSize = 11.sp,
                                                     color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.85f),
                                                 )
@@ -378,7 +389,7 @@ fun EditInvoiceDialog(
                                                 modifier = Modifier.height(36.dp),
                                             ) {
                                                 Text(
-                                                    "تعديل",
+                                                    stringResource(R.string.common_edit),
                                                     fontWeight = FontWeight.Bold,
                                                     fontSize = 12.sp,
                                                     maxLines = 1,

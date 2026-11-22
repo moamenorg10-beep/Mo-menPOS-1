@@ -34,11 +34,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.moamen.pos.R
 import com.moamen.pos.data.model.PurchasePaymentType
 import com.moamen.pos.data.model.UnitConversion
 import com.moamen.pos.ui.icons.AddShoppingCart
@@ -128,7 +130,7 @@ fun PurchasesScreen(
             TopAppBar(
                 title = {
                     Text(
-                        text = "المشتريات وتوريد المواد الخام",
+                        text = stringResource(R.string.purchases_screen_1),
                         fontWeight = FontWeight.Bold,
                         color = Color.White,
                         fontSize = 18.sp,
@@ -136,7 +138,11 @@ fun PurchasesScreen(
                 },
                 navigationIcon = {
                     IconButton(onClick = onBack, modifier = Modifier.testTag("purchases_back_button")) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "رجوع", tint = Color.White)
+                        Icon(
+                            Icons.AutoMirrored.Filled.ArrowBack,
+                            contentDescription = stringResource(R.string.common_back),
+                            tint = Color.White,
+                        )
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(containerColor = PosPrimary),
@@ -159,7 +165,11 @@ fun PurchasesScreen(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.SpaceBetween,
                 ) {
-                    Text("تعديل فاتورة التوريد ${invoiceNumberLtr(invoice.invoiceNumber)}", fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
+                    Text(
+                        stringResource(R.string.purchases_screen_2, invoiceNumberLtr(invoice.invoiceNumber)),
+                        fontWeight = FontWeight.Bold,
+                        modifier = Modifier.weight(1f),
+                    )
                     TextButton(onClick = {
                         suppliersViewModel.clearEditingPurchaseInvoice()
                         uiState.draftItems.clear()
@@ -167,7 +177,7 @@ fun PurchasesScreen(
                         uiState.notesInput = ""
                         uiState.paidAmountInput = ""
                     }) {
-                        Text("إلغاء التعديل")
+                        Text(stringResource(R.string.pos_cart_sheet_sections_1))
                     }
                 }
             }
@@ -190,7 +200,13 @@ fun PurchasesScreen(
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Icon(Icons.Default.AddShoppingCart, contentDescription = null, modifier = Modifier.size(18.dp))
                             Spacer(modifier = Modifier.width(6.dp))
-                            Text("فاتورة توريد", fontWeight = FontWeight.Bold, fontSize = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                            Text(
+                                stringResource(R.string.purchases_screen_4),
+                                fontWeight = FontWeight.Bold,
+                                fontSize = 13.sp,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                            )
                         }
                     },
                 )
@@ -201,7 +217,13 @@ fun PurchasesScreen(
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Icon(Icons.Default.History, contentDescription = null, modifier = Modifier.size(18.dp))
                             Spacer(modifier = Modifier.width(6.dp))
-                            Text("سجل المشتريات (${purchaseInvoices.size})", fontWeight = FontWeight.Bold, fontSize = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                            Text(
+                                stringResource(R.string.purchases_screen_3, purchaseInvoices.size),
+                                fontWeight = FontWeight.Bold,
+                                fontSize = 13.sp,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                            )
                         }
                     },
                 )

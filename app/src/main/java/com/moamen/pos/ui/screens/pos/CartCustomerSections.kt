@@ -28,10 +28,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.moamen.pos.R
 import com.moamen.pos.data.model.Customer
 import com.moamen.pos.data.model.DiscountType
 import com.moamen.pos.data.model.OrderType
@@ -63,7 +65,12 @@ fun CartCustomerHeader(
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text("ربط العميل والولاء بالفاتورة:", fontSize = 13.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface)
+        Text(
+            stringResource(R.string.pos_cart_customer_sections_11),
+            fontSize = 13.sp,
+            fontWeight = FontWeight.Bold,
+            color = MaterialTheme.colorScheme.onSurface,
+        )
         TextButton(
             onClick = { uiState.showCustomerPickerSheet = true },
             contentPadding =
@@ -72,7 +79,7 @@ fun CartCustomerHeader(
         ) {
             Icon(Icons.Default.PersonSearch, contentDescription = null, modifier = Modifier.size(16.dp), tint = PosPrimary)
             Spacer(modifier = Modifier.width(4.dp))
-            Text("اختيار عميل مسجل", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = PosPrimary)
+            Text(stringResource(R.string.pos_cart_customer_sections_4), fontSize = 12.sp, fontWeight = FontWeight.Bold, color = PosPrimary)
         }
     }
     Spacer(modifier = Modifier.height(4.dp))
@@ -92,7 +99,7 @@ fun CartDeliveryAddressField(
         val addressOptions = if (selectedCustomer != null) customerAddressOptions(selectedCustomer, viewModel) else emptyList()
         if (addressOptions.size > 1) {
             CartContactDropdownField(
-                label = "عنوان التوصيل السكني (شارع / شقة / معلم)",
+                label = stringResource(R.string.pos_cart_customer_sections_15),
                 icon = Icons.Default.LocationOn,
                 options = addressOptions,
                 selected = uiState.customerAddressInput,
@@ -109,8 +116,14 @@ fun CartDeliveryAddressField(
                 uiState.customerAddressInput = it
                 viewModel.setCustomerDetails(uiState.customerPhoneInput, it)
             },
-            label = { Text("عنوان التوصيل السكني (شارع / شقة / معلم)") },
-            leadingIcon = { Icon(Icons.Default.LocationOn, contentDescription = "عنوان التوصيل", modifier = Modifier.size(18.dp)) },
+            label = { Text(stringResource(R.string.pos_cart_customer_sections_15)) },
+            leadingIcon = {
+                Icon(
+                    Icons.Default.LocationOn,
+                    contentDescription = stringResource(R.string.pos_cart_customer_sections_14),
+                    modifier = Modifier.size(18.dp),
+                )
+            },
             singleLine = false,
             maxLines = 2,
             modifier = Modifier.fillMaxWidth(),
@@ -164,7 +177,9 @@ fun CartOrderDiscountCard(
                     Spacer(modifier = Modifier.width(8.dp))
                     Column {
                         Text(
-                            text = if (orderDiscountType != DiscountType.NONE) "خصم الفاتورة مفعل" else "إضافة خصم على الفاتورة بالكامل",
+                            text = if (orderDiscountType != DiscountType.NONE) stringResource(
+                                R.string.pos_cart_customer_sections_7,
+                            ) else stringResource(R.string.pos_cart_customer_sections_1),
                             fontWeight = FontWeight.Bold,
                             fontSize = 13.sp,
                             color = if (orderDiscountType != DiscountType.NONE) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurface,
@@ -172,11 +187,11 @@ fun CartOrderDiscountCard(
                         Text(
                             text =
                                 if (orderDiscountType == DiscountType.PERCENTAGE) {
-                                    "خصم بنسبة $orderDiscountValue%"
+                                    stringResource(R.string.pos_cart_customer_sections_9, orderDiscountValue)
                                 } else if (orderDiscountType == DiscountType.FIXED) {
-                                    "خصم بمبلغ $orderDiscountValue ${appSettings.currencySymbol}"
+                                    stringResource(R.string.pos_cart_customer_sections_8, orderDiscountValue, appSettings.currencySymbol)
                                 } else {
-                                    "خصم نسبة مئوية أو مبلغ ثابت"
+                                    stringResource(R.string.pos_cart_customer_sections_10)
                                 },
                             fontSize = 11.sp,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -189,10 +204,19 @@ fun CartOrderDiscountCard(
                         onClick = { viewModel.clearOrderDiscount() },
                         modifier = Modifier.size(24.dp),
                     ) {
-                        Icon(Icons.Default.Close, contentDescription = "إلغاء الخصم", tint = MaterialTheme.colorScheme.error)
+                        Icon(
+                            Icons.Default.Close,
+                            contentDescription = stringResource(R.string.pos_cart_customer_sections_2),
+                            tint = MaterialTheme.colorScheme.error,
+                        )
                     }
                 } else {
-                    Text("تعديل الخصم 🏷️", fontSize = 11.sp, fontWeight = FontWeight.Bold, color = PosPrimary)
+                    Text(
+                        stringResource(R.string.pos_cart_customer_sections_6),
+                        fontSize = 11.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = PosPrimary,
+                    )
                 }
             }
         }
@@ -207,7 +231,7 @@ fun CartPaymentMethodSelector(
 ) {
     // اختيار طريقة الدفع
     Text(
-        text = "طريقة الدفع:",
+        text = stringResource(R.string.pos_cart_customer_sections_13),
         fontSize = 13.sp,
         fontWeight = FontWeight.Bold,
         color = MaterialTheme.colorScheme.onSurface,
@@ -218,9 +242,9 @@ fun CartPaymentMethodSelector(
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         listOf(
-            Triple(PaymentMethod.CASH, "نقدي (كاش)", Icons.Default.LocalAtm),
-            Triple(PaymentMethod.CARD, "بطاقة (مدى)", Icons.Default.CreditCard),
-            Triple(PaymentMethod.QR, "رمز QR", Icons.Default.QrCode),
+            Triple(PaymentMethod.CASH, stringResource(R.string.pos_cart_customer_sections_16), Icons.Default.LocalAtm),
+            Triple(PaymentMethod.CARD, stringResource(R.string.pos_cart_customer_sections_5), Icons.Default.CreditCard),
+            Triple(PaymentMethod.QR, stringResource(R.string.pos_cart_customer_sections_12), Icons.Default.QrCode),
         ).forEach { (method, label, icon) ->
             val isSelected = uiState.selectedPaymentMethod == method
             Card(
@@ -348,7 +372,7 @@ internal fun CartContactDropdownField(
                     androidx.compose.material3.DropdownMenuItem(
                         text = {
                             Text(
-                                text = if (isPrimary) "$value (رئيسي)" else value,
+                                text = if (isPrimary) stringResource(R.string.pos_cart_customer_sections_3, value) else value,
                                 fontWeight = if (value == selected) FontWeight.Bold else FontWeight.Normal,
                             )
                         },

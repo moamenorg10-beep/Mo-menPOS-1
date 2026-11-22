@@ -40,10 +40,12 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.moamen.pos.R
 import com.moamen.pos.data.CategoryNames
 import com.moamen.pos.ui.icons.Add
 import com.moamen.pos.ui.icons.CheckCircle
@@ -80,9 +82,9 @@ fun ManageCategoriesDialog(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Text("إدارة فئات المنتجات", fontWeight = FontWeight.Bold, fontSize = 16.sp)
+                Text(stringResource(R.string.products_manage_categories_1), fontWeight = FontWeight.Bold, fontSize = 16.sp)
                 IconButton(onClick = onDismiss) {
-                    Icon(Icons.Default.Close, contentDescription = "إغلاق")
+                    Icon(Icons.Default.Close, contentDescription = stringResource(R.string.common_close))
                 }
             }
         },
@@ -105,12 +107,17 @@ fun ManageCategoriesDialog(
                         modifier = Modifier.padding(12.dp),
                         verticalArrangement = Arrangement.spacedBy(10.dp),
                     ) {
-                        Text("إضافة فئة جديدة:", fontWeight = FontWeight.Bold, fontSize = 12.sp, color = PosPrimary)
+                        Text(
+                            stringResource(R.string.products_manage_categories_4),
+                            fontWeight = FontWeight.Bold,
+                            fontSize = 12.sp,
+                            color = PosPrimary,
+                        )
 
                         OutlinedTextField(
                             value = newCategoryName,
                             onValueChange = { newCategoryName = it },
-                            label = { Text("اسم الفئة") },
+                            label = { Text(stringResource(R.string.products_manage_categories_5)) },
                             modifier = Modifier.fillMaxWidth(),
                             singleLine = true,
                             shape = RoundedCornerShape(8.dp),
@@ -123,11 +130,11 @@ fun ManageCategoriesDialog(
                         ) {
                             Row(verticalAlignment = Alignment.CenterVertically) {
                                 Checkbox(checked = newAllowDecimals, onCheckedChange = { newAllowDecimals = it })
-                                Text("وزن / عشري", fontSize = 11.sp)
+                                Text(stringResource(R.string.products_manage_categories_2), fontSize = 11.sp)
                             }
                             Row(verticalAlignment = Alignment.CenterVertically) {
                                 Checkbox(checked = newHasAddons, onCheckedChange = { newHasAddons = it })
-                                Text("إضافات (مطاعم)", fontSize = 11.sp)
+                                Text(stringResource(R.string.products_manage_categories_3), fontSize = 11.sp)
                             }
 
                             Button(
@@ -155,14 +162,19 @@ fun ManageCategoriesDialog(
                             ) {
                                 Icon(Icons.Default.Add, contentDescription = null, modifier = Modifier.size(16.dp))
                                 Spacer(modifier = Modifier.width(4.dp))
-                                Text("إضافة", fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                                Text(stringResource(R.string.common_add), fontSize = 12.sp, fontWeight = FontWeight.Bold)
                             }
                         }
                     }
                 }
 
                 // Section 2: List of Existing Categories
-                Text("الفئات الحالية:", fontWeight = FontWeight.Bold, fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurface)
+                Text(
+                    stringResource(R.string.products_manage_categories_6),
+                    fontWeight = FontWeight.Bold,
+                    fontSize = 12.sp,
+                    color = MaterialTheme.colorScheme.onSurface,
+                )
 
                 LazyColumn(
                     modifier = Modifier.fillMaxWidth().weight(1f),
@@ -172,7 +184,11 @@ fun ManageCategoriesDialog(
                     if (displayCategories.isEmpty()) {
                         item {
                             Box(modifier = Modifier.fillMaxWidth().padding(16.dp), contentAlignment = Alignment.Center) {
-                                Text("لا توجد فئات مضافة حالياً.", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                Text(
+                                    stringResource(R.string.products_manage_categories_8),
+                                    fontSize = 12.sp,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                )
                             }
                         }
                     } else {
@@ -219,10 +235,18 @@ fun ManageCategoriesDialog(
                                                 }
                                             },
                                         ) {
-                                            Icon(Icons.Default.CheckCircle, contentDescription = "حفظ", tint = PosSuccess)
+                                            Icon(
+                                                Icons.Default.CheckCircle,
+                                                contentDescription = stringResource(R.string.common_save),
+                                                tint = PosSuccess,
+                                            )
                                         }
                                         IconButton(onClick = { editingCategoryName = null }) {
-                                            Icon(Icons.Default.Close, contentDescription = "إلغاء", tint = PosDanger)
+                                            Icon(
+                                                Icons.Default.Close,
+                                                contentDescription = stringResource(R.string.common_cancel),
+                                                tint = PosDanger,
+                                            )
                                         }
                                     } else {
                                         // Display Mode Row
@@ -233,7 +257,7 @@ fun ManageCategoriesDialog(
                                                 if (cat.allowDecimalQty) {
                                                     Surface(shape = RoundedCornerShape(4.dp), color = PosSuccess.copy(alpha = 0.1f)) {
                                                         Text(
-                                                            "وزن / عشري",
+                                                            stringResource(R.string.products_manage_categories_2),
                                                             fontSize = 9.sp,
                                                             color = PosSuccess,
                                                             modifier = Modifier.padding(horizontal = 4.dp, vertical = 2.dp),
@@ -245,7 +269,7 @@ fun ManageCategoriesDialog(
                                                 if (cat.hasAddons) {
                                                     Surface(shape = RoundedCornerShape(4.dp), color = PosPrimary.copy(alpha = 0.1f)) {
                                                         Text(
-                                                            "دعم إضافات",
+                                                            stringResource(R.string.products_manage_categories_7),
                                                             fontSize = 9.sp,
                                                             color = PosPrimary,
                                                             modifier = Modifier.padding(horizontal = 4.dp, vertical = 2.dp),
@@ -266,7 +290,7 @@ fun ManageCategoriesDialog(
                                             ) {
                                                 Icon(
                                                     Icons.Default.Edit,
-                                                    contentDescription = "تعديل",
+                                                    contentDescription = stringResource(R.string.common_edit),
                                                     tint = PosPrimary,
                                                     modifier = Modifier.size(18.dp),
                                                 )
@@ -289,7 +313,7 @@ fun ManageCategoriesDialog(
                                             ) {
                                                 Icon(
                                                     Icons.Default.Delete,
-                                                    contentDescription = "حذف",
+                                                    contentDescription = stringResource(R.string.common_delete),
                                                     tint = PosDanger,
                                                     modifier = Modifier.size(18.dp),
                                                 )
@@ -306,7 +330,7 @@ fun ManageCategoriesDialog(
         confirmButton = {},
         dismissButton = {
             TextButton(onClick = onDismiss) {
-                Text("إلغاء", fontWeight = FontWeight.Bold)
+                Text(stringResource(R.string.common_cancel), fontWeight = FontWeight.Bold)
             }
         },
     )

@@ -16,12 +16,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.moamen.pos.R
 import com.moamen.pos.data.model.Product
 import com.moamen.pos.data.model.ProductView
 import com.moamen.pos.data.model.RecipeDetail
@@ -93,13 +95,13 @@ fun RecipeEngineScreen(
                 title = {
                     Column {
                         Text(
-                            text = "محرك الرسيبي وتكلفة الوجبات (BOM)",
+                            text = stringResource(R.string.recipe_engine_screen_22),
                             fontWeight = FontWeight.Bold,
                             color = Color.White,
                             fontSize = 17.sp,
                         )
                         Text(
-                            text = "ربط المكونات بالمنتجات لحساب التكلفة والخصم التلقائي للمخزون",
+                            text = stringResource(R.string.recipe_engine_screen_18),
                             color = Color.White.copy(alpha = 0.8f),
                             fontSize = 11.sp,
                         )
@@ -129,7 +131,7 @@ fun RecipeEngineScreen(
                     Modifier
                         .fillMaxWidth()
                         .padding(12.dp),
-                placeholder = { Text("ابحث عن صنف لضبط وصفته...") },
+                placeholder = { Text(stringResource(R.string.recipe_engine_screen_7)) },
                 leadingIcon = { Icon(Icons.Default.Search, contentDescription = null) },
                 shape = RoundedCornerShape(12.dp),
                 singleLine = true,
@@ -168,7 +170,7 @@ fun RecipeEngineScreen(
                     ) {
                         Column(modifier = Modifier.padding(8.dp)) {
                             Text(
-                                text = "الأصناف والوجبات (${filteredPVs.size})",
+                                text = stringResource(R.string.recipe_engine_screen_9, filteredPVs.size),
                                 fontWeight = FontWeight.Bold,
                                 fontSize = 12.5.sp,
                                 modifier = Modifier.padding(4.dp),
@@ -246,7 +248,7 @@ fun RecipeEngineScreen(
                         val pv = selectedPV
                         if (pv == null) {
                             Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                                Text("اختر منتجاً من القائمة لعرض مكونات الوصفة", color = Color.Gray, fontSize = 12.5.sp)
+                                Text(stringResource(R.string.recipe_engine_screen_8), color = Color.Gray, fontSize = 12.5.sp)
                             }
                         } else {
                             val prod = pv.product
@@ -281,7 +283,7 @@ fun RecipeEngineScreen(
                                     ) {
                                         Icon(Icons.Default.Add, contentDescription = null, modifier = Modifier.size(16.dp))
                                         Spacer(modifier = Modifier.width(4.dp))
-                                        Text("إضافة مكون", fontSize = 11.5.sp)
+                                        Text(stringResource(R.string.recipe_engine_screen_1), fontSize = 11.5.sp)
                                     }
                                 }
 
@@ -300,19 +302,19 @@ fun RecipeEngineScreen(
                                         horizontalArrangement = Arrangement.spacedBy(8.dp),
                                     ) {
                                         KpiMetricCard(
-                                            label = "تكلفة المواد",
+                                            label = stringResource(R.string.recipe_engine_screen_13),
                                             value = Money.format(calculatedCost),
                                             color = PosSecondary,
                                             modifier = Modifier.weight(1f),
                                         )
                                         KpiMetricCard(
-                                            label = "صافي الربح",
+                                            label = stringResource(R.string.recipe_engine_screen_19),
                                             value = Money.format(profitMargin),
                                             color = if (profitMargin >= 0L) Emerald500 else PosDanger,
                                             modifier = Modifier.weight(1f),
                                         )
                                         KpiMetricCard(
-                                            label = "هامش الربح",
+                                            label = stringResource(R.string.recipe_engine_screen_23),
                                             value = "${String.format(Locale.US, "%.0f", profitPercent)}%",
                                             color = if (profitPercent >= 15.0) Emerald500 else Amber500,
                                             modifier = Modifier.weight(1f),
@@ -322,12 +324,12 @@ fun RecipeEngineScreen(
 
                                 Spacer(modifier = Modifier.height(16.dp))
 
-                                Text("جدول المكونات والمقادير", fontWeight = FontWeight.Bold, fontSize = 13.sp)
+                                Text(stringResource(R.string.recipe_engine_screen_15), fontWeight = FontWeight.Bold, fontSize = 13.sp)
                                 HorizontalDivider(modifier = Modifier.padding(vertical = 8.dp), thickness = 0.5.dp)
 
                                 if (analysis?.ingredients?.isEmpty() == true) {
                                     Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                                        Text("لا توجد مكونات لهذه الوصفة حالياً", color = Color.Gray, fontSize = 12.sp)
+                                        Text(stringResource(R.string.recipe_engine_screen_20), color = Color.Gray, fontSize = 12.sp)
                                     }
                                 } else {
                                     LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -367,8 +369,8 @@ fun RecipeEngineScreen(
     ingredientToDeleteFromRecipe?.let { (productId, ingredientId, name) ->
         AlertDialog(
             onDismissRequest = { ingredientToDeleteFromRecipe = null },
-            title = { Text("حذف مكون من الوصفة") },
-            text = { Text("هل أنت متأكد من حذف المكون ($name) من هذه الوصفة؟") },
+            title = { Text(stringResource(R.string.recipe_engine_screen_17)) },
+            text = { Text(stringResource(R.string.recipe_engine_screen_24, name)) },
             confirmButton = {
                 TextButton(
                     onClick = {
@@ -377,11 +379,11 @@ fun RecipeEngineScreen(
                     },
                     colors = ButtonDefaults.textButtonColors(contentColor = PosDanger),
                 ) {
-                    Text("حذف")
+                    Text(stringResource(R.string.common_delete))
                 }
             },
             dismissButton = {
-                TextButton(onClick = { ingredientToDeleteFromRecipe = null }) { Text("إلغاء") }
+                TextButton(onClick = { ingredientToDeleteFromRecipe = null }) { Text(stringResource(R.string.common_cancel)) }
             },
         )
     }
@@ -408,11 +410,11 @@ fun RecipeIngredientRow(
             }
             Column(modifier = Modifier.weight(0.8f), horizontalAlignment = Alignment.CenterHorizontally) {
                 Text("${Qty.format(detail.quantityRequired)} ${detail.unit}", fontWeight = FontWeight.Bold, fontSize = 13.sp, color = PosPrimary)
-                Text("الكمية", fontSize = 10.sp, color = Color.Gray)
+                Text(stringResource(R.string.recipe_engine_screen_4), fontSize = 10.sp, color = Color.Gray)
             }
             Column(modifier = Modifier.weight(1f), horizontalAlignment = Alignment.End) {
                 Text("${Money.format(detail.calculatedCost)}", fontWeight = FontWeight.Bold, fontSize = 13.sp)
-                Text("الإجمالي", fontSize = 10.sp, color = Color.Gray)
+                Text(stringResource(R.string.recipe_engine_screen_10), fontSize = 10.sp, color = Color.Gray)
             }
             IconButton(onClick = onDelete) {
                 Icon(Icons.Default.Delete, contentDescription = "حذف مكون الوصفة", tint = PosDanger, modifier = Modifier.size(18.dp))
@@ -453,25 +455,25 @@ fun AddIngredientToRecipeDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("إضافة مكون جديد") },
+        title = { Text(stringResource(R.string.recipe_engine_screen_6)) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 val selectedIng = allIngredients.find { it.id == selectedId }
                 SearchableDropdown(
-                    label = "المكون",
+                    label = stringResource(R.string.recipe_engine_screen_12),
                     options = allIngredients,
                     selectedOption = selectedIng,
                     onOptionSelected = { selectedId = it.id },
                     optionToString = { it.name },
                     itemSecondaryText = { "${it.unit} • تكلفة الوحدة: ${Money.formatCost(it.costPerUnitMilli)}" },
-                    placeholder = "اختر المكون...",
-                    searchPlaceholder = "بحث عن مكون...",
+                    placeholder = stringResource(R.string.recipe_engine_screen_2),
+                    searchPlaceholder = stringResource(R.string.recipe_engine_screen_5),
                     modifier = Modifier.fillMaxWidth(),
                 )
                 OutlinedTextField(
                     value = qtyInput,
                     onValueChange = { qtyInput = it },
-                    label = { Text("الكمية المطلوبة للوحدة") },
+                    label = { Text(stringResource(R.string.recipe_engine_screen_11)) },
                     modifier = Modifier.fillMaxWidth(),
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                 )
@@ -486,11 +488,11 @@ fun AddIngredientToRecipeDialog(
                 },
                 enabled = selectedId != null && qtyInput.toDoubleOrNull() != null,
             ) {
-                Text("إضافة")
+                Text(stringResource(R.string.common_add))
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) { Text("إلغاء") }
+            TextButton(onClick = onDismiss) { Text(stringResource(R.string.common_cancel)) }
         },
     )
 }

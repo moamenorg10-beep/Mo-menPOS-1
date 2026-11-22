@@ -109,11 +109,11 @@ fun HoldInvoiceNoteDialog(
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Icon(Icons.Default.PauseCircle, contentDescription = null, tint = PosPrimary)
                     Spacer(modifier = Modifier.width(UiSpacing.small))
-                    Text("تعليق الفاتورة الحالية ⏸️", fontWeight = FontWeight.Bold)
+                    Text(stringResource(R.string.pos_held_invoices_ui_8), fontWeight = FontWeight.Bold)
                 }
                 Spacer(modifier = Modifier.height(UiSpacing.small))
                 Text(
-                    text = "سيتم حفظ $cartCount صنف بقيمة ${Money.format(cartTotal)} $currencySymbol وتفريغ الشاشة لكتابة فاتورة جديدة.",
+                    text = stringResource(R.string.pos_held_invoices_ui_12, cartCount, Money.format(cartTotal), currencySymbol),
                     fontSize = 13.sp,
                     color = Color.DarkGray,
                 )
@@ -121,8 +121,8 @@ fun HoldInvoiceNoteDialog(
                 OutlinedTextField(
                     value = noteInput,
                     onValueChange = { noteInput = it },
-                    label = { Text("ملاحظة أو رقم الطاولة / اسم العميل (اختياري)") },
-                    placeholder = { Text("مثال: طاولة 4، عميل التلفون، طلب محلي...") },
+                    label = { Text(stringResource(R.string.pos_held_invoices_ui_18)) },
+                    placeholder = { Text(stringResource(R.string.pos_held_invoices_ui_17)) },
                     singleLine = true,
                     modifier =
                         Modifier
@@ -140,10 +140,10 @@ fun HoldInvoiceNoteDialog(
                         colors = ButtonDefaults.buttonColors(containerColor = PosPrimary),
                         modifier = Modifier.weight(1f).testTag("confirm_hold_button"),
                     ) {
-                        Text("تأكيد تعليق الفاتورة ⏸️")
+                        Text(stringResource(R.string.pos_held_invoices_ui_7))
                     }
                     TextButton(onClick = onDismiss) {
-                        Text("إلغاء")
+                        Text(stringResource(R.string.common_cancel))
                     }
                 }
             }
@@ -189,13 +189,13 @@ fun HeldInvoicesModalSheet(
                         Icon(Icons.Default.PauseCircle, contentDescription = null, tint = PosPrimary, modifier = Modifier.size(24.dp))
                         Spacer(modifier = Modifier.width(8.dp))
                         Text(
-                            text = "الفواتير المعلقة (${heldInvoices.size}) 📋",
+                            text = stringResource(R.string.pos_held_invoices_ui_5, heldInvoices.size),
                             fontSize = 18.sp,
                             fontWeight = FontWeight.Bold,
                         )
                     }
                     IconButton(onClick = onDismiss) {
-                        Icon(Icons.Default.Close, contentDescription = "إغلاق")
+                        Icon(Icons.Default.Close, contentDescription = stringResource(R.string.common_close))
                     }
                 }
 
@@ -212,8 +212,8 @@ fun HeldInvoicesModalSheet(
                         Column(horizontalAlignment = Alignment.CenterHorizontally) {
                             Icon(Icons.Default.PauseCircle, contentDescription = null, tint = Color.LightGray, modifier = Modifier.size(48.dp))
                             Spacer(modifier = Modifier.height(8.dp))
-                            Text("لا توجد فواتير معلقة حالياً", color = Color.Gray, fontWeight = FontWeight.Bold)
-                            Text("يمكنك تعليق أي فاتورة من سلة المشتريات والعودة إليها لاحقاً", fontSize = 12.sp, color = Color.Gray)
+                            Text(stringResource(R.string.pos_held_invoices_ui_15), color = Color.Gray, fontWeight = FontWeight.Bold)
+                            Text(stringResource(R.string.pos_held_invoices_ui_19), fontSize = 12.sp, color = Color.Gray)
                         }
                     }
                 } else {
@@ -259,7 +259,10 @@ fun HeldInvoicesModalSheet(
                                                 color = PosPrimary.copy(alpha = 0.15f),
                                             ) {
                                                 Text(
-                                                    text = held.referenceNote.ifBlank { "فاتورة معلقة #${held.id}" },
+                                                    text = held.referenceNote.ifBlank { stringResource(
+                                                        R.string.pos_held_invoices_ui_14,
+                                                        held.id,
+                                                    ) },
                                                     fontWeight = FontWeight.Bold,
                                                     color = PosPrimary,
                                                     fontSize = 13.sp,
@@ -286,9 +289,9 @@ fun HeldInvoicesModalSheet(
                                             }
                                             val typeLabel =
                                                 when (held.orderType) {
-                                                    OrderType.DELIVERY -> "دليفري 🛵"
-                                                    OrderType.TAKEAWAY -> "سفري 🥡"
-                                                    else -> "صالة 🍽️"
+                                                    OrderType.DELIVERY -> stringResource(R.string.pos_held_invoices_ui_10)
+                                                    OrderType.TAKEAWAY -> stringResource(R.string.pos_held_invoices_ui_11)
+                                                    else -> stringResource(R.string.pos_held_invoices_ui_13)
                                                 }
                                             Surface(
                                                 shape = RoundedCornerShape(6.dp),
@@ -316,13 +319,19 @@ fun HeldInvoicesModalSheet(
                                     Spacer(modifier = Modifier.height(8.dp))
 
                                     if (held.customerName.isNotBlank() && held.customerName != "عميل نقدي عام") {
-                                        Text("العميل: ${held.customerName} (${held.customerPhone})", fontSize = 12.sp, color = Slate700)
+                                        Text(
+                                            stringResource(R.string.pos_held_invoices_ui_4, held.customerName, held.customerPhone),
+                                            fontSize = 12.sp,
+                                            color = Slate700,
+                                        )
                                         Spacer(modifier = Modifier.height(4.dp))
                                     }
 
-                                    val itemsSummary = itemDetails.cartItems.joinToString("، ") { "${it.quantity.formatQty()}x ${it.product.name}" }
+                                    val itemsSummary = itemDetails.cartItems.joinToString(
+                                        stringResource(R.string.pos_cart_item_row_1),
+                                    ) { "${it.quantity.formatQty()}x ${it.product.name}" }
                                     Text(
-                                        text = "الأصناف (${itemDetails.totalItemsCount}): $itemsSummary",
+                                        text = stringResource(R.string.pos_held_invoices_ui_3, itemDetails.totalItemsCount, itemsSummary),
                                         fontSize = 12.sp,
                                         color = Slate600,
                                         maxLines = 2,
@@ -338,7 +347,7 @@ fun HeldInvoicesModalSheet(
                                         verticalAlignment = Alignment.CenterVertically,
                                     ) {
                                         Column(modifier = Modifier.weight(1f)) {
-                                            Text("المبلغ الإجمالي:", fontSize = 11.sp, color = Color.Gray)
+                                            Text(stringResource(R.string.pos_held_invoices_ui_6), fontSize = 11.sp, color = Color.Gray)
                                             Text(
                                                 text = "${Money.format(itemDetails.totalAmount)} $currencySymbol",
                                                 fontWeight = FontWeight.Bold,
@@ -355,9 +364,13 @@ fun HeldInvoicesModalSheet(
                                                 contentPadding = PaddingValues(horizontal = 8.dp, vertical = 4.dp),
                                                 modifier = Modifier.height(36.dp),
                                             ) {
-                                                Icon(Icons.Default.Delete, contentDescription = "حذف", modifier = Modifier.size(16.dp))
+                                                Icon(
+                                                    Icons.Default.Delete,
+                                                    contentDescription = stringResource(R.string.common_delete),
+                                                    modifier = Modifier.size(16.dp),
+                                                )
                                                 Spacer(modifier = Modifier.width(4.dp))
-                                                Text("حذف", fontSize = 12.sp)
+                                                Text(stringResource(R.string.common_delete), fontSize = 12.sp)
                                             }
 
                                             Button(
@@ -366,9 +379,17 @@ fun HeldInvoicesModalSheet(
                                                 contentPadding = PaddingValues(horizontal = 12.dp, vertical = 4.dp),
                                                 modifier = Modifier.height(36.dp),
                                             ) {
-                                                Icon(Icons.Default.PlayArrow, contentDescription = "استرجاع", modifier = Modifier.size(16.dp))
+                                                Icon(
+                                                    Icons.Default.PlayArrow,
+                                                    contentDescription = stringResource(R.string.pos_held_invoices_ui_1),
+                                                    modifier = Modifier.size(16.dp),
+                                                )
                                                 Spacer(modifier = Modifier.width(4.dp))
-                                                Text("استرجاع ومتابعة", fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                                                Text(
+                                                    stringResource(R.string.pos_held_invoices_ui_2),
+                                                    fontSize = 12.sp,
+                                                    fontWeight = FontWeight.Bold,
+                                                )
                                             }
                                         }
                                     }
@@ -384,18 +405,18 @@ fun HeldInvoicesModalSheet(
     pendingDeleteInvoiceId?.let { heldId ->
         AlertDialog(
             onDismissRequest = { pendingDeleteInvoiceId = null },
-            title = { Text("حذف الفاتورة المعلقة؟") },
-            text = { Text("لن تظهر هذه الفاتورة ضمن الفواتير المعلقة بعد الحذف، ولا يمكن التراجع عن هذا الإجراء.") },
+            title = { Text(stringResource(R.string.pos_held_invoices_ui_9)) },
+            text = { Text(stringResource(R.string.pos_held_invoices_ui_16)) },
             confirmButton = {
                 TextButton(
                     onClick = {
                         onDelete(heldId)
                         pendingDeleteInvoiceId = null
                     },
-                ) { Text("حذف") }
+                ) { Text(stringResource(R.string.common_delete)) }
             },
             dismissButton = {
-                TextButton(onClick = { pendingDeleteInvoiceId = null }) { Text("إلغاء") }
+                TextButton(onClick = { pendingDeleteInvoiceId = null }) { Text(stringResource(R.string.common_cancel)) }
             },
         )
     }

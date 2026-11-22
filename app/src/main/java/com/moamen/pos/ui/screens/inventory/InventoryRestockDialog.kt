@@ -32,12 +32,14 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
+import com.moamen.pos.R
 import com.moamen.pos.data.model.Ingredient
 import com.moamen.pos.ui.theme.PosPrimary
 import com.moamen.pos.ui.theme.PosSuccess
@@ -78,13 +80,13 @@ fun InventoryRestockDialog(
                             .verticalScroll(rememberScrollState()),
                 ) {
                     Text(
-                        text = "تزويد مخزون: ${ing.name}",
+                        text = stringResource(R.string.inventory_restock_dialog_5, ing.name),
                         fontWeight = FontWeight.Bold,
                         fontSize = 17.sp,
                         color = PosPrimary,
                     )
                     Text(
-                        text = "الرصيد المتوفر حالياً: ${Qty.format(ing.stockQuantity, ing.unit)}",
+                        text = stringResource(R.string.inventory_restock_dialog_2, Qty.format(ing.stockQuantity, ing.unit)),
                         fontSize = 12.sp,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -93,7 +95,7 @@ fun InventoryRestockDialog(
                     OutlinedTextField(
                         value = uiState.restockAmountText,
                         onValueChange = { uiState.restockAmountText = it },
-                        label = { Text("الكمية المستلمة (${ing.unit})") },
+                        label = { Text(stringResource(R.string.inventory_restock_dialog_3, ing.unit)) },
                         singleLine = true,
                         shape = RoundedCornerShape(10.dp),
                         modifier =
@@ -114,7 +116,7 @@ fun InventoryRestockDialog(
                     OutlinedTextField(
                         value = uiState.restockCostText,
                         onValueChange = { uiState.restockCostText = it },
-                        label = { Text("إجمالي تكلفة الشراء (${appSettings.currencySymbol})") },
+                        label = { Text(stringResource(R.string.inventory_restock_dialog_1, appSettings.currencySymbol)) },
                         singleLine = true,
                         shape = RoundedCornerShape(10.dp),
                         modifier = Modifier.fillMaxWidth(),
@@ -134,7 +136,7 @@ fun InventoryRestockDialog(
                         horizontalArrangement = Arrangement.End,
                     ) {
                         TextButton(onClick = { uiState.restockIngredient = null }) {
-                            Text("إلغاء", color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Text(stringResource(R.string.common_cancel), color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                         Spacer(modifier = Modifier.width(8.dp))
                         Button(
@@ -156,7 +158,7 @@ fun InventoryRestockDialog(
                             shape = RoundedCornerShape(10.dp),
                             colors = ButtonDefaults.buttonColors(containerColor = PosSuccess),
                         ) {
-                            Text("تأكيد التزويد", color = Color.White)
+                            Text(stringResource(R.string.inventory_restock_dialog_4), color = Color.White)
                         }
                     }
                 }

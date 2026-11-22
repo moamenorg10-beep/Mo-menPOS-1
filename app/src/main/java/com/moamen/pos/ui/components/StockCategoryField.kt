@@ -18,8 +18,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.moamen.pos.R
 import com.moamen.pos.data.CategoryNames
 import com.moamen.pos.ui.theme.PosPrimary
 
@@ -46,7 +48,7 @@ fun StockCategoryField(
         OutlinedTextField(
             value = value,
             onValueChange = onValueChange,
-            label = { Text("التصنيف (اختياري)") },
+            label = { Text(stringResource(R.string.components_stock_category_1)) },
             singleLine = true,
             shape = RoundedCornerShape(10.dp),
             modifier =

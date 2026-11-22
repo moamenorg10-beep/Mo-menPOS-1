@@ -32,12 +32,14 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
+import com.moamen.pos.R
 import com.moamen.pos.data.model.User
 import com.moamen.pos.data.model.UserRole
 import com.moamen.pos.ui.components.LazyKeys
@@ -71,7 +73,7 @@ fun SwitchCashierDialog(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Text(
-                        text = "تبديل اسم المستخدم / الكاشير",
+                        text = stringResource(R.string.shifts_switch_cashier_dialog_5),
                         fontWeight = FontWeight.Black,
                         fontSize = 16.sp,
                         color = MaterialTheme.colorScheme.onSurface,
@@ -80,7 +82,7 @@ fun SwitchCashierDialog(
                         softWrap = false,
                     )
                     IconButton(onClick = onDismiss) {
-                        Icon(Icons.Default.Close, contentDescription = "إغلاق")
+                        Icon(Icons.Default.Close, contentDescription = stringResource(R.string.common_close))
                     }
                 }
 
@@ -158,7 +160,7 @@ fun SwitchCashierDialog(
                     }
                 } else {
                     Text(
-                        text = "لا يوجد كاشيرات مسجلين في النظام بعد. يمكنك إضافة كاشير من شاشة إدارة المستخدمين والصلاحيات أو كتابة اسم مخصص أدناه.",
+                        text = stringResource(R.string.shifts_switch_cashier_dialog_7),
                         fontSize = 12.sp,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.padding(vertical = 6.dp),
@@ -183,7 +185,7 @@ fun SwitchCashierDialog(
                         shape = RoundedCornerShape(10.dp),
                         enabled = customName.isNotBlank(),
                     ) {
-                        Text("حفظ", maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+                        Text(stringResource(R.string.common_save), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
                     }
                 }
             }

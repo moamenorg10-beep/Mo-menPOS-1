@@ -27,12 +27,14 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.moamen.pos.R
 import com.moamen.pos.ui.theme.Blue600
 import com.moamen.pos.ui.theme.PosPrimary
 import com.moamen.pos.ui.viewmodel.PosViewModel
@@ -68,7 +70,13 @@ fun TaxSettingsDialog(
                     }
                 }
                 Spacer(modifier = Modifier.width(10.dp))
-                Text("إعدادات الضرائب", fontWeight = FontWeight.Bold, fontSize = 17.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(
+                    stringResource(R.string.tax_settings_dialog_2),
+                    fontWeight = FontWeight.Bold,
+                    fontSize = 17.sp,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
             }
         },
         text = {
@@ -79,7 +87,7 @@ fun TaxSettingsDialog(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Text(
-                        "تفعيل ضريبة القيمة المضافة",
+                        stringResource(R.string.tax_settings_dialog_3),
                         fontWeight = FontWeight.SemiBold,
                         fontSize = 13.sp,
                         maxLines = 1,
@@ -96,7 +104,7 @@ fun TaxSettingsDialog(
                 OutlinedTextField(
                     value = taxRate,
                     onValueChange = { taxRate = it },
-                    label = { Text("نسبة الضريبة (%)", maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                    label = { Text(stringResource(R.string.tax_settings_dialog_1), maxLines = 1, overflow = TextOverflow.Ellipsis) },
                     singleLine = true,
                     enabled = enableTax,
                     modifier = Modifier.fillMaxWidth(),
@@ -130,12 +138,12 @@ fun TaxSettingsDialog(
                 shape = RoundedCornerShape(8.dp),
                 modifier = Modifier.height(44.dp),
             ) {
-                Text("حفظ", fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(stringResource(R.string.common_save), fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
         },
         dismissButton = {
             TextButton(onClick = onDismiss, modifier = Modifier.height(44.dp)) {
-                Text("إلغاء", maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(stringResource(R.string.common_cancel), maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
         },
     )

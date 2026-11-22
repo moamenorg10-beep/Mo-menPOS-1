@@ -31,6 +31,17 @@ class CartState {
     /** تعديل الشيف لوقت تحضير الطلب بالثواني (شاشة التحضير). null = محسوب من أطول صنف. بيتنقل مع التعليق والدفع. */
     val prepSecondsOverride = MutableStateFlow<Int?>(null)
 
+    /**
+     * حفظ مسودة السلة على القرص فوراً بدل انتظار تأخير الحفظ التلقائي (250 مللي ثانية). بيركّبه `CartDraftSync` عند
+     * البدء؛ من غيره (الاختبارات) مفيش حفظ فبيفضل فاضي. بيتنادى قبل طباعة بون المطبخ وبعد ختم الدفعة.
+     */
+    @Volatile
+    var draftFlush: suspend () -> Unit = {}
+
+    /** مسح مسودة السلة فوراً (عند نجاح الدفع)، علشان الفاتورة المدفوعة ما ترجعش سلة مفتوحة لو التطبيق اتقفل. */
+    @Volatile
+    var draftClear: suspend () -> Unit = {}
+
     /** يختار العميل في السلة؛ وتغيير العميل يلغي استبدال النقاط وخصم الطلب. */
     fun selectCustomer(customer: Customer?) {
         if (selectedCustomer.value?.id != customer?.id && redeemedPoints.value > 0) {

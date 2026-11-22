@@ -22,9 +22,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.moamen.pos.R
 import com.moamen.pos.data.PurchaseReturnEntry
 import com.moamen.pos.data.model.Customer
 import com.moamen.pos.data.model.Order
@@ -83,7 +85,12 @@ fun ReturnsAndCustomersTabContent(
         if (showSalesReturns) {
             item {
                 Text(
-                    text = "مرتجعات المبيعات في الفترة (${returns.size}) — ${Money.format(returns.sumOf { it.totalRefundAmount })} $currencySymbol",
+                    text = stringResource(
+                        R.string.reports_returns_customers_tab_10,
+                        returns.size,
+                        Money.format(returns.sumOf { it.totalRefundAmount }),
+                        currencySymbol,
+                    ),
                     fontWeight = FontWeight.Bold,
                     fontSize = 15.sp,
                     color = Rose700,
@@ -96,7 +103,7 @@ fun ReturnsAndCustomersTabContent(
         } else if (returns.isEmpty()) {
             item {
                 Text(
-                    text = "لا توجد مرتجعات مبيعات مسجلة في هذه الفترة",
+                    text = stringResource(R.string.reports_returns_customers_tab_7),
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     fontSize = 13.sp,
                     modifier = Modifier.padding(vertical = 8.dp),
@@ -119,7 +126,12 @@ fun ReturnsAndCustomersTabContent(
             item {
                 Spacer(modifier = Modifier.height(6.dp))
                 Text(
-                    text = "مرتجعات المشتريات للموردين (${purchaseReturns.size}) — ${Money.format(purchaseReturns.sumOf { it.amount })} $currencySymbol",
+                    text = stringResource(
+                        R.string.reports_returns_customers_tab_11,
+                        purchaseReturns.size,
+                        Money.format(purchaseReturns.sumOf { it.amount }),
+                        currencySymbol,
+                    ),
                     fontWeight = FontWeight.Bold,
                     fontSize = 15.sp,
                     color = PosDanger,
@@ -132,7 +144,7 @@ fun ReturnsAndCustomersTabContent(
         } else if (purchaseReturns.isEmpty()) {
             item {
                 Text(
-                    text = "لا توجد مرتجعات مشتريات مسجلة في هذه الفترة",
+                    text = stringResource(R.string.reports_returns_customers_tab_8),
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     fontSize = 13.sp,
                     modifier = Modifier.padding(vertical = 8.dp),
@@ -160,7 +172,7 @@ fun ReturnsAndCustomersTabContent(
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
                             Text(
-                                text = "مرتجع على فاتورة توريد ${invoiceNumberLtr(entry.invoiceNumber)}",
+                                text = stringResource(R.string.reports_returns_customers_tab_9, invoiceNumberLtr(entry.invoiceNumber)),
                                 fontWeight = FontWeight.Bold,
                                 fontSize = 14.sp,
                                 color = MaterialTheme.colorScheme.onSurface,
@@ -185,7 +197,7 @@ fun ReturnsAndCustomersTabContent(
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
                             Text(
-                                text = "المورد: ${entry.supplierName}",
+                                text = stringResource(R.string.common_4, entry.supplierName),
                                 fontSize = 12.sp,
                                 color = MaterialTheme.colorScheme.onSurface,
                                 modifier = Modifier.weight(1f),
@@ -204,7 +216,7 @@ fun ReturnsAndCustomersTabContent(
                         if (entry.reason.isNotBlank()) {
                             Spacer(modifier = Modifier.height(2.dp))
                             Text(
-                                text = "السبب: ${entry.reason}",
+                                text = stringResource(R.string.reports_returns_customers_tab_1, entry.reason),
                                 fontSize = 11.sp,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
@@ -218,7 +230,7 @@ fun ReturnsAndCustomersTabContent(
             item {
                 Spacer(modifier = Modifier.height(10.dp))
                 Text(
-                    text = "إحصائيات العملاء المسجلين (${customers.size} عميل):",
+                    text = stringResource(R.string.reports_returns_customers_tab_5, customers.size),
                     fontWeight = FontWeight.Bold,
                     fontSize = 15.sp,
                     color = PosPrimary,
@@ -235,11 +247,24 @@ fun ReturnsAndCustomersTabContent(
                     border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
                 ) {
                     Column(modifier = Modifier.padding(14.dp)) {
-                        ArabicReportStatRow(label = "إجمالي العملاء المسجلين بالنظام", value = "${customers.size} عميل", color = PosPrimary)
+                        ArabicReportStatRow(
+                            label = stringResource(R.string.reports_returns_customers_tab_3),
+                            value = stringResource(R.string.customers_list_body_1, customers.size),
+                            color = PosPrimary,
+                        )
                         val totalPoints = customers.sumOf { it.points }
-                        ArabicReportStatRow(label = "إجمالي رصيد نقاط الولاء للعملاء", value = "⭐ $totalPoints نقطة", color = Amber700)
+                        ArabicReportStatRow(
+                            label = stringResource(R.string.reports_returns_customers_tab_4),
+                            value = stringResource(R.string.common_34, totalPoints),
+                            color = Amber700,
+                        )
                         val linkedOrders = orders.count { it.customerId != null && it.customerId > 0 }
-                        ArabicReportStatRow(label = "فواتير مرتبطة بعملاء مسجلين بالفترة", value = "$linkedOrders فاتورة", color = PosSuccess, isBold = true)
+                        ArabicReportStatRow(
+                            label = stringResource(R.string.reports_returns_customers_tab_6),
+                            value = stringResource(R.string.reports_returns_customers_tab_2, linkedOrders),
+                            color = PosSuccess,
+                            isBold = true,
+                        )
                     }
                 }
             }

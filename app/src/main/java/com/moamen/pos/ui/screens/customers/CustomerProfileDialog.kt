@@ -4,7 +4,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.moamen.pos.R
 import com.moamen.pos.data.model.Customer
 import com.moamen.pos.data.model.Order
 import com.moamen.pos.ui.screens.*
@@ -49,7 +51,7 @@ fun CustomerProfileDialog(
     val invoicePreview = rememberInvoicePreviewState()
     val returnsViewModel: ReturnsViewModel = koinViewModel()
 
-    ProfilePageScaffold(title = "ملف العميل", onBack = onDismiss) {
+    ProfilePageScaffold(title = stringResource(R.string.customers_customer_profile_31), onBack = onDismiss) {
         customerProfileContent(
             liveCustomer = liveCustomer,
             customerPayments = customerPayments,

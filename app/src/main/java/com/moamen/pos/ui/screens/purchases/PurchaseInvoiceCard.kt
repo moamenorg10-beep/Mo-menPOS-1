@@ -22,10 +22,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.moamen.pos.R
 import com.moamen.pos.data.model.PurchaseInvoice
 import com.moamen.pos.data.model.PurchasePaymentStatus
 import com.moamen.pos.data.model.PurchasePaymentType
@@ -67,16 +69,16 @@ fun PurchaseInvoiceCard(
 
     val statusText =
         when (invoice.paymentStatus) {
-            PurchasePaymentStatus.PAID -> "مسدد"
-            PurchasePaymentStatus.PARTIAL -> "جزئي"
+            PurchasePaymentStatus.PAID -> stringResource(R.string.purchases_purchase_invoice_10)
+            PurchasePaymentStatus.PARTIAL -> stringResource(R.string.purchases_purchase_invoice_7)
             else -> UNPAID_TEXT
         }
 
     val payMethodText =
         when (invoice.paymentType) {
             PurchasePaymentType.CREDIT -> UNPAID_TEXT
-            PurchasePaymentType.BANK -> "تحويل"
-            else -> "نقدي"
+            PurchasePaymentType.BANK -> stringResource(R.string.purchases_purchase_invoice_5)
+            else -> stringResource(R.string.common_cash)
         }
 
     Surface(
@@ -122,7 +124,7 @@ fun PurchaseInvoiceCard(
                         horizontalArrangement = Arrangement.spacedBy(6.dp),
                     ) {
                         Text(
-                            text = "فاتورة ${invoiceNumberLtr(invoice.invoiceNumber)}",
+                            text = stringResource(R.string.common_1, invoiceNumberLtr(invoice.invoiceNumber)),
                             fontWeight = FontWeight.Bold,
                             fontSize = 13.sp,
                             color = PosPrimary,
@@ -148,7 +150,7 @@ fun PurchaseInvoiceCard(
                         horizontalArrangement = Arrangement.spacedBy(4.dp),
                     ) {
                         Text(
-                            text = "المورد: ${invoice.supplierName}",
+                            text = stringResource(R.string.common_4, invoice.supplierName),
                             fontWeight = FontWeight.Medium,
                             fontSize = 12.sp,
                             color = MaterialTheme.colorScheme.onSurface,
@@ -174,7 +176,7 @@ fun PurchaseInvoiceCard(
                     )
                     if (invoice.notes.isNotBlank()) {
                         Text(
-                            text = "ملاحظة: ${invoice.notes}",
+                            text = stringResource(R.string.common_32, invoice.notes),
                             fontSize = 11.sp,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             maxLines = 2,
@@ -198,7 +200,7 @@ fun PurchaseInvoiceCard(
                     )
                     if (unpaid > 0) {
                         Text(
-                            text = "متبقي: ${Money.format(unpaid)} $currencySymbol",
+                            text = stringResource(R.string.purchases_purchase_invoice_9, Money.format(unpaid), currencySymbol),
                             fontSize = 10.sp,
                             color = PosDanger,
                             fontWeight = FontWeight.Bold,

@@ -24,10 +24,12 @@ import androidx.compose.material3.Text
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.moamen.pos.R
 import com.moamen.pos.ui.icons.QrCodeScanner
 import com.moamen.pos.ui.icons.Search
 import com.moamen.pos.ui.screens.INVOICE_FILTER_ACTIVE
@@ -70,7 +72,7 @@ fun LazyListScope.ReturnSearchItem(
                     }
                     Spacer(modifier = Modifier.width(10.dp))
                     Text(
-                        text = "اختر الفاتورة المراد استرجاعها",
+                        text = stringResource(R.string.returns_return_search_item_1),
                         fontWeight = FontWeight.Bold,
                         fontSize = 15.sp,
                         color = MaterialTheme.colorScheme.onSurface,
@@ -86,11 +88,28 @@ fun LazyListScope.ReturnSearchItem(
                         Modifier
                             .fillMaxWidth()
                             .testTag("return_search_order_input"),
-                    placeholder = { Text("بحث برقم الفاتورة أو امسح الباركود...", maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false) },
-                    leadingIcon = { Icon(Icons.Default.Search, contentDescription = "بحث برقم الفاتورة أو امسح الباركود", tint = MaterialTheme.colorScheme.onSurfaceVariant) },
+                    placeholder = {
+                        Text(
+                            stringResource(R.string.returns_return_search_item_4),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                            softWrap = false,
+                        )
+                    },
+                    leadingIcon = {
+                        Icon(
+                            Icons.Default.Search,
+                            contentDescription = stringResource(R.string.returns_return_search_item_3),
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    },
                     trailingIcon = {
                         IconButton(onClick = onScanClick) {
-                            Icon(Icons.Default.QrCodeScanner, contentDescription = "مسح باركود الفاتورة", tint = PosPrimary)
+                            Icon(
+                                Icons.Default.QrCodeScanner,
+                                contentDescription = stringResource(R.string.returns_return_search_item_5),
+                                tint = PosPrimary,
+                            )
                         }
                     },
                     singleLine = true,
@@ -104,14 +123,14 @@ fun LazyListScope.ReturnSearchItem(
                     InvoiceStatusFilterChips(
                         selectedFilter = selectedFilter,
                         onFilterSelected = onFilterSelected,
-                        activeLabel = "قابلة للإرجاع",
-                        doneLabel = "مرتجعة",
+                        activeLabel = stringResource(R.string.returns_create_purchase_1),
+                        doneLabel = stringResource(R.string.common_5),
                         accent = Rose600,
                         doneKey = INVOICE_FILTER_RETURNED,
                     )
                     Spacer(modifier = Modifier.height(10.dp))
                     Text(
-                        text = "الفواتير المعروضة ($availableCount):",
+                        text = stringResource(R.string.returns_return_search_item_2, availableCount),
                         fontSize = 12.sp,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,

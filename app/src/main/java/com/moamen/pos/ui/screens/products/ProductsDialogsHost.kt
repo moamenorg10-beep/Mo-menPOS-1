@@ -11,7 +11,9 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.moamen.pos.R
 import com.moamen.pos.data.model.Category
 import com.moamen.pos.data.model.Product
 import com.moamen.pos.data.model.StockItem
@@ -66,8 +68,8 @@ private fun ProductCrudDialogs(
     uiState.productToDelete?.let { productView ->
         AlertDialog(
             onDismissRequest = { uiState.productToDelete = null },
-            title = { Text("تأكيد حذف المنتج") },
-            text = { Text("هل تريد حذف المنتج «${productView.product.name}»؟") },
+            title = { Text(stringResource(R.string.products_dialogs_host_1)) },
+            text = { Text(stringResource(R.string.products_dialogs_host_4, productView.product.name)) },
             confirmButton = {
                 Button(
                     onClick = {
@@ -75,10 +77,10 @@ private fun ProductCrudDialogs(
                         uiState.productToDelete = null
                     },
                     colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error),
-                ) { Text("حذف المنتج") }
+                ) { Text(stringResource(R.string.products_dialogs_host_3)) }
             },
             dismissButton = {
-                TextButton(onClick = { uiState.productToDelete = null }) { Text("إلغاء") }
+                TextButton(onClick = { uiState.productToDelete = null }) { Text(stringResource(R.string.common_cancel)) }
             },
         )
     }
@@ -253,7 +255,7 @@ private fun ProductAuxDialogs(
             onDismiss = { uiState.showSearchBarcodeScanner = false },
             onBarcodeScanned = { code, onResult ->
                 uiState.searchQuery = code
-                onResult(true, "تم العثور على الباركود: $code")
+                onResult(true, context.getString(R.string.products_dialogs_host_2, code))
                 uiState.showSearchBarcodeScanner = false
             },
         )

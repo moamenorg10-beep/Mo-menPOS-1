@@ -33,10 +33,12 @@ import androidx.compose.material3.Text
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.moamen.pos.R
 import com.moamen.pos.ui.icons.Inventory
 import com.moamen.pos.ui.icons.LocalAtm
 import com.moamen.pos.ui.icons.Payment
@@ -82,7 +84,7 @@ fun LazyListScope.ReturnReasonItem(
                     }
                     Spacer(modifier = Modifier.width(10.dp))
                     Text(
-                        text = "خيارات وتفاصيل استرداد المرتجع",
+                        text = stringResource(R.string.returns_return_reason_item_8),
                         fontWeight = FontWeight.Bold,
                         fontSize = 15.sp,
                         color = MaterialTheme.colorScheme.onSurface,
@@ -93,7 +95,7 @@ fun LazyListScope.ReturnReasonItem(
 
                 // Reason Selector
                 Text(
-                    text = "سبب الإرجاع:",
+                    text = stringResource(R.string.returns_return_reason_item_10),
                     fontSize = 13.sp,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.onSurface,
@@ -104,7 +106,13 @@ fun LazyListScope.ReturnReasonItem(
                     verticalArrangement = Arrangement.spacedBy(8.dp),
                     modifier = Modifier.fillMaxWidth(),
                 ) {
-                    val reasons = listOf("طلب العميل", "خطأ في الطلب", "تالف", "جودة", "أخرى")
+                    val reasons = listOf(
+                        stringResource(R.string.returns_return_reason_item_12),
+                        stringResource(R.string.returns_return_reason_item_7),
+                        stringResource(R.string.returns_return_reason_item_5),
+                        stringResource(R.string.returns_return_reason_item_6),
+                        stringResource(R.string.returns_return_confirm_dialog_1),
+                    )
                     reasons.forEach { r ->
                         FilterChip(
                             selected = selectedReason == r,
@@ -124,7 +132,14 @@ fun LazyListScope.ReturnReasonItem(
                     OutlinedTextField(
                         value = customReason,
                         onValueChange = { onCustomReasonChange(it) },
-                        placeholder = { Text("اكتب سبب الإرجاع...", maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false) },
+                        placeholder = {
+                            Text(
+                                stringResource(R.string.returns_return_reason_item_3),
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                                softWrap = false,
+                            )
+                        },
                         modifier = Modifier.fillMaxWidth(),
                         singleLine = true,
                         maxLines = 1,
@@ -136,7 +151,7 @@ fun LazyListScope.ReturnReasonItem(
 
                 // Refund Payment Method Selector
                 Text(
-                    text = "طريقة رد المبلغ المالي للعميل:",
+                    text = stringResource(R.string.returns_return_reason_item_11),
                     fontSize = 13.sp,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.onSurface,
@@ -146,7 +161,11 @@ fun LazyListScope.ReturnReasonItem(
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                     modifier = Modifier.fillMaxWidth(),
                 ) {
-                    val methods = listOf("نقدي", "بطاقة بنكية", "رصيد عميل")
+                    val methods = listOf(
+                        stringResource(R.string.common_cash),
+                        stringResource(R.string.returns_return_reason_item_4),
+                        stringResource(R.string.returns_return_reason_item_9),
+                    )
                     methods.forEach { m ->
                         Card(
                             modifier =
@@ -193,7 +212,7 @@ fun LazyListScope.ReturnReasonItem(
                 if (refundMethod == "نقدي") {
                     Spacer(modifier = Modifier.height(6.dp))
                     Text(
-                        text = "⚡ سيتم تسجيل حركة سحب (OUT) من الصندوق والخزينة تلقائياً بمبلغ المرتجع",
+                        text = stringResource(R.string.returns_return_reason_item_13),
                         fontSize = 11.sp,
                         color = Sky600,
                     )
@@ -223,13 +242,13 @@ fun LazyListScope.ReturnReasonItem(
                         Spacer(modifier = Modifier.width(10.dp))
                         Column {
                             Text(
-                                text = "إعادة المواد الخام لمخزون المستودع (BOM)",
+                                text = stringResource(R.string.returns_return_reason_item_2),
                                 fontWeight = FontWeight.Bold,
                                 fontSize = 13.sp,
                                 color = MaterialTheme.colorScheme.onSurface,
                             )
                             Text(
-                                text = "إرجاع كميات المكونات المشتقة من شجرة الوصفات تلقائياً",
+                                text = stringResource(R.string.returns_return_reason_item_1),
                                 fontSize = 11.sp,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )

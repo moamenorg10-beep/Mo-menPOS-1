@@ -25,6 +25,7 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.google.mlkit.vision.barcode.BarcodeScannerOptions
 import com.google.mlkit.vision.barcode.BarcodeScanning
 import com.google.mlkit.vision.barcode.common.Barcode
+import com.moamen.pos.R
 import com.moamen.pos.util.AppLog
 import java.util.concurrent.Executors
 
@@ -122,7 +123,7 @@ fun FullScreenCameraScanner(
                     AppLog.w("BarcodeScannerModal", "Torch enable after camera bind failed: ${e.javaClass.simpleName}")
                 }
             } else {
-                Toast.makeText(context, "الكاميرا المختارة غير متوفرة", Toast.LENGTH_SHORT).show()
+                Toast.makeText(context, context.getString(R.string.barcode_camera_unavailable), Toast.LENGTH_SHORT).show()
             }
         } catch (e: IllegalStateException) {
             AppLog.w("BarcodeScannerModal", "Camera setup failed: ${e.javaClass.simpleName}")

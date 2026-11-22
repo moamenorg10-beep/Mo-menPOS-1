@@ -11,17 +11,25 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.moamen.pos.R
 import com.moamen.pos.data.model.Order
 import com.moamen.pos.data.model.PurchaseInvoice
+import com.moamen.pos.data.model.PurchaseItem
 import com.moamen.pos.data.model.ReturnTransaction
+import com.moamen.pos.ui.screens.reports.ReportPrinting
+import com.moamen.pos.ui.screens.reports.WarehouseDocText
+import com.moamen.pos.ui.screens.reports.WarehouseDocuments
 import com.moamen.pos.ui.viewmodel.PosViewModel
 import com.moamen.pos.ui.viewmodel.ReturnsViewModel
 import com.moamen.pos.ui.viewmodel.SuppliersViewModel
+import com.moamen.pos.util.AppSettingsManager
 
 /**
  * معاينة الفاتورة بنفس نافذة الإيصال المستخدمة في الطلبات والمشتريات (ReceiptDialog).
@@ -36,10 +44,16 @@ class InvoicePreviewState {
     /** فاتورة المبيعات المعروضة (لتفعيل طباعة الفاتورة وبون المطبخ وصورة الفاتورة)؛ null للمشتريات والمرتجعات. */
     var order by mutableStateOf<Order?>(null)
 
+    /** فاتورة الشراء المعروضة وبنودها (لزر طباعتها كمستند مخزن، المرحلة 8)؛ null لغير فواتير الشراء. */
+    var purchase by mutableStateOf<PurchaseInvoice?>(null)
+    var purchaseItems by mutableStateOf<List<PurchaseItem>>(emptyList())
+
     fun dismiss() {
         receiptText = null
         kitchenText = null
         order = null
+        purchase = null
+        purchaseItems = emptyList()
     }
 }
 
@@ -64,9 +78,17 @@ fun InvoicePreviewState.showPurchase(
     target: PurchaseInvoice,
 ) {
     viewModel.reprintPurchaseInvoice(target) { receipt ->
-        order = null
-        kitchenText = null
-        receiptText = receipt
+        viewModel.loadPurchaseItemsSync(target.id, { items ->
+            order = null
+            kitchenText = null
+            purchase = target
+            purchaseItems = items
+            receiptText = receipt
+        }, {
+            order = null
+            kitchenText = null
+            receiptText = receipt
+        })
     }
 }
 
@@ -89,14 +111,29 @@ fun InvoicePreviewHost(
     viewModel: PosViewModel,
 ) {
     val context = LocalContext.current
+    val scope = rememberCoroutineScope()
     val receipt = state.receiptText ?: return
     val previewOrder = state.order
+    val previewPurchase = state.purchase
+    val purchaseDocument = previewPurchase?.takeIf { AppSettingsManager.isWarehousePrintingEnabled(context) }
     ReceiptDialog(
         receiptText = receipt,
         kitchenText = state.kitchenText,
         onPrintReceipt =
             previewOrder?.let { o ->
                 { viewModel.printOrderDirectly(o) { _, msg -> Toast.makeText(context, msg, Toast.LENGTH_SHORT).show() } }
+            } ?: purchaseDocument?.let { invoice ->
+                {
+                    // فاتورة شراء: مستند مخزن بالقالب المناسب لمحطته (المرحلة 8)
+                    val table =
+                        WarehouseDocuments.purchaseInvoice(
+                            invoice,
+                            state.purchaseItems,
+                            WarehouseDocText.of(context),
+                            AppSettingsManager.getSettings(context).currencySymbol,
+                        )
+                    ReportPrinting.launch(context, scope, ReportPrinting.warehouseJob(context, table))
+                }
             },
         onPrintKitchen =
             previewOrder?.let { o ->
@@ -147,7 +184,7 @@ fun InvoiceStatusFilterChips(
         FilterChip(
             selected = selectedFilter == INVOICE_FILTER_ALL,
             onClick = { onFilterSelected(INVOICE_FILTER_ALL) },
-            label = { Text("الكل", maxLines = 1, softWrap = false) },
+            label = { Text(stringResource(R.string.common_all), maxLines = 1, softWrap = false) },
         )
         FilterChip(
             selected = selectedFilter == doneKey,

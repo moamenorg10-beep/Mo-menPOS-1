@@ -3,6 +3,8 @@ package com.moamen.pos.ui.screens.customers
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
+import androidx.compose.ui.res.stringResource
+import com.moamen.pos.R
 import com.moamen.pos.data.model.Order
 import com.moamen.pos.data.model.OrderType
 import com.moamen.pos.ui.components.LazyKeys
@@ -20,11 +22,11 @@ fun LazyListScope.customerProfileOrderItems(
     onOrderClick: (Order) -> Unit = {},
 ) {
     item(key = "customer_orders_header") {
-        ProfileSectionHeader("فواتير المبيعات", customerOrders.size)
+        ProfileSectionHeader(stringResource(R.string.customers_customer_profile_26), customerOrders.size)
     }
     if (customerOrders.isEmpty()) {
         item(key = "customer_orders_empty") {
-            ProfileEmptyState("لا توجد فواتير مبيعات مسجلة لهذا العميل بعد")
+            ProfileEmptyState(stringResource(R.string.customers_customer_profile_27))
         }
         return
     }
@@ -32,13 +34,13 @@ fun LazyListScope.customerProfileOrderItems(
         ProfileRecordRow(
             icon = Icons.AutoMirrored.Filled.ReceiptLong,
             tone = PosPrimary,
-            title = "فاتورة ${invoiceNumberLtr(order.orderNumber)}",
+            title = stringResource(R.string.common_1, invoiceNumberLtr(order.orderNumber)),
             subtitle = formatProfileDate(order.createdAt),
-            detail = "الدفع: ${order.paymentMethod} • ${when (order.orderType) {
+            detail = stringResource(R.string.customers_customer_profile_10, order.paymentMethod, when (order.orderType) {
                 OrderType.DELIVERY -> "دليفري"
                 OrderType.TAKEAWAY -> "سفري"
                 else -> "صالة"
-            }}",
+            }),
             amount = "${Money.format(order.totalAmount)} $currencySymbol",
             amountColor = PosSuccess,
             onClick = { onOrderClick(order) },

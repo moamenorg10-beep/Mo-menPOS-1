@@ -31,11 +31,13 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.moamen.pos.R
 import com.moamen.pos.data.model.PurchaseInvoice
 import com.moamen.pos.data.model.PurchaseItem
 import com.moamen.pos.data.model.PurchasePaymentType
@@ -68,7 +70,7 @@ fun PurchaseSummaryCard(
     ) {
         Column(modifier = Modifier.padding(14.dp)) {
             Text(
-                text = "3. طريقة السداد وشروط الدفع:",
+                text = stringResource(R.string.purchases_purchase_summary_1),
                 fontWeight = FontWeight.Bold,
                 fontSize = 15.sp,
                 color = MaterialTheme.colorScheme.onSurface,
@@ -80,9 +82,9 @@ fun PurchaseSummaryCard(
                 horizontalArrangement = Arrangement.spacedBy(6.dp),
             ) {
                 listOf(
-                    Triple(PurchasePaymentType.CASH, "نقدي 💵", PosSuccess),
-                    Triple(PurchasePaymentType.CREDIT, "آجل 📝", PosDanger),
-                    Triple(PurchasePaymentType.BANK, "تحويل 🏦", PosPrimary),
+                    Triple(PurchasePaymentType.CASH, stringResource(R.string.purchases_purchase_summary_11), PosSuccess),
+                    Triple(PurchasePaymentType.CREDIT, stringResource(R.string.purchases_purchase_summary_2), PosDanger),
+                    Triple(PurchasePaymentType.BANK, stringResource(R.string.purchases_purchase_summary_5), PosPrimary),
                 ).forEach { (typeKey, label, color) ->
                     val isSelected = uiState.selectedPaymentType == typeKey
                     FilterChip(
@@ -105,7 +107,13 @@ fun PurchaseSummaryCard(
                 OutlinedTextField(
                     value = uiState.paidAmountInput,
                     onValueChange = { uiState.paidAmountInput = it },
-                    label = { Text("المبلغ المسدد (${appSettings.currencySymbol})", maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                    label = {
+                        Text(
+                            stringResource(R.string.customers_customer_debt_1, appSettings.currencySymbol),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                    },
                     singleLine = true,
                     modifier = Modifier.weight(1f),
                 )
@@ -125,7 +133,9 @@ fun PurchaseSummaryCard(
                         verticalArrangement = Arrangement.Center,
                     ) {
                         Text(
-                            if (remainingDebt > 0) "المتبقي كدين" else "مسدد بالكامل",
+                            if (remainingDebt > 0) stringResource(
+                                R.string.purchases_purchase_summary_4,
+                            ) else stringResource(R.string.purchases_purchase_summary_9),
                             fontSize = 10.sp,
                             color = if (remainingDebt > 0) MaterialTheme.colorScheme.error else PosSuccess,
                             maxLines = 1,
@@ -148,7 +158,7 @@ fun PurchaseSummaryCard(
             OutlinedTextField(
                 value = uiState.notesInput,
                 onValueChange = { uiState.notesInput = it },
-                label = { Text("ملاحظات الفاتورة (اختياري)", maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                label = { Text(stringResource(R.string.purchases_purchase_summary_10), maxLines = 1, overflow = TextOverflow.Ellipsis) },
                 singleLine = true,
                 modifier = Modifier.fillMaxWidth(),
             )
@@ -163,7 +173,13 @@ fun PurchaseSummaryCard(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Text("إجمالي الفاتورة:", fontWeight = FontWeight.Bold, fontSize = 15.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(
+                    stringResource(R.string.purchases_purchase_summary_3),
+                    fontWeight = FontWeight.Bold,
+                    fontSize = 15.sp,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
                 Text(
                     "${Money.format(invoiceSubtotal)} ${appSettings.currencySymbol}",
                     fontWeight = FontWeight.ExtraBold,
@@ -238,11 +254,11 @@ fun PurchaseSummaryCard(
                 Spacer(modifier = Modifier.width(6.dp))
                 Text(
                     if (uiState.purchaseSaveInProgress) {
-                        "جارٍ حفظ الفاتورة..."
+                        stringResource(R.string.purchases_purchase_summary_6)
                     } else if (editingPurchaseInvoice == null) {
-                        "حفظ وتوريد الفاتورة"
+                        stringResource(R.string.purchases_purchase_summary_8)
                     } else {
-                        "حفظ تعديل فاتورة التوريد"
+                        stringResource(R.string.purchases_purchase_summary_7)
                     },
                     fontWeight = FontWeight.Bold,
                     fontSize = 14.sp,

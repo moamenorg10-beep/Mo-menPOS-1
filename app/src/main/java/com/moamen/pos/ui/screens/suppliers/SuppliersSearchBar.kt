@@ -11,8 +11,10 @@ import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.moamen.pos.R
 import com.moamen.pos.ui.icons.Close
 import com.moamen.pos.ui.icons.Search
 import com.moamen.pos.ui.theme.PosPrimary
@@ -24,12 +26,14 @@ fun SuppliersSearchBar(uiState: SuppliersScreenState) {
     OutlinedTextField(
         value = uiState.searchQuery,
         onValueChange = { uiState.searchQuery = it },
-        placeholder = { Text("بحث عن مورد بالاسم أو الهاتف...", maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false) },
-        leadingIcon = { Icon(Icons.Default.Search, contentDescription = "بحث") },
+        placeholder = {
+            Text(stringResource(R.string.suppliers_search_bar_1), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+        },
+        leadingIcon = { Icon(Icons.Default.Search, contentDescription = stringResource(R.string.common_search)) },
         trailingIcon = {
             if (uiState.searchQuery.isNotEmpty()) {
                 IconButton(onClick = { uiState.searchQuery = "" }) {
-                    Icon(Icons.Default.Close, contentDescription = "مسح")
+                    Icon(Icons.Default.Close, contentDescription = stringResource(R.string.common_clear))
                 }
             }
         },

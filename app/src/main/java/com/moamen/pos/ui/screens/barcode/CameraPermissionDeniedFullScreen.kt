@@ -26,12 +26,14 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.moamen.pos.R
 import com.moamen.pos.ui.icons.CameraAlt
 import com.moamen.pos.ui.icons.CheckCircle
 import com.moamen.pos.ui.icons.Keyboard
@@ -80,7 +82,7 @@ fun CameraPermissionDeniedFullScreen(
         Spacer(modifier = Modifier.height(20.dp))
 
         Text(
-            text = "إذن الكاميرا مطلوب للمسح المباشر",
+            text = stringResource(R.string.barcode_permission_title),
             fontSize = 18.sp,
             fontWeight = FontWeight.Bold,
             color = Color.White,
@@ -90,7 +92,7 @@ fun CameraPermissionDeniedFullScreen(
         )
         Spacer(modifier = Modifier.height(8.dp))
         Text(
-            text = "يتطلب الماسح الضوئي إذن استخدام الكاميرا لقراءة الباركود ورموز QR وإضافة الأصناف تلقائياً وفورياً إلى الفاتورة.",
+            text = stringResource(R.string.barcode_permission_body),
             fontSize = 13.sp,
             color = Slate400,
             textAlign = TextAlign.Center,
@@ -111,7 +113,13 @@ fun CameraPermissionDeniedFullScreen(
         ) {
             Icon(Icons.Default.CheckCircle, contentDescription = null, modifier = Modifier.size(20.dp))
             Spacer(modifier = Modifier.width(8.dp))
-            Text("منح إذن الكاميرا", fontWeight = FontWeight.Bold, fontSize = 14.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(
+                stringResource(R.string.barcode_permission_grant),
+                fontWeight = FontWeight.Bold,
+                fontSize = 14.sp,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
         }
 
         Spacer(modifier = Modifier.height(10.dp))
@@ -128,7 +136,14 @@ fun CameraPermissionDeniedFullScreen(
         ) {
             Icon(Icons.Default.Keyboard, contentDescription = null, tint = Color.White, modifier = Modifier.size(20.dp))
             Spacer(modifier = Modifier.width(8.dp))
-            Text("المتابعة بالإدخال اليدوي", fontWeight = FontWeight.Bold, color = Color.White, fontSize = 14.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(
+                stringResource(R.string.barcode_permission_manual),
+                fontWeight = FontWeight.Bold,
+                color = Color.White,
+                fontSize = 14.sp,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
         }
 
         Spacer(modifier = Modifier.height(10.dp))
@@ -142,7 +157,13 @@ fun CameraPermissionDeniedFullScreen(
                     .fillMaxWidth()
                     .height(42.dp),
         ) {
-            Text("إلغاء وإغلاق", color = Slate400, fontSize = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(
+                stringResource(R.string.barcode_permission_cancel),
+                color = Slate400,
+                fontSize = 13.sp,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
         }
     }
 }

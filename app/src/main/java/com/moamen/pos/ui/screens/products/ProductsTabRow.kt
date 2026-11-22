@@ -10,8 +10,10 @@ import androidx.compose.material3.Tab
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.moamen.pos.R
 import com.moamen.pos.data.model.ProductAddon
 import com.moamen.pos.data.model.ProductView
 import com.moamen.pos.ui.icons.Category
@@ -36,19 +38,19 @@ fun ProductsTabRow(
         Tab(
             selected = uiState.selectedTab == 0,
             onClick = { uiState.selectedTab = 0 },
-            text = { Text("المنتجات (${filteredProducts.size})", fontWeight = FontWeight.Bold) },
+            text = { Text(stringResource(R.string.products_tab_row_3, filteredProducts.size), fontWeight = FontWeight.Bold) },
             icon = { Icon(Icons.Default.Inventory2, contentDescription = null, modifier = Modifier.size(18.dp)) },
         )
         Tab(
             selected = uiState.selectedTab == 1,
             onClick = { uiState.selectedTab = 1 },
-            text = { Text("الفئات ($allCategoriesCount)", fontWeight = FontWeight.Bold) },
+            text = { Text(stringResource(R.string.products_tab_row_2, allCategoriesCount), fontWeight = FontWeight.Bold) },
             icon = { Icon(Icons.Default.Category, contentDescription = null, modifier = Modifier.size(18.dp)) },
         )
         Tab(
             selected = uiState.selectedTab == 2,
             onClick = { uiState.selectedTab = 2 },
-            text = { Text("إضافات الأصناف (${allAddons.size})", fontWeight = FontWeight.Bold) },
+            text = { Text(stringResource(R.string.products_tab_row_1, allAddons.size), fontWeight = FontWeight.Bold) },
             icon = { Icon(Icons.Default.Extension, contentDescription = null, modifier = Modifier.size(18.dp)) },
         )
     }

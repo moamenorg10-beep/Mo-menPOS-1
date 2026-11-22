@@ -33,22 +33,27 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
+import com.moamen.pos.R
 import com.moamen.pos.ui.icons.Close
 import com.moamen.pos.ui.icons.FileDownload
 import com.moamen.pos.ui.icons.Print
 import com.moamen.pos.ui.icons.Share
 import com.moamen.pos.ui.theme.PosPrimary
+import com.moamen.pos.util.PrintDocType
 
 /** تقرير ينتظر التصدير: الجدول وترويسته. */
 data class ReportExportJob(
     val table: ReportTable,
     val meta: ReportExportMeta,
+    /** نوع المستند للتوجيه: `REPORT` للتقارير، و`INVENTORY_DOC` لمستندات المخزن لما زرها مفعّل (المرحلة 8). */
+    val docType: PrintDocType = PrintDocType.REPORT,
 )
 
 private const val PREVIEW_MAX_LINES = 120
@@ -95,7 +100,7 @@ fun ReportExportDialog(
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         Text(
-                            text = "تصدير: " + job.table.title,
+                            text = stringResource(R.string.reports_report_export_dialog_1) + job.table.title,
                             fontWeight = FontWeight.Bold,
                             fontSize = 15.sp,
                             maxLines = 2,
@@ -103,7 +108,7 @@ fun ReportExportDialog(
                             modifier = Modifier.weight(1f),
                         )
                         IconButton(onClick = onDismiss, modifier = Modifier.testTag("report_export_close")) {
-                            Icon(Icons.Default.Close, contentDescription = "إغلاق")
+                            Icon(Icons.Default.Close, contentDescription = stringResource(R.string.common_close))
                         }
                     }
                     Spacer(modifier = Modifier.height(6.dp))
@@ -127,7 +132,7 @@ fun ReportExportDialog(
                     Spacer(modifier = Modifier.height(12.dp))
                     Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         ExportActionButton(
-                            "طباعة حرارية",
+                            stringResource(R.string.reports_report_export_dialog_2),
                             Icons.Default.Print,
                             "report_export_print",
                             primary = true,
@@ -152,7 +157,7 @@ fun ReportExportDialog(
                             modifier = Modifier.weight(1f),
                         )
                         ExportActionButton(
-                            "مشاركة نص",
+                            stringResource(R.string.reports_report_export_dialog_3),
                             Icons.Default.Share,
                             "report_export_text",
                             onClick = onShareText,

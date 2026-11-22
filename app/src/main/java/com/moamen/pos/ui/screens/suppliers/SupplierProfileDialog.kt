@@ -5,7 +5,9 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.moamen.pos.R
 import com.moamen.pos.data.model.CashCategory
 import com.moamen.pos.data.model.CashTxType
 import com.moamen.pos.data.model.PurchaseInvoice
@@ -110,23 +112,29 @@ fun SupplierProfileDialog(
 
     val invoicePreview = rememberInvoicePreviewState()
 
-    ProfilePageScaffold(title = "ملف المورد", onBack = onDismiss) {
+    ProfilePageScaffold(title = stringResource(R.string.suppliers_supplier_profile_13), onBack = onDismiss) {
         item(key = "supplier_header") {
             ProfileHeaderCard(
                 icon = Icons.Default.LocalShipping,
                 accent = Amber600,
                 title = liveSupplier.name,
-                subtitle = "${liveSupplier.category} • هاتف: ${liveSupplier.phone.ifBlank { "غير مسجل" }}",
+                subtitle = stringResource(
+                    R.string.suppliers_supplier_card_1,
+                    liveSupplier.category,
+                    liveSupplier.phone.ifBlank { "غير مسجل" },
+                ),
             )
         }
 
         item(key = "supplier_balance") {
             ProfileBalanceCard(
-                title = "الرصيد المستحق للمورد",
+                title = stringResource(R.string.suppliers_supplier_profile_4),
                 amountText = "${Money.format(balance)} $currencySymbol",
-                caption = if (balance > 0L) "مبلغ مستحق علينا سداده" else "لا يوجد رصيد مستحق",
+                caption = if (balance > 0L) stringResource(
+                    R.string.suppliers_supplier_profile_11,
+                ) else stringResource(R.string.suppliers_supplier_profile_10),
                 tone = if (balance > 0L) PosDanger else PosSuccess,
-                actionLabel = if (balance > 0L) "سداد دفعة" else null,
+                actionLabel = if (balance > 0L) stringResource(R.string.suppliers_supplier_profile_5) else null,
                 onAction =
                     if (balance > 0L) {
                         { onPayDebt(liveSupplier) }
@@ -139,20 +147,24 @@ fun SupplierProfileDialog(
         item(key = "supplier_stats") {
             ProfileStatsRow(
                 listOf(
-                    Triple("إجمالي التوريدات", "${Money.format(totalPurchased)} $currencySymbol", PosPrimary),
-                    Triple("إجمالي المدفوع", "${Money.format(totalPaid)} $currencySymbol", PosSuccess),
-                    Triple("عدد الفواتير", "${invoices.size}", PosPrimary),
+                    Triple(
+                        stringResource(R.string.suppliers_supplier_profile_1),
+                        "${Money.format(totalPurchased)} $currencySymbol",
+                        PosPrimary,
+                    ),
+                    Triple(stringResource(R.string.suppliers_supplier_profile_2), "${Money.format(totalPaid)} $currencySymbol", PosSuccess),
+                    Triple(stringResource(R.string.customers_customer_profile_4), "${invoices.size}", PosPrimary),
                 ),
             )
         }
 
         // ---- سندات الدفع: كلها تحت بعضها ----
         item(key = "supplier_vouchers_header") {
-            ProfileSectionHeader("سندات الدفع", vouchers.size)
+            ProfileSectionHeader(stringResource(R.string.suppliers_supplier_profile_6), vouchers.size)
         }
         if (vouchers.isEmpty()) {
             item(key = "supplier_vouchers_empty") {
-                ProfileEmptyState("لا توجد سندات دفع مسجلة لهذا المورد حتى الآن")
+                ProfileEmptyState(stringResource(R.string.suppliers_supplier_profile_8))
             }
         } else {
             items(vouchers, key = { "voucher_${it.key}" }) { voucher ->
@@ -171,11 +183,11 @@ fun SupplierProfileDialog(
 
         // ---- فواتير التوريد ----
         item(key = "supplier_invoices_header") {
-            ProfileSectionHeader("فواتير التوريد", invoices.size)
+            ProfileSectionHeader(stringResource(R.string.suppliers_supplier_profile_7), invoices.size)
         }
         if (invoices.isEmpty()) {
             item(key = "supplier_invoices_empty") {
-                ProfileEmptyState("لا توجد فواتير توريد مسجلة لهذا المورد حتى الآن")
+                ProfileEmptyState(stringResource(R.string.suppliers_supplier_profile_9))
             }
         } else {
             items(invoices, key = { LazyKeys.purchase(it.id) }) { inv ->
@@ -183,16 +195,18 @@ fun SupplierProfileDialog(
                 ProfileRecordRow(
                     icon = Icons.AutoMirrored.Filled.ReceiptLong,
                     tone = PosPrimary,
-                    title = "فاتورة ${invoiceNumberLtr(inv.invoiceNumber)}",
+                    title = stringResource(R.string.common_1, invoiceNumberLtr(inv.invoiceNumber)),
                     subtitle = formatProfileDate(inv.createdAt),
-                    detail = "الدفع: ${paymentTypeLabel(inv.paymentType)} • الحالة: ${when (inv.paymentStatus) {
+                    detail = stringResource(R.string.suppliers_supplier_profile_3, paymentTypeLabel(
+                        inv.paymentType,
+                    ), when (inv.paymentStatus) {
                         PurchasePaymentStatus.PAID -> "مسدد"
                         PurchasePaymentStatus.PARTIAL -> "جزئي"
                         else -> "آجل"
-                    }}",
+                    }),
                     amount = "${Money.format(inv.totalAmount)} $currencySymbol",
                     amountColor = PosPrimary,
-                    caption = if (remaining > 0L) "متبقي: ${Money.format(remaining)}" else null,
+                    caption = if (remaining > 0L) stringResource(R.string.suppliers_supplier_profile_12, Money.format(remaining)) else null,
                     captionColor = PosDanger,
                     onClick = { invoicePreview.showPurchase(suppliersViewModel, inv) },
                 )

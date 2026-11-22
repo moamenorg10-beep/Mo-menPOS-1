@@ -30,6 +30,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
@@ -37,6 +38,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.moamen.pos.R
 import com.moamen.pos.data.model.Order
 import com.moamen.pos.data.model.OrderItem
 import com.moamen.pos.ui.icons.Add
@@ -76,7 +78,11 @@ fun OrderItemsReturnSelector(
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
         if (orderItems.isEmpty()) {
-            Text("جارٍ تحميل أصناف الفاتورة...", color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 13.sp)
+            Text(
+                stringResource(R.string.returns_order_items_return_7),
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                fontSize = 13.sp,
+            )
         }
         orderItems.forEach { orderItem ->
             // لو لم يُحمَّل الحد بعد نستخدم المباع كاملاً كاحتياط
@@ -112,7 +118,12 @@ fun OrderItemsReturnSelector(
                             overflow = TextOverflow.Ellipsis,
                         )
                         Text(
-                            text = "السعر: ${Money.format(orderItem.unitPrice)} $currency • المباع: ${orderItem.quantity.formatQty()}",
+                            text = stringResource(
+                                R.string.returns_order_items_return_3,
+                                Money.format(orderItem.unitPrice),
+                                currency,
+                                orderItem.quantity.formatQty(),
+                            ),
                             fontSize = 11.sp,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             maxLines = 1,
@@ -122,15 +133,19 @@ fun OrderItemsReturnSelector(
                             text =
                                 when {
                                     maxQty == 0L -> {
-                                        "تم إرجاع هذا الصنف بالكامل سابقاً"
+                                        stringResource(R.string.returns_order_items_return_6)
                                     }
 
                                     alreadyReturnedQty > 0L -> {
-                                        "المتاح للإرجاع: ${maxQty.formatQty()} (مرتجع سابقاً: ${alreadyReturnedQty.formatQty()})"
+                                        stringResource(
+                                            R.string.returns_order_items_return_5,
+                                            maxQty.formatQty(),
+                                            alreadyReturnedQty.formatQty(),
+                                        )
                                     }
 
                                     else -> {
-                                        "المتاح للإرجاع: ${maxQty.formatQty()}"
+                                        stringResource(R.string.returns_order_items_return_4, maxQty.formatQty())
                                     }
                                 },
                             fontSize = 11.sp,
@@ -141,7 +156,7 @@ fun OrderItemsReturnSelector(
                         )
                         if (orderItem.addonsText.isNotBlank()) {
                             Text(
-                                text = "الإضافات: ${orderItem.addonsText}",
+                                text = stringResource(R.string.returns_order_items_return_2, orderItem.addonsText),
                                 fontSize = 11.sp,
                                 color = PosPrimary,
                                 maxLines = 1,
@@ -166,7 +181,12 @@ fun OrderItemsReturnSelector(
                                     },
                         ) {
                             Box(contentAlignment = Alignment.Center) {
-                                Icon(Icons.Default.Remove, contentDescription = "إنقاص", modifier = Modifier.size(16.dp), tint = MaterialTheme.colorScheme.onSurface)
+                                Icon(
+                                    Icons.Default.Remove,
+                                    contentDescription = stringResource(R.string.returns_order_items_return_1),
+                                    modifier = Modifier.size(16.dp),
+                                    tint = MaterialTheme.colorScheme.onSurface,
+                                )
                             }
                         }
 
@@ -202,7 +222,7 @@ fun OrderItemsReturnSelector(
                             Box(contentAlignment = Alignment.Center) {
                                 Icon(
                                     Icons.Default.Add,
-                                    contentDescription = "زيادة",
+                                    contentDescription = stringResource(R.string.returns_order_items_return_8),
                                     tint = if (canIncrease) Rose600 else MaterialTheme.colorScheme.outline,
                                     modifier = Modifier.size(16.dp),
                                 )

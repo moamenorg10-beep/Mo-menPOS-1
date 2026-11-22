@@ -124,3 +124,9 @@ data class PurchaseReturnItem(
     val uuid: String = UUID.randomUUID().toString(),
     val deletedAt: Long? = null,
 )
+
+/** مرتجع مشتريات مع بنوده (للقراءة والطباعة بس، مش جدول). */
+data class PurchaseReturnWithItems(
+    val header: PurchaseReturnTransaction,
+    val items: List<PurchaseReturnItem>,
+)

@@ -35,12 +35,14 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
+import com.moamen.pos.R
 import com.moamen.pos.data.model.Shift
 import com.moamen.pos.data.model.ShiftLiveStats
 import com.moamen.pos.ui.icons.CheckCircle
@@ -87,7 +89,7 @@ fun CloseShiftDialog(
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            text = "تقفيل الكاشير (Z-Report)",
+                            text = stringResource(R.string.shifts_close_shift_dialog_11),
                             fontWeight = FontWeight.Black,
                             fontSize = 16.sp,
                             color = MaterialTheme.colorScheme.onSurface,
@@ -96,7 +98,7 @@ fun CloseShiftDialog(
                             softWrap = false,
                         )
                         Text(
-                            text = "الوردية: ${shift.shiftNumber} • الكاشير: ${shift.cashierName}",
+                            text = stringResource(R.string.shifts_close_shift_dialog_10, shift.shiftNumber, shift.cashierName),
                             fontSize = 11.sp,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             maxLines = 1,
@@ -105,7 +107,7 @@ fun CloseShiftDialog(
                         )
                     }
                     IconButton(onClick = onDismiss) {
-                        Icon(Icons.Default.Close, contentDescription = "إغلاق")
+                        Icon(Icons.Default.Close, contentDescription = stringResource(R.string.common_close))
                     }
                 }
 
@@ -125,7 +127,7 @@ fun CloseShiftDialog(
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
                             Text(
-                                "العهدة الافتتاحية:",
+                                stringResource(R.string.shifts_close_shift_dialog_7),
                                 modifier = Modifier.weight(1f),
                                 maxLines = 1,
                                 overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
@@ -148,7 +150,7 @@ fun CloseShiftDialog(
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
                             Text(
-                                "+ المبيعات النقدية:",
+                                stringResource(R.string.shifts_close_shift_dialog_2),
                                 modifier = Modifier.weight(1f),
                                 maxLines = 1,
                                 overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
@@ -172,7 +174,7 @@ fun CloseShiftDialog(
                                 verticalAlignment = Alignment.CenterVertically,
                             ) {
                                 Text(
-                                    "- المرتجعات المستردة:",
+                                    stringResource(R.string.shifts_close_shift_dialog_3),
                                     modifier = Modifier.weight(1f),
                                     maxLines = 1,
                                     overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
@@ -197,7 +199,7 @@ fun CloseShiftDialog(
                                 verticalAlignment = Alignment.CenterVertically,
                             ) {
                                 Text(
-                                    "- المصروفات من الدرج:",
+                                    stringResource(R.string.shifts_close_shift_dialog_4),
                                     modifier = Modifier.weight(1f),
                                     maxLines = 1,
                                     overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
@@ -222,7 +224,7 @@ fun CloseShiftDialog(
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
                             Text(
-                                "النقدية المتوقعة في الدرج:",
+                                stringResource(R.string.shifts_close_shift_dialog_8),
                                 modifier = Modifier.weight(1f),
                                 maxLines = 1,
                                 overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
@@ -246,7 +248,7 @@ fun CloseShiftDialog(
                 Spacer(modifier = Modifier.height(14.dp))
 
                 Text(
-                    "أدخل العد الفعلي للنقدية ($currencySymbol):",
+                    stringResource(R.string.shifts_close_shift_dialog_5, currencySymbol),
                     fontSize = 12.sp,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.onSurface,
@@ -266,7 +268,7 @@ fun CloseShiftDialog(
                 )
                 if (!isActualCashValid) {
                     Text(
-                        "أدخل مبلغاً صالحاً.",
+                        stringResource(R.string.shifts_close_shift_dialog_1),
                         color = MaterialTheme.colorScheme.error,
                         fontSize = 12.sp,
                         maxLines = 1,
@@ -322,9 +324,17 @@ fun CloseShiftDialog(
                             Text(
                                 text =
                                     when {
-                                        isMatched -> "النقدية مطابقة تماماً للحسابات (0.00)"
-                                        isDeficit -> "عجز في الصندوق: ${Money.format(Money.fromPounds(diff))} $currencySymbol"
-                                        else -> "زيادة في الصندوق: +${Money.format(Money.fromPounds(diff))} $currencySymbol"
+                                        isMatched -> stringResource(R.string.shifts_close_shift_dialog_9)
+                                        isDeficit -> stringResource(
+                                            R.string.shifts_close_shift_dialog_13,
+                                            Money.format(Money.fromPounds(diff)),
+                                            currencySymbol,
+                                        )
+                                        else -> stringResource(
+                                            R.string.shifts_close_shift_dialog_12,
+                                            Money.format(Money.fromPounds(diff)),
+                                            currencySymbol,
+                                        )
                                     },
                                 fontWeight = FontWeight.Bold,
                                 fontSize = 12.sp,
@@ -345,7 +355,7 @@ fun CloseShiftDialog(
                 Spacer(modifier = Modifier.height(12.dp))
 
                 Text(
-                    "ملاحظات الإغلاق:",
+                    stringResource(R.string.shifts_close_shift_dialog_14),
                     fontSize = 12.sp,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 1,
@@ -358,7 +368,14 @@ fun CloseShiftDialog(
                     onValueChange = { closingNotes = it },
                     modifier = Modifier.fillMaxWidth(),
                     shape = RoundedCornerShape(10.dp),
-                    placeholder = { Text("ملاحظات إضافية", maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false) },
+                    placeholder = {
+                        Text(
+                            stringResource(R.string.caller_id_components_3),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                            softWrap = false,
+                        )
+                    },
                     singleLine = true,
                 )
 
@@ -373,7 +390,7 @@ fun CloseShiftDialog(
                         modifier = Modifier.weight(1f),
                         shape = RoundedCornerShape(10.dp),
                     ) {
-                        Text("إلغاء", maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+                        Text(stringResource(R.string.common_cancel), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
                     }
 
                     Button(
@@ -384,7 +401,7 @@ fun CloseShiftDialog(
                         colors = ButtonDefaults.buttonColors(containerColor = PosDanger),
                     ) {
                         Text(
-                            "إغلاق واعتماد Z",
+                            stringResource(R.string.shifts_close_shift_dialog_6),
                             fontWeight = FontWeight.Bold,
                             color = Color.White,
                             maxLines = 1,

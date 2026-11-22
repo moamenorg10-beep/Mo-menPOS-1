@@ -22,9 +22,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.moamen.pos.R
 import com.moamen.pos.data.PurchaseReturnReport
 import com.moamen.pos.data.model.Expense
 import com.moamen.pos.data.model.PurchaseInvoice
@@ -72,7 +74,7 @@ fun PurchasesAndExpensesTabContent(
         if (showPurchases) {
             item {
                 Text(
-                    text = "فواتير التوريد والمشتريات (${purchases.size}) — مرتجعاتها في تقرير المرتجعات:",
+                    text = stringResource(R.string.reports_purchases_expenses_tab_5, purchases.size),
                     fontWeight = FontWeight.Bold,
                     fontSize = 15.sp,
                     color = PosPrimary,
@@ -85,7 +87,7 @@ fun PurchasesAndExpensesTabContent(
         } else if (purchases.isEmpty()) {
             item {
                 Text(
-                    text = "لا توجد فواتير توريد ومشتريات في هذه الفترة",
+                    text = stringResource(R.string.reports_purchases_expenses_tab_6),
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     fontSize = 13.sp,
                     modifier = Modifier.padding(vertical = 8.dp),
@@ -111,8 +113,8 @@ fun PurchasesAndExpensesTabContent(
                         ) {
                             Text(
                                 text =
-                                    "فاتورة توريد ${invoiceNumberLtr(p.invoiceNumber)}" +
-                                        if (isCancelledPurchase) " (ملغاة)" else "",
+                                    stringResource(R.string.common_13, invoiceNumberLtr(p.invoiceNumber)) +
+                                        if (isCancelledPurchase) stringResource(R.string.reports_purchases_expenses_tab_1) else "",
                                 fontWeight = FontWeight.Bold,
                                 fontSize = 14.sp,
                                 color = MaterialTheme.colorScheme.onSurface,
@@ -137,7 +139,7 @@ fun PurchasesAndExpensesTabContent(
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
                             Text(
-                                text = "المورد: ${p.supplierName}",
+                                text = stringResource(R.string.common_4, p.supplierName),
                                 fontSize = 12.sp,
                                 color = MaterialTheme.colorScheme.onSurface,
                                 modifier = Modifier.weight(1f),
@@ -160,7 +162,11 @@ fun PurchasesAndExpensesTabContent(
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
                             Text(
-                                text = "المدفوع: ${Money.format(p.paidAmount)} | المتبقي: ${Money.format(p.totalAmount - p.paidAmount)}",
+                                text = stringResource(
+                                    R.string.reports_purchases_expenses_tab_3,
+                                    Money.format(p.paidAmount),
+                                    Money.format(p.totalAmount - p.paidAmount),
+                                ),
                                 fontSize = 11.sp,
                                 color = if (p.totalAmount > p.paidAmount) PosDanger else PosSuccess,
                                 modifier = Modifier.weight(1f),
@@ -169,7 +175,7 @@ fun PurchasesAndExpensesTabContent(
                             )
                             Spacer(modifier = Modifier.width(8.dp))
                             Text(
-                                text = "نوع الدفع: ${p.paymentType}",
+                                text = stringResource(R.string.reports_purchases_expenses_tab_8, p.paymentType),
                                 fontSize = 11.sp,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 maxLines = 1,
@@ -186,7 +192,7 @@ fun PurchasesAndExpensesTabContent(
             item {
                 Spacer(modifier = Modifier.height(8.dp))
                 Text(
-                    text = "المصروفات التشغيلية والنثريات (${expenses.size}):",
+                    text = stringResource(R.string.reports_purchases_expenses_tab_4, expenses.size),
                     fontWeight = FontWeight.Bold,
                     fontSize = 15.sp,
                     color = PosDanger,
@@ -199,7 +205,7 @@ fun PurchasesAndExpensesTabContent(
         } else if (expenses.isEmpty()) {
             item {
                 Text(
-                    text = "لا توجد مصروفات مسجلة في هذه الفترة",
+                    text = stringResource(R.string.reports_purchases_expenses_tab_7),
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     fontSize = 13.sp,
                     modifier = Modifier.padding(vertical = 8.dp),
@@ -229,13 +235,17 @@ fun PurchasesAndExpensesTabContent(
                                 color = MaterialTheme.colorScheme.onSurface,
                             )
                             Text(
-                                text = "التصنيف: ${exp.category} | ${sdf.format(Date(exp.date)).asLtr()}",
+                                text = stringResource(
+                                    R.string.reports_purchases_expenses_tab_2,
+                                    exp.category,
+                                    sdf.format(Date(exp.date)).asLtr(),
+                                ),
                                 fontSize = 11.sp,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
                             if (exp.notes.isNotBlank()) {
                                 Text(
-                                    text = "ملاحظات: ${exp.notes}",
+                                    text = stringResource(R.string.common_16, exp.notes),
                                     fontSize = 11.sp,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 )

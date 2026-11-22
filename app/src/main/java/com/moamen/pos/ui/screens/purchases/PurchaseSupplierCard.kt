@@ -25,10 +25,12 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.moamen.pos.R
 import com.moamen.pos.data.model.Supplier
 import com.moamen.pos.ui.components.SearchableDropdown
 import com.moamen.pos.ui.icons.LocalShipping
@@ -64,7 +66,7 @@ fun PurchaseSupplierCard(
                     Icon(Icons.Default.LocalShipping, contentDescription = null, tint = PosPrimary)
                     Spacer(modifier = Modifier.width(8.dp))
                     Text(
-                        text = "1. اختيار المورد:",
+                        text = stringResource(R.string.purchases_purchase_supplier_3),
                         fontWeight = FontWeight.Bold,
                         fontSize = 15.sp,
                         color = MaterialTheme.colorScheme.onSurface,
@@ -81,21 +83,27 @@ fun PurchaseSupplierCard(
                 ) {
                     Icon(Icons.Default.PersonAdd, contentDescription = null, modifier = Modifier.size(14.dp))
                     Spacer(modifier = Modifier.width(4.dp))
-                    Text("+ مورد", fontSize = 11.sp, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(
+                        stringResource(R.string.purchases_purchase_supplier_2),
+                        fontSize = 11.sp,
+                        fontWeight = FontWeight.Bold,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
                 }
             }
 
             Spacer(modifier = Modifier.height(10.dp))
 
             SearchableDropdown(
-                label = "المورد",
+                label = stringResource(R.string.purchases_purchase_supplier_5),
                 options = suppliers,
                 selectedOption = uiState.selectedSupplier,
                 onOptionSelected = { uiState.selectedSupplier = it },
                 optionToString = { it.name },
                 itemSecondaryText = { "${it.category} • ${it.phone}" },
-                placeholder = "اختر المورد من القائمة...",
-                searchPlaceholder = "بحث بالاسم أو الفئة أو الهاتف...",
+                placeholder = stringResource(R.string.purchases_purchase_supplier_4),
+                searchPlaceholder = stringResource(R.string.purchases_purchase_supplier_6),
                 leadingIcon = { Icon(Icons.Default.LocalShipping, contentDescription = null, tint = PosPrimary) },
                 modifier = Modifier.fillMaxWidth(),
             )
@@ -114,15 +122,27 @@ fun PurchaseSupplierCard(
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         Column {
-                            Text("تصنيف: ${supp.category}", fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                            Text("جوال: ${supp.phone.ifBlank { "غير مسجل" }}", fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Text(
+                                stringResource(R.string.purchases_purchase_supplier_7, supp.category),
+                                fontSize = 11.sp,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                            Text(
+                                stringResource(R.string.common_12, supp.phone.ifBlank { "غير مسجل" }),
+                                fontSize = 11.sp,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
                         }
                         Surface(
                             shape = RoundedCornerShape(6.dp),
                             color = if (supp.balance > 0) MaterialTheme.colorScheme.errorContainer else PosSuccess.copy(alpha = 0.15f),
                         ) {
                             Text(
-                                text = if (supp.balance > 0) "مستحقات سابقة: ${Money.format(supp.balance)} ${appSettings.currencySymbol}" else "الحساب خالص",
+                                text = if (supp.balance > 0) stringResource(
+                                    R.string.purchases_purchase_supplier_8,
+                                    Money.format(supp.balance),
+                                    appSettings.currencySymbol,
+                                ) else stringResource(R.string.purchases_purchase_supplier_1),
                                 color = if (supp.balance > 0) MaterialTheme.colorScheme.error else PosSuccess,
                                 fontSize = 11.sp,
                                 fontWeight = FontWeight.Bold,

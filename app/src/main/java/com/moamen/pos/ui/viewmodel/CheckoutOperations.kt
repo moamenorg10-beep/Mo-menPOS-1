@@ -55,6 +55,7 @@ internal class CheckoutOperations(
     private val cashierNameFor: suspend (Order) -> String,
     private val currentUserId: () -> Long?,
 ) {
+    private val draftState = cartState
     private val _cart = cartState.cart
     private val _editingOrderId = cartState.editingOrderId
     private val _orderType = cartState.orderType
@@ -194,6 +195,8 @@ internal class CheckoutOperations(
                             _tableNumber.value = null
                             _prepSecondsOverride.value = null
                             _lastCheckoutReceipt.value = null
+                            // مسح المسودة فوراً مع نجاح الدفع (مش بعد تأخير الحفظ التلقائي): الفاتورة المدفوعة ما ترجعش سلة مفتوحة
+                            draftState.draftClear()
 
                             val order = lookups.getOrderById(orderId)
                             val items = lookups.getOrderItemsForOrderSync(orderId)

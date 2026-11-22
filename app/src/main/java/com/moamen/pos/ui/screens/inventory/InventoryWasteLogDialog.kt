@@ -21,14 +21,22 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
+import com.moamen.pos.R
+import com.moamen.pos.ui.screens.reports.ReportPrinting
+import com.moamen.pos.ui.screens.reports.StockDocuments
+import com.moamen.pos.ui.screens.reports.WarehouseDocText
 import com.moamen.pos.ui.theme.PosDanger
 import com.moamen.pos.util.AppDateFormatter
 import com.moamen.pos.util.AppSettings
@@ -43,6 +51,8 @@ fun InventoryWasteLogDialog(
     uiState: InventoryScreenState,
     appSettings: AppSettings,
 ) {
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
     Dialog(
         onDismissRequest = { uiState.showWasteLog = false },
         properties = DialogProperties(usePlatformDefaultWidth = false),
@@ -61,15 +71,24 @@ fun InventoryWasteLogDialog(
             ) {
                 Column(modifier = Modifier.padding(16.dp)) {
                     val totalCost = uiState.wasteRows.sumOf { it.costQirsh }
-                    Text("سجل الهالك - آخر 30 يوماً", fontWeight = FontWeight.Bold, fontSize = 17.sp, color = PosDanger)
                     Text(
-                        "إجمالي تكلفة الهالك: ${Money.format(totalCost, true, appSettings.currencySymbol)}",
+                        stringResource(R.string.inventory_waste_log_dialog_2),
+                        fontWeight = FontWeight.Bold,
+                        fontSize = 17.sp,
+                        color = PosDanger,
+                    )
+                    Text(
+                        stringResource(R.string.inventory_waste_log_dialog_1, Money.format(totalCost, true, appSettings.currencySymbol)),
                         fontSize = 12.sp,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                     Spacer(modifier = Modifier.height(8.dp))
                     if (uiState.wasteRows.isEmpty()) {
-                        Text("لا يوجد هالك مسجل.", fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        Text(
+                            stringResource(R.string.inventory_waste_log_dialog_3),
+                            fontSize = 13.sp,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
                     } else {
                         LazyColumn(modifier = Modifier.height(320.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                             items(uiState.wasteRows, key = { it.id }) { row ->
@@ -90,7 +109,19 @@ fun InventoryWasteLogDialog(
                     }
                     Spacer(modifier = Modifier.height(12.dp))
                     Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
-                        TextButton(onClick = { uiState.showWasteLog = false }) { Text("إغلاق") }
+                        // طباعة سجل الهالك كمستند مخزن (المرحلة 8)
+                        if (appSettings.enableWarehousePrinting && uiState.wasteRows.isNotEmpty()) {
+                            TextButton(
+                                onClick = {
+                                    val text = WarehouseDocText.of(context)
+                                    val table = StockDocuments.wasteLog(uiState.wasteRows, text, appSettings.currencySymbol)
+                                    val period = text.t(R.string.wh_period_last_30)
+                                    ReportPrinting.launch(context, scope, ReportPrinting.warehouseJob(context, table, period))
+                                },
+                                modifier = Modifier.testTag("inventory_print_waste_log"),
+                            ) { Text(stringResource(R.string.wh_print_action)) }
+                        }
+                        TextButton(onClick = { uiState.showWasteLog = false }) { Text(stringResource(R.string.common_close)) }
                     }
                 }
             }

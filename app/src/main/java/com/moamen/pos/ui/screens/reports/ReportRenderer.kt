@@ -116,8 +116,15 @@ object ReportRenderer {
         val width = ReceiptBitmapRenderer.widthPx(settings)
         val scale = width / 384f
         val margin = (6f * scale).toInt()
-        val limited = ReportExporter.limitRows(table)
-        val layoutMode = ReportExporter.thermalLayout(limited.columns.size, width)
+        val layoutMode = ReportExporter.thermalLayout(table.columns.size, width)
+        val limitedRows = ReportExporter.limitRows(table)
+        // قاعدة العرض الآمن (المرحلة 7): الجدول العريض بيتطبع بكل أعمدته بطاقات مكدّسة من غير قطع، ومعاه تنبيه «الأفضل A4»
+        val limited =
+            if (layoutMode == ReportThermalLayout.STACKED && settings.wideReportHint.isNotBlank()) {
+                limitedRows.copy(notes = limitedRows.notes + settings.wideReportHint)
+            } else {
+                limitedRows
+            }
         val blocks = ReportBlocks.build(limited, meta, width - 2 * margin, thermalStyle(scale), layoutMode)
         val chunks = chunkBlocks(blocks, THERMAL_CHUNK_PX)
         chunks.forEachIndexed { index, chunk ->
@@ -188,13 +195,19 @@ object ReportRenderer {
         return pages
     }
 
+    /** الأعمدة اللي فوقها بتتطبع صفحات A4 أفقية بدل الطولية. */
+    const val PDF_MAX_PORTRAIT_COLUMNS = 6
+
+    /** هل صفحات PDF الخاصة بالتقرير أفقية (عدد الأعمدة فوق [PDF_MAX_PORTRAIT_COLUMNS])؟ نافذة الطباعة بتحتاجها كمان. */
+    fun isLandscape(table: ReportTable): Boolean = table.columns.size > PDF_MAX_PORTRAIT_COLUMNS
+
     /** يكتب التقرير ملف PDF (A4؛ أفقي إن زادت الأعمدة عن 6) إلى [out]. الإغلاق على المستدعي. */
     fun writePdf(
         table: ReportTable,
         meta: ReportExportMeta,
         out: OutputStream,
     ) {
-        val landscape = table.columns.size > 6
+        val landscape = isLandscape(table)
         val pageW = if (landscape) 842 else 595
         val pageH = if (landscape) 595 else 842
         val contentW = pageW - 2 * PDF_MARGIN

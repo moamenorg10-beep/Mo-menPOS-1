@@ -6,6 +6,7 @@ import androidx.lifecycle.viewModelScope
 import com.moamen.pos.data.model.CashTransaction
 import com.moamen.pos.data.model.PurchaseInvoice
 import com.moamen.pos.data.model.PurchaseItem
+import com.moamen.pos.data.model.PurchaseReturnWithItems
 import com.moamen.pos.data.model.Supplier
 import com.moamen.pos.data.repository.LookupRepository
 import com.moamen.pos.data.repository.PosRepository
@@ -140,6 +141,11 @@ class SuppliersViewModel(
         onLoaded: (List<PurchaseItem>) -> Unit,
         onFailure: (String) -> Unit = {},
     ) = purchases.loadItemsSync(invoiceId, onLoaded, onFailure)
+
+    fun loadPurchaseReturnsWithItems(
+        invoiceId: Long,
+        onLoaded: (List<PurchaseReturnWithItems>) -> Unit,
+    ) = purchases.loadReturnsWithItems(invoiceId, onLoaded)
 
     fun loadPurchaseReturnQuantities(
         invoiceId: Long,

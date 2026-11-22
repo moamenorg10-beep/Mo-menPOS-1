@@ -33,10 +33,12 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.moamen.pos.R
 import com.moamen.pos.ui.icons.Print
 import com.moamen.pos.ui.icons.Save
 import com.moamen.pos.ui.theme.PosPrimary
@@ -78,22 +80,55 @@ fun PrinterKitchenTab(
                 border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
             ) {
                 Column(modifier = Modifier.padding(14.dp)) {
-                    Text("فاتورة (بون) المطبخ", fontWeight = FontWeight.Bold, fontSize = 14.sp, color = PosPrimary)
-                    SettingSwitchRow("طباعة بون المطبخ تلقائياً", "يُطبع مع كل فاتورة بعد إنهاء الدفع على نفس الطابعة", kitchenAutoPrint) { kitchenAutoPrint = it }
+                    Text(
+                        stringResource(R.string.printer_kitchen_tab_10),
+                        fontWeight = FontWeight.Bold,
+                        fontSize = 14.sp,
+                        color = PosPrimary,
+                    )
+                    SettingSwitchRow(
+                        stringResource(R.string.printer_kitchen_tab_9),
+                        stringResource(R.string.printer_kitchen_tab_15),
+                        kitchenAutoPrint,
+                    ) { kitchenAutoPrint = it }
                     HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
-                    SettingSwitchRow("رقم الطلب", "", kitchenShowOrderNumber) { kitchenShowOrderNumber = it }
-                    SettingSwitchRow("التاريخ والوقت", "", kitchenShowDateTime) { kitchenShowDateTime = it }
-                    SettingSwitchRow("نوع الطلب", "صالة / سفري / دليفري", kitchenShowOrderType) { kitchenShowOrderType = it }
-                    SettingSwitchRow("العميل / الطاولة", "", kitchenShowCustomerName) { kitchenShowCustomerName = it }
-                    SettingSwitchRow("هاتف وعنوان التوصيل", "يظهر فقط إذا كانت البيانات مسجلة", kitchenShowDeliveryInfo) { kitchenShowDeliveryInfo = it }
-                    SettingSwitchRow("إضافات الأصناف", "مثل: جبن زيادة، صلصة", kitchenShowAddons) { kitchenShowAddons = it }
-                    SettingSwitchRow("تعليقات المطبخ", "مثل: بدون بصل، سكر خفيف", kitchenShowItemNotes) { kitchenShowItemNotes = it }
+                    SettingSwitchRow(
+                        stringResource(R.string.printer_kitchen_tab_7),
+                        "",
+                        kitchenShowOrderNumber,
+                    ) { kitchenShowOrderNumber = it }
+                    SettingSwitchRow(stringResource(R.string.printer_kitchen_tab_4), "", kitchenShowDateTime) { kitchenShowDateTime = it }
+                    SettingSwitchRow(
+                        stringResource(R.string.orders_screen_5),
+                        stringResource(R.string.printer_kitchen_tab_8),
+                        kitchenShowOrderType,
+                    ) { kitchenShowOrderType = it }
+                    SettingSwitchRow(
+                        stringResource(R.string.printer_kitchen_tab_5),
+                        "",
+                        kitchenShowCustomerName,
+                    ) { kitchenShowCustomerName = it }
+                    SettingSwitchRow(
+                        stringResource(R.string.printer_kitchen_tab_14),
+                        stringResource(R.string.printer_kitchen_tab_3),
+                        kitchenShowDeliveryInfo,
+                    ) { kitchenShowDeliveryInfo = it }
+                    SettingSwitchRow(
+                        stringResource(R.string.printer_kitchen_tab_1),
+                        stringResource(R.string.printer_kitchen_tab_12),
+                        kitchenShowAddons,
+                    ) { kitchenShowAddons = it }
+                    SettingSwitchRow(
+                        stringResource(R.string.printer_kitchen_tab_6),
+                        stringResource(R.string.printer_kitchen_tab_11),
+                        kitchenShowItemNotes,
+                    ) { kitchenShowItemNotes = it }
                 }
             }
         }
 
         item {
-            Text("معاينة بون المطبخ:", fontWeight = FontWeight.Bold, fontSize = 14.sp, color = PosPrimary)
+            Text(stringResource(R.string.printer_kitchen_tab_13), fontWeight = FontWeight.Bold, fontSize = 14.sp, color = PosPrimary)
             Spacer(modifier = Modifier.height(8.dp))
             Box(
                 modifier =
@@ -126,7 +161,7 @@ fun PrinterKitchenTab(
                 ) {
                     Icon(Icons.Default.Save, contentDescription = null, modifier = Modifier.size(18.dp))
                     Spacer(modifier = Modifier.width(6.dp))
-                    Text("حفظ", fontWeight = FontWeight.Bold, maxLines = 1)
+                    Text(stringResource(R.string.common_save), fontWeight = FontWeight.Bold, maxLines = 1)
                 }
                 OutlinedButton(
                     onClick = {
@@ -139,7 +174,7 @@ fun PrinterKitchenTab(
                 ) {
                     Icon(Icons.Default.Print, contentDescription = null, modifier = Modifier.size(18.dp))
                     Spacer(modifier = Modifier.width(6.dp))
-                    Text("طباعة تجريبية", maxLines = 1)
+                    Text(stringResource(R.string.printer_kitchen_tab_2), maxLines = 1)
                 }
             }
         }

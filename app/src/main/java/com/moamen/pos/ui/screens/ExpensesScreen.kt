@@ -53,6 +53,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.LayoutDirection
@@ -61,6 +62,7 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.moamen.pos.R
 import com.moamen.pos.data.model.Expense
 import com.moamen.pos.ui.components.LazyKeys
 import com.moamen.pos.ui.icons.Add
@@ -105,7 +107,7 @@ fun ExpensesScreen(
             TopAppBar(
                 title = {
                     Text(
-                        text = "إدارة المصروفات التشغيلية",
+                        text = stringResource(R.string.expenses_screen_7),
                         fontWeight = FontWeight.Bold,
                         color = Color.White,
                         fontSize = 18.sp,
@@ -126,7 +128,7 @@ fun ExpensesScreen(
                 contentColor = Color.White,
                 modifier = Modifier.testTag("add_expense_fab"),
             ) {
-                Icon(Icons.Default.Add, contentDescription = "إضافة مصروف")
+                Icon(Icons.Default.Add, contentDescription = stringResource(R.string.expenses_screen_8))
             }
         },
     ) { innerPadding ->
@@ -155,7 +157,7 @@ fun ExpensesScreen(
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            text = "إجمالي المصروفات المقيدة",
+                            text = stringResource(R.string.expenses_screen_6),
                             fontSize = 12.sp,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -171,7 +173,7 @@ fun ExpensesScreen(
                         color = PosDanger.copy(alpha = 0.12f),
                     ) {
                         Text(
-                            text = "${expenses.size} سندات صرف",
+                            text = stringResource(R.string.expenses_screen_4, expenses.size),
                             color = PosDanger,
                             fontWeight = FontWeight.Bold,
                             fontSize = 12.sp,
@@ -186,7 +188,7 @@ fun ExpensesScreen(
             Spacer(modifier = Modifier.height(14.dp))
 
             Text(
-                text = "سجل المصروفات:",
+                text = stringResource(R.string.expenses_screen_14),
                 fontWeight = FontWeight.Bold,
                 fontSize = 15.sp,
                 color = MaterialTheme.colorScheme.onBackground,
@@ -204,7 +206,7 @@ fun ExpensesScreen(
                             modifier = Modifier.fillMaxWidth().padding(vertical = 32.dp),
                             contentAlignment = Alignment.Center,
                         ) {
-                            Text("لا توجد مصروفات مسجلة حتى الآن", color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Text(stringResource(R.string.expenses_screen_15), color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                     }
                 } else {
@@ -230,7 +232,7 @@ fun ExpensesScreen(
     expenseToDelete?.let { exp ->
         AlertDialog(
             onDismissRequest = { expenseToDelete = null },
-            title = { Text("تأكيد حذف المصروف", fontWeight = FontWeight.Bold) },
+            title = { Text(stringResource(R.string.expenses_screen_10), fontWeight = FontWeight.Bold) },
             text = { Text("هل أنت متأكد من حذف مصروف \"" + exp.title + "\" بقيمة " + Money.format(exp.amount) + " " + appSettings.currencySymbol + "؟ سيتم استرجاع المبلغ إلى الخزينة تلقائياً.") },
             confirmButton = {
                 Button(
@@ -248,7 +250,7 @@ fun ExpensesScreen(
                 ) { Text(if (isDeletingExpense) "جارٍ الحذف..." else "حذف المصروف", color = Color.White) }
             },
             dismissButton = {
-                TextButton(onClick = { expenseToDelete = null }) { Text("إلغاء") }
+                TextButton(onClick = { expenseToDelete = null }) { Text(stringResource(R.string.common_cancel)) }
             },
         )
     }
@@ -277,7 +279,7 @@ fun ExpensesScreen(
                                 .verticalScroll(rememberScrollState()),
                     ) {
                         Text(
-                            text = "تسجيل مصروف جديد",
+                            text = stringResource(R.string.expenses_screen_11),
                             fontWeight = FontWeight.Bold,
                             fontSize = 17.sp,
                             color = PosPrimary,
@@ -287,7 +289,7 @@ fun ExpensesScreen(
                         OutlinedTextField(
                             value = titleInput,
                             onValueChange = { titleInput = it },
-                            label = { Text("بند المصروف", maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                            label = { Text(stringResource(R.string.expenses_screen_9), maxLines = 1, overflow = TextOverflow.Ellipsis) },
                             singleLine = true,
                             maxLines = 1,
                             shape = RoundedCornerShape(10.dp),
@@ -324,7 +326,7 @@ fun ExpensesScreen(
                             OutlinedTextField(
                                 value = categoryInput,
                                 onValueChange = { categoryInput = it },
-                                label = { Text("التصنيف", maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                                label = { Text(stringResource(R.string.common_8), maxLines = 1, overflow = TextOverflow.Ellipsis) },
                                 singleLine = true,
                                 maxLines = 1,
                                 shape = RoundedCornerShape(10.dp),
@@ -344,7 +346,7 @@ fun ExpensesScreen(
                         OutlinedTextField(
                             value = notesInput,
                             onValueChange = { notesInput = it },
-                            label = { Text("ملاحظات (اختياري)", maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                            label = { Text(stringResource(R.string.expenses_screen_2), maxLines = 1, overflow = TextOverflow.Ellipsis) },
                             singleLine = true,
                             maxLines = 1,
                             shape = RoundedCornerShape(10.dp),
@@ -455,7 +457,7 @@ fun ArabicExpenseRow(
                 IconButton(onClick = onDelete) {
                     Icon(
                         Icons.Default.Delete,
-                        contentDescription = "حذف المصروف",
+                        contentDescription = stringResource(R.string.expenses_screen_13),
                         tint = MaterialTheme.colorScheme.error.copy(alpha = 0.7f),
                         modifier = Modifier.size(20.dp),
                     )

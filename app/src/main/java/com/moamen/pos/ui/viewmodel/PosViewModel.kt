@@ -191,7 +191,7 @@ class PosViewModel(
             allProductAddons = { _allProductAddons.value },
             receiptSettings = { receiptSettings() },
             currentUserId = { _currentUser.value?.id },
-        )
+        ).also { it.startDraftSync() }
 
     /** الإرسال للمطبخ بدفعات والإلغاء بعد الإرسال (المرحلة 5). */
     internal val kitchen get() = cartOps.kitchen

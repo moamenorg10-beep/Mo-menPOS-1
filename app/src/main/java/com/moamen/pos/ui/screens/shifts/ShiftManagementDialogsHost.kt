@@ -11,8 +11,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.moamen.pos.R
 import com.moamen.pos.data.model.Shift
 import com.moamen.pos.data.model.ShiftLiveStats
 import com.moamen.pos.data.model.User
@@ -123,7 +125,7 @@ fun ShiftManagementDialogsHost(
             onDismiss = { uiState.showSwitchCashierDialog = false },
             onSelect = { newName ->
                 shiftsViewModel.updateCurrentCashierName(newName)
-                Toast.makeText(context, "تم تغيير المستخدم النشط إلى: $newName", Toast.LENGTH_SHORT).show()
+                Toast.makeText(context, context.getString(R.string.shifts_shift_management_2, newName), Toast.LENGTH_SHORT).show()
                 uiState.showSwitchCashierDialog = false
             },
         )
@@ -143,10 +145,10 @@ fun ShiftManagementDialogsHost(
                 val intent =
                     Intent(Intent.ACTION_SEND).apply {
                         type = "text/plain"
-                        putExtra(Intent.EXTRA_SUBJECT, "تقرير الوردية والكاشير Z-Report")
+                        putExtra(Intent.EXTRA_SUBJECT, context.getString(R.string.shifts_shift_management_1))
                         putExtra(Intent.EXTRA_TEXT, reportText)
                     }
-                context.startActivity(Intent.createChooser(intent, "مشاركة تقرير الوردية Z-Report"))
+                context.startActivity(Intent.createChooser(intent, context.getString(R.string.shifts_shift_management_4)))
             },
         )
     }
@@ -155,8 +157,8 @@ fun ShiftManagementDialogsHost(
     uiState.shiftToDelete?.let { shift ->
         AlertDialog(
             onDismissRequest = { uiState.shiftToDelete = null },
-            title = { Text("حذف الوردية من السجل", fontWeight = FontWeight.Bold) },
-            text = { Text("هل أنت متأكد من حذف الوردية ${invoiceNumberLtr(shift.shiftNumber)} للكاشير ${shift.cashierName}؟") },
+            title = { Text(stringResource(R.string.shifts_shift_management_3), fontWeight = FontWeight.Bold) },
+            text = { Text(stringResource(R.string.shifts_shift_management_6, invoiceNumberLtr(shift.shiftNumber), shift.cashierName)) },
             confirmButton = {
                 Button(
                     onClick = {
@@ -172,12 +174,12 @@ fun ShiftManagementDialogsHost(
                     },
                     colors = ButtonDefaults.buttonColors(containerColor = PosDanger),
                 ) {
-                    Text("نعم، حذف", color = Color.White)
+                    Text(stringResource(R.string.shifts_shift_management_5), color = Color.White)
                 }
             },
             dismissButton = {
                 TextButton(onClick = { uiState.shiftToDelete = null }) {
-                    Text("إلغاء")
+                    Text(stringResource(R.string.common_cancel))
                 }
             },
         )

@@ -18,7 +18,9 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.moamen.pos.R
 import com.moamen.pos.data.model.ProductView
 import com.moamen.pos.ui.components.LazyKeys
 import com.moamen.pos.ui.icons.Search
@@ -43,9 +45,9 @@ fun ProductsListTab(
         OutlinedTextField(
             value = uiState.searchQuery,
             onValueChange = { uiState.searchQuery = it },
-            placeholder = { Text("ابحث بالاسم أو الباركود...") },
+            placeholder = { Text(stringResource(R.string.products_list_tab_1)) },
             modifier = Modifier.weight(1f),
-            leadingIcon = { Icon(Icons.Default.Search, contentDescription = "بحث بالاسم أو الباركود") },
+            leadingIcon = { Icon(Icons.Default.Search, contentDescription = stringResource(R.string.products_list_tab_2)) },
             singleLine = true,
         )
     }
@@ -60,7 +62,7 @@ fun ProductsListTab(
             FilterChip(
                 selected = uiState.selectedCategoryFilter == "الكل",
                 onClick = { uiState.selectedCategoryFilter = "الكل" },
-                label = { Text("الكل") },
+                label = { Text(stringResource(R.string.common_all)) },
             )
         }
         items(allCategories.filter { it != "الكل" }) { cat ->

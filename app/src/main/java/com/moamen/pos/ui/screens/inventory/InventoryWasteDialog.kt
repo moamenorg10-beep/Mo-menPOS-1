@@ -31,12 +31,14 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
+import com.moamen.pos.R
 import com.moamen.pos.data.model.Ingredient
 import com.moamen.pos.ui.theme.PosDanger
 import com.moamen.pos.ui.viewmodel.InventoryViewModel
@@ -73,9 +75,14 @@ fun InventoryWasteDialog(
                             .padding(16.dp)
                             .verticalScroll(rememberScrollState()),
                 ) {
-                    Text("تسجيل هالك: ${ing.name}", fontWeight = FontWeight.Bold, fontSize = 17.sp, color = PosDanger)
                     Text(
-                        "الرصيد الحالي: ${Qty.format(ing.stockQuantity, ing.unit)}",
+                        stringResource(R.string.inventory_waste_dialog_3, ing.name),
+                        fontWeight = FontWeight.Bold,
+                        fontSize = 17.sp,
+                        color = PosDanger,
+                    )
+                    Text(
+                        stringResource(R.string.inventory_history_dialog_1, Qty.format(ing.stockQuantity, ing.unit)),
                         fontSize = 12.sp,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -83,7 +90,7 @@ fun InventoryWasteDialog(
                     OutlinedTextField(
                         value = uiState.wasteAmountText,
                         onValueChange = { uiState.wasteAmountText = it },
-                        label = { Text("كمية الهالك (${ing.unit})") },
+                        label = { Text(stringResource(R.string.inventory_waste_dialog_4, ing.unit)) },
                         singleLine = true,
                         shape = RoundedCornerShape(10.dp),
                         modifier = Modifier.fillMaxWidth().testTag("waste_quantity_input"),
@@ -92,7 +99,7 @@ fun InventoryWasteDialog(
                     OutlinedTextField(
                         value = uiState.wasteReasonText,
                         onValueChange = { uiState.wasteReasonText = it },
-                        label = { Text("السبب (منتهي الصلاحية / تالف / وقع)") },
+                        label = { Text(stringResource(R.string.inventory_waste_dialog_1)) },
                         singleLine = true,
                         shape = RoundedCornerShape(10.dp),
                         modifier = Modifier.fillMaxWidth().testTag("waste_reason_input"),
@@ -100,7 +107,7 @@ fun InventoryWasteDialog(
                     Spacer(modifier = Modifier.height(16.dp))
                     Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
                         TextButton(onClick = { uiState.wasteIngredient = null }) {
-                            Text("إلغاء", color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Text(stringResource(R.string.common_cancel), color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                         Spacer(modifier = Modifier.width(8.dp))
                         Button(
@@ -135,7 +142,7 @@ fun InventoryWasteDialog(
                             shape = RoundedCornerShape(10.dp),
                             colors = ButtonDefaults.buttonColors(containerColor = PosDanger),
                         ) {
-                            Text("تأكيد الهالك", color = Color.White)
+                            Text(stringResource(R.string.inventory_waste_dialog_2), color = Color.White)
                         }
                     }
                 }

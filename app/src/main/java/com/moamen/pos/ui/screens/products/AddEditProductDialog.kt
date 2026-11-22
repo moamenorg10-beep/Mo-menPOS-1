@@ -49,10 +49,12 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
+import com.moamen.pos.R
 import com.moamen.pos.data.CategoryNames
 import com.moamen.pos.data.model.ProductVariantDraft
 import com.moamen.pos.data.model.ProductView
@@ -160,7 +162,7 @@ fun AddEditProductDialog(
                         }
                     imageBusy = false
                     if (saved == null) {
-                        Toast.makeText(context, "تعذّر حفظ الصورة. جرّب صورة أخرى.", Toast.LENGTH_LONG).show()
+                        Toast.makeText(context, context.getString(R.string.products_add_edit_product_16), Toast.LENGTH_LONG).show()
                     } else {
                         newImagePath?.let { ImageStorage.deleteProductImage(context, it) }
                         newImagePath = saved
@@ -195,7 +197,7 @@ fun AddEditProductDialog(
                             if (hasImage) {
                                 AsyncImage(
                                     model = ImageStorage.imageModel(imagePath),
-                                    contentDescription = "صورة المنتج",
+                                    contentDescription = stringResource(R.string.products_add_edit_product_21),
                                     modifier = Modifier.fillMaxSize(),
                                     contentScale = ContentScale.Crop,
                                 )
@@ -212,11 +214,11 @@ fun AddEditProductDialog(
                             ) {
                                 Text(
                                     if (imageBusy) {
-                                        "جارٍ الحفظ..."
+                                        stringResource(R.string.expenses_screen_1)
                                     } else if (hasImage) {
-                                        "تغيير الصورة"
+                                        stringResource(R.string.products_add_edit_product_17)
                                     } else {
-                                        "اختيار صورة"
+                                        stringResource(R.string.appsettings_app_settings_1)
                                     },
                                 )
                             }
@@ -231,12 +233,12 @@ fun AddEditProductDialog(
                 }
                 item {
                     SearchableStringDropdown(
-                        label = "الفئة",
+                        label = stringResource(R.string.products_add_edit_product_11),
                         options = listOf(CategoryNames.NONE_LABEL) + existingCategories.filter { it != CategoryNames.ALL && it != CategoryNames.NONE_LABEL },
                         selectedOption = category.ifBlank { CategoryNames.NONE_LABEL },
                         onOptionSelected = { category = if (it == CategoryNames.NONE_LABEL) "" else it },
-                        placeholder = "اختر الفئة...",
-                        searchPlaceholder = "بحث عن فئة...",
+                        placeholder = stringResource(R.string.products_add_edit_addon_dialog_2),
+                        searchPlaceholder = stringResource(R.string.products_add_edit_addon_dialog_3),
                         modifier = Modifier.fillMaxWidth(),
                     )
                 }
@@ -250,7 +252,7 @@ fun AddEditProductDialog(
                             onValueChange = {},
                             readOnly = true,
                             enabled = productView == null,
-                            label = { Text("نوع المنتج") },
+                            label = { Text(stringResource(R.string.products_add_edit_product_22)) },
                             trailingIcon = { if (productView == null) ExposedDropdownMenuDefaults.TrailingIcon(expanded = trackingModeExpanded) },
                             modifier =
                                 Modifier
@@ -295,7 +297,7 @@ fun AddEditProductDialog(
                             horizontalArrangement = Arrangement.SpaceBetween,
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
-                            Text("هذا المنتج له متغيرات")
+                            Text(stringResource(R.string.products_add_edit_product_23))
                             Switch(
                                 checked = variantsEnabled,
                                 enabled = trackingMode == "SIMPLE" || trackingMode == "BATCH",
@@ -308,14 +310,14 @@ fun AddEditProductDialog(
                             OutlinedTextField(
                                 value = variantAttributesInput,
                                 onValueChange = { variantAttributesInput = it },
-                                label = { Text("الخصائص والقيم") },
-                                placeholder = { Text("المقاس:S,M,L; اللون:أحمر,أزرق") },
+                                label = { Text(stringResource(R.string.products_add_edit_product_8)) },
+                                placeholder = { Text(stringResource(R.string.products_add_edit_product_12)) },
                                 modifier = Modifier.fillMaxWidth(),
                                 minLines = 2,
                             )
                         }
                         if (variantAttributesInput.isNotBlank() && variantCombinations.isEmpty()) {
-                            item { Text("تحقق من أسماء الخصائص والقيم المدخلة.", color = PosDanger) }
+                            item { Text(stringResource(R.string.products_add_edit_product_14), color = PosDanger) }
                         }
                         items(variantCombinations, key = { values -> values.values.joinToString("|") }) { values ->
                             val key = values.values.joinToString("|")
@@ -326,7 +328,7 @@ fun AddEditProductDialog(
                                     OutlinedTextField(
                                         value = row.barcode,
                                         onValueChange = { variantEditorValues[key] = row.copy(barcode = it) },
-                                        label = { Text("باركود المتغير") },
+                                        label = { Text(stringResource(R.string.products_add_edit_product_13)) },
                                         trailingIcon = {
                                             IconButton(onClick = { variantEditorValues[key] = row.copy(barcode = onGenerateBarcode()) }) {
                                                 Icon(Icons.Default.Refresh, contentDescription = "توليد باركود")
@@ -339,7 +341,7 @@ fun AddEditProductDialog(
                                         OutlinedTextField(
                                             value = row.price,
                                             onValueChange = { variantEditorValues[key] = row.copy(price = it) },
-                                            label = { Text("السعر، فارغ = سعر المنتج") },
+                                            label = { Text(stringResource(R.string.products_add_edit_product_10)) },
                                             modifier = Modifier.weight(1f),
                                             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                                             singleLine = true,
@@ -347,7 +349,7 @@ fun AddEditProductDialog(
                                         OutlinedTextField(
                                             value = row.cost,
                                             onValueChange = { variantEditorValues[key] = row.copy(cost = it) },
-                                            label = { Text("التكلفة") },
+                                            label = { Text(stringResource(R.string.products_add_edit_product_2)) },
                                             modifier = Modifier.weight(1f),
                                             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                                             singleLine = true,
@@ -357,7 +359,7 @@ fun AddEditProductDialog(
                                         OutlinedTextField(
                                             value = row.quantity,
                                             onValueChange = { variantEditorValues[key] = row.copy(quantity = it) },
-                                            label = { Text("الرصيد الافتتاحي") },
+                                            label = { Text(stringResource(R.string.products_add_edit_product_9)) },
                                             modifier = Modifier.weight(1f),
                                             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                                             singleLine = true,
@@ -365,7 +367,7 @@ fun AddEditProductDialog(
                                         OutlinedTextField(
                                             value = row.minStock,
                                             onValueChange = { variantEditorValues[key] = row.copy(minStock = it) },
-                                            label = { Text("حد التنبيه") },
+                                            label = { Text(stringResource(R.string.products_add_edit_product_3)) },
                                             modifier = Modifier.weight(1f),
                                             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                                             singleLine = true,
@@ -380,11 +382,11 @@ fun AddEditProductDialog(
                     OutlinedTextField(
                         value = barcode,
                         onValueChange = { barcode = it },
-                        label = { Text("الباركود") },
+                        label = { Text(stringResource(R.string.products_add_edit_product_6)) },
                         modifier = Modifier.fillMaxWidth(),
                         trailingIcon = {
                             IconButton(onClick = { showCameraScannerModal = true }) {
-                                Icon(Icons.Default.QrCodeScanner, contentDescription = "مسح الباركود بالكاميرا")
+                                Icon(Icons.Default.QrCodeScanner, contentDescription = stringResource(R.string.pos_product_grid_1))
                             }
                         },
                     )
@@ -440,11 +442,11 @@ fun AddEditProductDialog(
                     (prepTime as? PrepTimeInput.Parsed.Value)?.seconds,
                 )
             }, enabled = canSaveVariants && !imageBusy && prepTime !is PrepTimeInput.Parsed.Invalid) {
-                Text("حفظ")
+                Text(stringResource(R.string.common_save))
             }
         },
         dismissButton = {
-            TextButton(onClick = dismiss) { Text("إلغاء") }
+            TextButton(onClick = dismiss) { Text(stringResource(R.string.common_cancel)) }
         },
     )
 
@@ -453,7 +455,7 @@ fun AddEditProductDialog(
             onDismiss = { showCameraScannerModal = false },
             onBarcodeScanned = { scanned, onResult ->
                 barcode = scanned
-                onResult(true, "تم التقاط الباركود")
+                onResult(true, context.getString(R.string.products_add_edit_product_18))
                 showCameraScannerModal = false
             },
         )

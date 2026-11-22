@@ -25,10 +25,12 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.moamen.pos.R
 import com.moamen.pos.data.model.DiscountType
 import com.moamen.pos.data.model.OrderType
 import com.moamen.pos.ui.icons.Warning
@@ -123,7 +125,7 @@ fun PosScreen(
             uiState.customerAddressInput = customer.address
         } else {
             if (uiState.customerNameInput == (customer?.name ?: "")) {
-                uiState.customerNameInput = "عميل نقدي عام"
+                uiState.customerNameInput = context.getString(R.string.pos_screen_2)
             }
         }
     }
@@ -144,6 +146,8 @@ fun PosScreen(
                 cartCount = cartCount,
                 onOpenHeldInvoices = { uiState.showHeldInvoicesSheet = true },
                 onOpenCart = { uiState.showCartSheet = true },
+                showTableMap = appSettings.enableTableNumbers && appSettings.enableTableMap,
+                onOpenTableMap = { uiState.showTableMap = true },
             )
         },
         bottomBar = {
@@ -198,8 +202,8 @@ fun PosScreen(
                         Icon(Icons.Default.Warning, contentDescription = null, tint = Red600, modifier = Modifier.size(20.dp))
                         Spacer(modifier = Modifier.width(8.dp))
                         Column {
-                            Text("تنبيه: لا توجد وردية مفتوحة حالياً (انقر هنا لفتح وردية)", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = Red800)
-                            Text("يلزم فتح وردية للتمكن من إتمام المبيعات والفواتير", fontSize = 11.sp, color = Red900)
+                            Text(stringResource(R.string.pos_screen_1), fontSize = 12.sp, fontWeight = FontWeight.Bold, color = Red800)
+                            Text(stringResource(R.string.pos_screen_3), fontSize = 11.sp, color = Red900)
                         }
                     }
                 }

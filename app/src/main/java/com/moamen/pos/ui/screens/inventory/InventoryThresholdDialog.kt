@@ -35,12 +35,14 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
+import com.moamen.pos.R
 import com.moamen.pos.data.model.Ingredient
 import com.moamen.pos.ui.icons.EditNotifications
 import com.moamen.pos.ui.theme.PosPrimary
@@ -82,7 +84,7 @@ fun InventoryThresholdDialog(
                         Icon(Icons.Default.EditNotifications, contentDescription = null, tint = PosPrimary)
                         Spacer(modifier = Modifier.width(8.dp))
                         Text(
-                            text = "تعديل حد التنبيه الآلي: ${ing.name}",
+                            text = stringResource(R.string.inventory_threshold_dialog_1, ing.name),
                             fontWeight = FontWeight.Bold,
                             fontSize = 16.sp,
                             color = MaterialTheme.colorScheme.onSurface,
@@ -90,7 +92,7 @@ fun InventoryThresholdDialog(
                     }
                     Spacer(modifier = Modifier.height(6.dp))
                     Text(
-                        text = "سيقوم النظام بتظليل هذه المادة باللون الأحمر وتنبيهك فور هبوط الرصيد عن هذا الحد المخصص.",
+                        text = stringResource(R.string.inventory_threshold_dialog_4),
                         fontSize = 12.sp,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -99,7 +101,7 @@ fun InventoryThresholdDialog(
                     OutlinedTextField(
                         value = uiState.customThresholdText,
                         onValueChange = { uiState.customThresholdText = it },
-                        label = { Text("حد التنبيه الأدنى المخصص (${ing.unit})") },
+                        label = { Text(stringResource(R.string.inventory_threshold_dialog_2, ing.unit)) },
                         singleLine = true,
                         shape = RoundedCornerShape(10.dp),
                         modifier =
@@ -122,7 +124,7 @@ fun InventoryThresholdDialog(
                         horizontalArrangement = Arrangement.End,
                     ) {
                         TextButton(onClick = { uiState.thresholdEditIngredient = null }) {
-                            Text("إلغاء", color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Text(stringResource(R.string.common_cancel), color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                         Spacer(modifier = Modifier.width(8.dp))
                         Button(
@@ -141,7 +143,7 @@ fun InventoryThresholdDialog(
                             shape = RoundedCornerShape(10.dp),
                             colors = ButtonDefaults.buttonColors(containerColor = PosPrimary),
                         ) {
-                            Text("حفظ حد الأمان", color = Color.White)
+                            Text(stringResource(R.string.inventory_threshold_dialog_3), color = Color.White)
                         }
                     }
                 }

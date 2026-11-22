@@ -26,9 +26,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.scale
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.moamen.pos.R
 import com.moamen.pos.data.model.ProductAddon
 import com.moamen.pos.ui.icons.Delete
 import com.moamen.pos.ui.icons.Edit
@@ -102,7 +104,7 @@ fun ProductAddonCard(
                                     color = PosSuccess.copy(alpha = 0.12f),
                                 ) {
                                     Text(
-                                        text = "فئة تدعم إضافات",
+                                        text = stringResource(R.string.products_product_addon_card_4),
                                         fontSize = 9.sp,
                                         modifier = Modifier.padding(horizontal = 5.dp, vertical = 2.dp),
                                         color = PosSuccess,
@@ -123,10 +125,20 @@ fun ProductAddonCard(
                         modifier = Modifier.scale(0.8f),
                     )
                     IconButton(onClick = onEdit) {
-                        Icon(Icons.Default.Edit, contentDescription = "تعديل", tint = PosPrimary, modifier = Modifier.size(20.dp))
+                        Icon(
+                            Icons.Default.Edit,
+                            contentDescription = stringResource(R.string.common_edit),
+                            tint = PosPrimary,
+                            modifier = Modifier.size(20.dp),
+                        )
                     }
                     IconButton(onClick = onDelete) {
-                        Icon(Icons.Default.Delete, contentDescription = "حذف", tint = PosDanger, modifier = Modifier.size(20.dp))
+                        Icon(
+                            Icons.Default.Delete,
+                            contentDescription = stringResource(R.string.common_delete),
+                            tint = PosDanger,
+                            modifier = Modifier.size(20.dp),
+                        )
                     }
                 }
             }
@@ -142,14 +154,14 @@ fun ProductAddonCard(
             ) {
                 Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
                     Text(
-                        text = "السعر: ${Money.format(addon.price)} $currencySymbol",
+                        text = stringResource(R.string.recipe_engine_screen_3, Money.format(addon.price), currencySymbol),
                         fontSize = 12.5.sp,
                         fontWeight = FontWeight.Bold,
                         color = PosPrimary,
                     )
                     if (addon.costPrice > 0) {
                         Text(
-                            text = "التكلفة: ${Money.format(addon.costPrice)} $currencySymbol",
+                            text = stringResource(R.string.products_product_addon_card_1, Money.format(addon.costPrice), currencySymbol),
                             fontSize = 11.5.sp,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -168,7 +180,11 @@ fun ProductAddonCard(
                             Icon(Icons.Default.Inventory, contentDescription = null, tint = PosSecondary, modifier = Modifier.size(12.dp))
                             Spacer(modifier = Modifier.width(4.dp))
                             Text(
-                                text = "مخزون: $linkedStockItemName (-${addon.linkedStockItemQty})",
+                                text = stringResource(
+                                    R.string.products_product_addon_card_5,
+                                    linkedStockItemName,
+                                    addon.linkedStockItemQty,
+                                ),
                                 fontSize = 10.sp,
                                 color = PosSecondary,
                                 fontWeight = FontWeight.Medium,
@@ -177,7 +193,9 @@ fun ProductAddonCard(
                     }
                 } else {
                     Text(
-                        text = if (addon.isAvailable) "جاهز للطلب" else "غير متاح حالياً",
+                        text = if (addon.isAvailable) stringResource(
+                            R.string.products_product_addon_card_2,
+                        ) else stringResource(R.string.products_product_addon_card_3),
                         fontSize = 11.sp,
                         color = if (addon.isAvailable) PosSuccess else PosDanger,
                     )

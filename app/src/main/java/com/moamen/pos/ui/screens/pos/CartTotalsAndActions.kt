@@ -30,9 +30,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.moamen.pos.R
 import com.moamen.pos.data.model.CartItem
 import com.moamen.pos.data.model.DiscountType
 import com.moamen.pos.data.model.OrderType
@@ -89,7 +91,11 @@ fun CartTotalsSummary(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
             ) {
-                Text("مجموع الأصناف:", color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 12.sp)
+                Text(
+                    stringResource(R.string.pos_cart_totals_and_actions_1),
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    fontSize = 12.sp,
+                )
                 Text("${Money.format(cart.sumOf { it.subtotalBeforeDiscount })} ${appSettings.currencySymbol}", fontSize = 12.sp)
             }
 
@@ -98,7 +104,7 @@ fun CartTotalsSummary(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween,
                 ) {
-                    Text("إجمالي خصومات الأصناف:", color = Red600, fontSize = 12.sp)
+                    Text(stringResource(R.string.pos_cart_totals_and_actions_2), color = Red600, fontSize = 12.sp)
                     Text("-${Money.format(itemDiscountsSum)} ${appSettings.currencySymbol}", color = Red600, fontSize = 12.sp, fontWeight = FontWeight.Bold)
                 }
             }
@@ -108,7 +114,7 @@ fun CartTotalsSummary(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween,
                 ) {
-                    Text("خصم الفاتورة الكلي:", color = Red600, fontSize = 12.sp)
+                    Text(stringResource(R.string.pos_cart_totals_and_actions_7), color = Red600, fontSize = 12.sp)
                     Text("-${Money.format(orderDiscountAmt)} ${appSettings.currencySymbol}", color = Red600, fontSize = 12.sp, fontWeight = FontWeight.Bold)
                 }
             }
@@ -118,7 +124,7 @@ fun CartTotalsSummary(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween,
                 ) {
-                    Text("رسوم التوصيل (دليفري):", color = Amber600, fontSize = 12.sp)
+                    Text(stringResource(R.string.pos_cart_totals_and_actions_8), color = Amber600, fontSize = 12.sp)
                     Text("+${Money.format(activeDeliveryFee)} ${appSettings.currencySymbol}", color = Amber600, fontSize = 12.sp, fontWeight = FontWeight.Bold)
                 }
             }
@@ -127,7 +133,11 @@ fun CartTotalsSummary(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
             ) {
-                Text("ضريبة القيمة المضافة (${appSettings.vatRatePercent}%):", color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 12.sp)
+                Text(
+                    stringResource(R.string.pos_cart_totals_and_actions_9, appSettings.vatRatePercent),
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    fontSize = 12.sp,
+                )
                 Text("${Money.format(tax)} ${appSettings.currencySymbol}", fontSize = 12.sp)
             }
 
@@ -138,7 +148,12 @@ fun CartTotalsSummary(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Text("الإجمالي الكلي النهائي:", fontWeight = FontWeight.Bold, fontSize = 15.sp, color = MaterialTheme.colorScheme.onSurface)
+                Text(
+                    stringResource(R.string.pos_cart_totals_and_actions_3),
+                    fontWeight = FontWeight.Bold,
+                    fontSize = 15.sp,
+                    color = MaterialTheme.colorScheme.onSurface,
+                )
                 Text(
                     "${Money.format(grandTotal)} ${appSettings.currencySymbol}",
                     fontWeight = FontWeight.ExtraBold,
@@ -187,7 +202,7 @@ fun CartActionButtons(
                 Icon(Icons.Default.PauseCircle, contentDescription = null, modifier = Modifier.size(18.dp))
                 Spacer(modifier = Modifier.width(4.dp))
                 Text(
-                    text = "تعليق ⏸️",
+                    text = stringResource(R.string.pos_cart_totals_and_actions_5),
                     fontWeight = FontWeight.Bold,
                     fontSize = 13.sp,
                 )
@@ -239,13 +254,13 @@ fun CartActionButtons(
                 )
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(
-                    text = "جارٍ إتمام البيع...",
+                    text = stringResource(R.string.pos_cart_totals_and_actions_6),
                     fontWeight = FontWeight.Bold,
                     fontSize = 13.sp,
                 )
             } else {
                 Text(
-                    text = "تأكيد الدفع والدفع المباشر 💳",
+                    text = stringResource(R.string.pos_cart_totals_and_actions_4),
                     fontWeight = FontWeight.Bold,
                     fontSize = 13.sp,
                 )

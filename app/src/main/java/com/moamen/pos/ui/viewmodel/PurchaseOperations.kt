@@ -6,6 +6,7 @@ import com.moamen.pos.data.model.PurchaseInvoice
 import com.moamen.pos.data.model.PurchaseItem
 import com.moamen.pos.data.model.PurchasePaymentStatus
 import com.moamen.pos.data.model.PurchasePaymentType
+import com.moamen.pos.data.model.PurchaseReturnWithItems
 import com.moamen.pos.data.repository.LookupRepository
 import com.moamen.pos.data.repository.PosRepository
 import com.moamen.pos.util.AppSettings
@@ -251,6 +252,23 @@ internal class PurchaseOperations(
             } catch (e: android.database.sqlite.SQLiteException) {
                 logFailure(e)
                 onFailure("تعذر تحميل أصناف فاتورة التوريد.")
+            }
+        }
+    }
+
+    /** مرتجعات فاتورة شراء مع بنودها، الأحدث أولاً (لطباعة إيصال المرتجع، المرحلة 8). */
+    fun loadReturnsWithItems(
+        invoiceId: Long,
+        onLoaded: (List<PurchaseReturnWithItems>) -> Unit,
+    ) {
+        scope.launch {
+            try {
+                onLoaded(repository.getPurchaseReturnsWithItems(invoiceId))
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: android.database.sqlite.SQLiteException) {
+                logFailure(e)
+                onLoaded(emptyList())
             }
         }
     }

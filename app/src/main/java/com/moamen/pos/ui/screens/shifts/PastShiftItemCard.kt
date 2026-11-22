@@ -27,10 +27,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.moamen.pos.R
 import com.moamen.pos.data.model.Shift
 import com.moamen.pos.ui.icons.Delete
 import com.moamen.pos.ui.icons.ReceiptLong
@@ -112,9 +114,9 @@ fun PastShiftItemCard(
                     Text(
                         text =
                             when {
-                                isMatched -> "مطابق تماماً"
-                                isDeficit -> "عجز ${Money.format(diff)} $currencySymbol"
-                                else -> "زيادة +${Money.format(diff)} $currencySymbol"
+                                isMatched -> stringResource(R.string.shifts_past_shift_item_card_8)
+                                isDeficit -> stringResource(R.string.shifts_past_shift_item_card_7, Money.format(diff), currencySymbol)
+                                else -> stringResource(R.string.shifts_past_shift_item_card_6, Money.format(diff), currencySymbol)
                             },
                         color =
                             when {
@@ -139,13 +141,25 @@ fun PastShiftItemCard(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Column(modifier = Modifier.weight(1f)) {
-                    Text("من: $startStr", fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                    Text("إلى: $endStr", fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(
+                        stringResource(R.string.shifts_past_shift_item_card_11, startStr),
+                        fontSize = 11.sp,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                    Text(
+                        stringResource(R.string.shifts_past_shift_item_card_2, endStr),
+                        fontSize = 11.sp,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
                 }
                 Spacer(modifier = Modifier.width(8.dp))
                 Column(horizontalAlignment = Alignment.End) {
                     Text(
-                        text = "المبيعات: ${Money.format(shift.totalSales)} $currencySymbol",
+                        text = stringResource(R.string.shifts_past_shift_item_card_4, Money.format(shift.totalSales), currencySymbol),
                         fontWeight = FontWeight.Bold,
                         fontSize = 13.sp,
                         color = PosPrimary,
@@ -153,7 +167,7 @@ fun PastShiftItemCard(
                         softWrap = false,
                     )
                     Text(
-                        text = "العد الفعلي: ${Money.format(shift.actualCash ?: 0L)} $currencySymbol",
+                        text = stringResource(R.string.shifts_past_shift_item_card_3, Money.format(shift.actualCash ?: 0L), currencySymbol),
                         fontSize = 11.sp,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         maxLines = 1,
@@ -167,14 +181,14 @@ fun PastShiftItemCard(
                 Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     if (shift.notes.isNotBlank()) {
                         Text(
-                            text = "ملاحظة فتح الوردية: ${shift.notes}",
+                            text = stringResource(R.string.shifts_past_shift_item_card_10, shift.notes),
                             fontSize = 11.sp,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
                     }
                     if (shift.closingNotes.isNotBlank()) {
                         Text(
-                            text = "ملاحظة الإغلاق: ${shift.closingNotes}",
+                            text = stringResource(R.string.shifts_past_shift_item_card_9, shift.closingNotes),
                             fontSize = 11.sp,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -190,14 +204,24 @@ fun PastShiftItemCard(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
-                    text = "${shift.orderCount} فواتير • عهدة ${Money.format(shift.openingCash)} $currencySymbol",
+                    text = stringResource(
+                        R.string.shifts_past_shift_item_card_1,
+                        shift.orderCount,
+                        Money.format(shift.openingCash),
+                        currencySymbol,
+                    ),
                     fontSize = 11.sp,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
 
                 Row {
                     IconButton(onClick = onDelete, modifier = Modifier.size(32.dp)) {
-                        Icon(Icons.Default.Delete, contentDescription = "حذف", tint = Red500, modifier = Modifier.size(18.dp))
+                        Icon(
+                            Icons.Default.Delete,
+                            contentDescription = stringResource(R.string.common_delete),
+                            tint = Red500,
+                            modifier = Modifier.size(18.dp),
+                        )
                     }
                     Spacer(modifier = Modifier.width(4.dp))
                     Button(
@@ -211,7 +235,15 @@ fun PastShiftItemCard(
                     ) {
                         Icon(Icons.AutoMirrored.Filled.ReceiptLong, contentDescription = null, tint = Color.White, modifier = Modifier.size(14.dp))
                         Spacer(modifier = Modifier.width(4.dp))
-                        Text("تقرير Z", fontSize = 11.sp, fontWeight = FontWeight.Bold, color = Color.White, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+                        Text(
+                            stringResource(R.string.shifts_past_shift_item_card_5),
+                            fontSize = 11.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = Color.White,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                            softWrap = false,
+                        )
                     }
                 }
             }

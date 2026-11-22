@@ -38,11 +38,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
+import com.moamen.pos.R
 import com.moamen.pos.ui.components.SearchableDropdown
 import com.moamen.pos.ui.icons.AddPhotoAlternate
 import com.moamen.pos.ui.icons.Category
@@ -75,8 +77,8 @@ fun LazyListScope.AppSettingsIdentitySection(
     if (searchQuery.isBlank() || matchesSettingsSearch(searchQuery, AppSettingsKeywords.IDENTITY)) {
         item {
             CategoryHeader(
-                title = "هوية المنشأة واللوجو والعملة",
-                subtitle = "تخصيص لوجو المحل، اسم النشاط التجاري، والرمز المالي",
+                title = stringResource(R.string.appsettings_app_settings_51),
+                subtitle = stringResource(R.string.appsettings_app_settings_19),
                 icon = Icons.Default.Store,
                 iconColor = PosPrimary,
             )
@@ -108,7 +110,7 @@ fun LazyListScope.AppSettingsIdentitySection(
                                 if (resolvedLogoPath.isNotBlank()) {
                                     AsyncImage(
                                         model = resolvedLogoPath,
-                                        contentDescription = "لوجو المتجر",
+                                        contentDescription = stringResource(R.string.login_screen_2),
                                         modifier = Modifier.fillMaxSize().clip(RoundedCornerShape(12.dp)),
                                         contentScale = ContentScale.Crop,
                                     )
@@ -128,7 +130,7 @@ fun LazyListScope.AppSettingsIdentitySection(
 
                             Column {
                                 Text(
-                                    text = "لوجو المتجر / النشاط",
+                                    text = stringResource(R.string.appsettings_app_settings_40),
                                     fontWeight = FontWeight.Bold,
                                     fontSize = 14.sp,
                                     color = MaterialTheme.colorScheme.onSurface,
@@ -136,7 +138,9 @@ fun LazyListScope.AppSettingsIdentitySection(
                                     overflow = TextOverflow.Ellipsis,
                                 )
                                 Text(
-                                    text = if (settings.storeLogoUri.isNotBlank()) "تم تعيين لوجو خاص" else "يظهر في شاشة الدخول والقائمة",
+                                    text = if (settings.storeLogoUri.isNotBlank()) stringResource(
+                                        R.string.appsettings_app_settings_26,
+                                    ) else stringResource(R.string.appsettings_app_settings_52),
                                     fontSize = 11.sp,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                                     maxLines = 1,
@@ -157,7 +161,7 @@ fun LazyListScope.AppSettingsIdentitySection(
                                 ) {
                                     Icon(
                                         Icons.Default.Delete,
-                                        contentDescription = "حذف اللوجو",
+                                        contentDescription = stringResource(R.string.appsettings_app_settings_31),
                                         tint = PosDanger,
                                         modifier = Modifier.size(20.dp),
                                     )
@@ -177,7 +181,9 @@ fun LazyListScope.AppSettingsIdentitySection(
                                 Icon(Icons.Default.AddPhotoAlternate, contentDescription = null, modifier = Modifier.size(16.dp))
                                 Spacer(modifier = Modifier.width(4.dp))
                                 Text(
-                                    if (settings.storeLogoUri.isNotBlank()) "تغيير" else "اختيار صورة",
+                                    if (settings.storeLogoUri.isNotBlank()) stringResource(
+                                        R.string.common_27,
+                                    ) else stringResource(R.string.appsettings_app_settings_1),
                                     fontSize = 12.sp,
                                     fontWeight = FontWeight.Bold,
                                     maxLines = 1,
@@ -191,27 +197,31 @@ fun LazyListScope.AppSettingsIdentitySection(
 
                     val sectors =
                         listOf(
-                            "GENERAL" to "نشاط تجاري عام (GENERAL)",
-                            "RESTAURANT" to "مطاعم ومقاهي (RESTAURANT)",
-                            "BAKERY" to "مخابز وحلويات (BAKERY)",
-                            "SUPERMARKET" to "سوبرماركت وبقالة (SUPERMARKET)",
-                            "PHARMACY" to "صيدلية ومستلزمات طبية (PHARMACY)",
-                            "RETAIL" to "ملابس ومتاجر تجزئة (RETAIL)",
-                            "ELECTRONICS" to "إلكترونيات وهواتف (ELECTRONICS)",
+                            "GENERAL" to stringResource(R.string.appsettings_app_settings_48),
+                            "RESTAURANT" to stringResource(R.string.appsettings_app_settings_44),
+                            "BAKERY" to stringResource(R.string.appsettings_app_settings_42),
+                            "SUPERMARKET" to stringResource(R.string.appsettings_app_settings_35),
+                            "PHARMACY" to stringResource(R.string.appsettings_app_settings_36),
+                            "RETAIL" to stringResource(R.string.appsettings_app_settings_45),
+                            "ELECTRONICS" to stringResource(R.string.appsettings_app_settings_4),
                         )
                     val currentSectorPair = sectors.firstOrNull { it.first == settings.businessSector } ?: (settings.businessSector to settings.businessSector)
                     SearchableDropdown(
-                        label = "قطاع النشاط التجاري وقالب النظام",
+                        label = stringResource(R.string.appsettings_app_settings_37),
                         options = sectors,
                         selectedOption = currentSectorPair,
                         onOptionSelected = { (secKey, secLabel) ->
                             if (applyAndSave(settings.applyPreset(secKey))) {
-                                Toast.makeText(context, "تم تطبيق قالب $secLabel", Toast.LENGTH_SHORT).show()
+                                Toast.makeText(
+                                    context,
+                                    stringResource(R.string.appsettings_app_settings_25, secLabel),
+                                    Toast.LENGTH_SHORT,
+                                ).show()
                             }
                         },
                         optionToString = { it.second },
-                        placeholder = "اختر قطاع النشاط...",
-                        searchPlaceholder = "بحث عن قطاع...",
+                        placeholder = stringResource(R.string.appsettings_app_settings_7),
+                        searchPlaceholder = stringResource(R.string.appsettings_app_settings_15),
                         leadingIcon = { Icon(Icons.Default.Category, contentDescription = null, tint = PosPrimary) },
                         modifier = Modifier.fillMaxWidth(),
                     )
@@ -227,7 +237,15 @@ fun LazyListScope.AppSettingsIdentitySection(
                             }
                         },
                         isError = storeNameInput.isBlank(),
-                        label = { Text("اسم النشاط التجاري / المطعم", fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false) },
+                        label = {
+                            Text(
+                                stringResource(R.string.appsettings_app_settings_11),
+                                fontSize = 12.sp,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                                softWrap = false,
+                            )
+                        },
                         leadingIcon = { Icon(Icons.Default.Store, contentDescription = null, tint = PosPrimary) },
                         modifier =
                             Modifier
@@ -249,7 +267,15 @@ fun LazyListScope.AppSettingsIdentitySection(
                             }
                         },
                         isError = currencyInput.isBlank(),
-                        label = { Text("رمز العملة المطبقة (مثال: ج.م ، ر.س ، $)", fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false) },
+                        label = {
+                            Text(
+                                stringResource(R.string.appsettings_app_settings_34),
+                                fontSize = 12.sp,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                                softWrap = false,
+                            )
+                        },
                         leadingIcon = { Icon(Icons.Default.Paid, contentDescription = null, tint = Amber600) },
                         modifier =
                             Modifier

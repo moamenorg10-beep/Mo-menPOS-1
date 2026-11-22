@@ -31,10 +31,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.moamen.pos.R
 import com.moamen.pos.data.model.CartItem
 import com.moamen.pos.data.model.Product
 import com.moamen.pos.ui.components.LazyKeys
@@ -67,12 +69,12 @@ fun PosProductGrid(
     OutlinedTextField(
         value = searchQuery,
         onValueChange = { viewModel.setSearchQuery(it) },
-        leadingIcon = { Icon(Icons.Default.Search, contentDescription = "بحث") },
+        leadingIcon = { Icon(Icons.Default.Search, contentDescription = stringResource(R.string.common_search)) },
         trailingIcon = {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 if (searchQuery.isNotEmpty()) {
                     IconButton(onClick = { viewModel.setSearchQuery("") }) {
-                        Icon(Icons.Default.Close, contentDescription = "مسح")
+                        Icon(Icons.Default.Close, contentDescription = stringResource(R.string.common_clear))
                     }
                 }
                 if (appSettings.enableBarcodeScanner) {
@@ -82,7 +84,7 @@ fun PosProductGrid(
                     ) {
                         Icon(
                             Icons.Default.QrCodeScanner,
-                            contentDescription = "مسح الباركود بالكاميرا",
+                            contentDescription = stringResource(R.string.pos_product_grid_1),
                             tint = PosPrimary,
                         )
                     }
@@ -90,7 +92,7 @@ fun PosProductGrid(
             }
         },
         placeholder = {
-            Text("بحث عن صنف أو مسح الباركود...")
+            Text(stringResource(R.string.pos_product_grid_2))
         },
         singleLine = true,
         shape = RoundedCornerShape(10.dp),
@@ -141,7 +143,9 @@ fun PosProductGrid(
                     contentAlignment = Alignment.Center,
                 ) {
                     Text(
-                        text = if (searchQuery.isBlank()) "لا توجد منتجات ضمن التصنيف المحدد" else "لا توجد نتائج تطابق البحث",
+                        text = if (searchQuery.isBlank()) stringResource(
+                            R.string.pos_product_grid_3,
+                        ) else stringResource(R.string.pos_product_grid_4),
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }

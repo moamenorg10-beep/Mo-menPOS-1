@@ -24,6 +24,7 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -48,6 +49,7 @@ import com.moamen.pos.ui.icons.Add
 import com.moamen.pos.ui.icons.Delete
 import com.moamen.pos.ui.icons.Edit
 import com.moamen.pos.ui.icons.Print
+import com.moamen.pos.ui.icons.Search
 import com.moamen.pos.ui.theme.PosDanger
 import com.moamen.pos.ui.theme.PosPrimary
 import com.moamen.pos.util.PrintDispatcher
@@ -64,11 +66,15 @@ import kotlinx.coroutines.launch
  * والمحطات الإضافية بتتضاف وتتعدّل وتتحذف وتتحفظ فوراً في [PrintStationStore] (إعدادات الجهاز)،
  * وتحتها جدول التوجيه ([PrintRoutingStore]) وطابور الطباعة ([PrintQueueStore]).
  */
+@Suppress("LongParameterList")
 @Composable
 fun PrinterStationsTab(
     defaultStation: PrintStation,
     printerSettings: PrinterSettings,
     categories: List<Category>,
+    a4Enabled: Boolean,
+    warehouseEnabled: Boolean,
+    discoveryEnabled: Boolean,
     btPermissionLauncher: ManagedActivityResultLauncher<String, Boolean>,
     bluetoothPrintersState: MutableState<List<Pair<String, String>>>,
 ) {
@@ -76,6 +82,8 @@ fun PrinterStationsTab(
     var extras by remember { mutableStateOf(PrintStationStore.loadExtras(context)) }
     var showEditor by remember { mutableStateOf(false) }
     var editing by remember { mutableStateOf<PrintStation?>(null) }
+    var showDiscovery by remember { mutableStateOf(false) }
+    var suggested by remember { mutableStateOf<PrintStation?>(null) }
     var pendingDelete by remember { mutableStateOf<PrintStation?>(null) }
     var table by remember { mutableStateOf(PrintRoutingStore.load(context).pruned(extras.map { it.id }.toSet())) }
     var jobs by remember { mutableStateOf(PrintQueueStore.load(context)) }
@@ -137,6 +145,7 @@ fun PrinterStationsTab(
                 title = station.name.ifBlank { station.id },
                 summary = stationSummary(station),
                 paperWidth = station.paperWidth,
+                note = if (station.isA4 && !a4Enabled) stringResource(R.string.printer_station_a4_disabled_note) else null,
                 onEdit = {
                     editing = station
                     showEditor = true
@@ -158,6 +167,17 @@ fun PrinterStationsTab(
                 Spacer(modifier = Modifier.width(6.dp))
                 Text(stringResource(R.string.printer_stations_add))
             }
+            if (discoveryEnabled) {
+                OutlinedButton(
+                    onClick = { showDiscovery = true },
+                    enabled = !limitReached,
+                    modifier = Modifier.fillMaxWidth().padding(top = 6.dp).testTag("discover_stations_button"),
+                ) {
+                    Icon(Icons.Default.Search, contentDescription = null, modifier = Modifier.size(18.dp))
+                    Spacer(modifier = Modifier.width(6.dp))
+                    Text(stringResource(R.string.printer_discovery_button))
+                }
+            }
             if (limitReached) {
                 Text(
                     text = stringResource(R.string.printer_stations_limit, PrintStationRules.MAX_EXTRA_STATIONS.toString()),
@@ -168,11 +188,13 @@ fun PrinterStationsTab(
             }
         }
         printRoutingItems(
-            stations = listOf(defaultStation) + extras,
+            // محطة A4 بتتوجّه ليها التقارير بس وبس لو زر «الطباعة على A4» مفعّل (المرحلة 7)
+            stations = (listOf(defaultStation) + extras).filter { a4Enabled || !it.isA4 },
             defaultLabel = defaultLabel,
             followKitchenLabel = followKitchenLabel,
             table = table,
             categories = categories,
+            warehouseEnabled = warehouseEnabled,
             onTableChange = { updated ->
                 PrintRoutingStore.save(context, updated)
                 table = updated
@@ -200,14 +222,34 @@ fun PrinterStationsTab(
         )
     }
 
+    if (showDiscovery) {
+        PrinterDiscoveryDialog(
+            stations = listOf(defaultStation) + extras,
+            printerSettings = printerSettings,
+            a4Enabled = a4Enabled,
+            onUse = { station ->
+                suggested = station
+                editing = null
+                showDiscovery = false
+                showEditor = true
+            },
+            onDismiss = { showDiscovery = false },
+        )
+    }
+
     if (showEditor) {
         val target = editing
         PrinterStationDialog(
             initial = target,
+            suggested = suggested,
             others = (listOf(defaultStation) + extras).filter { it.id != target?.id },
+            a4Enabled = a4Enabled,
             btPermissionLauncher = btPermissionLauncher,
             bluetoothPrintersState = bluetoothPrintersState,
-            onDismiss = { showEditor = false },
+            onDismiss = {
+                showEditor = false
+                suggested = null
+            },
             onSave = { saved ->
                 val updated =
                     if (target == null) {
@@ -217,6 +259,7 @@ fun PrinterStationsTab(
                     }
                 persist(updated)
                 showEditor = false
+                suggested = null
             },
         )
     }
@@ -252,9 +295,18 @@ private fun stationSummary(station: PrintStation): String {
         "BLUETOOTH" -> stringResource(R.string.printer_station_summary_bluetooth, bluetoothName)
         "NETWORK" -> stringResource(R.string.printer_station_summary_network, station.networkIpAddress, station.networkPort.toString())
         "USB" -> stringResource(R.string.printer_station_summary_usb)
+        PrintStation.CONNECTION_SYSTEM -> stringResource(R.string.printer_station_summary_system)
         else -> stringResource(R.string.printer_station_summary_none)
     }
 }
+
+@Composable
+private fun paperLabel(paperWidth: Int): String =
+    if (paperWidth == PrintStation.PAPER_A4) {
+        stringResource(R.string.printer_station_paper_a4)
+    } else {
+        stringResource(R.string.printer_station_paper_mm, paperWidth.toString())
+    }
 
 @Composable
 private fun StationCard(
@@ -287,7 +339,7 @@ private fun StationCard(
                     color = MaterialTheme.colorScheme.onSurface,
                 )
                 Text(
-                    text = summary + " • " + stringResource(R.string.printer_station_paper_mm, paperWidth.toString()),
+                    text = summary + " • " + paperLabel(paperWidth),
                     fontSize = 12.sp,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )

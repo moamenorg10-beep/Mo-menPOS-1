@@ -21,11 +21,13 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.moamen.pos.R
 import com.moamen.pos.ui.icons.CheckCircle
 import com.moamen.pos.ui.icons.Warning
 import com.moamen.pos.ui.theme.Green300
@@ -68,7 +70,7 @@ fun BoxScope.ScanResultBadge(uiState: CameraScannerState) {
                 )
                 Spacer(modifier = Modifier.height(10.dp))
                 Text(
-                    text = if (uiState.isScanSuccess) "تم التقاط الرمز بنجاح" else "صنف غير مسجل",
+                    text = stringResource(if (uiState.isScanSuccess) R.string.barcode_badge_success else R.string.barcode_badge_unknown),
                     color = Color.White,
                     fontSize = 15.sp,
                     fontWeight = FontWeight.Bold,

@@ -7,6 +7,8 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
+import com.moamen.pos.R
 import com.moamen.pos.ui.icons.AccountBalanceWallet
 import com.moamen.pos.ui.icons.Assessment
 import com.moamen.pos.ui.icons.AssignmentReturn
@@ -47,8 +49,8 @@ fun LazyListScope.AppSettingsMainCardsSection(
     if (searchQuery.isBlank() || matchesSettingsSearch(searchQuery, AppSettingsKeywords.MAIN_CARDS)) {
         item {
             CategoryHeader(
-                title = "بطاقات وأقسام الواجهة الرئيسية",
-                subtitle = "إظهار أو إخفاء البطاقات الكبيرة في شاشة البداية",
+                title = stringResource(R.string.appsettings_app_settings_main_22),
+                subtitle = stringResource(R.string.appsettings_app_settings_main_2),
                 icon = Icons.Default.PointOfSale,
                 iconColor = SystemBlue,
             )
@@ -57,8 +59,8 @@ fun LazyListScope.AppSettingsMainCardsSection(
         item {
             SettingsCard {
                 FeatureToggleItem(
-                    title = "بطاقة دليل المنتجات والأصناف",
-                    description = "إظهار قسم إدارة المنتجات، الأسعار، الباركود، الصلاحية والمخزون لكافة الأنشطة",
+                    title = stringResource(R.string.appsettings_app_settings_main_32),
+                    description = stringResource(R.string.appsettings_app_settings_main_13),
                     icon = Icons.Default.Storefront,
                     iconColor = Sky600,
                     checked = settings.showProductsCard,
@@ -68,8 +70,8 @@ fun LazyListScope.AppSettingsMainCardsSection(
                 HorizontalDivider(color = Slate100)
 
                 FeatureToggleItem(
-                    title = "بطاقة المشتريات والتوريد",
-                    description = "إظهار قسم تسجيل فواتير الشراء وتوريد المواد الخام للمخزن",
+                    title = stringResource(R.string.appsettings_app_settings_main_29),
+                    description = stringResource(R.string.appsettings_app_settings_main_16),
                     icon = Icons.Default.Inventory,
                     iconColor = SystemOrange,
                     checked = settings.showPurchasesCard,
@@ -79,8 +81,8 @@ fun LazyListScope.AppSettingsMainCardsSection(
                 HorizontalDivider(color = Slate100)
 
                 FeatureToggleItem(
-                    title = "بطاقة العملاء وحساباتهم",
-                    description = "إظهار قسم سجل بيانات العملاء، أرقام الهواتف ونقاط الولاء",
+                    title = stringResource(R.string.appsettings_app_settings_main_26),
+                    description = stringResource(R.string.appsettings_app_settings_main_17),
                     icon = Icons.Default.People,
                     iconColor = SystemCyan,
                     checked = settings.showCustomersCard,
@@ -90,8 +92,8 @@ fun LazyListScope.AppSettingsMainCardsSection(
                 HorizontalDivider(color = Slate100)
 
                 FeatureToggleItem(
-                    title = "بطاقة الموردين والتجار",
-                    description = "إظهار قسم سجل بيانات الموردين وسلاسل الإمداد ومجالات التوريد",
+                    title = stringResource(R.string.appsettings_app_settings_main_31),
+                    description = stringResource(R.string.appsettings_app_settings_main_18),
                     icon = Icons.Default.LocalShipping,
                     iconColor = SystemGreen,
                     checked = settings.showSuppliersCard,
@@ -101,8 +103,8 @@ fun LazyListScope.AppSettingsMainCardsSection(
                 HorizontalDivider(color = Slate100)
 
                 FeatureToggleItem(
-                    title = "بطاقة الصندوق والخزينة والسيولة",
-                    description = "إظهار رصيد النقدية وسجل الإيداعات والسحوبات النقدية المباشرة",
+                    title = stringResource(R.string.appsettings_app_settings_main_25),
+                    description = stringResource(R.string.appsettings_app_settings_main_9),
                     icon = Icons.Default.LocalAtm,
                     iconColor = SystemYellow,
                     checked = settings.showCashDrawerCard,
@@ -112,8 +114,8 @@ fun LazyListScope.AppSettingsMainCardsSection(
                 HorizontalDivider(color = Slate100)
 
                 FeatureToggleItem(
-                    title = "بطاقة المصروفات والتشغيل",
-                    description = "إظهار قسم تسجيل المصروفات وفواتير الكهرباء والرواتب والنثريات",
+                    title = stringResource(R.string.appsettings_app_settings_main_30),
+                    description = stringResource(R.string.appsettings_app_settings_main_15),
                     icon = Icons.Default.AccountBalanceWallet,
                     iconColor = SystemRed,
                     checked = settings.showExpensesCard,
@@ -123,8 +125,8 @@ fun LazyListScope.AppSettingsMainCardsSection(
                 HorizontalDivider(color = Slate100)
 
                 FeatureToggleItem(
-                    title = "بطاقة المخزون والمواد الخام",
-                    description = "إظهار قسم إدارة أرصدة المواد الخام وتنبيهات نفاد المخزون",
+                    title = stringResource(R.string.appsettings_app_settings_main_27),
+                    description = stringResource(R.string.appsettings_app_settings_main_12),
                     icon = Icons.Default.Inventory,
                     iconColor = SystemIndigo,
                     checked = settings.showInventoryCard,
@@ -134,8 +136,8 @@ fun LazyListScope.AppSettingsMainCardsSection(
                 HorizontalDivider(color = Slate100)
 
                 FeatureToggleItem(
-                    title = "بطاقة الاستعلامات والتقارير المالية",
-                    description = "إظهار تقارير الأرباح، المبيعات اليومية، وتكلفة المنتجات والهامش",
+                    title = stringResource(R.string.appsettings_app_settings_main_23),
+                    description = stringResource(R.string.appsettings_app_settings_main_7),
                     icon = Icons.Default.Assessment,
                     iconColor = SystemPurple,
                     checked = settings.showReportsCard,
@@ -145,8 +147,8 @@ fun LazyListScope.AppSettingsMainCardsSection(
                 HorizontalDivider(color = Slate100)
 
                 FeatureToggleItem(
-                    title = "بطاقة المرتجعات واسترداد المبيعات",
-                    description = "إظهار بطاقة المرتجعات وإشعارات الخصم والاسترجاع بالواجهة",
+                    title = stringResource(R.string.appsettings_app_settings_main_28),
+                    description = stringResource(R.string.appsettings_app_settings_main_3),
                     icon = Icons.AutoMirrored.Filled.AssignmentReturn,
                     iconColor = Rose600,
                     checked = settings.showReturnsCard,
@@ -156,8 +158,8 @@ fun LazyListScope.AppSettingsMainCardsSection(
                 HorizontalDivider(color = Slate100)
 
                 FeatureToggleItem(
-                    title = "بطاقة الرسيبي وشجرة الوصفات",
-                    description = "إظهار بطاقة محرك شجرة الوصفات والتكلفة وتراكيب المنتجات بالواجهة",
+                    title = stringResource(R.string.appsettings_app_settings_main_24),
+                    description = stringResource(R.string.appsettings_app_settings_main_4),
                     icon = Icons.AutoMirrored.Filled.MenuBook,
                     iconColor = Indigo500,
                     checked = settings.showRecipeBomCard && settings.enableRecipes,
@@ -183,8 +185,8 @@ fun LazyListScope.AppSettingsDrawerSection(
     if (searchQuery.isBlank() || matchesSettingsSearch(searchQuery, AppSettingsKeywords.DRAWER)) {
         item {
             CategoryHeader(
-                title = "أقسام القائمة الجانبية (Sidebar)",
-                subtitle = "التحكم في ظهور الأدوات الخاصة في القائمة الجانبية",
+                title = stringResource(R.string.appsettings_app_settings_main_1),
+                subtitle = stringResource(R.string.appsettings_app_settings_main_20),
                 icon = Icons.AutoMirrored.Filled.MenuBook,
                 iconColor = Indigo500,
             )
@@ -193,8 +195,8 @@ fun LazyListScope.AppSettingsDrawerSection(
         item {
             SettingsCard {
                 FeatureToggleItem(
-                    title = "دليل المنتجات والأصناف في القائمة",
-                    description = "إظهار زر الوصول السريع لدليل المنتجات والباركود في القائمة الجانبية",
+                    title = stringResource(R.string.appsettings_app_settings_main_34),
+                    description = stringResource(R.string.appsettings_app_settings_main_11),
                     icon = Icons.Default.Storefront,
                     iconColor = Sky600,
                     checked = settings.showProductsDrawer,
@@ -204,8 +206,8 @@ fun LazyListScope.AppSettingsDrawerSection(
                 HorizontalDivider(color = Slate100)
 
                 FeatureToggleItem(
-                    title = "محرك شجرة الوصفات وحساب التكلفة (BOM)",
-                    description = "إظهار زر الدخول لمحرك نسب المكونات والربحية وتكلفة الوجبات",
+                    title = stringResource(R.string.appsettings_app_settings_main_36),
+                    description = stringResource(R.string.appsettings_app_settings_main_10),
                     icon = Icons.AutoMirrored.Filled.MenuBook,
                     iconColor = Indigo500,
                     checked = settings.showRecipeBomDrawer && settings.enableRecipes,
@@ -216,8 +218,8 @@ fun LazyListScope.AppSettingsDrawerSection(
                 HorizontalDivider(color = Slate100)
 
                 FeatureToggleItem(
-                    title = "قسم المرتجعات واسترداد المبيعات",
-                    description = "إظهار تبويب إرجاع الفواتير وخصم الصندوق واستعادة المخزون في القائمة الجانبية",
+                    title = stringResource(R.string.appsettings_app_settings_main_35),
+                    description = stringResource(R.string.appsettings_app_settings_main_5),
                     icon = Icons.AutoMirrored.Filled.AssignmentReturn,
                     iconColor = Rose600,
                     checked = settings.showReturnsDrawer,
@@ -227,8 +229,8 @@ fun LazyListScope.AppSettingsDrawerSection(
                 HorizontalDivider(color = Slate100)
 
                 FeatureToggleItem(
-                    title = "النسخ الاحتياطي واسترجاع البيانات وإكسيل",
-                    description = "إظهار خيارات حفظ واسترجاع النسخ السحابية والمحلية وملفات CSV",
+                    title = stringResource(R.string.appsettings_app_settings_main_21),
+                    description = stringResource(R.string.appsettings_app_settings_main_8),
                     icon = Icons.Default.SettingsBackupRestore,
                     iconColor = Sky600,
                     checked = settings.showBackupRestoreDrawer,
@@ -238,8 +240,8 @@ fun LazyListScope.AppSettingsDrawerSection(
                 HorizontalDivider(color = Slate100)
 
                 FeatureToggleItem(
-                    title = "إعدادات الطابعات الحرارية والأجهزة (ESC/POS)",
-                    description = "إظهار تبويب إعدادات طابعات البلوتوث والشبكة وتخصيص حجم الورق",
+                    title = stringResource(R.string.appsettings_app_settings_main_19),
+                    description = stringResource(R.string.appsettings_app_settings_main_6),
                     icon = Icons.Default.Print,
                     iconColor = Teal600,
                     checked = settings.showPrinterDrawer,
@@ -249,8 +251,8 @@ fun LazyListScope.AppSettingsDrawerSection(
                 HorizontalDivider(color = Slate100)
 
                 FeatureToggleItem(
-                    title = "تبويب إدارة الورديات وتقفيل الكاشير (Z-Report)",
-                    description = "إظهار قسم الورديات وتقفيل الصندوق وجرد الكاشير في القائمة الجانبية",
+                    title = stringResource(R.string.appsettings_app_settings_main_33),
+                    description = stringResource(R.string.appsettings_app_settings_main_14),
                     icon = Icons.Default.PointOfSale,
                     iconColor = Sky600,
                     checked = settings.showShiftsDrawer,

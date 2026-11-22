@@ -27,9 +27,11 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.moamen.pos.R
 import com.moamen.pos.ui.icons.Delete
 import com.moamen.pos.ui.icons.RestartAlt
 import com.moamen.pos.ui.icons.Warning
@@ -50,8 +52,8 @@ fun LazyListScope.AppSettingsFactoryResetSection(
     if (searchQuery.isBlank() || matchesSettingsSearch(searchQuery, AppSettingsKeywords.FACTORY)) {
         item {
             CategoryHeader(
-                title = "تهيئة المصنع ومسح البيانات بالكامل",
-                subtitle = "حذف كافة البيانات والفواتير والمستخدمين لإعادة تهيئة النظام كأنه جديد",
+                title = stringResource(R.string.appsettings_app_settings_29),
+                subtitle = stringResource(R.string.appsettings_app_settings_32),
                 icon = Icons.Default.RestartAlt,
                 iconColor = PosDanger,
             )
@@ -70,7 +72,7 @@ fun LazyListScope.AppSettingsFactoryResetSection(
                     verticalArrangement = Arrangement.spacedBy(10.dp),
                 ) {
                     Text(
-                        text = "تحذير: هذا الإجراء سيقوم بحذف كافة الفواتير والمبيعات والمخازن والوردية الحالية وحسابات الكاشير تماماً. لا يمكن التراجع عن هذا الإجراء بعد تنفيذه.",
+                        text = stringResource(R.string.appsettings_app_settings_18),
                         fontSize = 12.sp,
                         color = PosDanger,
                         fontWeight = FontWeight.Bold,
@@ -89,7 +91,7 @@ fun LazyListScope.AppSettingsFactoryResetSection(
                     ) {
                         Icon(Icons.Default.Delete, contentDescription = null, modifier = Modifier.size(18.dp))
                         Spacer(modifier = Modifier.width(8.dp))
-                        Text("تهيئة المصنع وحذف البيانات بالكامل", fontSize = 13.sp, fontWeight = FontWeight.Bold)
+                        Text(stringResource(R.string.appsettings_app_settings_28), fontSize = 13.sp, fontWeight = FontWeight.Bold)
                     }
                 }
             }
@@ -98,10 +100,10 @@ fun LazyListScope.AppSettingsFactoryResetSection(
                 androidx.compose.material3.AlertDialog(
                     onDismissRequest = { showConfirmResetDialog = false },
                     icon = { Icon(Icons.Default.Warning, contentDescription = null, tint = PosDanger, modifier = Modifier.size(36.dp)) },
-                    title = { Text("تأكيد تهيئة المصنع ومسح البيانات؟", fontWeight = FontWeight.Bold, fontSize = 16.sp) },
+                    title = { Text(stringResource(R.string.appsettings_app_settings_17), fontWeight = FontWeight.Bold, fontSize = 16.sp) },
                     text = {
                         Text(
-                            "هل أنت متأكد تماماً من رغبتك في حذف وتصفير قاعدة البيانات بالكامل؟ سيتم تسجيل خروجك وسيعود التطبيق لحالته الأولية لإنشاء حساب المدير والوردية من جديد.",
+                            stringResource(R.string.appsettings_app_settings_50),
                             fontSize = 13.sp,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -121,12 +123,12 @@ fun LazyListScope.AppSettingsFactoryResetSection(
                             },
                             colors = ButtonDefaults.buttonColors(containerColor = PosDanger),
                         ) {
-                            Text("نعم، تهيئة المصنع والمسح", fontWeight = FontWeight.Bold)
+                            Text(stringResource(R.string.appsettings_app_settings_49), fontWeight = FontWeight.Bold)
                         }
                     },
                     dismissButton = {
                         OutlinedButton(onClick = { showConfirmResetDialog = false }) {
-                            Text("إلغاء")
+                            Text(stringResource(R.string.common_cancel))
                         }
                     },
                 )

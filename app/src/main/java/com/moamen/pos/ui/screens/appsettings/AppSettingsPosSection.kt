@@ -70,8 +70,8 @@ fun LazyListScope.AppSettingsPosSection(
     if (searchQuery.isBlank() || matchesSettingsSearch(searchQuery, AppSettingsKeywords.POS)) {
         item {
             CategoryHeader(
-                title = "ميزات نقطة البيع والكاشير (POS)",
-                subtitle = "خيارات احتساب المبيعات والضرائب والخصومات وسرعة إدخال الطلب",
+                title = stringResource(R.string.appsettings_app_settings_pos_34),
+                subtitle = stringResource(R.string.appsettings_app_settings_pos_28),
                 icon = Icons.Default.ShoppingCart,
                 iconColor = Emerald500,
             )
@@ -81,8 +81,8 @@ fun LazyListScope.AppSettingsPosSection(
             SettingsCard {
                 // تفعيل الضريبة
                 FeatureToggleItem(
-                    title = "تفعيل ضريبة القيمة المضافة (VAT)",
-                    description = "حساب وإضافة الضريبة تلقائياً على إجمالي الفاتورة وعرضها بالإيصال",
+                    title = stringResource(R.string.appsettings_app_settings_pos_22),
+                    description = stringResource(R.string.appsettings_app_settings_pos_27),
                     icon = Icons.Default.Calculate,
                     iconColor = Emerald500,
                     checked = settings.enableVatTax,
@@ -116,7 +116,15 @@ fun LazyListScope.AppSettingsPosSection(
                                         applyAndSave(settings.copy(vatRatePercent = rate))
                                     }
                                 },
-                                label = { Text("نسبة الضريبة (%)", fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false) },
+                                label = {
+                                    Text(
+                                        stringResource(R.string.tax_settings_dialog_1),
+                                        fontSize = 12.sp,
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis,
+                                        softWrap = false,
+                                    )
+                                },
                                 isError = taxInvalid,
                                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                                 modifier = Modifier.width(130.dp).testTag("vat_rate_input"),
@@ -124,7 +132,9 @@ fun LazyListScope.AppSettingsPosSection(
                                 singleLine = true,
                             )
                             Text(
-                                text = if (taxInvalid) "أدخل نسبة بين 0 و100" else "القيمة: ${settings.vatRatePercent}%",
+                                text = if (taxInvalid) stringResource(
+                                    R.string.appsettings_app_settings_pos_1,
+                                ) else stringResource(R.string.appsettings_app_settings_pos_11, settings.vatRatePercent),
                                 fontSize = 12.sp,
                                 color = if (taxInvalid) MaterialTheme.colorScheme.error else Emerald600,
                                 fontWeight = FontWeight.Bold,
@@ -139,8 +149,8 @@ fun LazyListScope.AppSettingsPosSection(
 
                 // تفعيل الخصومات
                 FeatureToggleItem(
-                    title = "تفعيل الخصومات اليدوية",
-                    description = "إتاحة تطبيق خصم خاص على الفاتورة عند الدفع",
+                    title = stringResource(R.string.appsettings_app_settings_pos_15),
+                    description = stringResource(R.string.appsettings_app_settings_pos_3),
                     icon = Icons.Default.Discount,
                     iconColor = Amber500,
                     checked = settings.enableManualDiscount,
@@ -151,8 +161,8 @@ fun LazyListScope.AppSettingsPosSection(
 
                 // حقل اسم العميل / رقم الطاولة
                 FeatureToggleItem(
-                    title = "تفعيل حقل اسم العميل / رقم الطاولة",
-                    description = "إتاحة تحديد عميل مسجل أو كتابة رقم الطاولة للفاتورة",
+                    title = stringResource(R.string.appsettings_app_settings_pos_21),
+                    description = stringResource(R.string.appsettings_app_settings_pos_2),
                     icon = Icons.Default.People,
                     iconColor = Sky600,
                     checked = settings.enableCustomerTableInput,
@@ -163,8 +173,8 @@ fun LazyListScope.AppSettingsPosSection(
 
                 // زر الدفع السريع الكاش
                 FeatureToggleItem(
-                    title = "تفعيل السداد السريع الفوري (Quick Cash)",
-                    description = "إتمام الطلب وطباعة الفاتورة بلمسة واحدة دون نوافذ إضافية",
+                    title = stringResource(R.string.appsettings_app_settings_pos_17),
+                    description = stringResource(R.string.appsettings_app_settings_pos_5),
                     icon = Icons.Default.Paid,
                     iconColor = Emerald600,
                     checked = settings.enableQuickCashCheckout,
@@ -175,8 +185,8 @@ fun LazyListScope.AppSettingsPosSection(
 
                 // الدفع المجزّأ
                 FeatureToggleItem(
-                    title = "تفعيل الدفع المجزّأ",
-                    description = "تقسيم مبلغ الفاتورة على أكثر من طريقة دفع (نقدي/بطاقة/QR). عند التعطيل تُقبل طريقة دفع واحدة",
+                    title = stringResource(R.string.appsettings_app_settings_pos_16),
+                    description = stringResource(R.string.appsettings_app_settings_pos_26),
                     icon = Icons.AutoMirrored.Filled.CallSplit,
                     iconColor = Sky600,
                     checked = settings.enableSplitPayment,
@@ -187,8 +197,8 @@ fun LazyListScope.AppSettingsPosSection(
 
                 // البيع الآجل
                 FeatureToggleItem(
-                    title = "تفعيل البيع الآجل",
-                    description = "تسجيل جزء من الفاتورة (أو كلها) آجلاً على عميل مسجل، مع صلاحية مستقلة للمستخدمين",
+                    title = stringResource(R.string.appsettings_app_settings_pos_14),
+                    description = stringResource(R.string.appsettings_app_settings_pos_12),
                     icon = Icons.Default.AccountBalanceWallet,
                     iconColor = Rose600,
                     checked = settings.enableCreditSales,
@@ -199,8 +209,8 @@ fun LazyListScope.AppSettingsPosSection(
 
                 // نقاط الولاء
                 FeatureToggleItem(
-                    title = "تفعيل نقاط الولاء والاستبدال",
-                    description = "اكتساب النقاط للعملاء المسجلين واستبدالها بخصم. عند التعطيل لا تُكتسب ولا تُستبدل نقاط",
+                    title = stringResource(R.string.appsettings_app_settings_pos_25),
+                    description = stringResource(R.string.appsettings_app_settings_pos_9),
                     icon = Icons.Default.Star,
                     iconColor = Amber500,
                     checked = settings.enableLoyaltyPoints,
@@ -211,8 +221,8 @@ fun LazyListScope.AppSettingsPosSection(
 
                 // تعليق الفواتير
                 FeatureToggleItem(
-                    title = "تفعيل تعليق الفواتير",
-                    description = "إتاحة تعليق الفاتورة الحالية واسترجاعها لاحقاً",
+                    title = stringResource(R.string.appsettings_app_settings_pos_20),
+                    description = stringResource(R.string.appsettings_app_settings_pos_4),
                     icon = Icons.Default.PauseCircle,
                     iconColor = Indigo500,
                     checked = settings.enableHoldOrders,
@@ -230,6 +240,18 @@ fun LazyListScope.AppSettingsPosSection(
                     checked = settings.enableTableNumbers,
                     onCheckedChange = { applyAndSave(settings.copy(enableTableNumbers = it)) },
                     testTag = "toggle_table_numbers",
+                )
+                HorizontalDivider(color = Slate100)
+
+                // خريطة الطاولات (بتشتغل بس لو رقم الطاولة مفعّل)
+                FeatureToggleItem(
+                    title = stringResource(R.string.settings_table_map_title),
+                    description = stringResource(R.string.settings_table_map_desc),
+                    icon = Icons.Default.Restaurant,
+                    iconColor = Emerald600,
+                    checked = settings.enableTableMap,
+                    onCheckedChange = { applyAndSave(settings.copy(enableTableMap = it)) },
+                    testTag = "toggle_table_map",
                 )
                 HorizontalDivider(color = Slate100)
 
@@ -257,10 +279,22 @@ fun LazyListScope.AppSettingsPosSection(
                 )
                 HorizontalDivider(color = Slate100)
 
+                // حفظ السلة تلقائياً واسترجاعها بعد قفل التطبيق
+                FeatureToggleItem(
+                    title = stringResource(R.string.settings_cart_draft_title),
+                    description = stringResource(R.string.settings_cart_draft_desc),
+                    icon = Icons.Default.Restaurant,
+                    iconColor = Emerald600,
+                    checked = settings.enableCartDraft,
+                    onCheckedChange = { applyAndSave(settings.copy(enableCartDraft = it)) },
+                    testTag = "toggle_cart_draft",
+                )
+                HorizontalDivider(color = Slate100)
+
                 // سفري
                 FeatureToggleItem(
-                    title = "تفعيل الطلبات السفري (تيك أواي)",
-                    description = "إظهار نوع الطلب سفري في نقطة البيع",
+                    title = stringResource(R.string.appsettings_app_settings_pos_18),
+                    description = stringResource(R.string.appsettings_app_settings_pos_8),
                     icon = Icons.Default.Restaurant,
                     iconColor = Emerald600,
                     checked = settings.enableTakeawayOrder,
@@ -271,8 +305,8 @@ fun LazyListScope.AppSettingsPosSection(
 
                 // دليفري
                 FeatureToggleItem(
-                    title = "تفعيل طلبات الدليفري (التوصيل)",
-                    description = "إظهار نوع الطلب دليفري ورسوم التوصيل في نقطة البيع",
+                    title = stringResource(R.string.appsettings_app_settings_pos_23),
+                    description = stringResource(R.string.appsettings_app_settings_pos_7),
                     icon = Icons.Default.LocalShipping,
                     iconColor = Sky600,
                     checked = settings.enableDeliveryOrder,
@@ -283,8 +317,8 @@ fun LazyListScope.AppSettingsPosSection(
 
                 // ماسح الباركود
                 FeatureToggleItem(
-                    title = "تفعيل ماسح الباركود السريع",
-                    description = "إظهار أيقونة مسح وقراءة الباركود في شريط نقطة البيع",
+                    title = stringResource(R.string.appsettings_app_settings_pos_24),
+                    description = stringResource(R.string.appsettings_app_settings_pos_6),
                     icon = Icons.Default.QrCodeScanner,
                     iconColor = Indigo500,
                     checked = settings.enableBarcodeScanner,
@@ -295,8 +329,8 @@ fun LazyListScope.AppSettingsPosSection(
 
                 // المؤثرات الصوتية للباركود والمنتجات
                 FeatureToggleItem(
-                    title = "تفعيل المؤثرات الصوتية (صوت الباركود والسلة)",
-                    description = "تشغيل صوت تنبيه عند قراءة الباركود وإضافة منتج لصفحة المبيعات",
+                    title = stringResource(R.string.appsettings_app_settings_pos_19),
+                    description = stringResource(R.string.appsettings_app_settings_pos_13),
                     icon = Icons.AutoMirrored.Filled.VolumeUp,
                     iconColor = Violet500,
                     checked = settings.enableSoundEffects,
@@ -308,8 +342,8 @@ fun LazyListScope.AppSettingsPosSection(
                     Column(modifier = Modifier.fillMaxWidth()) {
                         // مفتاحا الصوتين كانا مخزَّنين ومستخدمين في السلة لكن بلا أي مفتاح في الشاشة، فلا يمكن إيقافهما منفردين.
                         FeatureToggleItem(
-                            title = "صوت قراءة الباركود",
-                            description = "نغمة عند قراءة باركود بالكاميرا أو القارئ",
+                            title = stringResource(R.string.appsettings_app_settings_pos_32),
+                            description = stringResource(R.string.appsettings_app_settings_pos_36),
                             icon = Icons.Default.QrCodeScanner,
                             iconColor = Violet500,
                             checked = settings.enableBarcodeBeep,
@@ -317,8 +351,8 @@ fun LazyListScope.AppSettingsPosSection(
                             testTag = "toggle_barcode_beep",
                         )
                         FeatureToggleItem(
-                            title = "صوت إضافة منتج للسلة",
-                            description = "نغمة عند إضافة منتج إلى فاتورة البيع",
+                            title = stringResource(R.string.appsettings_app_settings_pos_29),
+                            description = stringResource(R.string.appsettings_app_settings_pos_35),
                             icon = Icons.Default.ShoppingCart,
                             iconColor = Violet500,
                             checked = settings.enableAddToCartBeep,
@@ -337,14 +371,28 @@ fun LazyListScope.AppSettingsPosSection(
                                 shape = RoundedCornerShape(8.dp),
                                 modifier = Modifier.weight(1f).testTag("test_barcode_sound_btn"),
                             ) {
-                                Text("صوت الباركود 🔔", fontSize = 11.sp, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+                                Text(
+                                    stringResource(R.string.appsettings_app_settings_pos_30),
+                                    fontSize = 11.sp,
+                                    fontWeight = FontWeight.Bold,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                    softWrap = false,
+                                )
                             }
                             OutlinedButton(
                                 onClick = { SoundHelper.playAddToCartBeep() },
                                 shape = RoundedCornerShape(8.dp),
                                 modifier = Modifier.weight(1f).testTag("test_add_to_cart_sound_btn"),
                             ) {
-                                Text("صوت السلة 🛒", fontSize = 11.sp, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+                                Text(
+                                    stringResource(R.string.appsettings_app_settings_pos_31),
+                                    fontSize = 11.sp,
+                                    fontWeight = FontWeight.Bold,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                    softWrap = false,
+                                )
                             }
                         }
                     }
@@ -353,8 +401,8 @@ fun LazyListScope.AppSettingsPosSection(
 
                 // السماح بالبيع بالسالب
                 FeatureToggleItem(
-                    title = "السماح بالبيع في حال نقص المخزون",
-                    description = "عدم منع الكاشير من إتمام البيع إذا نفدت كمية المواد الخام مؤقتاً",
+                    title = stringResource(R.string.appsettings_app_settings_pos_10),
+                    description = stringResource(R.string.appsettings_app_settings_pos_33),
                     icon = Icons.Default.Warning,
                     iconColor = Amber600,
                     checked = settings.allowNegativeStock,

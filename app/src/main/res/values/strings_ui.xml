@@ -1,0 +1,1588 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- مولَّد بأداة kt_i18n: نصوص واجهة ui/ المنقولة من الكود. الأسماء: <ملف>_<رقم> أو common_*. -->
+<resources>
+    <!-- نصوص مشتركة (مستخدمة في 3 ملفات أو أكثر) -->
+    <string name="common_1">فاتورة %1$s</string>
+    <string name="common_2">ملغاة</string>
+    <string name="common_3">رقم الهاتف</string>
+    <string name="common_4">المورد: %1$s</string>
+    <string name="common_5">مرتجعة</string>
+    <string name="common_6">مكتملة</string>
+    <string name="common_7">اسم العميل</string>
+    <string name="common_8">التصنيف</string>
+    <string name="common_9">العنوان: %1$s</string>
+    <string name="common_10">المورد: %1$s • %2$s</string>
+    <string name="common_11">بحث برقم الفاتورة أو العميل…</string>
+    <string name="common_12">جوال: %1$s</string>
+    <string name="common_13">فاتورة توريد %1$s</string>
+    <string name="common_14">كلمة المرور</string>
+    <string name="common_15">معاينة الفاتورة</string>
+    <string name="common_16">ملاحظات: %1$s</string>
+    <string name="common_17">إضافة رقم هاتف إضافي</string>
+    <string name="common_18">إضافة عنوان إضافي</string>
+    <string name="common_19">استيراد إكسيل</string>
+    <string name="common_20">اسم المستخدم</string>
+    <string name="common_21">اسم المورد</string>
+    <string name="common_22">العميل: %1$s</string>
+    <string name="common_23">العنوان الرئيسي</string>
+    <string name="common_24">بحث برقم الفاتورة أو المورد…</string>
+    <string name="common_25">تحويل بنكي</string>
+    <string name="common_26">تصدير إكسيل</string>
+    <string name="common_27">تغيير</string>
+    <string name="common_28">حسناً</string>
+    <string name="common_29">سفري</string>
+    <string name="common_30">صالة</string>
+    <string name="common_31">كاشير</string>
+    <string name="common_32">ملاحظة: %1$s</string>
+    <string name="common_33">نشطة</string>
+    <string name="common_34">⭐ %1$s نقطة</string>
+    <string name="common_add">إضافة</string>
+    <string name="common_all">الكل</string>
+    <string name="common_back">رجوع</string>
+    <string name="common_cancel">إلغاء</string>
+    <string name="common_cash">نقدي</string>
+    <string name="common_clear">مسح</string>
+    <string name="common_close">إغلاق</string>
+    <string name="common_credit">آجل</string>
+    <string name="common_delete">حذف</string>
+    <string name="common_edit">تعديل</string>
+    <string name="common_save">حفظ</string>
+    <string name="common_save_changes">حفظ التعديلات</string>
+    <string name="common_search">بحث</string>
+    <string name="common_share">مشاركة</string>
+    <!-- ui/components/ResponsiveDialog.kt -->
+    <string name="components_responsive_dialog_1">عنوان النافذة</string>
+    <!-- ui/components/SearchableDropdown.kt -->
+    <string name="components_searchable_dropdown_1">الخيار المحدد</string>
+    <string name="components_searchable_dropdown_2">حلويات</string>
+    <string name="components_searchable_dropdown_3">فتح القائمة</string>
+    <string name="components_searchable_dropdown_4">لا توجد نتائج مطابقة للبحث</string>
+    <string name="components_searchable_dropdown_5">مشروبات</string>
+    <string name="components_searchable_dropdown_6">وجبات</string>
+    <!-- ui/components/StockCategoryField.kt -->
+    <string name="components_stock_category_1">التصنيف (اختياري)</string>
+    <!-- ui/screens/ActivationScreen.kt -->
+    <string name="activation_screen_1">الصق مفتاح التفعيل هنا</string>
+    <string name="activation_screen_2">"بصمة الترخيص: "</string>
+    <string name="activation_screen_3">إدخال ترخيص التفعيل</string>
+    <string name="activation_screen_4">إعادة المحاولة والمزامنة</string>
+    <string name="activation_screen_5">الترخيص يتم إصداره بتشفير رقمي متوافق مع نظام أندرويد</string>
+    <string name="activation_screen_6">انتهت الفترة التجريبية للنظام. للحصول على تفعيل دائم يرجى التواصل معنا وتزويدنا بكود الجهاز.</string>
+    <string name="activation_screen_7">تأكيد وتفعيل البرنامج</string>
+    <string name="activation_screen_8">تفعيل برنامج Mo\'menPOS</string>
+    <string name="activation_screen_9">تم رصد اختلاف في ساعة أو تاريخ الجهاز. اضبط وقت الجهاز تلقائياً ثم اضغط إعادة المحاولة.</string>
+    <string name="activation_screen_10">جارٍ التحقق من الخادم السحابي…</string>
+    <string name="activation_screen_11">كود الجهاز التعريفي:</string>
+    <string name="activation_screen_12">مشاركة وإرسال الكود عبر واتساب</string>
+    <string name="activation_screen_13">نسخ الكود</string>
+    <string name="activation_screen_14">نظام إدارة نقاط البيع والمطاعم والكافيهات</string>
+    <string name="activation_screen_15">يلزم اتصال بالإنترنت لبدء الفترة التجريبية التلقائية. اتصل بالإنترنت ثم اضغط زر إعادة المحاولة.</string>
+    <!-- ui/screens/AddOrEditUserDialog.kt -->
+    <string name="add_or_edit_user_dialog_1">إضافة مستخدم جديد</string>
+    <string name="add_or_edit_user_dialog_2">مخازن</string>
+    <string name="add_or_edit_user_dialog_3">مدير عام</string>
+    <string name="add_or_edit_user_dialog_4">مشرف</string>
+    <string name="add_or_edit_user_dialog_5">إدارة المستخدمين وتعديل الصلاحيات</string>
+    <string name="add_or_edit_user_dialog_6">إدارة الورديات وتقارير Z و X</string>
+    <string name="add_or_edit_user_dialog_7">إضافة المستخدم</string>
+    <string name="add_or_edit_user_dialog_8">الإعدادات العامة والنسخ الاحتياطي</string>
+    <string name="add_or_edit_user_dialog_9">الاستعلامات والتقارير المالية والأرباح</string>
+    <string name="add_or_edit_user_dialog_10">الاسم الظاهر</string>
+    <string name="add_or_edit_user_dialog_11">البيع الآجل على حساب العميل</string>
+    <string name="add_or_edit_user_dialog_12">الصندوق وحركة الخزينة والدرج</string>
+    <string name="add_or_edit_user_dialog_13">المخزون والمواد الخام وتنبيهات النقص</string>
+    <string name="add_or_edit_user_dialog_14">المرتجعات واسترجاع الفواتير</string>
+    <string name="add_or_edit_user_dialog_15">المشتريات وفواتير الموردين</string>
+    <string name="add_or_edit_user_dialog_16">تخصيص الصلاحيات الفردية بالتفصيل:</string>
+    <string name="add_or_edit_user_dialog_17">تسجيل المصروفات النثرية</string>
+    <string name="add_or_edit_user_dialog_18">تعديل مستخدم وصلاحياته</string>
+    <string name="add_or_edit_user_dialog_19">قوالب الصلاحيات الجاهزة:</string>
+    <string name="add_or_edit_user_dialog_20">محرك الرسيبي وحساب تكلفة الوجبات BOM</string>
+    <string name="add_or_edit_user_dialog_21">نقطة البيع والكاشير (POS)</string>
+    <!-- ui/screens/BackupRestoreScreen.kt -->
+    <string name="backup_restore_screen_1">المخزون</string>
+    <string name="backup_restore_screen_2">أدخل كلمة المرور لفك تشفير هذه النسخة.</string>
+    <string name="backup_restore_screen_3">أدخل كلمة مرور قوية لتشفير النسخة الاحتياطية. لا يمكن استعادة النسخة بدونها.</string>
+    <string name="backup_restore_screen_4">اختر ملف النسخة الاحتياطية المحفوظ سابقاً لاستعادة جميع بيانات النظام بدقة. سيتم استبدال البيانات الحالية بالبيانات المسترجعة.</string>
+    <string name="backup_restore_screen_6">استرجاع نسخة</string>
+    <string name="backup_restore_screen_7">استرجاع نسخة احتياطية</string>
+    <string name="backup_restore_screen_8">العملاء</string>
+    <string name="backup_restore_screen_9">الفواتير</string>
+    <string name="backup_restore_screen_10">الملف المحدد فارغ أو غير صالح</string>
+    <string name="backup_restore_screen_11">المنتجات</string>
+    <string name="backup_restore_screen_12">الموردين</string>
+    <string name="backup_restore_screen_13">النسخ الاحتياطي واسترجاع البيانات</string>
+    <string name="backup_restore_screen_14">تأكيد استرجاع النسخة الاحتياطية</string>
+    <string name="backup_restore_screen_15">تشفير</string>
+    <string name="backup_restore_screen_16">تشفير النسخة الاحتياطية</string>
+    <string name="backup_restore_screen_18">تقوم هذه العملية بإنشاء ملف نسخة احتياطية آمن وشامل يحتوي على كل المنتجات، المكونات، شجرة الوصفات، الفواتير، العملاء، الموردين، والمصروفات. يمكنك حفظه في Google Drive أو الهاتف ومشاركته.</string>
+    <string name="backup_restore_screen_19">تلميح: عند الضغط على حفظ، يمكنك اختيار مجلد Google Drive من القائمة الجانبية لنافذة حفظ الملفات في أندرويد لحفظها مباشرة في السحابة.</string>
+    <string name="backup_restore_screen_20">تم حفظ الملف بنجاح على الهاتف / جوجل درايف!</string>
+    <string name="backup_restore_screen_21">تنبيه: سيتم استبدال كافة البيانات المسجلة حالياً بالبيانات الموجودة في ملف النسخة الاحتياطية المسترجعة.\n\nهل أنت متأكد من رغبتك في المتابعة؟</string>
+    <string name="backup_restore_screen_22">حالة قاعدة البيانات الحالية</string>
+    <string name="backup_restore_screen_23">حدث خطأ أثناء كتابة وحفظ الملف</string>
+    <string name="backup_restore_screen_25">حفظ نسخة احتياطية كاملة</string>
+    <string name="backup_restore_screen_26">على ذاكرة الهاتف أو مجلد Google Drive مباشرة</string>
+    <string name="backup_restore_screen_27">فك التشفير</string>
+    <string name="backup_restore_screen_28">فك تشفير النسخة</string>
+    <string name="backup_restore_screen_29">محدثة ومحفوظة محلياً</string>
+    <string name="backup_restore_screen_30">من الهاتف أو Google Drive (ملفات .json)</string>
+    <string name="backup_restore_screen_31">يُكتشف تشفير النسخة تلقائيًا ويُطلب رمزها عند الحاجة.</string>
+    <!-- ui/screens/CallerIdComponents.kt -->
+    <string name="caller_id_components_1">اسم العميل *</string>
+    <string name="caller_id_components_2">تسجيل عميل جديد</string>
+    <string name="caller_id_components_3">ملاحظات إضافية</string>
+    <string name="caller_id_components_5">إغلاق النافذة</string>
+    <string name="caller_id_components_6">اضغط لتسجيل بيانات وعنوان العميل الفوري</string>
+    <string name="caller_id_components_8">الطلبات السابقة: %1$s</string>
+    <string name="caller_id_components_9">العنوان بالتفصيل</string>
+    <string name="caller_id_components_10">تحديث بيانات العميل</string>
+    <string name="caller_id_components_12">تم التقاط رقم الهاتف آلياً من المكالمة الواردة. يرجى إدخال الاسم والعنوان لحفظ العميل مباشرة:</string>
+    <string name="caller_id_components_15">عنوان التوصيل *</string>
+    <string name="caller_id_components_20">مكالمة واردة</string>
+    <string name="caller_id_components_21">مكالمة واردة: %1$s</string>
+    <string name="caller_id_components_22">ملاحظات / علامة مميزة</string>
+    <!-- ui/screens/CancelInvoiceCards.kt -->
+    <string name="cancel_invoice_cards_1">طريقة الدفع: %1$s • النوع: %2$s</string>
+    <string name="cancel_invoice_cards_2">نوع الدفع: %1$s • مسدد: %2$s %3$s</string>
+    <string name="cancel_invoice_cards_3">أصناف الفاتورة</string>
+    <string name="cancel_invoice_cards_4">جارٍ تحميل الأصناف…</string>
+    <string name="cancel_invoice_cards_5">لا توجد أصناف لعرضها</string>
+    <!-- ui/screens/CancelInvoiceDialog.kt -->
+    <string name="cancel_invoice_dialog_2">تراجع</string>
+    <string name="cancel_invoice_dialog_3">سبب الإلغاء</string>
+    <string name="cancel_invoice_dialog_4">فواتير المبيعات (%1$s)</string>
+    <string name="cancel_invoice_dialog_5">فواتير المشتريات (%1$s)</string>
+    <string name="cancel_invoice_dialog_6">لا توجد فواتير مبيعات مطابقة لخيارات البحث</string>
+    <string name="cancel_invoice_dialog_7">لا توجد فواتير مشتريات مطابقة لخيارات البحث</string>
+    <string name="cancel_invoice_dialog_14">تأكيد إلغاء الفاتورة %1$s</string>
+    <string name="cancel_invoice_dialog_15">تأكيد إلغاء فاتورة مشتريات %1$s</string>
+    <string name="cancel_invoice_dialog_16">عند تأكيد الإلغاء سيتم فوراً:\n1. إرجاع جميع كميات المواد المباعة إلى المخزون تلقائياً.\n2. خصم المبلغ من رصيد الصندوق وإثبات حركة استرداد نقدية.\n3. تغيير حالة الفاتورة إلى \'ملغاة\'.</string>
+    <string name="cancel_invoice_dialog_18">قابلة للإلغاء</string>
+    <!-- ui/screens/CashDrawerScreen.kt -->
+    <string name="cash_drawer_screen_1">المبلغ (%1$s)</string>
+    <string name="cash_drawer_screen_2">تأكيد</string>
+    <string name="cash_drawer_screen_3">إجمالي المصروفات والمسحوبات</string>
+    <string name="cash_drawer_screen_4">إجمالي مبيعات الكاش</string>
+    <string name="cash_drawer_screen_5">البيان / السبب</string>
+    <string name="cash_drawer_screen_6">الرصيد النقدي المتوفر حالياً في الصندوق</string>
+    <string name="cash_drawer_screen_7">الصندوق والخزينة النقدية</string>
+    <string name="cash_drawer_screen_8">تسجيل حركة في الصندوق</string>
+    <string name="cash_drawer_screen_9">حركة نقدية</string>
+    <string name="cash_drawer_screen_10">سجل حركات وإيداعات الصندوق:</string>
+    <string name="cash_drawer_screen_11">صرف (-)</string>
+    <string name="cash_drawer_screen_12">قبض (+)</string>
+    <!-- ui/screens/DrawerExtraDialogs.kt -->
+    <string name="drawer_extra_dialogs_1">استرجاع الفاتورة للبيع وإعادة احتساب البنود</string>
+    <string name="drawer_extra_dialogs_2">تعديل بنود وتوريد فاتورة المشتريات والمخزون</string>
+    <string name="drawer_extra_dialogs_3">تعديل فاتورة مبيعات</string>
+    <string name="drawer_extra_dialogs_4">تعديل فاتورة مشتريات</string>
+    <string name="drawer_extra_dialogs_5">لا توجد فواتير مبيعات نشطة متاحة للتعديل</string>
+    <string name="drawer_extra_dialogs_6">لا توجد فواتير مشتريات نشطة متاحة للتعديل</string>
+    <string name="drawer_extra_dialogs_7">نوع الدفع: %1$s • الإجمالي: %2$s %3$s</string>
+    <!-- ui/screens/DrawerInfoDialogs.kt -->
+    <string name="drawer_info_dialogs_1">المساعدة والدعم الفني</string>
+    <string name="drawer_info_dialogs_2">الإصدار: 2.5.0 Pro Edition</string>
+    <string name="drawer_info_dialogs_3">الدعم الفني متاح 24/7 عبر البريد والنظام المباشر.</string>
+    <string name="drawer_info_dialogs_4">جميع الحقوق محفوظة © 2026</string>
+    <string name="drawer_info_dialogs_5">مرحباً بك في نظام MPOS لنقاط البيع وإدارة المطاعم والمحلات:</string>
+    <string name="drawer_info_dialogs_6">نظام سحابي ومحلي متكامل لإدارة نقاط البيع، المخزون، التكاليف، وفواتير الكاشير مع دعم الطابعات الحرارية وكاميرا الباركود.</string>
+    <string name="drawer_info_dialogs_7">• إدارة الورديات: قفل الصندوق واستخراج تقارير Z.</string>
+    <string name="drawer_info_dialogs_8">• النسخ الاحتياطي: حفظ واسترجاع البيانات محلياً أو عبر إكسيل.</string>
+    <string name="drawer_info_dialogs_9">• تعديل وإلغاء الفواتير: متاح من القائمة الجانبية مع إرجاع المخزون التلقائي.</string>
+    <string name="drawer_info_dialogs_10">• نقطة البيع: أضف الأصناف بنقرة واحدة أو امسح الباركود بالكاميرا.</string>
+    <!-- ui/screens/ExpensesScreen.kt -->
+    <string name="expenses_screen_1">جارٍ الحفظ…</string>
+    <string name="expenses_screen_2">ملاحظات (اختياري)</string>
+    <string name="expenses_screen_4">%1$s سندات صرف</string>
+    <string name="expenses_screen_6">إجمالي المصروفات المقيدة</string>
+    <string name="expenses_screen_7">إدارة المصروفات التشغيلية</string>
+    <string name="expenses_screen_8">إضافة مصروف</string>
+    <string name="expenses_screen_9">بند المصروف</string>
+    <string name="expenses_screen_10">تأكيد حذف المصروف</string>
+    <string name="expenses_screen_11">تسجيل مصروف جديد</string>
+    <string name="expenses_screen_13">حذف المصروف</string>
+    <string name="expenses_screen_14">سجل المصروفات:</string>
+    <string name="expenses_screen_15">لا توجد مصروفات مسجلة حتى الآن</string>
+    <!-- ui/screens/InitialAdminSetupCard.kt -->
+    <string name="initial_admin_setup_card_1">إعداد حساب المدير</string>
+    <string name="initial_admin_setup_card_2">إنشاء الحساب</string>
+    <string name="initial_admin_setup_card_3">اسم المدير</string>
+    <string name="initial_admin_setup_card_4">كلمة المرور (8 أحرف فأكثر)</string>
+    <!-- ui/screens/LicenseActivationDialog.kt -->
+    <string name="license_activation_dialog_1">إرسال الكود عبر واتساب للتفعيل</string>
+    <string name="license_activation_dialog_2">الترخيص: دائم ومستمر بدون انتهاء</string>
+    <string name="license_activation_dialog_3">الفترة التجريبية للنظام</string>
+    <string name="license_activation_dialog_4">النسخة التجريبية نشطة ⏳</string>
+    <string name="license_activation_dialog_5">النسخة مفعلة بالكامل ✓</string>
+    <string name="license_activation_dialog_6">ترخيص احترافي غير محدود للأعمال (Enterprise)</string>
+    <string name="license_activation_dialog_7">ترخيص احترافي: %1$s</string>
+    <string name="license_activation_dialog_8">تفعيل</string>
+    <string name="license_activation_dialog_9">جميع ميزات نقاط البيع، المخزون، الطابعات، وإدارة النوبات مفعلة.</string>
+    <string name="license_activation_dialog_10">حالة ترخيص البرنامج</string>
+    <string name="license_activation_dialog_11">صالح حتى: %1$s</string>
+    <string name="license_activation_dialog_12">كود الجهاز: %1$s</string>
+    <string name="license_activation_dialog_13">متبقي: %1$s ساعة للاستمتاع بكافة الميزات</string>
+    <string name="license_activation_dialog_14">متبقي: %1$s يوم</string>
+    <!-- ui/screens/LoginScreen.kt -->
+    <string name="login_screen_1">أيقونة المتجر</string>
+    <string name="login_screen_2">لوجو المتجر</string>
+    <string name="login_screen_3">إخفاء كلمة المرور</string>
+    <string name="login_screen_4">إظهار كلمة المرور</string>
+    <string name="login_screen_5">اختر المستخدم من القائمة ثم اكتب كلمة المرور يدوياً</string>
+    <string name="login_screen_6">اختر المستخدم…</string>
+    <string name="login_screen_7">اسم المستخدم (قائمة منسدلة):</string>
+    <string name="login_screen_8">اكتب كلمة المرور…</string>
+    <string name="login_screen_9">بحث بالاسم أو اسم المستخدم…</string>
+    <string name="login_screen_10">تسجيل الدخول</string>
+    <string name="login_screen_11">تسجيل الدخول وصلاحيات المستخدم</string>
+    <string name="login_screen_12">تسجيل دخول المستخدم</string>
+    <string name="login_screen_13">كلمة المرور (كتابة يدوية):</string>
+    <string name="login_screen_14">نظام نقاط البيع وإدارة الصلاحيات والمطاعم</string>
+    <!-- ui/screens/OrdersListComponents.kt -->
+    <string name="orders_list_components_1">دليفري</string>
+    <string name="orders_list_components_2">الضريبة: %1$s %2$s</string>
+    <string name="orders_list_components_3">تصفية…</string>
+    <string name="orders_list_components_4">طباعة الفاتورة</string>
+    <!-- ui/screens/OrdersScreen.kt -->
+    <string name="orders_screen_1">إجمالي المبيعات</string>
+    <string name="orders_screen_2">إلى</string>
+    <string name="orders_screen_3">الاستعلامات وسجل الفواتير</string>
+    <string name="orders_screen_4">لا توجد نتائج</string>
+    <string name="orders_screen_5">نوع الطلب</string>
+    <string name="orders_screen_7">إعادة ضبط الفلاتر</string>
+    <string name="orders_screen_8">إلغاء الفاتورة %1$s</string>
+    <string name="orders_screen_10">الشفت الحالي</string>
+    <string name="orders_screen_11">الفترة</string>
+    <string name="orders_screen_12">الفواتير: %1$s</string>
+    <string name="orders_screen_13">القيمة: %1$s %2$s</string>
+    <string name="orders_screen_16">توصيل: %1$s %2$s</string>
+    <string name="orders_screen_17">حالة الفاتورة</string>
+    <string name="orders_screen_18">سيتم إلغاء الفاتورة وإرجاع جميع المواد الخام إلى المخزون وتسوية حركة الصندوق فوراً.</string>
+    <string name="orders_screen_19">لا توجد فواتير تتطابق مع فلاتر البحث المحددة</string>
+    <!-- ui/screens/PaymentSplitDialog.kt -->
+    <string name="payment_split_dialog_1">إجمالي الفاتورة: %1$s %2$s</string>
+    <string name="payment_split_dialog_2">إجمالي المبالغ المدخلة:</string>
+    <string name="payment_split_dialog_3">المبلغ QR / محفظة</string>
+    <string name="payment_split_dialog_4">المبلغ آجل (على حساب العميل)</string>
+    <string name="payment_split_dialog_5">المبلغ بطاقة / شبكة</string>
+    <string name="payment_split_dialog_6">المبلغ موزع بالكامل ومتطابق تماماً</string>
+    <string name="payment_split_dialog_7">المبلغ نقداً (كاش)</string>
+    <string name="payment_split_dialog_8">المتبقي</string>
+    <string name="payment_split_dialog_9">المتبقي آجل على العميل:</string>
+    <string name="payment_split_dialog_10">المتبقي للتغطية: %1$s %2$s</string>
+    <string name="payment_split_dialog_11">تأكيد الدفع</string>
+    <string name="payment_split_dialog_12">تجزئة طرق الدفع</string>
+    <string name="payment_split_dialog_13">زيادة عن الفاتورة بمقدار: %1$s %2$s</string>
+    <string name="payment_split_dialog_14">طريقة الدفع والحساب</string>
+    <string name="payment_split_dialog_15">كامل آجل</string>
+    <string name="payment_split_dialog_16">كامل بالبطاقة</string>
+    <string name="payment_split_dialog_17">كامل كاش</string>
+    <string name="payment_split_dialog_18">مسدد الآن (%1$s)</string>
+    <!-- ui/screens/ProductVariantsDialog.kt -->
+    <string name="product_variants_dialog_1">إضافة متغير</string>
+    <string name="product_variants_dialog_2">" (سعر المنتج)"</string>
+    <string name="product_variants_dialog_3">"عند البيع يختار الكاشير أحد المتغيرات. يُخصم من المخزون: وصفة المنتج أو الوصفة الخاصة بالمتغير، "</string>
+    <string name="product_variants_dialog_4">إضافة إلى الصنف المرتبط بالمتغير نفسه (مثل الإضافات).</string>
+    <string name="product_variants_dialog_7">حذف المتغير</string>
+    <string name="product_variants_dialog_8">لا توجد متغيرات لهذا المنتج بعد.</string>
+    <string name="product_variants_dialog_9">متغيرات: %1$s</string>
+    <string name="product_variants_dialog_10">هل تريد حذف المتغير «%1$s»؟ لو سبق بيعه فسيُرفض الحذف ويمكنك تعطيله.</string>
+    <!-- ui/screens/ReceiptDialog.kt -->
+    <string name="receipt_dialog_1">طباعة</string>
+    <string name="receipt_dialog_2">إيصال الفاتورة الحرارية</string>
+    <string name="receipt_dialog_3">الشعار معروض</string>
+    <string name="receipt_dialog_4">الشعار معطّل</string>
+    <string name="receipt_dialog_5">الشعار: معروض</string>
+    <string name="receipt_dialog_6">الشعار: معطّل</string>
+    <string name="receipt_dialog_7">بون المطبخ</string>
+    <string name="receipt_dialog_8">شعار المتجر على الفاتورة:</string>
+    <string name="receipt_dialog_9">طابعة حرارية</string>
+    <string name="receipt_dialog_10">فاتورة العميل</string>
+    <string name="receipt_dialog_11">فاتورة المطبخ</string>
+    <!-- ui/screens/RecipeEngineScreen.kt -->
+    <string name="recipe_engine_screen_1">إضافة مكون</string>
+    <string name="recipe_engine_screen_2">اختر المكون…</string>
+    <string name="recipe_engine_screen_3">السعر: %1$s %2$s</string>
+    <string name="recipe_engine_screen_4">الكمية</string>
+    <string name="recipe_engine_screen_5">بحث عن مكون…</string>
+    <string name="recipe_engine_screen_6">إضافة مكون جديد</string>
+    <string name="recipe_engine_screen_7">ابحث عن صنف لضبط وصفته…</string>
+    <string name="recipe_engine_screen_8">اختر منتجاً من القائمة لعرض مكونات الوصفة</string>
+    <string name="recipe_engine_screen_9">الأصناف والوجبات (%1$s)</string>
+    <string name="recipe_engine_screen_10">الإجمالي</string>
+    <string name="recipe_engine_screen_11">الكمية المطلوبة للوحدة</string>
+    <string name="recipe_engine_screen_12">المكون</string>
+    <string name="recipe_engine_screen_13">تكلفة المواد</string>
+    <string name="recipe_engine_screen_15">جدول المكونات والمقادير</string>
+    <string name="recipe_engine_screen_17">حذف مكون من الوصفة</string>
+    <string name="recipe_engine_screen_18">ربط المكونات بالمنتجات لحساب التكلفة والخصم التلقائي للمخزون</string>
+    <string name="recipe_engine_screen_19">صافي الربح</string>
+    <string name="recipe_engine_screen_20">لا توجد مكونات لهذه الوصفة حالياً</string>
+    <string name="recipe_engine_screen_22">محرك الرسيبي وتكلفة الوجبات (BOM)</string>
+    <string name="recipe_engine_screen_23">هامش الربح</string>
+    <string name="recipe_engine_screen_24">هل أنت متأكد من حذف المكون (%1$s) من هذه الوصفة؟</string>
+    <!-- ui/screens/TaxSettingsDialog.kt -->
+    <string name="tax_settings_dialog_1">نسبة الضريبة (%)</string>
+    <string name="tax_settings_dialog_2">إعدادات الضرائب</string>
+    <string name="tax_settings_dialog_3">تفعيل ضريبة القيمة المضافة</string>
+    <!-- ui/screens/UserCardComponents.kt -->
+    <string name="user_card_components_1">الصلاحيات</string>
+    <string name="user_card_components_2">إدارة المستخدمين 👥</string>
+    <string name="user_card_components_3">اسم الدخول: @%1$s | الدور: %2$s</string>
+    <string name="user_card_components_4">الإعدادات ⚙️</string>
+    <string name="user_card_components_5">التقارير 📊</string>
+    <string name="user_card_components_6">الرسيبي 📖</string>
+    <string name="user_card_components_7">الصلاحيات الممنوحة:</string>
+    <string name="user_card_components_8">الصندوق 💰</string>
+    <string name="user_card_components_9">المخزون 📦</string>
+    <string name="user_card_components_10">المرتجعات 🔄</string>
+    <string name="user_card_components_11">المستخدم الحالي</string>
+    <string name="user_card_components_12">المشتريات 🛍️</string>
+    <string name="user_card_components_13">المصروفات 💸</string>
+    <string name="user_card_components_14">الورديات ⏱️</string>
+    <string name="user_card_components_15">بيع آجل 📒</string>
+    <string name="user_card_components_16">تأكيد كلمة المرور</string>
+    <string name="user_card_components_17">تغيير كلمة المرور: %1$s</string>
+    <string name="user_card_components_18">كلمة المرور الجديدة</string>
+    <string name="user_card_components_19">نقطة البيع 🛒</string>
+    <!-- ui/screens/UserPermissionsScreen.kt -->
+    <string name="user_permissions_screen_1">إدارة المستخدمين والصلاحيات</string>
+    <string name="user_permissions_screen_2">تحكم كامل فيما يراه الكاشير أو المشرف من فواتير ومخزون وتقارير وإعدادات</string>
+    <string name="user_permissions_screen_3">حذف المستخدم: %1$s</string>
+    <string name="user_permissions_screen_4">نظام حماية الصلاحيات والأدوار</string>
+    <string name="user_permissions_screen_5">نعم، حذف الحساب</string>
+    <string name="user_permissions_screen_6">هل أنت متأكد من رغبتك في حذف هذا الحساب؟ لن يتمكن من تسجيل الدخول إلى النظام بعد ذلك.</string>
+    <!-- ui/screens/VariantEditorDialog.kt -->
+    <string name="variant_editor_dialog_1">ابحث بالمخزون…</string>
+    <string name="variant_editor_dialog_2">أضف مكوناً واحداً على الأقل أو اربط صنفاً من المخزون.</string>
+    <string name="variant_editor_dialog_3">اختر الصنف…</string>
+    <string name="variant_editor_dialog_4">استخدام وصفة المنتج</string>
+    <string name="variant_editor_dialog_5">اسم المتغير (مثال: جبنة موتزاريلا)</string>
+    <string name="variant_editor_dialog_6">الصنف من المخزون</string>
+    <string name="variant_editor_dialog_7">الكمية المخصومة لكل وحدة مباعة</string>
+    <string name="variant_editor_dialog_8">الكمية للوحدة</string>
+    <string name="variant_editor_dialog_9">باركود المتغير (اختياري)</string>
+    <string name="variant_editor_dialog_10">تحل محل وصفة المنتج بمكونات وكميات هذا المتغير فقط</string>
+    <string name="variant_editor_dialog_11">تعديل المتغير</string>
+    <string name="variant_editor_dialog_12">تُخصم مكونات وصفة «%1$s» كما هي</string>
+    <string name="variant_editor_dialog_13">حذف المكون</string>
+    <string name="variant_editor_dialog_14">خصم صنف من المخزون عند بيع المتغير</string>
+    <string name="variant_editor_dialog_15">سعر المتغير (%1$s) - فارغ = سعر المنتج</string>
+    <string name="variant_editor_dialog_16">صنف غير موجود</string>
+    <string name="variant_editor_dialog_17">لم تُضف مكونات بعد.</string>
+    <string name="variant_editor_dialog_18">مثل الإضافات: تُخصم الكمية فوق الوصفة (مثلاً جبنة موتزاريلا 0.05 كجم)</string>
+    <string name="variant_editor_dialog_19">مكونات وصفة المتغير</string>
+    <string name="variant_editor_dialog_20">وصفة المتغير</string>
+    <string name="variant_editor_dialog_21">وصفة خاصة بهذا المتغير</string>
+    <string name="variant_editor_dialog_22">يُخصم مخزون المنتج نفسه كما هو</string>
+    <!-- ui/screens/appsettings/AppSettingsBackupSection.kt -->
+    <string name="appsettings_app_settings_5">إنشاء نسخة احتياطية تلقائياً فور دخول المستخدم إلى التطبيق</string>
+    <string name="appsettings_app_settings_6">إنشاء نسخة احتياطية عند إخفاء التطبيق أو الخروج من الشاشة الرئيسية</string>
+    <string name="appsettings_app_settings_8">اختيار مجلد النسخ الاحتياطي</string>
+    <string name="appsettings_app_settings_13">الفترة (1–168 ساعة)</string>
+    <string name="appsettings_app_settings_14">النسخ الاحتياطي التلقائي</string>
+    <string name="appsettings_app_settings_20">تشغيل النسخ الاحتياطي الدوري والجدول عند فتح التطبيق أو إغلاقه</string>
+    <string name="appsettings_app_settings_21">تغيير مجلد النسخ الاحتياطي</string>
+    <string name="appsettings_app_settings_24">تفعيل النسخ الاحتياطي التلقائي</string>
+    <string name="appsettings_app_settings_30">جدولة النسخ الاحتياطي وحفظه في مسار ثابت مع التفعيل عند الفتح أو الخروج</string>
+    <string name="appsettings_app_settings_38">كل %1$s ساعة</string>
+    <string name="appsettings_app_settings_46">نسخ عند خروج التطبيق</string>
+    <string name="appsettings_app_settings_47">نسخ عند فتح التطبيق</string>
+    <!-- ui/screens/appsettings/AppSettingsFactoryResetSection.kt -->
+    <string name="appsettings_app_settings_17">تأكيد تهيئة المصنع ومسح البيانات؟</string>
+    <string name="appsettings_app_settings_18">تحذير: هذا الإجراء سيقوم بحذف كافة الفواتير والمبيعات والمخازن والوردية الحالية وحسابات الكاشير تماماً. لا يمكن التراجع عن هذا الإجراء بعد تنفيذه.</string>
+    <string name="appsettings_app_settings_28">تهيئة المصنع وحذف البيانات بالكامل</string>
+    <string name="appsettings_app_settings_29">تهيئة المصنع ومسح البيانات بالكامل</string>
+    <string name="appsettings_app_settings_32">حذف كافة البيانات والفواتير والمستخدمين لإعادة تهيئة النظام كأنه جديد</string>
+    <string name="appsettings_app_settings_49">نعم، تهيئة المصنع والمسح</string>
+    <string name="appsettings_app_settings_50">هل أنت متأكد تماماً من رغبتك في حذف وتصفير قاعدة البيانات بالكامل؟ سيتم تسجيل خروجك وسيعود التطبيق لحالته الأولية لإنشاء حساب المدير والوردية من جديد.</string>
+    <!-- ui/screens/appsettings/AppSettingsHeaderItems.kt -->
+    <string name="appsettings_app_settings_12">الافتراضي</string>
+    <string name="appsettings_app_settings_16">بحث عن ميزة معينة…</string>
+    <string name="appsettings_app_settings_22">تفعيل أو تعطيل أي زر أو شاشة فوراً</string>
+    <string name="appsettings_app_settings_23">تفعيل الكل</string>
+    <string name="appsettings_app_settings_33">حفظ تلقائي</string>
+    <string name="appsettings_app_settings_43">مركز التحكم بالوحدات</string>
+    <!-- ui/screens/appsettings/AppSettingsIdentitySection.kt -->
+    <string name="appsettings_app_settings_1">اختيار صورة</string>
+    <string name="appsettings_app_settings_4">إلكترونيات وهواتف (ELECTRONICS)</string>
+    <string name="appsettings_app_settings_7">اختر قطاع النشاط…</string>
+    <string name="appsettings_app_settings_11">اسم النشاط التجاري / المطعم</string>
+    <string name="appsettings_app_settings_15">بحث عن قطاع…</string>
+    <string name="appsettings_app_settings_19">تخصيص لوجو المحل، اسم النشاط التجاري، والرمز المالي</string>
+    <string name="appsettings_app_settings_25">تم تطبيق قالب %1$s</string>
+    <string name="appsettings_app_settings_26">تم تعيين لوجو خاص</string>
+    <string name="appsettings_app_settings_31">حذف اللوجو</string>
+    <string name="appsettings_app_settings_34">رمز العملة المطبقة (مثال: ج.م ، ر.س ، $)</string>
+    <string name="appsettings_app_settings_35">سوبرماركت وبقالة (SUPERMARKET)</string>
+    <string name="appsettings_app_settings_36">صيدلية ومستلزمات طبية (PHARMACY)</string>
+    <string name="appsettings_app_settings_37">قطاع النشاط التجاري وقالب النظام</string>
+    <string name="appsettings_app_settings_40">لوجو المتجر / النشاط</string>
+    <string name="appsettings_app_settings_42">مخابز وحلويات (BAKERY)</string>
+    <string name="appsettings_app_settings_44">مطاعم ومقاهي (RESTAURANT)</string>
+    <string name="appsettings_app_settings_45">ملابس ومتاجر تجزئة (RETAIL)</string>
+    <string name="appsettings_app_settings_48">نشاط تجاري عام (GENERAL)</string>
+    <string name="appsettings_app_settings_51">هوية المنشأة واللوجو والعملة</string>
+    <string name="appsettings_app_settings_52">يظهر في شاشة الدخول والقائمة</string>
+    <!-- ui/screens/appsettings/AppSettingsMainSections.kt -->
+    <string name="appsettings_app_settings_main_1">أقسام القائمة الجانبية (Sidebar)</string>
+    <string name="appsettings_app_settings_main_2">إظهار أو إخفاء البطاقات الكبيرة في شاشة البداية</string>
+    <string name="appsettings_app_settings_main_3">إظهار بطاقة المرتجعات وإشعارات الخصم والاسترجاع بالواجهة</string>
+    <string name="appsettings_app_settings_main_4">إظهار بطاقة محرك شجرة الوصفات والتكلفة وتراكيب المنتجات بالواجهة</string>
+    <string name="appsettings_app_settings_main_5">إظهار تبويب إرجاع الفواتير وخصم الصندوق واستعادة المخزون في القائمة الجانبية</string>
+    <string name="appsettings_app_settings_main_6">إظهار تبويب إعدادات طابعات البلوتوث والشبكة وتخصيص حجم الورق</string>
+    <string name="appsettings_app_settings_main_7">إظهار تقارير الأرباح، المبيعات اليومية، وتكلفة المنتجات والهامش</string>
+    <string name="appsettings_app_settings_main_8">إظهار خيارات حفظ واسترجاع النسخ السحابية والمحلية وملفات CSV</string>
+    <string name="appsettings_app_settings_main_9">إظهار رصيد النقدية وسجل الإيداعات والسحوبات النقدية المباشرة</string>
+    <string name="appsettings_app_settings_main_10">إظهار زر الدخول لمحرك نسب المكونات والربحية وتكلفة الوجبات</string>
+    <string name="appsettings_app_settings_main_11">إظهار زر الوصول السريع لدليل المنتجات والباركود في القائمة الجانبية</string>
+    <string name="appsettings_app_settings_main_12">إظهار قسم إدارة أرصدة المواد الخام وتنبيهات نفاد المخزون</string>
+    <string name="appsettings_app_settings_main_13">إظهار قسم إدارة المنتجات، الأسعار، الباركود، الصلاحية والمخزون لكافة الأنشطة</string>
+    <string name="appsettings_app_settings_main_14">إظهار قسم الورديات وتقفيل الصندوق وجرد الكاشير في القائمة الجانبية</string>
+    <string name="appsettings_app_settings_main_15">إظهار قسم تسجيل المصروفات وفواتير الكهرباء والرواتب والنثريات</string>
+    <string name="appsettings_app_settings_main_16">إظهار قسم تسجيل فواتير الشراء وتوريد المواد الخام للمخزن</string>
+    <string name="appsettings_app_settings_main_17">إظهار قسم سجل بيانات العملاء، أرقام الهواتف ونقاط الولاء</string>
+    <string name="appsettings_app_settings_main_18">إظهار قسم سجل بيانات الموردين وسلاسل الإمداد ومجالات التوريد</string>
+    <string name="appsettings_app_settings_main_19">إعدادات الطابعات الحرارية والأجهزة (ESC/POS)</string>
+    <string name="appsettings_app_settings_main_20">التحكم في ظهور الأدوات الخاصة في القائمة الجانبية</string>
+    <string name="appsettings_app_settings_main_21">النسخ الاحتياطي واسترجاع البيانات وإكسيل</string>
+    <string name="appsettings_app_settings_main_22">بطاقات وأقسام الواجهة الرئيسية</string>
+    <string name="appsettings_app_settings_main_23">بطاقة الاستعلامات والتقارير المالية</string>
+    <string name="appsettings_app_settings_main_24">بطاقة الرسيبي وشجرة الوصفات</string>
+    <string name="appsettings_app_settings_main_25">بطاقة الصندوق والخزينة والسيولة</string>
+    <string name="appsettings_app_settings_main_26">بطاقة العملاء وحساباتهم</string>
+    <string name="appsettings_app_settings_main_27">بطاقة المخزون والمواد الخام</string>
+    <string name="appsettings_app_settings_main_28">بطاقة المرتجعات واسترداد المبيعات</string>
+    <string name="appsettings_app_settings_main_29">بطاقة المشتريات والتوريد</string>
+    <string name="appsettings_app_settings_main_30">بطاقة المصروفات والتشغيل</string>
+    <string name="appsettings_app_settings_main_31">بطاقة الموردين والتجار</string>
+    <string name="appsettings_app_settings_main_32">بطاقة دليل المنتجات والأصناف</string>
+    <string name="appsettings_app_settings_main_33">تبويب إدارة الورديات وتقفيل الكاشير (Z-Report)</string>
+    <string name="appsettings_app_settings_main_34">دليل المنتجات والأصناف في القائمة</string>
+    <string name="appsettings_app_settings_main_35">قسم المرتجعات واسترداد المبيعات</string>
+    <string name="appsettings_app_settings_main_36">محرك شجرة الوصفات وحساب التكلفة (BOM)</string>
+    <!-- ui/screens/appsettings/AppSettingsOpsSections.kt -->
+    <string name="appsettings_app_settings_ops_1">إتاحة إدارة وحدات التحويل للخامات (كيلو/جرام، كرتونة/قطعة…)</string>
+    <string name="appsettings_app_settings_ops_2">إتاحة نوع منتج «تشغيلات» (FEFO) وإظهار تنبيهات قرب الانتهاء في الرئيسية</string>
+    <string name="appsettings_app_settings_ops_3">إدارة خصم المقادير وحساب تكلفة الأطباق وهامش الربح الحقيقي</string>
+    <string name="appsettings_app_settings_ops_4">إدخال كميات الشراء بوحدة مختلفة عن وحدة المخزون. يتطلب تفعيل تحويل الوحدات</string>
+    <string name="appsettings_app_settings_ops_5">إظهار تكلفة المواد وهامش الربح الفعلي</string>
+    <string name="appsettings_app_settings_ops_6">إظهار عداد بالأصناف التي أوشكت على النفاد في الترويسة الرئيسية</string>
+    <string name="appsettings_app_settings_ops_7">إظهار معاينة الإيصال وزر الطباعة ومشاركة الفاتورة فور الدفع</string>
+    <string name="appsettings_app_settings_ops_8">إظهار نوع منتج «وصفة» وشاشة الوصفات في الرئيسية والقائمة الجانبية. عند التعطيل لا يمكن إنشاء منتجات جديدة بوصفة</string>
+    <string name="appsettings_app_settings_ops_9">إلزام إدخال عهدة افتتاحية عند بدء الوردية</string>
+    <string name="appsettings_app_settings_ops_10">إلزام كتابة سبب وملاحظات عند تسجيل المصروفات</string>
+    <string name="appsettings_app_settings_ops_11">إنقاص كميات المواد الخام تلقائياً بناءً على شجرة الوصفة المحددة للوجبة</string>
+    <string name="appsettings_app_settings_ops_12">استخدام تحويل الوحدات في المشتريات</string>
+    <string name="appsettings_app_settings_ops_13">التحكم في حركة السيولة النقدية وتسجيل المصروفات</string>
+    <string name="appsettings_app_settings_ops_14">الخزينة والصندوق والرقابة المالية</string>
+    <string name="appsettings_app_settings_ops_15">الخصم التلقائي للمكونات من المخزون فور البيع</string>
+    <string name="appsettings_app_settings_ops_16">السماح بالكميات العشرية (وزن) للأصناف في فئات «وزن / عشري». عند التعطيل تُقبل كميات صحيحة فقط</string>
+    <string name="appsettings_app_settings_ops_17">الفتح التلقائي لنافذة الإيصال الحراري بعد كل عملية بيع</string>
+    <string name="appsettings_app_settings_ops_18">الفواتير والطباعة والإيصالات</string>
+    <string name="appsettings_app_settings_ops_19">تفعيل تتبع الصلاحية والتشغيلات (Batch Tracking)</string>
+    <string name="appsettings_app_settings_ops_20">تفعيل تحويل الوحدات للمخزون</string>
+    <string name="appsettings_app_settings_ops_21">تفعيل محرك الوصفات والتركيبات (Recipes/BOM)</string>
+    <string name="appsettings_app_settings_ops_22">خيارات ظهور نافذة الإيصال بعد كل عملية بيع</string>
+    <string name="appsettings_app_settings_ops_23">دعم الموازين والبيع بالوزن (Weight Scales)</string>
+    <string name="appsettings_app_settings_ops_24">رفض البيع من التشغيلات التي انتهت صلاحيتها (يفيد الصيدليات والأغذية)</string>
+    <string name="appsettings_app_settings_ops_25">شارة وتنبيهات نواقص المخزون في شريط التطبيق</string>
+    <string name="appsettings_app_settings_ops_26">عرض التكلفة المقدرة ونسبة الربح في شاشات الإدارة وشجرة الوصفات</string>
+    <string name="appsettings_app_settings_ops_27">محرك الوصفات والمخزون والتكاليف (BOM)</string>
+    <string name="appsettings_app_settings_ops_28">منع بيع الأصناف منتهية الصلاحية</string>
+    <string name="appsettings_app_settings_ops_29">منع تسجيل أي حركة صرف بدون إيضاح البيان والملاحظات لزيادة التدقيق</string>
+    <string name="appsettings_app_settings_ops_30">منع فتح وردية بعهدة صفر؛ يجب إدخال مبلغ أكبر من صفر</string>
+    <!-- ui/screens/appsettings/AppSettingsPosSection.kt -->
+    <string name="appsettings_app_settings_pos_1">أدخل نسبة بين 0 و100</string>
+    <string name="appsettings_app_settings_pos_2">إتاحة تحديد عميل مسجل أو كتابة رقم الطاولة للفاتورة</string>
+    <string name="appsettings_app_settings_pos_3">إتاحة تطبيق خصم خاص على الفاتورة عند الدفع</string>
+    <string name="appsettings_app_settings_pos_4">إتاحة تعليق الفاتورة الحالية واسترجاعها لاحقاً</string>
+    <string name="appsettings_app_settings_pos_5">إتمام الطلب وطباعة الفاتورة بلمسة واحدة دون نوافذ إضافية</string>
+    <string name="appsettings_app_settings_pos_6">إظهار أيقونة مسح وقراءة الباركود في شريط نقطة البيع</string>
+    <string name="appsettings_app_settings_pos_7">إظهار نوع الطلب دليفري ورسوم التوصيل في نقطة البيع</string>
+    <string name="appsettings_app_settings_pos_8">إظهار نوع الطلب سفري في نقطة البيع</string>
+    <string name="appsettings_app_settings_pos_9">اكتساب النقاط للعملاء المسجلين واستبدالها بخصم. عند التعطيل لا تُكتسب ولا تُستبدل نقاط</string>
+    <string name="appsettings_app_settings_pos_10">السماح بالبيع في حال نقص المخزون</string>
+    <string name="appsettings_app_settings_pos_11">القيمة: %1$s%%</string>
+    <string name="appsettings_app_settings_pos_12">تسجيل جزء من الفاتورة (أو كلها) آجلاً على عميل مسجل، مع صلاحية مستقلة للمستخدمين</string>
+    <string name="appsettings_app_settings_pos_13">تشغيل صوت تنبيه عند قراءة الباركود وإضافة منتج لصفحة المبيعات</string>
+    <string name="appsettings_app_settings_pos_14">تفعيل البيع الآجل</string>
+    <string name="appsettings_app_settings_pos_15">تفعيل الخصومات اليدوية</string>
+    <string name="appsettings_app_settings_pos_16">تفعيل الدفع المجزّأ</string>
+    <string name="appsettings_app_settings_pos_17">تفعيل السداد السريع الفوري (Quick Cash)</string>
+    <string name="appsettings_app_settings_pos_18">تفعيل الطلبات السفري (تيك أواي)</string>
+    <string name="appsettings_app_settings_pos_19">تفعيل المؤثرات الصوتية (صوت الباركود والسلة)</string>
+    <string name="appsettings_app_settings_pos_20">تفعيل تعليق الفواتير</string>
+    <string name="appsettings_app_settings_pos_21">تفعيل حقل اسم العميل / رقم الطاولة</string>
+    <string name="appsettings_app_settings_pos_22">تفعيل ضريبة القيمة المضافة (VAT)</string>
+    <string name="appsettings_app_settings_pos_23">تفعيل طلبات الدليفري (التوصيل)</string>
+    <string name="appsettings_app_settings_pos_24">تفعيل ماسح الباركود السريع</string>
+    <string name="appsettings_app_settings_pos_25">تفعيل نقاط الولاء والاستبدال</string>
+    <string name="appsettings_app_settings_pos_26">تقسيم مبلغ الفاتورة على أكثر من طريقة دفع (نقدي/بطاقة/QR). عند التعطيل تُقبل طريقة دفع واحدة</string>
+    <string name="appsettings_app_settings_pos_27">حساب وإضافة الضريبة تلقائياً على إجمالي الفاتورة وعرضها بالإيصال</string>
+    <string name="appsettings_app_settings_pos_28">خيارات احتساب المبيعات والضرائب والخصومات وسرعة إدخال الطلب</string>
+    <string name="appsettings_app_settings_pos_29">صوت إضافة منتج للسلة</string>
+    <string name="appsettings_app_settings_pos_30">صوت الباركود 🔔</string>
+    <string name="appsettings_app_settings_pos_31">صوت السلة 🛒</string>
+    <string name="appsettings_app_settings_pos_32">صوت قراءة الباركود</string>
+    <string name="appsettings_app_settings_pos_33">عدم منع الكاشير من إتمام البيع إذا نفدت كمية المواد الخام مؤقتاً</string>
+    <string name="appsettings_app_settings_pos_34">ميزات نقطة البيع والكاشير (POS)</string>
+    <string name="appsettings_app_settings_pos_35">نغمة عند إضافة منتج إلى فاتورة البيع</string>
+    <string name="appsettings_app_settings_pos_36">نغمة عند قراءة باركود بالكاميرا أو القارئ</string>
+    <!-- ui/screens/appsettings/AppSettingsScreen.kt -->
+    <string name="appsettings_app_settings_2">تعذر حفظ الصورة المختارة</string>
+    <string name="appsettings_app_settings_3">"ستعود مفاتيح الميزات والبطاقات والقوائم ونسبة الضريبة وقالب النشاط إلى وضعها الافتراضي. "</string>
+    <string name="appsettings_app_settings_9">استعادة</string>
+    <string name="appsettings_app_settings_10">استعادة الإعدادات الافتراضية؟</string>
+    <string name="appsettings_app_settings_27">تم حفظ لوجو المتجر بنجاح</string>
+    <string name="appsettings_app_settings_39">لن يتغير اسم المتجر ولا العملة ولا اللوجو ولا الفئات المخصصة ولا إعدادات النسخ الاحتياطي ولا الوضع الداكن.</string>
+    <string name="appsettings_app_settings_41">ليست لديك صلاحية تعديل الإعدادات</string>
+    <!-- ui/screens/appsettings/AppSettingsSyncSection.kt -->
+    <string name="appsettings_app_settings_sync_1">إعدادات المزامنة</string>
+    <string name="appsettings_app_settings_sync_2">جارية…</string>
+    <string name="appsettings_app_settings_sync_3">زامن الآن</string>
+    <string name="appsettings_app_settings_sync_4">"آخر مزامنة: %1$s  •  عمليات لم تُرسل: %2$s"</string>
+    <string name="appsettings_app_settings_sync_5">"أثناء الإيقاف لا يخرج أي طلب شبكة، وتبقى كل تغييراتك محفوظة وتُرسل كلها عند التفعيل. "</string>
+    <string name="appsettings_app_settings_sync_6">الإيقاف الطويل يجعل هذا الجهاز يتأخر عن بقية المتجر، والمزامنة ليست بديلاً عن النسخ الاحتياطي.</string>
+    <string name="appsettings_app_settings_sync_7">الحالة: %1$s</string>
+    <string name="appsettings_app_settings_sync_8">المزامنة بين الأجهزة</string>
+    <string name="appsettings_app_settings_sync_9">تغيير المزامنة للمدير صاحب صلاحية الإعدادات فقط.</string>
+    <string name="appsettings_app_settings_sync_10">تفعيل المزامنة</string>
+    <string name="appsettings_app_settings_sync_11">ربط أجهزة المتجر عبر Google Drive وتفعيل المزامنة أو إيقافها مؤقتاً على هذا الجهاز</string>
+    <!-- ui/screens/appsettings/AppSettingsTopBar.kt -->
+    <string name="appsettings_app_settings_top_1">إعدادات النظام وتفعيل الميزات</string>
+    <string name="appsettings_app_settings_top_2">استعادة الافتراضي</string>
+    <string name="appsettings_app_settings_top_3">تخصيص كامل لوحدات ووظائف التطبيق</string>
+    <!-- ui/screens/customers/CustomerAddDialog.kt -->
+    <string name="customers_customer_add_dialog_1">الهاتف الرئيسي</string>
+    <string name="customers_customer_add_dialog_2">ملاحظات العميل (اختياري)</string>
+    <!-- ui/screens/customers/CustomerCard.kt -->
+    <string name="customers_customer_card_1">%1$s طلبات</string>
+    <string name="customers_customer_card_2">%1$s نقطة</string>
+    <string name="customers_customer_card_3">عليه: %1$s</string>
+    <string name="customers_customer_card_4">عميل</string>
+    <string name="customers_customer_card_5">له: %1$s</string>
+    <!-- ui/screens/customers/CustomerDebtPaymentDialog.kt -->
+    <string name="customers_customer_debt_1">المبلغ المسدد (%1$s)</string>
+    <string name="customers_customer_debt_2">تأكيد السداد</string>
+    <string name="customers_customer_debt_3">إجمالي المديونية الحالية:</string>
+    <string name="customers_customer_debt_4">النصف (%1$s)</string>
+    <string name="customers_customer_debt_5">بطاقة</string>
+    <string name="customers_customer_debt_6">سداد مديونية: %1$s</string>
+    <string name="customers_customer_debt_7">طريقة التحصيل:</string>
+    <string name="customers_customer_debt_8">كامل المبلغ</string>
+    <string name="customers_customer_debt_9">محفظة QR</string>
+    <!-- ui/screens/customers/CustomerEditDialog.kt -->
+    <string name="customers_customer_edit_dialog_1">تعديل بيانات العميل</string>
+    <!-- ui/screens/customers/CustomerProfileAddressDialogs.kt -->
+    <string name="customers_customer_profile_1">تأكيد الحذف</string>
+    <string name="customers_customer_profile_2">تعديل العنوان الرئيسي</string>
+    <string name="customers_customer_profile_13">العنوان</string>
+    <string name="customers_customer_profile_16">تعديل العنوان</string>
+    <string name="customers_customer_profile_33">هل تريد حذف العنوان «%1$s»؟</string>
+    <!-- ui/screens/customers/CustomerProfileBody.kt -->
+    <string name="customers_customer_profile_15">بيانات الاتصال</string>
+    <string name="customers_customer_profile_30">ملاحظات العميل: %1$s</string>
+    <!-- ui/screens/customers/CustomerProfileContactsCard.kt -->
+    <string name="customers_customer_profile_3">تعديل الهاتف الرئيسي</string>
+    <string name="customers_customer_profile_5">أرقام الهاتف</string>
+    <string name="customers_customer_profile_7">إضافة العنوان الرئيسي</string>
+    <string name="customers_customer_profile_8">إضافة رقم</string>
+    <string name="customers_customer_profile_9">إضافة عنوان</string>
+    <string name="customers_customer_profile_12">العناوين</string>
+    <string name="customers_customer_profile_14">العنوان الرئيسي: غير مسجل</string>
+    <string name="customers_customer_profile_19">رئيسي</string>
+    <string name="customers_customer_profile_25">غير مسجل</string>
+    <!-- ui/screens/customers/CustomerProfileDialog.kt -->
+    <string name="customers_customer_profile_31">ملف العميل</string>
+    <!-- ui/screens/customers/CustomerProfileOrdersList.kt -->
+    <string name="customers_customer_profile_10">الدفع: %1$s • %2$s</string>
+    <string name="customers_customer_profile_26">فواتير المبيعات</string>
+    <string name="customers_customer_profile_27">لا توجد فواتير مبيعات مسجلة لهذا العميل بعد</string>
+    <!-- ui/screens/customers/CustomerProfilePhoneDialogs.kt -->
+    <string name="customers_customer_profile_17">تعديل رقم الهاتف</string>
+    <string name="customers_customer_profile_21">رقم الهاتف الرئيسي</string>
+    <string name="customers_customer_profile_34">هل تريد حذف رقم الهاتف «%1$s»؟</string>
+    <!-- ui/screens/customers/CustomerProfileSummarySection.kt -->
+    <string name="customers_customer_profile_4">عدد الفواتير</string>
+    <string name="customers_customer_profile_6">إجمالي المشتريات</string>
+    <string name="customers_customer_profile_11">الرصيد الآجل</string>
+    <string name="customers_customer_profile_18">دفعة مستلمة</string>
+    <string name="customers_customer_profile_20">رصيد لصالح العميل</string>
+    <string name="customers_customer_profile_22">سداد</string>
+    <string name="customers_customer_profile_23">سند سداد #%1$s</string>
+    <string name="customers_customer_profile_24">سندات السداد</string>
+    <string name="customers_customer_profile_28">لا يوجد رصيد آجل</string>
+    <string name="customers_customer_profile_29">مستحق علينا تحصيله من العميل</string>
+    <string name="customers_customer_profile_32">نقاط الولاء</string>
+    <!-- ui/screens/customers/CustomersDialogsHost.kt -->
+    <string name="customers_dialogs_host_1">تأكيد حذف العميل</string>
+    <string name="customers_dialogs_host_2">حذف العميل</string>
+    <string name="customers_dialogs_host_3">هل تريد حذف العميل «%1$s»؟</string>
+    <!-- ui/screens/customers/CustomersListBody.kt -->
+    <string name="customers_list_body_1">%1$s عميل</string>
+    <string name="customers_list_body_2">إجمالي العملاء المسجلين</string>
+    <string name="customers_list_body_3">بحث عن عميل بالاسم أو الهاتف…</string>
+    <string name="customers_list_body_4">قائمة العملاء:</string>
+    <string name="customers_list_body_5">لا يوجد عملاء مطابقين للبحث</string>
+    <string name="customers_list_body_6">نقاط ولاء ومبيعات مرتبطة</string>
+    <!-- ui/screens/customers/CustomersScreen.kt -->
+    <string name="customers_screen_1">إضافة عميل</string>
+    <string name="customers_screen_2">تم تصدير العملاء إلى ملف Excel بنجاح!</string>
+    <!-- ui/screens/customers/CustomersTopBar.kt -->
+    <string name="customers_top_bar_1">إدارة العملاء والولاء والمبيعات</string>
+    <!-- ui/screens/customers/MultiValueField.kt -->
+    <string name="customers_multi_value_field_1">%1$s إضافي %2$s</string>
+    <string name="customers_multi_value_field_2">حذف الحقل</string>
+    <!-- ui/screens/dashboard/DashboardAlertsDialog.kt -->
+    <string name="dashboard_alerts_dialog_1">مركز التنبيهات والإشعارات</string>
+    <string name="dashboard_alerts_dialog_2">+ %1$s أصناف أخرى…</string>
+    <string name="dashboard_alerts_dialog_3">+ %1$s أصناف تجارية أخرى…</string>
+    <string name="dashboard_alerts_dialog_4">+ %1$s مواد إضافية أخرى…</string>
+    <string name="dashboard_alerts_dialog_8">المخزون والورديات في حالة ممتازة!</string>
+    <string name="dashboard_alerts_dialog_9">انتهاء صلاحية الأصناف (%1$s)</string>
+    <string name="dashboard_alerts_dialog_10">تتطلب توريد</string>
+    <string name="dashboard_alerts_dialog_11">تحت حد الأمان</string>
+    <string name="dashboard_alerts_dialog_13">صلاحية: متبقي</string>
+    <string name="dashboard_alerts_dialog_14">قريبة / منتهية</string>
+    <string name="dashboard_alerts_dialog_15">لا توجد مواد ناقصة أو تنبيهات حرجة في النظام حالياً.</string>
+    <string name="dashboard_alerts_dialog_17">نقص المنتجات التجارية (%1$s)</string>
+    <string name="dashboard_alerts_dialog_18">نقص المواد الخام (%1$s)</string>
+    <!-- ui/screens/dashboard/DashboardDrawerHeader.kt -->
+    <string name="dashboard_drawer_header_1">فاتح</string>
+    <string name="dashboard_drawer_header_2">تبديل</string>
+    <string name="dashboard_drawer_header_3">تفعيل الوضع الداكن</string>
+    <string name="dashboard_drawer_header_4">تفعيل الوضع الفاتح</string>
+    <string name="dashboard_drawer_header_5">داكن</string>
+    <string name="dashboard_drawer_header_6">شعار المتجر</string>
+    <!-- ui/screens/dashboard/DashboardDrawerSections.kt -->
+    <string name="dashboard_drawer_sections_1">إلغاء فاتورة</string>
+    <string name="dashboard_drawer_sections_2">إدارة المنتجات والعمليات</string>
+    <string name="dashboard_drawer_sections_3">إدارة الورديات والكاشير</string>
+    <string name="dashboard_drawer_sections_4">إرجاع فاتورة</string>
+    <string name="dashboard_drawer_sections_5">إعدادات الطابعة الحرارية (ESC/POS)</string>
+    <string name="dashboard_drawer_sections_6">إعدادات النظام العامة</string>
+    <string name="dashboard_drawer_sections_7">إعدادات النظام والأجهزة</string>
+    <string name="dashboard_drawer_sections_8">النسخ الاحتياطي واستعادة البيانات</string>
+    <string name="dashboard_drawer_sections_9">النسخ الاحتياطي والمساعدة</string>
+    <string name="dashboard_drawer_sections_10">تعديل فاتورة</string>
+    <string name="dashboard_drawer_sections_11">تفعيل البرنامج والترخيص</string>
+    <string name="dashboard_drawer_sections_12">دليل المنتجات والأصناف التجارية</string>
+    <string name="dashboard_drawer_sections_13">سجل الفواتير والمعالجات</string>
+    <string name="dashboard_drawer_sections_14">عن البرنامج والنسخة</string>
+    <string name="dashboard_drawer_sections_15">محرك تركيب الوصفات والتكلفة (BOM)</string>
+    <string name="dashboard_drawer_sections_16">مشاركة البرنامج</string>
+    <string name="dashboard_drawer_sections_17">مغلقة</string>
+    <!-- ui/screens/dashboard/DashboardScreen.kt -->
+    <string name="dashboard_screen_1">تم حفظ النسخة الاحتياطية بنجاح على الهاتف / جوجل درايف!</string>
+    <!-- ui/screens/dashboard/DashboardTopBar.kt -->
+    <string name="dashboard_top_bar_1">القائمة الجانبية</string>
+    <string name="dashboard_top_bar_2">المتجر</string>
+    <!-- ui/screens/inventory/ArabicIngredientCard.kt -->
+    <string name="inventory_arabic_ingredient_1">التصنيف: %1$s</string>
+    <string name="inventory_arabic_ingredient_2">تحذير</string>
+    <string name="inventory_arabic_ingredient_3">تنبيه: الرصيد الحالي أقل من حد الأمان المحدد (%1$s)</string>
+    <string name="inventory_arabic_ingredient_4">حد الأمان: %1$s</string>
+    <string name="inventory_arabic_ingredient_5">سعر التكلفة: %1$s %2$s / %3$s</string>
+    <!-- ui/screens/inventory/InventoryAddDialog.kt -->
+    <string name="inventory_add_dialog_1">إضافة مادة خام جديدة</string>
+    <string name="inventory_add_dialog_2">اسم المادة الخام (مثال: بن أرابيكا)</string>
+    <string name="inventory_add_dialog_3">الكمية المبدئية</string>
+    <string name="inventory_add_dialog_4">الوحدة (جرام/مل/قطعة)</string>
+    <string name="inventory_add_dialog_5">حد التنبيه الأدنى</string>
+    <string name="inventory_add_dialog_6">حفظ المادة</string>
+    <string name="inventory_add_dialog_7">سعر الوحدة (%1$s)</string>
+    <!-- ui/screens/inventory/InventoryCategoryDialog.kt -->
+    <string name="inventory_category_dialog_1">تصنيف المادة: %1$s</string>
+    <string name="inventory_category_dialog_2">حفظ التصنيف</string>
+    <string name="inventory_category_dialog_3">يُستخدم التصنيف في تقارير الجرد حسب التصنيف. اتركه فارغاً لإزالة التصنيف.</string>
+    <!-- ui/screens/inventory/InventoryDeleteDialog.kt -->
+    <string name="inventory_delete_dialog_1">تنبيه: هذه المادة مرتبطة بوصفات تصنيع أو فواتير. يمكنك إزالة جميع ارتباطاتها والمسح نهائياً بالضغط على (حذف إجباري وتفريغ).</string>
+    <string name="inventory_delete_dialog_2">حذف إجباري وتفريغ</string>
+    <string name="inventory_delete_dialog_3">حذف المادة</string>
+    <string name="inventory_delete_dialog_4">حذف المادة الخام من المخزن</string>
+    <string name="inventory_delete_dialog_5">هل أنت متأكد من حذف المادة الخام (%1$s) نهائياً من المخزن؟</string>
+    <!-- ui/screens/inventory/InventoryHistoryDialog.kt -->
+    <string name="inventory_history_dialog_1">الرصيد الحالي: %1$s</string>
+    <string name="inventory_history_dialog_2">رصيد افتتاحي</string>
+    <string name="inventory_history_dialog_3">مرتجع مشتريات</string>
+    <string name="inventory_history_dialog_4">تسوية وجرد</string>
+    <string name="inventory_history_dialog_5">سجل حركات: %1$s</string>
+    <string name="inventory_history_dialog_6">شراء وتوريد</string>
+    <string name="inventory_history_dialog_7">لا توجد حركات مسجلة لهذا الصنف.</string>
+    <string name="inventory_history_dialog_8">مبيعات</string>
+    <string name="inventory_history_dialog_9">مرتجع مبيعات</string>
+    <string name="inventory_history_dialog_10">هالك</string>
+    <!-- ui/screens/inventory/InventoryIngredientList.kt -->
+    <string name="inventory_ingredient_list_1">لا توجد مواد خام تطابق البحث أو الفلتر المطلوب</string>
+    <string name="inventory_ingredient_list_2">لا توجد مواد خام مسجلة حالياً، أضف مادة للبدء</string>
+    <!-- ui/screens/inventory/InventoryIntegrityDialog.kt -->
+    <string name="inventory_integrity_dialog_1">تم اكتشاف %1$s مخالفة في ربط المنتجات بالمخزون:</string>
+    <string name="inventory_integrity_dialog_2">جميع المنتجات سليمة ومربوطة بالمخزون بدقة تامة (0 مخالفات).</string>
+    <string name="inventory_integrity_dialog_3">فحص سلامة ربط المخزون</string>
+    <string name="inventory_integrity_dialog_4">منتج رقم: %1$s (%2$s)</string>
+    <!-- ui/screens/inventory/InventoryLowStockBanner.kt -->
+    <string name="inventory_low_stock_banner_1">انخفض الرصيد المتوفر عن حد الأمان المحدد لكل مادة</string>
+    <string name="inventory_low_stock_banner_2">تنبيه آلي</string>
+    <string name="inventory_low_stock_banner_3">تنبيه آلي: نقص حرج في %1$s مواد خام!</string>
+    <string name="inventory_low_stock_banner_4">عرض المنخفضة</string>
+    <!-- ui/screens/inventory/InventoryReconcileDialog.kt -->
+    <string name="inventory_reconcile_dialog_1">الرصيد الدفتري الحالي: %1$s</string>
+    <string name="inventory_reconcile_dialog_2">الكمية الفعلية بالجرد (%1$s)</string>
+    <string name="inventory_reconcile_dialog_3">تأكيد التسوية</string>
+    <string name="inventory_reconcile_dialog_4">جرد وتسوية المخزون: %1$s</string>
+    <string name="inventory_reconcile_dialog_5">ملاحظات / سبب التسوية (اختياري)</string>
+    <!-- ui/screens/inventory/InventoryRestockDialog.kt -->
+    <string name="inventory_restock_dialog_1">إجمالي تكلفة الشراء (%1$s)</string>
+    <string name="inventory_restock_dialog_2">الرصيد المتوفر حالياً: %1$s</string>
+    <string name="inventory_restock_dialog_3">الكمية المستلمة (%1$s)</string>
+    <string name="inventory_restock_dialog_4">تأكيد التزويد</string>
+    <string name="inventory_restock_dialog_5">تزويد مخزون: %1$s</string>
+    <!-- ui/screens/inventory/InventoryScreen.kt -->
+    <string name="inventory_screen_1">إضافة مادة خام</string>
+    <string name="inventory_screen_2">تم تصدير المخزون إلى ملف Excel بنجاح!</string>
+    <!-- ui/screens/inventory/InventorySearchFilters.kt -->
+    <string name="inventory_search_filters_1">بحث باسم المادة الخام…</string>
+    <string name="inventory_search_filters_2">كافة المواد (%1$s)</string>
+    <string name="inventory_search_filters_3">كل التصنيفات</string>
+    <string name="inventory_search_filters_4">⚠️ المنخفضة (%1$s)</string>
+    <string name="inventory_search_filters_5">✅ متوفرة بكثرة (%1$s)</string>
+    <!-- ui/screens/inventory/InventoryThresholdDialog.kt -->
+    <string name="inventory_threshold_dialog_1">تعديل حد التنبيه الآلي: %1$s</string>
+    <string name="inventory_threshold_dialog_2">حد التنبيه الأدنى المخصص (%1$s)</string>
+    <string name="inventory_threshold_dialog_3">حفظ حد الأمان</string>
+    <string name="inventory_threshold_dialog_4">سيقوم النظام بتظليل هذه المادة باللون الأحمر وتنبيهك فور هبوط الرصيد عن هذا الحد المخصص.</string>
+    <!-- ui/screens/inventory/InventoryTopBar.kt -->
+    <string name="inventory_top_bar_1">إدارة وتنبيهات المخزون الآلية</string>
+    <string name="inventory_top_bar_2">سجل الهالك</string>
+    <string name="inventory_top_bar_3">فحص سلامة المخزون</string>
+    <!-- ui/screens/inventory/InventoryWasteDialog.kt -->
+    <string name="inventory_waste_dialog_1">السبب (منتهي الصلاحية / تالف / وقع)</string>
+    <string name="inventory_waste_dialog_2">تأكيد الهالك</string>
+    <string name="inventory_waste_dialog_3">تسجيل هالك: %1$s</string>
+    <string name="inventory_waste_dialog_4">كمية الهالك (%1$s)</string>
+    <!-- ui/screens/inventory/InventoryWasteLogDialog.kt -->
+    <string name="inventory_waste_log_dialog_1">إجمالي تكلفة الهالك: %1$s</string>
+    <string name="inventory_waste_log_dialog_2">سجل الهالك - آخر 30 يوماً</string>
+    <string name="inventory_waste_log_dialog_3">لا يوجد هالك مسجل.</string>
+    <!-- ui/screens/inventory/UnitConversionsDialog.kt -->
+    <string name="inventory_unit_conversions_1">إضافة وحدة جديدة</string>
+    <string name="inventory_unit_conversions_2">اسم الوحدة (كرتونة، شكارة…)</string>
+    <string name="inventory_unit_conversions_3">الوحدة الأساسية: %1$s. أدخل عدد الوحدات الأساسية داخل الوحدة الكبرى (مثال: كرتونة = 24).</string>
+    <string name="inventory_unit_conversions_4">باركود الوحدة (اختياري)</string>
+    <string name="inventory_unit_conversions_5">تعديل الوحدة</string>
+    <string name="inventory_unit_conversions_6">حفظ التعديل</string>
+    <string name="inventory_unit_conversions_7">حفظ الوحدة</string>
+    <string name="inventory_unit_conversions_8">سعر البيع الافتراضي (%1$s)</string>
+    <string name="inventory_unit_conversions_9">سعر الشراء الافتراضي (%1$s)</string>
+    <string name="inventory_unit_conversions_10">عدد الوحدات الأساسية في الوحدة</string>
+    <string name="inventory_unit_conversions_11">وحدات القياس: %1$s</string>
+    <!-- ui/screens -->
+    <string name="pos_cart_customer_card_1">إضافة عميل جديد</string>
+    <string name="pos_cart_customer_card_2">إلغاء استبدال النقاط</string>
+    <string name="pos_cart_customer_card_3">استبدال النقاط 🎁</string>
+    <string name="pos_cart_customer_card_4">اسم العميل / رقم الطاولة (عميل نقدي)</string>
+    <string name="pos_cart_customer_card_5">تم استبدال %1$s نقطة (-%2$s %3$s)</string>
+    <string name="pos_cart_customer_card_6">رقم هاتف العميل (للتوصيل أو النقاط)</string>
+    <string name="pos_cart_customer_card_7">هاتف العميل</string>
+    <string name="pos_cart_customer_card_8">هاتف: %1$s • %2$s طلبات سابقة</string>
+    <!-- ui/screens -->
+    <string name="pos_cart_customer_sections_1">إضافة خصم على الفاتورة بالكامل</string>
+    <string name="pos_cart_customer_sections_2">إلغاء الخصم</string>
+    <string name="pos_cart_customer_sections_3">%1$s (رئيسي)</string>
+    <string name="pos_cart_customer_sections_4">اختيار عميل مسجل</string>
+    <string name="pos_cart_customer_sections_5">بطاقة (مدى)</string>
+    <string name="pos_cart_customer_sections_6">تعديل الخصم 🏷️</string>
+    <string name="pos_cart_customer_sections_7">خصم الفاتورة مفعل</string>
+    <string name="pos_cart_customer_sections_8">خصم بمبلغ %1$s %2$s</string>
+    <string name="pos_cart_customer_sections_9">خصم بنسبة %1$s%%</string>
+    <string name="pos_cart_customer_sections_10">خصم نسبة مئوية أو مبلغ ثابت</string>
+    <string name="pos_cart_customer_sections_11">ربط العميل والولاء بالفاتورة:</string>
+    <string name="pos_cart_customer_sections_12">رمز QR</string>
+    <string name="pos_cart_customer_sections_13">طريقة الدفع:</string>
+    <string name="pos_cart_customer_sections_14">عنوان التوصيل</string>
+    <string name="pos_cart_customer_sections_15">عنوان التوصيل السكني (شارع / شقة / معلم)</string>
+    <string name="pos_cart_customer_sections_16">نقدي (كاش)</string>
+    <!-- ui/screens -->
+    <string name="pos_cart_item_row_1">"، "</string>
+    <string name="pos_cart_item_row_2">إضافات</string>
+    <string name="pos_cart_item_row_3">%1$s %2$s للواحد</string>
+    <string name="pos_cart_item_row_4">تقليل الكمية</string>
+    <string name="pos_cart_item_row_5">خصم -%1$s %2$s</string>
+    <string name="pos_cart_item_row_6">زيادة الكمية</string>
+    <string name="pos_cart_item_row_7">📝 تعليمات المطبخ: %1$s</string>
+    <!-- ui/screens -->
+    <string name="pos_cart_sheet_sections_1">إلغاء التعديل</string>
+    <string name="pos_cart_sheet_sections_2">تفريغ السلة</string>
+    <string name="pos_cart_sheet_sections_3">السلة فارغة حالياً</string>
+    <string name="pos_cart_sheet_sections_4">انقر على الأصناف لإضافتها مباشرة إلى الفاتورة</string>
+    <string name="pos_cart_sheet_sections_5">تعديل فاتورة قائمة (سيتم الاستبدال بعد التأكيد)</string>
+    <string name="pos_cart_sheet_sections_6">دليفري (توصيل) 🛵</string>
+    <string name="pos_cart_sheet_sections_7">رسوم التوصيل (الدليفري)</string>
+    <string name="pos_cart_sheet_sections_8">سفري (تيك أواي) 🥡</string>
+    <string name="pos_cart_sheet_sections_9">سلة المشتريات والدفع</string>
+    <string name="pos_cart_sheet_sections_10">صالة (محلي) 🍽️</string>
+    <string name="pos_cart_sheet_sections_11">قائمة الأصناف المطلوبة:</string>
+    <string name="pos_cart_sheet_sections_12">قيمة رسوم التوصيل</string>
+    <string name="pos_cart_sheet_sections_13">مبالغ سريعة:</string>
+    <string name="pos_cart_sheet_sections_14">مجانًا</string>
+    <string name="pos_cart_sheet_sections_15">نوع الخدمة والطلب:</string>
+    <!-- ui/screens -->
+    <string name="pos_cart_totals_and_actions_1">مجموع الأصناف:</string>
+    <string name="pos_cart_totals_and_actions_2">إجمالي خصومات الأصناف:</string>
+    <string name="pos_cart_totals_and_actions_3">الإجمالي الكلي النهائي:</string>
+    <string name="pos_cart_totals_and_actions_4">تأكيد الدفع والدفع المباشر 💳</string>
+    <string name="pos_cart_totals_and_actions_5">تعليق ⏸️</string>
+    <string name="pos_cart_totals_and_actions_6">جارٍ إتمام البيع…</string>
+    <string name="pos_cart_totals_and_actions_7">خصم الفاتورة الكلي:</string>
+    <string name="pos_cart_totals_and_actions_8">رسوم التوصيل (دليفري):</string>
+    <string name="pos_cart_totals_and_actions_9">ضريبة القيمة المضافة (%1$s%%):</string>
+    <!-- ui/screens -->
+    <string name="pos_discount_dialogs_1">اختر نوع الخصم المطبق على هذا الصنف:</string>
+    <string name="pos_discount_dialogs_2">تطبيق الخصم</string>
+    <string name="pos_discount_dialogs_3">تطبيق على الفاتورة</string>
+    <string name="pos_discount_dialogs_4">خصم خاص على المنتج: %1$s</string>
+    <string name="pos_discount_dialogs_5">قيمة الخصم (%1$s)</string>
+    <string name="pos_discount_dialogs_6">مبلغ الخصم (%1$s)</string>
+    <string name="pos_discount_dialogs_7">مبلغ ثابت (%1$s)</string>
+    <string name="pos_discount_dialogs_8">مجموع أصناف الفاتورة: %1$s %2$s</string>
+    <string name="pos_discount_dialogs_9">نسبة الخصم (%)</string>
+    <string name="pos_discount_dialogs_10">نسبة مئوية (%)</string>
+    <!-- ui/screens -->
+    <string name="pos_held_invoices_ui_1">استرجاع</string>
+    <string name="pos_held_invoices_ui_2">استرجاع ومتابعة</string>
+    <string name="pos_held_invoices_ui_3">الأصناف (%1$s): %2$s</string>
+    <string name="pos_held_invoices_ui_4">العميل: %1$s (%2$s)</string>
+    <string name="pos_held_invoices_ui_5">الفواتير المعلقة (%1$s) 📋</string>
+    <string name="pos_held_invoices_ui_6">المبلغ الإجمالي:</string>
+    <string name="pos_held_invoices_ui_7">تأكيد تعليق الفاتورة ⏸️</string>
+    <string name="pos_held_invoices_ui_8">تعليق الفاتورة الحالية ⏸️</string>
+    <string name="pos_held_invoices_ui_9">حذف الفاتورة المعلقة؟</string>
+    <string name="pos_held_invoices_ui_10">دليفري 🛵</string>
+    <string name="pos_held_invoices_ui_11">سفري 🥡</string>
+    <string name="pos_held_invoices_ui_12">سيتم حفظ %1$s صنف بقيمة %2$s %3$s وتفريغ الشاشة لكتابة فاتورة جديدة.</string>
+    <string name="pos_held_invoices_ui_13">صالة 🍽️</string>
+    <string name="pos_held_invoices_ui_14">فاتورة معلقة #%1$s</string>
+    <string name="pos_held_invoices_ui_15">لا توجد فواتير معلقة حالياً</string>
+    <string name="pos_held_invoices_ui_16">لن تظهر هذه الفاتورة ضمن الفواتير المعلقة بعد الحذف، ولا يمكن التراجع عن هذا الإجراء.</string>
+    <string name="pos_held_invoices_ui_17">مثال: طاولة 4، عميل التلفون، طلب محلي…</string>
+    <string name="pos_held_invoices_ui_18">ملاحظة أو رقم الطاولة / اسم العميل (اختياري)</string>
+    <string name="pos_held_invoices_ui_19">يمكنك تعليق أي فاتورة من سلة المشتريات والعودة إليها لاحقاً</string>
+    <!-- ui/screens -->
+    <string name="pos_item_customization_dialog_1">+ إضافات: %1$s %2$s</string>
+    <string name="pos_item_customization_dialog_2">إضافات وملاحظات الصنف</string>
+    <string name="pos_item_customization_dialog_3">اختر الإضافات المطلوبة (تُضاف للسعر وتُخصم من المخزون):</string>
+    <string name="pos_item_customization_dialog_4">اختيارات سريعة مجهزة:</string>
+    <string name="pos_item_customization_dialog_5">الإجمالي للصنف:</string>
+    <string name="pos_item_customization_dialog_6">السعر الأساسي: %1$s %2$s</string>
+    <string name="pos_item_customization_dialog_7">الكمية: %1$s</string>
+    <string name="pos_item_customization_dialog_8">بدون إضافات</string>
+    <string name="pos_item_customization_dialog_9">بدون بصل</string>
+    <string name="pos_item_customization_dialog_10">بدون ثوم</string>
+    <string name="pos_item_customization_dialog_11">بدون شطة</string>
+    <string name="pos_item_customization_dialog_12">بدون طماطم</string>
+    <string name="pos_item_customization_dialog_13">بدون مخلل</string>
+    <string name="pos_item_customization_dialog_14">تعليمات وملاحظات التحضير للمطبخ:</string>
+    <string name="pos_item_customization_dialog_15">حفظ وتطبيق (%1$s %2$s)</string>
+    <string name="pos_item_customization_dialog_16">زيادة صوص</string>
+    <string name="pos_item_customization_dialog_17">سبايسي / حار</string>
+    <string name="pos_item_customization_dialog_18">مثال: بدون بصل، سبايسي، زياده صوص…</string>
+    <string name="pos_item_customization_dialog_19">مستوي جيداً</string>
+    <string name="pos_item_customization_dialog_20">مسح الإضافات والملاحظة</string>
+    <string name="pos_item_customization_dialog_21">ملاحظة المطبخ</string>
+    <!-- ui/screens -->
+    <string name="pos_customer_dialogs_1">ابحث بالاسم أو الهاتف</string>
+    <string name="pos_customer_dialogs_2">اختيار العميل</string>
+    <string name="pos_customer_dialogs_3">العنوان / المدينة (اختياري)</string>
+    <string name="pos_customer_dialogs_4">بحث بالاسم أو الهاتف</string>
+    <string name="pos_customer_dialogs_5">تسجيل عميل جديد وربطه بالطلب</string>
+    <string name="pos_customer_dialogs_6">حفظ واختيار العميل</string>
+    <string name="pos_customer_dialogs_7">رقم الجوال</string>
+    <!-- ui/screens -->
+    <string name="pos_dialogs_host_1">" · المتاح %1$s"</string>
+    <string name="pos_dialogs_host_2">%1$s %2$s · نفد المخزون</string>
+    <string name="pos_dialogs_host_3">استبدال نقاط الولاء</string>
+    <string name="pos_dialogs_host_4">تأكيد الخصم</string>
+    <string name="pos_dialogs_host_5">رصيد العميل: %1$s نقطة • كل 10 نقاط تعادل 1 %2$s خصم</string>
+    <string name="pos_dialogs_host_6">عدد النقاط المراد استبدالها (بحد أدنى 10)</string>
+    <string name="pos_dialogs_host_7">قيمة الخصم المستحق: %1$s %2$s</string>
+    <string name="pos_dialogs_host_8">لا توجد متغيرات متاحة لهذا المنتج.</string>
+    <!-- ui/screens -->
+    <string name="pos_order_summary_bar_1">%1$s %2$s شامل</string>
+    <string name="pos_order_summary_bar_2">أصناف بالسلة</string>
+    <string name="pos_order_summary_bar_3">إتمام الدفع والفاتورة</string>
+    <string name="pos_order_summary_bar_4">كاش فوري ⚡</string>
+    <!-- ui/screens -->
+    <string name="pos_payment_dialogs_host_1">اختر عميلاً مسجلاً من السلة لإتاحة البيع الآجل.</string>
+    <string name="pos_payment_dialogs_host_2">الانتقال لإدارة الورديات</string>
+    <string name="pos_payment_dialogs_host_3">تفريغ السلة؟</string>
+    <string name="pos_payment_dialogs_host_4">سيتم إزالة جميع الأصناف الحالية من السلة، ولا يمكن التراجع عن هذا الإجراء.</string>
+    <string name="pos_payment_dialogs_host_5">عفواً، لا يمكن إتمام أي عملية بيع بدون وجود وردية عمل نشطة ومفتوحة. يرجى التوجه لصفحة الورديات وفتح وردية جديدة أولاً.</string>
+    <string name="pos_payment_dialogs_host_6">لا توجد وردية مفتوحة</string>
+    <!-- ui/screens -->
+    <string name="pos_product_grid_1">مسح الباركود بالكاميرا</string>
+    <string name="pos_product_grid_2">بحث عن صنف أو مسح الباركود…</string>
+    <string name="pos_product_grid_3">لا توجد منتجات ضمن التصنيف المحدد</string>
+    <string name="pos_product_grid_4">لا توجد نتائج تطابق البحث</string>
+    <!-- ui/screens -->
+    <string name="pos_screen_1">تنبيه: لا توجد وردية مفتوحة حالياً (انقر هنا لفتح وردية)</string>
+    <string name="pos_screen_2">عميل نقدي عام</string>
+    <string name="pos_screen_3">يلزم فتح وردية للتمكن من إتمام المبيعات والفواتير</string>
+    <!-- ui/screens -->
+    <string name="pos_top_bar_1">السلة</string>
+    <string name="pos_top_bar_2">الفواتير المعلقة</string>
+    <string name="pos_top_bar_3">نقطة البيع والكاشير</string>
+    <!-- ui/screens -->
+    <string name="pos_product_pos_card_1">تخصيص وإضافات</string>
+    <string name="pos_product_pos_card_2">وصفة ومكونات مسجلة</string>
+    <!-- ui/screens/printer/PrinterBluetoothCard.kt -->
+    <string name="printer_bluetooth_card_1">إعدادات البلوتوث</string>
+    <string name="printer_bluetooth_card_2">اسم الطابعة</string>
+    <string name="printer_bluetooth_card_3">الطابعات المقترنة عبر البلوتوث</string>
+    <string name="printer_bluetooth_card_4">الطابعة المحددة</string>
+    <string name="printer_bluetooth_card_5">تحديث القائمة</string>
+    <string name="printer_bluetooth_card_6">عنوان MAC</string>
+    <string name="printer_bluetooth_card_7">لم يتم العثور على أجهزة بلوتوث مقترنة بالنظام حالياً.</string>
+    <!-- ui/screens/printer/PrinterConnectionTab.kt -->
+    <string name="printer_connection_tab_1">إعدادات طابعة الشبكة (Ethernet / Wi-Fi)</string>
+    <string name="printer_connection_tab_2">الافتراضي: 9100</string>
+    <string name="printer_connection_tab_3">تجربة الطباعة</string>
+    <string name="printer_connection_tab_4">رقم المنفذ (Port)</string>
+    <string name="printer_connection_tab_5">شبكة / Wi-Fi</string>
+    <string name="printer_connection_tab_6">طابعة USB</string>
+    <string name="printer_connection_tab_7">طابعة بلوتوث</string>
+    <string name="printer_connection_tab_8">عنوان IP الطابعة</string>
+    <string name="printer_connection_tab_9">فحص الاتصال (Ping)</string>
+    <string name="printer_connection_tab_10">مثال: 192.168.1.100</string>
+    <string name="printer_connection_tab_11">نوع اتصال الطابعة الحرارية:</string>
+    <!-- ui/screens/printer/PrinterKitchenTab.kt -->
+    <string name="printer_kitchen_tab_1">إضافات الأصناف</string>
+    <string name="printer_kitchen_tab_2">طباعة تجريبية</string>
+    <string name="printer_kitchen_tab_3">يظهر فقط إذا كانت البيانات مسجلة</string>
+    <string name="printer_kitchen_tab_4">التاريخ والوقت</string>
+    <string name="printer_kitchen_tab_5">العميل / الطاولة</string>
+    <string name="printer_kitchen_tab_6">تعليقات المطبخ</string>
+    <string name="printer_kitchen_tab_7">رقم الطلب</string>
+    <string name="printer_kitchen_tab_8">صالة / سفري / دليفري</string>
+    <string name="printer_kitchen_tab_9">طباعة بون المطبخ تلقائياً</string>
+    <string name="printer_kitchen_tab_10">فاتورة (بون) المطبخ</string>
+    <string name="printer_kitchen_tab_11">مثل: بدون بصل، سكر خفيف</string>
+    <string name="printer_kitchen_tab_12">مثل: جبن زيادة، صلصة</string>
+    <string name="printer_kitchen_tab_13">معاينة بون المطبخ:</string>
+    <string name="printer_kitchen_tab_14">هاتف وعنوان التوصيل</string>
+    <string name="printer_kitchen_tab_15">يُطبع مع كل فاتورة بعد إنهاء الدفع على نفس الطابعة</string>
+    <!-- ui/screens/printer/PrinterLivePreviewTab.kt -->
+    <string name="printer_live_preview_tab_1">معاينة حية لشكل الفاتورة:</string>
+    <string name="printer_live_preview_tab_2">مقاس %1$s مم</string>
+    <!-- ui/screens/printer/PrinterLogoCard.kt -->
+    <string name="printer_logo_card_1">أو اختر أيقونة الشعار المعتمدة للطباعة:</string>
+    <string name="printer_logo_card_2">إظهار شعار المطعم أعلى الفاتورة</string>
+    <string name="printer_logo_card_3">اختيار شعار المطعم من المعرض</string>
+    <string name="printer_logo_card_4">اسم الفرع</string>
+    <string name="printer_logo_card_5">تغيير الشعار المحدد</string>
+    <string name="printer_logo_card_6">شعار المطعم</string>
+    <string name="printer_logo_card_7">شعار المطعم واسم الفرع</string>
+    <string name="printer_logo_card_8">شيف 👨‍🍳</string>
+    <string name="printer_logo_card_9">طباعة اللوجو/الشعار في ترويسة الفاتورة الحرارية</string>
+    <string name="printer_logo_card_10">كافيه ☕</string>
+    <string name="printer_logo_card_11">مثال: الفرع الرئيسي</string>
+    <string name="printer_logo_card_12">مسح الشعار</string>
+    <string name="printer_logo_card_13">مطعم 🍽️</string>
+    <string name="printer_logo_card_14">وجبات 🍔</string>
+    <!-- ui/screens/printer/PrinterPaperCard.kt -->
+    <string name="printer_paper_card_1">32 حرف (طابعات الجيب)</string>
+    <string name="printer_paper_card_2">48 حرف (طابعات المطاعم)</string>
+    <string name="printer_paper_card_3">إرسال أمر الطباعة تلقائياً عند الضغط على إنهاء ودفع</string>
+    <string name="printer_paper_card_4">إرسال أمر قطع الورق آلياً بعد نهاية الفاتورة</string>
+    <string name="printer_paper_card_5">إرسال إشارة فتح الدرج آلياً مع كل عملية دفع نقدي</string>
+    <string name="printer_paper_card_6">إشارة فتح درج النقدية (ESC/POS Kick Drawer)</string>
+    <string name="printer_paper_card_7">إعدادات طباعة فاتورة العميل (%1$s مم):</string>
+    <string name="printer_paper_card_8">جدول (التصميم الجديد)</string>
+    <string name="printer_paper_card_9">درجة غمق الطباعة</string>
+    <string name="printer_paper_card_10">شكل الفاتورة</string>
+    <string name="printer_paper_card_11">طباعة تلقائية فور إنهاء الفاتورة</string>
+    <string name="printer_paper_card_12">طريقة الإرسال (لو الطابعة ما طبعتش الصورة جرّب القديمة)</string>
+    <string name="printer_paper_card_13">عادي</string>
+    <string name="printer_paper_card_14">عادية</string>
+    <string name="printer_paper_card_15">عدد نسخ الفاتورة المطبوعة</string>
+    <string name="printer_paper_card_16">عرض الطباعة بالنقاط (لو الفاتورة بتتقص من الأطراف اختار 512)</string>
+    <string name="printer_paper_card_17">غامق</string>
+    <string name="printer_paper_card_18">قطع الورق التلقائي (Auto Cut)</string>
+    <string name="printer_paper_card_19">للطابعات القديمة</string>
+    <string name="printer_paper_card_20">مواصفات الورق والطباعة الحرارية:</string>
+    <string name="printer_paper_card_21">نسخة العميل / نسخة المطبخ والكاشير</string>
+    <string name="printer_paper_card_22">نص عادي</string>
+    <string name="printer_paper_card_23">ورق صغير 58 مم</string>
+    <string name="printer_paper_card_24">ورق عريض 80 مم</string>
+    <!-- ui/screens/printer/PrinterReceiptTab.kt -->
+    <string name="printer_receipt_tab_1">حفظ الإعدادات</string>
+    <string name="printer_receipt_tab_2">طريقة الدفع</string>
+    <string name="printer_receipt_tab_3">أهلاً وسهلاً بكم!</string>
+    <string name="printer_receipt_tab_5">اسم المتجر / المطعم</string>
+    <string name="printer_receipt_tab_6">البيانات التأسيسية للمطعم والمحل:</string>
+    <string name="printer_receipt_tab_7">الرسالة الترحيبية</string>
+    <string name="printer_receipt_tab_8">الرسالة الترحيبية وتذييل الفاتورة:</string>
+    <string name="printer_receipt_tab_9">الرقم الضريبي</string>
+    <string name="printer_receipt_tab_10">العنوان / الموقع</string>
+    <string name="printer_receipt_tab_11">النشاط / الوصف الفرعي</string>
+    <string name="printer_receipt_tab_12">تخصيص البيانات وشعار المطعم المطبوع على الفاتورة:</string>
+    <string name="printer_receipt_tab_17">عبارة الشكر الختامية</string>
+    <string name="printer_receipt_tab_18">ما يظهر على فاتورة العميل:</string>
+    <string name="printer_receipt_tab_21">ملاحظات وسياسة الاسترجاع</string>
+    <!-- ui/screens/printer/PrinterSettingsScreen.kt -->
+    <string name="printer_settings_screen_1">إعدادات الطابعات الحرارية (ESC/POS)</string>
+    <string name="printer_settings_screen_2">الربط والاتصال</string>
+    <string name="printer_settings_screen_3">المستخدم</string>
+    <string name="printer_settings_screen_4">المطبخ</string>
+    <string name="printer_settings_screen_5">المعاينة الحية</string>
+    <string name="printer_settings_screen_6">تخصيص الفاتورة</string>
+    <string name="printer_settings_screen_7">تم العثور على %1$s طابعة مقترنة بنجاح!</string>
+    <string name="printer_settings_screen_8">تم حفظ شعار الفاتورة بنجاح!</string>
+    <string name="printer_settings_screen_9">لم يتم العثور على أجهزة بلوتوث مقترنة. قم بإقران الطابعة أولاً من إعدادات الهاتف</string>
+    <string name="printer_settings_screen_10">يلزم منح إذن البلوتوث للبحث عن الطابعات المقترنة</string>
+    <!-- ui/screens/products/AddEditAddonDialog.kt -->
+    <string name="products_add_edit_addon_dialog_1">إضافة خيار أو مكوّن إضافي</string>
+    <string name="products_add_edit_addon_dialog_2">اختر الفئة…</string>
+    <string name="products_add_edit_addon_dialog_3">بحث عن فئة…</string>
+    <string name="products_add_edit_addon_dialog_4">سعر البيع (%1$s)</string>
+    <string name="products_add_edit_addon_dialog_5">اختر المادة الخام…</string>
+    <string name="products_add_edit_addon_dialog_6">اسم الإضافة (مثال: جبن إضافي، صوص خاص…)</string>
+    <string name="products_add_edit_addon_dialog_7">الفئة المرتبطة</string>
+    <string name="products_add_edit_addon_dialog_8">الكمية المخصومة لكل طلب</string>
+    <string name="products_add_edit_addon_dialog_9">المادة الخام من المخزون</string>
+    <string name="products_add_edit_addon_dialog_10">تعديل الإضافة</string>
+    <string name="products_add_edit_addon_dialog_11">خصم الكمية آلياً عند بيع هذه الإضافة</string>
+    <string name="products_add_edit_addon_dialog_12">ربط بمادة خام من المخزون</string>
+    <string name="products_add_edit_addon_dialog_13">سعر التكلفة (%1$s)</string>
+    <string name="products_add_edit_addon_dialog_14">✓ هذه الفئة تدعم الإضافات في شاشة المبيعات</string>
+    <!-- ui/screens/products/AddEditCategoryDialog.kt -->
+    <string name="products_add_edit_category_1">إضافة فئة جديدة</string>
+    <string name="products_add_edit_category_2">تعديل الفئة</string>
+    <string name="products_add_edit_category_3">حذف الفئة</string>
+    <string name="products_add_edit_category_4">إضافة الفئة</string>
+    <string name="products_add_edit_category_5">اسم الفئة *</string>
+    <string name="products_add_edit_category_6">تأكيد حذف الفئة</string>
+    <string name="products_add_edit_category_7">تدعم الإضافات ومكونات التحضير</string>
+    <string name="products_add_edit_category_8">تدعم البيع بالوزن (كميات عشرية)</string>
+    <string name="products_add_edit_category_9">تسمح ببيع الأصناف بكسور (مثل 0.250 أو 1.500 كجم)</string>
+    <string name="products_add_edit_category_10">تسمح بربط إضافات وتخصيصات للأصناف التابعة لها</string>
+    <string name="products_add_edit_category_11">تنبيه: يوجد %1$s صنف مرتبط بهذه الفئة. بحذف الفئة ستصبح هذه الأصناف بلا فئة محددة وستظهر في تبويب «الكل».</string>
+    <string name="products_add_edit_category_12">مثال: مشروبات ساخنة، خضروات…</string>
+    <string name="products_add_edit_category_13">هل أنت متأكد من رغبتك في حذف الفئة «%1$s»؟</string>
+    <!-- ui/screens/products/AddEditProductDialog.kt -->
+    <string name="products_add_edit_product_1">إضافة صنف</string>
+    <string name="products_add_edit_product_2">التكلفة</string>
+    <string name="products_add_edit_product_3">حد التنبيه</string>
+    <string name="products_add_edit_product_6">الباركود</string>
+    <string name="products_add_edit_product_8">الخصائص والقيم</string>
+    <string name="products_add_edit_product_9">الرصيد الافتتاحي</string>
+    <string name="products_add_edit_product_10">السعر، فارغ = سعر المنتج</string>
+    <string name="products_add_edit_product_11">الفئة</string>
+    <string name="products_add_edit_product_12">المقاس:S,M,L; اللون:أحمر,أزرق</string>
+    <string name="products_add_edit_product_13">باركود المتغير</string>
+    <string name="products_add_edit_product_14">تحقق من أسماء الخصائص والقيم المدخلة.</string>
+    <string name="products_add_edit_product_16">تعذّر حفظ الصورة. جرّب صورة أخرى.</string>
+    <string name="products_add_edit_product_17">تغيير الصورة</string>
+    <string name="products_add_edit_product_18">تم التقاط الباركود</string>
+    <string name="products_add_edit_product_21">صورة المنتج</string>
+    <string name="products_add_edit_product_22">نوع المنتج</string>
+    <string name="products_add_edit_product_23">هذا المنتج له متغيرات</string>
+    <!-- ui/screens/products/ManageCategoriesDialog.kt -->
+    <string name="products_manage_categories_1">إدارة فئات المنتجات</string>
+    <string name="products_manage_categories_2">وزن / عشري</string>
+    <string name="products_manage_categories_3">إضافات (مطاعم)</string>
+    <string name="products_manage_categories_4">إضافة فئة جديدة:</string>
+    <string name="products_manage_categories_5">اسم الفئة</string>
+    <string name="products_manage_categories_6">الفئات الحالية:</string>
+    <string name="products_manage_categories_7">دعم إضافات</string>
+    <string name="products_manage_categories_8">لا توجد فئات مضافة حالياً.</string>
+    <!-- ui/screens/products/ProductAddonCard.kt -->
+    <string name="products_product_addon_card_1">التكلفة: %1$s %2$s</string>
+    <string name="products_product_addon_card_2">جاهز للطلب</string>
+    <string name="products_product_addon_card_3">غير متاح حالياً</string>
+    <string name="products_product_addon_card_4">فئة تدعم إضافات</string>
+    <string name="products_product_addon_card_5">مخزون: %1$s (-%2$s)</string>
+    <!-- ui/screens/products/ProductAddonsTab.kt -->
+    <string name="products_product_addons_tab_1">لا توجد نتائج مطابقة لبحثك</string>
+    <string name="products_product_addons_tab_2">إضافات الأصناف والمشروبات: تظهر في شاشة المبيعات عند النقر على تخصيص الصنف. يتم ربطها بالفئات التي تدعم الإضافات (أو كإضافات عامة) ويمكن ربطها بمادة خام لخصمها آلياً من المخزون.</string>
+    <string name="products_product_addons_tab_3">إضافة خيار جديد</string>
+    <string name="products_product_addons_tab_4">ابحث عن خيار أو إضافة…</string>
+    <string name="products_product_addons_tab_5">بحث عن خيار أو إضافة</string>
+    <string name="products_product_addons_tab_6">لا توجد إضافات مسجلة بعد</string>
+    <string name="products_product_addons_tab_7">يمكنك إضافة خيارات إضافية للمنتجات (مثل: جبن إضافي، سكر زيادة، صلصات، نكهات…)</string>
+    <!-- ui/screens/products/ProductCategoriesTab.kt -->
+    <string name="products_product_categories_1">%1$s صنف</string>
+    <string name="products_product_categories_2">أضف فئات الأصناف لترتيب المنتجات وتسهيل الوصول إليها أثناء البيع وتحديد خصائص كل فئة.</string>
+    <string name="products_product_categories_3">إجمالي الفئات</string>
+    <string name="products_product_categories_4">ابحث عن فئة…</string>
+    <string name="products_product_categories_5">الكل (%1$s)</string>
+    <string name="products_product_categories_6">بحث في الفئات</string>
+    <string name="products_product_categories_7">تدعم الإضافات</string>
+    <string name="products_product_categories_8">تدعم الإضافات (%1$s)</string>
+    <string name="products_product_categories_9">تدعم الوزن</string>
+    <string name="products_product_categories_10">تدعم الوزن (%1$s)</string>
+    <string name="products_product_categories_11">تنظيم الأصناف في مجموعات مع تخصيص البيع بالوزن وإضافات المطاعم</string>
+    <string name="products_product_categories_12">لا توجد فئات مسجلة بعد</string>
+    <string name="products_product_categories_13">مسح البحث</string>
+    <!-- ui/screens/products/ProductItemCard.kt -->
+    <string name="products_product_item_card_1">المخزون: %1$s</string>
+    <string name="products_product_item_card_2">خدمة (بدون مخزون)</string>
+    <string name="products_product_item_card_3">صورة المنتج: %1$s</string>
+    <string name="products_product_item_card_4">متاح: %1$s</string>
+    <string name="products_product_item_card_5">متغيرات المنتج</string>
+    <!-- ui/screens/products/ProductsDialogsHost.kt -->
+    <string name="products_dialogs_host_1">تأكيد حذف المنتج</string>
+    <string name="products_dialogs_host_2">تم العثور على الباركود: %1$s</string>
+    <string name="products_dialogs_host_3">حذف المنتج</string>
+    <string name="products_dialogs_host_4">هل تريد حذف المنتج «%1$s»؟</string>
+    <!-- ui/screens/products/ProductsFab.kt -->
+    <string name="products_fab_1">إضافة فئة</string>
+    <!-- ui/screens/products/ProductsListTab.kt -->
+    <string name="products_list_tab_1">ابحث بالاسم أو الباركود…</string>
+    <string name="products_list_tab_2">بحث بالاسم أو الباركود</string>
+    <!-- ui/screens/products/ProductsTabRow.kt -->
+    <string name="products_tab_row_1">إضافات الأصناف (%1$s)</string>
+    <string name="products_tab_row_2">الفئات (%1$s)</string>
+    <string name="products_tab_row_3">المنتجات (%1$s)</string>
+    <!-- ui/screens/products/ProductsTopBar.kt -->
+    <string name="products_top_bar_1">إدارة المنتجات والمخزون</string>
+    <string name="products_top_bar_2">الذهاب إلى المخزن</string>
+    <string name="products_top_bar_3">بحث بالباركود</string>
+    <!-- ui/screens/purchases/PurchaseAddItemCard.kt -->
+    <string name="purchases_purchase_add_item_1">+ مادة</string>
+    <string name="purchases_purchase_add_item_2">2. إضافة أصناف ومواد الفاتورة:</string>
+    <string name="purchases_purchase_add_item_3">إدراج الصنف</string>
+    <string name="purchases_purchase_add_item_4">اختر المادة لتوريدها…</string>
+    <string name="purchases_purchase_add_item_5">اختر وحدة الشراء…</string>
+    <string name="purchases_purchase_add_item_6">الكمية (%1$s)</string>
+    <string name="purchases_purchase_add_item_7">المادة / الصنف</string>
+    <string name="purchases_purchase_add_item_8">بحث عن مادة خام أو صنف…</string>
+    <string name="purchases_purchase_add_item_9">بحث عن وحدة…</string>
+    <string name="purchases_purchase_add_item_10">سعر الشراء%1$s (%2$s)</string>
+    <string name="purchases_purchase_add_item_11">وحدة</string>
+    <string name="purchases_purchase_add_item_12">وحدة الشراء</string>
+    <!-- ui/screens/purchases/PurchaseDraftItemsCard.kt -->
+    <string name="purchases_purchase_draft_1">أصناف الفاتورة الحالية (%1$s):</string>
+    <!-- ui/screens/purchases/PurchaseHistoryTab.kt -->
+    <string name="purchases_purchase_history_tab_1">بحث برقم الفاتورة أو اسم المورد…</string>
+    <string name="purchases_purchase_history_tab_2">لا توجد فواتير تطابق البحث</string>
+    <string name="purchases_purchase_history_tab_3">لا توجد فواتير مشتريات وتوريد مسجلة حتى الآن</string>
+    <!-- ui/screens/purchases/PurchaseInvoiceCard.kt -->
+    <string name="purchases_purchase_invoice_5">تحويل</string>
+    <string name="purchases_purchase_invoice_7">جزئي</string>
+    <string name="purchases_purchase_invoice_9">متبقي: %1$s %2$s</string>
+    <string name="purchases_purchase_invoice_10">مسدد</string>
+    <!-- ui/screens/purchases/PurchaseInvoiceDetailsDialog.kt -->
+    <string name="purchases_purchase_invoice_1">إجمالي الفاتورة</string>
+    <string name="purchases_purchase_invoice_2">المبلغ المسدد</string>
+    <string name="purchases_purchase_invoice_3">المتبقي الآجل</string>
+    <string name="purchases_purchase_invoice_4">المواد والخامات الموردة:</string>
+    <string name="purchases_purchase_invoice_6">تفاصيل فاتورة توريد %1$s</string>
+    <string name="purchases_purchase_invoice_8">لا توجد أصناف مسجلة في فاتورة الشراء.</string>
+    <!-- ui/screens/purchases/PurchaseQuickAddDialogs.kt -->
+    <string name="purchases_purchase_quick_add_1">إضافة مورد جديد</string>
+    <string name="purchases_purchase_quick_add_2">اسم المادة (مثال: بن)</string>
+    <string name="purchases_purchase_quick_add_3">الوحدة (كجم، لتر، حبة)</string>
+    <string name="purchases_purchase_quick_add_4">تصنيف المواد (مثال: بن)</string>
+    <!-- ui/screens/purchases/PurchaseSummaryCard.kt -->
+    <string name="purchases_purchase_summary_1">3. طريقة السداد وشروط الدفع:</string>
+    <string name="purchases_purchase_summary_2">آجل 📝</string>
+    <string name="purchases_purchase_summary_3">إجمالي الفاتورة:</string>
+    <string name="purchases_purchase_summary_4">المتبقي كدين</string>
+    <string name="purchases_purchase_summary_5">تحويل 🏦</string>
+    <string name="purchases_purchase_summary_6">جارٍ حفظ الفاتورة…</string>
+    <string name="purchases_purchase_summary_7">حفظ تعديل فاتورة التوريد</string>
+    <string name="purchases_purchase_summary_8">حفظ وتوريد الفاتورة</string>
+    <string name="purchases_purchase_summary_9">مسدد بالكامل</string>
+    <string name="purchases_purchase_summary_10">ملاحظات الفاتورة (اختياري)</string>
+    <string name="purchases_purchase_summary_11">نقدي 💵</string>
+    <!-- ui/screens/purchases/PurchaseSupplierCard.kt -->
+    <string name="purchases_purchase_supplier_1">الحساب خالص</string>
+    <string name="purchases_purchase_supplier_2">+ مورد</string>
+    <string name="purchases_purchase_supplier_3">1. اختيار المورد:</string>
+    <string name="purchases_purchase_supplier_4">اختر المورد من القائمة…</string>
+    <string name="purchases_purchase_supplier_5">المورد</string>
+    <string name="purchases_purchase_supplier_6">بحث بالاسم أو الفئة أو الهاتف…</string>
+    <string name="purchases_purchase_supplier_7">تصنيف: %1$s</string>
+    <string name="purchases_purchase_supplier_8">مستحقات سابقة: %1$s %2$s</string>
+    <!-- ui/screens/purchases/PurchasesDialogs.kt -->
+    <string name="purchases_dialogs_1">حذف فاتورة التوريد %1$s؟</string>
+    <string name="purchases_dialogs_2">لا يمكن حذف فاتورة مسجلة لها حركة مخزون؛ سيُحذف السجل فقط إذا كان فارغاً.</string>
+    <!-- ui/screens/purchases/PurchasesScreen.kt -->
+    <string name="purchases_screen_1">المشتريات وتوريد المواد الخام</string>
+    <string name="purchases_screen_2">تعديل فاتورة التوريد %1$s</string>
+    <string name="purchases_screen_3">سجل المشتريات (%1$s)</string>
+    <string name="purchases_screen_4">فاتورة توريد</string>
+    <!-- ui/screens/reports/CustomDateTimeRangeDialog.kt -->
+    <string name="reports_custom_date_time_1">إلى (نهاية الفترة والوقت):</string>
+    <string name="reports_custom_date_time_2">اختصارات سريعة للورديات:</string>
+    <string name="reports_custom_date_time_3">تخصيص فلتر التاريخ والوقت</string>
+    <string name="reports_custom_date_time_4">تطبيق</string>
+    <string name="reports_custom_date_time_5">طوال اليوم\n00:00 - 23:59</string>
+    <string name="reports_custom_date_time_6">من (بداية الفترة والوقت):</string>
+    <string name="reports_custom_date_time_7">وردية صباحية\n08:00 - 16:00</string>
+    <string name="reports_custom_date_time_8">وردية مسائية\n16:00 - 23:59</string>
+    <!-- ui/screens/reports/FinancialSummaryTab.kt -->
+    <string name="reports_financial_summary_tab_1">%1$s طلب</string>
+    <string name="reports_financial_summary_tab_2">%1$s فاتورة مبيعات</string>
+    <string name="reports_financial_summary_tab_3">إجمالي الربح التشغيلي (Gross Profit)</string>
+    <string name="reports_financial_summary_tab_4">إجمالي المبيعات الشاملة</string>
+    <string name="reports_financial_summary_tab_5">إجمالي فواتير المشتريات الفعلية (%1$s فاتورة، بدون الملغاة)</string>
+    <string name="reports_financial_summary_tab_6">إجمالي مديونيات ومستحقات الموردين الحالية</string>
+    <string name="reports_financial_summary_tab_7">الخصومات والتخفيضات الممنوحة</string>
+    <string name="reports_financial_summary_tab_8">القيمة الإجمالية للمخزون الحالي بالمستودع</string>
+    <string name="reports_financial_summary_tab_9">المشتريات والتوريدات (مرتجعاتها وملغاتها) وتقييم المخزون:</string>
+    <string name="reports_financial_summary_tab_10">المصروفات والنثريات التشغيلية</string>
+    <string name="reports_financial_summary_tab_11">تفصيل قائمة الدخل والتكاليف (Food Costing &amp; P&amp;L):</string>
+    <string name="reports_financial_summary_tab_12">تكلفة المكونات والمواد المباعة (COGS)</string>
+    <string name="reports_financial_summary_tab_13">تكلفة المواد المرتجعة للمخزون</string>
+    <string name="reports_financial_summary_tab_14">رسوم التوصيل المحصلة</string>
+    <string name="reports_financial_summary_tab_15">صافي الأرباح التشغيلية في الفترة المحددة</string>
+    <string name="reports_financial_summary_tab_16">صافي الربح الصافي النهائي</string>
+    <string name="reports_financial_summary_tab_17">صافي المبيعات (بدون الضريبة)</string>
+    <string name="reports_financial_summary_tab_18">صافي المشتريات بعد المرتجعات</string>
+    <string name="reports_financial_summary_tab_19">ضريبة القيمة المضافة المحصلة</string>
+    <string name="reports_financial_summary_tab_20">طباعة التقرير</string>
+    <string name="reports_financial_summary_tab_21">طرق الدفع وتوزيع قنوات البيع:</string>
+    <string name="reports_financial_summary_tab_22">قيمة الطلبات الملغية (%1$s فاتورة)</string>
+    <string name="reports_financial_summary_tab_23">قيمة المرتجعات (%1$s إشعار)</string>
+    <string name="reports_financial_summary_tab_24">قيمة فواتير المشتريات الملغاة (%1$s فاتورة)</string>
+    <string name="reports_financial_summary_tab_25">متوسط الفاتورة: %1$s %2$s</string>
+    <string name="reports_financial_summary_tab_26">مرتجعات المبيعات (بدون الضريبة)</string>
+    <string name="reports_financial_summary_tab_27">مرتجعات المشتريات للموردين (%1$s مرتجع)</string>
+    <string name="reports_financial_summary_tab_28">هامش الربح: %1$s%%</string>
+    <string name="reports_financial_summary_tab_29">🍽️ طلبات الصالة (محلي)</string>
+    <string name="reports_financial_summary_tab_30">💳 مبيعات بطاقات بنكية وشبكة</string>
+    <string name="reports_financial_summary_tab_31">💵 مبيعات نقدية (كاش)</string>
+    <string name="reports_financial_summary_tab_32">📒 مبيعات آجلة (على العملاء)</string>
+    <string name="reports_financial_summary_tab_33">📱 مبيعات محفظة إلكترونية وQR</string>
+    <string name="reports_financial_summary_tab_34">🛍️ طلبات السفري (تيك أواي)</string>
+    <string name="reports_financial_summary_tab_35">🛵 طلبات الدليفري (توصيل)</string>
+    <!-- ui/screens/reports/OrdersQueryTab.kt -->
+    <string name="reports_orders_query_tab_1">مرتجعة بالكامل</string>
+    <string name="reports_orders_query_tab_2">مرتجعة جزئياً</string>
+    <string name="reports_orders_query_tab_3">الربح: %1$s %2$s</string>
+    <string name="reports_orders_query_tab_4">النوع: %1$s | الدفع: %2$s</string>
+    <string name="reports_orders_query_tab_5">لا توجد فواتير مبيعات مطابقة في الفترة المحددة</string>
+    <string name="reports_orders_query_tab_6">🍽️ صالة</string>
+    <string name="reports_orders_query_tab_7">🛍️ سفري</string>
+    <string name="reports_orders_query_tab_8">🛵 دليفري</string>
+    <!-- ui/screens/reports/PurchasesExpensesTab.kt -->
+    <string name="reports_purchases_expenses_tab_1">" (ملغاة)"</string>
+    <string name="reports_purchases_expenses_tab_2">التصنيف: %1$s | %2$s</string>
+    <string name="reports_purchases_expenses_tab_3">المدفوع: %1$s | المتبقي: %2$s</string>
+    <string name="reports_purchases_expenses_tab_4">المصروفات التشغيلية والنثريات (%1$s):</string>
+    <string name="reports_purchases_expenses_tab_5">فواتير التوريد والمشتريات (%1$s) — مرتجعاتها في تقرير المرتجعات:</string>
+    <string name="reports_purchases_expenses_tab_6">لا توجد فواتير توريد ومشتريات في هذه الفترة</string>
+    <string name="reports_purchases_expenses_tab_7">لا توجد مصروفات مسجلة في هذه الفترة</string>
+    <string name="reports_purchases_expenses_tab_8">نوع الدفع: %1$s</string>
+    <!-- ui/screens/reports/ReportChartView.kt -->
+    <string name="reports_report_chart_view_1">"   |   أدنى قيمة: "</string>
+    <string name="reports_report_chart_view_2">"أعلى قيمة: "</string>
+    <!-- ui/screens/reports/ReportExportDialog.kt -->
+    <string name="reports_report_export_dialog_1">"تصدير: "</string>
+    <string name="reports_report_export_dialog_2">طباعة حرارية</string>
+    <string name="reports_report_export_dialog_3">مشاركة نص</string>
+    <!-- ui/screens/reports/ReportExportHost.kt -->
+    <string name="reports_report_export_host_1">تعذّر حفظ ملف CSV</string>
+    <string name="reports_report_export_host_2">تعذّر حفظ ملف PDF</string>
+    <string name="reports_report_export_host_3">تم حفظ التقرير كملف CSV</string>
+    <string name="reports_report_export_host_4">تم حفظ التقرير كملف PDF</string>
+    <!-- ui/screens/reports/ReportParamPickerDialog.kt -->
+    <string name="reports_report_param_picker_1">" بعد."</string>
+    <string name="reports_report_param_picker_2">"اختر "</string>
+    <string name="reports_report_param_picker_3">بحث…</string>
+    <string name="reports_report_param_picker_4">عرض التقرير</string>
+    <string name="reports_report_param_picker_5">لا توجد خيارات متاحة لـ</string>
+    <!-- ui/screens/reports/ReportQuickPeriodsDialog.kt -->
+    <string name="reports_report_quick_periods_1">فترات سريعة</string>
+    <!-- ui/screens/reports/ReportViewerScreen.kt -->
+    <string name="reports_report_viewer_screen_1">تصدير التقرير</string>
+    <!-- ui/screens/reports/ReportsQueriesList.kt -->
+    <string name="reports_queries_list_1">لفترة من</string>
+    <!-- ui/screens/reports/ReportsScreen.kt -->
+    <string name="reports_screen_1">الفترة: من %1$s إلى %2$s</string>
+    <string name="reports_screen_2">الفرع الرئيسي</string>
+    <string name="reports_screen_3">تم تطبيق فلتر التاريخ والوقت بنجاح</string>
+    <string name="reports_screen_4">مطعم وكافيه Mo\'men POS</string>
+    <!-- ui/screens/reports/ReportsTopBar.kt -->
+    <string name="reports_top_bar_1">الاستعلامات</string>
+    <string name="reports_top_bar_2">عرض ملخص الأرباح</string>
+    <!-- ui/screens/reports/ReturnsCustomersTab.kt -->
+    <string name="reports_returns_customers_tab_1">السبب: %1$s</string>
+    <string name="reports_returns_customers_tab_2">%1$s فاتورة</string>
+    <string name="reports_returns_customers_tab_3">إجمالي العملاء المسجلين بالنظام</string>
+    <string name="reports_returns_customers_tab_4">إجمالي رصيد نقاط الولاء للعملاء</string>
+    <string name="reports_returns_customers_tab_5">إحصائيات العملاء المسجلين (%1$s عميل):</string>
+    <string name="reports_returns_customers_tab_6">فواتير مرتبطة بعملاء مسجلين بالفترة</string>
+    <string name="reports_returns_customers_tab_7">لا توجد مرتجعات مبيعات مسجلة في هذه الفترة</string>
+    <string name="reports_returns_customers_tab_8">لا توجد مرتجعات مشتريات مسجلة في هذه الفترة</string>
+    <string name="reports_returns_customers_tab_9">مرتجع على فاتورة توريد %1$s</string>
+    <string name="reports_returns_customers_tab_10">مرتجعات المبيعات في الفترة (%1$s) — %2$s %3$s</string>
+    <string name="reports_returns_customers_tab_11">مرتجعات المشتريات للموردين (%1$s) — %2$s %3$s</string>
+    <!-- ui/screens/returns/CreatePurchaseReturnTab.kt -->
+    <string name="returns_create_purchase_1">قابلة للإرجاع</string>
+    <string name="returns_create_purchase_2">المستلم: %1$s %2$s • المتبقي للإرجاع: %3$s %2$s</string>
+    <string name="returns_create_purchase_3">بحث برقم الفاتورة أو المورد</string>
+    <string name="returns_create_purchase_4">بها مرتجع</string>
+    <string name="returns_create_purchase_5">تأكيد مرتجع فاتورة التوريد</string>
+    <string name="returns_create_purchase_6">تكلفة الوحدة: %1$s %2$s</string>
+    <string name="returns_create_purchase_7">تنفيذ مرتجع المشتريات</string>
+    <string name="returns_create_purchase_8">جارٍ تحميل أصناف فاتورة التوريد…</string>
+    <string name="returns_create_purchase_9">خصم من حساب المورد</string>
+    <string name="returns_create_purchase_10">رد نقدي</string>
+    <string name="returns_create_purchase_11">سبب الإرجاع</string>
+    <string name="returns_create_purchase_12">سيتم إرجاع المواد وتسوية %1$s %2$s مع المورد. لا يمكن تجاوز الكميات المتبقية.</string>
+    <string name="returns_create_purchase_13">طريقة التسوية</string>
+    <string name="returns_create_purchase_14">لا توجد أصناف في فاتورة التوريد هذه.</string>
+    <string name="returns_create_purchase_15">مبلغ التسوية</string>
+    <!-- ui/screens/returns/OrderItemsReturnSelector.kt -->
+    <string name="returns_order_items_return_1">إنقاص</string>
+    <string name="returns_order_items_return_2">الإضافات: %1$s</string>
+    <string name="returns_order_items_return_3">السعر: %1$s %2$s • المباع: %3$s</string>
+    <string name="returns_order_items_return_4">المتاح للإرجاع: %1$s</string>
+    <string name="returns_order_items_return_5">المتاح للإرجاع: %1$s (مرتجع سابقاً: %2$s)</string>
+    <string name="returns_order_items_return_6">تم إرجاع هذا الصنف بالكامل سابقاً</string>
+    <string name="returns_order_items_return_7">جارٍ تحميل أصناف الفاتورة…</string>
+    <string name="returns_order_items_return_8">زيادة</string>
+    <!-- ui/screens/returns/ReturnConfirmDialog.kt -->
+    <string name="returns_return_confirm_dialog_1">أخرى</string>
+    <string name="returns_return_confirm_dialog_2">تأكيد إرجاع الفاتورة %1$s</string>
+    <string name="returns_return_confirm_dialog_3">تأكيد الاسترجاع</string>
+    <string name="returns_return_confirm_dialog_4">هل أنت متأكد من تنفيذ استرداد المرتجع؟</string>
+    <string name="returns_return_confirm_dialog_5">• السبب: %1$s</string>
+    <string name="returns_return_confirm_dialog_6">• سيتم إعادة احتساب وإضافة المواد الخام للمخزون</string>
+    <string name="returns_return_confirm_dialog_7">• طريقة الاسترداد: %1$s</string>
+    <!-- ui/screens/returns/ReturnOrderPickerItems.kt -->
+    <string name="returns_return_order_picker_1">إرجاع</string>
+    <!-- ui/screens/returns/ReturnReasonItem.kt -->
+    <string name="returns_return_reason_item_1">إرجاع كميات المكونات المشتقة من شجرة الوصفات تلقائياً</string>
+    <string name="returns_return_reason_item_2">إعادة المواد الخام لمخزون المستودع (BOM)</string>
+    <string name="returns_return_reason_item_3">اكتب سبب الإرجاع…</string>
+    <string name="returns_return_reason_item_4">بطاقة بنكية</string>
+    <string name="returns_return_reason_item_5">تالف</string>
+    <string name="returns_return_reason_item_6">جودة</string>
+    <string name="returns_return_reason_item_7">خطأ في الطلب</string>
+    <string name="returns_return_reason_item_8">خيارات وتفاصيل استرداد المرتجع</string>
+    <string name="returns_return_reason_item_9">رصيد عميل</string>
+    <string name="returns_return_reason_item_10">سبب الإرجاع:</string>
+    <string name="returns_return_reason_item_11">طريقة رد المبلغ المالي للعميل:</string>
+    <string name="returns_return_reason_item_12">طلب العميل</string>
+    <string name="returns_return_reason_item_13">⚡ سيتم تسجيل حركة سحب (OUT) من الصندوق والخزينة تلقائياً بمبلغ المرتجع</string>
+    <!-- ui/screens/returns/ReturnSearchItem.kt -->
+    <string name="returns_return_search_item_1">اختر الفاتورة المراد استرجاعها</string>
+    <string name="returns_return_search_item_2">الفواتير المعروضة (%1$s):</string>
+    <string name="returns_return_search_item_3">بحث برقم الفاتورة أو امسح الباركود</string>
+    <string name="returns_return_search_item_4">بحث برقم الفاتورة أو امسح الباركود…</string>
+    <string name="returns_return_search_item_5">مسح باركود الفاتورة</string>
+    <!-- ui/screens/returns/ReturnSubmitItem.kt -->
+    <string name="returns_return_submit_item_1">إجمالي المبلغ المسترد للعميل</string>
+    <string name="returns_return_submit_item_2">تنفيذ الاسترجاع</string>
+    <string name="returns_return_submit_item_3">عدد الأصناف المرتجعة: %1$s صنف</string>
+    <!-- ui/screens/returns/ReturnVoucherCard.kt -->
+    <string name="returns_return_voucher_card_1">إشعار مرتجع %1$s</string>
+    <string name="returns_return_voucher_card_2">تمت إعادة المكونات للمخزون</string>
+    <string name="returns_return_voucher_card_3">طباعة إشعار المرتجع</string>
+    <string name="returns_return_voucher_card_4">فاتورة أصلية: %1$s • %2$s</string>
+    <!-- ui/screens/returns/ReturnWorkflowItems.kt -->
+    <string name="returns_return_workflow_items_1">الإجمالي الكلي للفاتورة:</string>
+    <string name="returns_return_workflow_items_2">الإجمالي: %1$s %2$s</string>
+    <string name="returns_return_workflow_items_3">الضريبة:</string>
+    <string name="returns_return_workflow_items_4">الفاتورة المحددة</string>
+    <string name="returns_return_workflow_items_5">الهاتف: %1$s</string>
+    <string name="returns_return_workflow_items_6">تفاصيل الحساب والرسوم بالفاتورة الأصلية</string>
+    <string name="returns_return_workflow_items_7">حدد كمية الأصناف المراد إرجاعها</string>
+    <string name="returns_return_workflow_items_8">خصم الفاتورة:</string>
+    <string name="returns_return_workflow_items_9">دليفري (توصيل)</string>
+    <string name="returns_return_workflow_items_10">رسوم التوصيل:</string>
+    <string name="returns_return_workflow_items_11">نوع الطلب: %1$s</string>
+    <string name="returns_return_workflow_items_12">يمكنك إرجاع الفاتورة كاملة أو أصناف محددة منها</string>
+    <!-- ui/screens/returns/ReturnsScreen.kt -->
+    <string name="returns_screen_1">إدارة مرتجعات المبيعات والمشتريات</string>
+    <string name="returns_screen_2">إرجاع الفواتير وتسوية المخزون والحسابات</string>
+    <string name="returns_screen_3">مرتجع جديد</string>
+    <!-- ui/screens/shifts/ActiveShiftTabContent.kt -->
+    <string name="shifts_active_shift_tab_1">%1$s فواتير</string>
+    <string name="shifts_active_shift_tab_2">= عهدة البداية (%1$s) + نقدية المبيعات (%2$s) - المرتجعات (%3$s) - المصروفات (%4$s)</string>
+    <string name="shifts_active_shift_tab_3">المرتجعات أثناء الوردية</string>
+    <string name="shifts_active_shift_tab_4">المصروفات من الصندوق</string>
+    <string name="shifts_active_shift_tab_5">النقدية المتوقعة حالياً بالدرج</string>
+    <string name="shifts_active_shift_tab_6">الوردية مفتوحة ومباشرة</string>
+    <string name="shifts_active_shift_tab_7">بدء وردية جديدة</string>
+    <string name="shifts_active_shift_tab_8">بدأت: %1$s (%2$s)</string>
+    <string name="shifts_active_shift_tab_9">تفاصيل مبيعات الوردية (X-Report Live)</string>
+    <string name="shifts_active_shift_tab_10">تقفيل الوردية</string>
+    <string name="shifts_active_shift_tab_11">جرد لحظي</string>
+    <string name="shifts_active_shift_tab_12">دفع إلكتروني</string>
+    <string name="shifts_active_shift_tab_13">دفع إلكتروني محفظة</string>
+    <string name="shifts_active_shift_tab_14">عهدة البداية</string>
+    <string name="shifts_active_shift_tab_15">غير مستلمة بالدرج</string>
+    <string name="shifts_active_shift_tab_16">لا توجد وردية كاشير مفتوحة حالياً</string>
+    <string name="shifts_active_shift_tab_17">مبالغ مستردة</string>
+    <string name="shifts_active_shift_tab_18">مبيعات آجلة (على العملاء)</string>
+    <string name="shifts_active_shift_tab_19">مبيعات باركود / محفظة (QR)</string>
+    <string name="shifts_active_shift_tab_20">مبيعات شبكة / فيزا</string>
+    <string name="shifts_active_shift_tab_21">مبيعات نقدية (Cash)</string>
+    <string name="shifts_active_shift_tab_22">مستلم كاش بالدرج</string>
+    <string name="shifts_active_shift_tab_23">معاينة تقرير X</string>
+    <string name="shifts_active_shift_tab_24">نثريات مسحوبة</string>
+    <string name="shifts_active_shift_tab_25">يجب فتح وردية جديدة وتحديد عهدة البداية لبدء تسجيل المبيعات وحساب تقفيل الكاشير بدقة.</string>
+    <!-- ui/screens/shifts/CloseShiftDialog.kt -->
+    <string name="shifts_close_shift_dialog_1">أدخل مبلغاً صالحاً.</string>
+    <string name="shifts_close_shift_dialog_2">+ المبيعات النقدية:</string>
+    <string name="shifts_close_shift_dialog_3">- المرتجعات المستردة:</string>
+    <string name="shifts_close_shift_dialog_4">- المصروفات من الدرج:</string>
+    <string name="shifts_close_shift_dialog_5">أدخل العد الفعلي للنقدية (%1$s):</string>
+    <string name="shifts_close_shift_dialog_6">إغلاق واعتماد Z</string>
+    <string name="shifts_close_shift_dialog_7">العهدة الافتتاحية:</string>
+    <string name="shifts_close_shift_dialog_8">النقدية المتوقعة في الدرج:</string>
+    <string name="shifts_close_shift_dialog_9">النقدية مطابقة تماماً للحسابات (0.00)</string>
+    <string name="shifts_close_shift_dialog_10">الوردية: %1$s • الكاشير: %2$s</string>
+    <string name="shifts_close_shift_dialog_11">تقفيل الكاشير (Z-Report)</string>
+    <string name="shifts_close_shift_dialog_12">زيادة في الصندوق: +%1$s %2$s</string>
+    <string name="shifts_close_shift_dialog_13">عجز في الصندوق: %1$s %2$s</string>
+    <string name="shifts_close_shift_dialog_14">ملاحظات الإغلاق:</string>
+    <!-- ui/screens/shifts/PastShiftItemCard.kt -->
+    <string name="shifts_past_shift_item_card_1">%1$s فواتير • عهدة %2$s %3$s</string>
+    <string name="shifts_past_shift_item_card_2">إلى: %1$s</string>
+    <string name="shifts_past_shift_item_card_3">العد الفعلي: %1$s %2$s</string>
+    <string name="shifts_past_shift_item_card_4">المبيعات: %1$s %2$s</string>
+    <string name="shifts_past_shift_item_card_5">تقرير Z</string>
+    <string name="shifts_past_shift_item_card_6">زيادة +%1$s %2$s</string>
+    <string name="shifts_past_shift_item_card_7">عجز %1$s %2$s</string>
+    <string name="shifts_past_shift_item_card_8">مطابق تماماً</string>
+    <string name="shifts_past_shift_item_card_9">ملاحظة الإغلاق: %1$s</string>
+    <string name="shifts_past_shift_item_card_10">ملاحظة فتح الوردية: %1$s</string>
+    <string name="shifts_past_shift_item_card_11">من: %1$s</string>
+    <!-- ui/screens/shifts/PastShiftsTabContent.kt -->
+    <string name="shifts_past_shifts_tab_content_1">عند إغلاق وردية كاشير، سيتم حفظ تقرير Z النهائي وإحصائياته هنا تلقائياً.</string>
+    <string name="shifts_past_shifts_tab_content_2">لا توجد ورديات سابقة مغلقة</string>
+    <!-- ui/screens/shifts/ShiftManagementDialogsHost.kt -->
+    <string name="shifts_shift_management_1">تقرير الوردية والكاشير Z-Report</string>
+    <string name="shifts_shift_management_2">تم تغيير المستخدم النشط إلى: %1$s</string>
+    <string name="shifts_shift_management_3">حذف الوردية من السجل</string>
+    <string name="shifts_shift_management_4">مشاركة تقرير الوردية Z-Report</string>
+    <string name="shifts_shift_management_5">نعم، حذف</string>
+    <string name="shifts_shift_management_6">هل أنت متأكد من حذف الوردية %1$s للكاشير %2$s؟</string>
+    <!-- ui/screens/shifts/ShiftManagementScreen.kt -->
+    <string name="shifts_shift_management_screen_1">إدارة الورديات وتقفيل الكاشير</string>
+    <string name="shifts_shift_management_screen_2">الكاشير الحالي: %1$s</string>
+    <string name="shifts_shift_management_screen_3">الوردية الحالية (X)</string>
+    <string name="shifts_shift_management_screen_4">تبديل الكاشير</string>
+    <string name="shifts_shift_management_screen_5">تبديل المستخدم</string>
+    <string name="shifts_shift_management_screen_6">سجل الإغلاقات (Z)</string>
+    <!-- ui/screens/shifts/StartShiftDialog.kt -->
+    <string name="shifts_start_shift_dialog_1">اسم الكاشير المسؤول:</string>
+    <string name="shifts_start_shift_dialog_2">العهدة الافتتاحية مطلوبة: أدخل مبلغاً أكبر من صفر.</string>
+    <string name="shifts_start_shift_dialog_3">بدء الوردية</string>
+    <string name="shifts_start_shift_dialog_4">بدء وردية كاشير جديدة</string>
+    <string name="shifts_start_shift_dialog_5">عهدة البداية الافتتاحية (%1$s):</string>
+    <string name="shifts_start_shift_dialog_6">مثلاً: الوردية الصباحية</string>
+    <string name="shifts_start_shift_dialog_7">ملاحظات البداية:</string>
+    <!-- ui/screens/shifts/SwitchCashierDialog.kt -->
+    <string name="shifts_switch_cashier_dialog_5">تبديل اسم المستخدم / الكاشير</string>
+    <string name="shifts_switch_cashier_dialog_7">لا يوجد كاشيرات مسجلين في النظام بعد. يمكنك إضافة كاشير من شاشة إدارة المستخدمين والصلاحيات أو كتابة اسم مخصص أدناه.</string>
+    <!-- ui/screens/shifts/ZReportPreviewDialog.kt -->
+    <string name="shifts_z_report_preview_dialog_1">معاينة تقرير الكاشير</string>
+    <!-- ui/screens/suppliers/PaySupplierDebtDialog.kt -->
+    <string name="suppliers_pay_supplier_debt_1">الرصيد المستحق الحالي: %1$s %2$s</string>
+    <string name="suppliers_pay_supplier_debt_2">المبلغ المراد سداده (%1$s)</string>
+    <string name="suppliers_pay_supplier_debt_3">سداد دفعة: %1$s</string>
+    <string name="suppliers_pay_supplier_debt_4">ملاحظات / رقم السند</string>
+    <!-- ui/screens/suppliers/SupplierAddDialog.kt -->
+    <string name="suppliers_supplier_add_dialog_1">العنوان (اختياري)</string>
+    <!-- ui/screens/suppliers/SupplierCard.kt -->
+    <string name="suppliers_supplier_card_1">%1$s • هاتف: %2$s</string>
+    <string name="suppliers_supplier_card_2">سداد دفعة 💵</string>
+    <string name="suppliers_supplier_card_3">مستحق: %1$s %2$s</string>
+    <string name="suppliers_supplier_card_4">مورد</string>
+    <!-- ui/screens/suppliers/SupplierEditDialog.kt -->
+    <string name="suppliers_supplier_edit_dialog_1">البريد الإلكتروني (اختياري)</string>
+    <string name="suppliers_supplier_edit_dialog_2">تعديل بيانات المورد</string>
+    <!-- ui/screens/suppliers/SupplierProfileDialog.kt -->
+    <string name="suppliers_supplier_profile_1">إجمالي التوريدات</string>
+    <string name="suppliers_supplier_profile_2">إجمالي المدفوع</string>
+    <string name="suppliers_supplier_profile_3">الدفع: %1$s • الحالة: %2$s</string>
+    <string name="suppliers_supplier_profile_4">الرصيد المستحق للمورد</string>
+    <string name="suppliers_supplier_profile_5">سداد دفعة</string>
+    <string name="suppliers_supplier_profile_6">سندات الدفع</string>
+    <string name="suppliers_supplier_profile_7">فواتير التوريد</string>
+    <string name="suppliers_supplier_profile_8">لا توجد سندات دفع مسجلة لهذا المورد حتى الآن</string>
+    <string name="suppliers_supplier_profile_9">لا توجد فواتير توريد مسجلة لهذا المورد حتى الآن</string>
+    <string name="suppliers_supplier_profile_10">لا يوجد رصيد مستحق</string>
+    <string name="suppliers_supplier_profile_11">مبلغ مستحق علينا سداده</string>
+    <string name="suppliers_supplier_profile_12">متبقي: %1$s</string>
+    <string name="suppliers_supplier_profile_13">ملف المورد</string>
+    <!-- ui/screens/suppliers/SuppliersDialogsHost.kt -->
+    <string name="suppliers_dialogs_host_1">تأكيد حذف المورد</string>
+    <string name="suppliers_dialogs_host_2">حذف المورد</string>
+    <string name="suppliers_dialogs_host_3">هل تريد حذف المورد «%1$s»؟ لا يمكن حذف مورد لديه فواتير توريد أو رصيد مستحق.</string>
+    <!-- ui/screens/suppliers/SuppliersListBody.kt -->
+    <string name="suppliers_list_body_1">قائمة الموردين المعتمدين (اضغط لعرض كشف الحساب وفواتير التوريد):</string>
+    <string name="suppliers_list_body_2">لا يوجد موردين مطابقين للبحث</string>
+    <!-- ui/screens/suppliers/SuppliersScreen.kt -->
+    <string name="suppliers_screen_1">إضافة مورد</string>
+    <string name="suppliers_screen_2">تم تصدير الموردين إلى ملف Excel بنجاح!</string>
+    <!-- ui/screens/suppliers/SuppliersSearchBar.kt -->
+    <string name="suppliers_search_bar_1">بحث عن مورد بالاسم أو الهاتف…</string>
+    <!-- ui/screens/suppliers/SuppliersSummaryCard.kt -->
+    <string name="suppliers_summary_card_1">%1$s مورد</string>
+    <string name="suppliers_summary_card_2">إجمالي المستحقات والديون للموردين</string>
+    <string name="suppliers_summary_card_3">إجمالي الموردين المعتمدين</string>
+    <!-- ui/screens/suppliers/SuppliersTopBar.kt -->
+    <string name="suppliers_top_bar_1">إدارة الموردين وحسابات التوريد</string>
+    <!-- ui/screens/sync/SyncSettingsScreen.kt -->
+    <string name="sync_settings_screen_1">"(مثلاً «مزامنة المتجر») واختره من هنا على كل جهاز. تُحفظ فيه ملفات المزامنة؛ لا تعدّل ما بداخله ولا تحذفه. "</string>
+    <string name="sync_settings_screen_2">"إن ضاع جهاز أو تعطل وفي ورديته مبيعات، يمكن للمدير إغلاق ورديته من هنا. "</string>
+    <string name="sync_settings_screen_5">"سجّل الدخول في تطبيق Drive بحساب Google نفسه على كل أجهزة المتجر، ثم أنشئ مجلداً واحداً "</string>
+    <string name="sync_settings_screen_6">"لا يوجد متجر في المجلد %1$s. إن أكّدت يُنشأ متجر جديد وتُرفع بيانات هذا الجهاز كلقطة أولى. "</string>
+    <string name="sync_settings_screen_7">"وُجد متجر في المجلد %1$s (رقم %2$s). "</string>
+    <string name="sync_settings_screen_8">"يتوقف هذا الجهاز عن المزامنة نهائياً ويبقى بياناته المحلية كما هي. تختلف عن «إيقاف المزامنة مؤقتاً». "</string>
+    <string name="sync_settings_screen_9">آخر خطأ: %1$s</string>
+    <string name="sync_settings_screen_10">آخر مزامنة: %1$s</string>
+    <string name="sync_settings_screen_11">إعادة الربط</string>
+    <string name="sync_settings_screen_12">إغلاق الوردية</string>
+    <string name="sync_settings_screen_13">إغلاق وردية الجهاز الغائب</string>
+    <string name="sync_settings_screen_14">إغلاق وردية جهاز آخر؟</string>
+    <string name="sync_settings_screen_15">إن كان لمتجرك جهاز آخر مربوط فتأكد أنك اخترت الحساب نفسه بدل إنشاء متجر ثانٍ.</string>
+    <string name="sync_settings_screen_17">الأجهزة الأخرى في المتجر</string>
+    <string name="sync_settings_screen_18">الانضمام إلى المتجر أو إنشاؤه</string>
+    <string name="sync_settings_screen_19">الانضمام إلى متجر موجود</string>
+    <string name="sync_settings_screen_20">الانضمام ينزّل بيانات المتجر ويدمجها مع بيانات هذا الجهاز بلا حذف، ويحتاج إنترنت مرة واحدة.</string>
+    <string name="sync_settings_screen_21">الحالة</string>
+    <string name="sync_settings_screen_22">الربط والانضمام والمغادرة للمدير صاحب صلاحية الإعدادات فقط.</string>
+    <string name="sync_settings_screen_23">المزامنة</string>
+    <string name="sync_settings_screen_24">المزامنة: %1$s</string>
+    <string name="sync_settings_screen_25">انضمام</string>
+    <string name="sync_settings_screen_26">تبقى مطابقة الدرج فارغة وتظهر الوردية «غير مطابَقة» في التقارير، والإغلاق نهائي.</string>
+    <string name="sync_settings_screen_27">تعذّر الحصول على صلاحية دائمة على المجلد. اختر مجلداً آخر.</string>
+    <string name="sync_settings_screen_30">تُرفع عملياتك غير المرسلة أولاً، وإن تعذّر ذلك تُمنع المغادرة إلا بتأكيد مزدوج.</string>
+    <string name="sync_settings_screen_33">جارٍ تنفيذ دورة مزامنة…</string>
+    <string name="sync_settings_screen_34">رقم المتجر: %1$s</string>
+    <string name="sync_settings_screen_35">ساعة هذا الجهاز تختلف عن وقت Drive بأكثر من دقيقتين. اضبط التاريخ والوقت.</string>
+    <string name="sync_settings_screen_36">ستُغلق الوردية %1$s (%2$s) نهائياً، ولن يُحسب فرق الدرج لها. لا يمكن التراجع.</string>
+    <string name="sync_settings_screen_37">سيتوقف هذا الجهاز عن المزامنة وتبقى بياناته المحلية. للعودة تنضم إلى المتجر من جديد.</string>
+    <string name="sync_settings_screen_38">عمليات لم تُرسل: %1$s</string>
+    <string name="sync_settings_screen_40">قد يتأخر وصول تغييرات جهاز إلى آخر حتى يحدّث Drive المجلد.</string>
+    <string name="sync_settings_screen_41">لا تغلق الشاشة. قد يستغرق الأمر دقيقة إن كان في المتجر بيانات كثيرة.</string>
+    <string name="sync_settings_screen_43">لم يُختر مجلد</string>
+    <string name="sync_settings_screen_44">مجلد Drive والمتجر</string>
+    <string name="sync_settings_screen_47">مغادرة المتجر</string>
+    <string name="sync_settings_screen_48">مغادرة المتجر؟</string>
+    <string name="sync_settings_screen_49">نعم، غادر</string>
+    <string name="sync_settings_screen_50">نعم، هذا أول جهاز</string>
+    <string name="sync_settings_screen_51">هل هذا أول جهاز للمتجر؟</string>
+    <string name="sync_settings_screen_52">ورديات مفتوحة على أجهزة أخرى</string>
+    <string name="sync_settings_screen_54">يلزم ربط المجلد من جديد (سُحبت الصلاحية أو حُذف المجلد).</string>
+    <!-- ui/screens/sync/SyncUiHelpers.kt -->
+    <string name="sync_ui_helpers_1">"%1$s: على هذا الجهاز %2$s عملية لم تصل إلى بقية أجهزة المتجر. "</string>
+    <string name="sync_ui_helpers_2">الأفضل إلغاء العملية، وتفعيل المزامنة والاتصال بالإنترنت حتى تُرفع، ثم إعادة المحاولة.</string>
+    <string name="sync_ui_helpers_3">تأكيد أخير</string>
+    <string name="sync_ui_helpers_4">ساعة الجهاز غير مضبوطة. اضبط التاريخ والوقت.</string>
+    <string name="sync_ui_helpers_5">ستضيع %1$s عملية نهائياً ولن تظهر على أي جهاز آخر. هل تريد المتابعة فعلاً؟</string>
+    <string name="sync_ui_helpers_6">عمليات لم تُرفع بعد</string>
+    <string name="sync_ui_helpers_7">متابعة على أي حال</string>
+    <string name="sync_ui_helpers_8">نعم، أفقد العمليات وتابع</string>
+    <string name="sync_ui_helpers_9">يلزم ربط مجلد Drive من جديد. البيع يعمل كالمعتاد.</string>
+</resources>

@@ -30,10 +30,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.moamen.pos.R
 import com.moamen.pos.data.DocumentNumbers
 import com.moamen.pos.data.model.Order
 import com.moamen.pos.data.model.OrderType
@@ -100,12 +102,12 @@ fun OrdersQueryTabContent(
                 Modifier
                     .fillMaxWidth()
                     .testTag("orders_query_search_input"),
-            placeholder = { Text("بحث برقم الفاتورة أو العميل...", maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false) },
-            leadingIcon = { Icon(Icons.Default.Search, contentDescription = "بحث") },
+            placeholder = { Text(stringResource(R.string.common_11), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false) },
+            leadingIcon = { Icon(Icons.Default.Search, contentDescription = stringResource(R.string.common_search)) },
             trailingIcon = {
                 if (searchQuery.isNotBlank()) {
                     IconButton(onClick = { onSearchQueryChange("") }) {
-                        Icon(Icons.Default.Close, contentDescription = "مسح")
+                        Icon(Icons.Default.Close, contentDescription = stringResource(R.string.common_clear))
                     }
                 }
             },
@@ -125,7 +127,7 @@ fun OrdersQueryTabContent(
                 contentAlignment = Alignment.Center,
             ) {
                 Text(
-                    text = "لا توجد فواتير مبيعات مطابقة في الفترة المحددة",
+                    text = stringResource(R.string.reports_orders_query_tab_5),
                     color = Color.Gray,
                     fontSize = 14.sp,
                 )
@@ -171,10 +173,10 @@ fun OrdersQueryTabContent(
                                         Text(
                                             text =
                                                 when (order.status) {
-                                                    STATUS_CANCELLED -> "ملغاة"
-                                                    STATUS_REFUNDED -> "مرتجعة بالكامل"
-                                                    STATUS_PARTIALLY_REFUNDED -> "مرتجعة جزئياً"
-                                                    else -> "مكتملة"
+                                                    STATUS_CANCELLED -> stringResource(R.string.common_2)
+                                                    STATUS_REFUNDED -> stringResource(R.string.reports_orders_query_tab_1)
+                                                    STATUS_PARTIALLY_REFUNDED -> stringResource(R.string.reports_orders_query_tab_2)
+                                                    else -> stringResource(R.string.common_6)
                                                 },
                                             color =
                                                 when (order.status) {
@@ -209,7 +211,7 @@ fun OrdersQueryTabContent(
                                 verticalAlignment = Alignment.CenterVertically,
                             ) {
                                 Text(
-                                    text = "العميل: ${order.customerName}",
+                                    text = stringResource(R.string.common_22, order.customerName),
                                     fontSize = 12.sp,
                                     color = MaterialTheme.colorScheme.onSurface,
                                     modifier = Modifier.weight(1f),
@@ -235,12 +237,12 @@ fun OrdersQueryTabContent(
                             ) {
                                 val typeLabel =
                                     when (order.orderType) {
-                                        OrderType.DELIVERY -> "🛵 دليفري"
-                                        OrderType.TAKEAWAY -> "🛍️ سفري"
-                                        else -> "🍽️ صالة"
+                                        OrderType.DELIVERY -> stringResource(R.string.reports_orders_query_tab_8)
+                                        OrderType.TAKEAWAY -> stringResource(R.string.reports_orders_query_tab_7)
+                                        else -> stringResource(R.string.reports_orders_query_tab_6)
                                     }
                                 Text(
-                                    text = "النوع: $typeLabel | الدفع: ${order.paymentMethod}",
+                                    text = stringResource(R.string.reports_orders_query_tab_4, typeLabel, order.paymentMethod),
                                     fontSize = 11.sp,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                                     modifier = Modifier.weight(1f),
@@ -250,7 +252,7 @@ fun OrdersQueryTabContent(
                                 Spacer(modifier = Modifier.width(8.dp))
                                 val profit = (order.totalAmount - order.taxAmount) - order.totalFoodCost
                                 Text(
-                                    text = "الربح: ${Money.format(profit)} $currencySymbol",
+                                    text = stringResource(R.string.reports_orders_query_tab_3, Money.format(profit), currencySymbol),
                                     fontSize = 11.sp,
                                     fontWeight = FontWeight.Bold,
                                     color = if (profit >= 0) PosSuccess else PosDanger,

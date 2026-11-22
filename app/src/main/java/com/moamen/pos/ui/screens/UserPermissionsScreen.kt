@@ -46,9 +46,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.moamen.pos.R
 import com.moamen.pos.data.model.User
 import com.moamen.pos.data.model.UserRole
 import com.moamen.pos.ui.components.LazyKeys
@@ -81,7 +83,7 @@ fun UserPermissionsScreen(onBack: () -> Unit) {
             TopAppBar(
                 title = {
                     Text(
-                        text = "إدارة المستخدمين والصلاحيات",
+                        text = stringResource(R.string.user_permissions_screen_1),
                         fontWeight = FontWeight.Bold,
                         color = Color.White,
                         fontSize = 18.sp,
@@ -89,7 +91,11 @@ fun UserPermissionsScreen(onBack: () -> Unit) {
                 },
                 navigationIcon = {
                     IconButton(onClick = onBack, modifier = Modifier.testTag("permissions_back_button")) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "رجوع", tint = Color.White)
+                        Icon(
+                            Icons.AutoMirrored.Filled.ArrowBack,
+                            contentDescription = stringResource(R.string.common_back),
+                            tint = Color.White,
+                        )
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(containerColor = PosPrimary),
@@ -102,7 +108,7 @@ fun UserPermissionsScreen(onBack: () -> Unit) {
                 contentColor = Color.White,
                 modifier = Modifier.testTag("add_user_fab"),
             ) {
-                Icon(Icons.Default.Add, contentDescription = "إضافة مستخدم جديد")
+                Icon(Icons.Default.Add, contentDescription = stringResource(R.string.add_or_edit_user_dialog_1))
             }
         },
     ) { innerPadding ->
@@ -136,13 +142,13 @@ fun UserPermissionsScreen(onBack: () -> Unit) {
                     Spacer(modifier = Modifier.width(10.dp))
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            text = "نظام حماية الصلاحيات والأدوار",
+                            text = stringResource(R.string.user_permissions_screen_4),
                             fontWeight = FontWeight.Bold,
                             fontSize = 14.sp,
                             color = MaterialTheme.colorScheme.onSurface,
                         )
                         Text(
-                            text = "تحكم كامل فيما يراه الكاشير أو المشرف من فواتير ومخزون وتقارير وإعدادات",
+                            text = stringResource(R.string.user_permissions_screen_2),
                             fontSize = 11.sp,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -253,8 +259,8 @@ fun UserPermissionsScreen(onBack: () -> Unit) {
     userToDelete?.let { user ->
         AlertDialog(
             onDismissRequest = { userToDelete = null },
-            title = { Text("حذف المستخدم: ${user.displayName}") },
-            text = { Text("هل أنت متأكد من رغبتك في حذف هذا الحساب؟ لن يتمكن من تسجيل الدخول إلى النظام بعد ذلك.") },
+            title = { Text(stringResource(R.string.user_permissions_screen_3, user.displayName)) },
+            text = { Text(stringResource(R.string.user_permissions_screen_6)) },
             confirmButton = {
                 Button(
                     onClick = {
@@ -265,7 +271,7 @@ fun UserPermissionsScreen(onBack: () -> Unit) {
                     },
                     colors = ButtonDefaults.buttonColors(containerColor = PosDanger),
                 ) {
-                    Text("نعم، حذف الحساب")
+                    Text(stringResource(R.string.user_permissions_screen_5))
                 }
             },
             dismissButton = {

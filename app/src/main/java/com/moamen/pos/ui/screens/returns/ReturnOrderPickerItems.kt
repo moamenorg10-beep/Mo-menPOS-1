@@ -28,10 +28,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.moamen.pos.R
 import com.moamen.pos.data.model.Order
 import com.moamen.pos.data.model.OrderStatus
 import com.moamen.pos.ui.components.LazyKeys
@@ -83,7 +85,7 @@ fun LazyListScope.returnOrderPickerItems(
                     )
                     Spacer(modifier = Modifier.height(8.dp))
                     Text(
-                        text = "لا توجد فواتير مبيعات مطابقة لخيارات البحث",
+                        text = stringResource(R.string.cancel_invoice_dialog_6),
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         fontSize = 14.sp,
                     )
@@ -116,7 +118,7 @@ internal fun ReturnSalesInvoiceCard(
     CancelInvoiceCardFrame(isCancelled = isCancelled, onClick = onPreviewClick) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(
-                text = "فاتورة ${invoiceNumberLtr(order.orderNumber)}",
+                text = stringResource(R.string.common_1, invoiceNumberLtr(order.orderNumber)),
                 fontWeight = FontWeight.Bold,
                 fontSize = 15.sp,
                 color = if (isCancelled) PosDanger else PosPrimary,
@@ -128,10 +130,10 @@ internal fun ReturnSalesInvoiceCard(
             CancelStatusChip(
                 label =
                     when (order.status) {
-                        OrderStatus.CANCELLED -> "ملغاة"
-                        OrderStatus.REFUNDED -> "مرتجعة بالكامل"
-                        OrderStatus.PARTIALLY_REFUNDED -> "مرتجعة جزئياً"
-                        else -> "مكتملة"
+                        OrderStatus.CANCELLED -> stringResource(R.string.common_2)
+                        OrderStatus.REFUNDED -> stringResource(R.string.reports_orders_query_tab_1)
+                        OrderStatus.PARTIALLY_REFUNDED -> stringResource(R.string.reports_orders_query_tab_2)
+                        else -> stringResource(R.string.common_6)
                     },
                 color =
                     when (order.status) {
@@ -152,7 +154,7 @@ internal fun ReturnSalesInvoiceCard(
             overflow = TextOverflow.Ellipsis,
         )
         Text(
-            text = "طريقة الدفع: ${order.paymentMethod} • النوع: ${orderTypeLabelAr(order.orderType)}",
+            text = stringResource(R.string.cancel_invoice_cards_1, order.paymentMethod, orderTypeLabelAr(order.orderType)),
             fontSize = 12.sp,
             color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.8f),
             maxLines = 1,
@@ -165,7 +167,7 @@ internal fun ReturnSalesInvoiceCard(
             amountText = "${Money.format(order.totalAmount)} $currency",
             isCancelled = isCancelled,
             canReturn = order.isReturnable(),
-            stateLabel = if (isCancelled) "ملغاة" else "مرتجعة بالكامل",
+            stateLabel = if (isCancelled) stringResource(R.string.common_2) else stringResource(R.string.reports_orders_query_tab_1),
             previewTag = "preview_btn_${order.id}",
             returnTag = "select_order_${order.id}",
             onPreviewClick = onPreviewClick,
@@ -213,7 +215,7 @@ internal fun ReturnCardFooter(
             ) {
                 Icon(
                     Icons.Default.Visibility,
-                    contentDescription = "معاينة الفاتورة",
+                    contentDescription = stringResource(R.string.common_15),
                     tint = PosPrimary,
                     modifier = Modifier.size(20.dp),
                 )
@@ -235,7 +237,7 @@ internal fun ReturnCardFooter(
                     Icon(Icons.AutoMirrored.Filled.KeyboardReturn, contentDescription = null, modifier = Modifier.size(18.dp))
                     Spacer(modifier = Modifier.width(6.dp))
                     Text(
-                        "إرجاع",
+                        stringResource(R.string.returns_return_order_picker_1),
                         fontSize = 13.sp,
                         fontWeight = FontWeight.Bold,
                         maxLines = 1,

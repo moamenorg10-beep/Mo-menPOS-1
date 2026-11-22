@@ -13,6 +13,8 @@ data class PrintOutcome(
     val result: Result<String>,
     val fallbackStations: List<String> = emptyList(),
     val queuedStations: List<String> = emptyList(),
+    /** المستند راح لمحطة A4: النجاح معناه إن نافذة طباعة النظام اتفتحت (مش إن الورق خرج). */
+    val viaSystemDialog: Boolean = false,
 ) {
     /** تنبيه للعرض (من `strings.xml`) لو حصل احتياطي أو طابور، وإلا null. */
     fun notice(context: Context): String? {
@@ -52,13 +54,39 @@ object PrintDispatcher {
         docType: PrintDocType,
         settings: PrinterSettings,
         generate: (PrinterSettings) -> ByteArray,
+    ): PrintOutcome = printRouted(context, docType, settings, null, generate)
+
+    /**
+     * زي [print] لمستند له قالب كامل لـ A4 ([a4]): لو التوجيه وصل لمحطة A4، بيتولّد الـ PDF ويتبعت لنافذة طباعة النظام
+     * بدل [generate] (القالب المضغوط للحراري). لو وصل لمحطة حرارية أو الميزة مقفولة، نفس مسار [print] بالظبط (المرحلة 7).
+     */
+    suspend fun printWithA4(
+        context: Context,
+        docType: PrintDocType,
+        settings: PrinterSettings,
+        a4: A4Job,
+        generate: (PrinterSettings) -> ByteArray,
+    ): PrintOutcome = printRouted(context, docType, settings, a4, generate)
+
+    private suspend fun printRouted(
+        context: Context,
+        docType: PrintDocType,
+        settings: PrinterSettings,
+        a4: A4Job?,
+        generate: (PrinterSettings) -> ByteArray,
     ): PrintOutcome =
         withContext(AppDispatchers.io) {
             if (!AppSettingsManager.isMultiPrintStationsEnabled(context)) {
                 return@withContext PrintOutcome(PrinterConfigManager.printReceipt(context, settings, generate(settings)))
             }
             val route = routeFor(context, settings)
-            runJob(context, docType, settings, PrintRouter.stationFor(docType, route.stations, route.table), route, generate)
+            val station = PrintRouter.stationFor(docType, route.stations, route.table)
+            if (station.isA4 && a4 != null) {
+                val document = withContext(AppDispatchers.default) { a4.document() }
+                return@withContext PrintOutcome(A4PdfPrinter.print(context, a4.jobName, document), viaSystemDialog = true)
+            }
+            // محطة A4 من غير قالب A4 للمستند (المستدعي ما بعتش [a4]) ما ينفعش تاخد بايتات ESC/POS: الافتراضية بدلها
+            runJob(context, docType, settings, if (station.isA4) route.stations.first() else station, route, generate)
         }
 
     /**

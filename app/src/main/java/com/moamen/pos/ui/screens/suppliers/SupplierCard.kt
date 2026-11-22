@@ -25,10 +25,12 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.moamen.pos.R
 import com.moamen.pos.data.model.Supplier
 import com.moamen.pos.ui.icons.Delete
 import com.moamen.pos.ui.icons.Edit
@@ -72,7 +74,11 @@ fun SupplierCard(
                     modifier = Modifier.size(40.dp),
                 ) {
                     Box(contentAlignment = Alignment.Center) {
-                        Icon(Icons.Default.LocalShipping, contentDescription = "مورد", tint = Amber600)
+                        Icon(
+                            Icons.Default.LocalShipping,
+                            contentDescription = stringResource(R.string.suppliers_supplier_card_4),
+                            tint = Amber600,
+                        )
                     }
                 }
 
@@ -88,7 +94,7 @@ fun SupplierCard(
                         overflow = TextOverflow.Ellipsis,
                     )
                     Text(
-                        text = "${supplier.category} • هاتف: ${supplier.phone.ifBlank { "غير مسجل" }}",
+                        text = stringResource(R.string.suppliers_supplier_card_1, supplier.category, supplier.phone.ifBlank { "غير مسجل" }),
                         fontSize = 11.sp,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         maxLines = 1,
@@ -106,7 +112,11 @@ fun SupplierCard(
                         color = if (supplier.balance > 0L) PosDanger.copy(alpha = 0.12f) else PosSuccess.copy(alpha = 0.12f),
                     ) {
                         Text(
-                            text = if (supplier.balance > 0L) "مستحق: ${Money.format(supplier.balance)} $currencySymbol" else "الحساب خالص",
+                            text = if (supplier.balance > 0L) stringResource(
+                                R.string.suppliers_supplier_card_3,
+                                Money.format(supplier.balance),
+                                currencySymbol,
+                            ) else stringResource(R.string.purchases_purchase_supplier_1),
                             color = if (supplier.balance > 0L) PosDanger else PosSuccess,
                             fontSize = 11.sp,
                             fontWeight = FontWeight.Bold,
@@ -119,7 +129,7 @@ fun SupplierCard(
                     if (supplier.balance > 0L) {
                         Spacer(modifier = Modifier.height(2.dp))
                         Text(
-                            text = "سداد دفعة 💵",
+                            text = stringResource(R.string.suppliers_supplier_card_2),
                             fontSize = 10.sp,
                             color = PosPrimary,
                             fontWeight = FontWeight.Bold,
@@ -131,7 +141,7 @@ fun SupplierCard(
                 IconButton(onClick = onEdit) {
                     Icon(
                         Icons.Default.Edit,
-                        contentDescription = "تعديل",
+                        contentDescription = stringResource(R.string.common_edit),
                         tint = PosPrimary.copy(alpha = 0.8f),
                         modifier = Modifier.size(18.dp),
                     )
@@ -140,7 +150,7 @@ fun SupplierCard(
                 IconButton(onClick = onDelete) {
                     Icon(
                         Icons.Default.Delete,
-                        contentDescription = "حذف",
+                        contentDescription = stringResource(R.string.common_delete),
                         tint = MaterialTheme.colorScheme.error.copy(alpha = 0.7f),
                         modifier = Modifier.size(18.dp),
                     )

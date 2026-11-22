@@ -36,12 +36,14 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.DialogProperties
+import com.moamen.pos.R
 import com.moamen.pos.data.model.Customer
 import com.moamen.pos.ui.icons.CreditCard
 import com.moamen.pos.ui.icons.LocalAtm
@@ -88,7 +90,7 @@ fun CustomerDebtPaymentDialog(
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Icon(Icons.Default.CreditCard, contentDescription = null, tint = PosPrimary, modifier = Modifier.size(22.dp))
                     Spacer(modifier = Modifier.width(8.dp))
-                    Text("سداد مديونية: ${customer.name}", fontWeight = FontWeight.Bold, fontSize = 16.sp)
+                    Text(stringResource(R.string.customers_customer_debt_6, customer.name), fontWeight = FontWeight.Bold, fontSize = 16.sp)
                 }
             },
             text = {
@@ -110,7 +112,11 @@ fun CustomerDebtPaymentDialog(
                             horizontalArrangement = Arrangement.SpaceBetween,
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
-                            Text("إجمالي المديونية الحالية:", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Text(
+                                stringResource(R.string.customers_customer_debt_3),
+                                fontSize = 12.sp,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
                             Text(
                                 text = "${Money.format(customer.creditBalance)} $currencySymbol",
                                 fontWeight = FontWeight.ExtraBold,
@@ -128,14 +134,14 @@ fun CustomerDebtPaymentDialog(
                         FilterChip(
                             selected = amountText == Money.format(customer.creditBalance).replace(",", ""),
                             onClick = { amountText = Money.format(customer.creditBalance).replace(",", "") },
-                            label = { Text("كامل المبلغ", fontSize = 11.sp) },
+                            label = { Text(stringResource(R.string.customers_customer_debt_8), fontSize = 11.sp) },
                         )
                         if (customer.creditBalance >= 2000L) {
                             val half = customer.creditBalance / 2L
                             FilterChip(
                                 selected = amountText == Money.format(half).replace(",", ""),
                                 onClick = { amountText = Money.format(half).replace(",", "") },
-                                label = { Text("النصف (${Money.format(half)})", fontSize = 11.sp) },
+                                label = { Text(stringResource(R.string.customers_customer_debt_4, Money.format(half)), fontSize = 11.sp) },
                             )
                         }
                     }
@@ -143,7 +149,7 @@ fun CustomerDebtPaymentDialog(
                     OutlinedTextField(
                         value = amountText,
                         onValueChange = { amountText = it },
-                        label = { Text("المبلغ المسدد ($currencySymbol)") },
+                        label = { Text(stringResource(R.string.customers_customer_debt_1, currencySymbol)) },
                         singleLine = true,
                         isError = !isValid && amountText.isNotBlank(),
                         shape = RoundedCornerShape(10.dp),
@@ -155,7 +161,7 @@ fun CustomerDebtPaymentDialog(
                     )
 
                     Text(
-                        "طريقة التحصيل:",
+                        stringResource(R.string.customers_customer_debt_7),
                         fontSize = 12.sp,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -166,9 +172,13 @@ fun CustomerDebtPaymentDialog(
                         horizontalArrangement = Arrangement.spacedBy(6.dp),
                     ) {
                         listOf(
-                            Triple("نقدي", "نقدي", Icons.Default.LocalAtm),
-                            Triple("بطاقة", "بطاقة", Icons.Default.CreditCard),
-                            Triple("QR", "محفظة QR", Icons.Default.QrCode),
+                            Triple(stringResource(R.string.common_cash), stringResource(R.string.common_cash), Icons.Default.LocalAtm),
+                            Triple(
+                                stringResource(R.string.customers_customer_debt_5),
+                                stringResource(R.string.customers_customer_debt_5),
+                                Icons.Default.CreditCard,
+                            ),
+                            Triple("QR", stringResource(R.string.customers_customer_debt_9), Icons.Default.QrCode),
                         ).forEach { (m, label, icon) ->
                             FilterChip(
                                 selected = method == m,
@@ -188,12 +198,12 @@ fun CustomerDebtPaymentDialog(
                     colors = ButtonDefaults.buttonColors(containerColor = PosSuccess),
                     shape = RoundedCornerShape(8.dp),
                 ) {
-                    Text("تأكيد السداد", fontWeight = FontWeight.Bold)
+                    Text(stringResource(R.string.customers_customer_debt_2), fontWeight = FontWeight.Bold)
                 }
             },
             dismissButton = {
                 TextButton(onClick = onDismiss) {
-                    Text("إلغاء")
+                    Text(stringResource(R.string.common_cancel))
                 }
             },
         )

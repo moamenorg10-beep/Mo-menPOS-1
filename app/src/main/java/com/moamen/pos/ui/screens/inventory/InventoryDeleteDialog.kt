@@ -29,11 +29,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
+import com.moamen.pos.R
 import com.moamen.pos.data.model.Ingredient
 import com.moamen.pos.ui.icons.Delete
 import com.moamen.pos.ui.theme.PosDanger
@@ -68,11 +70,16 @@ fun InventoryDeleteDialog(
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Icon(Icons.Default.Delete, contentDescription = null, tint = PosDanger)
                         Spacer(modifier = Modifier.width(8.dp))
-                        Text("حذف المادة الخام من المخزن", fontWeight = FontWeight.Bold, fontSize = 16.sp, color = MaterialTheme.colorScheme.onSurface)
+                        Text(
+                            stringResource(R.string.inventory_delete_dialog_4),
+                            fontWeight = FontWeight.Bold,
+                            fontSize = 16.sp,
+                            color = MaterialTheme.colorScheme.onSurface,
+                        )
                     }
                     Spacer(modifier = Modifier.height(10.dp))
                     Text(
-                        text = "هل أنت متأكد من حذف المادة الخام (${ing.name}) نهائياً من المخزن؟",
+                        text = stringResource(R.string.inventory_delete_dialog_5, ing.name),
                         fontSize = 13.5.sp,
                         color = MaterialTheme.colorScheme.onSurface,
                     )
@@ -85,7 +92,7 @@ fun InventoryDeleteDialog(
                             border = BorderStroke(1.dp, PosDanger.copy(alpha = 0.3f)),
                         ) {
                             Text(
-                                text = "تنبيه: هذه المادة مرتبطة بوصفات تصنيع أو فواتير. يمكنك إزالة جميع ارتباطاتها والمسح نهائياً بالضغط على (حذف إجباري وتفريغ).",
+                                text = stringResource(R.string.inventory_delete_dialog_1),
                                 fontSize = 11.5.sp,
                                 color = PosDanger,
                                 modifier = Modifier.padding(10.dp),
@@ -105,7 +112,7 @@ fun InventoryDeleteDialog(
                                 uiState.showForceDeleteOption = false
                             },
                         ) {
-                            Text("إلغاء", color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Text(stringResource(R.string.common_cancel), color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                         Spacer(modifier = Modifier.width(8.dp))
                         if (uiState.showForceDeleteOption) {
@@ -124,7 +131,7 @@ fun InventoryDeleteDialog(
                                 colors = ButtonDefaults.buttonColors(containerColor = PosDanger),
                                 shape = RoundedCornerShape(8.dp),
                             ) {
-                                Text("حذف إجباري وتفريغ", color = Color.White, fontWeight = FontWeight.Bold)
+                                Text(stringResource(R.string.inventory_delete_dialog_2), color = Color.White, fontWeight = FontWeight.Bold)
                             }
                         } else {
                             Button(
@@ -141,7 +148,7 @@ fun InventoryDeleteDialog(
                                 colors = ButtonDefaults.buttonColors(containerColor = PosDanger),
                                 shape = RoundedCornerShape(8.dp),
                             ) {
-                                Text("حذف المادة", color = Color.White, fontWeight = FontWeight.Bold)
+                                Text(stringResource(R.string.inventory_delete_dialog_3), color = Color.White, fontWeight = FontWeight.Bold)
                             }
                         }
                     }

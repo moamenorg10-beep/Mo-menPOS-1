@@ -84,6 +84,8 @@ object PrinterSettingsStore {
             appDiscountEnabled = AppSettingsManager.isManualDiscountEnabled(context),
             appTableNumbersEnabled = AppSettingsManager.isTableNumbersEnabled(context),
             tableLabel = context.getString(R.string.receipt_table_label),
+            wideReportHint =
+                if (AppSettingsManager.isA4PrintingEnabled(context)) context.getString(R.string.report_wide_a4_hint) else "",
         )
     }
 

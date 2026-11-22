@@ -12,13 +12,11 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
+import com.moamen.pos.R
 import com.moamen.pos.util.AppDateFormatter
 import com.moamen.pos.util.AppDispatchers
 import com.moamen.pos.util.AppLog
 import com.moamen.pos.util.BackupHelper
-import com.moamen.pos.util.PrintDispatcher
-import com.moamen.pos.util.PrintDocType
-import com.moamen.pos.util.PrinterConfigManager
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -73,7 +71,13 @@ internal fun ReportExportHost(
                                 false
                             }
                         }
-                    Toast.makeText(context, if (saved) "تم حفظ التقرير كملف PDF" else "تعذّر حفظ ملف PDF", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(
+                        context,
+                        if (saved) context.getString(
+                            R.string.reports_report_export_host_4,
+                        ) else context.getString(R.string.reports_report_export_host_2),
+                        Toast.LENGTH_SHORT,
+                    ).show()
                 }
             }
         }
@@ -103,40 +107,29 @@ internal fun ReportExportHost(
                                 false
                             }
                         }
-                    Toast.makeText(context, if (saved) "تم حفظ التقرير كملف CSV" else "تعذّر حفظ ملف CSV", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(
+                        context,
+                        if (saved) context.getString(
+                            R.string.reports_report_export_host_3,
+                        ) else context.getString(R.string.reports_report_export_host_1),
+                        Toast.LENGTH_SHORT,
+                    ).show()
                 }
             }
         }
 
-    // الطباعة الحرارية: صورة Raster للتقرير عبر مسار الطباعة الحالي (يتحمّل العربية والأعمدة العريضة)
+    // الطباعة: القالب المضغوط (صورة Raster للحراري، يتحمّل العربية والأعمدة العريضة)، أو القالب الكامل PDF لو التقرير
+    // اتوجّه لمحطة A4 (المرحلة 7). نوع المستند من [ReportExportJob.docType] (مستندات المخزن في المرحلة 8).
     fun printThermal(job: ReportExportJob) {
         scope.launch {
-            val settings = PrinterConfigManager.getSettings(context)
-            var notice: String? = null
-            val result: Result<String> =
-                try {
-                    val outcome =
-                        PrintDispatcher.print(context, PrintDocType.REPORT, settings) { s ->
-                            ReportRenderer.buildThermalBytes(job.table, job.meta, s)
-                        }
-                    notice = outcome.notice(context)
-                    outcome.result
-                } catch (e: CancellationException) {
-                    throw e
-                } catch (e: java.io.IOException) {
-                    Result.failure(e)
-                } catch (e: SecurityException) {
-                    Result.failure(e)
-                } catch (e: IllegalArgumentException) {
-                    Result.failure(e)
-                } catch (e: IllegalStateException) {
-                    Result.failure(e)
-                }
+            val printed = ReportPrinting.send(context, job.docType, job)
             val message =
-                result.fold(
-                    onSuccess = { "تم إرسال التقرير إلى الطابعة" },
+                printed.result.fold(
+                    onSuccess = {
+                        if (printed.viaSystemDialog) context.getString(R.string.print_a4_dialog_opened) else "تم إرسال التقرير إلى الطابعة"
+                    },
                     onFailure = { it.message ?: "تعذّرت الطباعة" },
-                ) + (notice?.let { "\n$it" } ?: "")
+                ) + (printed.notice?.let { "\n$it" } ?: "")
             Toast.makeText(context, message, Toast.LENGTH_LONG).show()
         }
     }

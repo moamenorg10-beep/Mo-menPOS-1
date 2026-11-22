@@ -28,10 +28,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.moamen.pos.R
 import com.moamen.pos.ui.icons.ArrowBack
 import com.moamen.pos.ui.icons.FlashOff
 import com.moamen.pos.ui.icons.FlashOn
@@ -103,7 +105,7 @@ private fun ScannerTopButtonsRow(
             ) {
                 Icon(
                     imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                    contentDescription = "رجوع",
+                    contentDescription = stringResource(R.string.barcode_back),
                     tint = Color.White,
                 )
             }
@@ -127,7 +129,7 @@ private fun ScannerTopButtonsRow(
                 )
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(
-                    text = "الماسح الذكي نشط",
+                    text = stringResource(R.string.barcode_smart_active),
                     color = Color.White,
                     fontSize = 12.5.sp,
                     fontWeight = FontWeight.Bold,
@@ -153,7 +155,7 @@ private fun ScannerTopButtonsRow(
                 ) {
                     Icon(
                         imageVector = if (uiState.isTorchEnabled) Icons.Default.FlashOn else Icons.Default.FlashOff,
-                        contentDescription = "كشاف",
+                        contentDescription = stringResource(R.string.barcode_torch),
                         tint = if (uiState.isTorchEnabled) Color.Black else Color.White,
                     )
                 }
@@ -179,7 +181,7 @@ private fun ScannerTopButtonsRow(
                 ) {
                     Icon(
                         imageVector = Icons.Default.FlipCameraAndroid,
-                        contentDescription = "تبديل الكاميرا",
+                        contentDescription = stringResource(R.string.barcode_switch_camera),
                         tint = Color.White,
                     )
                 }
@@ -227,7 +229,7 @@ private fun ScannerTargetModeSwitcher(uiState: CameraScannerState) {
                     )
                     Spacer(modifier = Modifier.width(6.dp))
                     Text(
-                        text = mode.title,
+                        text = stringResource(mode.titleRes),
                         color = if (isSelected) Color.White else Slate400,
                         fontSize = 12.sp,
                         fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
@@ -247,7 +249,7 @@ private fun ScannerHintChip(uiState: CameraScannerState) {
         border = BorderStroke(1.dp, WhiteOverlay10),
     ) {
         Text(
-            text = uiState.targetMode.hint,
+            text = stringResource(uiState.targetMode.hintRes),
             color = Slate200,
             fontSize = 11.5.sp,
             fontWeight = FontWeight.Medium,

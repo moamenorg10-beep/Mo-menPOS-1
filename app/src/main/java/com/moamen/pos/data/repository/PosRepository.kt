@@ -8,6 +8,7 @@ import com.moamen.pos.data.dao.ReportDao
 import com.moamen.pos.data.model.AppResult
 import com.moamen.pos.data.model.AuditAction
 import com.moamen.pos.data.model.AuditEntity
+import com.moamen.pos.data.model.CartDraftRow
 import com.moamen.pos.data.model.CartItem
 import com.moamen.pos.data.model.CashTransaction
 import com.moamen.pos.data.model.Category
@@ -27,6 +28,7 @@ import com.moamen.pos.data.model.ProductCostAnalysis
 import com.moamen.pos.data.model.ProductView
 import com.moamen.pos.data.model.PurchaseInvoice
 import com.moamen.pos.data.model.PurchaseItem
+import com.moamen.pos.data.model.PurchaseReturnWithItems
 import com.moamen.pos.data.model.Recipe
 import com.moamen.pos.data.model.RemovalOutcome
 import com.moamen.pos.data.model.ReturnItem
@@ -189,6 +191,10 @@ class PosRepository(
     fun getPurchaseItemsForInvoice(invoiceId: Long): Flow<List<PurchaseItem>> = dao.getPurchaseItemsForInvoice(invoiceId)
 
     suspend fun getPurchaseItemsForInvoiceSync(invoiceId: Long): List<PurchaseItem> = dao.getPurchaseItemsForInvoiceSync(invoiceId)
+
+    /** مرتجعات فاتورة شراء مع بنودها (لطباعة إيصال المرتجع، المرحلة 8). الأحدث أولاً. */
+    suspend fun getPurchaseReturnsWithItems(invoiceId: Long): List<PurchaseReturnWithItems> =
+        dao.getPurchaseReturnsForInvoiceSync(invoiceId).map { PurchaseReturnWithItems(it, dao.getPurchaseReturnItemsSync(it.id)) }
 
     suspend fun insertPurchaseInvoice(invoice: PurchaseInvoice): Long = dao.insertPurchaseInvoice(invoice)
 
@@ -391,6 +397,13 @@ class PosRepository(
         heldInvoice: HeldInvoice,
         items: List<HeldInvoiceItem>,
     ): Long = dao.insertHeldInvoiceWithItemsIfTableFree(heldInvoice, items)
+
+    /** مسودة السلة المحفوظة (صف واحد): مسودة الجهاز، بتتقرا وتتكتب وتتمسح من `RoomCartDraftStore`. */
+    suspend fun loadCartDraftRow(): CartDraftRow? = dao.getCartDraftRow()
+
+    suspend fun saveCartDraftRow(row: CartDraftRow) = dao.saveCartDraftRow(row)
+
+    suspend fun clearCartDraftRow() = dao.clearCartDraftRow()
 
     suspend fun deleteHeldInvoice(id: Long) {
         dao.deleteHeldInvoiceItems(id)

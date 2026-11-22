@@ -24,8 +24,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.moamen.pos.R
 import com.moamen.pos.data.CategoryNames
 import com.moamen.pos.data.StockCategories
 import com.moamen.pos.ui.icons.Add
@@ -59,7 +61,7 @@ fun InventoryScreen(
             if (uri != null && csvContent != null) {
                 val success = BackupHelper.writeTextToUri(context, uri, csvContent)
                 if (success) {
-                    Toast.makeText(context, "تم تصدير المخزون إلى ملف Excel بنجاح!", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(context, context.getString(R.string.inventory_screen_2), Toast.LENGTH_SHORT).show()
                 }
             }
             uiState.pendingCsvContent = null
@@ -115,6 +117,7 @@ fun InventoryScreen(
                 viewModel = viewModel,
                 inventoryViewModel = inventoryViewModel,
                 uiState = uiState,
+                appSettings = appSettings,
                 onBack = onBack,
                 createCsvLauncher = createCsvLauncher,
                 importCsvLauncher = importCsvLauncher,
@@ -127,7 +130,7 @@ fun InventoryScreen(
                 contentColor = Color.White,
                 modifier = Modifier.testTag("add_ingredient_fab"),
             ) {
-                Icon(Icons.Default.Add, contentDescription = "إضافة مادة خام")
+                Icon(Icons.Default.Add, contentDescription = stringResource(R.string.inventory_screen_1))
             }
         },
     ) { innerPadding ->
@@ -242,6 +245,7 @@ fun InventoryScreen(
         InventoryHistoryDialog(
             ing = ing,
             uiState = uiState,
+            appSettings = appSettings,
         )
     }
 

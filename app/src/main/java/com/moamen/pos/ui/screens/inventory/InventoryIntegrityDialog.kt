@@ -27,12 +27,14 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
+import com.moamen.pos.R
 import com.moamen.pos.ui.icons.CheckCircle
 import com.moamen.pos.ui.icons.Warning
 import com.moamen.pos.ui.theme.PosDanger
@@ -70,7 +72,7 @@ fun InventoryIntegrityDialog(uiState: InventoryScreenState) {
                             modifier = Modifier.size(24.dp),
                         )
                         Text(
-                            "فحص سلامة ربط المخزون",
+                            stringResource(R.string.inventory_integrity_dialog_3),
                             fontWeight = FontWeight.Bold,
                             fontSize = 17.sp,
                             color = if (violations.isEmpty()) PosSuccess else PosDanger,
@@ -79,13 +81,13 @@ fun InventoryIntegrityDialog(uiState: InventoryScreenState) {
                     Spacer(modifier = Modifier.height(12.dp))
                     if (violations.isEmpty()) {
                         Text(
-                            "جميع المنتجات سليمة ومربوطة بالمخزون بدقة تامة (0 مخالفات).",
+                            stringResource(R.string.inventory_integrity_dialog_2),
                             fontSize = 14.sp,
                             color = MaterialTheme.colorScheme.onSurface,
                         )
                     } else {
                         Text(
-                            "تم اكتشاف ${violations.size} مخالفة في ربط المنتجات بالمخزون:",
+                            stringResource(R.string.inventory_integrity_dialog_1, violations.size),
                             fontWeight = FontWeight.SemiBold,
                             fontSize = 13.sp,
                             color = PosDanger,
@@ -103,7 +105,7 @@ fun InventoryIntegrityDialog(uiState: InventoryScreenState) {
                                 ) {
                                     Column(modifier = Modifier.padding(8.dp)) {
                                         Text(
-                                            "منتج رقم: ${v.productId} (${v.rule})",
+                                            stringResource(R.string.inventory_integrity_dialog_4, v.productId, v.rule),
                                             fontWeight = FontWeight.Bold,
                                             fontSize = 12.sp,
                                             color = MaterialTheme.colorScheme.primary,
@@ -121,7 +123,7 @@ fun InventoryIntegrityDialog(uiState: InventoryScreenState) {
                     Spacer(modifier = Modifier.height(16.dp))
                     Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
                         TextButton(onClick = { uiState.showIntegrityAuditDialog = false }) {
-                            Text("إغلاق")
+                            Text(stringResource(R.string.common_close))
                         }
                     }
                 }

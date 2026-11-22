@@ -13,6 +13,7 @@ import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.content.ContextCompat
 import com.google.mlkit.vision.barcode.BarcodeScanner
 import com.google.mlkit.vision.common.InputImage
+import com.moamen.pos.R
 import java.util.concurrent.ExecutorService
 
 /** معاينة الكاميرا الحية بكامل الشاشة وتحليل الإطارات بـ ML Kit وإبلاغ الباركود المكتشف. */
@@ -82,9 +83,9 @@ fun CameraPreviewLayer(
                                                 uiState.scanStatusMessage =
                                                     msg.ifBlank {
                                                         if (success) {
-                                                            "تمت إضافة الصنف بنجاح"
+                                                            ctx.getString(R.string.barcode_scan_added)
                                                         } else {
-                                                            "لم يتم العثور على الصنف في المخزون"
+                                                            ctx.getString(R.string.barcode_scan_not_in_stock)
                                                         }
                                                     }
                                                 uiState.showScanSuccessBadge = true

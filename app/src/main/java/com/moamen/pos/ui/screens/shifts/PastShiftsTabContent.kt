@@ -20,10 +20,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.moamen.pos.R
 import com.moamen.pos.data.model.Shift
 import com.moamen.pos.data.model.ShiftStatus
 import com.moamen.pos.ui.components.LazyKeys
@@ -61,13 +63,13 @@ fun PastShiftsTabContent(
                 }
                 Spacer(modifier = Modifier.height(14.dp))
                 Text(
-                    text = "لا توجد ورديات سابقة مغلقة",
+                    text = stringResource(R.string.shifts_past_shifts_tab_content_2),
                     fontWeight = FontWeight.Bold,
                     fontSize = 16.sp,
                     color = MaterialTheme.colorScheme.onSurface,
                 )
                 Text(
-                    text = "عند إغلاق وردية كاشير، سيتم حفظ تقرير Z النهائي وإحصائياته هنا تلقائياً.",
+                    text = stringResource(R.string.shifts_past_shifts_tab_content_1),
                     fontSize = 12.sp,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     textAlign = TextAlign.Center,

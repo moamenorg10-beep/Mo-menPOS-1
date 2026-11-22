@@ -40,16 +40,19 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.moamen.pos.R
 import com.moamen.pos.data.DocumentNumbers
 import com.moamen.pos.data.PurchaseReturnReport
 import com.moamen.pos.data.model.PurchaseInvoice
 import com.moamen.pos.data.model.PurchaseItem
 import com.moamen.pos.data.model.PurchasePaymentType
+import com.moamen.pos.data.model.PurchaseReturnWithItems
 import com.moamen.pos.ui.components.LazyKeys
 import com.moamen.pos.ui.icons.Search
 import com.moamen.pos.ui.screens.CancelInvoiceCardFrame
@@ -68,6 +71,7 @@ import com.moamen.pos.ui.theme.Rose600
 import com.moamen.pos.ui.viewmodel.PosViewModel
 import com.moamen.pos.ui.viewmodel.SuppliersViewModel
 import com.moamen.pos.util.AppDateFormatter
+import com.moamen.pos.util.AppSettingsManager
 import com.moamen.pos.util.Money
 import com.moamen.pos.util.Qty
 import com.moamen.pos.util.asLtr
@@ -100,6 +104,8 @@ fun CreatePurchaseReturnTab(
     var reason by rememberSaveable { mutableStateOf("") }
     var showConfirmation by rememberSaveable { mutableStateOf(false) }
     var processing by rememberSaveable { mutableStateOf(false) }
+    // إيصال المرتجع اللي لسه متسأل عن طباعته (المرحلة 8)
+    var printPrompt by remember { mutableStateOf<PurchaseReturnWithItems?>(null) }
 
     val filteredInvoices =
         purchaseInvoices.filter { invoice ->
@@ -169,8 +175,14 @@ fun CreatePurchaseReturnTab(
                         value = searchQuery,
                         onValueChange = { searchQuery = it },
                         modifier = Modifier.fillMaxWidth().testTag("purchase_return_search"),
-                        placeholder = { Text("بحث برقم الفاتورة أو المورد...", maxLines = 1, overflow = TextOverflow.Ellipsis) },
-                        leadingIcon = { Icon(Icons.Default.Search, contentDescription = "بحث برقم الفاتورة أو المورد", tint = Color.Gray) },
+                        placeholder = { Text(stringResource(R.string.common_24), maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                        leadingIcon = {
+                            Icon(
+                                Icons.Default.Search,
+                                contentDescription = stringResource(R.string.returns_create_purchase_3),
+                                tint = Color.Gray,
+                            )
+                        },
                         singleLine = true,
                         shape = RoundedCornerShape(12.dp),
                     )
@@ -179,15 +191,15 @@ fun CreatePurchaseReturnTab(
                     InvoiceStatusFilterChips(
                         selectedFilter = selectedFilter,
                         onFilterSelected = { selectedFilter = it },
-                        activeLabel = "قابلة للإرجاع",
-                        doneLabel = "مرتجعة",
+                        activeLabel = stringResource(R.string.returns_create_purchase_1),
+                        doneLabel = stringResource(R.string.common_5),
                         accent = Rose600,
                         doneKey = INVOICE_FILTER_RETURNED,
                     )
                 }
             }
             if (filteredInvoices.isEmpty()) {
-                item { Text("لا توجد فواتير مشتريات مطابقة لخيارات البحث", color = MaterialTheme.colorScheme.onSurfaceVariant) }
+                item { Text(stringResource(R.string.cancel_invoice_dialog_7), color = MaterialTheme.colorScheme.onSurfaceVariant) }
             } else {
                 items(filteredInvoices, key = { LazyKeys.purchase(it.id) }) { invoice ->
                     ReturnPurchaseInvoiceCard(
@@ -211,8 +223,16 @@ fun CreatePurchaseReturnTab(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
-                        Text("فاتورة توريد ${invoiceNumberLtr(invoice.invoiceNumber)}", fontWeight = FontWeight.Bold, color = PosPrimary)
-                        Text("المورد: ${invoice.supplierName}", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        Text(
+                            stringResource(R.string.common_13, invoiceNumberLtr(invoice.invoiceNumber)),
+                            fontWeight = FontWeight.Bold,
+                            color = PosPrimary,
+                        )
+                        Text(
+                            stringResource(R.string.common_4, invoice.supplierName),
+                            fontSize = 12.sp,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
                     }
                     TextButton(onClick = {
                         selectedInvoice = null
@@ -220,11 +240,11 @@ fun CreatePurchaseReturnTab(
                         isLoadingInvoiceItems = false
                         invoiceItemsLoadError = null
                         returnQuantities.clear()
-                    }) { Text("تغيير", maxLines = 1, softWrap = false) }
+                    }) { Text(stringResource(R.string.common_27), maxLines = 1, softWrap = false) }
                 }
             }
             if (isLoadingInvoiceItems) {
-                item { Text("جارٍ تحميل أصناف فاتورة التوريد...", color = MaterialTheme.colorScheme.onSurfaceVariant) }
+                item { Text(stringResource(R.string.returns_create_purchase_8), color = MaterialTheme.colorScheme.onSurfaceVariant) }
             } else if (invoiceItemsLoadError != null) {
                 item {
                     Text(
@@ -235,7 +255,7 @@ fun CreatePurchaseReturnTab(
             } else if (invoiceItems.isEmpty()) {
                 item {
                     Text(
-                        "لا توجد أصناف في فاتورة التوريد هذه.",
+                        stringResource(R.string.returns_create_purchase_14),
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
@@ -256,11 +276,19 @@ fun CreatePurchaseReturnTab(
                             Column(modifier = Modifier.weight(1f)) {
                                 Text(item.itemName, fontWeight = FontWeight.Bold)
                                 Text(
-                                    "المستلم: ${item.quantity.formatQty()} ${item.unit} • المتبقي للإرجاع: ${maxQty.formatQty()} ${item.unit}",
+                                    stringResource(
+                                        R.string.returns_create_purchase_2,
+                                        item.quantity.formatQty(),
+                                        item.unit,
+                                        maxQty.formatQty(),
+                                    ),
                                     fontSize = 11.sp,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 )
-                                Text("تكلفة الوحدة: ${Money.formatCost(item.unitCostMilli)} $currency", fontSize = 11.sp)
+                                Text(
+                                    stringResource(R.string.returns_create_purchase_6, Money.formatCost(item.unitCostMilli), currency),
+                                    fontSize = 11.sp,
+                                )
                             }
                             OutlinedTextField(
                                 value = if (selectedQty == 0.0) "" else formatReturnQuantity(selectedQty),
@@ -274,7 +302,7 @@ fun CreatePurchaseReturnTab(
                                         }
                                     }
                                 },
-                                label = { Text("الكمية") },
+                                label = { Text(stringResource(R.string.recipe_engine_screen_4)) },
                                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                                 singleLine = true,
                                 modifier = Modifier.width(104.dp),
@@ -284,15 +312,23 @@ fun CreatePurchaseReturnTab(
                 }
             }
             item {
-                Text("طريقة التسوية", fontWeight = FontWeight.Bold)
+                Text(stringResource(R.string.returns_create_purchase_13), fontWeight = FontWeight.Bold)
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    FilterChip(selected = refundMethod == "CASH", onClick = { refundMethod = "CASH" }, label = { Text("رد نقدي") })
-                    FilterChip(selected = refundMethod != "CASH", onClick = { refundMethod = "SUPPLIER_BALANCE" }, label = { Text("خصم من حساب المورد") })
+                    FilterChip(
+                        selected = refundMethod == "CASH",
+                        onClick = { refundMethod = "CASH" },
+                        label = { Text(stringResource(R.string.returns_create_purchase_10)) },
+                    )
+                    FilterChip(
+                        selected = refundMethod != "CASH",
+                        onClick = { refundMethod = "SUPPLIER_BALANCE" },
+                        label = { Text(stringResource(R.string.returns_create_purchase_9)) },
+                    )
                 }
                 OutlinedTextField(
                     value = reason,
                     onValueChange = { reason = it },
-                    label = { Text("سبب الإرجاع") },
+                    label = { Text(stringResource(R.string.returns_create_purchase_11)) },
                     modifier = Modifier.fillMaxWidth(),
                     singleLine = true,
                 )
@@ -304,7 +340,7 @@ fun CreatePurchaseReturnTab(
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        Text("مبلغ التسوية", fontWeight = FontWeight.Bold)
+                        Text(stringResource(R.string.returns_create_purchase_15), fontWeight = FontWeight.Bold)
                         Text("${Money.format(refundTotal)} $currency", fontWeight = FontWeight.ExtraBold, color = PosDanger)
                     }
                 }
@@ -314,7 +350,7 @@ fun CreatePurchaseReturnTab(
                     modifier = Modifier.fillMaxWidth().padding(top = 10.dp).testTag("btn_process_purchase_return"),
                     colors = ButtonDefaults.buttonColors(containerColor = PosDanger),
                 ) {
-                    Text("تنفيذ مرتجع المشتريات", fontWeight = FontWeight.Bold)
+                    Text(stringResource(R.string.returns_create_purchase_7), fontWeight = FontWeight.Bold)
                 }
             }
         }
@@ -325,8 +361,8 @@ fun CreatePurchaseReturnTab(
         val invoice = invoiceForConfirmation
         AlertDialog(
             onDismissRequest = { showConfirmation = false },
-            title = { Text("تأكيد مرتجع فاتورة التوريد") },
-            text = { Text("سيتم إرجاع المواد وتسوية ${Money.format(refundTotal)} $currency مع المورد. لا يمكن تجاوز الكميات المتبقية.") },
+            title = { Text(stringResource(R.string.returns_create_purchase_5)) },
+            text = { Text(stringResource(R.string.returns_create_purchase_12, Money.format(refundTotal), currency)) },
             confirmButton = {
                 Button(onClick = {
                     showConfirmation = false
@@ -344,6 +380,9 @@ fun CreatePurchaseReturnTab(
                         processing = false
                         Toast.makeText(context, if (success) "$message (${Money.format(amount)} $currency)" else message, Toast.LENGTH_LONG).show()
                         if (success) {
+                            if (AppSettingsManager.isWarehousePrintingEnabled(context)) {
+                                suppliersViewModel.loadPurchaseReturnsWithItems(invoice.id) { printPrompt = it.firstOrNull() }
+                            }
                             selectedInvoice = null
                             invoiceItems = emptyList()
                             returnQuantities.clear()
@@ -351,10 +390,14 @@ fun CreatePurchaseReturnTab(
                             reason = ""
                         }
                     }
-                }) { Text("تأكيد") }
+                }) { Text(stringResource(R.string.cash_drawer_screen_2)) }
             },
-            dismissButton = { TextButton(onClick = { showConfirmation = false }) { Text("رجوع") } },
+            dismissButton = { TextButton(onClick = { showConfirmation = false }) { Text(stringResource(R.string.common_back)) } },
         )
+    }
+
+    printPrompt?.let { returned ->
+        PurchaseReturnPrintPrompt(returned = returned, currency = currency, onDismiss = { printPrompt = null })
     }
 
     InvoicePreviewHost(state = invoicePreview, viewModel = viewModel)
@@ -373,15 +416,15 @@ internal fun ReturnPurchaseInvoiceCard(
     val hasReturns = PurchaseReturnReport.hasReturns(invoice)
     val paymentTypeLabel =
         when (invoice.paymentType) {
-            PurchasePaymentType.CREDIT -> "آجل"
-            PurchasePaymentType.BANK -> "تحويل بنكي"
-            else -> "نقدي"
+            PurchasePaymentType.CREDIT -> stringResource(R.string.common_credit)
+            PurchasePaymentType.BANK -> stringResource(R.string.common_25)
+            else -> stringResource(R.string.common_cash)
         }
 
     CancelInvoiceCardFrame(isCancelled = isCancelled, onClick = onPreviewClick) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(
-                text = "فاتورة توريد ${invoiceNumberLtr(invoice.invoiceNumber)}",
+                text = stringResource(R.string.common_13, invoiceNumberLtr(invoice.invoiceNumber)),
                 fontWeight = FontWeight.Bold,
                 fontSize = 15.sp,
                 color = if (isCancelled) PosDanger else PosPrimary,
@@ -393,9 +436,9 @@ internal fun ReturnPurchaseInvoiceCard(
             CancelStatusChip(
                 label =
                     when {
-                        isCancelled -> "ملغاة"
-                        hasReturns -> "بها مرتجع"
-                        else -> "نشطة"
+                        isCancelled -> stringResource(R.string.common_2)
+                        hasReturns -> stringResource(R.string.returns_create_purchase_4)
+                        else -> stringResource(R.string.common_33)
                     },
                 color =
                     when {
@@ -409,14 +452,14 @@ internal fun ReturnPurchaseInvoiceCard(
         Spacer(modifier = Modifier.height(6.dp))
 
         Text(
-            text = "المورد: ${invoice.supplierName} • ${dateText.asLtr()}",
+            text = stringResource(R.string.common_10, invoice.supplierName, dateText.asLtr()),
             fontSize = 12.sp,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
         )
         Text(
-            text = "نوع الدفع: $paymentTypeLabel • مسدد: ${Money.format(invoice.paidAmount)} $currency",
+            text = stringResource(R.string.cancel_invoice_cards_2, paymentTypeLabel, Money.format(invoice.paidAmount), currency),
             fontSize = 12.sp,
             color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.8f),
             maxLines = 1,
@@ -429,7 +472,7 @@ internal fun ReturnPurchaseInvoiceCard(
             amountText = "${Money.format(invoice.totalAmount)} $currency",
             isCancelled = isCancelled,
             canReturn = !isCancelled,
-            stateLabel = "ملغاة",
+            stateLabel = stringResource(R.string.common_2),
             previewTag = "preview_purchase_return_${invoice.id}",
             returnTag = "select_purchase_return_${invoice.id}",
             onPreviewClick = onPreviewClick,

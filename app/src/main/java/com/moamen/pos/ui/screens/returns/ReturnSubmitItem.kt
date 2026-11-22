@@ -23,10 +23,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.moamen.pos.R
 import com.moamen.pos.data.model.Order
 import com.moamen.pos.data.model.OrderItem
 import com.moamen.pos.ui.icons.AssignmentReturn
@@ -70,12 +72,12 @@ fun LazyListScope.ReturnSubmitItem(
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            text = "إجمالي المبلغ المسترد للعميل",
+                            text = stringResource(R.string.returns_return_submit_item_1),
                             color = Color.White.copy(alpha = 0.7f),
                             fontSize = 12.sp,
                         )
                         Text(
-                            text = "عدد الأصناف المرتجعة: ${totalItemsCount.formatQty()} صنف",
+                            text = stringResource(R.string.returns_return_submit_item_3, totalItemsCount.formatQty()),
                             color = Color.White.copy(alpha = 0.9f),
                             fontSize = 12.sp,
                             fontWeight = FontWeight.Medium,
@@ -112,7 +114,7 @@ fun LazyListScope.ReturnSubmitItem(
                     Icon(Icons.AutoMirrored.Filled.AssignmentReturn, contentDescription = null, tint = Color.White)
                     Spacer(modifier = Modifier.width(8.dp))
                     Text(
-                        text = "تنفيذ الاسترجاع",
+                        text = stringResource(R.string.returns_return_submit_item_2),
                         fontWeight = FontWeight.Bold,
                         fontSize = 15.sp,
                         color = Color.White,

@@ -36,11 +36,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.moamen.pos.R
 import com.moamen.pos.ui.icons.ArrowBack
 import com.moamen.pos.ui.icons.AssignmentReturn
 import com.moamen.pos.ui.icons.Inventory
@@ -91,13 +93,13 @@ fun ReturnsScreen(
                         Spacer(modifier = Modifier.width(10.dp))
                         Column {
                             Text(
-                                text = "إدارة مرتجعات المبيعات والمشتريات",
+                                text = stringResource(R.string.returns_screen_1),
                                 fontWeight = FontWeight.Bold,
                                 color = Color.White,
                                 fontSize = 17.sp,
                             )
                             Text(
-                                text = "إرجاع الفواتير وتسوية المخزون والحسابات",
+                                text = stringResource(R.string.returns_screen_2),
                                 color = Color.White.copy(alpha = 0.8f),
                                 fontSize = 11.sp,
                             )
@@ -111,7 +113,7 @@ fun ReturnsScreen(
                     ) {
                         Icon(
                             Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = "رجوع",
+                            contentDescription = stringResource(R.string.common_back),
                             tint = Color.White,
                         )
                     }
@@ -155,7 +157,7 @@ fun ReturnsScreen(
                             )
                             Spacer(modifier = Modifier.width(6.dp))
                             Text(
-                                text = "مرتجع جديد",
+                                text = stringResource(R.string.returns_screen_3),
                                 fontWeight = if (selectedTab == 0) FontWeight.Bold else FontWeight.Normal,
                                 fontSize = 12.sp,
                                 maxLines = 1,
@@ -172,7 +174,13 @@ fun ReturnsScreen(
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Icon(Icons.Default.Inventory, contentDescription = null, modifier = Modifier.size(16.dp))
                             Spacer(modifier = Modifier.width(4.dp))
-                            Text("مرتجع مشتريات", fontWeight = if (selectedTab == 1) FontWeight.Bold else FontWeight.Normal, fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                            Text(
+                                stringResource(R.string.inventory_history_dialog_3),
+                                fontWeight = if (selectedTab == 1) FontWeight.Bold else FontWeight.Normal,
+                                fontSize = 12.sp,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                            )
                         }
                     },
                     modifier = Modifier.testTag("tab_create_purchase_return"),

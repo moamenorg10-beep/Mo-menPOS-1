@@ -14,8 +14,10 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.moamen.pos.R
 import com.moamen.pos.data.model.Ingredient
 import com.moamen.pos.ui.components.LazyKeys
 import com.moamen.pos.ui.viewmodel.InventoryViewModel
@@ -40,7 +42,9 @@ fun InventoryIngredientList(
             contentAlignment = Alignment.Center,
         ) {
             Text(
-                text = if (uiState.searchQuery.isNotBlank() || uiState.selectedFilter != "ALL") "لا توجد مواد خام تطابق البحث أو الفلتر المطلوب" else "لا توجد مواد خام مسجلة حالياً، أضف مادة للبدء",
+                text = if (uiState.searchQuery.isNotBlank() || uiState.selectedFilter != "ALL") stringResource(
+                    R.string.inventory_ingredient_list_1,
+                ) else stringResource(R.string.inventory_ingredient_list_2),
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 fontSize = 14.sp,
             )

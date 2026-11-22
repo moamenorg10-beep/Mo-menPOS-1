@@ -6,6 +6,8 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.res.stringResource
+import com.moamen.pos.R
 import com.moamen.pos.data.model.ProductView
 import com.moamen.pos.data.model.StockItem
 import com.moamen.pos.ui.screens.ReceiptDialog
@@ -41,8 +43,8 @@ fun PurchasesDialogs(
     uiState.invoicePendingDelete?.let { invoice ->
         AlertDialog(
             onDismissRequest = { uiState.invoicePendingDelete = null },
-            title = { Text("حذف فاتورة التوريد ${invoiceNumberLtr(invoice.invoiceNumber)}؟") },
-            text = { Text("لا يمكن حذف فاتورة مسجلة لها حركة مخزون؛ سيُحذف السجل فقط إذا كان فارغاً.") },
+            title = { Text(stringResource(R.string.purchases_dialogs_1, invoiceNumberLtr(invoice.invoiceNumber))) },
+            text = { Text(stringResource(R.string.purchases_dialogs_2)) },
             confirmButton = {
                 TextButton(
                     onClick = {
@@ -51,10 +53,10 @@ fun PurchasesDialogs(
                         }
                         uiState.invoicePendingDelete = null
                     },
-                ) { Text("حذف") }
+                ) { Text(stringResource(R.string.common_delete)) }
             },
             dismissButton = {
-                TextButton(onClick = { uiState.invoicePendingDelete = null }) { Text("إلغاء") }
+                TextButton(onClick = { uiState.invoicePendingDelete = null }) { Text(stringResource(R.string.common_cancel)) }
             },
         )
     }

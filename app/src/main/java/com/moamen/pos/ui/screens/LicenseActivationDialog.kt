@@ -31,12 +31,14 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
+import com.moamen.pos.R
 import com.moamen.pos.ui.icons.Info
 import com.moamen.pos.ui.icons.Verified
 import com.moamen.pos.ui.theme.Amber100
@@ -88,7 +90,9 @@ fun LicenseActivationDialog(onDismiss: () -> Unit) {
         },
         title = {
             Text(
-                if (isTrial) "الفترة التجريبية للنظام" else "حالة ترخيص البرنامج",
+                if (isTrial) stringResource(
+                    R.string.license_activation_dialog_3,
+                ) else stringResource(R.string.license_activation_dialog_10),
                 fontWeight = FontWeight.Bold,
                 fontSize = 18.sp,
                 textAlign = TextAlign.Center,
@@ -114,10 +118,18 @@ fun LicenseActivationDialog(onDismiss: () -> Unit) {
                         modifier = Modifier.fillMaxWidth(),
                     ) {
                         Column(modifier = Modifier.padding(14.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                            Text("النسخة التجريبية نشطة ⏳", fontWeight = FontWeight.Bold, color = Amber700, fontSize = 15.sp)
+                            Text(
+                                stringResource(R.string.license_activation_dialog_4),
+                                fontWeight = FontWeight.Bold,
+                                color = Amber700,
+                                fontSize = 15.sp,
+                            )
                             Spacer(Modifier.height(4.dp))
                             Text(
-                                if (hoursLeft < 24) "متبقي: $hoursLeft ساعة للاستمتاع بكافة الميزات" else "متبقي: ${state.daysLeft} يوم",
+                                if (hoursLeft < 24) stringResource(
+                                    R.string.license_activation_dialog_13,
+                                    hoursLeft,
+                                ) else stringResource(R.string.license_activation_dialog_14, state.daysLeft),
                                 fontSize = 12.sp,
                                 fontWeight = FontWeight.SemiBold,
                                 color = Amber800,
@@ -127,7 +139,12 @@ fun LicenseActivationDialog(onDismiss: () -> Unit) {
                     Spacer(modifier = Modifier.height(14.dp))
 
                     // 2) كود الجهاز
-                    Text("كود الجهاز: $deviceCode", fontSize = 13.sp, fontWeight = FontWeight.Bold, color = Slate600)
+                    Text(
+                        stringResource(R.string.license_activation_dialog_12, deviceCode),
+                        fontSize = 13.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = Slate600,
+                    )
                     Spacer(modifier = Modifier.height(10.dp))
 
                     // 3) زرار واتساب
@@ -138,7 +155,7 @@ fun LicenseActivationDialog(onDismiss: () -> Unit) {
                         modifier = Modifier.fillMaxWidth().height(44.dp),
                     ) {
                         Text(
-                            "إرسال الكود عبر واتساب للتفعيل",
+                            stringResource(R.string.license_activation_dialog_1),
                             color = Color.White,
                             fontWeight = FontWeight.Bold,
                             fontSize = 13.sp,
@@ -155,7 +172,7 @@ fun LicenseActivationDialog(onDismiss: () -> Unit) {
                             key = it
                             keyError = null
                         },
-                        label = { Text("الصق مفتاح التفعيل هنا") },
+                        label = { Text(stringResource(R.string.activation_screen_1)) },
                         isError = keyError != null,
                         supportingText = { keyError?.let { Text(it, fontSize = 11.sp) } },
                         maxLines = 3,
@@ -169,25 +186,38 @@ fun LicenseActivationDialog(onDismiss: () -> Unit) {
                         modifier = Modifier.fillMaxWidth(),
                     ) {
                         Column(modifier = Modifier.padding(14.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                            Text("النسخة مفعلة بالكامل ✓", fontWeight = FontWeight.Bold, color = Emerald700, fontSize = 15.sp)
+                            Text(
+                                stringResource(R.string.license_activation_dialog_5),
+                                fontWeight = FontWeight.Bold,
+                                color = Emerald700,
+                                fontSize = 15.sp,
+                            )
                             val planDesc =
                                 if (state.plan !=
                                     null
                                 ) {
-                                    "ترخيص احترافي: ${state.plan}"
+                                    stringResource(R.string.license_activation_dialog_7, state.plan)
                                 } else {
-                                    "ترخيص احترافي غير محدود للأعمال (Enterprise)"
+                                    stringResource(R.string.license_activation_dialog_6)
                                 }
                             Text(planDesc, fontSize = 11.sp, color = Emerald800)
                         }
                     }
                     Spacer(modifier = Modifier.height(14.dp))
-                    Text("كود الجهاز: $deviceCode", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = Slate600)
-                    val expText = if (state.expiry != null) "صالح حتى: ${state.expiry}" else "الترخيص: دائم ومستمر بدون انتهاء"
+                    Text(
+                        stringResource(R.string.license_activation_dialog_12, deviceCode),
+                        fontSize = 12.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = Slate600,
+                    )
+                    val expText = if (state.expiry != null) stringResource(
+                        R.string.license_activation_dialog_11,
+                        state.expiry,
+                    ) else stringResource(R.string.license_activation_dialog_2)
                     Text(expText, fontSize = 11.sp, color = Slate500)
                     Spacer(modifier = Modifier.height(6.dp))
                     Text(
-                        "جميع ميزات نقاط البيع، المخزون، الطابعات، وإدارة النوبات مفعلة.",
+                        stringResource(R.string.license_activation_dialog_9),
                         fontSize = 11.sp,
                         color = Color.Gray,
                         textAlign = TextAlign.Center,
@@ -221,7 +251,11 @@ fun LicenseActivationDialog(onDismiss: () -> Unit) {
                 shape = RoundedCornerShape(8.dp),
                 modifier = Modifier.height(44.dp),
             ) {
-                Text(if (hasKey) "تفعيل" else "حسناً", maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(
+                    if (hasKey) stringResource(R.string.license_activation_dialog_8) else stringResource(R.string.common_28),
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
             }
         },
     )

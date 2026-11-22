@@ -30,12 +30,14 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
+import com.moamen.pos.R
 import com.moamen.pos.ui.icons.Close
 import com.moamen.pos.ui.theme.PosPrimary
 import com.moamen.pos.util.Money
@@ -71,7 +73,7 @@ fun StartShiftDialog(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Text(
-                        text = "بدء وردية كاشير جديدة",
+                        text = stringResource(R.string.shifts_start_shift_dialog_4),
                         fontWeight = FontWeight.Black,
                         fontSize = 17.sp,
                         color = MaterialTheme.colorScheme.onSurface,
@@ -80,14 +82,14 @@ fun StartShiftDialog(
                         softWrap = false,
                     )
                     IconButton(onClick = onDismiss) {
-                        Icon(Icons.Default.Close, contentDescription = "إغلاق")
+                        Icon(Icons.Default.Close, contentDescription = stringResource(R.string.common_close))
                     }
                 }
 
                 HorizontalDivider(modifier = Modifier.padding(vertical = 10.dp), color = MaterialTheme.colorScheme.outlineVariant)
 
                 Text(
-                    "اسم الكاشير المسؤول:",
+                    stringResource(R.string.shifts_start_shift_dialog_1),
                     fontSize = 12.sp,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.onSurface,
@@ -107,7 +109,7 @@ fun StartShiftDialog(
                 Spacer(modifier = Modifier.height(12.dp))
 
                 Text(
-                    "عهدة البداية الافتتاحية ($currencySymbol):",
+                    stringResource(R.string.shifts_start_shift_dialog_5, currencySymbol),
                     fontSize = 12.sp,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.onSurface,
@@ -127,7 +129,9 @@ fun StartShiftDialog(
                 )
                 if (!isOpeningCashValid) {
                     Text(
-                        if (requireOpeningCash) "العهدة الافتتاحية مطلوبة: أدخل مبلغاً أكبر من صفر." else "أدخل مبلغاً صالحاً.",
+                        if (requireOpeningCash) stringResource(
+                            R.string.shifts_start_shift_dialog_2,
+                        ) else stringResource(R.string.shifts_close_shift_dialog_1),
                         color = MaterialTheme.colorScheme.error,
                         fontSize = 12.sp,
                         maxLines = 1,
@@ -139,7 +143,7 @@ fun StartShiftDialog(
                 Spacer(modifier = Modifier.height(12.dp))
 
                 Text(
-                    "ملاحظات البداية:",
+                    stringResource(R.string.shifts_start_shift_dialog_7),
                     fontSize = 12.sp,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 1,
@@ -152,7 +156,14 @@ fun StartShiftDialog(
                     onValueChange = { notes = it },
                     modifier = Modifier.fillMaxWidth(),
                     shape = RoundedCornerShape(10.dp),
-                    placeholder = { Text("مثلاً: الوردية الصباحية", maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false) },
+                    placeholder = {
+                        Text(
+                            stringResource(R.string.shifts_start_shift_dialog_6),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                            softWrap = false,
+                        )
+                    },
                     singleLine = true,
                 )
 
@@ -167,7 +178,7 @@ fun StartShiftDialog(
                         modifier = Modifier.weight(1f),
                         shape = RoundedCornerShape(10.dp),
                     ) {
-                        Text("إلغاء", maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+                        Text(stringResource(R.string.common_cancel), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
                     }
 
                     Button(
@@ -179,7 +190,13 @@ fun StartShiftDialog(
                         shape = RoundedCornerShape(10.dp),
                         colors = ButtonDefaults.buttonColors(containerColor = PosPrimary),
                     ) {
-                        Text("بدء الوردية", fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+                        Text(
+                            stringResource(R.string.shifts_start_shift_dialog_3),
+                            fontWeight = FontWeight.Bold,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                            softWrap = false,
+                        )
                     }
                 }
             }

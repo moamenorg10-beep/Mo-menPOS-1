@@ -19,7 +19,9 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
+import com.moamen.pos.R
 import com.moamen.pos.data.model.Customer
 import com.moamen.pos.ui.viewmodel.PartiesViewModel
 import com.moamen.pos.ui.viewmodel.PosViewModel
@@ -41,12 +43,12 @@ fun CustomerProfilePhoneDialogs(
         }
         AlertDialog(
             onDismissRequest = { uiState.showEditPrimaryPhoneDialog = false },
-            title = { Text("تعديل الهاتف الرئيسي") },
+            title = { Text(stringResource(R.string.customers_customer_profile_3)) },
             text = {
                 OutlinedTextField(
                     value = text,
                     onValueChange = { text = it },
-                    label = { Text("رقم الهاتف الرئيسي") },
+                    label = { Text(stringResource(R.string.customers_customer_profile_21)) },
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Phone),
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth(),
@@ -60,10 +62,10 @@ fun CustomerProfilePhoneDialogs(
                             if (ok) uiState.showEditPrimaryPhoneDialog = false
                         }
                     }
-                }) { Text("حفظ") }
+                }) { Text(stringResource(R.string.common_save)) }
             },
             dismissButton = {
-                TextButton(onClick = { uiState.showEditPrimaryPhoneDialog = false }) { Text("إلغاء") }
+                TextButton(onClick = { uiState.showEditPrimaryPhoneDialog = false }) { Text(stringResource(R.string.common_cancel)) }
             },
         )
     }
@@ -72,12 +74,12 @@ fun CustomerProfilePhoneDialogs(
         var text by rememberSaveable { mutableStateOf("") }
         AlertDialog(
             onDismissRequest = { uiState.showAddPhoneDialog = false },
-            title = { Text("إضافة رقم هاتف إضافي") },
+            title = { Text(stringResource(R.string.common_17)) },
             text = {
                 OutlinedTextField(
                     value = text,
                     onValueChange = { text = it },
-                    label = { Text("رقم الهاتف") },
+                    label = { Text(stringResource(R.string.common_3)) },
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Phone),
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth(),
@@ -89,10 +91,10 @@ fun CustomerProfilePhoneDialogs(
                         partiesViewModel.addExtraPhone(liveCustomer.id, text)
                         uiState.showAddPhoneDialog = false
                     }
-                }) { Text("إضافة") }
+                }) { Text(stringResource(R.string.common_add)) }
             },
             dismissButton = {
-                TextButton(onClick = { uiState.showAddPhoneDialog = false }) { Text("إلغاء") }
+                TextButton(onClick = { uiState.showAddPhoneDialog = false }) { Text(stringResource(R.string.common_cancel)) }
             },
         )
     }
@@ -101,12 +103,12 @@ fun CustomerProfilePhoneDialogs(
         var text by remember(phoneToEdit) { mutableStateOf(phoneToEdit.phone) }
         AlertDialog(
             onDismissRequest = { uiState.phoneToEdit = null },
-            title = { Text("تعديل رقم الهاتف") },
+            title = { Text(stringResource(R.string.customers_customer_profile_17)) },
             text = {
                 OutlinedTextField(
                     value = text,
                     onValueChange = { text = it },
-                    label = { Text("رقم الهاتف") },
+                    label = { Text(stringResource(R.string.common_3)) },
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Phone),
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth(),
@@ -118,10 +120,10 @@ fun CustomerProfilePhoneDialogs(
                         partiesViewModel.updateExtraPhone(phoneToEdit.id, text)
                         uiState.phoneToEdit = null
                     }
-                }) { Text("حفظ") }
+                }) { Text(stringResource(R.string.common_save)) }
             },
             dismissButton = {
-                TextButton(onClick = { uiState.phoneToEdit = null }) { Text("إلغاء") }
+                TextButton(onClick = { uiState.phoneToEdit = null }) { Text(stringResource(R.string.common_cancel)) }
             },
         )
     }
@@ -129,8 +131,8 @@ fun CustomerProfilePhoneDialogs(
     uiState.phoneToDelete?.let { p ->
         AlertDialog(
             onDismissRequest = { uiState.phoneToDelete = null },
-            title = { Text("تأكيد الحذف") },
-            text = { Text("هل تريد حذف رقم الهاتف «${p.phone}»؟") },
+            title = { Text(stringResource(R.string.customers_customer_profile_1)) },
+            text = { Text(stringResource(R.string.customers_customer_profile_34, p.phone)) },
             confirmButton = {
                 Button(
                     onClick = {
@@ -138,10 +140,10 @@ fun CustomerProfilePhoneDialogs(
                         uiState.phoneToDelete = null
                     },
                     colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error),
-                ) { Text("حذف") }
+                ) { Text(stringResource(R.string.common_delete)) }
             },
             dismissButton = {
-                TextButton(onClick = { uiState.phoneToDelete = null }) { Text("إلغاء") }
+                TextButton(onClick = { uiState.phoneToDelete = null }) { Text(stringResource(R.string.common_cancel)) }
             },
         )
     }

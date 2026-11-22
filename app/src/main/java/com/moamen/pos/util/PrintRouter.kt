@@ -16,17 +16,29 @@ object PrintRouter {
         settings: PrinterSettings,
     ): PrintStation =
         when (docType) {
-            PrintDocType.CUSTOMER_RECEIPT, PrintDocType.KITCHEN_TICKET, PrintDocType.BARCODE_LABEL, PrintDocType.REPORT -> {
-                PrintStation.fromSettings(settings)
-            }
+            PrintDocType.CUSTOMER_RECEIPT,
+            PrintDocType.KITCHEN_TICKET,
+            PrintDocType.BARCODE_LABEL,
+            PrintDocType.REPORT,
+            PrintDocType.INVENTORY_DOC,
+            -> PrintStation.fromSettings(settings)
         }
 
-    /** محطة مستند من النوع [docType] حسب [table]. محطة مش موجودة (اتحذفت) بترجع للافتراضية. */
+    /**
+     * محطة مستند من النوع [docType] حسب [table]. محطة مش موجودة (اتحذفت) أو محطة A4 لمستند ما بيدعمش A4
+     * ([PrintDocType.supportsA4]) بترجع للافتراضية.
+     */
     fun stationFor(
         docType: PrintDocType,
         stations: List<PrintStation>,
         table: PrintRoutingTable,
-    ): PrintStation = resolve(table.docRoutes[docType], stations)
+    ): PrintStation = resolve(table.docRoutes[docType], stations, docType)
+
+    /** هل المحطة [station] ينفع تستلم مستند من النوع [docType]؟ محطة A4 للمستندات اللي بتدعم A4 بس. */
+    fun canUse(
+        docType: PrintDocType,
+        station: PrintStation,
+    ): Boolean = !station.isA4 || docType.supportsA4
 
     /**
      * بيوزّع بنود بون التحضير على المحطات حسب تصنيف كل بند.
@@ -47,7 +59,7 @@ object PrintRouter {
             val explicit =
                 categoryOf(item)
                     ?.let { table.categoryRoutes[it] }
-                    ?.let { id -> stations.firstOrNull { it.id == id } }
+                    ?.let { id -> stations.firstOrNull { it.id == id && canUse(PrintDocType.KITCHEN_TICKET, it) } }
             grouped.getOrPut((explicit ?: kitchen).id) { mutableListOf() } += item
         }
         return grouped.map { (id, part) -> StationPart(stations.first { it.id == id }, part) }
@@ -66,5 +78,6 @@ object PrintRouter {
     private fun resolve(
         id: String?,
         stations: List<PrintStation>,
-    ): PrintStation = stations.firstOrNull { it.id == id } ?: stations.first()
+        docType: PrintDocType,
+    ): PrintStation = stations.firstOrNull { it.id == id && canUse(docType, it) } ?: stations.first()
 }

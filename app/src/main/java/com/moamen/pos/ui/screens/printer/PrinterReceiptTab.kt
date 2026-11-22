@@ -32,10 +32,12 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.moamen.pos.R
 import com.moamen.pos.ui.icons.Save
 import com.moamen.pos.ui.theme.PosPrimary
 import com.moamen.pos.ui.viewmodel.PosViewModel
@@ -64,7 +66,7 @@ fun PrinterReceiptTab(
     ) {
         item {
             Text(
-                text = "تخصيص البيانات وشعار المطعم المطبوع على الفاتورة:",
+                text = stringResource(R.string.printer_receipt_tab_12),
                 fontWeight = FontWeight.Bold,
                 fontSize = 15.sp,
                 color = PosPrimary,
@@ -133,7 +135,7 @@ fun PrinterStoreInfoCard(
     ) {
         Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Text(
-                text = "البيانات التأسيسية للمطعم والمحل:",
+                text = stringResource(R.string.printer_receipt_tab_6),
                 fontWeight = FontWeight.Bold,
                 fontSize = 14.sp,
                 color = MaterialTheme.colorScheme.onSurface,
@@ -145,7 +147,9 @@ fun PrinterStoreInfoCard(
             OutlinedTextField(
                 value = storeName,
                 onValueChange = { storeName = it },
-                label = { Text("اسم المتجر / المطعم", maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false) },
+                label = {
+                    Text(stringResource(R.string.printer_receipt_tab_5), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+                },
                 singleLine = true,
                 modifier = Modifier.fillMaxWidth(),
             )
@@ -153,7 +157,9 @@ fun PrinterStoreInfoCard(
             OutlinedTextField(
                 value = storeSubtitle,
                 onValueChange = { storeSubtitle = it },
-                label = { Text("النشاط / الوصف الفرعي", maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false) },
+                label = {
+                    Text(stringResource(R.string.printer_receipt_tab_11), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+                },
                 singleLine = true,
                 modifier = Modifier.fillMaxWidth(),
             )
@@ -161,7 +167,9 @@ fun PrinterStoreInfoCard(
             OutlinedTextField(
                 value = taxNumber,
                 onValueChange = { taxNumber = it },
-                label = { Text("الرقم الضريبي", maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false) },
+                label = {
+                    Text(stringResource(R.string.printer_receipt_tab_9), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+                },
                 singleLine = true,
                 modifier = Modifier.fillMaxWidth(),
             )
@@ -169,7 +177,7 @@ fun PrinterStoreInfoCard(
             OutlinedTextField(
                 value = phone,
                 onValueChange = { phone = it },
-                label = { Text("رقم الهاتف", maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false) },
+                label = { Text(stringResource(R.string.common_3), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false) },
                 singleLine = true,
                 modifier = Modifier.fillMaxWidth(),
             )
@@ -177,7 +185,9 @@ fun PrinterStoreInfoCard(
             OutlinedTextField(
                 value = address,
                 onValueChange = { address = it },
-                label = { Text("العنوان / الموقع", maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false) },
+                label = {
+                    Text(stringResource(R.string.printer_receipt_tab_10), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+                },
                 singleLine = true,
                 modifier = Modifier.fillMaxWidth(),
             )
@@ -202,7 +212,7 @@ fun PrinterFooterCard(
     ) {
         Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Text(
-                text = "الرسالة الترحيبية وتذييل الفاتورة:",
+                text = stringResource(R.string.printer_receipt_tab_8),
                 fontWeight = FontWeight.Bold,
                 fontSize = 14.sp,
                 color = PosPrimary,
@@ -214,8 +224,12 @@ fun PrinterFooterCard(
             OutlinedTextField(
                 value = welcomeMessage,
                 onValueChange = { welcomeMessage = it },
-                label = { Text("الرسالة الترحيبية", maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false) },
-                placeholder = { Text("أهلاً وسهلاً بكم!", maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false) },
+                label = {
+                    Text(stringResource(R.string.printer_receipt_tab_7), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+                },
+                placeholder = {
+                    Text(stringResource(R.string.printer_receipt_tab_3), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+                },
                 singleLine = false,
                 maxLines = 2,
                 modifier = Modifier.fillMaxWidth(),
@@ -224,7 +238,9 @@ fun PrinterFooterCard(
             OutlinedTextField(
                 value = footerMessage,
                 onValueChange = { footerMessage = it },
-                label = { Text("عبارة الشكر الختامية", maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false) },
+                label = {
+                    Text(stringResource(R.string.printer_receipt_tab_17), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+                },
                 singleLine = true,
                 modifier = Modifier.fillMaxWidth(),
             )
@@ -232,7 +248,9 @@ fun PrinterFooterCard(
             OutlinedTextField(
                 value = footerNote,
                 onValueChange = { footerNote = it },
-                label = { Text("ملاحظات وسياسة الاسترجاع", maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false) },
+                label = {
+                    Text(stringResource(R.string.printer_receipt_tab_21), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+                },
                 singleLine = true,
                 modifier = Modifier.fillMaxWidth(),
             )
@@ -262,7 +280,7 @@ fun PrinterCustomerReceiptCard(
     ) {
         Column(modifier = Modifier.padding(14.dp)) {
             Text(
-                text = "ما يظهر على فاتورة العميل:",
+                text = stringResource(R.string.printer_receipt_tab_18),
                 fontWeight = FontWeight.Bold,
                 fontSize = 14.sp,
                 color = PosPrimary,

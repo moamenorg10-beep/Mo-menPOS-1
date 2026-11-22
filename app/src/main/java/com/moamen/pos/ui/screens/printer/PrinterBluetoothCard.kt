@@ -37,12 +37,14 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.content.ContextCompat
+import com.moamen.pos.R
 import com.moamen.pos.ui.icons.Bluetooth
 import com.moamen.pos.ui.icons.BluetoothConnected
 import com.moamen.pos.ui.icons.Refresh
@@ -82,7 +84,7 @@ fun PrinterBluetoothCard(
                     Icon(Icons.Default.Bluetooth, contentDescription = null, tint = PosPrimary)
                     Spacer(modifier = Modifier.width(6.dp))
                     Text(
-                        text = "الطابعات المقترنة عبر البلوتوث",
+                        text = stringResource(R.string.printer_bluetooth_card_3),
                         fontWeight = FontWeight.Bold,
                         fontSize = 14.sp,
                         color = MaterialTheme.colorScheme.onSurface,
@@ -109,7 +111,7 @@ fun PrinterBluetoothCard(
                 ) {
                     Icon(Icons.Default.Refresh, contentDescription = null, modifier = Modifier.size(16.dp))
                     Spacer(modifier = Modifier.width(4.dp))
-                    Text("تحديث القائمة", fontSize = 11.sp)
+                    Text(stringResource(R.string.printer_bluetooth_card_5), fontSize = 11.sp)
                 }
             }
 
@@ -130,14 +132,28 @@ fun PrinterBluetoothCard(
                 OutlinedTextField(
                     value = bluetoothDeviceName,
                     onValueChange = { bluetoothDeviceName = it },
-                    label = { Text("اسم الطابعة", maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false) },
+                    label = {
+                        Text(
+                            stringResource(R.string.printer_bluetooth_card_2),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                            softWrap = false,
+                        )
+                    },
                     singleLine = true,
                     modifier = Modifier.weight(1f),
                 )
                 OutlinedTextField(
                     value = bluetoothMacAddress,
                     onValueChange = { bluetoothMacAddress = it },
-                    label = { Text("عنوان MAC", maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false) },
+                    label = {
+                        Text(
+                            stringResource(R.string.printer_bluetooth_card_6),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                            softWrap = false,
+                        )
+                    },
                     placeholder = { Text("66:22:33:44:55:66", maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false) },
                     singleLine = true,
                     modifier = Modifier.weight(1f),
@@ -164,7 +180,13 @@ fun PrinterBluetoothCard(
             ) {
                 Icon(Icons.Default.Settings, contentDescription = null, modifier = Modifier.size(16.dp))
                 Spacer(modifier = Modifier.width(6.dp))
-                Text("إعدادات البلوتوث", fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+                Text(
+                    stringResource(R.string.printer_bluetooth_card_1),
+                    fontSize = 12.sp,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    softWrap = false,
+                )
             }
         }
     }
@@ -233,7 +255,7 @@ fun PrinterBluetoothPrinterList(
                             color = PosSuccess.copy(alpha = 0.15f),
                         ) {
                             Text(
-                                text = "الطابعة المحددة",
+                                text = stringResource(R.string.printer_bluetooth_card_4),
                                 color = PosSuccess,
                                 fontWeight = FontWeight.Bold,
                                 fontSize = 11.sp,
@@ -257,7 +279,7 @@ fun PrinterBluetoothPrinterList(
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
                 Text(
-                    text = "لم يتم العثور على أجهزة بلوتوث مقترنة بالنظام حالياً.",
+                    text = stringResource(R.string.printer_bluetooth_card_7),
                     fontSize = 12.sp,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     textAlign = TextAlign.Center,

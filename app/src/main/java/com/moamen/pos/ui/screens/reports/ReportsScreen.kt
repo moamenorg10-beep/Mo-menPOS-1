@@ -19,7 +19,9 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.moamen.pos.R
 import com.moamen.pos.data.ReportData
 import com.moamen.pos.ui.viewmodel.PosViewModel
 import com.moamen.pos.ui.viewmodel.ReportsViewModel
@@ -134,7 +136,7 @@ fun ReportsScreen(
         remember(filterEndMillis) {
             if (filterEndMillis == Long.MAX_VALUE) "الآن" else dateFormatter.format(Date(filterEndMillis))
         }
-    val periodText = "الفترة: من $startFormatted إلى $endFormatted"
+    val periodText = stringResource(R.string.reports_screen_1, startFormatted, endFormatted)
 
     // منتقي التاريخ: «من» يبدأ من بداية اليوم و«إلى» ينتهي بنهايته (والوقت المخصص يبقى من «فترات سريعة»)
     fun pickDate(isStart: Boolean) {
@@ -186,8 +188,8 @@ fun ReportsScreen(
     // ------------------------------------------------------------ المرحلة 8: التصدير
     fun exportMeta(): ReportExportMeta =
         ReportExportMeta(
-            storeName = printerSettings.storeName.ifBlank { "مطعم وكافيه Mo'men POS" },
-            branchName = printerSettings.branchName.ifBlank { "الفرع الرئيسي" },
+            storeName = printerSettings.storeName.ifBlank { stringResource(R.string.reports_screen_4) },
+            branchName = printerSettings.branchName.ifBlank { stringResource(R.string.reports_screen_2) },
             taxNumber = printerSettings.taxNumber,
             periodText = periodText,
             generatedAt = dateTimeFormatter.format(Date()),
@@ -195,7 +197,7 @@ fun ReportsScreen(
         )
 
     fun openExport(table: ReportTable) {
-        exportJob = ReportExportJob(table, exportMeta())
+        exportJob = ReportExportJob(table, exportMeta(), WarehouseReports.docTypeFor(openDef?.id, appSettings.enableWarehousePrinting))
     }
 
     // جداول الصفوف القديمة المنقولة (عرضها التفاعلي يبقى، والتصدير من القوائم نفسها)
@@ -357,7 +359,7 @@ fun ReportsScreen(
                 customEndMillis = newEnd
                 selectedPreset = ReportDateFilterPreset.CUSTOM
                 showCustomRangeDialog = false
-                Toast.makeText(context, "تم تطبيق فلتر التاريخ والوقت بنجاح", Toast.LENGTH_SHORT).show()
+                Toast.makeText(context, context.getString(R.string.reports_screen_3), Toast.LENGTH_SHORT).show()
             },
         )
     }

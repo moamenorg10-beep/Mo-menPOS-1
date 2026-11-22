@@ -84,24 +84,30 @@ internal fun Problem.messageRes(): Int =
  * نافذة إضافة أو تعديل محطة طباعة إضافية ([initial] = null للإضافة).
  * [others] كل المحطات التانية (الافتراضية والإضافية من غير اللي بتتعدّل) لفحص التكرار وقيد USB.
  * التحقق في [PrintStationRules.validate]، والحفظ الفعلي في المستدعي.
+ * [a4Enabled] (زر «الطباعة على A4»): بيظهر اختيار «طابعة النظام (A4)»، وبيخفي خيارات الحراري (العنوان وعرض الورق).
+ * [suggested] (المرحلة 9): محطة جاية من اكتشاف الطابعات بتملا الحقول في وضع الإضافة (الاسم فاضي علشان المستخدم يسمّيها).
  */
+@Suppress("LongParameterList")
 @Composable
 fun PrinterStationDialog(
     initial: PrintStation?,
     others: List<PrintStation>,
+    a4Enabled: Boolean,
     btPermissionLauncher: ManagedActivityResultLauncher<String, Boolean>,
     bluetoothPrintersState: MutableState<List<Pair<String, String>>>,
     onDismiss: () -> Unit,
     onSave: (PrintStation) -> Unit,
+    suggested: PrintStation? = null,
 ) {
+    val seed = initial ?: suggested
     val stationId = rememberSaveable { initial?.id ?: PrintStationStore.newStationId() }
-    var name by rememberSaveable { mutableStateOf(initial?.name.orEmpty()) }
-    var connection by rememberSaveable { mutableStateOf(initial?.connectionType ?: "NETWORK") }
-    var btName by rememberSaveable { mutableStateOf(initial?.bluetoothDeviceName.orEmpty()) }
-    var btMac by rememberSaveable { mutableStateOf(initial?.bluetoothMacAddress.orEmpty()) }
-    var ip by rememberSaveable { mutableStateOf(initial?.networkIpAddress.orEmpty()) }
-    var portText by rememberSaveable { mutableStateOf((initial?.networkPort ?: 9100).toString()) }
-    var paper by rememberSaveable { mutableIntStateOf(initial?.paperWidth ?: 80) }
+    var name by rememberSaveable { mutableStateOf(seed?.name.orEmpty()) }
+    var connection by rememberSaveable { mutableStateOf(seed?.connectionType ?: "NETWORK") }
+    var btName by rememberSaveable { mutableStateOf(seed?.bluetoothDeviceName.orEmpty()) }
+    var btMac by rememberSaveable { mutableStateOf(seed?.bluetoothMacAddress.orEmpty()) }
+    var ip by rememberSaveable { mutableStateOf(seed?.networkIpAddress.orEmpty()) }
+    var portText by rememberSaveable { mutableStateOf((seed?.networkPort ?: 9100).toString()) }
+    var paper by rememberSaveable { mutableIntStateOf(seed?.paperWidth ?: 80) }
     var showErrors by rememberSaveable { mutableStateOf(false) }
 
     val candidate =
@@ -116,6 +122,12 @@ fun PrinterStationDialog(
             name = name.trim(),
         )
     val problem = PrintStationRules.validate(candidate, others)
+
+    // تغيير نوع الاتصال بيظبط الورق معاه: طابعة النظام = A4 دايماً، والحراري 58 أو 80 (القيمة الحالية لو سليمة)
+    fun selectConnection(type: String) {
+        connection = type
+        paper = PrintStationRules.paperFor(type, paper)
+    }
 
     CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
         AlertDialog(
@@ -144,6 +156,14 @@ fun PrinterStationDialog(
                             .verticalScroll(rememberScrollState()),
                     verticalArrangement = Arrangement.spacedBy(10.dp),
                 ) {
+                    if (initial == null && suggested != null) {
+                        Text(
+                            stringResource(R.string.printer_station_dialog_from_discovery),
+                            fontSize = 12.sp,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.testTag("station_from_discovery_note"),
+                        )
+                    }
                     OutlinedTextField(
                         value = name,
                         onValueChange = { name = it.take(30) },
@@ -154,9 +174,15 @@ fun PrinterStationDialog(
 
                     Text(stringResource(R.string.printer_station_connection_label), fontWeight = FontWeight.SemiBold, fontSize = 13.sp)
                     Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                        StationChoiceChip(R.string.printer_station_conn_bluetooth, connection == "BLUETOOTH") { connection = "BLUETOOTH" }
-                        StationChoiceChip(R.string.printer_station_conn_network, connection == "NETWORK") { connection = "NETWORK" }
-                        StationChoiceChip(R.string.printer_station_conn_usb, connection == "USB") { connection = "USB" }
+                        StationChoiceChip(R.string.printer_station_conn_bluetooth, connection == "BLUETOOTH") { selectConnection("BLUETOOTH") }
+                        StationChoiceChip(R.string.printer_station_conn_network, connection == "NETWORK") { selectConnection("NETWORK") }
+                        StationChoiceChip(R.string.printer_station_conn_usb, connection == "USB") { selectConnection("USB") }
+                        if (a4Enabled || connection == PrintStation.CONNECTION_SYSTEM) {
+                            StationChoiceChip(
+                                R.string.printer_station_conn_system,
+                                connection == PrintStation.CONNECTION_SYSTEM,
+                            ) { selectConnection(PrintStation.CONNECTION_SYSTEM) }
+                        }
                     }
 
                     when (connection) {
@@ -203,16 +229,28 @@ fun PrinterStationDialog(
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
                         }
+
+                        PrintStation.CONNECTION_SYSTEM -> {
+                            Text(
+                                stringResource(R.string.printer_station_system_note),
+                                fontSize = 12.sp,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                modifier = Modifier.testTag("station_system_note"),
+                            )
+                        }
                     }
 
-                    Text(stringResource(R.string.printer_station_paper_label), fontWeight = FontWeight.SemiBold, fontSize = 13.sp)
-                    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                        PrintStationRules.SUPPORTED_PAPER_WIDTHS.sorted().forEach { width ->
-                            FilterChip(
-                                selected = paper == width,
-                                onClick = { paper = width },
-                                label = { Text(stringResource(R.string.printer_station_paper_mm, width.toString()), fontSize = 12.sp) },
-                            )
+                    // خيارات الورق الحراري بتختفي لمحطة A4 (ورقها A4 دايماً)
+                    if (connection != PrintStation.CONNECTION_SYSTEM) {
+                        Text(stringResource(R.string.printer_station_paper_label), fontWeight = FontWeight.SemiBold, fontSize = 13.sp)
+                        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                            PrintStationRules.SUPPORTED_PAPER_WIDTHS.sorted().forEach { width ->
+                                FilterChip(
+                                    selected = paper == width,
+                                    onClick = { paper = width },
+                                    label = { Text(stringResource(R.string.printer_station_paper_mm, width.toString()), fontSize = 12.sp) },
+                                )
+                            }
                         }
                     }
 

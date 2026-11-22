@@ -31,9 +31,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.moamen.pos.R
 import com.moamen.pos.data.model.Customer
 import com.moamen.pos.ui.icons.Close
 import com.moamen.pos.ui.icons.Person
@@ -100,7 +102,7 @@ fun CartCustomerCard(
                                     color = Amber100,
                                 ) {
                                     Text(
-                                        text = "⭐ ${customerForCard.points} نقطة",
+                                        text = stringResource(R.string.common_34, customerForCard.points),
                                         fontSize = 11.sp,
                                         fontWeight = FontWeight.Bold,
                                         color = Amber700,
@@ -123,7 +125,7 @@ fun CartCustomerCard(
                                         },
                                 ) {
                                     Text(
-                                        text = "استبدال النقاط 🎁",
+                                        text = stringResource(R.string.pos_cart_customer_card_3),
                                         fontSize = 11.sp,
                                         fontWeight = FontWeight.Bold,
                                         color = PosPrimary,
@@ -145,7 +147,12 @@ fun CartCustomerCard(
                                         modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp),
                                     ) {
                                         Text(
-                                            text = "تم استبدال $redeemedPoints نقطة (-${redeemedPoints / 10} ${appSettings.currencySymbol})",
+                                            text = stringResource(
+                                                R.string.pos_cart_customer_card_5,
+                                                redeemedPoints,
+                                                redeemedPoints / 10,
+                                                appSettings.currencySymbol,
+                                            ),
                                             fontSize = 10.sp,
                                             fontWeight = FontWeight.Bold,
                                             color = PosSuccess,
@@ -153,7 +160,7 @@ fun CartCustomerCard(
                                         Spacer(modifier = Modifier.width(4.dp))
                                         Icon(
                                             Icons.Default.Close,
-                                            contentDescription = "إلغاء استبدال النقاط",
+                                            contentDescription = stringResource(R.string.pos_cart_customer_card_2),
                                             tint = PosDanger,
                                             modifier = Modifier.size(14.dp).clickable { viewModel.clearOrderDiscount() },
                                         )
@@ -162,7 +169,11 @@ fun CartCustomerCard(
                             }
                         }
                         Text(
-                            text = "هاتف: ${customerForCard.phone.ifBlank { "غير مسجل" }} • ${customerForCard.totalOrders} طلبات سابقة",
+                            text = stringResource(
+                                R.string.pos_cart_customer_card_8,
+                                customerForCard.phone.ifBlank { "غير مسجل" },
+                                customerForCard.totalOrders,
+                            ),
                             fontSize = 11.sp,
                             color = Color.Gray,
                         )
@@ -177,7 +188,7 @@ fun CartCustomerCard(
                         uiState.customerAddressInput = ""
                     },
                 ) {
-                    Text("إلغاء", color = Red600, fontSize = 12.sp)
+                    Text(stringResource(R.string.common_cancel), color = Red600, fontSize = 12.sp)
                 }
             }
         }
@@ -185,7 +196,7 @@ fun CartCustomerCard(
         Spacer(modifier = Modifier.height(8.dp))
 
         CartContactDropdownField(
-            label = "رقم هاتف العميل (للتوصيل أو النقاط)",
+            label = stringResource(R.string.pos_cart_customer_card_6),
             icon = Icons.Default.Phone,
             options = customerPhoneOptions(customerForCard, viewModel),
             selected = uiState.customerPhoneInput,
@@ -198,11 +209,13 @@ fun CartCustomerCard(
         OutlinedTextField(
             value = uiState.customerNameInput,
             onValueChange = { uiState.customerNameInput = it },
-            label = { Text("اسم العميل / رقم الطاولة (عميل نقدي)") },
-            leadingIcon = { Icon(Icons.Default.Person, contentDescription = "اسم العميل", modifier = Modifier.size(18.dp)) },
+            label = { Text(stringResource(R.string.pos_cart_customer_card_4)) },
+            leadingIcon = {
+                Icon(Icons.Default.Person, contentDescription = stringResource(R.string.common_7), modifier = Modifier.size(18.dp))
+            },
             trailingIcon = {
                 IconButton(onClick = { uiState.showQuickAddCustomerDialog = true }) {
-                    Icon(Icons.Default.PersonAdd, contentDescription = "إضافة عميل جديد", tint = PosPrimary)
+                    Icon(Icons.Default.PersonAdd, contentDescription = stringResource(R.string.pos_cart_customer_card_1), tint = PosPrimary)
                 }
             },
             singleLine = true,
@@ -220,8 +233,14 @@ fun CartCustomerCard(
                 uiState.customerPhoneInput = it
                 viewModel.setCustomerDetails(it, uiState.customerAddressInput)
             },
-            label = { Text("رقم هاتف العميل (للتوصيل أو النقاط)") },
-            leadingIcon = { Icon(Icons.Default.Phone, contentDescription = "هاتف العميل", modifier = Modifier.size(18.dp)) },
+            label = { Text(stringResource(R.string.pos_cart_customer_card_6)) },
+            leadingIcon = {
+                Icon(
+                    Icons.Default.Phone,
+                    contentDescription = stringResource(R.string.pos_cart_customer_card_7),
+                    modifier = Modifier.size(18.dp),
+                )
+            },
             singleLine = true,
             modifier = Modifier.fillMaxWidth(),
         )

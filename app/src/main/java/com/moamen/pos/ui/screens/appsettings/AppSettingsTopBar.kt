@@ -16,8 +16,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
+import com.moamen.pos.R
 import com.moamen.pos.ui.icons.ArrowBack
 import com.moamen.pos.ui.icons.RestartAlt
 import com.moamen.pos.ui.theme.CarbonGray90
@@ -37,13 +39,13 @@ fun AppSettingsTopBar(
         title = {
             Column {
                 Text(
-                    text = "إعدادات النظام وتفعيل الميزات",
+                    text = stringResource(R.string.appsettings_app_settings_top_1),
                     fontWeight = FontWeight.Bold,
                     fontSize = 18.sp,
                     color = Color.White,
                 )
                 Text(
-                    text = "تخصيص كامل لوحدات ووظائف التطبيق",
+                    text = stringResource(R.string.appsettings_app_settings_top_3),
                     fontSize = 11.sp,
                     color = Color.White.copy(alpha = 0.8f),
                 )
@@ -53,7 +55,7 @@ fun AppSettingsTopBar(
             IconButton(onClick = onBack, modifier = Modifier.testTag("settings_back_button")) {
                 Icon(
                     Icons.AutoMirrored.Filled.ArrowBack,
-                    contentDescription = "رجوع",
+                    contentDescription = stringResource(R.string.common_back),
                     tint = Color.White,
                 )
             }
@@ -65,7 +67,7 @@ fun AppSettingsTopBar(
             ) {
                 Icon(
                     Icons.Default.RestartAlt,
-                    contentDescription = "استعادة الافتراضي",
+                    contentDescription = stringResource(R.string.appsettings_app_settings_top_2),
                     tint = Color.White,
                 )
             }

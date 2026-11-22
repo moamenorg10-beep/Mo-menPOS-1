@@ -32,11 +32,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.moamen.pos.R
 import com.moamen.pos.ui.icons.ArrowBack
 import com.moamen.pos.ui.icons.Share
 import com.moamen.pos.ui.theme.PosPrimary
@@ -80,7 +82,11 @@ fun ReportViewerScaffold(
                 },
                 navigationIcon = {
                     IconButton(onClick = onBack, modifier = Modifier.testTag("report_viewer_back")) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "رجوع", tint = Color.White)
+                        Icon(
+                            Icons.AutoMirrored.Filled.ArrowBack,
+                            contentDescription = stringResource(R.string.common_back),
+                            tint = Color.White,
+                        )
                     }
                 },
                 actions = actions,
@@ -131,7 +137,7 @@ fun ReportViewerScreen(
 @Composable
 fun ReportExportActionButton(onClick: () -> Unit) {
     IconButton(onClick = onClick, modifier = Modifier.testTag("report_export_button")) {
-        Icon(Icons.Default.Share, contentDescription = "تصدير التقرير", tint = Color.White)
+        Icon(Icons.Default.Share, contentDescription = stringResource(R.string.reports_report_viewer_screen_1), tint = Color.White)
     }
 }
 

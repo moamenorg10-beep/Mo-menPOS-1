@@ -29,9 +29,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
+import com.moamen.pos.R
 import com.moamen.pos.data.model.CartItem
 import com.moamen.pos.data.model.Customer
 import com.moamen.pos.data.model.HeldInvoiceWithDetails
@@ -71,7 +73,9 @@ fun PosCheckoutDialogs(
             currencySymbol = appSettings.currencySymbol,
             allowSplit = appSettings.enableSplitPayment,
             allowCredit = canUseCredit,
-            creditHint = if (appSettings.enableCreditSales && selectedCustomer == null) "اختر عميلاً مسجلاً من السلة لإتاحة البيع الآجل." else null,
+            creditHint = if (appSettings.enableCreditSales && selectedCustomer == null) stringResource(
+                R.string.pos_payment_dialogs_host_1,
+            ) else null,
             defaultMethod = uiState.selectedPaymentMethod,
             onDismiss = { uiState.showPaymentSplitDialog = false },
             onConfirm = { cash, card, qr, credit ->
@@ -116,10 +120,10 @@ fun PosCheckoutDialogs(
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Icon(Icons.Default.Warning, contentDescription = null, tint = PosDanger)
                         Spacer(modifier = Modifier.width(UiSpacing.small))
-                        Text("لا توجد وردية مفتوحة", fontWeight = FontWeight.Bold)
+                        Text(stringResource(R.string.pos_payment_dialogs_host_6), fontWeight = FontWeight.Bold)
                     }
                     Spacer(modifier = Modifier.height(UiSpacing.small))
-                    Text("عفواً، لا يمكن إتمام أي عملية بيع بدون وجود وردية عمل نشطة ومفتوحة. يرجى التوجه لصفحة الورديات وفتح وردية جديدة أولاً.")
+                    Text(stringResource(R.string.pos_payment_dialogs_host_5))
                     Spacer(modifier = Modifier.height(UiSpacing.medium))
                     Row(
                         modifier = Modifier.fillMaxWidth(),
@@ -134,10 +138,10 @@ fun PosCheckoutDialogs(
                             colors = ButtonDefaults.buttonColors(containerColor = PosPrimary),
                             modifier = Modifier.weight(1f),
                         ) {
-                            Text("الانتقال لإدارة الورديات", color = Color.White, fontWeight = FontWeight.Bold)
+                            Text(stringResource(R.string.pos_payment_dialogs_host_2), color = Color.White, fontWeight = FontWeight.Bold)
                         }
                         TextButton(onClick = { uiState.showNoShiftDialog = false }) {
-                            Text("إلغاء")
+                            Text(stringResource(R.string.common_cancel))
                         }
                     }
                 }
@@ -238,21 +242,31 @@ fun PosCustomerHeldDialogs(
         )
     }
 
+    if (uiState.showTableMap && appSettings.enableTableNumbers && appSettings.enableTableMap) {
+        TableMapDialog(
+            viewModel = viewModel,
+            heldInvoices = heldInvoices,
+            currencySymbol = appSettings.currencySymbol,
+            onOpenCart = { uiState.showCartSheet = true },
+            onDismiss = { uiState.showTableMap = false },
+        )
+    }
+
     if (uiState.showClearCartConfirmation) {
         AlertDialog(
             onDismissRequest = { uiState.showClearCartConfirmation = false },
-            title = { Text("تفريغ السلة؟") },
-            text = { Text("سيتم إزالة جميع الأصناف الحالية من السلة، ولا يمكن التراجع عن هذا الإجراء.") },
+            title = { Text(stringResource(R.string.pos_payment_dialogs_host_3)) },
+            text = { Text(stringResource(R.string.pos_payment_dialogs_host_4)) },
             confirmButton = {
                 TextButton(
                     onClick = {
                         viewModel.clearCart()
                         uiState.showClearCartConfirmation = false
                     },
-                ) { Text("تفريغ السلة") }
+                ) { Text(stringResource(R.string.pos_cart_sheet_sections_2)) }
             },
             dismissButton = {
-                TextButton(onClick = { uiState.showClearCartConfirmation = false }) { Text("إلغاء") }
+                TextButton(onClick = { uiState.showClearCartConfirmation = false }) { Text(stringResource(R.string.common_cancel)) }
             },
         )
     }

@@ -29,10 +29,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.moamen.pos.R
 import com.moamen.pos.data.StockCategories
 import com.moamen.pos.data.model.Ingredient
 import com.moamen.pos.ui.icons.Delete
@@ -119,7 +121,7 @@ fun ArabicIngredientCard(
                         if (isLowStock) {
                             Icon(
                                 Icons.Default.Warning,
-                                contentDescription = "تحذير",
+                                contentDescription = stringResource(R.string.inventory_arabic_ingredient_2),
                                 tint = PosDanger,
                                 modifier = Modifier.size(15.dp),
                             )
@@ -155,7 +157,10 @@ fun ArabicIngredientCard(
                         )
                         Spacer(modifier = Modifier.width(6.dp))
                         Text(
-                            text = "تنبيه: الرصيد الحالي أقل من حد الأمان المحدد (${Qty.format(ingredient.minStockAlert, ingredient.unit)})",
+                            text = stringResource(
+                                R.string.inventory_arabic_ingredient_3,
+                                Qty.format(ingredient.minStockAlert, ingredient.unit),
+                            ),
                             color = PosDanger,
                             fontSize = 11.5.sp,
                             fontWeight = FontWeight.SemiBold,
@@ -175,7 +180,7 @@ fun ArabicIngredientCard(
                         .let { m -> if (onEditCategory != null) m.clickable { onEditCategory() } else m },
             ) {
                 Text(
-                    text = "التصنيف: ${StockCategories.label(ingredient.category)}",
+                    text = stringResource(R.string.inventory_arabic_ingredient_1, StockCategories.label(ingredient.category)),
                     fontSize = 11.5.sp,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp),
@@ -191,12 +196,17 @@ fun ArabicIngredientCard(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
-                    text = "سعر التكلفة: ${Money.formatCost(ingredient.costPerUnitMilli, false, currencySymbol)} $currencySymbol / ${ingredient.unit}",
+                    text = stringResource(
+                        R.string.inventory_arabic_ingredient_5,
+                        Money.formatCost(ingredient.costPerUnitMilli, false, currencySymbol),
+                        currencySymbol,
+                        ingredient.unit,
+                    ),
                     fontSize = 12.sp,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
                 Text(
-                    text = "حد الأمان: ${Qty.format(ingredient.minStockAlert, ingredient.unit)}",
+                    text = stringResource(R.string.inventory_arabic_ingredient_4, Qty.format(ingredient.minStockAlert, ingredient.unit)),
                     fontSize = 12.sp,
                     fontWeight = if (isLowStock) FontWeight.Bold else FontWeight.Normal,
                     color = if (isLowStock) PosDanger else MaterialTheme.colorScheme.onSurfaceVariant,

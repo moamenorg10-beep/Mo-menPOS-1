@@ -12,9 +12,11 @@ import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.moamen.pos.R
 import com.moamen.pos.ui.components.SearchableDropdown
 
 /**
@@ -53,8 +55,8 @@ fun ReportParamPickerDialog(
                         selectedOption = selected[param],
                         onOptionSelected = { selected[param] = it },
                         optionToString = { it.label },
-                        placeholder = "اختر " + param.labelAr,
-                        searchPlaceholder = "بحث...",
+                        placeholder = stringResource(R.string.reports_report_param_picker_2) + param.labelAr,
+                        searchPlaceholder = stringResource(R.string.reports_report_param_picker_3),
                         enabled = options.isNotEmpty(),
                         modifier =
                             Modifier
@@ -63,7 +65,9 @@ fun ReportParamPickerDialog(
                     )
                     if (options.isEmpty()) {
                         Text(
-                            text = "لا توجد خيارات متاحة لـ" + param.labelAr + " بعد.",
+                            text = stringResource(
+                                R.string.reports_report_param_picker_5,
+                            ) + param.labelAr + stringResource(R.string.reports_report_param_picker_1),
                             fontSize = 12.sp,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -77,12 +81,12 @@ fun ReportParamPickerDialog(
                 enabled = allChosen,
                 modifier = Modifier.testTag("report_param_confirm"),
             ) {
-                Text(text = "عرض التقرير", fontWeight = FontWeight.Bold)
+                Text(text = stringResource(R.string.reports_report_param_picker_4), fontWeight = FontWeight.Bold)
             }
         },
         dismissButton = {
             TextButton(onClick = onDismiss) {
-                Text(text = "إلغاء")
+                Text(text = stringResource(R.string.common_cancel))
             }
         },
     )

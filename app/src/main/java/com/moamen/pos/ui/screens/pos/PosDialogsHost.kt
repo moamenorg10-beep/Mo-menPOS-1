@@ -33,12 +33,14 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.moamen.pos.R
 import com.moamen.pos.data.model.CartItem
 import com.moamen.pos.data.model.Customer
 import com.moamen.pos.data.model.ProductAddon
@@ -86,9 +88,14 @@ fun PosLoyaltyBarcodeDialogs(
                     modifier = Modifier.fillMaxWidth().padding(16.dp),
                 ) {
                     Column(modifier = Modifier.padding(16.dp)) {
-                        Text("استبدال نقاط الولاء", fontWeight = FontWeight.Bold, fontSize = 17.sp, color = PosPrimary)
                         Text(
-                            "رصيد العميل: ${cust.points} نقطة • كل 10 نقاط تعادل 1 ${appSettings.currencySymbol} خصم",
+                            stringResource(R.string.pos_dialogs_host_3),
+                            fontWeight = FontWeight.Bold,
+                            fontSize = 17.sp,
+                            color = PosPrimary,
+                        )
+                        Text(
+                            stringResource(R.string.pos_dialogs_host_5, cust.points, appSettings.currencySymbol),
                             fontSize = 12.sp,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -96,7 +103,7 @@ fun PosLoyaltyBarcodeDialogs(
                         OutlinedTextField(
                             value = uiState.pointsToRedeemInput,
                             onValueChange = { uiState.pointsToRedeemInput = it },
-                            label = { Text("عدد النقاط المراد استبدالها (بحد أدنى 10)") },
+                            label = { Text(stringResource(R.string.pos_dialogs_host_6)) },
                             singleLine = true,
                             keyboardOptions =
                                 androidx.compose.foundation.text.KeyboardOptions(
@@ -110,7 +117,7 @@ fun PosLoyaltyBarcodeDialogs(
                         if (pts >= 10) {
                             Spacer(modifier = Modifier.height(8.dp))
                             Text(
-                                "قيمة الخصم المستحق: ${Money.format(discountVal)} ${appSettings.currencySymbol}",
+                                stringResource(R.string.pos_dialogs_host_7, Money.format(discountVal), appSettings.currencySymbol),
                                 fontWeight = FontWeight.Bold,
                                 fontSize = 13.sp,
                                 color = PosSuccess,
@@ -118,7 +125,9 @@ fun PosLoyaltyBarcodeDialogs(
                         }
                         Spacer(modifier = Modifier.height(16.dp))
                         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
-                            TextButton(onClick = { uiState.showRedeemPointsDialog = false }) { Text("إلغاء") }
+                            TextButton(
+                                onClick = { uiState.showRedeemPointsDialog = false },
+                            ) { Text(stringResource(R.string.common_cancel)) }
                             Spacer(modifier = Modifier.width(8.dp))
                             Button(
                                 enabled = pts in 10..cust.points,
@@ -135,7 +144,7 @@ fun PosLoyaltyBarcodeDialogs(
                                 shape = RoundedCornerShape(10.dp),
                                 colors = ButtonDefaults.buttonColors(containerColor = PosPrimary),
                             ) {
-                                Text("تأكيد الخصم", color = Color.White)
+                                Text(stringResource(R.string.pos_dialogs_host_4), color = Color.White)
                             }
                         }
                     }
@@ -171,7 +180,7 @@ fun PosProductDialogs(
                     verticalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
                     if (selection.variants.isEmpty()) {
-                        Text("لا توجد متغيرات متاحة لهذا المنتج.")
+                        Text(stringResource(R.string.pos_dialogs_host_8))
                     }
                     selection.variants.forEach { choice ->
                         val effectivePrice = choice.variant.price ?: selection.product.price
@@ -185,9 +194,16 @@ fun PosProductDialogs(
                                 Text(
                                     if (choice.isAvailable) {
                                         "${Money.format(effectivePrice)} ${appSettings.currencySymbol}" +
-                                            if (choice.tracksStock) " · المتاح ${choice.stockQuantity.formatQty(choice.stockUnit)}" else ""
+                                            if (choice.tracksStock) stringResource(
+                                                R.string.pos_dialogs_host_1,
+                                                choice.stockQuantity.formatQty(choice.stockUnit),
+                                            ) else ""
                                     } else {
-                                        "${Money.format(effectivePrice)} ${appSettings.currencySymbol} · نفد المخزون"
+                                        stringResource(
+                                            R.string.pos_dialogs_host_2,
+                                            Money.format(effectivePrice),
+                                            appSettings.currencySymbol,
+                                        )
                                     },
                                     style =
                                         MaterialTheme.typography.bodySmall
@@ -206,7 +222,7 @@ fun PosProductDialogs(
                 }
             },
             confirmButton = {
-                TextButton(onClick = viewModel::dismissProductVariantSelection) { Text("إلغاء") }
+                TextButton(onClick = viewModel::dismissProductVariantSelection) { Text(stringResource(R.string.common_cancel)) }
             },
         )
     }

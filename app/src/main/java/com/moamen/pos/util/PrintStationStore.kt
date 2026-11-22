@@ -35,7 +35,8 @@ object PrintStationStore {
 
     /**
      * كل المحطات المتاحة للطباعة: الافتراضية أولاً، ثم الإضافية لو الميزة مفعّلة.
-     * الميزة مقفولة = الافتراضية بس (السلوك الحالي).
+     * الميزة مقفولة = الافتراضية بس (السلوك الحالي). محطات A4 ([PrintStation.isA4]) ما بتظهرش غير لو زر
+     * «الطباعة على A4» مفعّل كمان، وبتفضل متخزنة لو الزر اتقفل (مفيش فقد بيانات).
      */
     fun allStations(
         context: Context,
@@ -43,7 +44,8 @@ object PrintStationStore {
     ): List<PrintStation> {
         val default = PrintStation.fromSettings(settings)
         if (!AppSettingsManager.isMultiPrintStationsEnabled(context)) return listOf(default)
-        return listOf(default) + loadExtras(context)
+        val a4Enabled = AppSettingsManager.isA4PrintingEnabled(context)
+        return listOf(default) + loadExtras(context).filter { a4Enabled || !it.isA4 }
     }
 
     /** معرّف جديد لمحطة إضافية (مش ممكن يساوي [PrintStation.DEFAULT_ID]). */
@@ -61,7 +63,7 @@ object PrintStationStore {
                     id = id,
                     name = raw.name.trim(),
                     networkPort = raw.networkPort.takeIf { it in 1..65535 } ?: 9100,
-                    paperWidth = if (raw.paperWidth == 58) 58 else 80,
+                    paperWidth = PrintStationRules.paperFor(raw.connectionType, raw.paperWidth),
                 )
             if (clean.size >= PrintStationRules.MAX_EXTRA_STATIONS) break
         }

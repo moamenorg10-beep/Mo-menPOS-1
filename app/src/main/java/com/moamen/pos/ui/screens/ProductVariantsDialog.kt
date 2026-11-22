@@ -35,9 +35,11 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.moamen.pos.R
 import com.moamen.pos.data.model.Product
 import com.moamen.pos.data.model.ProductVariantView
 import com.moamen.pos.data.model.StockItem
@@ -93,7 +95,7 @@ fun ProductVariantsDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("متغيرات: ${product.name}", fontWeight = FontWeight.Bold, fontSize = 17.sp) },
+        title = { Text(stringResource(R.string.product_variants_dialog_9, product.name), fontWeight = FontWeight.Bold, fontSize = 17.sp) },
         text = {
             LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 item {
@@ -106,8 +108,8 @@ fun ProductVariantsDialog(
                             Icon(Icons.Default.Info, contentDescription = null, tint = PosPrimary, modifier = Modifier.size(20.dp))
                             Spacer(modifier = Modifier.width(8.dp))
                             Text(
-                                "عند البيع يختار الكاشير أحد المتغيرات. يُخصم من المخزون: وصفة المنتج أو الوصفة الخاصة بالمتغير، " +
-                                    "إضافة إلى الصنف المرتبط بالمتغير نفسه (مثل الإضافات).",
+                                stringResource(R.string.product_variants_dialog_3) +
+                                    stringResource(R.string.product_variants_dialog_4),
                                 fontSize = 11.5.sp,
                                 lineHeight = 16.sp,
                             )
@@ -115,7 +117,7 @@ fun ProductVariantsDialog(
                     }
                 }
                 if (!loading && variants.isEmpty()) {
-                    item { Text("لا توجد متغيرات لهذا المنتج بعد.", color = MaterialTheme.colorScheme.onSurfaceVariant) }
+                    item { Text(stringResource(R.string.product_variants_dialog_8), color = MaterialTheme.colorScheme.onSurfaceVariant) }
                 }
                 items(variants, key = { it.variant.id }) { view ->
                     VariantManagementCard(
@@ -142,9 +144,9 @@ fun ProductVariantsDialog(
             Button(onClick = {
                 editing = null
                 showEditor = true
-            }) { Text("إضافة متغير") }
+            }) { Text(stringResource(R.string.product_variants_dialog_1)) }
         },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("إغلاق") } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.common_close)) } },
     )
 
     if (showEditor) {
@@ -165,8 +167,8 @@ fun ProductVariantsDialog(
     variantToDelete?.let { target ->
         AlertDialog(
             onDismissRequest = { variantToDelete = null },
-            title = { Text("حذف المتغير") },
-            text = { Text("هل تريد حذف المتغير «${target.variant.name}»؟ لو سبق بيعه فسيُرفض الحذف ويمكنك تعطيله.") },
+            title = { Text(stringResource(R.string.product_variants_dialog_7)) },
+            text = { Text(stringResource(R.string.product_variants_dialog_10, target.variant.name)) },
             confirmButton = {
                 Button(
                     onClick = {
@@ -179,9 +181,9 @@ fun ProductVariantsDialog(
                     colors =
                         androidx.compose.material3.ButtonDefaults
                             .buttonColors(containerColor = PosDanger),
-                ) { Text("حذف") }
+                ) { Text(stringResource(R.string.common_delete)) }
             },
-            dismissButton = { TextButton(onClick = { variantToDelete = null }) { Text("إلغاء") } },
+            dismissButton = { TextButton(onClick = { variantToDelete = null }) { Text(stringResource(R.string.common_cancel)) } },
         )
     }
 }
@@ -209,7 +211,7 @@ private fun VariantManagementCard(
                     Text(variant.name, fontWeight = FontWeight.Bold, fontSize = 15.sp)
                     Text(
                         "${Money.format(variant.price ?: product.price)} $currencySymbol" +
-                            if (variant.price == null) " (سعر المنتج)" else "",
+                            if (variant.price == null) stringResource(R.string.product_variants_dialog_2) else "",
                         fontSize = 12.sp,
                         color = PosPrimary,
                     )
@@ -233,7 +235,7 @@ private fun VariantManagementCard(
                     TextButton(onClick = onEdit) {
                         Icon(Icons.Default.Edit, contentDescription = null, modifier = Modifier.size(16.dp))
                         Spacer(modifier = Modifier.width(4.dp))
-                        Text("تعديل")
+                        Text(stringResource(R.string.common_edit))
                     }
                     IconButton(onClick = onDelete) {
                         Icon(Icons.Default.Delete, contentDescription = "حذف المتغير", tint = PosDanger)

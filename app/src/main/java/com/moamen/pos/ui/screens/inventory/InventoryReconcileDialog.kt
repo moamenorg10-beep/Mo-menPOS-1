@@ -31,12 +31,14 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
+import com.moamen.pos.R
 import com.moamen.pos.data.model.Ingredient
 import com.moamen.pos.ui.theme.PosPrimary
 import com.moamen.pos.ui.viewmodel.InventoryViewModel
@@ -73,9 +75,14 @@ fun InventoryReconcileDialog(
                             .padding(16.dp)
                             .verticalScroll(rememberScrollState()),
                 ) {
-                    Text("جرد وتسوية المخزون: ${ing.name}", fontWeight = FontWeight.Bold, fontSize = 17.sp, color = PosPrimary)
                     Text(
-                        "الرصيد الدفتري الحالي: ${Qty.format(ing.stockQuantity, ing.unit)}",
+                        stringResource(R.string.inventory_reconcile_dialog_4, ing.name),
+                        fontWeight = FontWeight.Bold,
+                        fontSize = 17.sp,
+                        color = PosPrimary,
+                    )
+                    Text(
+                        stringResource(R.string.inventory_reconcile_dialog_1, Qty.format(ing.stockQuantity, ing.unit)),
                         fontSize = 12.sp,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -83,7 +90,7 @@ fun InventoryReconcileDialog(
                     OutlinedTextField(
                         value = uiState.reconcileActualQtyText,
                         onValueChange = { uiState.reconcileActualQtyText = it },
-                        label = { Text("الكمية الفعلية بالجرد (${ing.unit})") },
+                        label = { Text(stringResource(R.string.inventory_reconcile_dialog_2, ing.unit)) },
                         singleLine = true,
                         shape = RoundedCornerShape(10.dp),
                         modifier = Modifier.fillMaxWidth().testTag("reconcile_quantity_input"),
@@ -92,7 +99,7 @@ fun InventoryReconcileDialog(
                     OutlinedTextField(
                         value = uiState.reconcileReasonText,
                         onValueChange = { uiState.reconcileReasonText = it },
-                        label = { Text("ملاحظات / سبب التسوية (اختياري)") },
+                        label = { Text(stringResource(R.string.inventory_reconcile_dialog_5)) },
                         singleLine = true,
                         shape = RoundedCornerShape(10.dp),
                         modifier = Modifier.fillMaxWidth().testTag("reconcile_reason_input"),
@@ -100,7 +107,7 @@ fun InventoryReconcileDialog(
                     Spacer(modifier = Modifier.height(16.dp))
                     Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
                         TextButton(onClick = { uiState.reconcileIngredient = null }) {
-                            Text("إلغاء", color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Text(stringResource(R.string.common_cancel), color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                         Spacer(modifier = Modifier.width(8.dp))
                         Button(
@@ -127,7 +134,7 @@ fun InventoryReconcileDialog(
                             shape = RoundedCornerShape(10.dp),
                             colors = ButtonDefaults.buttonColors(containerColor = PosPrimary),
                         ) {
-                            Text("تأكيد التسوية", color = Color.White)
+                            Text(stringResource(R.string.inventory_reconcile_dialog_3), color = Color.White)
                         }
                     }
                 }

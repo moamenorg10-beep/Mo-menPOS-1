@@ -39,10 +39,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.moamen.pos.R
 import com.moamen.pos.data.model.Category
 import com.moamen.pos.ui.icons.Add
 import com.moamen.pos.ui.icons.Category
@@ -131,13 +133,13 @@ fun ProductCategoriesTab(
                     Spacer(modifier = Modifier.width(10.dp))
                     Column {
                         Text(
-                            text = "إدارة فئات المنتجات",
+                            text = stringResource(R.string.products_manage_categories_1),
                             fontWeight = FontWeight.Bold,
                             fontSize = 13.5.sp,
                             color = PosPrimary,
                         )
                         Text(
-                            text = "تنظيم الأصناف في مجموعات مع تخصيص البيع بالوزن وإضافات المطاعم",
+                            text = stringResource(R.string.products_product_categories_11),
                             fontSize = 11.sp,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -150,19 +152,19 @@ fun ProductCategoriesTab(
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
                     CategoryStatPill(
-                        label = "إجمالي الفئات",
+                        label = stringResource(R.string.products_product_categories_3),
                         count = totalCategories,
                         color = PosPrimary,
                         modifier = Modifier.weight(1f),
                     )
                     CategoryStatPill(
-                        label = "تدعم الوزن",
+                        label = stringResource(R.string.products_product_categories_9),
                         count = weightCategoriesCount,
                         color = PosSuccess,
                         modifier = Modifier.weight(1f),
                     )
                     CategoryStatPill(
-                        label = "تدعم الإضافات",
+                        label = stringResource(R.string.products_product_categories_7),
                         count = addonsCategoriesCount,
                         color = PosSecondary,
                         modifier = Modifier.weight(1f),
@@ -182,15 +184,15 @@ fun ProductCategoriesTab(
             OutlinedTextField(
                 value = uiState.categorySearchQuery,
                 onValueChange = { uiState.categorySearchQuery = it },
-                placeholder = { Text("ابحث عن فئة...") },
+                placeholder = { Text(stringResource(R.string.products_product_categories_4)) },
                 modifier = Modifier.fillMaxWidth(),
                 leadingIcon = {
-                    Icon(Icons.Default.Search, contentDescription = "بحث في الفئات")
+                    Icon(Icons.Default.Search, contentDescription = stringResource(R.string.products_product_categories_6))
                 },
                 trailingIcon = {
                     if (uiState.categorySearchQuery.isNotBlank()) {
                         IconButton(onClick = { uiState.categorySearchQuery = "" }) {
-                            Icon(Icons.Default.Clear, contentDescription = "مسح البحث")
+                            Icon(Icons.Default.Clear, contentDescription = stringResource(R.string.products_product_categories_13))
                         }
                     }
                 },
@@ -209,21 +211,21 @@ fun ProductCategoriesTab(
                 FilterChip(
                     selected = uiState.selectedCategoryTypeFilter == "الكل",
                     onClick = { uiState.selectedCategoryTypeFilter = "الكل" },
-                    label = { Text("الكل ($totalCategories)") },
+                    label = { Text(stringResource(R.string.products_product_categories_5, totalCategories)) },
                 )
             }
             item {
                 FilterChip(
                     selected = uiState.selectedCategoryTypeFilter == "تدعم الوزن",
                     onClick = { uiState.selectedCategoryTypeFilter = "تدعم الوزن" },
-                    label = { Text("تدعم الوزن ($weightCategoriesCount)") },
+                    label = { Text(stringResource(R.string.products_product_categories_10, weightCategoriesCount)) },
                 )
             }
             item {
                 FilterChip(
                     selected = uiState.selectedCategoryTypeFilter == "تدعم الإضافات",
                     onClick = { uiState.selectedCategoryTypeFilter = "تدعم الإضافات" },
-                    label = { Text("تدعم الإضافات ($addonsCategoriesCount)") },
+                    label = { Text(stringResource(R.string.products_product_categories_8, addonsCategoriesCount)) },
                 )
             }
         }
@@ -257,13 +259,15 @@ fun ProductCategoriesTab(
                         )
                     }
                     Text(
-                        text = if (uiState.categorySearchQuery.isNotBlank()) "لا توجد نتائج مطابقة لبحثك" else "لا توجد فئات مسجلة بعد",
+                        text = if (uiState.categorySearchQuery.isNotBlank()) stringResource(
+                            R.string.products_product_addons_tab_1,
+                        ) else stringResource(R.string.products_product_categories_12),
                         fontWeight = FontWeight.Bold,
                         fontSize = 15.sp,
                         color = MaterialTheme.colorScheme.onSurface,
                     )
                     Text(
-                        text = "أضف فئات الأصناف لترتيب المنتجات وتسهيل الوصول إليها أثناء البيع وتحديد خصائص كل فئة.",
+                        text = stringResource(R.string.products_product_categories_2),
                         fontSize = 12.sp,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         textAlign = TextAlign.Center,
@@ -275,7 +279,7 @@ fun ProductCategoriesTab(
                     ) {
                         Icon(Icons.Default.Add, contentDescription = null)
                         Spacer(modifier = Modifier.width(6.dp))
-                        Text("إضافة فئة جديدة")
+                        Text(stringResource(R.string.products_add_edit_category_1))
                     }
                 }
             }
@@ -412,7 +416,7 @@ private fun CategoryItemCard(
                                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                 )
                                 Text(
-                                    text = "$productCount صنف",
+                                    text = stringResource(R.string.products_product_categories_1, productCount),
                                     fontSize = 10.sp,
                                     fontWeight = FontWeight.Medium,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -427,7 +431,7 @@ private fun CategoryItemCard(
                                 color = PosSuccess.copy(alpha = 0.12f),
                             ) {
                                 Text(
-                                    text = "وزن / عشري",
+                                    text = stringResource(R.string.products_manage_categories_2),
                                     fontSize = 10.sp,
                                     fontWeight = FontWeight.SemiBold,
                                     color = PosSuccess,
@@ -454,7 +458,7 @@ private fun CategoryItemCard(
                                         tint = PosPrimary,
                                     )
                                     Text(
-                                        text = "إضافات",
+                                        text = stringResource(R.string.pos_cart_item_row_2),
                                         fontSize = 10.sp,
                                         fontWeight = FontWeight.SemiBold,
                                         color = PosPrimary,
@@ -471,7 +475,7 @@ private fun CategoryItemCard(
                 IconButton(onClick = onEdit) {
                     Icon(
                         Icons.Default.Edit,
-                        contentDescription = "تعديل الفئة",
+                        contentDescription = stringResource(R.string.products_add_edit_category_2),
                         tint = PosPrimary,
                         modifier = Modifier.size(20.dp),
                     )
@@ -480,7 +484,7 @@ private fun CategoryItemCard(
                 IconButton(onClick = onDelete) {
                     Icon(
                         Icons.Default.Delete,
-                        contentDescription = "حذف الفئة",
+                        contentDescription = stringResource(R.string.products_add_edit_category_3),
                         tint = PosDanger,
                         modifier = Modifier.size(20.dp),
                     )

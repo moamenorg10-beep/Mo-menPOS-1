@@ -32,9 +32,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.moamen.pos.R
 import com.moamen.pos.data.model.CartItem
 import com.moamen.pos.data.model.OrderType
 import com.moamen.pos.ui.icons.Delete
@@ -66,7 +68,7 @@ fun CartSheetHeader(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(
-            text = "سلة المشتريات والدفع",
+            text = stringResource(R.string.pos_cart_sheet_sections_9),
             fontSize = 18.sp,
             fontWeight = FontWeight.Bold,
         )
@@ -74,7 +76,7 @@ fun CartSheetHeader(
             onClick = requestClearCart,
             enabled = cart.isNotEmpty(),
         ) {
-            Icon(Icons.Default.Delete, contentDescription = "تفريغ السلة", tint = Color.Gray)
+            Icon(Icons.Default.Delete, contentDescription = stringResource(R.string.pos_cart_sheet_sections_2), tint = Color.Gray)
         }
     }
 
@@ -92,13 +94,13 @@ fun CartSheetHeader(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
-                    text = "تعديل فاتورة قائمة (سيتم الاستبدال بعد التأكيد)",
+                    text = stringResource(R.string.pos_cart_sheet_sections_5),
                     fontSize = 12.sp,
                     color = Amber800,
                     fontWeight = FontWeight.Bold,
                 )
                 TextButton(onClick = { viewModel.cancelOrderEdit() }) {
-                    Text("إلغاء التعديل", fontSize = 11.sp, color = PosDanger)
+                    Text(stringResource(R.string.pos_cart_sheet_sections_1), fontSize = 11.sp, color = PosDanger)
                 }
             }
         }
@@ -116,7 +118,7 @@ fun CartOrderTypeSelector(
     viewModel: PosViewModel,
 ) {
     // 1. اختيار نوع الطلب (صالة / سفري / دليفري)
-    Text("نوع الخدمة والطلب:", fontSize = 13.sp, fontWeight = FontWeight.Bold, color = Slate800)
+    Text(stringResource(R.string.pos_cart_sheet_sections_15), fontSize = 13.sp, fontWeight = FontWeight.Bold, color = Slate800)
     Spacer(modifier = Modifier.height(6.dp))
     Row(
         modifier = Modifier.fillMaxWidth(),
@@ -124,9 +126,9 @@ fun CartOrderTypeSelector(
     ) {
         val types =
             listOf(
-                Triple(OrderType.DINE_IN, "صالة (محلي) 🍽️", Icons.Default.Restaurant),
-                Triple(OrderType.TAKEAWAY, "سفري (تيك أواي) 🥡", Icons.Default.Restaurant),
-                Triple(OrderType.DELIVERY, "دليفري (توصيل) 🛵", Icons.Default.LocalShipping),
+                Triple(OrderType.DINE_IN, stringResource(R.string.pos_cart_sheet_sections_10), Icons.Default.Restaurant),
+                Triple(OrderType.TAKEAWAY, stringResource(R.string.pos_cart_sheet_sections_8), Icons.Default.Restaurant),
+                Triple(OrderType.DELIVERY, stringResource(R.string.pos_cart_sheet_sections_6), Icons.Default.LocalShipping),
             )
         types
             .filter { (typeKey, _, _) ->
@@ -215,7 +217,7 @@ fun CartDeliveryFeeCard(
                         )
                         Spacer(modifier = Modifier.width(6.dp))
                         Text(
-                            text = "رسوم التوصيل (الدليفري)",
+                            text = stringResource(R.string.pos_cart_sheet_sections_7),
                             fontWeight = FontWeight.Bold,
                             fontSize = 13.sp,
                             color = MaterialTheme.colorScheme.onSurface,
@@ -247,7 +249,7 @@ fun CartDeliveryFeeCard(
                         val fee = input.toDoubleOrNull() ?: 0.0
                         viewModel.setDeliveryFee(fee)
                     },
-                    label = { Text("قيمة رسوم التوصيل") },
+                    label = { Text(stringResource(R.string.pos_cart_sheet_sections_12)) },
                     suffix = { Text(appSettings.currencySymbol, fontSize = 12.sp, fontWeight = FontWeight.Bold) },
                     keyboardOptions =
                         androidx.compose.foundation.text.KeyboardOptions(
@@ -269,7 +271,11 @@ fun CartDeliveryFeeCard(
                     horizontalArrangement = Arrangement.spacedBy(6.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Text("مبالغ سريعة:", fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text(
+                        stringResource(R.string.pos_cart_sheet_sections_13),
+                        fontSize = 11.sp,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
 
                     listOf("0", "10", "15", "20", "25", "30").forEach { presetFee ->
                         val isSelected = uiState.deliveryFeeInput == presetFee
@@ -281,7 +287,9 @@ fun CartDeliveryFeeCard(
                             },
                             label = {
                                 Text(
-                                    if (presetFee == "0") "مجانًا" else "$presetFee ${appSettings.currencySymbol}",
+                                    if (presetFee == "0") stringResource(
+                                        R.string.pos_cart_sheet_sections_14,
+                                    ) else "$presetFee ${appSettings.currencySymbol}",
                                     fontSize = 11.sp,
                                     fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal,
                                 )
@@ -310,7 +318,12 @@ fun CartItemsList(
     editingOrderId: Long? = null,
 ) {
     // قائمة أصناف السلة
-    Text("قائمة الأصناف المطلوبة:", fontSize = 13.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface)
+    Text(
+        stringResource(R.string.pos_cart_sheet_sections_11),
+        fontSize = 13.sp,
+        fontWeight = FontWeight.Bold,
+        color = MaterialTheme.colorScheme.onSurface,
+    )
     Spacer(modifier = Modifier.height(6.dp))
 
     if (cart.isEmpty()) {
@@ -330,14 +343,14 @@ fun CartItemsList(
             )
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "السلة فارغة حالياً",
+                text = stringResource(R.string.pos_cart_sheet_sections_3),
                 fontWeight = FontWeight.Bold,
                 fontSize = 14.sp,
                 color = MaterialTheme.colorScheme.onSurface,
             )
             Spacer(modifier = Modifier.height(2.dp))
             Text(
-                text = "انقر على الأصناف لإضافتها مباشرة إلى الفاتورة",
+                text = stringResource(R.string.pos_cart_sheet_sections_4),
                 fontSize = 12.sp,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )

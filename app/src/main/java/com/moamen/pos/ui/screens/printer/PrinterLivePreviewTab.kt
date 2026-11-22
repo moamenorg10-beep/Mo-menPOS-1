@@ -35,11 +35,13 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.moamen.pos.R
 import com.moamen.pos.ui.icons.Print
 import com.moamen.pos.ui.theme.PosPrimary
 import com.moamen.pos.ui.theme.PosSuccess
@@ -74,7 +76,7 @@ fun PrinterLivePreviewTab(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(
-                text = "معاينة حية لشكل الفاتورة:",
+                text = stringResource(R.string.printer_live_preview_tab_1),
                 fontWeight = FontWeight.Bold,
                 fontSize = 14.sp,
                 color = PosPrimary,
@@ -88,7 +90,7 @@ fun PrinterLivePreviewTab(
                 color = PosSuccess.copy(alpha = 0.12f),
             ) {
                 Text(
-                    text = "مقاس $paperWidth مم",
+                    text = stringResource(R.string.printer_live_preview_tab_2, paperWidth),
                     color = PosSuccess,
                     fontWeight = FontWeight.Bold,
                     fontSize = 11.sp,
@@ -117,7 +119,7 @@ fun PrinterLivePreviewTab(
             if (previewBmp != null) {
                 Image(
                     bitmap = previewBmp.asImageBitmap(),
-                    contentDescription = "معاينة الفاتورة",
+                    contentDescription = stringResource(R.string.common_15),
                     contentScale = ContentScale.FillWidth,
                     modifier =
                         Modifier
@@ -153,7 +155,13 @@ fun PrinterLivePreviewTab(
             ) {
                 Icon(Icons.Default.Print, contentDescription = null, modifier = Modifier.size(18.dp))
                 Spacer(modifier = Modifier.width(6.dp))
-                Text("طباعة تجريبية", fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+                Text(
+                    stringResource(R.string.printer_kitchen_tab_2),
+                    fontWeight = FontWeight.Bold,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    softWrap = false,
+                )
             }
         }
     }

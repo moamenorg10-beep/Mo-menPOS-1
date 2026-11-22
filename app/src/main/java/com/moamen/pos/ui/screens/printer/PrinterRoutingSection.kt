@@ -38,6 +38,7 @@ import com.moamen.pos.util.AppDateFormatter
 import com.moamen.pos.util.PrintDocType
 import com.moamen.pos.util.PrintJobRecord
 import com.moamen.pos.util.PrintJobStatus
+import com.moamen.pos.util.PrintRouter
 import com.moamen.pos.util.PrintRoutingTable
 import com.moamen.pos.util.PrintStation
 import java.util.Locale
@@ -53,12 +54,16 @@ internal fun LazyListScope.printRoutingItems(
     followKitchenLabel: String,
     table: PrintRoutingTable,
     categories: List<Category>,
+    warehouseEnabled: Boolean,
     onTableChange: (PrintRoutingTable) -> Unit,
 ) {
     fun labelOf(station: PrintStation) = station.name.ifBlank { defaultLabel }
 
-    val stationOptions: List<Pair<String?, String>> = stations.map { it.id to labelOf(it) }
-    val categoryOptions: List<Pair<String?, String>> = listOf<Pair<String?, String>>(null to followKitchenLabel) + stationOptions
+    fun optionsFor(docType: PrintDocType): List<Pair<String?, String>> = stations.filter { PrintRouter.canUse(docType, it) }.map { it.id to labelOf(it) }
+
+    // بون التحضير حسب التصنيف: محطات حرارية بس (A4 للتقارير)
+    val categoryOptions: List<Pair<String?, String>> =
+        listOf<Pair<String?, String>>(null to followKitchenLabel) + optionsFor(PrintDocType.KITCHEN_TICKET)
 
     item {
         Column {
@@ -70,12 +75,13 @@ internal fun LazyListScope.printRoutingItems(
             )
         }
     }
-    items(PrintDocType.entries.toList(), key = { "doc_" + it.name }) { docType ->
+    // «مستندات المخزن» بتظهر بس لما زر «طباعة مستندات المخزن» مفعّل (المرحلة 8)
+    items(PrintDocType.entries.filter { warehouseEnabled || it != PrintDocType.INVENTORY_DOC }, key = { "doc_" + it.name }) { docType ->
         val selected = stations.firstOrNull { it.id == table.docRoutes[docType] }?.let(::labelOf) ?: defaultLabel
         RoutingRow(
             title = docTypeLabel(docType),
             selectedLabel = selected,
-            options = stationOptions,
+            options = optionsFor(docType),
             tag = "route_doc_" + docType.name,
             onSelect = { id -> onTableChange(table.withDocRoute(docType, id ?: PrintStation.DEFAULT_ID)) },
         )
@@ -190,6 +196,7 @@ private fun docTypeLabel(docType: PrintDocType): String =
             PrintDocType.KITCHEN_TICKET -> R.string.printer_doc_kitchen_ticket
             PrintDocType.BARCODE_LABEL -> R.string.printer_doc_barcode_label
             PrintDocType.REPORT -> R.string.printer_doc_report
+            PrintDocType.INVENTORY_DOC -> R.string.printer_doc_inventory
         },
     )
 

@@ -24,10 +24,12 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.moamen.pos.R
 import com.moamen.pos.data.model.CartItem
 import com.moamen.pos.data.model.DiscountType
 import com.moamen.pos.ui.icons.Add
@@ -84,7 +86,7 @@ fun ArabicCartItemRow(
                             color = Red100,
                         ) {
                             Text(
-                                text = "خصم -${Money.format(item.itemDiscountAmount)} $currencySymbol",
+                                text = stringResource(R.string.pos_cart_item_row_5, Money.format(item.itemDiscountAmount), currencySymbol),
                                 fontSize = 10.sp,
                                 color = Red600,
                                 fontWeight = FontWeight.Bold,
@@ -97,7 +99,7 @@ fun ArabicCartItemRow(
                 }
                 Spacer(modifier = Modifier.height(2.dp))
                 Text(
-                    text = "${Money.format(item.unitEffectivePrice)} $currencySymbol للواحد",
+                    text = stringResource(R.string.pos_cart_item_row_3, Money.format(item.unitEffectivePrice), currencySymbol),
                     fontSize = 11.5.sp,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -193,7 +195,11 @@ fun ArabicCartItemRow(
                             .clickable(onClick = onDecrement),
                 ) {
                     Box(contentAlignment = Alignment.Center) {
-                        Icon(Icons.Default.Remove, contentDescription = "تقليل الكمية", modifier = Modifier.size(16.dp))
+                        Icon(
+                            Icons.Default.Remove,
+                            contentDescription = stringResource(R.string.pos_cart_item_row_4),
+                            modifier = Modifier.size(16.dp),
+                        )
                     }
                 }
 
@@ -214,7 +220,12 @@ fun ArabicCartItemRow(
                             .clickable(onClick = onIncrement),
                 ) {
                     Box(contentAlignment = Alignment.Center) {
-                        Icon(Icons.Default.Add, contentDescription = "زيادة الكمية", tint = PosPrimary, modifier = Modifier.size(16.dp))
+                        Icon(
+                            Icons.Default.Add,
+                            contentDescription = stringResource(R.string.pos_cart_item_row_6),
+                            tint = PosPrimary,
+                            modifier = Modifier.size(16.dp),
+                        )
                     }
                 }
             }
@@ -238,10 +249,15 @@ fun ArabicCartItemRow(
                             .fillMaxWidth()
                             .padding(horizontal = 8.dp, vertical = 6.dp),
                 ) {
-                    Icon(Icons.Default.Extension, contentDescription = "إضافات", tint = PosSuccess, modifier = Modifier.size(14.dp))
+                    Icon(
+                        Icons.Default.Extension,
+                        contentDescription = stringResource(R.string.pos_cart_item_row_2),
+                        tint = PosSuccess,
+                        modifier = Modifier.size(14.dp),
+                    )
                     Spacer(modifier = Modifier.width(6.dp))
                     val addonsFormatted =
-                        item.selectedAddons.joinToString("، ") { addon ->
+                        item.selectedAddons.joinToString(stringResource(R.string.pos_cart_item_row_1)) { addon ->
                             if (addon.price > 0) {
                                 "${addon.name} (${Money.format(addon.price)} $currencySymbol)"
                             } else {
@@ -279,7 +295,7 @@ fun ArabicCartItemRow(
                     Icon(Icons.Default.Restaurant, contentDescription = null, tint = PosPrimary, modifier = Modifier.size(16.dp))
                     Spacer(modifier = Modifier.width(8.dp))
                     Text(
-                        text = "📝 تعليمات المطبخ: ${item.itemNote}",
+                        text = stringResource(R.string.pos_cart_item_row_7, item.itemNote),
                         fontSize = 11.sp,
                         fontWeight = FontWeight.Medium,
                         color = PosPrimary.copy(alpha = 0.9f),

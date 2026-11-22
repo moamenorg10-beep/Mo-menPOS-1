@@ -17,10 +17,12 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.moamen.pos.R
 import com.moamen.pos.sync.PauseSeverity
 import com.moamen.pos.sync.SyncAlertType
 import com.moamen.pos.sync.SyncMode
@@ -87,10 +89,10 @@ fun SyncStatusBanner(
         lines.add(Pair(it, if (severity == PauseSeverity.ALERT_7D) PosDanger else Color(0xFFB45309)))
     }
     if (state.mode != SyncMode.UNLINKED && state.needsRelink) {
-        lines.add(Pair("يلزم ربط مجلد Drive من جديد. البيع يعمل كالمعتاد.", PosDanger))
+        lines.add(Pair(stringResource(R.string.sync_ui_helpers_9), PosDanger))
     }
     if (state.mode == SyncMode.ENABLED && state.clockSkewed) {
-        lines.add(Pair("ساعة الجهاز غير مضبوطة. اضبط التاريخ والوقت.", Color(0xFFB45309)))
+        lines.add(Pair(stringResource(R.string.sync_ui_helpers_4), Color(0xFFB45309)))
     }
     if (lines.isEmpty()) return
 
@@ -124,14 +126,20 @@ fun SyncDestructiveDialog() {
 
     AlertDialog(
         onDismissRequest = { syncBackupViewModel.sync.dismissPendingDestructive() },
-        title = { Text(if (step == 1) "عمليات لم تُرفع بعد" else "تأكيد أخير", fontWeight = FontWeight.Bold, fontSize = 16.sp) },
+        title = {
+            Text(
+                if (step == 1) stringResource(R.string.sync_ui_helpers_6) else stringResource(R.string.sync_ui_helpers_3),
+                fontWeight = FontWeight.Bold,
+                fontSize = 16.sp,
+            )
+        },
         text = {
             Text(
                 if (step == 1) {
-                    "${current.reason}: على هذا الجهاز ${current.unsentOperations} عملية لم تصل إلى بقية أجهزة المتجر. " +
-                        "الأفضل إلغاء العملية، وتفعيل المزامنة والاتصال بالإنترنت حتى تُرفع، ثم إعادة المحاولة."
+                    stringResource(R.string.sync_ui_helpers_1, current.reason, current.unsentOperations) +
+                        stringResource(R.string.sync_ui_helpers_2)
                 } else {
-                    "ستضيع ${current.unsentOperations} عملية نهائياً ولن تظهر على أي جهاز آخر. هل تريد المتابعة فعلاً؟"
+                    stringResource(R.string.sync_ui_helpers_5, current.unsentOperations)
                 },
                 fontSize = 13.sp,
             )
@@ -143,11 +151,16 @@ fun SyncDestructiveDialog() {
                 },
                 colors = ButtonDefaults.buttonColors(containerColor = PosDanger),
             ) {
-                Text(if (step == 1) "متابعة على أي حال" else "نعم، أفقد العمليات وتابع", fontWeight = FontWeight.Bold)
+                Text(
+                    if (step == 1) stringResource(R.string.sync_ui_helpers_7) else stringResource(R.string.sync_ui_helpers_8),
+                    fontWeight = FontWeight.Bold,
+                )
             }
         },
         dismissButton = {
-            OutlinedButton(onClick = { syncBackupViewModel.sync.dismissPendingDestructive() }) { Text("إلغاء") }
+            OutlinedButton(
+                onClick = { syncBackupViewModel.sync.dismissPendingDestructive() },
+            ) { Text(stringResource(R.string.common_cancel)) }
         },
     )
 }

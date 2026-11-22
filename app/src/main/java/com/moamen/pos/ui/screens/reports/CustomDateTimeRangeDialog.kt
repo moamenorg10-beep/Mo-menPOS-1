@@ -34,6 +34,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -41,6 +42,7 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
+import com.moamen.pos.R
 import com.moamen.pos.ui.icons.AccessTime
 import com.moamen.pos.ui.icons.CalendarMonth
 import com.moamen.pos.ui.icons.Close
@@ -167,14 +169,14 @@ fun CustomDateTimeRangeDialog(
                             )
                             Spacer(modifier = Modifier.width(8.dp))
                             Text(
-                                text = "تخصيص فلتر التاريخ والوقت",
+                                text = stringResource(R.string.reports_custom_date_time_3),
                                 fontWeight = FontWeight.Bold,
                                 fontSize = 16.sp,
                                 color = MaterialTheme.colorScheme.onSurface,
                             )
                         }
                         IconButton(onClick = onDismiss) {
-                            Icon(Icons.Default.Close, contentDescription = "إغلاق")
+                            Icon(Icons.Default.Close, contentDescription = stringResource(R.string.common_close))
                         }
                     }
 
@@ -182,7 +184,7 @@ fun CustomDateTimeRangeDialog(
 
                     // اختيار تاريخ ووقت البداية
                     Text(
-                        text = "من (بداية الفترة والوقت):",
+                        text = stringResource(R.string.reports_custom_date_time_6),
                         fontWeight = FontWeight.Bold,
                         fontSize = 13.sp,
                         color = MaterialTheme.colorScheme.onSurface,
@@ -223,7 +225,7 @@ fun CustomDateTimeRangeDialog(
 
                     // اختيار تاريخ ووقت النهاية
                     Text(
-                        text = "إلى (نهاية الفترة والوقت):",
+                        text = stringResource(R.string.reports_custom_date_time_1),
                         fontWeight = FontWeight.Bold,
                         fontSize = 13.sp,
                         color = MaterialTheme.colorScheme.onSurface,
@@ -264,7 +266,7 @@ fun CustomDateTimeRangeDialog(
 
                     // اختصارات ورديات سريعة
                     Text(
-                        text = "اختصارات سريعة للورديات:",
+                        text = stringResource(R.string.reports_custom_date_time_2),
                         fontSize = 12.sp,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -287,7 +289,7 @@ fun CustomDateTimeRangeDialog(
                             color = PosPrimary.copy(alpha = 0.1f),
                         ) {
                             Text(
-                                text = "وردية صباحية\n08:00 - 16:00",
+                                text = stringResource(R.string.reports_custom_date_time_7),
                                 textAlign = TextAlign.Center,
                                 fontSize = 10.sp,
                                 fontWeight = FontWeight.Bold,
@@ -310,7 +312,7 @@ fun CustomDateTimeRangeDialog(
                             color = PosPrimary.copy(alpha = 0.1f),
                         ) {
                             Text(
-                                text = "وردية مسائية\n16:00 - 23:59",
+                                text = stringResource(R.string.reports_custom_date_time_8),
                                 textAlign = TextAlign.Center,
                                 fontSize = 10.sp,
                                 fontWeight = FontWeight.Bold,
@@ -333,7 +335,7 @@ fun CustomDateTimeRangeDialog(
                             color = PosPrimary.copy(alpha = 0.1f),
                         ) {
                             Text(
-                                text = "طوال اليوم\n00:00 - 23:59",
+                                text = stringResource(R.string.reports_custom_date_time_5),
                                 textAlign = TextAlign.Center,
                                 fontSize = 10.sp,
                                 fontWeight = FontWeight.Bold,
@@ -354,7 +356,7 @@ fun CustomDateTimeRangeDialog(
                             onClick = onDismiss,
                             modifier = Modifier.weight(1f),
                         ) {
-                            Text("إلغاء", maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+                            Text(stringResource(R.string.common_cancel), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
                         }
 
                         Button(
@@ -390,7 +392,13 @@ fun CustomDateTimeRangeDialog(
                             colors = ButtonDefaults.buttonColors(containerColor = PosPrimary),
                             modifier = Modifier.weight(1.4f),
                         ) {
-                            Text("تطبيق", fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+                            Text(
+                                stringResource(R.string.reports_custom_date_time_4),
+                                fontWeight = FontWeight.Bold,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                                softWrap = false,
+                            )
                         }
                     }
                 }

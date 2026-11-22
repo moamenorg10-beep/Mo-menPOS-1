@@ -24,10 +24,12 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.moamen.pos.R
 import com.moamen.pos.ui.icons.Delete
 import com.moamen.pos.ui.theme.PosPrimary
 import com.moamen.pos.ui.theme.Red500
@@ -50,7 +52,7 @@ fun PurchaseDraftItemsCard(
     ) {
         Column(modifier = Modifier.padding(14.dp)) {
             Text(
-                text = "أصناف الفاتورة الحالية (${uiState.draftItems.size}):",
+                text = stringResource(R.string.purchases_purchase_draft_1, uiState.draftItems.size),
                 fontWeight = FontWeight.Bold,
                 fontSize = 14.sp,
                 color = MaterialTheme.colorScheme.onSurface,
@@ -103,7 +105,7 @@ fun PurchaseDraftItemsCard(
                                 onClick = { uiState.draftItems.removeAt(index) },
                                 modifier = Modifier.size(24.dp),
                             ) {
-                                Icon(Icons.Default.Delete, contentDescription = "حذف", tint = Red500)
+                                Icon(Icons.Default.Delete, contentDescription = stringResource(R.string.common_delete), tint = Red500)
                             }
                         }
                     }

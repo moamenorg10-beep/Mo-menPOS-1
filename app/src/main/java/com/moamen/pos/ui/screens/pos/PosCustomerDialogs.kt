@@ -43,10 +43,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.moamen.pos.R
 import com.moamen.pos.data.model.Customer
 import com.moamen.pos.ui.components.LazyKeys
 import com.moamen.pos.ui.components.ResponsiveDialog
@@ -104,10 +106,10 @@ fun CustomerPickerModal(
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Icon(Icons.Default.PersonSearch, contentDescription = null, tint = PosPrimary)
                             Spacer(modifier = Modifier.width(UiSpacing.small))
-                            Text("اختيار العميل", fontWeight = FontWeight.Bold, fontSize = 17.sp)
+                            Text(stringResource(R.string.pos_customer_dialogs_2), fontWeight = FontWeight.Bold, fontSize = 17.sp)
                         }
                         IconButton(onClick = onDismiss) {
-                            Icon(Icons.Default.Close, contentDescription = "إغلاق")
+                            Icon(Icons.Default.Close, contentDescription = stringResource(R.string.common_close))
                         }
                     }
 
@@ -116,8 +118,8 @@ fun CustomerPickerModal(
                     OutlinedTextField(
                         value = searchQuery,
                         onValueChange = { searchQuery = it },
-                        placeholder = { Text("ابحث بالاسم أو الهاتف") },
-                        leadingIcon = { Icon(Icons.Default.Search, contentDescription = "بحث بالاسم أو الهاتف") },
+                        placeholder = { Text(stringResource(R.string.pos_customer_dialogs_1)) },
+                        leadingIcon = { Icon(Icons.Default.Search, contentDescription = stringResource(R.string.pos_customer_dialogs_4)) },
                         singleLine = true,
                         modifier = Modifier.fillMaxWidth(),
                     )
@@ -135,7 +137,7 @@ fun CustomerPickerModal(
                             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                                 Icon(Icons.Default.PersonAdd, contentDescription = null, tint = Color.LightGray, modifier = Modifier.size(42.dp))
                                 Spacer(modifier = Modifier.height(UiSpacing.small))
-                                Text("لا توجد نتائج", color = Color.Gray)
+                                Text(stringResource(R.string.orders_screen_4), color = Color.Gray)
                             }
                         }
                     } else {
@@ -168,7 +170,11 @@ fun CustomerPickerModal(
                                         Column(modifier = Modifier.weight(1f)) {
                                             Text(cust.name, fontWeight = FontWeight.Bold, fontSize = 14.sp)
                                             Spacer(modifier = Modifier.height(2.dp))
-                                            Text("جوال: ${cust.phone.ifBlank { "غير مسجل" }}", fontSize = 11.sp, color = Color.Gray)
+                                            Text(
+                                                stringResource(R.string.common_12, cust.phone.ifBlank { "غير مسجل" }),
+                                                fontSize = 11.sp,
+                                                color = Color.Gray,
+                                            )
                                         }
 
                                         Column(horizontalAlignment = Alignment.End) {
@@ -177,7 +183,7 @@ fun CustomerPickerModal(
                                                 color = Amber100,
                                             ) {
                                                 Text(
-                                                    "⭐ ${cust.points} نقطة",
+                                                    stringResource(R.string.common_34, cust.points),
                                                     color = Amber700,
                                                     fontSize = 11.sp,
                                                     fontWeight = FontWeight.Bold,
@@ -186,7 +192,11 @@ fun CustomerPickerModal(
                                                     softWrap = false,
                                                 )
                                             }
-                                            Text("${cust.totalOrders} طلبات", fontSize = 10.sp, color = Color.Gray)
+                                            Text(
+                                                stringResource(R.string.customers_customer_card_1, cust.totalOrders),
+                                                fontSize = 10.sp,
+                                                color = Color.Gray,
+                                            )
                                         }
                                     }
                                 }
@@ -204,7 +214,7 @@ fun CustomerPickerModal(
                         modifier = Modifier.fillMaxWidth(),
                         colors = ButtonDefaults.buttonColors(containerColor = PosPrimary),
                     ) {
-                        Text("إضافة عميل جديد")
+                        Text(stringResource(R.string.pos_cart_customer_card_1))
                     }
                 }
             }
@@ -235,7 +245,7 @@ fun QuickAddCustomerDialog(
                         .verticalScroll(rememberScrollState()),
             ) {
                 Text(
-                    text = "تسجيل عميل جديد وربطه بالطلب",
+                    text = stringResource(R.string.pos_customer_dialogs_5),
                     fontWeight = FontWeight.Bold,
                     style = MaterialTheme.typography.titleMedium,
                 )
@@ -243,7 +253,7 @@ fun QuickAddCustomerDialog(
                 OutlinedTextField(
                     value = name,
                     onValueChange = { name = it },
-                    label = { Text("اسم العميل *") },
+                    label = { Text(stringResource(R.string.caller_id_components_1)) },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth(),
                 )
@@ -251,7 +261,7 @@ fun QuickAddCustomerDialog(
                 OutlinedTextField(
                     value = phone,
                     onValueChange = { phone = it },
-                    label = { Text("رقم الجوال") },
+                    label = { Text(stringResource(R.string.pos_customer_dialogs_7)) },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth(),
                 )
@@ -259,7 +269,7 @@ fun QuickAddCustomerDialog(
                 OutlinedTextField(
                     value = address,
                     onValueChange = { address = it },
-                    label = { Text("العنوان / المدينة (اختياري)") },
+                    label = { Text(stringResource(R.string.pos_customer_dialogs_3)) },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth(),
                 )
@@ -280,10 +290,10 @@ fun QuickAddCustomerDialog(
                         colors = ButtonDefaults.buttonColors(containerColor = PosPrimary),
                         modifier = Modifier.weight(1f),
                     ) {
-                        Text("حفظ واختيار العميل")
+                        Text(stringResource(R.string.pos_customer_dialogs_6))
                     }
                     TextButton(onClick = onDismiss) {
-                        Text("إلغاء")
+                        Text(stringResource(R.string.common_cancel))
                     }
                 }
             }

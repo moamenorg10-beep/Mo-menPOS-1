@@ -30,9 +30,11 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.moamen.pos.R
 import com.moamen.pos.data.model.Category
 import com.moamen.pos.data.model.ProductAddon
 import com.moamen.pos.data.model.StockItem
@@ -71,7 +73,7 @@ fun ProductAddonsTab(
             Icon(Icons.Default.Info, contentDescription = null, tint = PosPrimary, modifier = Modifier.size(24.dp))
             Spacer(modifier = Modifier.width(10.dp))
             Text(
-                text = "إضافات الأصناف والمشروبات: تظهر في شاشة المبيعات عند النقر على تخصيص الصنف. يتم ربطها بالفئات التي تدعم الإضافات (أو كإضافات عامة) ويمكن ربطها بمادة خام لخصمها آلياً من المخزون.",
+                text = stringResource(R.string.products_product_addons_tab_2),
                 fontSize = 11.5.sp,
                 color = MaterialTheme.colorScheme.onSurface,
                 lineHeight = 16.sp,
@@ -87,9 +89,9 @@ fun ProductAddonsTab(
         OutlinedTextField(
             value = uiState.addonSearchQuery,
             onValueChange = { uiState.addonSearchQuery = it },
-            placeholder = { Text("ابحث عن خيار أو إضافة...") },
+            placeholder = { Text(stringResource(R.string.products_product_addons_tab_4)) },
             modifier = Modifier.fillMaxWidth(),
-            leadingIcon = { Icon(Icons.Default.Search, contentDescription = "بحث عن خيار أو إضافة") },
+            leadingIcon = { Icon(Icons.Default.Search, contentDescription = stringResource(R.string.products_product_addons_tab_5)) },
             singleLine = true,
             shape = RoundedCornerShape(8.dp),
         )
@@ -132,12 +134,14 @@ fun ProductAddonsTab(
                     modifier = Modifier.size(48.dp),
                 )
                 Text(
-                    text = if (uiState.addonSearchQuery.isNotBlank()) "لا توجد نتائج مطابقة لبحثك" else "لا توجد إضافات مسجلة بعد",
+                    text = if (uiState.addonSearchQuery.isNotBlank()) stringResource(
+                        R.string.products_product_addons_tab_1,
+                    ) else stringResource(R.string.products_product_addons_tab_6),
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
                 Text(
-                    text = "يمكنك إضافة خيارات إضافية للمنتجات (مثل: جبن إضافي، سكر زيادة، صلصات، نكهات...)",
+                    text = stringResource(R.string.products_product_addons_tab_7),
                     fontSize = 12.sp,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     textAlign = androidx.compose.ui.text.style.TextAlign.Center,
@@ -148,7 +152,7 @@ fun ProductAddonsTab(
                 ) {
                     Icon(Icons.Default.Add, contentDescription = null)
                     Spacer(modifier = Modifier.width(6.dp))
-                    Text("إضافة خيار جديد")
+                    Text(stringResource(R.string.products_product_addons_tab_3))
                 }
             }
         }

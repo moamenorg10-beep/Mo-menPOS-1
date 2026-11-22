@@ -35,11 +35,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.moamen.pos.R
 import com.moamen.pos.data.model.Order
 import com.moamen.pos.data.model.OrderStatus
 import com.moamen.pos.data.model.PurchaseInvoice
@@ -76,7 +78,7 @@ internal fun CancelItemsPreview(
     ) {
         Column(modifier = Modifier.padding(10.dp)) {
             Text(
-                text = "أصناف الفاتورة",
+                text = stringResource(R.string.cancel_invoice_cards_3),
                 fontWeight = FontWeight.Bold,
                 fontSize = 12.sp,
                 color = PosPrimary,
@@ -85,7 +87,7 @@ internal fun CancelItemsPreview(
             when {
                 lines == null -> {
                     Text(
-                        "جارٍ تحميل الأصناف...",
+                        stringResource(R.string.cancel_invoice_cards_4),
                         fontSize = 12.sp,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -93,7 +95,7 @@ internal fun CancelItemsPreview(
 
                 lines.isEmpty() -> {
                     Text(
-                        "لا توجد أصناف لعرضها",
+                        stringResource(R.string.cancel_invoice_cards_5),
                         fontSize = 12.sp,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -269,7 +271,7 @@ internal fun CancelCardFooter(
             ) {
                 Icon(
                     Icons.Default.Visibility,
-                    contentDescription = "معاينة الفاتورة",
+                    contentDescription = stringResource(R.string.common_15),
                     tint = PosPrimary,
                     modifier = Modifier.size(20.dp),
                 )
@@ -291,7 +293,7 @@ internal fun CancelCardFooter(
                     Icon(Icons.Default.DeleteForever, contentDescription = null, modifier = Modifier.size(18.dp))
                     Spacer(modifier = Modifier.width(6.dp))
                     Text(
-                        "إلغاء",
+                        stringResource(R.string.common_cancel),
                         fontSize = 13.sp,
                         fontWeight = FontWeight.Bold,
                         maxLines = 1,
@@ -332,7 +334,7 @@ internal fun CancelSalesInvoiceCard(
     CancelInvoiceCardFrame(isCancelled = isCancelled, onClick = onPreviewClick) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(
-                text = "فاتورة ${invoiceNumberLtr(order.orderNumber)}",
+                text = stringResource(R.string.common_1, invoiceNumberLtr(order.orderNumber)),
                 fontWeight = FontWeight.Bold,
                 fontSize = 15.sp,
                 color = if (isCancelled) PosDanger else PosPrimary,
@@ -344,9 +346,9 @@ internal fun CancelSalesInvoiceCard(
             CancelStatusChip(
                 label =
                     when {
-                        isCancelled -> "ملغاة"
-                        isRefunded -> "مرتجعة"
-                        else -> "مكتملة"
+                        isCancelled -> stringResource(R.string.common_2)
+                        isRefunded -> stringResource(R.string.common_5)
+                        else -> stringResource(R.string.common_6)
                     },
                 color =
                     when {
@@ -367,7 +369,7 @@ internal fun CancelSalesInvoiceCard(
             overflow = TextOverflow.Ellipsis,
         )
         Text(
-            text = "طريقة الدفع: ${order.paymentMethod} • النوع: ${orderTypeLabelAr(order.orderType)}",
+            text = stringResource(R.string.cancel_invoice_cards_1, order.paymentMethod, orderTypeLabelAr(order.orderType)),
             fontSize = 12.sp,
             color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.8f),
             maxLines = 1,
@@ -380,7 +382,7 @@ internal fun CancelSalesInvoiceCard(
             amountText = "${Money.format(order.totalAmount)} $currency",
             isCancelled = isCancelled,
             canCancel = !isCancelled && !isRefunded,
-            stateLabel = if (isCancelled) "ملغاة" else "مرتجعة",
+            stateLabel = if (isCancelled) stringResource(R.string.common_2) else stringResource(R.string.common_5),
             buttonTag = "cancel_btn_${order.id}",
             onPreviewClick = onPreviewClick,
             onCancelClick = onCancelClick,
@@ -399,15 +401,15 @@ internal fun CancelPurchaseInvoiceCard(
     val isCancelled = invoice.paymentStatus == PurchasePaymentStatus.CANCELLED
     val paymentTypeLabel =
         when (invoice.paymentType) {
-            PurchasePaymentType.CREDIT -> "آجل"
-            PurchasePaymentType.BANK -> "تحويل بنكي"
-            else -> "نقدي"
+            PurchasePaymentType.CREDIT -> stringResource(R.string.common_credit)
+            PurchasePaymentType.BANK -> stringResource(R.string.common_25)
+            else -> stringResource(R.string.common_cash)
         }
 
     CancelInvoiceCardFrame(isCancelled = isCancelled, onClick = onPreviewClick) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(
-                text = "فاتورة توريد ${invoiceNumberLtr(invoice.invoiceNumber)}",
+                text = stringResource(R.string.common_13, invoiceNumberLtr(invoice.invoiceNumber)),
                 fontWeight = FontWeight.Bold,
                 fontSize = 15.sp,
                 color = if (isCancelled) PosDanger else PosPrimary,
@@ -417,7 +419,7 @@ internal fun CancelPurchaseInvoiceCard(
             )
             Spacer(modifier = Modifier.width(8.dp))
             CancelStatusChip(
-                label = if (isCancelled) "ملغاة" else "نشطة",
+                label = if (isCancelled) stringResource(R.string.common_2) else stringResource(R.string.common_33),
                 color = if (isCancelled) PosDanger else PosSuccess,
             )
         }
@@ -425,14 +427,14 @@ internal fun CancelPurchaseInvoiceCard(
         Spacer(modifier = Modifier.height(6.dp))
 
         Text(
-            text = "المورد: ${invoice.supplierName} • ${dateText.asLtr()}",
+            text = stringResource(R.string.common_10, invoice.supplierName, dateText.asLtr()),
             fontSize = 12.sp,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
         )
         Text(
-            text = "نوع الدفع: $paymentTypeLabel • مسدد: ${Money.format(invoice.paidAmount)} $currency",
+            text = stringResource(R.string.cancel_invoice_cards_2, paymentTypeLabel, Money.format(invoice.paidAmount), currency),
             fontSize = 12.sp,
             color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.8f),
             maxLines = 1,
@@ -440,7 +442,7 @@ internal fun CancelPurchaseInvoiceCard(
         )
         if (invoice.notes.isNotBlank()) {
             Text(
-                text = "ملاحظات: ${invoice.notes}",
+                text = stringResource(R.string.common_16, invoice.notes),
                 fontSize = 11.sp,
                 color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
                 maxLines = 1,
@@ -454,7 +456,7 @@ internal fun CancelPurchaseInvoiceCard(
             amountText = "${Money.format(invoice.totalAmount)} $currency",
             isCancelled = isCancelled,
             canCancel = !isCancelled,
-            stateLabel = "ملغاة",
+            stateLabel = stringResource(R.string.common_2),
             buttonTag = null,
             onPreviewClick = onPreviewClick,
             onCancelClick = onCancelClick,

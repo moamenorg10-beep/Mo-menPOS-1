@@ -26,11 +26,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
+import com.moamen.pos.R
 import com.moamen.pos.data.model.ProductView
 import com.moamen.pos.ui.icons.Delete
 import com.moamen.pos.ui.icons.ShoppingBag
@@ -67,7 +69,7 @@ fun ProductItemCard(
                 if (hasImage) {
                     AsyncImage(
                         model = remember(product.imageUri) { ImageStorage.imageModel(product.imageUri) },
-                        contentDescription = "صورة المنتج: ${product.name}",
+                        contentDescription = stringResource(R.string.products_product_item_card_3, product.name),
                         modifier = Modifier.fillMaxSize(),
                         contentScale = ContentScale.Crop,
                     )
@@ -86,12 +88,18 @@ fun ProductItemCard(
                     Spacer(modifier = Modifier.width(8.dp))
                     when (product.trackingMode) {
                         "SERVICE" -> {
-                            Text("خدمة (بدون مخزون)", fontSize = 12.sp, color = Color.DarkGray, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                            Text(
+                                stringResource(R.string.products_product_item_card_2),
+                                fontSize = 12.sp,
+                                color = Color.DarkGray,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                            )
                         }
 
                         "RECIPE" -> {
                             Text(
-                                "متاح: ${productView.stockQuantity.formatQty()}",
+                                stringResource(R.string.products_product_item_card_4, productView.stockQuantity.formatQty()),
                                 fontSize = 12.sp,
                                 color = if (productView.stockQuantity <= 0.0) Color.Red else Color.DarkGray,
                                 maxLines = 1,
@@ -101,7 +109,7 @@ fun ProductItemCard(
 
                         else -> {
                             Text(
-                                "المخزون: ${productView.stockQuantity.formatQty()}",
+                                stringResource(R.string.products_product_item_card_1, productView.stockQuantity.formatQty()),
                                 fontSize = 12.sp,
                                 color = if (productView.stockQuantity <= productView.minStockAlert) Color.Red else Color.DarkGray,
                                 maxLines = 1,
@@ -112,10 +120,10 @@ fun ProductItemCard(
                 }
             }
             IconButton(onClick = onManageVariants) {
-                Icon(Icons.Default.Tune, contentDescription = "متغيرات المنتج", tint = PosPrimary)
+                Icon(Icons.Default.Tune, contentDescription = stringResource(R.string.products_product_item_card_5), tint = PosPrimary)
             }
             IconButton(onClick = onDelete) {
-                Icon(Icons.Default.Delete, contentDescription = "حذف", tint = Color.Red)
+                Icon(Icons.Default.Delete, contentDescription = stringResource(R.string.common_delete), tint = Color.Red)
             }
         }
     }

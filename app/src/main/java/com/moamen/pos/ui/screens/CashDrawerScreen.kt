@@ -51,6 +51,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.LayoutDirection
@@ -59,6 +60,7 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.moamen.pos.R
 import com.moamen.pos.data.model.CashTransaction
 import com.moamen.pos.data.model.CashTxType
 import com.moamen.pos.ui.components.LazyKeys
@@ -110,7 +112,7 @@ fun CashDrawerScreen(
             TopAppBar(
                 title = {
                     Text(
-                        text = "الصندوق والخزينة النقدية",
+                        text = stringResource(R.string.cash_drawer_screen_7),
                         fontWeight = FontWeight.Bold,
                         color = Color.White,
                         fontSize = 18.sp,
@@ -118,7 +120,11 @@ fun CashDrawerScreen(
                 },
                 navigationIcon = {
                     IconButton(onClick = onBack, modifier = Modifier.testTag("cash_back_button")) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "رجوع", tint = Color.White)
+                        Icon(
+                            Icons.AutoMirrored.Filled.ArrowBack,
+                            contentDescription = stringResource(R.string.common_back),
+                            tint = Color.White,
+                        )
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(containerColor = PosPrimary),
@@ -131,7 +137,7 @@ fun CashDrawerScreen(
                 contentColor = Color.White,
                 modifier = Modifier.testTag("cash_adjust_fab"),
             ) {
-                Icon(Icons.Default.Add, contentDescription = "حركة نقدية")
+                Icon(Icons.Default.Add, contentDescription = stringResource(R.string.cash_drawer_screen_9))
             }
         },
     ) { innerPadding ->
@@ -152,7 +158,7 @@ fun CashDrawerScreen(
             ) {
                 Column(modifier = Modifier.padding(18.dp)) {
                     Text(
-                        text = "الرصيد النقدي المتوفر حالياً في الصندوق",
+                        text = stringResource(R.string.cash_drawer_screen_6),
                         color = Color.White.copy(alpha = 0.85f),
                         fontSize = 13.sp,
                     )
@@ -171,7 +177,7 @@ fun CashDrawerScreen(
                         horizontalArrangement = Arrangement.SpaceBetween,
                     ) {
                         Column(modifier = Modifier.weight(1f)) {
-                            Text("إجمالي مبيعات الكاش", color = Color.White.copy(alpha = 0.75f), fontSize = 11.sp)
+                            Text(stringResource(R.string.cash_drawer_screen_4), color = Color.White.copy(alpha = 0.75f), fontSize = 11.sp)
                             Text(
                                 "+${Money.format(totalCashSales)} ${appSettings.currencySymbol}",
                                 color = Green300,
@@ -180,7 +186,7 @@ fun CashDrawerScreen(
                             )
                         }
                         Column(horizontalAlignment = Alignment.End) {
-                            Text("إجمالي المصروفات والمسحوبات", color = Color.White.copy(alpha = 0.75f), fontSize = 11.sp)
+                            Text(stringResource(R.string.cash_drawer_screen_3), color = Color.White.copy(alpha = 0.75f), fontSize = 11.sp)
                             Text(
                                 "-${Money.format(totalCashOut)} ${appSettings.currencySymbol}",
                                 color = Red300,
@@ -195,7 +201,7 @@ fun CashDrawerScreen(
             Spacer(modifier = Modifier.height(16.dp))
 
             Text(
-                text = "سجل حركات وإيداعات الصندوق:",
+                text = stringResource(R.string.cash_drawer_screen_10),
                 fontWeight = FontWeight.Bold,
                 fontSize = 16.sp,
                 color = MaterialTheme.colorScheme.onBackground,
@@ -245,7 +251,7 @@ fun CashDrawerScreen(
                                 .verticalScroll(rememberScrollState()),
                     ) {
                         Text(
-                            text = "تسجيل حركة في الصندوق",
+                            text = stringResource(R.string.cash_drawer_screen_8),
                             fontWeight = FontWeight.Bold,
                             fontSize = 17.sp,
                             color = PosPrimary,
@@ -266,7 +272,7 @@ fun CashDrawerScreen(
                                 modifier = Modifier.weight(1f),
                             ) {
                                 Text(
-                                    "قبض (+)",
+                                    stringResource(R.string.cash_drawer_screen_12),
                                     color = if (adjustmentType == "IN") Color.White else MaterialTheme.colorScheme.onSurfaceVariant,
                                     fontSize = 12.sp,
                                     fontWeight = FontWeight.Bold,
@@ -286,7 +292,7 @@ fun CashDrawerScreen(
                                 modifier = Modifier.weight(1f),
                             ) {
                                 Text(
-                                    "صرف (-)",
+                                    stringResource(R.string.cash_drawer_screen_11),
                                     color = if (adjustmentType == "OUT") Color.White else MaterialTheme.colorScheme.onSurfaceVariant,
                                     fontSize = 12.sp,
                                     fontWeight = FontWeight.Bold,
@@ -302,7 +308,14 @@ fun CashDrawerScreen(
                         OutlinedTextField(
                             value = amountInput,
                             onValueChange = { amountInput = it },
-                            label = { Text("المبلغ (${appSettings.currencySymbol})", maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false) },
+                            label = {
+                                Text(
+                                    stringResource(R.string.cash_drawer_screen_1, appSettings.currencySymbol),
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                    softWrap = false,
+                                )
+                            },
                             singleLine = true,
                             shape = RoundedCornerShape(10.dp),
                             modifier = Modifier.fillMaxWidth(),
@@ -320,7 +333,14 @@ fun CashDrawerScreen(
                         OutlinedTextField(
                             value = reasonInput,
                             onValueChange = { reasonInput = it },
-                            label = { Text("البيان / السبب", maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false) },
+                            label = {
+                                Text(
+                                    stringResource(R.string.cash_drawer_screen_5),
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                    softWrap = false,
+                                )
+                            },
                             singleLine = true,
                             shape = RoundedCornerShape(10.dp),
                             modifier = Modifier.fillMaxWidth(),
@@ -340,7 +360,13 @@ fun CashDrawerScreen(
                             horizontalArrangement = Arrangement.End,
                         ) {
                             TextButton(onClick = { showAdjustmentDialog = false }) {
-                                Text("إلغاء", color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+                                Text(
+                                    stringResource(R.string.common_cancel),
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                    softWrap = false,
+                                )
                             }
                             Spacer(modifier = Modifier.width(8.dp))
                             Button(
@@ -364,7 +390,13 @@ fun CashDrawerScreen(
                                 shape = RoundedCornerShape(10.dp),
                                 colors = ButtonDefaults.buttonColors(containerColor = PosPrimary),
                             ) {
-                                Text("تأكيد", fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+                                Text(
+                                    stringResource(R.string.cash_drawer_screen_2),
+                                    fontWeight = FontWeight.Bold,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                    softWrap = false,
+                                )
                             }
                         }
                     }

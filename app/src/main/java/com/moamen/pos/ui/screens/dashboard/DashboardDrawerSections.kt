@@ -51,10 +51,10 @@ fun LazyListScope.DashboardDrawerInvoiceSection(
     // 1. سجل الفواتير والمعالجات
     // ==========================================
     item {
-        MposDrawerSectionHeader("سجل الفواتير والمعالجات")
+        MposDrawerSectionHeader(stringResource(R.string.dashboard_drawer_sections_13))
 
         MposDrawerRow(
-            title = "الاستعلامات وسجل الفواتير",
+            title = stringResource(R.string.orders_screen_3),
             icon = Icons.Default.Receipt,
             testTag = "drawer_inquiries_history",
             onClick = {
@@ -65,7 +65,7 @@ fun LazyListScope.DashboardDrawerInvoiceSection(
 
         if (appSettings.showReturnsDrawer) {
             MposDrawerRow(
-                title = "إرجاع فاتورة",
+                title = stringResource(R.string.dashboard_drawer_sections_4),
                 icon = Icons.AutoMirrored.Filled.Undo,
                 testTag = "drawer_return_invoice",
                 onClick = {
@@ -76,7 +76,7 @@ fun LazyListScope.DashboardDrawerInvoiceSection(
         }
 
         MposDrawerRow(
-            title = "تعديل فاتورة",
+            title = stringResource(R.string.dashboard_drawer_sections_10),
             icon = Icons.Default.Edit,
             testTag = "drawer_edit_invoice",
             onClick = {
@@ -86,7 +86,7 @@ fun LazyListScope.DashboardDrawerInvoiceSection(
         )
 
         MposDrawerRow(
-            title = "إلغاء فاتورة",
+            title = stringResource(R.string.dashboard_drawer_sections_1),
             icon = Icons.Default.Close,
             testTag = "drawer_cancel_invoice",
             onClick = {
@@ -113,13 +113,14 @@ fun LazyListScope.DashboardDrawerOperationsSection(
     // 2. إدارة المنتجات والعمليات
     // ==========================================
     item {
-        MposDrawerSectionHeader("إدارة المنتجات والعمليات")
+        MposDrawerSectionHeader(stringResource(R.string.dashboard_drawer_sections_2))
 
         if (appSettings.showShiftsDrawer) {
             MposDrawerRow(
-                title = "إدارة الورديات والكاشير",
+                title = stringResource(R.string.dashboard_drawer_sections_3),
                 icon = Icons.Default.LockClock,
-                badge = if (activeShift != null) "نشطة" else "مغلقة",
+                badge =
+                    if (activeShift != null) stringResource(R.string.common_33) else stringResource(R.string.dashboard_drawer_sections_17),
                 badgeColor = if (activeShift != null) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.errorContainer,
                 badgeTextColor = if (activeShift != null) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onErrorContainer,
                 testTag = "drawer_shifts_management",
@@ -132,7 +133,7 @@ fun LazyListScope.DashboardDrawerOperationsSection(
 
         if (appSettings.showProductsDrawer) {
             MposDrawerRow(
-                title = "دليل المنتجات والأصناف التجارية",
+                title = stringResource(R.string.dashboard_drawer_sections_12),
                 icon = Icons.Default.Storefront,
                 badge = "${products.size}",
                 testTag = "drawer_products_catalog",
@@ -145,7 +146,7 @@ fun LazyListScope.DashboardDrawerOperationsSection(
 
         if (appSettings.showRecipeBomDrawer && appSettings.enableRecipes) {
             MposDrawerRow(
-                title = "محرك تركيب الوصفات والتكلفة (BOM)",
+                title = stringResource(R.string.dashboard_drawer_sections_15),
                 icon = Icons.AutoMirrored.Filled.MenuBook,
                 testTag = "drawer_recipes_bom",
                 onClick = {
@@ -184,11 +185,11 @@ fun LazyListScope.DashboardDrawerSystemSection(
     // 3. إعدادات النظام والأجهزة
     // ==========================================
     item {
-        MposDrawerSectionHeader("إعدادات النظام والأجهزة")
+        MposDrawerSectionHeader(stringResource(R.string.dashboard_drawer_sections_7))
 
         if (appSettings.showPrinterDrawer) {
             MposDrawerRow(
-                title = "إعدادات الطابعة الحرارية (ESC/POS)",
+                title = stringResource(R.string.dashboard_drawer_sections_5),
                 icon = Icons.AutoMirrored.Filled.ReceiptLong,
                 testTag = "drawer_printer",
                 onClick = {
@@ -199,7 +200,7 @@ fun LazyListScope.DashboardDrawerSystemSection(
         }
 
         MposDrawerRow(
-            title = "إعدادات النظام العامة",
+            title = stringResource(R.string.dashboard_drawer_sections_6),
             icon = Icons.Default.Build,
             testTag = "drawer_settings",
             onClick = {
@@ -209,7 +210,7 @@ fun LazyListScope.DashboardDrawerSystemSection(
         )
 
         MposDrawerRow(
-            title = "تفعيل البرنامج والترخيص",
+            title = stringResource(R.string.dashboard_drawer_sections_11),
             icon = Icons.Default.VpnKey,
             testTag = "drawer_license",
             onClick = {
@@ -236,11 +237,11 @@ fun LazyListScope.DashboardDrawerBackupSection(
     // 4. النسخ الاحتياطي والمساعدة
     // ==========================================
     item {
-        MposDrawerSectionHeader("النسخ الاحتياطي والمساعدة")
+        MposDrawerSectionHeader(stringResource(R.string.dashboard_drawer_sections_9))
 
         if (appSettings.showBackupRestoreDrawer) {
             MposDrawerRow(
-                title = "النسخ الاحتياطي واستعادة البيانات",
+                title = stringResource(R.string.dashboard_drawer_sections_8),
                 icon = Icons.Default.History,
                 testTag = "drawer_backup",
                 onClick = {
@@ -251,7 +252,7 @@ fun LazyListScope.DashboardDrawerBackupSection(
         }
 
         MposDrawerRow(
-            title = "المساعدة والدعم الفني",
+            title = stringResource(R.string.drawer_info_dialogs_1),
             icon = Icons.AutoMirrored.Filled.HelpOutline,
             testTag = "drawer_help",
             onClick = {
@@ -261,7 +262,7 @@ fun LazyListScope.DashboardDrawerBackupSection(
         )
 
         MposDrawerRow(
-            title = "مشاركة البرنامج",
+            title = stringResource(R.string.dashboard_drawer_sections_16),
             icon = Icons.Default.Share,
             testTag = "drawer_share",
             onClick = {
@@ -271,7 +272,7 @@ fun LazyListScope.DashboardDrawerBackupSection(
         )
 
         MposDrawerRow(
-            title = "عن البرنامج والنسخة",
+            title = stringResource(R.string.dashboard_drawer_sections_14),
             icon = Icons.Default.Info,
             testTag = "drawer_about",
             onClick = {

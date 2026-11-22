@@ -17,7 +17,9 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.moamen.pos.R
 import com.moamen.pos.ui.viewmodel.PosViewModel
 import com.moamen.pos.ui.viewmodel.SettingsViewModel
 import com.moamen.pos.util.AppLog
@@ -83,7 +85,7 @@ fun AppSettingsScreen(
             settings = newSettings
             true
         } else {
-            Toast.makeText(context, "ليست لديك صلاحية تعديل الإعدادات", Toast.LENGTH_SHORT).show()
+            Toast.makeText(context, stringResource(R.string.appsettings_app_settings_41), Toast.LENGTH_SHORT).show()
             false
         }
 
@@ -95,10 +97,10 @@ fun AppSettingsScreen(
                 val localPath = ImageStorage.saveImageToInternalStorage(context, uri, "store_logo_${System.currentTimeMillis()}")
                 if (localPath != null) {
                     if (applyAndSave(settings.copy(storeLogoUri = localPath))) {
-                        Toast.makeText(context, "تم حفظ لوجو المتجر بنجاح", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(context, context.getString(R.string.appsettings_app_settings_27), Toast.LENGTH_SHORT).show()
                     }
                 } else {
-                    Toast.makeText(context, "تعذر حفظ الصورة المختارة", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(context, context.getString(R.string.appsettings_app_settings_2), Toast.LENGTH_SHORT).show()
                 }
             }
         }
@@ -153,11 +155,11 @@ fun AppSettingsScreen(
     if (uiState.showResetConfirm.value) {
         AlertDialog(
             onDismissRequest = { uiState.showResetConfirm.value = false },
-            title = { Text("استعادة الإعدادات الافتراضية؟") },
+            title = { Text(stringResource(R.string.appsettings_app_settings_10)) },
             text = {
                 Text(
-                    "ستعود مفاتيح الميزات والبطاقات والقوائم ونسبة الضريبة وقالب النشاط إلى وضعها الافتراضي. " +
-                        "لن يتغير اسم المتجر ولا العملة ولا اللوجو ولا الفئات المخصصة ولا إعدادات النسخ الاحتياطي ولا الوضع الداكن.",
+                    stringResource(R.string.appsettings_app_settings_3) +
+                        stringResource(R.string.appsettings_app_settings_39),
                 )
             },
             confirmButton = {
@@ -170,10 +172,10 @@ fun AppSettingsScreen(
                             Toast.makeText(context, "تمت استعادة الإعدادات الافتراضية", Toast.LENGTH_SHORT).show()
                         }
                     },
-                ) { Text("استعادة") }
+                ) { Text(stringResource(R.string.appsettings_app_settings_9)) }
             },
             dismissButton = {
-                TextButton(onClick = { uiState.showResetConfirm.value = false }) { Text("إلغاء") }
+                TextButton(onClick = { uiState.showResetConfirm.value = false }) { Text(stringResource(R.string.common_cancel)) }
             },
         )
     }

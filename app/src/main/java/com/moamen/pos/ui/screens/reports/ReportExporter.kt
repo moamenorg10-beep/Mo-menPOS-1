@@ -1,6 +1,7 @@
 package com.moamen.pos.ui.screens.reports
 
 import com.moamen.pos.util.Money
+import com.moamen.pos.util.PrintTemplates
 
 /*
  * خطة صفحة الاستعلامات — المرحلة 8: التصدير.
@@ -84,8 +85,7 @@ object ReportExporter {
         columnCount: Int,
         widthPx: Int,
     ): ReportThermalLayout {
-        val maxColumns = if (widthPx >= 500) 4 else 3
-        return if (columnCount <= maxColumns) ReportThermalLayout.TABLE else ReportThermalLayout.STACKED
+        return if (PrintTemplates.isWideForThermal(columnCount, widthPx)) ReportThermalLayout.STACKED else ReportThermalLayout.TABLE
     }
 
     // ---------------------------------------------------------------- نص (مشاركة)

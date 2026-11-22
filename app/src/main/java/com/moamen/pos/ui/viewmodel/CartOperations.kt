@@ -14,8 +14,11 @@ import com.moamen.pos.data.model.ProductVariant
 import com.moamen.pos.data.model.ProductVariantView
 import com.moamen.pos.data.repository.LookupRepository
 import com.moamen.pos.data.repository.PosRepository
+import com.moamen.pos.util.AppDispatchers
 import com.moamen.pos.util.AppSettings
+import com.moamen.pos.util.CartDraftStore
 import com.moamen.pos.util.PrinterSettings
+import com.moamen.pos.util.RoomCartDraftStore
 import com.moamen.pos.util.SoundHelper
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -65,6 +68,27 @@ internal class CartOperations(
     internal val _customerPhone = state.customerPhone
     internal val _customerAddress = state.customerAddress
     internal val _selectedCustomer = state.selectedCustomer
+
+    private var draftSync: CartDraftSync? = null
+
+    /**
+     * يبدأ الحفظ التلقائي للسلة (مسودة في القاعدة، بزر `enableCartDraft`). بيتنادى مرة واحدة من مكان تركيب الكائن
+     * (مش من الـconstructor)؛ اللي ما بيناديهوش (أغلب الاختبارات) مفيهوش حفظ ولا استرجاع. من غير [store] بيتستخدم
+     * [RoomCartDraftStore]، وبيتمسح ملف المسودة القديم لو لسه موجود.
+     */
+    fun startDraftSync(
+        store: CartDraftStore? = null,
+        saveDelayMs: Long = CartDraftSync.DEFAULT_SAVE_DELAY_MS,
+    ): CartDraftSync =
+        draftSync ?: CartDraftSync(scope, repository, state, store ?: roomDraftStore(), appSettings, saveDelayMs).also {
+            draftSync = it
+            it.start()
+        }
+
+    private fun roomDraftStore(): CartDraftStore {
+        scope.launch(AppDispatchers.io) { CartDraftStore.deleteLegacyFile(context) }
+        return RoomCartDraftStore(repository)
+    }
 
     /** الكسور مسموحة فقط إذا فُعّل «البيع بالوزن» في الإعدادات وكانت فئة الصنف تسمح بالكميات العشرية. */
     internal suspend fun allowsDecimal(product: Product): Boolean =

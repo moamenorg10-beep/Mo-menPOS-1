@@ -35,11 +35,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.moamen.pos.R
 import com.moamen.pos.ui.icons.KeyboardArrowRight
 import com.moamen.pos.ui.icons.Save
 import com.moamen.pos.ui.icons.Tune
@@ -132,7 +134,7 @@ private fun ReportsPeriodBar(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
-                    text = "لفترة من",
+                    text = stringResource(R.string.reports_queries_list_1),
                     fontSize = 12.sp,
                     fontWeight = FontWeight.Bold,
                     color = PosPrimary,
@@ -148,7 +150,7 @@ private fun ReportsPeriodBar(
                             .testTag("report_period_start"),
                 )
                 Text(
-                    text = "إلى",
+                    text = stringResource(R.string.orders_screen_2),
                     fontSize = 12.sp,
                     fontWeight = FontWeight.Bold,
                     color = PosPrimary,
@@ -179,7 +181,7 @@ private fun ReportsPeriodBar(
                 ) {
                     Icon(Icons.Default.Tune, contentDescription = null, modifier = Modifier.size(16.dp))
                     Spacer(modifier = Modifier.width(6.dp))
-                    Text(text = "فترات سريعة", fontSize = 12.sp, maxLines = 1, softWrap = false)
+                    Text(text = stringResource(R.string.reports_report_quick_periods_1), fontSize = 12.sp, maxLines = 1, softWrap = false)
                 }
                 Button(
                     onClick = onSavePeriod,
@@ -189,7 +191,13 @@ private fun ReportsPeriodBar(
                 ) {
                     Icon(Icons.Default.Save, contentDescription = null, modifier = Modifier.size(16.dp))
                     Spacer(modifier = Modifier.width(6.dp))
-                    Text(text = "حفظ", fontSize = 12.sp, fontWeight = FontWeight.Bold, maxLines = 1, softWrap = false)
+                    Text(
+                        text = stringResource(R.string.common_save),
+                        fontSize = 12.sp,
+                        fontWeight = FontWeight.Bold,
+                        maxLines = 1,
+                        softWrap = false,
+                    )
                 }
             }
         }
@@ -333,7 +341,7 @@ private fun CashMethodChoice(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(
-            text = "طريقة الدفع",
+            text = stringResource(R.string.printer_receipt_tab_2),
             fontSize = 13.sp,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.weight(1f),

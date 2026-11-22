@@ -1,13 +1,16 @@
 package com.moamen.pos.ui.screens.barcode
 
+import androidx.annotation.StringRes
+import com.moamen.pos.R
+
 /**
  * أنماط إطار الفحص البصري لتخصيص الحجم تلقائياً بحسب نوع الكود
  */
 enum class ScannerTargetMode(
-    val title: String,
-    val hint: String,
+    @StringRes val titleRes: Int,
+    @StringRes val hintRes: Int,
 ) {
-    AUTO("شامل", "وجّه الكاميرا نحو الباركود أو رمز QR"),
-    QR_CODE("رمز QR", "ضع رمز QR داخل الإطار المربع"),
-    BARCODE("باركود", "ضع باركود الصنف داخل الإطار العريض"),
+    AUTO(R.string.barcode_mode_auto_title, R.string.barcode_mode_auto_hint),
+    QR_CODE(R.string.barcode_mode_qr_title, R.string.barcode_mode_qr_hint),
+    BARCODE(R.string.barcode_mode_barcode_title, R.string.barcode_mode_barcode_hint),
 }

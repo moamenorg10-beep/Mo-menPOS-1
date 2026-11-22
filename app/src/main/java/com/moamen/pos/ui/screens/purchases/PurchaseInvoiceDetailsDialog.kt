@@ -38,6 +38,7 @@ import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.LayoutDirection
@@ -45,6 +46,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.moamen.pos.R
 import com.moamen.pos.data.model.PurchaseInvoice
 import com.moamen.pos.data.model.PurchaseItem
 import com.moamen.pos.ui.components.applyFullScreenDialogSystemBars
@@ -94,15 +96,19 @@ fun PurchaseInvoiceDetailsDialog(
                     ) {
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
-                                text = "تفاصيل فاتورة توريد ${invoiceNumberLtr(invoice.invoiceNumber)}",
+                                text = stringResource(R.string.purchases_purchase_invoice_6, invoiceNumberLtr(invoice.invoiceNumber)),
                                 fontWeight = FontWeight.Bold,
                                 fontSize = 16.sp,
                                 color = PosPrimary,
                             )
-                            Text("المورد: ${invoice.supplierName} • ${dateStr.asLtr()}", fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Text(
+                                stringResource(R.string.common_10, invoice.supplierName, dateStr.asLtr()),
+                                fontSize = 11.sp,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
                         }
                         IconButton(onClick = onDismiss) {
-                            Icon(Icons.Default.Close, contentDescription = "إغلاق")
+                            Icon(Icons.Default.Close, contentDescription = stringResource(R.string.common_close))
                         }
                     }
 
@@ -122,15 +128,27 @@ fun PurchaseInvoiceDetailsDialog(
                             horizontalArrangement = Arrangement.SpaceAround,
                         ) {
                             Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                                Text("إجمالي الفاتورة", fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                Text(
+                                    stringResource(R.string.purchases_purchase_invoice_1),
+                                    fontSize = 11.sp,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                )
                                 Text("${Money.format(invoice.totalAmount)} $currencySymbol", fontWeight = FontWeight.Bold, fontSize = 14.sp, color = MaterialTheme.colorScheme.onSurface)
                             }
                             Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                                Text("المبلغ المسدد", fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                Text(
+                                    stringResource(R.string.purchases_purchase_invoice_2),
+                                    fontSize = 11.sp,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                )
                                 Text("${Money.format(invoice.paidAmount)} $currencySymbol", fontWeight = FontWeight.Bold, fontSize = 14.sp, color = PosSuccess)
                             }
                             Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                                Text("المتبقي الآجل", fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                Text(
+                                    stringResource(R.string.purchases_purchase_invoice_3),
+                                    fontSize = 11.sp,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                )
                                 val unpaid = (invoice.totalAmount - invoice.paidAmount).coerceAtLeast(0L)
                                 Text("${Money.format(unpaid)} $currencySymbol", fontWeight = FontWeight.Bold, fontSize = 14.sp, color = if (unpaid > 0L) PosDanger else PosSuccess)
                             }
@@ -138,7 +156,12 @@ fun PurchaseInvoiceDetailsDialog(
                     }
 
                     Spacer(modifier = Modifier.height(10.dp))
-                    Text("المواد والخامات الموردة:", fontWeight = FontWeight.Bold, fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurface)
+                    Text(
+                        stringResource(R.string.purchases_purchase_invoice_4),
+                        fontWeight = FontWeight.Bold,
+                        fontSize = 13.sp,
+                        color = MaterialTheme.colorScheme.onSurface,
+                    )
                     Spacer(modifier = Modifier.height(6.dp))
 
                     LazyColumn(
@@ -151,7 +174,10 @@ fun PurchaseInvoiceDetailsDialog(
                                     modifier = Modifier.fillMaxWidth().padding(vertical = 24.dp),
                                     contentAlignment = Alignment.Center,
                                 ) {
-                                    Text("لا توجد أصناف مسجلة في فاتورة الشراء.", color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                    Text(
+                                        stringResource(R.string.purchases_purchase_invoice_8),
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    )
                                 }
                             }
                         }
@@ -198,7 +224,11 @@ fun PurchaseInvoiceDetailsDialog(
 
                     if (invoice.notes.isNotBlank()) {
                         Spacer(modifier = Modifier.height(6.dp))
-                        Text("ملاحظات: ${invoice.notes}", fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        Text(
+                            stringResource(R.string.common_16, invoice.notes),
+                            fontSize = 11.sp,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
                     }
 
                     Spacer(modifier = Modifier.height(10.dp))
@@ -209,7 +239,7 @@ fun PurchaseInvoiceDetailsDialog(
                         shape = RoundedCornerShape(8.dp),
                         modifier = Modifier.fillMaxWidth().height(44.dp),
                     ) {
-                        Text("إغلاق", maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        Text(stringResource(R.string.common_close), maxLines = 1, overflow = TextOverflow.Ellipsis)
                     }
                 }
             }

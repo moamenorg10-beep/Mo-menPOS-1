@@ -32,12 +32,14 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
+import com.moamen.pos.R
 import com.moamen.pos.ui.components.RECEIPT_PAPER_MAX_WIDTH_DP
 import com.moamen.pos.ui.components.applyFullScreenDialogSystemBars
 import com.moamen.pos.ui.components.fullScreenDialogContent
@@ -80,7 +82,7 @@ fun ZReportPreviewDialog(
                         Icon(Icons.AutoMirrored.Filled.ReceiptLong, contentDescription = null, tint = PosPrimary)
                         Spacer(modifier = Modifier.width(6.dp))
                         Text(
-                            text = "معاينة تقرير الكاشير",
+                            text = stringResource(R.string.shifts_z_report_preview_dialog_1),
                             fontWeight = FontWeight.Bold,
                             fontSize = 15.sp,
                             color = MaterialTheme.colorScheme.onSurface,
@@ -90,7 +92,7 @@ fun ZReportPreviewDialog(
                         )
                     }
                     IconButton(onClick = onDismiss) {
-                        Icon(Icons.Default.Close, contentDescription = "إغلاق")
+                        Icon(Icons.Default.Close, contentDescription = stringResource(R.string.common_close))
                     }
                 }
 
@@ -133,7 +135,13 @@ fun ZReportPreviewDialog(
                     ) {
                         Icon(Icons.Default.Share, contentDescription = null, modifier = Modifier.size(16.dp))
                         Spacer(modifier = Modifier.width(4.dp))
-                        Text("مشاركة", fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+                        Text(
+                            stringResource(R.string.common_share),
+                            fontSize = 12.sp,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                            softWrap = false,
+                        )
                     }
 
                     Button(
@@ -145,7 +153,7 @@ fun ZReportPreviewDialog(
                         Icon(Icons.Default.Print, contentDescription = null, tint = Color.White, modifier = Modifier.size(16.dp))
                         Spacer(modifier = Modifier.width(6.dp))
                         Text(
-                            "طباعة",
+                            stringResource(R.string.receipt_dialog_1),
                             fontWeight = FontWeight.Bold,
                             color = Color.White,
                             fontSize = 13.sp,

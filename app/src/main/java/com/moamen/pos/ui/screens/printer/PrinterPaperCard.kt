@@ -27,9 +27,11 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.moamen.pos.R
 import com.moamen.pos.ui.theme.PosPrimary
 
 // مواصفات الورق (58 / 80 مم) والطباعة الحرارية.
@@ -48,7 +50,7 @@ fun PrinterPaperCard(
     ) {
         Column(modifier = Modifier.padding(14.dp)) {
             Text(
-                text = "مواصفات الورق والطباعة الحرارية:",
+                text = stringResource(R.string.printer_paper_card_20),
                 fontWeight = FontWeight.Bold,
                 fontSize = 15.sp,
                 color = MaterialTheme.colorScheme.onSurface,
@@ -75,8 +77,17 @@ fun PrinterPaperCard(
                     ) {
                         RadioButton(selected = paperWidth == 80, onClick = { paperWidth = 80 })
                         Column {
-                            Text("ورق عريض 80 مم", fontWeight = FontWeight.Bold, fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurface)
-                            Text("48 حرف (طابعات المطاعم)", fontSize = 10.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Text(
+                                stringResource(R.string.printer_paper_card_24),
+                                fontWeight = FontWeight.Bold,
+                                fontSize = 13.sp,
+                                color = MaterialTheme.colorScheme.onSurface,
+                            )
+                            Text(
+                                stringResource(R.string.printer_paper_card_2),
+                                fontSize = 10.sp,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
                         }
                     }
                 }
@@ -96,8 +107,17 @@ fun PrinterPaperCard(
                     ) {
                         RadioButton(selected = paperWidth == 58, onClick = { paperWidth = 58 })
                         Column {
-                            Text("ورق صغير 58 مم", fontWeight = FontWeight.Bold, fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurface)
-                            Text("32 حرف (طابعات الجيب)", fontSize = 10.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Text(
+                                stringResource(R.string.printer_paper_card_23),
+                                fontWeight = FontWeight.Bold,
+                                fontSize = 13.sp,
+                                color = MaterialTheme.colorScheme.onSurface,
+                            )
+                            Text(
+                                stringResource(R.string.printer_paper_card_1),
+                                fontSize = 10.sp,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
                         }
                     }
                 }
@@ -128,12 +148,20 @@ fun PrinterReceiptStyleOptions(
 
     if (paperWidth == 80 || paperWidth == 58) {
         Spacer(modifier = Modifier.height(12.dp))
-        Text("إعدادات طباعة فاتورة العميل ($paperWidth مم):", fontWeight = FontWeight.Bold, fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurface)
+        Text(
+            stringResource(R.string.printer_paper_card_7, paperWidth),
+            fontWeight = FontWeight.Bold,
+            fontSize = 13.sp,
+            color = MaterialTheme.colorScheme.onSurface,
+        )
 
         Spacer(modifier = Modifier.height(8.dp))
-        Text("شكل الفاتورة", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Text(stringResource(R.string.printer_paper_card_10), fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
         Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            listOf("BOXED" to "جدول (التصميم الجديد)", "TEXT" to "نص عادي").forEach { (value, label) ->
+            listOf(
+                "BOXED" to stringResource(R.string.printer_paper_card_8),
+                "TEXT" to stringResource(R.string.printer_paper_card_22),
+            ).forEach { (value, label) ->
                 FilterChip(
                     selected = receiptStyle == value,
                     onClick = { receiptStyle = value },
@@ -149,7 +177,7 @@ fun PrinterReceiptStyleOptions(
 
         if (receiptStyle == "BOXED") {
             Spacer(modifier = Modifier.height(8.dp))
-            Text("عرض الطباعة بالنقاط (لو الفاتورة بتتقص من الأطراف اختار 512)", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(stringResource(R.string.printer_paper_card_16), fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
             Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 listOf(576, 512).forEach { dots ->
                     FilterChip(
@@ -166,9 +194,12 @@ fun PrinterReceiptStyleOptions(
             }
 
             Spacer(modifier = Modifier.height(8.dp))
-            Text("طريقة الإرسال (لو الطابعة ما طبعتش الصورة جرّب القديمة)", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(stringResource(R.string.printer_paper_card_12), fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
             Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                listOf("GSV0" to "عادية", "ESC_STAR" to "للطابعات القديمة").forEach { (value, label) ->
+                listOf(
+                    "GSV0" to stringResource(R.string.printer_paper_card_14),
+                    "ESC_STAR" to stringResource(R.string.printer_paper_card_19),
+                ).forEach { (value, label) ->
                     FilterChip(
                         selected = rasterMode == value,
                         onClick = { rasterMode = value },
@@ -183,9 +214,13 @@ fun PrinterReceiptStyleOptions(
             }
 
             Spacer(modifier = Modifier.height(8.dp))
-            Text("درجة غمق الطباعة", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(stringResource(R.string.printer_paper_card_9), fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
             Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                listOf(130 to "فاتح", 160 to "عادي", 190 to "غامق").forEach { (value, label) ->
+                listOf(
+                    130 to stringResource(R.string.dashboard_drawer_header_1),
+                    160 to stringResource(R.string.printer_paper_card_13),
+                    190 to stringResource(R.string.printer_paper_card_17),
+                ).forEach { (value, label) ->
                     FilterChip(
                         selected = rasterThreshold == value,
                         onClick = { rasterThreshold = value },
@@ -215,22 +250,22 @@ fun PrinterPrintOptions(
 
     // الخيارات المتقدمة
     SettingSwitchRow(
-        title = "طباعة تلقائية فور إنهاء الفاتورة",
-        subtitle = "إرسال أمر الطباعة تلقائياً عند الضغط على إنهاء ودفع",
+        title = stringResource(R.string.printer_paper_card_11),
+        subtitle = stringResource(R.string.printer_paper_card_3),
         checked = autoPrintOnCheckout,
         onCheckedChange = { autoPrintOnCheckout = it },
     )
 
     SettingSwitchRow(
-        title = "إشارة فتح درج النقدية (ESC/POS Kick Drawer)",
-        subtitle = "إرسال إشارة فتح الدرج آلياً مع كل عملية دفع نقدي",
+        title = stringResource(R.string.printer_paper_card_6),
+        subtitle = stringResource(R.string.printer_paper_card_5),
         checked = openCashDrawer,
         onCheckedChange = { openCashDrawer = it },
     )
 
     SettingSwitchRow(
-        title = "قطع الورق التلقائي (Auto Cut)",
-        subtitle = "إرسال أمر قطع الورق آلياً بعد نهاية الفاتورة",
+        title = stringResource(R.string.printer_paper_card_18),
+        subtitle = stringResource(R.string.printer_paper_card_4),
         checked = autoCutPaper,
         onCheckedChange = { autoCutPaper = it },
     )
@@ -243,8 +278,13 @@ fun PrinterPrintOptions(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Column {
-            Text("عدد نسخ الفاتورة المطبوعة", fontWeight = FontWeight.Bold, fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurface)
-            Text("نسخة العميل / نسخة المطبخ والكاشير", fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(
+                stringResource(R.string.printer_paper_card_15),
+                fontWeight = FontWeight.Bold,
+                fontSize = 13.sp,
+                color = MaterialTheme.colorScheme.onSurface,
+            )
+            Text(stringResource(R.string.printer_paper_card_21), fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
 
         Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {

@@ -15,6 +15,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.LayoutDirection
@@ -22,6 +23,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
+import com.moamen.pos.R
 import com.moamen.pos.data.model.PaymentMethod
 import com.moamen.pos.ui.icons.AccountBalanceWallet
 import com.moamen.pos.ui.icons.CallSplit
@@ -130,13 +132,15 @@ fun PaymentSplitDialog(
                         Spacer(modifier = Modifier.width(10.dp))
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
-                                text = if (allowSplit) "تجزئة طرق الدفع" else "طريقة الدفع والحساب",
+                                text = if (allowSplit) stringResource(
+                                    R.string.payment_split_dialog_12,
+                                ) else stringResource(R.string.payment_split_dialog_14),
                                 fontWeight = FontWeight.Bold,
                                 fontSize = 17.sp,
                                 color = MaterialTheme.colorScheme.onSurface,
                             )
                             Text(
-                                text = "إجمالي الفاتورة: ${Money.format(totalAmount)} $currencySymbol",
+                                text = stringResource(R.string.payment_split_dialog_1, Money.format(totalAmount), currencySymbol),
                                 fontSize = 13.sp,
                                 color = PosPrimary,
                                 fontWeight = FontWeight.ExtraBold,
@@ -163,7 +167,7 @@ fun PaymentSplitDialog(
                                     qrStr = "0.00"
                                     creditStr = "0.00"
                                 },
-                                label = { Text("كامل كاش", fontSize = 11.5.sp) },
+                                label = { Text(stringResource(R.string.payment_split_dialog_17), fontSize = 11.5.sp) },
                                 leadingIcon = { Icon(Icons.Default.LocalAtm, contentDescription = null, modifier = Modifier.size(14.dp)) },
                             )
                             FilterChip(
@@ -174,7 +178,7 @@ fun PaymentSplitDialog(
                                     qrStr = "0.00"
                                     creditStr = "0.00"
                                 },
-                                label = { Text("كامل بالبطاقة", fontSize = 11.5.sp) },
+                                label = { Text(stringResource(R.string.payment_split_dialog_16), fontSize = 11.5.sp) },
                                 leadingIcon = { Icon(Icons.Default.CreditCard, contentDescription = null, modifier = Modifier.size(14.dp)) },
                             )
                             if (allowCredit) {
@@ -186,14 +190,14 @@ fun PaymentSplitDialog(
                                         qrStr = "0.00"
                                         creditStr = Money.format(totalAmount).replace(",", "")
                                     },
-                                    label = { Text("كامل آجل", fontSize = 11.5.sp) },
+                                    label = { Text(stringResource(R.string.payment_split_dialog_15), fontSize = 11.5.sp) },
                                     leadingIcon = { Icon(Icons.Default.AccountBalanceWallet, contentDescription = null, modifier = Modifier.size(14.dp)) },
                                 )
                             }
                         }
 
                         PaymentField(
-                            label = "المبلغ نقداً (كاش)",
+                            label = stringResource(R.string.payment_split_dialog_7),
                             value = cashStr,
                             icon = Icons.Default.LocalAtm,
                             onFillRemaining =
@@ -209,7 +213,7 @@ fun PaymentSplitDialog(
                         )
 
                         PaymentField(
-                            label = "المبلغ بطاقة / شبكة",
+                            label = stringResource(R.string.payment_split_dialog_5),
                             value = cardStr,
                             icon = Icons.Default.CreditCard,
                             onFillRemaining =
@@ -225,7 +229,7 @@ fun PaymentSplitDialog(
                         )
 
                         PaymentField(
-                            label = "المبلغ QR / محفظة",
+                            label = stringResource(R.string.payment_split_dialog_3),
                             value = qrStr,
                             icon = Icons.Default.QrCode,
                             onFillRemaining =
@@ -242,7 +246,7 @@ fun PaymentSplitDialog(
 
                         if (allowCredit) {
                             PaymentField(
-                                label = "المبلغ آجل (على حساب العميل)",
+                                label = stringResource(R.string.payment_split_dialog_4),
                                 value = creditStr,
                                 icon = Icons.Default.AccountBalanceWallet,
                                 onFillRemaining =
@@ -259,7 +263,7 @@ fun PaymentSplitDialog(
                         }
                     } else {
                         PaymentField(
-                            label = "مسدد الآن ($defaultMethod)",
+                            label = stringResource(R.string.payment_split_dialog_18, defaultMethod),
                             value = paidNowStr,
                             icon = Icons.Default.LocalAtm,
                             onFillRemaining = null,
@@ -278,7 +282,7 @@ fun PaymentSplitDialog(
                                 horizontalArrangement = Arrangement.SpaceBetween,
                                 verticalAlignment = Alignment.CenterVertically,
                             ) {
-                                Text("المتبقي آجل على العميل:", fontSize = 12.5.sp)
+                                Text(stringResource(R.string.payment_split_dialog_9), fontSize = 12.5.sp)
                                 Text(
                                     text = "${Money.format(credit ?: 0L)} $currencySymbol",
                                     fontWeight = FontWeight.Bold,
@@ -332,7 +336,7 @@ fun PaymentSplitDialog(
                                 verticalAlignment = Alignment.CenterVertically,
                             ) {
                                 Text(
-                                    text = "إجمالي المبالغ المدخلة:",
+                                    text = stringResource(R.string.payment_split_dialog_2),
                                     fontSize = 12.5.sp,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 )
@@ -359,9 +363,13 @@ fun PaymentSplitDialog(
                                     Text(
                                         text =
                                             if (paidTotal > totalAmount) {
-                                                "زيادة عن الفاتورة بمقدار: ${Money.format(paidTotal - totalAmount)} $currencySymbol"
+                                                stringResource(
+                                                    R.string.payment_split_dialog_13,
+                                                    Money.format(paidTotal - totalAmount),
+                                                    currencySymbol,
+                                                )
                                             } else {
-                                                "المتبقي للتغطية: ${Money.format(remaining)} $currencySymbol"
+                                                stringResource(R.string.payment_split_dialog_10, Money.format(remaining), currencySymbol)
                                             },
                                         fontSize = 11.5.sp,
                                         fontWeight = FontWeight.Bold,
@@ -381,7 +389,7 @@ fun PaymentSplitDialog(
                                         modifier = Modifier.size(14.dp),
                                     )
                                     Text(
-                                        text = "المبلغ موزع بالكامل ومتطابق تماماً",
+                                        text = stringResource(R.string.payment_split_dialog_6),
                                         fontSize = 11.5.sp,
                                         fontWeight = FontWeight.Bold,
                                         color = PosSuccess,
@@ -404,7 +412,7 @@ fun PaymentSplitDialog(
                                     .weight(1f)
                                     .height(48.dp),
                         ) {
-                            Text("إلغاء")
+                            Text(stringResource(R.string.common_cancel))
                         }
 
                         Button(
@@ -423,7 +431,7 @@ fun PaymentSplitDialog(
                                     .weight(1.4f)
                                     .height(48.dp),
                         ) {
-                            Text("تأكيد الدفع", fontWeight = FontWeight.Bold)
+                            Text(stringResource(R.string.payment_split_dialog_11), fontWeight = FontWeight.Bold)
                         }
                     }
                 }
@@ -464,7 +472,12 @@ private fun PaymentField(
                         onClick = onFillRemaining,
                         contentPadding = PaddingValues(horizontal = 6.dp, vertical = 2.dp),
                     ) {
-                        Text("المتبقي", fontSize = 10.5.sp, fontWeight = FontWeight.Bold, color = PosPrimary)
+                        Text(
+                            stringResource(R.string.payment_split_dialog_8),
+                            fontSize = 10.5.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = PosPrimary,
+                        )
                     }
                 }
             } else {

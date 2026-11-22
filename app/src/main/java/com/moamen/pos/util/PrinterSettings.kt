@@ -66,6 +66,11 @@ data class PrinterSettings(
     val kitchenCancelledLabel: String = DEFAULT_EMPTY_STRING,
     /** عنوان بون إلغاء أصناف اتبعتت للمطبخ (غير مخزّن). */
     val kitchenCancelHeader: String = DEFAULT_EMPTY_STRING,
+    /**
+     * تنبيه «الأفضل A4» اللي بيتحط في آخر تقرير عريض على الورق الحراري (غير مخزّن، من `strings.xml` وقت القراءة).
+     * فاضي لما زر «الطباعة على A4» مقفول، فالتقرير بيطلع زي ما كان.
+     */
+    val wideReportHint: String = DEFAULT_EMPTY_STRING,
 ) {
     /** سطر الضريبة يظهر فقط لو مفعّل في إعدادات التطبيق وفي إعدادات الفاتورة. */
     val showTaxRow: Boolean get() = receiptShowTax && appTaxEnabled

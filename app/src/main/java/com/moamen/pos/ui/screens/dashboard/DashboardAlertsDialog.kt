@@ -36,12 +36,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
+import com.moamen.pos.R
 import com.moamen.pos.data.model.Ingredient
 import com.moamen.pos.data.model.ProductView
 import com.moamen.pos.ui.icons.CheckCircle
@@ -143,7 +145,7 @@ fun DashboardAlertsDialog(
                                 Spacer(modifier = Modifier.width(10.dp))
                                 Column {
                                     Text(
-                                        text = "مركز التنبيهات والإشعارات",
+                                        text = stringResource(R.string.dashboard_alerts_dialog_1),
                                         fontWeight = FontWeight.Bold,
                                         fontSize = 15.sp,
                                         color = Color.White,
@@ -162,7 +164,7 @@ fun DashboardAlertsDialog(
                             ) {
                                 Icon(
                                     Icons.Default.Close,
-                                    contentDescription = "إغلاق",
+                                    contentDescription = stringResource(R.string.common_close),
                                     tint = Color.White,
                                 )
                             }
@@ -209,7 +211,7 @@ fun DashboardAlertsDialog(
                                                 )
                                                 Spacer(modifier = Modifier.width(8.dp))
                                                 Text(
-                                                    text = "انتهاء صلاحية الأصناف (${nearExpiryProducts.size})",
+                                                    text = stringResource(R.string.dashboard_alerts_dialog_9, nearExpiryProducts.size),
                                                     fontWeight = FontWeight.Bold,
                                                     fontSize = 13.sp,
                                                     color = Red800,
@@ -220,7 +222,7 @@ fun DashboardAlertsDialog(
                                                 color = Red400.copy(alpha = 0.2f),
                                             ) {
                                                 Text(
-                                                    text = "قريبة / منتهية",
+                                                    text = stringResource(R.string.dashboard_alerts_dialog_14),
                                                     color = Red600,
                                                     fontSize = 10.5.sp,
                                                     fontWeight = FontWeight.Bold,
@@ -249,7 +251,7 @@ fun DashboardAlertsDialog(
                                                     color = Gray800,
                                                 )
                                                 Text(
-                                                    text = "صلاحية: متبقي",
+                                                    text = stringResource(R.string.dashboard_alerts_dialog_13),
                                                     fontSize = 11.sp,
                                                     fontWeight = FontWeight.Bold,
                                                     color = Red600,
@@ -259,7 +261,7 @@ fun DashboardAlertsDialog(
 
                                         if (nearExpiryProducts.size > 5) {
                                             Text(
-                                                text = "+ ${nearExpiryProducts.size - 5} أصناف أخرى...",
+                                                text = stringResource(R.string.dashboard_alerts_dialog_2, nearExpiryProducts.size - 5),
                                                 fontSize = 10.5.sp,
                                                 color = Color.Gray,
                                                 modifier = Modifier.padding(top = 4.dp),
@@ -311,7 +313,7 @@ fun DashboardAlertsDialog(
                                                 )
                                                 Spacer(modifier = Modifier.width(8.dp))
                                                 Text(
-                                                    text = "نقص المواد الخام (${lowStockIngredients.size})",
+                                                    text = stringResource(R.string.dashboard_alerts_dialog_18, lowStockIngredients.size),
                                                     fontWeight = FontWeight.Bold,
                                                     fontSize = 13.sp,
                                                     color = Red800,
@@ -322,7 +324,7 @@ fun DashboardAlertsDialog(
                                                 color = Red400.copy(alpha = 0.2f),
                                             ) {
                                                 Text(
-                                                    text = "تتطلب توريد",
+                                                    text = stringResource(R.string.dashboard_alerts_dialog_10),
                                                     color = Red600,
                                                     fontSize = 10.5.sp,
                                                     fontWeight = FontWeight.Bold,
@@ -361,7 +363,7 @@ fun DashboardAlertsDialog(
 
                                         if (lowStockIngredients.size > 5) {
                                             Text(
-                                                text = "+ ${lowStockIngredients.size - 5} مواد إضافية أخرى...",
+                                                text = stringResource(R.string.dashboard_alerts_dialog_4, lowStockIngredients.size - 5),
                                                 fontSize = 10.5.sp,
                                                 color = Color.Gray,
                                                 modifier = Modifier.padding(top = 4.dp),
@@ -413,7 +415,7 @@ fun DashboardAlertsDialog(
                                                 )
                                                 Spacer(modifier = Modifier.width(8.dp))
                                                 Text(
-                                                    text = "نقص المنتجات التجارية (${lowStockProducts.size})",
+                                                    text = stringResource(R.string.dashboard_alerts_dialog_17, lowStockProducts.size),
                                                     fontWeight = FontWeight.Bold,
                                                     fontSize = 13.sp,
                                                     color = Orange800,
@@ -424,7 +426,7 @@ fun DashboardAlertsDialog(
                                                 color = Orange400.copy(alpha = 0.2f),
                                             ) {
                                                 Text(
-                                                    text = "تحت حد الأمان",
+                                                    text = stringResource(R.string.dashboard_alerts_dialog_11),
                                                     color = Orange600,
                                                     fontSize = 10.5.sp,
                                                     fontWeight = FontWeight.Bold,
@@ -463,7 +465,7 @@ fun DashboardAlertsDialog(
 
                                         if (lowStockProducts.size > 5) {
                                             Text(
-                                                text = "+ ${lowStockProducts.size - 5} أصناف تجارية أخرى...",
+                                                text = stringResource(R.string.dashboard_alerts_dialog_3, lowStockProducts.size - 5),
                                                 fontSize = 10.5.sp,
                                                 color = Color.Gray,
                                                 modifier = Modifier.padding(top = 4.dp),
@@ -520,7 +522,7 @@ fun DashboardAlertsDialog(
                                         Spacer(modifier = Modifier.height(12.dp))
 
                                         Text(
-                                            text = "المخزون والورديات في حالة ممتازة!",
+                                            text = stringResource(R.string.dashboard_alerts_dialog_8),
                                             fontWeight = FontWeight.Bold,
                                             fontSize = 14.sp,
                                             color = Green700,
@@ -530,7 +532,7 @@ fun DashboardAlertsDialog(
                                         Spacer(modifier = Modifier.height(4.dp))
 
                                         Text(
-                                            text = "لا توجد مواد ناقصة أو تنبيهات حرجة في النظام حالياً.",
+                                            text = stringResource(R.string.dashboard_alerts_dialog_15),
                                             fontSize = 12.sp,
                                             color = Green800,
                                             textAlign = TextAlign.Center,
@@ -555,7 +557,7 @@ fun DashboardAlertsDialog(
                             onClick = onDismiss,
                             shape = RoundedCornerShape(8.dp),
                         ) {
-                            Text("إغلاق", fontWeight = FontWeight.Bold, fontSize = 13.sp)
+                            Text(stringResource(R.string.common_close), fontWeight = FontWeight.Bold, fontSize = 13.sp)
                         }
                     }
                 }

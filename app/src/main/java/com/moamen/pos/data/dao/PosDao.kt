@@ -8,6 +8,7 @@ interface PosDao :
     AuditDao,
     BackupDao,
     BarcodeDao,
+    CartDraftDao,
     CatalogDao,
     CustomerDao,
     ExpenseCashDao,

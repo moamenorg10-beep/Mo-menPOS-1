@@ -50,6 +50,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -57,6 +58,7 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
+import com.moamen.pos.R
 import com.moamen.pos.ui.components.RECEIPT_PAPER_MAX_WIDTH_DP
 import com.moamen.pos.ui.components.applyFullScreenDialogSystemBars
 import com.moamen.pos.ui.components.fullScreenDialogContent
@@ -117,12 +119,14 @@ fun ReceiptDialog(
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Icon(
                                 imageVector = Icons.Default.Print,
-                                contentDescription = "طابعة حرارية",
+                                contentDescription = stringResource(R.string.receipt_dialog_9),
                                 tint = PosPrimary,
                             )
                             Spacer(modifier = Modifier.width(8.dp))
                             Text(
-                                text = if (showKitchen && kitchenText != null) "بون المطبخ" else "إيصال الفاتورة الحرارية",
+                                text = if (showKitchen && kitchenText != null) stringResource(
+                                    R.string.receipt_dialog_7,
+                                ) else stringResource(R.string.receipt_dialog_2),
                                 fontWeight = FontWeight.Bold,
                                 fontSize = 16.sp,
                                 color = MaterialTheme.colorScheme.onSurface,
@@ -132,7 +136,7 @@ fun ReceiptDialog(
                             onClick = onDismiss,
                             modifier = Modifier.testTag("close_receipt_button"),
                         ) {
-                            Icon(Icons.Default.Close, contentDescription = "إغلاق")
+                            Icon(Icons.Default.Close, contentDescription = stringResource(R.string.common_close))
                         }
                     }
 
@@ -145,19 +149,19 @@ fun ReceiptDialog(
                                 Button(onClick = {
                                     showKitchen = false
                                 }, modifier = Modifier.weight(1f), colors = ButtonDefaults.buttonColors(containerColor = PosPrimary)) {
-                                    Text("فاتورة العميل", fontSize = 13.sp, maxLines = 1)
+                                    Text(stringResource(R.string.receipt_dialog_10), fontSize = 13.sp, maxLines = 1)
                                 }
                                 OutlinedButton(onClick = { showKitchen = true }, modifier = Modifier.weight(1f)) {
-                                    Text("فاتورة المطبخ", fontSize = 13.sp, maxLines = 1)
+                                    Text(stringResource(R.string.receipt_dialog_11), fontSize = 13.sp, maxLines = 1)
                                 }
                             } else {
                                 OutlinedButton(onClick = { showKitchen = false }, modifier = Modifier.weight(1f)) {
-                                    Text("فاتورة العميل", fontSize = 13.sp, maxLines = 1)
+                                    Text(stringResource(R.string.receipt_dialog_10), fontSize = 13.sp, maxLines = 1)
                                 }
                                 Button(onClick = {
                                     showKitchen = true
                                 }, modifier = Modifier.weight(1f), colors = ButtonDefaults.buttonColors(containerColor = PosPrimary)) {
-                                    Text("فاتورة المطبخ", fontSize = 13.sp, maxLines = 1)
+                                    Text(stringResource(R.string.receipt_dialog_11), fontSize = 13.sp, maxLines = 1)
                                 }
                             }
                         }
@@ -173,7 +177,7 @@ fun ReceiptDialog(
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
                             Text(
-                                text = "شعار المتجر على الفاتورة:",
+                                text = stringResource(R.string.receipt_dialog_8),
                                 fontSize = 12.sp,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
@@ -187,14 +191,18 @@ fun ReceiptDialog(
                                 },
                                 label = {
                                     Text(
-                                        text = if (logoEnabled) "الشعار: معروض" else "الشعار: معطّل",
+                                        text = if (logoEnabled) stringResource(
+                                            R.string.receipt_dialog_5,
+                                        ) else stringResource(R.string.receipt_dialog_6),
                                         fontSize = 11.sp,
                                     )
                                 },
                                 leadingIcon = {
                                     Icon(
                                         imageVector = if (logoEnabled) Icons.Default.CheckCircle else Icons.Default.Close,
-                                        contentDescription = if (logoEnabled) "الشعار معروض" else "الشعار معطّل",
+                                        contentDescription = if (logoEnabled) stringResource(
+                                            R.string.receipt_dialog_3,
+                                        ) else stringResource(R.string.receipt_dialog_4),
                                         modifier = Modifier.size(14.dp),
                                     )
                                 },
@@ -222,7 +230,7 @@ fun ReceiptDialog(
                             ) {
                                 Image(
                                     bitmap = bmp.asImageBitmap(),
-                                    contentDescription = "معاينة الفاتورة",
+                                    contentDescription = stringResource(R.string.common_15),
                                     contentScale = ContentScale.FillWidth,
                                     modifier = Modifier.fillMaxWidth(),
                                 )
@@ -278,9 +286,13 @@ fun ReceiptDialog(
                                     .height(44.dp)
                                     .testTag("share_receipt_button"),
                         ) {
-                            Icon(Icons.Default.Share, contentDescription = "مشاركة", modifier = Modifier.height(18.dp))
+                            Icon(
+                                Icons.Default.Share,
+                                contentDescription = stringResource(R.string.common_share),
+                                modifier = Modifier.height(18.dp),
+                            )
                             Spacer(modifier = Modifier.width(4.dp))
-                            Text("مشاركة", fontSize = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                            Text(stringResource(R.string.common_share), fontSize = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
                         }
 
                         if (activePrint != null) {
@@ -293,9 +305,18 @@ fun ReceiptDialog(
                                         .height(44.dp)
                                         .testTag("print_esc_pos_button"),
                             ) {
-                                Icon(Icons.Default.Print, contentDescription = "طباعة", modifier = Modifier.height(18.dp))
+                                Icon(
+                                    Icons.Default.Print,
+                                    contentDescription = stringResource(R.string.receipt_dialog_1),
+                                    modifier = Modifier.height(18.dp),
+                                )
                                 Spacer(modifier = Modifier.width(4.dp))
-                                Text("طباعة", fontSize = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                Text(
+                                    stringResource(R.string.receipt_dialog_1),
+                                    fontSize = 13.sp,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                )
                             }
                         }
                     }

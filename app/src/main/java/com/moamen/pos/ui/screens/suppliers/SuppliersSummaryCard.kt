@@ -14,9 +14,11 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.moamen.pos.R
 import com.moamen.pos.data.model.Supplier
 import com.moamen.pos.ui.theme.PosDanger
 import com.moamen.pos.ui.theme.PosPrimary
@@ -45,9 +47,13 @@ fun SuppliersSummaryCard(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Column(modifier = Modifier.weight(1f)) {
-                    Text("إجمالي الموردين المعتمدين", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     Text(
-                        "${suppliers.size} مورد",
+                        stringResource(R.string.suppliers_summary_card_3),
+                        fontSize = 12.sp,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                    Text(
+                        stringResource(R.string.suppliers_summary_card_1, suppliers.size),
                         fontWeight = FontWeight.Bold,
                         fontSize = 18.sp,
                         color = PosPrimary,
@@ -55,7 +61,11 @@ fun SuppliersSummaryCard(
                 }
 
                 Column(horizontalAlignment = Alignment.End) {
-                    Text("إجمالي المستحقات والديون للموردين", fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text(
+                        stringResource(R.string.suppliers_summary_card_2),
+                        fontSize = 11.sp,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
                     Text(
                         "${Money.format(totalSupplierDebt)} ${appSettings.currencySymbol}",
                         fontWeight = FontWeight.Bold,

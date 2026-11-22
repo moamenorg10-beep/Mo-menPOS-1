@@ -29,9 +29,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.moamen.pos.R
 import com.moamen.pos.ui.icons.Print
 import com.moamen.pos.ui.theme.Green300
 import com.moamen.pos.ui.theme.PosDanger
@@ -105,7 +107,7 @@ fun FinancialSummaryTabContent(
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         Text(
-                            text = "صافي الأرباح التشغيلية في الفترة المحددة",
+                            text = stringResource(R.string.reports_financial_summary_tab_15),
                             color = Color.White.copy(alpha = 0.9f),
                             fontSize = 12.sp,
                             fontWeight = FontWeight.Medium,
@@ -119,7 +121,7 @@ fun FinancialSummaryTabContent(
                         ) {
                             Icon(
                                 Icons.Default.Print,
-                                contentDescription = "طباعة التقرير",
+                                contentDescription = stringResource(R.string.reports_financial_summary_tab_20),
                                 tint = Color.White,
                                 modifier = Modifier.size(18.dp),
                             )
@@ -147,7 +149,7 @@ fun FinancialSummaryTabContent(
                             color = Color.White.copy(alpha = 0.2f),
                         ) {
                             Text(
-                                text = "هامش الربح: ${formatGrossMargin(grossMargin)}%",
+                                text = stringResource(R.string.reports_financial_summary_tab_28, formatGrossMargin(grossMargin)),
                                 color = Color.White,
                                 fontSize = 11.sp,
                                 fontWeight = FontWeight.Bold,
@@ -161,7 +163,7 @@ fun FinancialSummaryTabContent(
                             color = Color.White.copy(alpha = 0.2f),
                         ) {
                             Text(
-                                text = "$ordersCount فاتورة مبيعات",
+                                text = stringResource(R.string.reports_financial_summary_tab_2, ordersCount),
                                 color = Color.White,
                                 fontSize = 11.sp,
                                 fontWeight = FontWeight.Bold,
@@ -176,7 +178,7 @@ fun FinancialSummaryTabContent(
                             color = Color.White.copy(alpha = 0.2f),
                         ) {
                             Text(
-                                text = "متوسط الفاتورة: ${Money.format(avgOrder)} $currencySymbol",
+                                text = stringResource(R.string.reports_financial_summary_tab_25, Money.format(avgOrder), currencySymbol),
                                 color = Color.White,
                                 fontSize = 11.sp,
                                 fontWeight = FontWeight.Bold,
@@ -200,36 +202,91 @@ fun FinancialSummaryTabContent(
             ) {
                 Column(modifier = Modifier.padding(16.dp)) {
                     Text(
-                        text = "تفصيل قائمة الدخل والتكاليف (Food Costing & P&L):",
+                        text = stringResource(R.string.reports_financial_summary_tab_11),
                         fontWeight = FontWeight.Bold,
                         fontSize = 15.sp,
                         color = MaterialTheme.colorScheme.onSurface,
                     )
                     Spacer(modifier = Modifier.height(10.dp))
 
-                    ArabicReportStatRow(label = "إجمالي المبيعات الشاملة", value = "${Money.format(totalGrossSales)} $currencySymbol", color = PosPrimary, isBold = true)
-                    ArabicReportStatRow(label = "قيمة المرتجعات ($salesReturnsCount إشعار)", value = "${Money.format(totalRefunds)} $currencySymbol", color = PosDanger)
-                    ArabicReportStatRow(label = "قيمة الطلبات الملغية ($cancelledSalesCount فاتورة)", value = "${Money.format(cancelledSalesValue)} $currencySymbol", color = PosDanger)
+                    ArabicReportStatRow(
+                        label = stringResource(R.string.reports_financial_summary_tab_4),
+                        value = "${Money.format(totalGrossSales)} $currencySymbol",
+                        color = PosPrimary,
+                        isBold = true,
+                    )
+                    ArabicReportStatRow(
+                        label = stringResource(R.string.reports_financial_summary_tab_23, salesReturnsCount),
+                        value = "${Money.format(totalRefunds)} $currencySymbol",
+                        color = PosDanger,
+                    )
+                    ArabicReportStatRow(
+                        label = stringResource(R.string.reports_financial_summary_tab_22, cancelledSalesCount),
+                        value = "${Money.format(cancelledSalesValue)} $currencySymbol",
+                        color = PosDanger,
+                    )
                     if (totalDiscounts > 0L) {
-                        ArabicReportStatRow(label = "الخصومات والتخفيضات الممنوحة", value = "-${Money.format(totalDiscounts)} $currencySymbol", color = PosDanger)
+                        ArabicReportStatRow(
+                            label = stringResource(R.string.reports_financial_summary_tab_7),
+                            value = "-${Money.format(totalDiscounts)} $currencySymbol",
+                            color = PosDanger,
+                        )
                     }
                     if (totalDeliveryFees > 0L) {
-                        ArabicReportStatRow(label = "رسوم التوصيل المحصلة", value = "+${Money.format(totalDeliveryFees)} $currencySymbol", color = PosSuccess)
+                        ArabicReportStatRow(
+                            label = stringResource(R.string.reports_financial_summary_tab_14),
+                            value = "+${Money.format(totalDeliveryFees)} $currencySymbol",
+                            color = PosSuccess,
+                        )
                     }
-                    ArabicReportStatRow(label = "ضريبة القيمة المضافة المحصلة", value = "${Money.format(totalTax)} $currencySymbol", color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    ArabicReportStatRow(label = "صافي المبيعات (بدون الضريبة)", value = "${Money.format(totalRevenueWithoutTax)} $currencySymbol", color = PosPrimary)
-                    ArabicReportStatRow(label = "تكلفة المكونات والمواد المباعة (COGS)", value = "-${Money.format(totalFoodCost)} $currencySymbol", color = PosDanger)
+                    ArabicReportStatRow(
+                        label = stringResource(R.string.reports_financial_summary_tab_19),
+                        value = "${Money.format(totalTax)} $currencySymbol",
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                    ArabicReportStatRow(
+                        label = stringResource(R.string.reports_financial_summary_tab_17),
+                        value = "${Money.format(totalRevenueWithoutTax)} $currencySymbol",
+                        color = PosPrimary,
+                    )
+                    ArabicReportStatRow(
+                        label = stringResource(R.string.reports_financial_summary_tab_12),
+                        value = "-${Money.format(totalFoodCost)} $currencySymbol",
+                        color = PosDanger,
+                    )
                     HorizontalDivider(modifier = Modifier.padding(vertical = 6.dp), color = MaterialTheme.colorScheme.outlineVariant)
-                    ArabicReportStatRow(label = "إجمالي الربح التشغيلي (Gross Profit)", value = "${Money.format(grossProfit)} $currencySymbol", color = PosSuccess, isBold = true)
-                    ArabicReportStatRow(label = "المصروفات والنثريات التشغيلية", value = "-${Money.format(totalExpenses)} $currencySymbol", color = PosDanger)
+                    ArabicReportStatRow(
+                        label = stringResource(R.string.reports_financial_summary_tab_3),
+                        value = "${Money.format(grossProfit)} $currencySymbol",
+                        color = PosSuccess,
+                        isBold = true,
+                    )
+                    ArabicReportStatRow(
+                        label = stringResource(R.string.reports_financial_summary_tab_10),
+                        value = "-${Money.format(totalExpenses)} $currencySymbol",
+                        color = PosDanger,
+                    )
                     if (refundedRevenueWithoutTax > 0L) {
-                        ArabicReportStatRow(label = "مرتجعات المبيعات (بدون الضريبة)", value = "-${Money.format(refundedRevenueWithoutTax)} $currencySymbol", color = PosDanger)
+                        ArabicReportStatRow(
+                            label = stringResource(R.string.reports_financial_summary_tab_26),
+                            value = "-${Money.format(refundedRevenueWithoutTax)} $currencySymbol",
+                            color = PosDanger,
+                        )
                     }
                     if (restockedCost > 0L) {
-                        ArabicReportStatRow(label = "تكلفة المواد المرتجعة للمخزون", value = "+${Money.format(restockedCost)} $currencySymbol", color = PosSuccess)
+                        ArabicReportStatRow(
+                            label = stringResource(R.string.reports_financial_summary_tab_13),
+                            value = "+${Money.format(restockedCost)} $currencySymbol",
+                            color = PosSuccess,
+                        )
                     }
                     HorizontalDivider(modifier = Modifier.padding(vertical = 6.dp), color = MaterialTheme.colorScheme.outlineVariant)
-                    ArabicReportStatRow(label = "صافي الربح الصافي النهائي", value = "${Money.format(netProfit)} $currencySymbol", color = if (netProfit >= 0L) PosSuccess else PosDanger, isBold = true)
+                    ArabicReportStatRow(
+                        label = stringResource(R.string.reports_financial_summary_tab_16),
+                        value = "${Money.format(netProfit)} $currencySymbol",
+                        color = if (netProfit >= 0L) PosSuccess else PosDanger,
+                        isBold = true,
+                    )
                 }
             }
         }
@@ -244,21 +301,49 @@ fun FinancialSummaryTabContent(
             ) {
                 Column(modifier = Modifier.padding(16.dp)) {
                     Text(
-                        text = "طرق الدفع وتوزيع قنوات البيع:",
+                        text = stringResource(R.string.reports_financial_summary_tab_21),
                         fontWeight = FontWeight.Bold,
                         fontSize = 15.sp,
                         color = MaterialTheme.colorScheme.onSurface,
                     )
                     Spacer(modifier = Modifier.height(10.dp))
 
-                    ArabicReportStatRow(label = "💵 مبيعات نقدية (كاش)", value = "${Money.format(cashSales)} $currencySymbol", color = PosSuccess)
-                    ArabicReportStatRow(label = "💳 مبيعات بطاقات بنكية وشبكة", value = "${Money.format(cardSales)} $currencySymbol", color = PosPrimary)
-                    ArabicReportStatRow(label = "📱 مبيعات محفظة إلكترونية وQR", value = "${Money.format(qrSales)} $currencySymbol", color = Violet500)
-                    ArabicReportStatRow(label = "📒 مبيعات آجلة (على العملاء)", value = "${Money.format(creditSales)} $currencySymbol", color = PosDanger)
+                    ArabicReportStatRow(
+                        label = stringResource(R.string.reports_financial_summary_tab_31),
+                        value = "${Money.format(cashSales)} $currencySymbol",
+                        color = PosSuccess,
+                    )
+                    ArabicReportStatRow(
+                        label = stringResource(R.string.reports_financial_summary_tab_30),
+                        value = "${Money.format(cardSales)} $currencySymbol",
+                        color = PosPrimary,
+                    )
+                    ArabicReportStatRow(
+                        label = stringResource(R.string.reports_financial_summary_tab_33),
+                        value = "${Money.format(qrSales)} $currencySymbol",
+                        color = Violet500,
+                    )
+                    ArabicReportStatRow(
+                        label = stringResource(R.string.reports_financial_summary_tab_32),
+                        value = "${Money.format(creditSales)} $currencySymbol",
+                        color = PosDanger,
+                    )
                     HorizontalDivider(modifier = Modifier.padding(vertical = 6.dp), color = MaterialTheme.colorScheme.outlineVariant)
-                    ArabicReportStatRow(label = "🍽️ طلبات الصالة (محلي)", value = "$dineInCount طلب", color = MaterialTheme.colorScheme.onSurface)
-                    ArabicReportStatRow(label = "🛍️ طلبات السفري (تيك أواي)", value = "$takeawayCount طلب", color = MaterialTheme.colorScheme.onSurface)
-                    ArabicReportStatRow(label = "🛵 طلبات الدليفري (توصيل)", value = "$deliveryCount طلب", color = MaterialTheme.colorScheme.onSurface)
+                    ArabicReportStatRow(
+                        label = stringResource(R.string.reports_financial_summary_tab_29),
+                        value = stringResource(R.string.reports_financial_summary_tab_1, dineInCount),
+                        color = MaterialTheme.colorScheme.onSurface,
+                    )
+                    ArabicReportStatRow(
+                        label = stringResource(R.string.reports_financial_summary_tab_34),
+                        value = stringResource(R.string.reports_financial_summary_tab_1, takeawayCount),
+                        color = MaterialTheme.colorScheme.onSurface,
+                    )
+                    ArabicReportStatRow(
+                        label = stringResource(R.string.reports_financial_summary_tab_35),
+                        value = stringResource(R.string.reports_financial_summary_tab_1, deliveryCount),
+                        color = MaterialTheme.colorScheme.onSurface,
+                    )
                 }
             }
         }
@@ -273,20 +358,46 @@ fun FinancialSummaryTabContent(
             ) {
                 Column(modifier = Modifier.padding(16.dp)) {
                     Text(
-                        text = "المشتريات والتوريدات (مرتجعاتها وملغاتها) وتقييم المخزون:",
+                        text = stringResource(R.string.reports_financial_summary_tab_9),
                         fontWeight = FontWeight.Bold,
                         fontSize = 15.sp,
                         color = MaterialTheme.colorScheme.onSurface,
                     )
                     Spacer(modifier = Modifier.height(10.dp))
 
-                    ArabicReportStatRow(label = "إجمالي فواتير المشتريات الفعلية ($purchasesCount فاتورة، بدون الملغاة)", value = "${Money.format(totalPurchases)} $currencySymbol", color = PosPrimary, isBold = true)
-                    ArabicReportStatRow(label = "مرتجعات المشتريات للموردين ($purchaseReturnsCount مرتجع)", value = "-${Money.format(purchaseReturnsTotal)} $currencySymbol", color = PosDanger)
-                    ArabicReportStatRow(label = "قيمة فواتير المشتريات الملغاة ($cancelledPurchasesCount فاتورة)", value = "${Money.format(cancelledPurchasesValue)} $currencySymbol", color = PosDanger)
-                    ArabicReportStatRow(label = "صافي المشتريات بعد المرتجعات", value = "${Money.format(totalPurchases - purchaseReturnsTotal)} $currencySymbol", color = PosPrimary, isBold = true)
+                    ArabicReportStatRow(
+                        label = stringResource(R.string.reports_financial_summary_tab_5, purchasesCount),
+                        value = "${Money.format(totalPurchases)} $currencySymbol",
+                        color = PosPrimary,
+                        isBold = true,
+                    )
+                    ArabicReportStatRow(
+                        label = stringResource(R.string.reports_financial_summary_tab_27, purchaseReturnsCount),
+                        value = "-${Money.format(purchaseReturnsTotal)} $currencySymbol",
+                        color = PosDanger,
+                    )
+                    ArabicReportStatRow(
+                        label = stringResource(R.string.reports_financial_summary_tab_24, cancelledPurchasesCount),
+                        value = "${Money.format(cancelledPurchasesValue)} $currencySymbol",
+                        color = PosDanger,
+                    )
+                    ArabicReportStatRow(
+                        label = stringResource(R.string.reports_financial_summary_tab_18),
+                        value = "${Money.format(totalPurchases - purchaseReturnsTotal)} $currencySymbol",
+                        color = PosPrimary,
+                        isBold = true,
+                    )
                     HorizontalDivider(modifier = Modifier.padding(vertical = 6.dp), color = MaterialTheme.colorScheme.outlineVariant)
-                    ArabicReportStatRow(label = "القيمة الإجمالية للمخزون الحالي بالمستودع", value = "${Money.format(inventoryValuation)} $currencySymbol", color = PosSecondary)
-                    ArabicReportStatRow(label = "إجمالي مديونيات ومستحقات الموردين الحالية", value = "${Money.format(totalSupplierDebt)} $currencySymbol", color = if (totalSupplierDebt > 0L) PosDanger else PosSuccess)
+                    ArabicReportStatRow(
+                        label = stringResource(R.string.reports_financial_summary_tab_8),
+                        value = "${Money.format(inventoryValuation)} $currencySymbol",
+                        color = PosSecondary,
+                    )
+                    ArabicReportStatRow(
+                        label = stringResource(R.string.reports_financial_summary_tab_6),
+                        value = "${Money.format(totalSupplierDebt)} $currencySymbol",
+                        color = if (totalSupplierDebt > 0L) PosDanger else PosSuccess,
+                    )
                 }
             }
         }
