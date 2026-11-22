@@ -411,7 +411,6 @@
     <string name="appsettings_app_settings_11">اسم النشاط التجاري / المطعم</string>
     <string name="appsettings_app_settings_15">بحث عن قطاع…</string>
     <string name="appsettings_app_settings_19">تخصيص لوجو المحل، اسم النشاط التجاري، والرمز المالي</string>
-    <string name="appsettings_app_settings_25">تم تطبيق قالب %1$s</string>
     <string name="appsettings_app_settings_26">تم تعيين لوجو خاص</string>
     <string name="appsettings_app_settings_31">حذف اللوجو</string>
     <string name="appsettings_app_settings_34">رمز العملة المطبقة (مثال: ج.م ، ر.س ، $)</string>
@@ -537,7 +536,6 @@
     <string name="appsettings_app_settings_10">استعادة الإعدادات الافتراضية؟</string>
     <string name="appsettings_app_settings_27">تم حفظ لوجو المتجر بنجاح</string>
     <string name="appsettings_app_settings_39">لن يتغير اسم المتجر ولا العملة ولا اللوجو ولا الفئات المخصصة ولا إعدادات النسخ الاحتياطي ولا الوضع الداكن.</string>
-    <string name="appsettings_app_settings_41">ليست لديك صلاحية تعديل الإعدادات</string>
     <!-- ui/screens/appsettings/AppSettingsSyncSection.kt -->
     <string name="appsettings_app_settings_sync_1">إعدادات المزامنة</string>
     <string name="appsettings_app_settings_sync_2">جارية…</string>
@@ -1303,9 +1301,7 @@
     <string name="reports_queries_list_1">لفترة من</string>
     <!-- ui/screens/reports/ReportsScreen.kt -->
     <string name="reports_screen_1">الفترة: من %1$s إلى %2$s</string>
-    <string name="reports_screen_2">الفرع الرئيسي</string>
     <string name="reports_screen_3">تم تطبيق فلتر التاريخ والوقت بنجاح</string>
-    <string name="reports_screen_4">مطعم وكافيه Mo\'men POS</string>
     <!-- ui/screens/reports/ReportsTopBar.kt -->
     <string name="reports_top_bar_1">الاستعلامات</string>
     <string name="reports_top_bar_2">عرض ملخص الأرباح</string>
@@ -1585,4 +1581,16 @@
     <string name="sync_ui_helpers_7">متابعة على أي حال</string>
     <string name="sync_ui_helpers_8">نعم، أفقد العمليات وتابع</string>
     <string name="sync_ui_helpers_9">يلزم ربط مجلد Drive من جديد. البيع يعمل كالمعتاد.</string>
+    <!-- نصوص مشتركة (مستخدمة في 3 ملفات أو أكثر) -->
+    <string name="common_35">غير مسجل</string>
+    <!-- ui/screens/OrdersScreen.kt -->
+    <string name="orders_screen_20">دليفري</string>
+    <string name="orders_screen_21">سفري</string>
+    <string name="orders_screen_22">صالة</string>
+    <!-- ui/screens/purchases/PurchaseAddItemCard.kt -->
+    <string name="purchases_purchase_add_item_13">" لكل %1$s"</string>
+    <!-- ui/screens/suppliers/SupplierProfileDialog.kt -->
+    <string name="suppliers_supplier_profile_14">آجل</string>
+    <string name="suppliers_supplier_profile_15">جزئي</string>
+    <string name="suppliers_supplier_profile_16">مسدد</string>
 </resources>

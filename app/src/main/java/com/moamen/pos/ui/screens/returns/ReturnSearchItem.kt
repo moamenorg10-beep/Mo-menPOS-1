@@ -130,7 +130,7 @@ fun LazyListScope.ReturnSearchItem(
                     )
                     Spacer(modifier = Modifier.height(10.dp))
                     Text(
-                        text = stringResource(R.string.returns_return_search_item_2, availableCount),
+                        text = stringResource(R.string.returns_return_search_item_2, availableCount.toString()),
                         fontSize = 12.sp,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,

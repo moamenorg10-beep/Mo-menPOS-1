@@ -154,14 +154,24 @@ fun ProductAddonCard(
             ) {
                 Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
                     Text(
-                        text = stringResource(R.string.recipe_engine_screen_3, Money.format(addon.price), currencySymbol),
+                        text =
+                            stringResource(
+                                R.string.recipe_engine_screen_3,
+                                Money.format(addon.price).toString(),
+                                currencySymbol.toString(),
+                            ),
                         fontSize = 12.5.sp,
                         fontWeight = FontWeight.Bold,
                         color = PosPrimary,
                     )
                     if (addon.costPrice > 0) {
                         Text(
-                            text = stringResource(R.string.products_product_addon_card_1, Money.format(addon.costPrice), currencySymbol),
+                            text =
+                                stringResource(
+                                    R.string.products_product_addon_card_1,
+                                    Money.format(addon.costPrice).toString(),
+                                    currencySymbol.toString(),
+                                ),
                             fontSize = 11.5.sp,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -180,11 +190,12 @@ fun ProductAddonCard(
                             Icon(Icons.Default.Inventory, contentDescription = null, tint = PosSecondary, modifier = Modifier.size(12.dp))
                             Spacer(modifier = Modifier.width(4.dp))
                             Text(
-                                text = stringResource(
-                                    R.string.products_product_addon_card_5,
-                                    linkedStockItemName,
-                                    addon.linkedStockItemQty,
-                                ),
+                                text =
+                                    stringResource(
+                                        R.string.products_product_addon_card_5,
+                                        linkedStockItemName.toString(),
+                                        addon.linkedStockItemQty.toString(),
+                                    ),
                                 fontSize = 10.sp,
                                 color = PosSecondary,
                                 fontWeight = FontWeight.Medium,
@@ -193,9 +204,14 @@ fun ProductAddonCard(
                     }
                 } else {
                     Text(
-                        text = if (addon.isAvailable) stringResource(
-                            R.string.products_product_addon_card_2,
-                        ) else stringResource(R.string.products_product_addon_card_3),
+                        text =
+                            if (addon.isAvailable) {
+                                stringResource(
+                                    R.string.products_product_addon_card_2,
+                                )
+                            } else {
+                                stringResource(R.string.products_product_addon_card_3)
+                            },
                         fontSize = 11.sp,
                         color = if (addon.isAvailable) PosSuccess else PosDanger,
                     )

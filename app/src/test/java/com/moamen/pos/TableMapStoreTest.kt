@@ -24,7 +24,11 @@ class TableMapStoreTest {
     private lateinit var context: Context
 
     private fun clear() {
-        context.getSharedPreferences(TableMapStore.PREFS_NAME, Context.MODE_PRIVATE).edit().clear().commit()
+        context
+            .getSharedPreferences(TableMapStore.PREFS_NAME, Context.MODE_PRIVATE)
+            .edit()
+            .clear()
+            .commit()
     }
 
     @Before
@@ -63,7 +67,11 @@ class TableMapStoreTest {
 
     @Test
     fun load_survivesCorruptJson_andCleansBadEntries() {
-        context.getSharedPreferences(TableMapStore.PREFS_NAME, Context.MODE_PRIVATE).edit().putString("tables", "{not json").commit()
+        context
+            .getSharedPreferences(TableMapStore.PREFS_NAME, Context.MODE_PRIVATE)
+            .edit()
+            .putString("tables", "{not json")
+            .commit()
         assertTrue(TableMapStore.load(context).isEmpty())
 
         val decoded = TableMapStore.decode("""[{"number":"5#"},{"number":"3","shape":"X","seats":50},{"number":"3"},{"number":"4"}]""")

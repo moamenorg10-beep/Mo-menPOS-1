@@ -42,9 +42,14 @@ fun InventoryIngredientList(
             contentAlignment = Alignment.Center,
         ) {
             Text(
-                text = if (uiState.searchQuery.isNotBlank() || uiState.selectedFilter != "ALL") stringResource(
-                    R.string.inventory_ingredient_list_1,
-                ) else stringResource(R.string.inventory_ingredient_list_2),
+                text =
+                    if (uiState.searchQuery.isNotBlank() || uiState.selectedFilter != "ALL") {
+                        stringResource(
+                            R.string.inventory_ingredient_list_1,
+                        )
+                    } else {
+                        stringResource(R.string.inventory_ingredient_list_2)
+                    },
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 fontSize = 14.sp,
             )

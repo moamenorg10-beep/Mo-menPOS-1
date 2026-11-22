@@ -102,7 +102,7 @@ fun CartCustomerCard(
                                     color = Amber100,
                                 ) {
                                     Text(
-                                        text = stringResource(R.string.common_34, customerForCard.points),
+                                        text = stringResource(R.string.common_34, customerForCard.points.toString()),
                                         fontSize = 11.sp,
                                         fontWeight = FontWeight.Bold,
                                         color = Amber700,
@@ -147,12 +147,13 @@ fun CartCustomerCard(
                                         modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp),
                                     ) {
                                         Text(
-                                            text = stringResource(
-                                                R.string.pos_cart_customer_card_5,
-                                                redeemedPoints,
-                                                redeemedPoints / 10,
-                                                appSettings.currencySymbol,
-                                            ),
+                                            text =
+                                                stringResource(
+                                                    R.string.pos_cart_customer_card_5,
+                                                    redeemedPoints.toString(),
+                                                    (redeemedPoints / 10).toString(),
+                                                    appSettings.currencySymbol.toString(),
+                                                ),
                                             fontSize = 10.sp,
                                             fontWeight = FontWeight.Bold,
                                             color = PosSuccess,
@@ -169,11 +170,12 @@ fun CartCustomerCard(
                             }
                         }
                         Text(
-                            text = stringResource(
-                                R.string.pos_cart_customer_card_8,
-                                customerForCard.phone.ifBlank { "غير مسجل" },
-                                customerForCard.totalOrders,
-                            ),
+                            text =
+                                stringResource(
+                                    R.string.pos_cart_customer_card_8,
+                                    (customerForCard.phone.ifBlank { stringResource(R.string.common_35) }).toString(),
+                                    customerForCard.totalOrders.toString(),
+                                ),
                             fontSize = 11.sp,
                             color = Color.Gray,
                         )

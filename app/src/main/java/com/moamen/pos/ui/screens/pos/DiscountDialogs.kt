@@ -67,7 +67,7 @@ fun ItemDiscountDialog(
                         .verticalScroll(rememberScrollState()),
             ) {
                 Text(
-                    text = stringResource(R.string.pos_discount_dialogs_4, item.product.name),
+                    text = stringResource(R.string.pos_discount_dialogs_4, item.product.name.toString()),
                     fontWeight = FontWeight.Bold,
                     style = MaterialTheme.typography.titleMedium,
                 )
@@ -86,7 +86,7 @@ fun ItemDiscountDialog(
                     FilterChip(
                         selected = discountType == DiscountType.FIXED,
                         onClick = { discountType = DiscountType.FIXED },
-                        label = { Text(stringResource(R.string.pos_discount_dialogs_7, currencySymbol)) },
+                        label = { Text(stringResource(R.string.pos_discount_dialogs_7, currencySymbol.toString())) },
                     )
                 }
                 Spacer(modifier = Modifier.height(UiSpacing.small))
@@ -95,9 +95,13 @@ fun ItemDiscountDialog(
                     onValueChange = { discountValueInput = it },
                     label = {
                         Text(
-                            if (discountType == DiscountType.PERCENTAGE) stringResource(
-                                R.string.pos_discount_dialogs_9,
-                            ) else stringResource(R.string.pos_discount_dialogs_5, currencySymbol),
+                            if (discountType == DiscountType.PERCENTAGE) {
+                                stringResource(
+                                    R.string.pos_discount_dialogs_9,
+                                )
+                            } else {
+                                stringResource(R.string.pos_discount_dialogs_5, currencySymbol.toString())
+                            },
                         )
                     },
                     singleLine = true,
@@ -171,7 +175,7 @@ fun OrderDiscountDialog(
                 )
                 Spacer(modifier = Modifier.height(UiSpacing.small))
                 Text(
-                    text = stringResource(R.string.pos_discount_dialogs_8, Money.format(subtotal), currencySymbol),
+                    text = stringResource(R.string.pos_discount_dialogs_8, Money.format(subtotal).toString(), currencySymbol.toString()),
                     fontWeight = FontWeight.Bold,
                     fontSize = 13.sp,
                 )
@@ -188,7 +192,7 @@ fun OrderDiscountDialog(
                     FilterChip(
                         selected = discountType == DiscountType.FIXED,
                         onClick = { discountType = DiscountType.FIXED },
-                        label = { Text(stringResource(R.string.pos_discount_dialogs_7, currencySymbol)) },
+                        label = { Text(stringResource(R.string.pos_discount_dialogs_7, currencySymbol.toString())) },
                     )
                 }
                 Spacer(modifier = Modifier.height(UiSpacing.small))
@@ -197,9 +201,13 @@ fun OrderDiscountDialog(
                     onValueChange = { discountValueInput = it },
                     label = {
                         Text(
-                            if (discountType == DiscountType.PERCENTAGE) stringResource(
-                                R.string.pos_discount_dialogs_9,
-                            ) else stringResource(R.string.pos_discount_dialogs_6, currencySymbol),
+                            if (discountType == DiscountType.PERCENTAGE) {
+                                stringResource(
+                                    R.string.pos_discount_dialogs_9,
+                                )
+                            } else {
+                                stringResource(R.string.pos_discount_dialogs_6, currencySymbol.toString())
+                            },
                         )
                     },
                     singleLine = true,

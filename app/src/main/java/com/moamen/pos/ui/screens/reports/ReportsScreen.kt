@@ -136,7 +136,7 @@ fun ReportsScreen(
         remember(filterEndMillis) {
             if (filterEndMillis == Long.MAX_VALUE) "الآن" else dateFormatter.format(Date(filterEndMillis))
         }
-    val periodText = stringResource(R.string.reports_screen_1, startFormatted, endFormatted)
+    val periodText = stringResource(R.string.reports_screen_1, startFormatted.toString(), endFormatted.toString())
 
     // منتقي التاريخ: «من» يبدأ من بداية اليوم و«إلى» ينتهي بنهايته (والوقت المخصص يبقى من «فترات سريعة»)
     fun pickDate(isStart: Boolean) {
@@ -188,8 +188,8 @@ fun ReportsScreen(
     // ------------------------------------------------------------ المرحلة 8: التصدير
     fun exportMeta(): ReportExportMeta =
         ReportExportMeta(
-            storeName = printerSettings.storeName.ifBlank { stringResource(R.string.reports_screen_4) },
-            branchName = printerSettings.branchName.ifBlank { stringResource(R.string.reports_screen_2) },
+            storeName = printerSettings.storeName.ifBlank { "مطعم وكافيه Mo'men POS" },
+            branchName = printerSettings.branchName.ifBlank { "الفرع الرئيسي" },
             taxNumber = printerSettings.taxNumber,
             periodText = periodText,
             generatedAt = dateTimeFormatter.format(Date()),

@@ -118,7 +118,7 @@ internal fun ReturnSalesInvoiceCard(
     CancelInvoiceCardFrame(isCancelled = isCancelled, onClick = onPreviewClick) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(
-                text = stringResource(R.string.common_1, invoiceNumberLtr(order.orderNumber)),
+                text = stringResource(R.string.common_1, invoiceNumberLtr(order.orderNumber).toString()),
                 fontWeight = FontWeight.Bold,
                 fontSize = 15.sp,
                 color = if (isCancelled) PosDanger else PosPrimary,
@@ -154,7 +154,12 @@ internal fun ReturnSalesInvoiceCard(
             overflow = TextOverflow.Ellipsis,
         )
         Text(
-            text = stringResource(R.string.cancel_invoice_cards_1, order.paymentMethod, orderTypeLabelAr(order.orderType)),
+            text =
+                stringResource(
+                    R.string.cancel_invoice_cards_1,
+                    order.paymentMethod.toString(),
+                    orderTypeLabelAr(order.orderType).toString(),
+                ),
             fontSize = 12.sp,
             color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.8f),
             maxLines = 1,

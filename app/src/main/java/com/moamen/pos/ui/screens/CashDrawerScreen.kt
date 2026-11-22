@@ -310,7 +310,7 @@ fun CashDrawerScreen(
                             onValueChange = { amountInput = it },
                             label = {
                                 Text(
-                                    stringResource(R.string.cash_drawer_screen_1, appSettings.currencySymbol),
+                                    stringResource(R.string.cash_drawer_screen_1, appSettings.currencySymbol.toString()),
                                     maxLines = 1,
                                     overflow = TextOverflow.Ellipsis,
                                     softWrap = false,

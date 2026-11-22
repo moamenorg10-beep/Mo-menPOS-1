@@ -95,7 +95,13 @@ fun ProductVariantsDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text(stringResource(R.string.product_variants_dialog_9, product.name), fontWeight = FontWeight.Bold, fontSize = 17.sp) },
+        title = {
+            Text(
+                stringResource(R.string.product_variants_dialog_9, product.name.toString()),
+                fontWeight = FontWeight.Bold,
+                fontSize = 17.sp,
+            )
+        },
         text = {
             LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 item {
@@ -168,7 +174,7 @@ fun ProductVariantsDialog(
         AlertDialog(
             onDismissRequest = { variantToDelete = null },
             title = { Text(stringResource(R.string.product_variants_dialog_7)) },
-            text = { Text(stringResource(R.string.product_variants_dialog_10, target.variant.name)) },
+            text = { Text(stringResource(R.string.product_variants_dialog_10, target.variant.name.toString())) },
             confirmButton = {
                 Button(
                     onClick = {

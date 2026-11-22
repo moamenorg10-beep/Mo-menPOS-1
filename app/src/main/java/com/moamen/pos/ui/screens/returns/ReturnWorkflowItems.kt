@@ -106,14 +106,19 @@ fun LazyListScope.ReturnSelectedOrderBanner(
                     }
                     Spacer(modifier = Modifier.height(4.dp))
                     Text(
-                        text = stringResource(R.string.common_22, order.customerName),
+                        text = stringResource(R.string.common_22, order.customerName.toString()),
                         fontSize = 12.sp,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                     )
                     Text(
-                        text = stringResource(R.string.returns_return_workflow_items_2, Money.format(order.totalAmount), currency),
+                        text =
+                            stringResource(
+                                R.string.returns_return_workflow_items_2,
+                                Money.format(order.totalAmount).toString(),
+                                currency.toString(),
+                            ),
                         fontSize = 12.sp,
                         fontWeight = FontWeight.SemiBold,
                         color = MaterialTheme.colorScheme.onSurface,
@@ -179,13 +184,13 @@ fun LazyListScope.ReturnInvoiceDetailsItem(
                 Spacer(modifier = Modifier.height(8.dp))
                 Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                     Text(
-                        stringResource(R.string.returns_return_workflow_items_11, typeLabel),
+                        stringResource(R.string.returns_return_workflow_items_11, typeLabel.toString()),
                         fontSize = 11.sp,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                     if (order.customerPhone.isNotBlank()) {
                         Text(
-                            stringResource(R.string.returns_return_workflow_items_5, order.customerPhone),
+                            stringResource(R.string.returns_return_workflow_items_5, order.customerPhone.toString()),
                             fontSize = 11.sp,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -194,7 +199,7 @@ fun LazyListScope.ReturnInvoiceDetailsItem(
                 if (order.customerAddress.isNotBlank()) {
                     Spacer(modifier = Modifier.height(2.dp))
                     Text(
-                        stringResource(R.string.common_9, order.customerAddress),
+                        stringResource(R.string.common_9, order.customerAddress.toString()),
                         fontSize = 11.sp,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )

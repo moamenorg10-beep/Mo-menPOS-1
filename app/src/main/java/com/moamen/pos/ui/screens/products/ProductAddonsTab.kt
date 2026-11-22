@@ -134,9 +134,14 @@ fun ProductAddonsTab(
                     modifier = Modifier.size(48.dp),
                 )
                 Text(
-                    text = if (uiState.addonSearchQuery.isNotBlank()) stringResource(
-                        R.string.products_product_addons_tab_1,
-                    ) else stringResource(R.string.products_product_addons_tab_6),
+                    text =
+                        if (uiState.addonSearchQuery.isNotBlank()) {
+                            stringResource(
+                                R.string.products_product_addons_tab_1,
+                            )
+                        } else {
+                            stringResource(R.string.products_product_addons_tab_6)
+                        },
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )

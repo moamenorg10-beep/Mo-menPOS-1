@@ -392,9 +392,14 @@ fun LoginScreen(
                                     IconButton(onClick = { passwordVisible = !passwordVisible }) {
                                         Icon(
                                             if (passwordVisible) Icons.Default.VisibilityOff else Icons.Default.Visibility,
-                                            contentDescription = if (passwordVisible) stringResource(
-                                                R.string.login_screen_3,
-                                            ) else stringResource(R.string.login_screen_4),
+                                            contentDescription =
+                                                if (passwordVisible) {
+                                                    stringResource(
+                                                        R.string.login_screen_3,
+                                                    )
+                                                } else {
+                                                    stringResource(R.string.login_screen_4)
+                                                },
                                             tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                         )
                                     }

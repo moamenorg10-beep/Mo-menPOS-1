@@ -89,13 +89,17 @@ fun CustomerCard(
                         color = MaterialTheme.colorScheme.onSurface,
                     )
                     Text(
-                        text = stringResource(R.string.common_12, customer.phone.ifBlank { "غير مسجل" }),
+                        text =
+                            stringResource(
+                                R.string.common_12,
+                                (customer.phone.ifBlank { stringResource(R.string.common_35) }).toString(),
+                            ),
                         fontSize = 11.sp,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                     if (customer.address.isNotBlank()) {
                         Text(
-                            text = stringResource(R.string.common_9, customer.address),
+                            text = stringResource(R.string.common_9, customer.address.toString()),
                             fontSize = 11.sp,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             maxLines = 1,
@@ -104,7 +108,7 @@ fun CustomerCard(
                     }
                     if (customer.notes.isNotBlank()) {
                         Text(
-                            text = stringResource(R.string.common_32, customer.notes),
+                            text = stringResource(R.string.common_32, customer.notes.toString()),
                             fontSize = 11.sp,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             maxLines = 2,
@@ -121,7 +125,7 @@ fun CustomerCard(
                         color = PosPrimary.copy(alpha = 0.12f),
                     ) {
                         Text(
-                            text = stringResource(R.string.customers_customer_card_2, customer.points),
+                            text = stringResource(R.string.customers_customer_card_2, customer.points.toString()),
                             color = PosPrimary,
                             fontSize = 11.sp,
                             fontWeight = FontWeight.Bold,
@@ -132,16 +136,21 @@ fun CustomerCard(
                     }
                     Spacer(modifier = Modifier.height(2.dp))
                     Text(
-                        text = stringResource(R.string.customers_customer_card_1, customer.totalOrders),
+                        text = stringResource(R.string.customers_customer_card_1, customer.totalOrders.toString()),
                         fontSize = 10.sp,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                     if (customer.creditBalance != 0L) {
                         Text(
-                            text = if (customer.creditBalance > 0L) stringResource(
-                                R.string.customers_customer_card_3,
-                                Money.format(customer.creditBalance),
-                            ) else stringResource(R.string.customers_customer_card_5, Money.format(-customer.creditBalance)),
+                            text =
+                                if (customer.creditBalance > 0L) {
+                                    stringResource(
+                                        R.string.customers_customer_card_3,
+                                        Money.format(customer.creditBalance).toString(),
+                                    )
+                                } else {
+                                    stringResource(R.string.customers_customer_card_5, Money.format(-customer.creditBalance).toString())
+                                },
                             fontSize = 10.sp,
                             fontWeight = FontWeight.Bold,
                             color = if (customer.creditBalance > 0L) PosDanger else PosSuccess,

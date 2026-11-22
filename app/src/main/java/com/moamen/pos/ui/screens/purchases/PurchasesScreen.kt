@@ -166,7 +166,7 @@ fun PurchasesScreen(
                     horizontalArrangement = Arrangement.SpaceBetween,
                 ) {
                     Text(
-                        stringResource(R.string.purchases_screen_2, invoiceNumberLtr(invoice.invoiceNumber)),
+                        stringResource(R.string.purchases_screen_2, invoiceNumberLtr(invoice.invoiceNumber).toString()),
                         fontWeight = FontWeight.Bold,
                         modifier = Modifier.weight(1f),
                     )

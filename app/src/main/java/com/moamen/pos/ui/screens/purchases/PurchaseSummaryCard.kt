@@ -109,7 +109,7 @@ fun PurchaseSummaryCard(
                     onValueChange = { uiState.paidAmountInput = it },
                     label = {
                         Text(
-                            stringResource(R.string.customers_customer_debt_1, appSettings.currencySymbol),
+                            stringResource(R.string.customers_customer_debt_1, appSettings.currencySymbol.toString()),
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
                         )
@@ -133,9 +133,13 @@ fun PurchaseSummaryCard(
                         verticalArrangement = Arrangement.Center,
                     ) {
                         Text(
-                            if (remainingDebt > 0) stringResource(
-                                R.string.purchases_purchase_summary_4,
-                            ) else stringResource(R.string.purchases_purchase_summary_9),
+                            if (remainingDebt > 0) {
+                                stringResource(
+                                    R.string.purchases_purchase_summary_4,
+                                )
+                            } else {
+                                stringResource(R.string.purchases_purchase_summary_9)
+                            },
                             fontSize = 10.sp,
                             color = if (remainingDebt > 0) MaterialTheme.colorScheme.error else PosSuccess,
                             maxLines = 1,

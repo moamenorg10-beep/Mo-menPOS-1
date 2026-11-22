@@ -136,10 +136,10 @@ fun SyncDestructiveDialog() {
         text = {
             Text(
                 if (step == 1) {
-                    stringResource(R.string.sync_ui_helpers_1, current.reason, current.unsentOperations) +
+                    stringResource(R.string.sync_ui_helpers_1, current.reason.toString(), current.unsentOperations.toString()) +
                         stringResource(R.string.sync_ui_helpers_2)
                 } else {
-                    stringResource(R.string.sync_ui_helpers_5, current.unsentOperations)
+                    stringResource(R.string.sync_ui_helpers_5, current.unsentOperations.toString())
                 },
                 fontSize = 13.sp,
             )

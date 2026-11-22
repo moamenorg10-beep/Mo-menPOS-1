@@ -86,7 +86,12 @@ fun ArabicCartItemRow(
                             color = Red100,
                         ) {
                             Text(
-                                text = stringResource(R.string.pos_cart_item_row_5, Money.format(item.itemDiscountAmount), currencySymbol),
+                                text =
+                                    stringResource(
+                                        R.string.pos_cart_item_row_5,
+                                        Money.format(item.itemDiscountAmount).toString(),
+                                        currencySymbol.toString(),
+                                    ),
                                 fontSize = 10.sp,
                                 color = Red600,
                                 fontWeight = FontWeight.Bold,
@@ -99,7 +104,12 @@ fun ArabicCartItemRow(
                 }
                 Spacer(modifier = Modifier.height(2.dp))
                 Text(
-                    text = stringResource(R.string.pos_cart_item_row_3, Money.format(item.unitEffectivePrice), currencySymbol),
+                    text =
+                        stringResource(
+                            R.string.pos_cart_item_row_3,
+                            Money.format(item.unitEffectivePrice).toString(),
+                            currencySymbol.toString(),
+                        ),
                     fontSize = 11.5.sp,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -295,7 +305,7 @@ fun ArabicCartItemRow(
                     Icon(Icons.Default.Restaurant, contentDescription = null, tint = PosPrimary, modifier = Modifier.size(16.dp))
                     Spacer(modifier = Modifier.width(8.dp))
                     Text(
-                        text = stringResource(R.string.pos_cart_item_row_7, item.itemNote),
+                        text = stringResource(R.string.pos_cart_item_row_7, item.itemNote.toString()),
                         fontSize = 11.sp,
                         fontWeight = FontWeight.Medium,
                         color = PosPrimary.copy(alpha = 0.9f),

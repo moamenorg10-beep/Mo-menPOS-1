@@ -34,13 +34,20 @@ fun LazyListScope.customerProfileOrderItems(
         ProfileRecordRow(
             icon = Icons.AutoMirrored.Filled.ReceiptLong,
             tone = PosPrimary,
-            title = stringResource(R.string.common_1, invoiceNumberLtr(order.orderNumber)),
+            title = stringResource(R.string.common_1, invoiceNumberLtr(order.orderNumber).toString()),
             subtitle = formatProfileDate(order.createdAt),
-            detail = stringResource(R.string.customers_customer_profile_10, order.paymentMethod, when (order.orderType) {
-                OrderType.DELIVERY -> "دليفري"
-                OrderType.TAKEAWAY -> "سفري"
-                else -> "صالة"
-            }),
+            detail =
+                stringResource(
+                    R.string.customers_customer_profile_10,
+                    order.paymentMethod.toString(),
+                    (
+                        when (order.orderType) {
+                            OrderType.DELIVERY -> stringResource(R.string.orders_screen_20)
+                            OrderType.TAKEAWAY -> stringResource(R.string.orders_screen_21)
+                            else -> stringResource(R.string.orders_screen_22)
+                        }
+                    ).toString(),
+                ),
             amount = "${Money.format(order.totalAmount)} $currencySymbol",
             amountColor = PosSuccess,
             onClick = { onOrderClick(order) },

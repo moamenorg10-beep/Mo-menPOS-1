@@ -29,7 +29,7 @@ fun CustomersDialogsHost(
         AlertDialog(
             onDismissRequest = { uiState.customerToDelete = null },
             title = { Text(stringResource(R.string.customers_dialogs_host_1)) },
-            text = { Text(stringResource(R.string.customers_dialogs_host_3, customer.name)) },
+            text = { Text(stringResource(R.string.customers_dialogs_host_3, customer.name.toString())) },
             confirmButton = {
                 Button(
                     onClick = {

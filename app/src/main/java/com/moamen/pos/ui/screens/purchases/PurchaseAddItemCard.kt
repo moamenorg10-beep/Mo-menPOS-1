@@ -193,9 +193,11 @@ fun PurchaseAddItemCard(
                         Text(
                             stringResource(
                                 R.string.purchases_purchase_add_item_6,
-                                selectedPurchaseUnit?.unitName ?: selectedStockItemForAdd?.unit ?: stringResource(
-                                    R.string.purchases_purchase_add_item_11,
-                                ),
+                                (
+                                    selectedPurchaseUnit?.unitName ?: selectedStockItemForAdd?.unit ?: stringResource(
+                                        R.string.purchases_purchase_add_item_11,
+                                    )
+                                ).toString(),
                             ),
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
@@ -212,8 +214,15 @@ fun PurchaseAddItemCard(
                         Text(
                             stringResource(
                                 R.string.purchases_purchase_add_item_10,
-                                selectedPurchaseUnit?.let { " لكل ${it.unitName}" } ?: "",
-                                appSettings.currencySymbol,
+                                (
+                                    selectedPurchaseUnit?.let {
+                                        stringResource(
+                                            R.string.purchases_purchase_add_item_13,
+                                            it.unitName.toString(),
+                                        )
+                                    } ?: ""
+                                ).toString(),
+                                appSettings.currencySymbol.toString(),
                             ),
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,

@@ -43,7 +43,7 @@ fun PurchasesDialogs(
     uiState.invoicePendingDelete?.let { invoice ->
         AlertDialog(
             onDismissRequest = { uiState.invoicePendingDelete = null },
-            title = { Text(stringResource(R.string.purchases_dialogs_1, invoiceNumberLtr(invoice.invoiceNumber))) },
+            title = { Text(stringResource(R.string.purchases_dialogs_1, invoiceNumberLtr(invoice.invoiceNumber).toString())) },
             text = { Text(stringResource(R.string.purchases_dialogs_2)) },
             confirmButton = {
                 TextButton(

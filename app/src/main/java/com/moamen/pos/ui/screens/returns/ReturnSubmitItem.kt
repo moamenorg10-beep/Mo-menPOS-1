@@ -77,7 +77,7 @@ fun LazyListScope.ReturnSubmitItem(
                             fontSize = 12.sp,
                         )
                         Text(
-                            text = stringResource(R.string.returns_return_submit_item_3, totalItemsCount.formatQty()),
+                            text = stringResource(R.string.returns_return_submit_item_3, totalItemsCount.formatQty().toString()),
                             color = Color.White.copy(alpha = 0.9f),
                             fontSize = 12.sp,
                             fontWeight = FontWeight.Medium,

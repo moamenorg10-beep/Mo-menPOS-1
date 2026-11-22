@@ -132,9 +132,14 @@ fun LazyListScope.AppSettingsPosSection(
                                 singleLine = true,
                             )
                             Text(
-                                text = if (taxInvalid) stringResource(
-                                    R.string.appsettings_app_settings_pos_1,
-                                ) else stringResource(R.string.appsettings_app_settings_pos_11, settings.vatRatePercent),
+                                text =
+                                    if (taxInvalid) {
+                                        stringResource(
+                                            R.string.appsettings_app_settings_pos_1,
+                                        )
+                                    } else {
+                                        stringResource(R.string.appsettings_app_settings_pos_11, settings.vatRatePercent.toString())
+                                    },
                                 fontSize = 12.sp,
                                 color = if (taxInvalid) MaterialTheme.colorScheme.error else Emerald600,
                                 fontWeight = FontWeight.Bold,

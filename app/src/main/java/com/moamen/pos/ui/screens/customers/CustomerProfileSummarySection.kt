@@ -73,7 +73,7 @@ fun LazyListScope.customerProfilePaymentItems(
         ProfileRecordRow(
             icon = Icons.Default.Payments,
             tone = PosSuccess,
-            title = stringResource(R.string.customers_customer_profile_23, p.id),
+            title = stringResource(R.string.customers_customer_profile_23, p.id.toString()),
             subtitle = formatProfileDate(p.createdAt),
             detail = listOf(p.method, p.note).filter { it.isNotBlank() }.joinToString(" • "),
             amount = "${Money.format(p.amount)} $currencySymbol",

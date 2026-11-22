@@ -178,8 +178,7 @@ object TableMapRules {
     }
 
     /** عدد الطاولات في كل حالة، للعدّادات في أعلى الخريطة. */
-    fun counts(slots: List<TableSlot>): Map<TableStatus, Int> =
-        TableStatus.entries.associateWith { status -> slots.count { it.status == status } }
+    fun counts(slots: List<TableSlot>): Map<TableStatus, Int> = TableStatus.entries.associateWith { status -> slots.count { it.status == status } }
 
     /** مقاس رسم الطاولة حسب الشكل وعدد المقاعد (كل ما المقاعد تزيد الطاولة تكبر). */
     fun sizeDp(

@@ -126,7 +126,7 @@ fun ItemCustomizationDialog(
                                 color = PosPrimary,
                             )
                             Text(
-                                text = stringResource(R.string.pos_item_customization_dialog_7, item.quantity.formatQty()),
+                                text = stringResource(R.string.pos_item_customization_dialog_7, item.quantity.formatQty().toString()),
                                 fontWeight = FontWeight.Bold,
                                 fontSize = 12.sp,
                                 color = MaterialTheme.colorScheme.onSurface,
@@ -140,16 +140,26 @@ fun ItemCustomizationDialog(
                             horizontalArrangement = Arrangement.SpaceBetween,
                         ) {
                             Text(
-                                text = stringResource(R.string.pos_item_customization_dialog_6, Money.format(basePrice), currencySymbol),
+                                text =
+                                    stringResource(
+                                        R.string.pos_item_customization_dialog_6,
+                                        Money.format(basePrice).toString(),
+                                        currencySymbol.toString(),
+                                    ),
                                 fontSize = 11.5.sp,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
                             Text(
-                                text = if (addonsExtraUnit > 0) stringResource(
-                                    R.string.pos_item_customization_dialog_1,
-                                    Money.format(addonsExtraUnit),
-                                    currencySymbol,
-                                ) else stringResource(R.string.pos_item_customization_dialog_8),
+                                text =
+                                    if (addonsExtraUnit > 0) {
+                                        stringResource(
+                                            R.string.pos_item_customization_dialog_1,
+                                            Money.format(addonsExtraUnit).toString(),
+                                            currencySymbol.toString(),
+                                        )
+                                    } else {
+                                        stringResource(R.string.pos_item_customization_dialog_8)
+                                    },
                                 fontSize = 11.5.sp,
                                 fontWeight = FontWeight.Bold,
                                 color = if (addonsExtraUnit > 0) PosSuccess else MaterialTheme.colorScheme.onSurfaceVariant,
@@ -315,11 +325,16 @@ fun ItemCustomizationDialog(
                         modifier = Modifier.weight(1f),
                     ) {
                         Text(
-                            text = if (addonsExtraUnit > 0) stringResource(
-                                R.string.pos_item_customization_dialog_15,
-                                Money.format(lineSubtotal),
-                                currencySymbol,
-                            ) else stringResource(R.string.common_save_changes),
+                            text =
+                                if (addonsExtraUnit > 0) {
+                                    stringResource(
+                                        R.string.pos_item_customization_dialog_15,
+                                        Money.format(lineSubtotal).toString(),
+                                        currencySymbol.toString(),
+                                    )
+                                } else {
+                                    stringResource(R.string.common_save_changes)
+                                },
                             fontWeight = FontWeight.Bold,
                         )
                     }

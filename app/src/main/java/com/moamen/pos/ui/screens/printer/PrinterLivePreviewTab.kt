@@ -90,7 +90,7 @@ fun PrinterLivePreviewTab(
                 color = PosSuccess.copy(alpha = 0.12f),
             ) {
                 Text(
-                    text = stringResource(R.string.printer_live_preview_tab_2, paperWidth),
+                    text = stringResource(R.string.printer_live_preview_tab_2, paperWidth.toString()),
                     color = PosSuccess,
                     fontWeight = FontWeight.Bold,
                     fontSize = 11.sp,

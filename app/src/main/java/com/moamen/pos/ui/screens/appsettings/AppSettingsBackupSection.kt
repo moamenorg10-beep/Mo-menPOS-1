@@ -143,7 +143,7 @@ fun LazyListScope.AppSettingsBackupSection(
                             shape = RoundedCornerShape(10.dp),
                         )
                         Text(
-                            text = stringResource(R.string.appsettings_app_settings_38, settings.autoBackupIntervalHours),
+                            text = stringResource(R.string.appsettings_app_settings_38, settings.autoBackupIntervalHours.toString()),
                             fontSize = 12.sp,
                             fontWeight = FontWeight.Bold,
                             color = Emerald600,
@@ -157,9 +157,14 @@ fun LazyListScope.AppSettingsBackupSection(
                         colors = ButtonDefaults.buttonColors(containerColor = PosPrimary),
                     ) {
                         Text(
-                            text = if (settings.backupDirectoryUri.isBlank()) stringResource(
-                                R.string.appsettings_app_settings_8,
-                            ) else stringResource(R.string.appsettings_app_settings_21),
+                            text =
+                                if (settings.backupDirectoryUri.isBlank()) {
+                                    stringResource(
+                                        R.string.appsettings_app_settings_8,
+                                    )
+                                } else {
+                                    stringResource(R.string.appsettings_app_settings_21)
+                                },
                             fontSize = 12.sp,
                             fontWeight = FontWeight.Bold,
                         )

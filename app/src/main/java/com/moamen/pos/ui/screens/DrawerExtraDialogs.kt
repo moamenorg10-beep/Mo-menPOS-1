@@ -141,9 +141,14 @@ fun EditInvoiceDialog(
                             Spacer(modifier = Modifier.width(10.dp))
                             Column {
                                 Text(
-                                    text = if (selectedTab == 0) stringResource(
-                                        R.string.drawer_extra_dialogs_3,
-                                    ) else stringResource(R.string.drawer_extra_dialogs_4),
+                                    text =
+                                        if (selectedTab == 0) {
+                                            stringResource(
+                                                R.string.drawer_extra_dialogs_3,
+                                            )
+                                        } else {
+                                            stringResource(R.string.drawer_extra_dialogs_4)
+                                        },
                                     fontWeight = FontWeight.Bold,
                                     fontSize = 17.sp,
                                     color = Color.White,
@@ -180,10 +185,11 @@ fun EditInvoiceDialog(
                             },
                             text = {
                                 Text(
-                                    text = stringResource(
-                                        R.string.cancel_invoice_dialog_4,
-                                        orders.count { it.status == OrderStatus.COMPLETED },
-                                    ),
+                                    text =
+                                        stringResource(
+                                            R.string.cancel_invoice_dialog_4,
+                                            (orders.count { it.status == OrderStatus.COMPLETED }).toString(),
+                                        ),
                                     fontWeight = FontWeight.Bold,
                                     fontSize = 13.sp,
                                 )
@@ -197,9 +203,15 @@ fun EditInvoiceDialog(
                             },
                             text = {
                                 Text(
-                                    text = stringResource(R.string.cancel_invoice_dialog_5, purchaseInvoices.count {
-                                        it.paymentStatus != PurchasePaymentStatus.CANCELLED
-                                    }),
+                                    text =
+                                        stringResource(
+                                            R.string.cancel_invoice_dialog_5,
+                                            (
+                                                purchaseInvoices.count {
+                                                    it.paymentStatus != PurchasePaymentStatus.CANCELLED
+                                                }
+                                            ).toString(),
+                                        ),
                                     fontWeight = FontWeight.Bold,
                                     fontSize = 13.sp,
                                 )
@@ -268,7 +280,7 @@ fun EditInvoiceDialog(
                                         ) {
                                             Column(modifier = Modifier.weight(1f)) {
                                                 Text(
-                                                    stringResource(R.string.common_1, invoiceNumberLtr(order.orderNumber)),
+                                                    stringResource(R.string.common_1, invoiceNumberLtr(order.orderNumber).toString()),
                                                     fontWeight = FontWeight.Bold,
                                                     fontSize = 14.sp,
                                                     color = MaterialTheme.colorScheme.primary,
@@ -348,7 +360,7 @@ fun EditInvoiceDialog(
                                         ) {
                                             Column(modifier = Modifier.weight(1f)) {
                                                 Text(
-                                                    stringResource(R.string.common_13, invoiceNumberLtr(inv.invoiceNumber)),
+                                                    stringResource(R.string.common_13, invoiceNumberLtr(inv.invoiceNumber).toString()),
                                                     fontWeight = FontWeight.Bold,
                                                     fontSize = 14.sp,
                                                     color = MaterialTheme.colorScheme.primary,
@@ -356,16 +368,19 @@ fun EditInvoiceDialog(
                                                 Text(
                                                     stringResource(
                                                         R.string.common_10,
-                                                        inv.supplierName,
-                                                        sdf.format(Date(inv.createdAt)).asLtr(),
+                                                        inv.supplierName.toString(),
+                                                        (sdf.format(Date(inv.createdAt)).asLtr()).toString(),
                                                     ),
                                                     fontSize = 11.sp,
                                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                                                 )
                                                 Text(
-                                                    stringResource(R.string.drawer_extra_dialogs_7, payTypeLabel, Money.format(
-                                                        inv.totalAmount,
-                                                    ), appSettings.currencySymbol),
+                                                    stringResource(
+                                                        R.string.drawer_extra_dialogs_7,
+                                                        payTypeLabel.toString(),
+                                                        Money.format(inv.totalAmount).toString(),
+                                                        appSettings.currencySymbol.toString(),
+                                                    ),
                                                     fontSize = 11.sp,
                                                     color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.85f),
                                                 )

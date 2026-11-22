@@ -33,7 +33,7 @@ fun SuppliersDialogsHost(
             onDismissRequest = { uiState.supplierToDelete = null },
             title = { Text(stringResource(R.string.suppliers_dialogs_host_1)) },
             text = {
-                Text(stringResource(R.string.suppliers_dialogs_host_3, supplier.name))
+                Text(stringResource(R.string.suppliers_dialogs_host_3, supplier.name.toString()))
             },
             confirmButton = {
                 Button(

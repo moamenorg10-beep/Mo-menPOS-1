@@ -154,7 +154,12 @@ fun UserCardItem(
                         }
 
                         Text(
-                            text = stringResource(R.string.user_card_components_3, user.username, getRoleArabicName(user.role)),
+                            text =
+                                stringResource(
+                                    R.string.user_card_components_3,
+                                    user.username.toString(),
+                                    getRoleArabicName(user.role).toString(),
+                                ),
                             fontSize = 11.sp,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -198,10 +203,12 @@ fun UserCardItem(
                 if (user.canAccessReturns) PermissionBadge(stringResource(R.string.user_card_components_10), Pink600)
                 if (user.canAccessRecipes) PermissionBadge(stringResource(R.string.user_card_components_6), Indigo700)
                 if (user.canAccessShifts) PermissionBadge(stringResource(R.string.user_card_components_14), Teal600)
-                if (user.canAccessSettings) PermissionBadge(
-                    stringResource(R.string.user_card_components_4),
-                    MaterialTheme.colorScheme.onSurfaceVariant,
-                )
+                if (user.canAccessSettings) {
+                    PermissionBadge(
+                        stringResource(R.string.user_card_components_4),
+                        MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
                 if (user.canSellOnCredit) PermissionBadge(stringResource(R.string.user_card_components_15), Rose600)
                 if (user.canManageUsers) PermissionBadge(stringResource(R.string.user_card_components_2), Amber700)
             }
@@ -291,7 +298,7 @@ fun ChangePasswordDialog(
             ) {
                 Column(modifier = Modifier.padding(16.dp)) {
                     Text(
-                        text = stringResource(R.string.user_card_components_17, user.displayName),
+                        text = stringResource(R.string.user_card_components_17, user.displayName.toString()),
                         fontWeight = FontWeight.Bold,
                         fontSize = 16.sp,
                         color = PosPrimary,

@@ -180,9 +180,14 @@ fun PrinterLogoPickerSection(
                 Icon(Icons.Default.AddPhotoAlternate, contentDescription = null, modifier = Modifier.size(18.dp))
                 Spacer(modifier = Modifier.width(6.dp))
                 Text(
-                    text = if (logoUri.isBlank()) stringResource(
-                        R.string.printer_logo_card_3,
-                    ) else stringResource(R.string.printer_logo_card_5),
+                    text =
+                        if (logoUri.isBlank()) {
+                            stringResource(
+                                R.string.printer_logo_card_3,
+                            )
+                        } else {
+                            stringResource(R.string.printer_logo_card_5)
+                        },
                     fontSize = 12.sp,
                 )
             }

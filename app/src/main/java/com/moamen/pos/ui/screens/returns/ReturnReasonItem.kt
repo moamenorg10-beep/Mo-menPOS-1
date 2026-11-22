@@ -106,13 +106,14 @@ fun LazyListScope.ReturnReasonItem(
                     verticalArrangement = Arrangement.spacedBy(8.dp),
                     modifier = Modifier.fillMaxWidth(),
                 ) {
-                    val reasons = listOf(
-                        stringResource(R.string.returns_return_reason_item_12),
-                        stringResource(R.string.returns_return_reason_item_7),
-                        stringResource(R.string.returns_return_reason_item_5),
-                        stringResource(R.string.returns_return_reason_item_6),
-                        stringResource(R.string.returns_return_confirm_dialog_1),
-                    )
+                    val reasons =
+                        listOf(
+                            stringResource(R.string.returns_return_reason_item_12),
+                            stringResource(R.string.returns_return_reason_item_7),
+                            stringResource(R.string.returns_return_reason_item_5),
+                            stringResource(R.string.returns_return_reason_item_6),
+                            stringResource(R.string.returns_return_confirm_dialog_1),
+                        )
                     reasons.forEach { r ->
                         FilterChip(
                             selected = selectedReason == r,
@@ -161,11 +162,12 @@ fun LazyListScope.ReturnReasonItem(
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                     modifier = Modifier.fillMaxWidth(),
                 ) {
-                    val methods = listOf(
-                        stringResource(R.string.common_cash),
-                        stringResource(R.string.returns_return_reason_item_4),
-                        stringResource(R.string.returns_return_reason_item_9),
-                    )
+                    val methods =
+                        listOf(
+                            stringResource(R.string.common_cash),
+                            stringResource(R.string.returns_return_reason_item_4),
+                            stringResource(R.string.returns_return_reason_item_9),
+                        )
                     methods.forEach { m ->
                         Card(
                             modifier =

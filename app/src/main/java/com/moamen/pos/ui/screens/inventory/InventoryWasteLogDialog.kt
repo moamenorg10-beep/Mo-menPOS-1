@@ -78,7 +78,10 @@ fun InventoryWasteLogDialog(
                         color = PosDanger,
                     )
                     Text(
-                        stringResource(R.string.inventory_waste_log_dialog_1, Money.format(totalCost, true, appSettings.currencySymbol)),
+                        stringResource(
+                            R.string.inventory_waste_log_dialog_1,
+                            (Money.format(totalCost, true, appSettings.currencySymbol)).toString(),
+                        ),
                         fontSize = 12.sp,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )

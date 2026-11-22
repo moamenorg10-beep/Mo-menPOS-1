@@ -80,13 +80,13 @@ fun InventoryRestockDialog(
                             .verticalScroll(rememberScrollState()),
                 ) {
                     Text(
-                        text = stringResource(R.string.inventory_restock_dialog_5, ing.name),
+                        text = stringResource(R.string.inventory_restock_dialog_5, ing.name.toString()),
                         fontWeight = FontWeight.Bold,
                         fontSize = 17.sp,
                         color = PosPrimary,
                     )
                     Text(
-                        text = stringResource(R.string.inventory_restock_dialog_2, Qty.format(ing.stockQuantity, ing.unit)),
+                        text = stringResource(R.string.inventory_restock_dialog_2, (Qty.format(ing.stockQuantity, ing.unit)).toString()),
                         fontSize = 12.sp,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -95,7 +95,7 @@ fun InventoryRestockDialog(
                     OutlinedTextField(
                         value = uiState.restockAmountText,
                         onValueChange = { uiState.restockAmountText = it },
-                        label = { Text(stringResource(R.string.inventory_restock_dialog_3, ing.unit)) },
+                        label = { Text(stringResource(R.string.inventory_restock_dialog_3, ing.unit.toString())) },
                         singleLine = true,
                         shape = RoundedCornerShape(10.dp),
                         modifier =
@@ -116,7 +116,7 @@ fun InventoryRestockDialog(
                     OutlinedTextField(
                         value = uiState.restockCostText,
                         onValueChange = { uiState.restockCostText = it },
-                        label = { Text(stringResource(R.string.inventory_restock_dialog_1, appSettings.currencySymbol)) },
+                        label = { Text(stringResource(R.string.inventory_restock_dialog_1, appSettings.currencySymbol.toString())) },
                         singleLine = true,
                         shape = RoundedCornerShape(10.dp),
                         modifier = Modifier.fillMaxWidth(),

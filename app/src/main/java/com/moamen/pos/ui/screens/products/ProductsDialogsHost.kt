@@ -69,7 +69,7 @@ private fun ProductCrudDialogs(
         AlertDialog(
             onDismissRequest = { uiState.productToDelete = null },
             title = { Text(stringResource(R.string.products_dialogs_host_1)) },
-            text = { Text(stringResource(R.string.products_dialogs_host_4, productView.product.name)) },
+            text = { Text(stringResource(R.string.products_dialogs_host_4, productView.product.name.toString())) },
             confirmButton = {
                 Button(
                     onClick = {
@@ -255,7 +255,7 @@ private fun ProductAuxDialogs(
             onDismiss = { uiState.showSearchBarcodeScanner = false },
             onBarcodeScanned = { code, onResult ->
                 uiState.searchQuery = code
-                onResult(true, context.getString(R.string.products_dialogs_host_2, code))
+                onResult(true, context.getString(R.string.products_dialogs_host_2, code.toString()))
                 uiState.showSearchBarcodeScanner = false
             },
         )

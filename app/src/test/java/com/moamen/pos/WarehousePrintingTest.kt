@@ -56,7 +56,11 @@ class WarehousePrintingTest {
 
     private fun clear() {
         AppSettingsManager.clearAll(context)
-        context.getSharedPreferences("momen_pos_printer_prefs", Context.MODE_PRIVATE).edit().clear().commit()
+        context
+            .getSharedPreferences("momen_pos_printer_prefs", Context.MODE_PRIVATE)
+            .edit()
+            .clear()
+            .commit()
         File(context.filesDir, "print_queue").deleteRecursively()
     }
 

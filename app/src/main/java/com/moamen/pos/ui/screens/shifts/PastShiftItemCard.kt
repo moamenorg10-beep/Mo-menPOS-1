@@ -114,9 +114,25 @@ fun PastShiftItemCard(
                     Text(
                         text =
                             when {
-                                isMatched -> stringResource(R.string.shifts_past_shift_item_card_8)
-                                isDeficit -> stringResource(R.string.shifts_past_shift_item_card_7, Money.format(diff), currencySymbol)
-                                else -> stringResource(R.string.shifts_past_shift_item_card_6, Money.format(diff), currencySymbol)
+                                isMatched -> {
+                                    stringResource(R.string.shifts_past_shift_item_card_8)
+                                }
+
+                                isDeficit -> {
+                                    stringResource(
+                                        R.string.shifts_past_shift_item_card_7,
+                                        Money.format(diff).toString(),
+                                        currencySymbol.toString(),
+                                    )
+                                }
+
+                                else -> {
+                                    stringResource(
+                                        R.string.shifts_past_shift_item_card_6,
+                                        Money.format(diff).toString(),
+                                        currencySymbol.toString(),
+                                    )
+                                }
                             },
                         color =
                             when {
@@ -142,14 +158,14 @@ fun PastShiftItemCard(
             ) {
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        stringResource(R.string.shifts_past_shift_item_card_11, startStr),
+                        stringResource(R.string.shifts_past_shift_item_card_11, startStr.toString()),
                         fontSize = 11.sp,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                     )
                     Text(
-                        stringResource(R.string.shifts_past_shift_item_card_2, endStr),
+                        stringResource(R.string.shifts_past_shift_item_card_2, endStr.toString()),
                         fontSize = 11.sp,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         maxLines = 1,
@@ -159,7 +175,12 @@ fun PastShiftItemCard(
                 Spacer(modifier = Modifier.width(8.dp))
                 Column(horizontalAlignment = Alignment.End) {
                     Text(
-                        text = stringResource(R.string.shifts_past_shift_item_card_4, Money.format(shift.totalSales), currencySymbol),
+                        text =
+                            stringResource(
+                                R.string.shifts_past_shift_item_card_4,
+                                Money.format(shift.totalSales).toString(),
+                                currencySymbol.toString(),
+                            ),
                         fontWeight = FontWeight.Bold,
                         fontSize = 13.sp,
                         color = PosPrimary,
@@ -167,7 +188,12 @@ fun PastShiftItemCard(
                         softWrap = false,
                     )
                     Text(
-                        text = stringResource(R.string.shifts_past_shift_item_card_3, Money.format(shift.actualCash ?: 0L), currencySymbol),
+                        text =
+                            stringResource(
+                                R.string.shifts_past_shift_item_card_3,
+                                (Money.format(shift.actualCash ?: 0L)).toString(),
+                                currencySymbol.toString(),
+                            ),
                         fontSize = 11.sp,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         maxLines = 1,
@@ -181,14 +207,14 @@ fun PastShiftItemCard(
                 Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     if (shift.notes.isNotBlank()) {
                         Text(
-                            text = stringResource(R.string.shifts_past_shift_item_card_10, shift.notes),
+                            text = stringResource(R.string.shifts_past_shift_item_card_10, shift.notes.toString()),
                             fontSize = 11.sp,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
                     }
                     if (shift.closingNotes.isNotBlank()) {
                         Text(
-                            text = stringResource(R.string.shifts_past_shift_item_card_9, shift.closingNotes),
+                            text = stringResource(R.string.shifts_past_shift_item_card_9, shift.closingNotes.toString()),
                             fontSize = 11.sp,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -204,12 +230,13 @@ fun PastShiftItemCard(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
-                    text = stringResource(
-                        R.string.shifts_past_shift_item_card_1,
-                        shift.orderCount,
-                        Money.format(shift.openingCash),
-                        currencySymbol,
-                    ),
+                    text =
+                        stringResource(
+                            R.string.shifts_past_shift_item_card_1,
+                            shift.orderCount.toString(),
+                            Money.format(shift.openingCash).toString(),
+                            currencySymbol.toString(),
+                        ),
                     fontSize = 11.sp,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )

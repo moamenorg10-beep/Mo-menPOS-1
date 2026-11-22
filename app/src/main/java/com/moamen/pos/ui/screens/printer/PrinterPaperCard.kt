@@ -149,7 +149,7 @@ fun PrinterReceiptStyleOptions(
     if (paperWidth == 80 || paperWidth == 58) {
         Spacer(modifier = Modifier.height(12.dp))
         Text(
-            stringResource(R.string.printer_paper_card_7, paperWidth),
+            stringResource(R.string.printer_paper_card_7, paperWidth.toString()),
             fontWeight = FontWeight.Bold,
             fontSize = 13.sp,
             color = MaterialTheme.colorScheme.onSurface,

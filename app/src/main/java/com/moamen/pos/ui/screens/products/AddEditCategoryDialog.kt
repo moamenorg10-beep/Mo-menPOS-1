@@ -70,9 +70,14 @@ fun AddEditCategoryDialog(
         onDismissRequest = onDismiss,
         title = {
             Text(
-                text = if (isEditMode) stringResource(
-                    R.string.products_add_edit_category_2,
-                ) else stringResource(R.string.products_add_edit_category_1),
+                text =
+                    if (isEditMode) {
+                        stringResource(
+                            R.string.products_add_edit_category_2,
+                        )
+                    } else {
+                        stringResource(R.string.products_add_edit_category_1)
+                    },
                 fontWeight = FontWeight.Bold,
                 fontSize = 18.sp,
             )
@@ -236,12 +241,12 @@ fun DeleteCategoryConfirmDialog(
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(
-                    text = stringResource(R.string.products_add_edit_category_13, category.name),
+                    text = stringResource(R.string.products_add_edit_category_13, category.name.toString()),
                     fontSize = 14.sp,
                 )
                 if (productCount > 0) {
                     Text(
-                        text = stringResource(R.string.products_add_edit_category_11, productCount),
+                        text = stringResource(R.string.products_add_edit_category_11, productCount.toString()),
                         fontSize = 12.sp,
                         color = MaterialTheme.colorScheme.error,
                         fontWeight = FontWeight.Medium,
