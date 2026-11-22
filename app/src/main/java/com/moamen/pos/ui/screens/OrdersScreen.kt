@@ -441,7 +441,12 @@ fun OrdersScreen(
                             color = MaterialTheme.colorScheme.onSurface,
                         )
                         Text(
-                            text = stringResource(R.string.orders_screen_16, Money.format(totalDeliverySum), appSettings.currencySymbol),
+                            text =
+                                stringResource(
+                                    R.string.orders_screen_16,
+                                    Money.format(totalDeliverySum).toString(),
+                                    appSettings.currencySymbol.toString(),
+                                ),
                             fontSize = 11.sp,
                             color = MaterialTheme.colorScheme.primary,
                         )
@@ -565,7 +570,7 @@ fun OrdersScreen(
             },
             title = {
                 Text(
-                    text = stringResource(R.string.orders_screen_8, invoiceNumberLtr(targetOrder.orderNumber)),
+                    text = stringResource(R.string.orders_screen_8, invoiceNumberLtr(targetOrder.orderNumber).toString()),
                     fontWeight = FontWeight.Bold,
                     fontSize = 17.sp,
                 )
@@ -573,7 +578,12 @@ fun OrdersScreen(
             text = {
                 Column {
                     Text(
-                        text = stringResource(R.string.orders_screen_13, Money.format(targetOrder.totalAmount), appSettings.currencySymbol),
+                        text =
+                            stringResource(
+                                R.string.orders_screen_13,
+                                Money.format(targetOrder.totalAmount).toString(),
+                                appSettings.currencySymbol.toString(),
+                            ),
                         fontWeight = FontWeight.Bold,
                         color = PosDanger,
                     )

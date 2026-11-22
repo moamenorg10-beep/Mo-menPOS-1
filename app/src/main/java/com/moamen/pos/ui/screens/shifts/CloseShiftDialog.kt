@@ -98,7 +98,12 @@ fun CloseShiftDialog(
                             softWrap = false,
                         )
                         Text(
-                            text = stringResource(R.string.shifts_close_shift_dialog_10, shift.shiftNumber, shift.cashierName),
+                            text =
+                                stringResource(
+                                    R.string.shifts_close_shift_dialog_10,
+                                    shift.shiftNumber.toString(),
+                                    shift.cashierName.toString(),
+                                ),
                             fontSize = 11.sp,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             maxLines = 1,
@@ -248,7 +253,7 @@ fun CloseShiftDialog(
                 Spacer(modifier = Modifier.height(14.dp))
 
                 Text(
-                    stringResource(R.string.shifts_close_shift_dialog_5, currencySymbol),
+                    stringResource(R.string.shifts_close_shift_dialog_5, currencySymbol.toString()),
                     fontSize = 12.sp,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.onSurface,
@@ -324,17 +329,25 @@ fun CloseShiftDialog(
                             Text(
                                 text =
                                     when {
-                                        isMatched -> stringResource(R.string.shifts_close_shift_dialog_9)
-                                        isDeficit -> stringResource(
-                                            R.string.shifts_close_shift_dialog_13,
-                                            Money.format(Money.fromPounds(diff)),
-                                            currencySymbol,
-                                        )
-                                        else -> stringResource(
-                                            R.string.shifts_close_shift_dialog_12,
-                                            Money.format(Money.fromPounds(diff)),
-                                            currencySymbol,
-                                        )
+                                        isMatched -> {
+                                            stringResource(R.string.shifts_close_shift_dialog_9)
+                                        }
+
+                                        isDeficit -> {
+                                            stringResource(
+                                                R.string.shifts_close_shift_dialog_13,
+                                                (Money.format(Money.fromPounds(diff))).toString(),
+                                                currencySymbol.toString(),
+                                            )
+                                        }
+
+                                        else -> {
+                                            stringResource(
+                                                R.string.shifts_close_shift_dialog_12,
+                                                (Money.format(Money.fromPounds(diff))).toString(),
+                                                currencySymbol.toString(),
+                                            )
+                                        }
                                     },
                                 fontWeight = FontWeight.Bold,
                                 fontSize = 12.sp,

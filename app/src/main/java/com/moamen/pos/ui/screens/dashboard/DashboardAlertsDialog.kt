@@ -261,7 +261,11 @@ fun DashboardAlertsDialog(
 
                                         if (nearExpiryProducts.size > 5) {
                                             Text(
-                                                text = stringResource(R.string.dashboard_alerts_dialog_2, nearExpiryProducts.size - 5),
+                                                text =
+                                                    stringResource(
+                                                        R.string.dashboard_alerts_dialog_2,
+                                                        (nearExpiryProducts.size - 5).toString(),
+                                                    ),
                                                 fontSize = 10.5.sp,
                                                 color = Color.Gray,
                                                 modifier = Modifier.padding(top = 4.dp),
@@ -363,7 +367,11 @@ fun DashboardAlertsDialog(
 
                                         if (lowStockIngredients.size > 5) {
                                             Text(
-                                                text = stringResource(R.string.dashboard_alerts_dialog_4, lowStockIngredients.size - 5),
+                                                text =
+                                                    stringResource(
+                                                        R.string.dashboard_alerts_dialog_4,
+                                                        (lowStockIngredients.size - 5).toString(),
+                                                    ),
                                                 fontSize = 10.5.sp,
                                                 color = Color.Gray,
                                                 modifier = Modifier.padding(top = 4.dp),
@@ -465,7 +473,11 @@ fun DashboardAlertsDialog(
 
                                         if (lowStockProducts.size > 5) {
                                             Text(
-                                                text = stringResource(R.string.dashboard_alerts_dialog_3, lowStockProducts.size - 5),
+                                                text =
+                                                    stringResource(
+                                                        R.string.dashboard_alerts_dialog_3,
+                                                        (lowStockProducts.size - 5).toString(),
+                                                    ),
                                                 fontSize = 10.5.sp,
                                                 color = Color.Gray,
                                                 modifier = Modifier.padding(top = 4.dp),

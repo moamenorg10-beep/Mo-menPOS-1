@@ -54,14 +54,18 @@ object DiscoveryMerge {
         station: PrintStation,
     ): Boolean =
         when (candidate.source) {
-            DiscoverySource.BLUETOOTH ->
+            DiscoverySource.BLUETOOTH -> {
                 station.connectionType == "BLUETOOTH" &&
                     station.bluetoothMacAddress.trim().equals(candidate.address.trim(), ignoreCase = true)
+            }
 
-            DiscoverySource.NETWORK ->
+            DiscoverySource.NETWORK -> {
                 station.connectionType == "NETWORK" && station.networkIpAddress.trim() == candidate.address.trim()
+            }
 
-            DiscoverySource.USB -> station.connectionType == "USB"
+            DiscoverySource.USB -> {
+                station.connectionType == "USB"
+            }
         }
 
     /**
@@ -77,12 +81,17 @@ object DiscoveryMerge {
         paper: Int,
     ): PrintStation? =
         when (kind) {
-            PrinterKind.REGULAR ->
+            PrinterKind.REGULAR -> {
                 PrintStation(id, PrintStation.CONNECTION_SYSTEM, "", "", "", PrinterGuesser.PORT_RAW, PrintStation.PAPER_A4)
+            }
 
-            PrinterKind.THERMAL, PrinterKind.UNKNOWN ->
+            PrinterKind.THERMAL, PrinterKind.UNKNOWN -> {
                 thermalStation(candidate, id, PrintStationRules.paperFor(candidate.source.name, paper))
-            PrinterKind.NOT_PRINTER -> null
+            }
+
+            PrinterKind.NOT_PRINTER -> {
+                null
+            }
         }
 
     private fun thermalStation(
@@ -91,9 +100,16 @@ object DiscoveryMerge {
         paper: Int,
     ): PrintStation =
         when (candidate.source) {
-            DiscoverySource.BLUETOOTH ->
+            DiscoverySource.BLUETOOTH -> {
                 PrintStation(id, "BLUETOOTH", candidate.name, candidate.address, "", PrinterGuesser.PORT_RAW, paper)
-            DiscoverySource.NETWORK -> PrintStation(id, "NETWORK", "", "", candidate.address, candidate.port, paper)
-            DiscoverySource.USB -> PrintStation(id, "USB", "", "", "", PrinterGuesser.PORT_RAW, paper)
+            }
+
+            DiscoverySource.NETWORK -> {
+                PrintStation(id, "NETWORK", "", "", candidate.address, candidate.port, paper)
+            }
+
+            DiscoverySource.USB -> {
+                PrintStation(id, "USB", "", "", "", PrinterGuesser.PORT_RAW, paper)
+            }
         }
 }

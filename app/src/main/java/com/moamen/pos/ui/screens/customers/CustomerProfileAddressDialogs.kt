@@ -123,7 +123,7 @@ fun CustomerProfileAddressDialogs(
         AlertDialog(
             onDismissRequest = { uiState.addressToDelete = null },
             title = { Text(stringResource(R.string.customers_customer_profile_1)) },
-            text = { Text(stringResource(R.string.customers_customer_profile_33, a.address)) },
+            text = { Text(stringResource(R.string.customers_customer_profile_33, a.address.toString())) },
             confirmButton = {
                 Button(
                     onClick = {

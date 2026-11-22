@@ -118,7 +118,12 @@ fun PosOrderSummaryBar(
                         )
                     }
                     Text(
-                        text = stringResource(R.string.pos_order_summary_bar_1, Money.format(estimatedTotal), appSettings.currencySymbol),
+                        text =
+                            stringResource(
+                                R.string.pos_order_summary_bar_1,
+                                Money.format(estimatedTotal).toString(),
+                                appSettings.currencySymbol.toString(),
+                            ),
                         color = Color.White,
                         fontWeight = FontWeight.ExtraBold,
                         fontSize = 16.5.sp,

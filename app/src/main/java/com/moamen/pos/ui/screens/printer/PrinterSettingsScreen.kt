@@ -113,11 +113,12 @@ fun PrinterSettingsScreen(
                 if (bluetoothPrintersList.isEmpty()) {
                     Toast.makeText(context, context.getString(R.string.printer_settings_screen_9), Toast.LENGTH_LONG).show()
                 } else {
-                    Toast.makeText(
-                        context,
-                        context.getString(R.string.printer_settings_screen_7, bluetoothPrintersList.size),
-                        Toast.LENGTH_SHORT,
-                    ).show()
+                    Toast
+                        .makeText(
+                            context,
+                            context.getString(R.string.printer_settings_screen_7, bluetoothPrintersList.size),
+                            Toast.LENGTH_SHORT,
+                        ).show()
                 }
             } else {
                 Toast.makeText(context, context.getString(R.string.printer_settings_screen_10), Toast.LENGTH_LONG).show()
@@ -160,9 +161,10 @@ fun PrinterSettingsScreen(
         }
 
     val currentUserForPreview by sessionViewModel.currentUser.collectAsStateWithLifecycle()
-    val previewCashier = currentUserForPreview?.let { it.displayName.ifBlank { it.username } } ?: stringResource(
-        R.string.printer_settings_screen_3,
-    )
+    val previewCashier =
+        currentUserForPreview?.let { it.displayName.ifBlank { it.username } } ?: stringResource(
+            R.string.printer_settings_screen_3,
+        )
     val livePreviewText = PrinterConfigManager.generatePreviewText(previewOrder, previewItems, activeSettings, appSettings.currencySymbol, previewCashier)
     // نفس صورة الفاتورة اللي بتتطبع (تصميم الجدول) تظهر في المعاينة الحية؛ النص فقط لو اختار "نص عادي".
     val livePreviewBitmap by produceState<android.graphics.Bitmap?>(

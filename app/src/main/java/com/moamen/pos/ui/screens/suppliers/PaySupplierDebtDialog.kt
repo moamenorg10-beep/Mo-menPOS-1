@@ -82,7 +82,7 @@ fun PaySupplierDebtDialog(
                             .verticalScroll(rememberScrollState()),
                 ) {
                     Text(
-                        text = stringResource(R.string.suppliers_pay_supplier_debt_3, supplier.name),
+                        text = stringResource(R.string.suppliers_pay_supplier_debt_3, supplier.name.toString()),
                         fontWeight = FontWeight.Bold,
                         fontSize = 16.sp,
                         color = PosPrimary,
@@ -92,7 +92,12 @@ fun PaySupplierDebtDialog(
                     )
                     Spacer(modifier = Modifier.height(4.dp))
                     Text(
-                        text = stringResource(R.string.suppliers_pay_supplier_debt_1, Money.format(supplier.balance), currencySymbol),
+                        text =
+                            stringResource(
+                                R.string.suppliers_pay_supplier_debt_1,
+                                Money.format(supplier.balance).toString(),
+                                currencySymbol.toString(),
+                            ),
                         fontSize = 12.sp,
                         color = PosDanger,
                         fontWeight = FontWeight.Bold,
@@ -108,7 +113,7 @@ fun PaySupplierDebtDialog(
                         onValueChange = { amountInput = it },
                         label = {
                             Text(
-                                stringResource(R.string.suppliers_pay_supplier_debt_2, currencySymbol),
+                                stringResource(R.string.suppliers_pay_supplier_debt_2, currencySymbol.toString()),
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis,
                                 softWrap = false,

@@ -91,8 +91,10 @@ class CartDraftTest : StockTestBase() {
 
     @Test
     fun decode_cleansBadValues() {
-        val json = """{"v":1,"orderType":"BOGUS","discountType":"X","deliveryFee":-5,"redeemedPoints":-1,
-            |"lines":[{"productId":1,"productName":"شاي","quantity":1000},{"noProductId":true}]}""".trimMargin()
+        val json =
+            """{"v":1,"orderType":"BOGUS","discountType":"X","deliveryFee":-5,"redeemedPoints":-1,
+            |"lines":[{"productId":1,"productName":"شاي","quantity":1000},{"noProductId":true}]}
+            """.trimMargin()
         val draft = CartDrafts.decode(json)
         assertNotNull(draft)
         assertEquals(OrderType.DINE_IN, draft?.orderType)

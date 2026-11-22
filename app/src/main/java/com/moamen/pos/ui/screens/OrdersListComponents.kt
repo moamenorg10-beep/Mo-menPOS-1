@@ -95,7 +95,7 @@ fun ArabicOrderCard(
             ) {
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        text = stringResource(R.string.common_1, invoiceNumberLtr(order.orderNumber)),
+                        text = stringResource(R.string.common_1, invoiceNumberLtr(order.orderNumber).toString()),
                         fontWeight = FontWeight.Bold,
                         fontSize = 15.sp,
                         color = if (isCancelled) PosDanger else PosPrimary,
@@ -195,7 +195,7 @@ fun ArabicOrderCard(
 
                     if (order.customerAddress.isNotBlank()) {
                         Text(
-                            text = stringResource(R.string.common_9, order.customerAddress),
+                            text = stringResource(R.string.common_9, order.customerAddress.toString()),
                             fontSize = 11.sp,
                             color = MaterialTheme.colorScheme.primary,
                         )
@@ -212,7 +212,12 @@ fun ArabicOrderCard(
                         color = if (isCancelled) PosDanger else MaterialTheme.colorScheme.onSurface,
                     )
                     Text(
-                        text = stringResource(R.string.orders_list_components_2, Money.format(order.taxAmount), currencySymbol),
+                        text =
+                            stringResource(
+                                R.string.orders_list_components_2,
+                                Money.format(order.taxAmount).toString(),
+                                currencySymbol.toString(),
+                            ),
                         fontSize = 10.sp,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )

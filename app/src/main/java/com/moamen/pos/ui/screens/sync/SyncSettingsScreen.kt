@@ -194,16 +194,19 @@ fun SyncSettingsScreen(
                 SettingsCard {
                     Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                         Text(stringResource(R.string.sync_settings_screen_21), fontWeight = FontWeight.Bold, fontSize = 15.sp)
-                        Text(stringResource(R.string.sync_settings_screen_24, syncModeLabel(state.mode)), fontSize = 13.sp)
+                        Text(stringResource(R.string.sync_settings_screen_24, syncModeLabel(state.mode).toString()), fontSize = 13.sp)
                         Text("مجلد Drive: ${state.linkedLabel ?: if (state.linkedEmail != null) "مربوط" else "غير مربوط"}", fontSize = 13.sp)
                         if (state.storeId.isNotBlank()) {
-                            Text(stringResource(R.string.sync_settings_screen_34, state.storeId.takeLast(8)), fontSize = 13.sp)
+                            Text(stringResource(R.string.sync_settings_screen_34, state.storeId.takeLast(8).toString()), fontSize = 13.sp)
                         }
-                        Text(stringResource(R.string.sync_settings_screen_10, formatSyncTime(state.lastSyncAt)), fontSize = 13.sp)
-                        Text(stringResource(R.string.sync_settings_screen_38, state.unsentOperations), fontSize = 13.sp)
+                        Text(
+                            stringResource(R.string.sync_settings_screen_10, formatSyncTime(state.lastSyncAt).toString()),
+                            fontSize = 13.sp,
+                        )
+                        Text(stringResource(R.string.sync_settings_screen_38, state.unsentOperations.toString()), fontSize = 13.sp)
                         if (state.running) Text(stringResource(R.string.sync_settings_screen_33), fontSize = 13.sp)
                         state.lastError?.let {
-                            Text(stringResource(R.string.sync_settings_screen_9, it), fontSize = 12.sp, color = PosDanger)
+                            Text(stringResource(R.string.sync_settings_screen_9, it.toString()), fontSize = 12.sp, color = PosDanger)
                         }
                         if (state.clockSkewed) {
                             Text(
@@ -384,7 +387,7 @@ fun SyncSettingsScreen(
                 title = { Text(stringResource(R.string.sync_settings_screen_51), fontWeight = FontWeight.Bold) },
                 text = {
                     Text(
-                        stringResource(R.string.sync_settings_screen_6, state.linkedLabel ?: "") +
+                        stringResource(R.string.sync_settings_screen_6, (state.linkedLabel ?: "").toString()) +
                             stringResource(R.string.sync_settings_screen_15),
                         fontSize = 13.sp,
                     )
@@ -405,7 +408,11 @@ fun SyncSettingsScreen(
                 title = { Text(stringResource(R.string.sync_settings_screen_19), fontWeight = FontWeight.Bold) },
                 text = {
                     Text(
-                        stringResource(R.string.sync_settings_screen_7, state.linkedLabel ?: "", ui.storeId.takeLast(8)) +
+                        stringResource(
+                            R.string.sync_settings_screen_7,
+                            (state.linkedLabel ?: "").toString(),
+                            ui.storeId.takeLast(8).toString(),
+                        ) +
                             stringResource(R.string.sync_settings_screen_20),
                         fontSize = 13.sp,
                     )
@@ -473,7 +480,7 @@ fun SyncSettingsScreen(
             title = { Text(stringResource(R.string.sync_settings_screen_14), fontWeight = FontWeight.Bold) },
             text = {
                 Text(
-                    stringResource(R.string.sync_settings_screen_36, shift.shiftNumber, shift.cashierName),
+                    stringResource(R.string.sync_settings_screen_36, shift.shiftNumber.toString(), shift.cashierName.toString()),
                     fontSize = 13.sp,
                 )
             },

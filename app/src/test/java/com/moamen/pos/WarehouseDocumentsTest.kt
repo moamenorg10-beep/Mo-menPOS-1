@@ -139,6 +139,7 @@ class WarehouseDocumentsTest {
         val credit = WarehouseDocuments.purchaseReturn(returnHeader("BALANCE"), listOf(returnItem()), text, "EGP", date)
 
         assertEquals(s(R.string.wh_doc_purchase_return, "R-2"), cash.title)
+
         fun refund(table: com.moamen.pos.ui.screens.reports.ReportTable) = table.summary.first { it.label == s(R.string.wh_lbl_refund_method) }.value
         assertEquals(s(R.string.wh_refund_cash), refund(cash))
         assertEquals(s(R.string.wh_refund_supplier), refund(credit))

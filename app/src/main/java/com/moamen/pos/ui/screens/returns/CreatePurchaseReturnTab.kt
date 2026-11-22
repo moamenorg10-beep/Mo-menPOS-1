@@ -224,12 +224,12 @@ fun CreatePurchaseReturnTab(
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            stringResource(R.string.common_13, invoiceNumberLtr(invoice.invoiceNumber)),
+                            stringResource(R.string.common_13, invoiceNumberLtr(invoice.invoiceNumber).toString()),
                             fontWeight = FontWeight.Bold,
                             color = PosPrimary,
                         )
                         Text(
-                            stringResource(R.string.common_4, invoice.supplierName),
+                            stringResource(R.string.common_4, invoice.supplierName.toString()),
                             fontSize = 12.sp,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -278,15 +278,19 @@ fun CreatePurchaseReturnTab(
                                 Text(
                                     stringResource(
                                         R.string.returns_create_purchase_2,
-                                        item.quantity.formatQty(),
-                                        item.unit,
-                                        maxQty.formatQty(),
+                                        item.quantity.formatQty().toString(),
+                                        item.unit.toString(),
+                                        maxQty.formatQty().toString(),
                                     ),
                                     fontSize = 11.sp,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 )
                                 Text(
-                                    stringResource(R.string.returns_create_purchase_6, Money.formatCost(item.unitCostMilli), currency),
+                                    stringResource(
+                                        R.string.returns_create_purchase_6,
+                                        Money.formatCost(item.unitCostMilli).toString(),
+                                        currency.toString(),
+                                    ),
                                     fontSize = 11.sp,
                                 )
                             }
@@ -362,7 +366,7 @@ fun CreatePurchaseReturnTab(
         AlertDialog(
             onDismissRequest = { showConfirmation = false },
             title = { Text(stringResource(R.string.returns_create_purchase_5)) },
-            text = { Text(stringResource(R.string.returns_create_purchase_12, Money.format(refundTotal), currency)) },
+            text = { Text(stringResource(R.string.returns_create_purchase_12, Money.format(refundTotal).toString(), currency.toString())) },
             confirmButton = {
                 Button(onClick = {
                     showConfirmation = false
@@ -424,7 +428,7 @@ internal fun ReturnPurchaseInvoiceCard(
     CancelInvoiceCardFrame(isCancelled = isCancelled, onClick = onPreviewClick) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(
-                text = stringResource(R.string.common_13, invoiceNumberLtr(invoice.invoiceNumber)),
+                text = stringResource(R.string.common_13, invoiceNumberLtr(invoice.invoiceNumber).toString()),
                 fontWeight = FontWeight.Bold,
                 fontSize = 15.sp,
                 color = if (isCancelled) PosDanger else PosPrimary,
@@ -452,14 +456,20 @@ internal fun ReturnPurchaseInvoiceCard(
         Spacer(modifier = Modifier.height(6.dp))
 
         Text(
-            text = stringResource(R.string.common_10, invoice.supplierName, dateText.asLtr()),
+            text = stringResource(R.string.common_10, invoice.supplierName.toString(), dateText.asLtr().toString()),
             fontSize = 12.sp,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
         )
         Text(
-            text = stringResource(R.string.cancel_invoice_cards_2, paymentTypeLabel, Money.format(invoice.paidAmount), currency),
+            text =
+                stringResource(
+                    R.string.cancel_invoice_cards_2,
+                    paymentTypeLabel.toString(),
+                    Money.format(invoice.paidAmount).toString(),
+                    currency.toString(),
+                ),
             fontSize = 12.sp,
             color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.8f),
             maxLines = 1,

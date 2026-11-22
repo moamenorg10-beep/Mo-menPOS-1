@@ -157,10 +157,11 @@ fun ArabicIngredientCard(
                         )
                         Spacer(modifier = Modifier.width(6.dp))
                         Text(
-                            text = stringResource(
-                                R.string.inventory_arabic_ingredient_3,
-                                Qty.format(ingredient.minStockAlert, ingredient.unit),
-                            ),
+                            text =
+                                stringResource(
+                                    R.string.inventory_arabic_ingredient_3,
+                                    (Qty.format(ingredient.minStockAlert, ingredient.unit)).toString(),
+                                ),
                             color = PosDanger,
                             fontSize = 11.5.sp,
                             fontWeight = FontWeight.SemiBold,
@@ -180,7 +181,7 @@ fun ArabicIngredientCard(
                         .let { m -> if (onEditCategory != null) m.clickable { onEditCategory() } else m },
             ) {
                 Text(
-                    text = stringResource(R.string.inventory_arabic_ingredient_1, StockCategories.label(ingredient.category)),
+                    text = stringResource(R.string.inventory_arabic_ingredient_1, StockCategories.label(ingredient.category).toString()),
                     fontSize = 11.5.sp,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp),
@@ -196,17 +197,22 @@ fun ArabicIngredientCard(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
-                    text = stringResource(
-                        R.string.inventory_arabic_ingredient_5,
-                        Money.formatCost(ingredient.costPerUnitMilli, false, currencySymbol),
-                        currencySymbol,
-                        ingredient.unit,
-                    ),
+                    text =
+                        stringResource(
+                            R.string.inventory_arabic_ingredient_5,
+                            (Money.formatCost(ingredient.costPerUnitMilli, false, currencySymbol)).toString(),
+                            currencySymbol.toString(),
+                            ingredient.unit.toString(),
+                        ),
                     fontSize = 12.sp,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
                 Text(
-                    text = stringResource(R.string.inventory_arabic_ingredient_4, Qty.format(ingredient.minStockAlert, ingredient.unit)),
+                    text =
+                        stringResource(
+                            R.string.inventory_arabic_ingredient_4,
+                            (Qty.format(ingredient.minStockAlert, ingredient.unit)).toString(),
+                        ),
                     fontSize = 12.sp,
                     fontWeight = if (isLowStock) FontWeight.Bold else FontWeight.Normal,
                     color = if (isLowStock) PosDanger else MaterialTheme.colorScheme.onSurfaceVariant,

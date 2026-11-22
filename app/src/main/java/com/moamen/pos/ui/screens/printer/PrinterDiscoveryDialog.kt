@@ -184,12 +184,21 @@ private fun DiscoveryStatus(
     val notes =
         listOfNotNull(
             when {
-                state.bluetoothPlan == BluetoothScanPlan.UNAVAILABLE -> R.string.printer_discovery_note_bt_denied
-                state.bluetoothPlan == BluetoothScanPlan.PAIRED_ONLY && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S ->
-                    R.string.printer_discovery_note_bt_nearby
+                state.bluetoothPlan == BluetoothScanPlan.UNAVAILABLE -> {
+                    R.string.printer_discovery_note_bt_denied
+                }
 
-                state.bluetoothPlan == BluetoothScanPlan.PAIRED_ONLY -> R.string.printer_discovery_note_bt_location
-                else -> null
+                state.bluetoothPlan == BluetoothScanPlan.PAIRED_ONLY && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
+                    R.string.printer_discovery_note_bt_nearby
+                }
+
+                state.bluetoothPlan == BluetoothScanPlan.PAIRED_ONLY -> {
+                    R.string.printer_discovery_note_bt_location
+                }
+
+                else -> {
+                    null
+                }
             },
             R.string.printer_discovery_note_no_network.takeIf { !state.onLocalNetwork },
         )

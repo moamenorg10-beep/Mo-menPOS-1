@@ -259,7 +259,7 @@ fun UserPermissionsScreen(onBack: () -> Unit) {
     userToDelete?.let { user ->
         AlertDialog(
             onDismissRequest = { userToDelete = null },
-            title = { Text(stringResource(R.string.user_permissions_screen_3, user.displayName)) },
+            title = { Text(stringResource(R.string.user_permissions_screen_3, user.displayName.toString())) },
             text = { Text(stringResource(R.string.user_permissions_screen_6)) },
             confirmButton = {
                 Button(

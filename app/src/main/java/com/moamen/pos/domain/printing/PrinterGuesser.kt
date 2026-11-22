@@ -45,17 +45,81 @@ object PrinterGuesser {
 
     private val THERMAL_STRONG =
         listOf(
-            "xprinter", "gprinter", "bixolon", "rongta", "munbyn", "hprt", "zjiang", "sunmi", "citizen", "thermal", "receipt",
-            "tm-t", "tm-m", "tm-p", "tm-u", "tsp1", "tsp6", "tsp7", "tsp8", "srp-", "ct-s", "pos-", "pos5", "pos8",
-            "xp-58", "xp-80", "xp-n", "xp-q", "xp-t", "xp-c", "xp58", "xp80", "mtp-", "mpt-", "rpp", "pt-210", "pt210",
-            "spp-r", "gp-5", "gp-l", "gp-u", "gp58", "gp80", "58mm", "80mm",
+            "xprinter",
+            "gprinter",
+            "bixolon",
+            "rongta",
+            "munbyn",
+            "hprt",
+            "zjiang",
+            "sunmi",
+            "citizen",
+            "thermal",
+            "receipt",
+            "tm-t",
+            "tm-m",
+            "tm-p",
+            "tm-u",
+            "tsp1",
+            "tsp6",
+            "tsp7",
+            "tsp8",
+            "srp-",
+            "ct-s",
+            "pos-",
+            "pos5",
+            "pos8",
+            "xp-58",
+            "xp-80",
+            "xp-n",
+            "xp-q",
+            "xp-t",
+            "xp-c",
+            "xp58",
+            "xp80",
+            "mtp-",
+            "mpt-",
+            "rpp",
+            "pt-210",
+            "pt210",
+            "spp-r",
+            "gp-5",
+            "gp-l",
+            "gp-u",
+            "gp58",
+            "gp80",
+            "58mm",
+            "80mm",
         )
 
     private val REGULAR_CONTAINS =
         listOf(
-            "laserjet", "deskjet", "officejet", "designjet", "photosmart", "pixma", "ecotank", "inkjet", "laser", "canon",
-            "brother", "lexmark", "kyocera", "ricoh", "xerox", "konica", "dcp-", "mfc-", "hl-l",
-            "epson l", "epson et-", "epson wf-", "epson xp-", "epson ec-", "epson workforce", "epson expression",
+            "laserjet",
+            "deskjet",
+            "officejet",
+            "designjet",
+            "photosmart",
+            "pixma",
+            "ecotank",
+            "inkjet",
+            "laser",
+            "canon",
+            "brother",
+            "lexmark",
+            "kyocera",
+            "ricoh",
+            "xerox",
+            "konica",
+            "dcp-",
+            "mfc-",
+            "hl-l",
+            "epson l",
+            "epson et-",
+            "epson wf-",
+            "epson xp-",
+            "epson ec-",
+            "epson workforce",
+            "epson expression",
         )
 
     private val REGULAR_TOKENS = setOf("hp", "envy")
@@ -95,8 +159,7 @@ object PrinterGuesser {
 
     private fun notPrinter() = PrinterGuess(PrinterKind.NOT_PRINTER, GuessConfidence.HIGH, PAPER_80)
 
-    private fun isBluetoothPrinterClass(deviceClass: Int) =
-        deviceClass and BT_MAJOR_MASK == BT_MAJOR_IMAGING && deviceClass and BT_PRINTER_BIT != 0
+    private fun isBluetoothPrinterClass(deviceClass: Int) = deviceClass and BT_MAJOR_MASK == BT_MAJOR_IMAGING && deviceClass and BT_PRINTER_BIT != 0
 
     /**
      * طابعة بلوتوث: [deviceClass] هو `BluetoothClass.deviceClass` (null لو مش متاح). طابعات الإيصالات المحمولة غالباً 58 مم.

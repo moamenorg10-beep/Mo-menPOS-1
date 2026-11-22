@@ -158,9 +158,14 @@ fun AddOrEditUserDialog(
                             .verticalScroll(rememberScrollState()),
                 ) {
                     Text(
-                        text = if (isEdit) stringResource(
-                            R.string.add_or_edit_user_dialog_18,
-                        ) else stringResource(R.string.add_or_edit_user_dialog_1),
+                        text =
+                            if (isEdit) {
+                                stringResource(
+                                    R.string.add_or_edit_user_dialog_18,
+                                )
+                            } else {
+                                stringResource(R.string.add_or_edit_user_dialog_1)
+                            },
                         fontWeight = FontWeight.Bold,
                         fontSize = 17.sp,
                         color = PosPrimary,
@@ -358,9 +363,13 @@ fun AddOrEditUserDialog(
                             colors = ButtonDefaults.buttonColors(containerColor = PosPrimary),
                         ) {
                             Text(
-                                if (isEdit) stringResource(
-                                    R.string.common_save_changes,
-                                ) else stringResource(R.string.add_or_edit_user_dialog_7),
+                                if (isEdit) {
+                                    stringResource(
+                                        R.string.common_save_changes,
+                                    )
+                                } else {
+                                    stringResource(R.string.add_or_edit_user_dialog_7)
+                                },
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis,
                                 softWrap = false,

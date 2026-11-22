@@ -69,7 +69,7 @@ fun ProductItemCard(
                 if (hasImage) {
                     AsyncImage(
                         model = remember(product.imageUri) { ImageStorage.imageModel(product.imageUri) },
-                        contentDescription = stringResource(R.string.products_product_item_card_3, product.name),
+                        contentDescription = stringResource(R.string.products_product_item_card_3, product.name.toString()),
                         modifier = Modifier.fillMaxSize(),
                         contentScale = ContentScale.Crop,
                     )
@@ -99,7 +99,7 @@ fun ProductItemCard(
 
                         "RECIPE" -> {
                             Text(
-                                stringResource(R.string.products_product_item_card_4, productView.stockQuantity.formatQty()),
+                                stringResource(R.string.products_product_item_card_4, productView.stockQuantity.formatQty().toString()),
                                 fontSize = 12.sp,
                                 color = if (productView.stockQuantity <= 0.0) Color.Red else Color.DarkGray,
                                 maxLines = 1,
@@ -109,7 +109,7 @@ fun ProductItemCard(
 
                         else -> {
                             Text(
-                                stringResource(R.string.products_product_item_card_1, productView.stockQuantity.formatQty()),
+                                stringResource(R.string.products_product_item_card_1, productView.stockQuantity.formatQty().toString()),
                                 fontSize = 12.sp,
                                 color = if (productView.stockQuantity <= productView.minStockAlert) Color.Red else Color.DarkGray,
                                 maxLines = 1,

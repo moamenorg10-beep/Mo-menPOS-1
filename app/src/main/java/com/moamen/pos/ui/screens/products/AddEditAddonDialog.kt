@@ -94,9 +94,14 @@ fun AddEditAddonDialog(
                 Icon(Icons.Default.Extension, contentDescription = null, tint = PosPrimary)
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(
-                    text = if (addon == null) stringResource(
-                        R.string.products_add_edit_addon_dialog_1,
-                    ) else stringResource(R.string.products_add_edit_addon_dialog_10),
+                    text =
+                        if (addon == null) {
+                            stringResource(
+                                R.string.products_add_edit_addon_dialog_1,
+                            )
+                        } else {
+                            stringResource(R.string.products_add_edit_addon_dialog_10)
+                        },
                     fontWeight = FontWeight.Bold,
                     fontSize = 17.sp,
                 )
@@ -146,7 +151,7 @@ fun AddEditAddonDialog(
                         OutlinedTextField(
                             value = priceInput,
                             onValueChange = { priceInput = it },
-                            label = { Text(stringResource(R.string.products_add_edit_addon_dialog_4, currencySymbol)) },
+                            label = { Text(stringResource(R.string.products_add_edit_addon_dialog_4, currencySymbol.toString())) },
                             modifier = Modifier.weight(1f),
                             singleLine = true,
                             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
@@ -154,7 +159,7 @@ fun AddEditAddonDialog(
                         OutlinedTextField(
                             value = costInput,
                             onValueChange = { costInput = it },
-                            label = { Text(stringResource(R.string.products_add_edit_addon_dialog_13, currencySymbol)) },
+                            label = { Text(stringResource(R.string.products_add_edit_addon_dialog_13, currencySymbol.toString())) },
                             modifier = Modifier.weight(1f),
                             singleLine = true,
                             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),

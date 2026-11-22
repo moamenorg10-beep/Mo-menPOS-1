@@ -101,13 +101,13 @@ fun UnitConversionsDialog(
             ) {
                 Column(modifier = Modifier.padding(16.dp)) {
                     Text(
-                        text = stringResource(R.string.inventory_unit_conversions_11, ingredient.name),
+                        text = stringResource(R.string.inventory_unit_conversions_11, ingredient.name.toString()),
                         fontWeight = FontWeight.Bold,
                         fontSize = 16.sp,
                         color = MaterialTheme.colorScheme.onSurface,
                     )
                     Text(
-                        text = stringResource(R.string.inventory_unit_conversions_3, ingredient.unit),
+                        text = stringResource(R.string.inventory_unit_conversions_3, ingredient.unit.toString()),
                         fontSize = 12.sp,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -158,9 +158,14 @@ fun UnitConversionsDialog(
                             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                                 Spacer(modifier = Modifier.height(4.dp))
                                 Text(
-                                    text = if (editingId == 0L) stringResource(
-                                        R.string.inventory_unit_conversions_1,
-                                    ) else stringResource(R.string.inventory_unit_conversions_5),
+                                    text =
+                                        if (editingId == 0L) {
+                                            stringResource(
+                                                R.string.inventory_unit_conversions_1,
+                                            )
+                                        } else {
+                                            stringResource(R.string.inventory_unit_conversions_5)
+                                        },
                                     fontWeight = FontWeight.Bold,
                                     fontSize = 13.sp,
                                 )
@@ -188,14 +193,14 @@ fun UnitConversionsDialog(
                                 OutlinedTextField(
                                     value = costText,
                                     onValueChange = { costText = it },
-                                    label = { Text(stringResource(R.string.inventory_unit_conversions_9, currencySymbol)) },
+                                    label = { Text(stringResource(R.string.inventory_unit_conversions_9, currencySymbol.toString())) },
                                     singleLine = true,
                                     modifier = Modifier.fillMaxWidth(),
                                 )
                                 OutlinedTextField(
                                     value = saleText,
                                     onValueChange = { saleText = it },
-                                    label = { Text(stringResource(R.string.inventory_unit_conversions_8, currencySymbol)) },
+                                    label = { Text(stringResource(R.string.inventory_unit_conversions_8, currencySymbol.toString())) },
                                     singleLine = true,
                                     modifier = Modifier.fillMaxWidth(),
                                 )
@@ -229,9 +234,13 @@ fun UnitConversionsDialog(
                             modifier = Modifier.weight(1f),
                         ) {
                             Text(
-                                if (editingId == 0L) stringResource(
-                                    R.string.inventory_unit_conversions_7,
-                                ) else stringResource(R.string.inventory_unit_conversions_6),
+                                if (editingId == 0L) {
+                                    stringResource(
+                                        R.string.inventory_unit_conversions_7,
+                                    )
+                                } else {
+                                    stringResource(R.string.inventory_unit_conversions_6)
+                                },
                             )
                         }
                         TextButton(onClick = onDismiss) {

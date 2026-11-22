@@ -76,13 +76,13 @@ fun InventoryWasteDialog(
                             .verticalScroll(rememberScrollState()),
                 ) {
                     Text(
-                        stringResource(R.string.inventory_waste_dialog_3, ing.name),
+                        stringResource(R.string.inventory_waste_dialog_3, ing.name.toString()),
                         fontWeight = FontWeight.Bold,
                         fontSize = 17.sp,
                         color = PosDanger,
                     )
                     Text(
-                        stringResource(R.string.inventory_history_dialog_1, Qty.format(ing.stockQuantity, ing.unit)),
+                        stringResource(R.string.inventory_history_dialog_1, (Qty.format(ing.stockQuantity, ing.unit)).toString()),
                         fontSize = 12.sp,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -90,7 +90,7 @@ fun InventoryWasteDialog(
                     OutlinedTextField(
                         value = uiState.wasteAmountText,
                         onValueChange = { uiState.wasteAmountText = it },
-                        label = { Text(stringResource(R.string.inventory_waste_dialog_4, ing.unit)) },
+                        label = { Text(stringResource(R.string.inventory_waste_dialog_4, ing.unit.toString())) },
                         singleLine = true,
                         shape = RoundedCornerShape(10.dp),
                         modifier = Modifier.fillMaxWidth().testTag("waste_quantity_input"),

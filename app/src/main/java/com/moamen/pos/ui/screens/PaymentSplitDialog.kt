@@ -132,15 +132,25 @@ fun PaymentSplitDialog(
                         Spacer(modifier = Modifier.width(10.dp))
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
-                                text = if (allowSplit) stringResource(
-                                    R.string.payment_split_dialog_12,
-                                ) else stringResource(R.string.payment_split_dialog_14),
+                                text =
+                                    if (allowSplit) {
+                                        stringResource(
+                                            R.string.payment_split_dialog_12,
+                                        )
+                                    } else {
+                                        stringResource(R.string.payment_split_dialog_14)
+                                    },
                                 fontWeight = FontWeight.Bold,
                                 fontSize = 17.sp,
                                 color = MaterialTheme.colorScheme.onSurface,
                             )
                             Text(
-                                text = stringResource(R.string.payment_split_dialog_1, Money.format(totalAmount), currencySymbol),
+                                text =
+                                    stringResource(
+                                        R.string.payment_split_dialog_1,
+                                        Money.format(totalAmount).toString(),
+                                        currencySymbol.toString(),
+                                    ),
                                 fontSize = 13.sp,
                                 color = PosPrimary,
                                 fontWeight = FontWeight.ExtraBold,
@@ -263,7 +273,7 @@ fun PaymentSplitDialog(
                         }
                     } else {
                         PaymentField(
-                            label = stringResource(R.string.payment_split_dialog_18, defaultMethod),
+                            label = stringResource(R.string.payment_split_dialog_18, defaultMethod.toString()),
                             value = paidNowStr,
                             icon = Icons.Default.LocalAtm,
                             onFillRemaining = null,
@@ -365,11 +375,15 @@ fun PaymentSplitDialog(
                                             if (paidTotal > totalAmount) {
                                                 stringResource(
                                                     R.string.payment_split_dialog_13,
-                                                    Money.format(paidTotal - totalAmount),
-                                                    currencySymbol,
+                                                    (Money.format(paidTotal - totalAmount)).toString(),
+                                                    currencySymbol.toString(),
                                                 )
                                             } else {
-                                                stringResource(R.string.payment_split_dialog_10, Money.format(remaining), currencySymbol)
+                                                stringResource(
+                                                    R.string.payment_split_dialog_10,
+                                                    Money.format(remaining).toString(),
+                                                    currencySymbol.toString(),
+                                                )
                                             },
                                         fontSize = 11.5.sp,
                                         fontWeight = FontWeight.Bold,

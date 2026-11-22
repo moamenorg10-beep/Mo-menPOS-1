@@ -211,21 +211,21 @@ fun ProductCategoriesTab(
                 FilterChip(
                     selected = uiState.selectedCategoryTypeFilter == "الكل",
                     onClick = { uiState.selectedCategoryTypeFilter = "الكل" },
-                    label = { Text(stringResource(R.string.products_product_categories_5, totalCategories)) },
+                    label = { Text(stringResource(R.string.products_product_categories_5, totalCategories.toString())) },
                 )
             }
             item {
                 FilterChip(
                     selected = uiState.selectedCategoryTypeFilter == "تدعم الوزن",
                     onClick = { uiState.selectedCategoryTypeFilter = "تدعم الوزن" },
-                    label = { Text(stringResource(R.string.products_product_categories_10, weightCategoriesCount)) },
+                    label = { Text(stringResource(R.string.products_product_categories_10, weightCategoriesCount.toString())) },
                 )
             }
             item {
                 FilterChip(
                     selected = uiState.selectedCategoryTypeFilter == "تدعم الإضافات",
                     onClick = { uiState.selectedCategoryTypeFilter = "تدعم الإضافات" },
-                    label = { Text(stringResource(R.string.products_product_categories_8, addonsCategoriesCount)) },
+                    label = { Text(stringResource(R.string.products_product_categories_8, addonsCategoriesCount.toString())) },
                 )
             }
         }
@@ -259,9 +259,14 @@ fun ProductCategoriesTab(
                         )
                     }
                     Text(
-                        text = if (uiState.categorySearchQuery.isNotBlank()) stringResource(
-                            R.string.products_product_addons_tab_1,
-                        ) else stringResource(R.string.products_product_categories_12),
+                        text =
+                            if (uiState.categorySearchQuery.isNotBlank()) {
+                                stringResource(
+                                    R.string.products_product_addons_tab_1,
+                                )
+                            } else {
+                                stringResource(R.string.products_product_categories_12)
+                            },
                         fontWeight = FontWeight.Bold,
                         fontSize = 15.sp,
                         color = MaterialTheme.colorScheme.onSurface,
@@ -416,7 +421,7 @@ private fun CategoryItemCard(
                                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                 )
                                 Text(
-                                    text = stringResource(R.string.products_product_categories_1, productCount),
+                                    text = stringResource(R.string.products_product_categories_1, productCount.toString()),
                                     fontSize = 10.sp,
                                     fontWeight = FontWeight.Medium,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,

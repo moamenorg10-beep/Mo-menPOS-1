@@ -134,7 +134,7 @@ fun CartTotalsSummary(
                 horizontalArrangement = Arrangement.SpaceBetween,
             ) {
                 Text(
-                    stringResource(R.string.pos_cart_totals_and_actions_9, appSettings.vatRatePercent),
+                    stringResource(R.string.pos_cart_totals_and_actions_9, appSettings.vatRatePercent.toString()),
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     fontSize = 12.sp,
                 )

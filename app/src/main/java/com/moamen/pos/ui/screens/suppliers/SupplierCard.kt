@@ -94,7 +94,12 @@ fun SupplierCard(
                         overflow = TextOverflow.Ellipsis,
                     )
                     Text(
-                        text = stringResource(R.string.suppliers_supplier_card_1, supplier.category, supplier.phone.ifBlank { "غير مسجل" }),
+                        text =
+                            stringResource(
+                                R.string.suppliers_supplier_card_1,
+                                supplier.category.toString(),
+                                (supplier.phone.ifBlank { stringResource(R.string.common_35) }).toString(),
+                            ),
                         fontSize = 11.sp,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         maxLines = 1,
@@ -112,11 +117,16 @@ fun SupplierCard(
                         color = if (supplier.balance > 0L) PosDanger.copy(alpha = 0.12f) else PosSuccess.copy(alpha = 0.12f),
                     ) {
                         Text(
-                            text = if (supplier.balance > 0L) stringResource(
-                                R.string.suppliers_supplier_card_3,
-                                Money.format(supplier.balance),
-                                currencySymbol,
-                            ) else stringResource(R.string.purchases_purchase_supplier_1),
+                            text =
+                                if (supplier.balance > 0L) {
+                                    stringResource(
+                                        R.string.suppliers_supplier_card_3,
+                                        Money.format(supplier.balance).toString(),
+                                        currencySymbol.toString(),
+                                    )
+                                } else {
+                                    stringResource(R.string.purchases_purchase_supplier_1)
+                                },
                             color = if (supplier.balance > 0L) PosDanger else PosSuccess,
                             fontSize = 11.sp,
                             fontWeight = FontWeight.Bold,

@@ -80,7 +80,7 @@ fun LazyListScope.AppSettingsSyncSection(
                         Column(modifier = Modifier.weight(1f)) {
                             Text(stringResource(R.string.appsettings_app_settings_sync_10), fontWeight = FontWeight.Bold, fontSize = 14.sp)
                             Text(
-                                stringResource(R.string.appsettings_app_settings_sync_7, syncModeLabel(state.mode)),
+                                stringResource(R.string.appsettings_app_settings_sync_7, syncModeLabel(state.mode).toString()),
                                 fontSize = 12.sp,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
@@ -111,8 +111,8 @@ fun LazyListScope.AppSettingsSyncSection(
                         Text(
                             stringResource(
                                 R.string.appsettings_app_settings_sync_4,
-                                formatSyncTime(state.lastSyncAt),
-                                state.unsentOperations,
+                                formatSyncTime(state.lastSyncAt).toString(),
+                                state.unsentOperations.toString(),
                             ),
                             fontSize = 12.sp,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -155,12 +155,18 @@ fun LazyListScope.AppSettingsSyncSection(
                                         Toast.makeText(context, message, Toast.LENGTH_SHORT).show()
                                     }
                                 },
-                            ) { Text(
-                                if (state.running) stringResource(
-                                    R.string.appsettings_app_settings_sync_2,
-                                ) else stringResource(R.string.appsettings_app_settings_sync_3),
-                                fontSize = 12.sp,
-                            ) }
+                            ) {
+                                Text(
+                                    if (state.running) {
+                                        stringResource(
+                                            R.string.appsettings_app_settings_sync_2,
+                                        )
+                                    } else {
+                                        stringResource(R.string.appsettings_app_settings_sync_3)
+                                    },
+                                    fontSize = 12.sp,
+                                )
+                            }
                         }
                     }
                 }

@@ -123,12 +123,12 @@ fun PurchaseSupplierCard(
                     ) {
                         Column {
                             Text(
-                                stringResource(R.string.purchases_purchase_supplier_7, supp.category),
+                                stringResource(R.string.purchases_purchase_supplier_7, supp.category.toString()),
                                 fontSize = 11.sp,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
                             Text(
-                                stringResource(R.string.common_12, supp.phone.ifBlank { "غير مسجل" }),
+                                stringResource(R.string.common_12, (supp.phone.ifBlank { stringResource(R.string.common_35) }).toString()),
                                 fontSize = 11.sp,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
@@ -138,11 +138,16 @@ fun PurchaseSupplierCard(
                             color = if (supp.balance > 0) MaterialTheme.colorScheme.errorContainer else PosSuccess.copy(alpha = 0.15f),
                         ) {
                             Text(
-                                text = if (supp.balance > 0) stringResource(
-                                    R.string.purchases_purchase_supplier_8,
-                                    Money.format(supp.balance),
-                                    appSettings.currencySymbol,
-                                ) else stringResource(R.string.purchases_purchase_supplier_1),
+                                text =
+                                    if (supp.balance > 0) {
+                                        stringResource(
+                                            R.string.purchases_purchase_supplier_8,
+                                            Money.format(supp.balance).toString(),
+                                            appSettings.currencySymbol.toString(),
+                                        )
+                                    } else {
+                                        stringResource(R.string.purchases_purchase_supplier_1)
+                                    },
                                 color = if (supp.balance > 0) MaterialTheme.colorScheme.error else PosSuccess,
                                 fontSize = 11.sp,
                                 fontWeight = FontWeight.Bold,

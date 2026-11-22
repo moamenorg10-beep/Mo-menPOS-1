@@ -147,17 +147,27 @@ fun LazyListScope.DashboardDrawerHeaderItem(
                     ) {
                         Icon(
                             imageVector = if (appSettings.isDarkMode) Icons.Default.DarkMode else Icons.Default.LightMode,
-                            contentDescription = if (appSettings.isDarkMode) stringResource(
-                                R.string.dashboard_drawer_header_4,
-                            ) else stringResource(R.string.dashboard_drawer_header_3),
+                            contentDescription =
+                                if (appSettings.isDarkMode) {
+                                    stringResource(
+                                        R.string.dashboard_drawer_header_4,
+                                    )
+                                } else {
+                                    stringResource(R.string.dashboard_drawer_header_3)
+                                },
                             tint = if (appSettings.isDarkMode) CarbonYellow30 else Color.White,
                             modifier = Modifier.size(16.dp),
                         )
                         Spacer(modifier = Modifier.width(5.dp))
                         Text(
-                            text = if (appSettings.isDarkMode) stringResource(
-                                R.string.dashboard_drawer_header_5,
-                            ) else stringResource(R.string.dashboard_drawer_header_1),
+                            text =
+                                if (appSettings.isDarkMode) {
+                                    stringResource(
+                                        R.string.dashboard_drawer_header_5,
+                                    )
+                                } else {
+                                    stringResource(R.string.dashboard_drawer_header_1)
+                                },
                             color = Color.White,
                             fontSize = 11.5.sp,
                             fontWeight = FontWeight.Bold,

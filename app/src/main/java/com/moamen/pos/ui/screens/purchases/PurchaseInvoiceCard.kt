@@ -124,7 +124,7 @@ fun PurchaseInvoiceCard(
                         horizontalArrangement = Arrangement.spacedBy(6.dp),
                     ) {
                         Text(
-                            text = stringResource(R.string.common_1, invoiceNumberLtr(invoice.invoiceNumber)),
+                            text = stringResource(R.string.common_1, invoiceNumberLtr(invoice.invoiceNumber).toString()),
                             fontWeight = FontWeight.Bold,
                             fontSize = 13.sp,
                             color = PosPrimary,
@@ -150,7 +150,7 @@ fun PurchaseInvoiceCard(
                         horizontalArrangement = Arrangement.spacedBy(4.dp),
                     ) {
                         Text(
-                            text = stringResource(R.string.common_4, invoice.supplierName),
+                            text = stringResource(R.string.common_4, invoice.supplierName.toString()),
                             fontWeight = FontWeight.Medium,
                             fontSize = 12.sp,
                             color = MaterialTheme.colorScheme.onSurface,
@@ -176,7 +176,7 @@ fun PurchaseInvoiceCard(
                     )
                     if (invoice.notes.isNotBlank()) {
                         Text(
-                            text = stringResource(R.string.common_32, invoice.notes),
+                            text = stringResource(R.string.common_32, invoice.notes.toString()),
                             fontSize = 11.sp,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             maxLines = 2,
@@ -200,7 +200,12 @@ fun PurchaseInvoiceCard(
                     )
                     if (unpaid > 0) {
                         Text(
-                            text = stringResource(R.string.purchases_purchase_invoice_9, Money.format(unpaid), currencySymbol),
+                            text =
+                                stringResource(
+                                    R.string.purchases_purchase_invoice_9,
+                                    Money.format(unpaid).toString(),
+                                    currencySymbol.toString(),
+                                ),
                             fontSize = 10.sp,
                             color = PosDanger,
                             fontWeight = FontWeight.Bold,

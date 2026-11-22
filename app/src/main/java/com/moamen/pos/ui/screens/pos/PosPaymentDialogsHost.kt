@@ -73,9 +73,14 @@ fun PosCheckoutDialogs(
             currencySymbol = appSettings.currencySymbol,
             allowSplit = appSettings.enableSplitPayment,
             allowCredit = canUseCredit,
-            creditHint = if (appSettings.enableCreditSales && selectedCustomer == null) stringResource(
-                R.string.pos_payment_dialogs_host_1,
-            ) else null,
+            creditHint =
+                if (appSettings.enableCreditSales && selectedCustomer == null) {
+                    stringResource(
+                        R.string.pos_payment_dialogs_host_1,
+                    )
+                } else {
+                    null
+                },
             defaultMethod = uiState.selectedPaymentMethod,
             onDismiss = { uiState.showPaymentSplitDialog = false },
             onConfirm = { cash, card, qr, credit ->

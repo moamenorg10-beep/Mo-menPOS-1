@@ -30,7 +30,7 @@ fun LazyListScope.customerProfileContent(
             icon = Icons.Default.Person,
             accent = PosPrimary,
             title = liveCustomer.name,
-            subtitle = stringResource(R.string.common_12, liveCustomer.phone.ifBlank { "غير مسجل" }),
+            subtitle = stringResource(R.string.common_12, (liveCustomer.phone.ifBlank { stringResource(R.string.common_35) }).toString()),
         )
     }
 
@@ -54,7 +54,7 @@ fun LazyListScope.customerProfileContent(
     }
     if (liveCustomer.notes.isNotBlank()) {
         item(key = "customer_notes") {
-            ProfileEmptyState(stringResource(R.string.customers_customer_profile_30, liveCustomer.notes))
+            ProfileEmptyState(stringResource(R.string.customers_customer_profile_30, liveCustomer.notes.toString()))
         }
     }
 

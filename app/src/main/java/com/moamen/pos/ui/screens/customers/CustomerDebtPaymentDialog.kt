@@ -90,7 +90,11 @@ fun CustomerDebtPaymentDialog(
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Icon(Icons.Default.CreditCard, contentDescription = null, tint = PosPrimary, modifier = Modifier.size(22.dp))
                     Spacer(modifier = Modifier.width(8.dp))
-                    Text(stringResource(R.string.customers_customer_debt_6, customer.name), fontWeight = FontWeight.Bold, fontSize = 16.sp)
+                    Text(
+                        stringResource(R.string.customers_customer_debt_6, customer.name.toString()),
+                        fontWeight = FontWeight.Bold,
+                        fontSize = 16.sp,
+                    )
                 }
             },
             text = {
@@ -141,7 +145,12 @@ fun CustomerDebtPaymentDialog(
                             FilterChip(
                                 selected = amountText == Money.format(half).replace(",", ""),
                                 onClick = { amountText = Money.format(half).replace(",", "") },
-                                label = { Text(stringResource(R.string.customers_customer_debt_4, Money.format(half)), fontSize = 11.sp) },
+                                label = {
+                                    Text(
+                                        stringResource(R.string.customers_customer_debt_4, Money.format(half).toString()),
+                                        fontSize = 11.sp,
+                                    )
+                                },
                             )
                         }
                     }
@@ -149,7 +158,7 @@ fun CustomerDebtPaymentDialog(
                     OutlinedTextField(
                         value = amountText,
                         onValueChange = { amountText = it },
-                        label = { Text(stringResource(R.string.customers_customer_debt_1, currencySymbol)) },
+                        label = { Text(stringResource(R.string.customers_customer_debt_1, currencySymbol.toString())) },
                         singleLine = true,
                         isError = !isValid && amountText.isNotBlank(),
                         shape = RoundedCornerShape(10.dp),

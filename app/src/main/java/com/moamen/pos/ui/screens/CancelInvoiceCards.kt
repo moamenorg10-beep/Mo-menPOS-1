@@ -334,7 +334,7 @@ internal fun CancelSalesInvoiceCard(
     CancelInvoiceCardFrame(isCancelled = isCancelled, onClick = onPreviewClick) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(
-                text = stringResource(R.string.common_1, invoiceNumberLtr(order.orderNumber)),
+                text = stringResource(R.string.common_1, invoiceNumberLtr(order.orderNumber).toString()),
                 fontWeight = FontWeight.Bold,
                 fontSize = 15.sp,
                 color = if (isCancelled) PosDanger else PosPrimary,
@@ -369,7 +369,12 @@ internal fun CancelSalesInvoiceCard(
             overflow = TextOverflow.Ellipsis,
         )
         Text(
-            text = stringResource(R.string.cancel_invoice_cards_1, order.paymentMethod, orderTypeLabelAr(order.orderType)),
+            text =
+                stringResource(
+                    R.string.cancel_invoice_cards_1,
+                    order.paymentMethod.toString(),
+                    orderTypeLabelAr(order.orderType).toString(),
+                ),
             fontSize = 12.sp,
             color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.8f),
             maxLines = 1,
@@ -409,7 +414,7 @@ internal fun CancelPurchaseInvoiceCard(
     CancelInvoiceCardFrame(isCancelled = isCancelled, onClick = onPreviewClick) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(
-                text = stringResource(R.string.common_13, invoiceNumberLtr(invoice.invoiceNumber)),
+                text = stringResource(R.string.common_13, invoiceNumberLtr(invoice.invoiceNumber).toString()),
                 fontWeight = FontWeight.Bold,
                 fontSize = 15.sp,
                 color = if (isCancelled) PosDanger else PosPrimary,
@@ -427,14 +432,20 @@ internal fun CancelPurchaseInvoiceCard(
         Spacer(modifier = Modifier.height(6.dp))
 
         Text(
-            text = stringResource(R.string.common_10, invoice.supplierName, dateText.asLtr()),
+            text = stringResource(R.string.common_10, invoice.supplierName.toString(), dateText.asLtr().toString()),
             fontSize = 12.sp,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
         )
         Text(
-            text = stringResource(R.string.cancel_invoice_cards_2, paymentTypeLabel, Money.format(invoice.paidAmount), currency),
+            text =
+                stringResource(
+                    R.string.cancel_invoice_cards_2,
+                    paymentTypeLabel.toString(),
+                    Money.format(invoice.paidAmount).toString(),
+                    currency.toString(),
+                ),
             fontSize = 12.sp,
             color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.8f),
             maxLines = 1,
@@ -442,7 +453,7 @@ internal fun CancelPurchaseInvoiceCard(
         )
         if (invoice.notes.isNotBlank()) {
             Text(
-                text = stringResource(R.string.common_16, invoice.notes),
+                text = stringResource(R.string.common_16, invoice.notes.toString()),
                 fontSize = 11.sp,
                 color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
                 maxLines = 1,

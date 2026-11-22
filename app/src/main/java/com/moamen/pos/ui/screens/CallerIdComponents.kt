@@ -165,7 +165,7 @@ fun CallerIdOverlay(
                                 Column {
                                     Row(verticalAlignment = Alignment.CenterVertically) {
                                         Text(
-                                            text = stringResource(R.string.caller_id_components_21, state.phoneNumber),
+                                            text = stringResource(R.string.caller_id_components_21, state.phoneNumber.toString()),
                                             fontWeight = FontWeight.Black,
                                             fontSize = 15.sp,
                                             color = MaterialTheme.colorScheme.onSurface,
@@ -252,7 +252,7 @@ fun CallerIdOverlay(
                                     Icon(Icons.Default.Star, contentDescription = null, tint = Amber500, modifier = Modifier.size(16.dp))
                                     Spacer(modifier = Modifier.width(6.dp))
                                     Text(
-                                        text = stringResource(R.string.common_16, customer?.notes),
+                                        text = stringResource(R.string.common_16, customer?.notes.toString()),
                                         fontSize = 11.sp,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                                     )
@@ -268,7 +268,7 @@ fun CallerIdOverlay(
                                     Icon(Icons.Default.History, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(14.dp))
                                     Spacer(modifier = Modifier.width(4.dp))
                                     Text(
-                                        text = stringResource(R.string.caller_id_components_8, state.pastOrdersCount),
+                                        text = stringResource(R.string.caller_id_components_8, state.pastOrdersCount.toString()),
                                         fontSize = 11.sp,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                                     )

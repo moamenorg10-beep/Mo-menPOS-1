@@ -193,8 +193,7 @@ class PosRepository(
     suspend fun getPurchaseItemsForInvoiceSync(invoiceId: Long): List<PurchaseItem> = dao.getPurchaseItemsForInvoiceSync(invoiceId)
 
     /** مرتجعات فاتورة شراء مع بنودها (لطباعة إيصال المرتجع، المرحلة 8). الأحدث أولاً. */
-    suspend fun getPurchaseReturnsWithItems(invoiceId: Long): List<PurchaseReturnWithItems> =
-        dao.getPurchaseReturnsForInvoiceSync(invoiceId).map { PurchaseReturnWithItems(it, dao.getPurchaseReturnItemsSync(it.id)) }
+    suspend fun getPurchaseReturnsWithItems(invoiceId: Long): List<PurchaseReturnWithItems> = dao.getPurchaseReturnsForInvoiceSync(invoiceId).map { PurchaseReturnWithItems(it, dao.getPurchaseReturnItemsSync(it.id)) }
 
     suspend fun insertPurchaseInvoice(invoice: PurchaseInvoice): Long = dao.insertPurchaseInvoice(invoice)
 

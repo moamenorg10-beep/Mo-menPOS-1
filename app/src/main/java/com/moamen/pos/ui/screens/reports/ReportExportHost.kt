@@ -71,13 +71,18 @@ internal fun ReportExportHost(
                                 false
                             }
                         }
-                    Toast.makeText(
-                        context,
-                        if (saved) context.getString(
-                            R.string.reports_report_export_host_4,
-                        ) else context.getString(R.string.reports_report_export_host_2),
-                        Toast.LENGTH_SHORT,
-                    ).show()
+                    Toast
+                        .makeText(
+                            context,
+                            if (saved) {
+                                context.getString(
+                                    R.string.reports_report_export_host_4,
+                                )
+                            } else {
+                                context.getString(R.string.reports_report_export_host_2)
+                            },
+                            Toast.LENGTH_SHORT,
+                        ).show()
                 }
             }
         }
@@ -107,13 +112,18 @@ internal fun ReportExportHost(
                                 false
                             }
                         }
-                    Toast.makeText(
-                        context,
-                        if (saved) context.getString(
-                            R.string.reports_report_export_host_3,
-                        ) else context.getString(R.string.reports_report_export_host_1),
-                        Toast.LENGTH_SHORT,
-                    ).show()
+                    Toast
+                        .makeText(
+                            context,
+                            if (saved) {
+                                context.getString(
+                                    R.string.reports_report_export_host_3,
+                                )
+                            } else {
+                                context.getString(R.string.reports_report_export_host_1)
+                            },
+                            Toast.LENGTH_SHORT,
+                        ).show()
                 }
             }
         }

@@ -84,9 +84,7 @@ object ReportExporter {
     fun thermalLayout(
         columnCount: Int,
         widthPx: Int,
-    ): ReportThermalLayout {
-        return if (PrintTemplates.isWideForThermal(columnCount, widthPx)) ReportThermalLayout.STACKED else ReportThermalLayout.TABLE
-    }
+    ): ReportThermalLayout = if (PrintTemplates.isWideForThermal(columnCount, widthPx)) ReportThermalLayout.STACKED else ReportThermalLayout.TABLE
 
     // ---------------------------------------------------------------- نص (مشاركة)
 

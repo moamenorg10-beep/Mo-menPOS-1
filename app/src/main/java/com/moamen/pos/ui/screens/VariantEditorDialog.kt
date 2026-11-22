@@ -124,7 +124,7 @@ internal fun VariantEditorDialog(
                     OutlinedTextField(
                         value = priceText,
                         onValueChange = { priceText = it },
-                        label = { Text(stringResource(R.string.variant_editor_dialog_15, currencySymbol)) },
+                        label = { Text(stringResource(R.string.variant_editor_dialog_15, currencySymbol.toString())) },
                         isError = !priceValid,
                         modifier = Modifier.fillMaxWidth(),
                         singleLine = true,
@@ -152,7 +152,7 @@ internal fun VariantEditorDialog(
                                 Text(stringResource(R.string.variant_editor_dialog_4), fontSize = 13.sp)
                                 Text(
                                     if (product.trackingMode == "RECIPE") {
-                                        stringResource(R.string.variant_editor_dialog_12, product.name)
+                                        stringResource(R.string.variant_editor_dialog_12, product.name.toString())
                                     } else {
                                         stringResource(R.string.variant_editor_dialog_22)
                                     },
