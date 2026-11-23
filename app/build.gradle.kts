@@ -181,7 +181,8 @@ tasks.withType<org.gradle.api.tasks.testing.Test>().configureEach {
     timeout.set(Duration.ofMinutes(25))
     jvmArgs("--add-opens=java.base/jdk.internal.access=ALL-UNNAMED")
     testLogging {
-        events("failed")
+        // started/passed يظهران مع طابع زمني في سجل GitHub: الفجوة بينهما = زمن الاختبار، وآخر started بلا passed = الاختبار العالق.
+        events("started", "passed", "failed")
         exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL
     }
 }

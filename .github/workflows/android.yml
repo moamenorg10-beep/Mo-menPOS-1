@@ -133,7 +133,7 @@ jobs:
 
       - name: Run Unit Tests and Verify Coverage
         shell: bash
-        run: mkdir -p build/ci && ./gradlew :app:testDebugUnitTest :keygen:testDebugUnitTest koverVerify koverXmlReport koverHtmlReport --no-daemon 2>&1 | tee build/ci/tests.log
+        run: mkdir -p build/ci && ./gradlew :app:testDebugUnitTest :keygen:testDebugUnitTest koverVerify koverXmlReport koverHtmlReport --continue --no-daemon 2>&1 | tee build/ci/tests.log
 
       - name: Error digest (short list of what failed, paste it as-is)
         if: failure()
