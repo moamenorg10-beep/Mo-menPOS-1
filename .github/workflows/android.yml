@@ -106,9 +106,9 @@ jobs:
             ~/.m2/repository/org/robolectric
             ~/.cache/robolectric
             .robolectric
-          key: ${{ runner.os }}-robolectric-${{ hashFiles('**/libs.versions.toml') }}
+          key: ${{ runner.os }}-robolectric-sdk36-13921718-2-${{ hashFiles('**/libs.versions.toml') }}
           restore-keys: |
-            ${{ runner.os }}-robolectric-
+            ${{ runner.os }}-robolectric-sdk36-13921718-2-
           # احفظ الكاش حتى لو فشلت الاختبارات، وإلا يُعاد التحميل من الشبكة في كل تشغيل.
           save-always: true
 
@@ -118,8 +118,8 @@ jobs:
         continue-on-error: true
         shell: bash
         run: |
-          jar=android-all-instrumented-16-robolectric-13921718-i7.jar
-          base=https://repo1.maven.org/maven2/org/robolectric/android-all-instrumented/16-robolectric-13921718-i7
+          jar=android-all-instrumented-16-robolectric-13921718-2-i7.jar
+          base=https://repo1.maven.org/maven2/org/robolectric/android-all-instrumented/16-robolectric-13921718-2-i7
           if [ ! -s ".robolectric/$jar" ]; then
             mkdir -p .robolectric
             curl -fsSL --retry 8 --retry-delay 10 --retry-all-errors -o ".robolectric/$jar" "$base/$jar"

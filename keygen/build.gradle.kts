@@ -65,7 +65,7 @@ tasks.withType<org.gradle.api.tasks.testing.Test>().configureEach {
         listOf(
             file("${project.rootDir}/keygen/.robolectric"),
             file("${project.rootDir}/.robolectric"),
-        ).firstOrNull { it.isDirectory && it.resolve("android-all-instrumented-16-robolectric-13921718-i7.jar").isFile }
+        ).firstOrNull { it.isDirectory && it.resolve("android-all-instrumented-16-robolectric-13921718-2-i7.jar").isFile }
     if (customRoboDir != null) {
         systemProperty("robolectric.dependency.dir", customRoboDir.absolutePath)
         systemProperty("robolectric.offline", "true")
