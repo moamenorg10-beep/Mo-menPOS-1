@@ -60,6 +60,7 @@
     <ID>CyclomaticComplexMethod:ExpensesScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun ExpensesScreen( viewModel: PosViewModel, onBack: () -&gt; Unit, )</ID>
     <ID>CyclomaticComplexMethod:FullScreenCameraScanner.kt$@OptIn(ExperimentalGetImage::class) @Composable fun FullScreenCameraScanner( onBarcodeDetected: (String, (Boolean, String) -&gt; Unit) -&gt; Unit, onDismiss: () -&gt; Unit, onOpenManualInput: () -&gt; Unit, topSafeMargin: Dp, bottomSafeMargin: Dp, )</ID>
     <ID>CyclomaticComplexMethod:ImageStorage.kt$ImageStorage$fun saveProductImage( context: Context, uri: Uri, fileName: String, ): String?</ID>
+    <ID>CyclomaticComplexMethod:InventoryHistoryDialog.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun InventoryHistoryDialog( ing: Ingredient, uiState: InventoryScreenState, appSettings: AppSettings, )</ID>
     <ID>CyclomaticComplexMethod:InventoryScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun InventoryScreen( viewModel: PosViewModel, onBack: () -&gt; Unit, )</ID>
     <ID>CyclomaticComplexMethod:ItemCustomizationDialog.kt$@OptIn(ExperimentalLayoutApi::class) @Composable fun ItemCustomizationDialog( item: CartItem, allAddons: List&lt;ProductAddon&gt;, currencySymbol: String, onSaveCustomization: (String, List&lt;ProductAddon&gt;) -&gt; Unit, onClearCustomization: () -&gt; Unit, onDismiss: () -&gt; Unit, )</ID>
     <ID>CyclomaticComplexMethod:LicenseActivationDialog.kt$@Composable fun LicenseActivationDialog(onDismiss: () -&gt; Unit)</ID>
@@ -78,7 +79,7 @@
     <ID>CyclomaticComplexMethod:PrinterConfig.kt$PrinterConfigManager$fun generateCustomizedEscPosBytes( order: Order, items: List&lt;OrderItem&gt;, settings: PrinterSettings, currencySymbol: String = "ج.م", cashierName: String = "", ): ByteArray</ID>
     <ID>CyclomaticComplexMethod:PrinterSettingsScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun PrinterSettingsScreen( viewModel: PosViewModel, onBack: () -&gt; Unit, )</ID>
     <ID>CyclomaticComplexMethod:PrinterSettingsStore.kt$PrinterSettingsStore$fun getSettings(context: Context): PrinterSettings</ID>
-    <ID>CyclomaticComplexMethod:PrinterStationDialog.kt$@Composable fun PrinterStationDialog( initial: PrintStation?, others: List&lt;PrintStation&gt;, btPermissionLauncher: ManagedActivityResultLauncher&lt;String, Boolean&gt;, bluetoothPrintersState: MutableState&lt;List&lt;Pair&lt;String, String&gt;&gt;&gt;, onDismiss: () -&gt; Unit, onSave: (PrintStation) -&gt; Unit, )</ID>
+    <ID>CyclomaticComplexMethod:PrinterStationDialog.kt$@Suppress("LongParameterList") @Composable fun PrinterStationDialog( initial: PrintStation?, others: List&lt;PrintStation&gt;, a4Enabled: Boolean, btPermissionLauncher: ManagedActivityResultLauncher&lt;String, Boolean&gt;, bluetoothPrintersState: MutableState&lt;List&lt;Pair&lt;String, String&gt;&gt;&gt;, onDismiss: () -&gt; Unit, onSave: (PrintStation) -&gt; Unit, suggested: PrintStation? = null, )</ID>
     <ID>CyclomaticComplexMethod:PrinterTicketsAndLabels.kt$PrinterTicketsAndLabels$internal fun buildKitchenLines( order: Order, items: List&lt;OrderItem&gt;, settings: PrinterSettings, sectionTitle: String = "", ): List&lt;KitchenLine&gt;</ID>
     <ID>CyclomaticComplexMethod:PrinterTicketsAndLabels.kt$PrinterTicketsAndLabels$internal fun generatePreviewText( order: Order, items: List&lt;OrderItem&gt;, settings: PrinterSettings, currencySymbol: String = "ج.م", cashierName: String = "", ): String</ID>
     <ID>CyclomaticComplexMethod:PrinterTransport.kt$PrinterTransport$suspend fun sendBluetoothPrintJob( context: Context, macAddress: String, bytes: ByteArray, ): Result&lt;String&gt;</ID>
@@ -119,6 +120,7 @@
     <ID>CyclomaticComplexMethod:SyncPayloadConverter.kt$SyncPayloadConverter$fun jsonToRowValues( db: SupportSQLiteDatabase, tableName: String, json: JSONObject, ): DeserializedRowResult</ID>
     <ID>CyclomaticComplexMethod:SyncPayloadConverter.kt$SyncPayloadConverter$fun rowToJson( db: SupportSQLiteDatabase, tableName: String, cursor: Cursor, ): JSONObject</ID>
     <ID>CyclomaticComplexMethod:SyncSettingsScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun SyncSettingsScreen( viewModel: PosViewModel, onBack: () -&gt; Unit, )</ID>
+    <ID>CyclomaticComplexMethod:TableMapDialog.kt$@Composable internal fun TableMapDialog( viewModel: PosViewModel, heldInvoices: List&lt;HeldInvoiceWithDetails&gt;, currencySymbol: String, onOpenCart: () -&gt; Unit, onDismiss: () -&gt; Unit, )</ID>
     <ID>CyclomaticComplexMethod:UserCardComponents.kt$@OptIn(ExperimentalLayoutApi::class) @Composable fun UserCardItem( user: User, isCurrentLoggedIn: Boolean, onEditPermissions: () -&gt; Unit, onChangePassword: () -&gt; Unit, onToggleActive: (Boolean) -&gt; Unit, onDelete: () -&gt; Unit, )</ID>
     <ID>CyclomaticComplexMethod:VariantEditorDialog.kt$@Composable internal fun VariantEditorDialog( viewModel: ProductsViewModel, product: Product, existing: ProductVariantView?, stockItems: List&lt;StockItem&gt;, currencySymbol: String, onDismiss: () -&gt; Unit, onSaved: () -&gt; Unit, )</ID>
     <ID>EmptyFunctionBlock:StockTestBase.kt$StockTestBase${ }</ID>
@@ -226,16 +228,17 @@
     <ID>FunctionNaming:InventoryAddDialog.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun InventoryAddDialog( uiState: InventoryScreenState, viewModel: InventoryViewModel, appSettings: AppSettings, existingCategories: List&lt;String&gt; = emptyList(), )</ID>
     <ID>FunctionNaming:InventoryCategoryDialog.kt$@Composable fun InventoryCategoryDialog( ing: Ingredient, uiState: InventoryScreenState, viewModel: InventoryViewModel, existingCategories: List&lt;String&gt;, )</ID>
     <ID>FunctionNaming:InventoryDeleteDialog.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun InventoryDeleteDialog( ing: Ingredient, uiState: InventoryScreenState, viewModel: InventoryViewModel, )</ID>
-    <ID>FunctionNaming:InventoryHistoryDialog.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun InventoryHistoryDialog( ing: Ingredient, uiState: InventoryScreenState, )</ID>
+    <ID>FunctionNaming:InventoryHistoryDialog.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun InventoryHistoryDialog( ing: Ingredient, uiState: InventoryScreenState, appSettings: AppSettings, )</ID>
     <ID>FunctionNaming:InventoryIngredientList.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun InventoryIngredientList( filteredIngredients: List&lt;Ingredient&gt;, appSettings: AppSettings, viewModel: InventoryViewModel, uiState: InventoryScreenState, )</ID>
     <ID>FunctionNaming:InventoryIntegrityDialog.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun InventoryIntegrityDialog(uiState: InventoryScreenState)</ID>
     <ID>FunctionNaming:InventoryLowStockBanner.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun InventoryLowStockBanner( lowStockItems: List&lt;Ingredient&gt;, uiState: InventoryScreenState, )</ID>
+    <ID>FunctionNaming:InventoryPrintMenu.kt$@Composable internal fun InventoryPrintMenu( inventoryViewModel: InventoryViewModel, currencySymbol: String, )</ID>
     <ID>FunctionNaming:InventoryReconcileDialog.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun InventoryReconcileDialog( ing: Ingredient, uiState: InventoryScreenState, viewModel: InventoryViewModel, )</ID>
     <ID>FunctionNaming:InventoryRestockDialog.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun InventoryRestockDialog( ing: Ingredient, uiState: InventoryScreenState, viewModel: InventoryViewModel, appSettings: AppSettings, )</ID>
     <ID>FunctionNaming:InventoryScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun InventoryScreen( viewModel: PosViewModel, onBack: () -&gt; Unit, )</ID>
     <ID>FunctionNaming:InventorySearchFilters.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun InventorySearchFilters( ingredients: List&lt;Ingredient&gt;, lowStockItems: List&lt;Ingredient&gt;, uiState: InventoryScreenState, categories: List&lt;String&gt; = emptyList(), )</ID>
     <ID>FunctionNaming:InventoryThresholdDialog.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun InventoryThresholdDialog( ing: Ingredient, uiState: InventoryScreenState, viewModel: InventoryViewModel, )</ID>
-    <ID>FunctionNaming:InventoryTopBar.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun InventoryTopBar( viewModel: PosViewModel, inventoryViewModel: InventoryViewModel, uiState: InventoryScreenState, onBack: () -&gt; Unit, createCsvLauncher: ManagedActivityResultLauncher&lt;String, Uri?&gt;, importCsvLauncher: ManagedActivityResultLauncher&lt;Array&lt;String&gt;, Uri?&gt;, )</ID>
+    <ID>FunctionNaming:InventoryTopBar.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun InventoryTopBar( viewModel: PosViewModel, inventoryViewModel: InventoryViewModel, uiState: InventoryScreenState, appSettings: AppSettings, onBack: () -&gt; Unit, createCsvLauncher: ManagedActivityResultLauncher&lt;String, Uri?&gt;, importCsvLauncher: ManagedActivityResultLauncher&lt;Array&lt;String&gt;, Uri?&gt;, )</ID>
     <ID>FunctionNaming:InventoryWasteDialog.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun InventoryWasteDialog( ing: Ingredient, uiState: InventoryScreenState, viewModel: InventoryViewModel, )</ID>
     <ID>FunctionNaming:InventoryWasteLogDialog.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun InventoryWasteLogDialog( uiState: InventoryScreenState, appSettings: AppSettings, )</ID>
     <ID>FunctionNaming:InvoicePreview.kt$@Composable fun InvoicePreviewHost( state: InvoicePreviewState, viewModel: PosViewModel, )</ID>
@@ -295,13 +298,19 @@
     <ID>FunctionNaming:PosPaymentDialogsHost.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun PosPaymentDialogsHost( uiState: PosScreenState, currentOrderTotal: () -&gt; Long, appSettings: AppSettings, selectedCustomer: Customer?, viewModel: PosViewModel, context: Context, scope: CoroutineScope, sheetState: SheetState, onNavigateToShifts: (() -&gt; Unit)?, allCustomers: List&lt;Customer&gt;, cart: List&lt;CartItem&gt;, cartCount: Int, heldInvoices: List&lt;HeldInvoiceWithDetails&gt;, )</ID>
     <ID>FunctionNaming:PosProductGrid.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun PosProductGrid( viewModel: PosViewModel, appSettings: AppSettings, searchQuery: String, selectedCategory: String, categories: List&lt;String&gt;, products: List&lt;Product&gt;, cart: List&lt;CartItem&gt;, onBarcodeClick: () -&gt; Unit, onItemForNote: (CartItem) -&gt; Unit, )</ID>
     <ID>FunctionNaming:PosScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun PosScreen( viewModel: PosViewModel, onBack: () -&gt; Unit, onNavigateToShifts: (() -&gt; Unit)? = null, )</ID>
-    <ID>FunctionNaming:PosTopBar.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun PosTopBar( onBack: () -&gt; Unit, heldCount: Int, cartCount: Int, onOpenHeldInvoices: () -&gt; Unit, onOpenCart: () -&gt; Unit, )</ID>
+    <ID>FunctionNaming:PosTopBar.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun PosTopBar( onBack: () -&gt; Unit, heldCount: Int, cartCount: Int, onOpenHeldInvoices: () -&gt; Unit, onOpenCart: () -&gt; Unit, showTableMap: Boolean = false, onOpenTableMap: () -&gt; Unit = {}, )</ID>
     <ID>FunctionNaming:PrinterBluetoothCard.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun PrinterBluetoothCard( uiState: PrinterSettingsScreenState, btPermissionLauncher: ManagedActivityResultLauncher&lt;String, Boolean&gt;, bluetoothPrintersState: MutableState&lt;List&lt;Pair&lt;String, String&gt;&gt;&gt;, )</ID>
     <ID>FunctionNaming:PrinterBluetoothCard.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun PrinterBluetoothPrinterList( bluetoothPrintersList: List&lt;Pair&lt;String, String&gt;&gt;, uiState: PrinterSettingsScreenState, )</ID>
     <ID>FunctionNaming:PrinterConnectionTab.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun PrinterConnectionTab( uiState: PrinterSettingsScreenState, viewModel: PosViewModel, activeSettings: PrinterSettings, btPermissionLauncher: ManagedActivityResultLauncher&lt;String, Boolean&gt;, bluetoothPrintersState: MutableState&lt;List&lt;Pair&lt;String, String&gt;&gt;&gt;, isTestingState: MutableState&lt;Boolean&gt;, )</ID>
     <ID>FunctionNaming:PrinterConnectionTab.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun PrinterConnectionTypeCard( uiState: PrinterSettingsScreenState, )</ID>
     <ID>FunctionNaming:PrinterConnectionTab.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun PrinterNetworkCard( uiState: PrinterSettingsScreenState, viewModel: PosViewModel, activeSettings: PrinterSettings, isTestingState: MutableState&lt;Boolean&gt;, )</ID>
     <ID>FunctionNaming:PrinterConnectionTab.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun PrinterSaveTestRow( viewModel: PosViewModel, activeSettings: PrinterSettings, )</ID>
+    <ID>FunctionNaming:PrinterDiscoveryConfirm.kt$@Composable internal fun DiscoveryConfirmStep( entry: DiscoveryEntry, printerSettings: PrinterSettings, a4Enabled: Boolean, onUse: (PrintStation) -&gt; Unit, onBack: () -&gt; Unit, )</ID>
+    <ID>FunctionNaming:PrinterDiscoveryConfirm.kt$@Composable private fun ThermalTestSection( paper: Int, testing: Boolean, outcome: TestPrintOutcome?, onPaper: (Int) -&gt; Unit, onTest: () -&gt; Unit, )</ID>
+    <ID>FunctionNaming:PrinterDiscoveryDialog.kt$@Composable fun PrinterDiscoveryDialog( stations: List&lt;PrintStation&gt;, printerSettings: PrinterSettings, a4Enabled: Boolean, onUse: (PrintStation) -&gt; Unit, onDismiss: () -&gt; Unit, )</ID>
+    <ID>FunctionNaming:PrinterDiscoveryDialog.kt$@Composable private fun DiscoveryResults( state: PrinterDiscoveryState, entries: List&lt;DiscoveryEntry&gt;, )</ID>
+    <ID>FunctionNaming:PrinterDiscoveryDialog.kt$@Composable private fun DiscoveryStatus( state: PrinterDiscoveryState, count: Int, )</ID>
+    <ID>FunctionNaming:PrinterDiscoveryRows.kt$@Composable internal fun DiscoveryRow( entry: DiscoveryEntry, defaultLabel: String, onClick: () -&gt; Unit, )</ID>
     <ID>FunctionNaming:PrinterKitchenTab.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun PrinterKitchenTab( uiState: PrinterSettingsScreenState, viewModel: PosViewModel, activeSettings: PrinterSettings, kitchenPreviewText: String, )</ID>
     <ID>FunctionNaming:PrinterLivePreviewTab.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun PrinterLivePreviewTab( uiState: PrinterSettingsScreenState, viewModel: PosViewModel, activeSettings: PrinterSettings, livePreviewText: String, livePreviewBitmap: android.graphics.Bitmap?, )</ID>
     <ID>FunctionNaming:PrinterLogoCard.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun PrinterLogoCard( uiState: PrinterSettingsScreenState, logoPickerLauncher: ManagedActivityResultLauncher&lt;PickVisualMediaRequest, Uri?&gt;, )</ID>
@@ -319,11 +328,11 @@
     <ID>FunctionNaming:PrinterSettingsComponents.kt$@Composable fun ConnectionTypeChip( title: String, icon: ImageVector, selected: Boolean, onClick: () -&gt; Unit, modifier: Modifier = Modifier, )</ID>
     <ID>FunctionNaming:PrinterSettingsComponents.kt$@Composable fun SettingSwitchRow( title: String, subtitle: String, checked: Boolean, modifier: Modifier = Modifier, onCheckedChange: (Boolean) -&gt; Unit, )</ID>
     <ID>FunctionNaming:PrinterSettingsScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun PrinterSettingsScreen( viewModel: PosViewModel, onBack: () -&gt; Unit, )</ID>
-    <ID>FunctionNaming:PrinterStationDialog.kt$@Composable fun PrinterStationDialog( initial: PrintStation?, others: List&lt;PrintStation&gt;, btPermissionLauncher: ManagedActivityResultLauncher&lt;String, Boolean&gt;, bluetoothPrintersState: MutableState&lt;List&lt;Pair&lt;String, String&gt;&gt;&gt;, onDismiss: () -&gt; Unit, onSave: (PrintStation) -&gt; Unit, )</ID>
     <ID>FunctionNaming:PrinterStationDialog.kt$@Composable private fun StationChoiceChip( @StringRes labelRes: Int, selected: Boolean, onClick: () -&gt; Unit, )</ID>
+    <ID>FunctionNaming:PrinterStationDialog.kt$@Suppress("LongParameterList") @Composable fun PrinterStationDialog( initial: PrintStation?, others: List&lt;PrintStation&gt;, a4Enabled: Boolean, btPermissionLauncher: ManagedActivityResultLauncher&lt;String, Boolean&gt;, bluetoothPrintersState: MutableState&lt;List&lt;Pair&lt;String, String&gt;&gt;&gt;, onDismiss: () -&gt; Unit, onSave: (PrintStation) -&gt; Unit, suggested: PrintStation? = null, )</ID>
     <ID>FunctionNaming:PrinterStationDialog.kt$@SuppressLint("InlinedApi") @Composable private fun StationBluetoothFields( btName: String, btMac: String, onPick: (String, String) -&gt; Unit, onNameChange: (String) -&gt; Unit, onMacChange: (String) -&gt; Unit, btPermissionLauncher: ManagedActivityResultLauncher&lt;String, Boolean&gt;, bluetoothPrintersState: MutableState&lt;List&lt;Pair&lt;String, String&gt;&gt;&gt;, )</ID>
-    <ID>FunctionNaming:PrinterStationsTab.kt$@Composable fun PrinterStationsTab( defaultStation: PrintStation, printerSettings: PrinterSettings, categories: List&lt;Category&gt;, btPermissionLauncher: ManagedActivityResultLauncher&lt;String, Boolean&gt;, bluetoothPrintersState: MutableState&lt;List&lt;Pair&lt;String, String&gt;&gt;&gt;, )</ID>
     <ID>FunctionNaming:PrinterStationsTab.kt$@Composable private fun StationCard( title: String, summary: String, paperWidth: Int, note: String? = null, onEdit: (() -&gt; Unit)? = null, onDelete: (() -&gt; Unit)? = null, )</ID>
+    <ID>FunctionNaming:PrinterStationsTab.kt$@Suppress("LongParameterList") @Composable fun PrinterStationsTab( defaultStation: PrintStation, printerSettings: PrinterSettings, categories: List&lt;Category&gt;, a4Enabled: Boolean, warehouseEnabled: Boolean, discoveryEnabled: Boolean, btPermissionLauncher: ManagedActivityResultLauncher&lt;String, Boolean&gt;, bluetoothPrintersState: MutableState&lt;List&lt;Pair&lt;String, String&gt;&gt;&gt;, )</ID>
     <ID>FunctionNaming:ProductAddonCard.kt$@Composable fun ProductAddonCard( addon: ProductAddon, categoryHasAddons: Boolean, linkedStockItemName: String?, currencySymbol: String, onToggleAvailable: () -&gt; Unit, onEdit: () -&gt; Unit, onDelete: () -&gt; Unit, )</ID>
     <ID>FunctionNaming:ProductAddonsTab.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun ProductAddonsTab( viewModel: ProductsViewModel, uiState: ProductsScreenState, filteredAddons: List&lt;ProductAddon&gt;, addonCategoryFilterOptions: List&lt;String&gt;, allCategoriesList: List&lt;Category&gt;, allStockItems: List&lt;StockItem&gt;, appSettings: AppSettings, )</ID>
     <ID>FunctionNaming:ProductCategoriesTab.kt$@Composable private fun CategoryItemCard( category: Category, productCount: Int, onEdit: () -&gt; Unit, onDelete: () -&gt; Unit, )</ID>
@@ -356,6 +365,7 @@
     <ID>FunctionNaming:PurchaseInvoiceDetailsDialog.kt$@Composable fun PurchaseInvoiceDetailsDialog( invoice: PurchaseInvoice, viewModel: SuppliersViewModel, currencySymbol: String, onDismiss: () -&gt; Unit, )</ID>
     <ID>FunctionNaming:PurchaseQuickAddDialogs.kt$@Composable fun QuickAddStockItemDialog( onSave: (String, String, Double, Double, Double, String) -&gt; Unit, onDismiss: () -&gt; Unit, existingCategories: List&lt;String&gt; = emptyList(), )</ID>
     <ID>FunctionNaming:PurchaseQuickAddDialogs.kt$@Composable fun QuickAddSupplierDialog( onSave: (String, String, String) -&gt; Unit, onDismiss: () -&gt; Unit, )</ID>
+    <ID>FunctionNaming:PurchaseReturnPrintPrompt.kt$@Composable internal fun PurchaseReturnPrintPrompt( returned: PurchaseReturnWithItems, currency: String, onDismiss: () -&gt; Unit, )</ID>
     <ID>FunctionNaming:PurchaseSummaryCard.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun PurchaseSummaryCard( uiState: PurchasesScreenState, viewModel: PosViewModel, editingPurchaseInvoice: PurchaseInvoice?, invoiceSubtotal: Double, context: android.content.Context, )</ID>
     <ID>FunctionNaming:PurchaseSupplierCard.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun PurchaseSupplierCard( uiState: PurchasesScreenState, suppliers: List&lt;Supplier&gt;, appSettings: AppSettings, )</ID>
     <ID>FunctionNaming:PurchasesDialogs.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun PurchasesDialogs( uiState: PurchasesScreenState, viewModel: PosViewModel, inventoryViewModel: InventoryViewModel, suppliersViewModel: SuppliersViewModel, stockItems: List&lt;StockItem&gt;, productViews: List&lt;ProductView&gt;, context: android.content.Context, )</ID>
@@ -435,6 +445,12 @@
     <ID>FunctionNaming:SyncSettingsScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun SyncSettingsScreen( viewModel: PosViewModel, onBack: () -&gt; Unit, )</ID>
     <ID>FunctionNaming:SyncUiHelpers.kt$@Composable fun SyncDestructiveDialog()</ID>
     <ID>FunctionNaming:SyncUiHelpers.kt$@Composable fun SyncStatusBanner( viewModel: PosViewModel, modifier: Modifier = Modifier, )</ID>
+    <ID>FunctionNaming:TableMapDialog.kt$@Composable internal fun TableMapDialog( viewModel: PosViewModel, heldInvoices: List&lt;HeldInvoiceWithDetails&gt;, currencySymbol: String, onOpenCart: () -&gt; Unit, onDismiss: () -&gt; Unit, )</ID>
+    <ID>FunctionNaming:TableMapDialog.kt$@Composable private fun LegendItem( status: TableStatus, label: String, )</ID>
+    <ID>FunctionNaming:TableMapDialog.kt$@Composable private fun TableMapEmptyState( onAdd: () -&gt; Unit, onGenerate: () -&gt; Unit, )</ID>
+    <ID>FunctionNaming:TableMapDialog.kt$@Composable private fun TableMapLegend(counts: Map&lt;TableStatus, Int&gt;)</ID>
+    <ID>FunctionNaming:TableMapEditorDialog.kt$@Composable internal fun TableEditorDialog( initial: TableDef, replacing: String?, existing: List&lt;TableDef&gt;, locked: Boolean, onSave: (TableDef) -&gt; Unit, onDelete: () -&gt; Unit, onDismiss: () -&gt; Unit, )</ID>
+    <ID>FunctionNaming:TableMapTile.kt$@Composable internal fun TableTile( number: String, shape: String, seats: Int, status: TableStatus, amountText: String?, modifier: Modifier = Modifier, selected: Boolean = false, onClick: (() -&gt; Unit)? = null, onLongClick: (() -&gt; Unit)? = null, )</ID>
     <ID>FunctionNaming:TaxSettingsDialog.kt$@Composable fun TaxSettingsDialog( viewModel: PosViewModel, onDismiss: () -&gt; Unit, )</ID>
     <ID>FunctionNaming:Theme.kt$@Composable fun MyApplicationTheme( darkTheme: Boolean = isSystemInDarkTheme(), dynamicColor: Boolean = false, content: @Composable () -&gt; Unit, )</ID>
     <ID>FunctionNaming:UnitConversionsDialog.kt$@Composable fun UnitConversionsDialog( ingredient: Ingredient, viewModel: InventoryViewModel, currencySymbol: String, onDismiss: () -&gt; Unit, )</ID>
@@ -466,6 +482,7 @@
     <ID>LongMethod:AppSettingsMainSections.kt$@OptIn(ExperimentalMaterial3Api::class) fun LazyListScope.AppSettingsMainCardsSection( uiState: AppSettingsScreenState, applyAndSave: (AppSettings) -&gt; Boolean, )</ID>
     <ID>LongMethod:AppSettingsManager.kt$AppSettingsManager$fun getSettings(context: Context): AppSettings</ID>
     <ID>LongMethod:AppSettingsManager.kt$AppSettingsManager$fun saveSettings( context: Context, settings: AppSettings, )</ID>
+    <ID>LongMethod:AppSettingsOpsSections.kt$@OptIn(ExperimentalMaterial3Api::class) fun LazyListScope.AppSettingsInvoicesSection( uiState: AppSettingsScreenState, applyAndSave: (AppSettings) -&gt; Boolean, )</ID>
     <ID>LongMethod:AppSettingsOpsSections.kt$@OptIn(ExperimentalMaterial3Api::class) fun LazyListScope.AppSettingsRecipesSection( uiState: AppSettingsScreenState, applyAndSave: (AppSettings) -&gt; Boolean, )</ID>
     <ID>LongMethod:AppSettingsPosSection.kt$@OptIn(ExperimentalMaterial3Api::class) fun LazyListScope.AppSettingsPosSection( uiState: AppSettingsScreenState, applyAndSave: (AppSettings) -&gt; Boolean, )</ID>
     <ID>LongMethod:AppSettingsScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun AppSettingsScreen( viewModel: PosViewModel, onBack: () -&gt; Unit, onOpenSyncSettings: () -&gt; Unit = {}, )</ID>
@@ -487,6 +504,7 @@
     <ID>LongMethod:CancelInvoiceCards.kt$@Composable internal fun CancelCardFooter( amountText: String, isCancelled: Boolean, canCancel: Boolean, stateLabel: String, buttonTag: String?, onPreviewClick: () -&gt; Unit, onCancelClick: () -&gt; Unit, )</ID>
     <ID>LongMethod:CancelInvoiceCards.kt$@Composable internal fun CancelItemsPreview( lines: List&lt;CancelPreviewLine&gt;?, currency: String, )</ID>
     <ID>LongMethod:CancelInvoiceCards.kt$@Composable internal fun CancelPurchaseInvoiceCard( invoice: PurchaseInvoice, currency: String, dateText: String, onPreviewClick: () -&gt; Unit, onCancelClick: () -&gt; Unit, )</ID>
+    <ID>LongMethod:CancelInvoiceCards.kt$@Composable internal fun CancelSalesInvoiceCard( order: Order, currency: String, dateText: String, onPreviewClick: () -&gt; Unit, onCancelClick: () -&gt; Unit, )</ID>
     <ID>LongMethod:CancelInvoiceDialog.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun CancelInvoiceDialog( viewModel: PosViewModel, onDismiss: () -&gt; Unit, )</ID>
     <ID>LongMethod:CartCustomerCard.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun CartCustomerCard( selectedCustomer: Customer?, appSettings: AppSettings, redeemedPoints: Int, uiState: PosScreenState, viewModel: PosViewModel, )</ID>
     <ID>LongMethod:CartCustomerSections.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun CartOrderDiscountCard( appSettings: AppSettings, uiState: PosScreenState, orderDiscountType: String, viewModel: PosViewModel, )</ID>
@@ -534,12 +552,13 @@
     <ID>LongMethod:ExpensesScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun ExpensesScreen( viewModel: PosViewModel, onBack: () -&gt; Unit, )</ID>
     <ID>LongMethod:FinancialSummaryTab.kt$@Composable fun FinancialSummaryTabContent( netProfit: Long, grossProfit: Long, grossMargin: Double, totalGrossSales: Long, totalRevenueWithoutTax: Long, totalTax: Long, totalDiscounts: Long, totalDeliveryFees: Long, totalFoodCost: Long, totalExpenses: Long, totalPurchases: Long, totalRefunds: Long, refundedRevenueWithoutTax: Long = 0L, restockedCost: Long = 0L, salesReturnsCount: Int = 0, cancelledSalesValue: Long = 0L, cancelledSalesCount: Int = 0, purchaseReturnsTotal: Long = 0L, purchaseReturnsCount: Int = 0, cancelledPurchasesValue: Long = 0L, cancelledPurchasesCount: Int = 0, purchasesCount: Int = 0, ordersCount: Int, cashSales: Long, cardSales: Long, qrSales: Long, creditSales: Long = 0L, dineInCount: Int, takeawayCount: Int, deliveryCount: Int, inventoryValuation: Long, totalSupplierDebt: Long, currencySymbol: String, onOpenPrint: () -&gt; Unit, )</ID>
     <ID>LongMethod:FullScreenCameraScanner.kt$@OptIn(ExperimentalGetImage::class) @Composable fun FullScreenCameraScanner( onBarcodeDetected: (String, (Boolean, String) -&gt; Unit) -&gt; Unit, onDismiss: () -&gt; Unit, onOpenManualInput: () -&gt; Unit, topSafeMargin: Dp, bottomSafeMargin: Dp, )</ID>
+    <ID>LongMethod:HeldInvoicesUi.kt$@Composable fun HoldInvoiceNoteDialog( cartCount: Int, cartTotal: Long, currencySymbol: String, onConfirmHold: (String) -&gt; Unit, onDismiss: () -&gt; Unit, )</ID>
     <ID>LongMethod:HeldInvoicesUi.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun HeldInvoicesModalSheet( heldInvoices: List&lt;HeldInvoiceWithDetails&gt;, currencySymbol: String, onRestore: (HeldInvoiceWithDetails) -&gt; Unit, onDelete: (Long) -&gt; Unit, onDismiss: () -&gt; Unit, showTableNumbers: Boolean = false, )</ID>
     <ID>LongMethod:InitialAdminSetupCard.kt$@Composable internal fun InitialAdminSetupCard(onSetupComplete: () -&gt; Unit)</ID>
     <ID>LongMethod:InventoryAddDialog.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun InventoryAddDialog( uiState: InventoryScreenState, viewModel: InventoryViewModel, appSettings: AppSettings, existingCategories: List&lt;String&gt; = emptyList(), )</ID>
     <ID>LongMethod:InventoryCategoryDialog.kt$@Composable fun InventoryCategoryDialog( ing: Ingredient, uiState: InventoryScreenState, viewModel: InventoryViewModel, existingCategories: List&lt;String&gt;, )</ID>
     <ID>LongMethod:InventoryDeleteDialog.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun InventoryDeleteDialog( ing: Ingredient, uiState: InventoryScreenState, viewModel: InventoryViewModel, )</ID>
-    <ID>LongMethod:InventoryHistoryDialog.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun InventoryHistoryDialog( ing: Ingredient, uiState: InventoryScreenState, )</ID>
+    <ID>LongMethod:InventoryHistoryDialog.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun InventoryHistoryDialog( ing: Ingredient, uiState: InventoryScreenState, appSettings: AppSettings, )</ID>
     <ID>LongMethod:InventoryIngredientList.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun InventoryIngredientList( filteredIngredients: List&lt;Ingredient&gt;, appSettings: AppSettings, viewModel: InventoryViewModel, uiState: InventoryScreenState, )</ID>
     <ID>LongMethod:InventoryIntegrityDialog.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun InventoryIntegrityDialog(uiState: InventoryScreenState)</ID>
     <ID>LongMethod:InventoryMovementReports.kt$InventoryMovementReports$fun productMovement( def: ReportDef, raw: ProductMovementRaw, formats: ReportFormats, ): ReportTable</ID>
@@ -550,8 +569,9 @@
     <ID>LongMethod:InventoryScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun InventoryScreen( viewModel: PosViewModel, onBack: () -&gt; Unit, )</ID>
     <ID>LongMethod:InventorySearchFilters.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun InventorySearchFilters( ingredients: List&lt;Ingredient&gt;, lowStockItems: List&lt;Ingredient&gt;, uiState: InventoryScreenState, categories: List&lt;String&gt; = emptyList(), )</ID>
     <ID>LongMethod:InventoryThresholdDialog.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun InventoryThresholdDialog( ing: Ingredient, uiState: InventoryScreenState, viewModel: InventoryViewModel, )</ID>
-    <ID>LongMethod:InventoryTopBar.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun InventoryTopBar( viewModel: PosViewModel, inventoryViewModel: InventoryViewModel, uiState: InventoryScreenState, onBack: () -&gt; Unit, createCsvLauncher: ManagedActivityResultLauncher&lt;String, Uri?&gt;, importCsvLauncher: ManagedActivityResultLauncher&lt;Array&lt;String&gt;, Uri?&gt;, )</ID>
+    <ID>LongMethod:InventoryTopBar.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun InventoryTopBar( viewModel: PosViewModel, inventoryViewModel: InventoryViewModel, uiState: InventoryScreenState, appSettings: AppSettings, onBack: () -&gt; Unit, createCsvLauncher: ManagedActivityResultLauncher&lt;String, Uri?&gt;, importCsvLauncher: ManagedActivityResultLauncher&lt;Array&lt;String&gt;, Uri?&gt;, )</ID>
     <ID>LongMethod:InventoryWasteDialog.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun InventoryWasteDialog( ing: Ingredient, uiState: InventoryScreenState, viewModel: InventoryViewModel, )</ID>
+    <ID>LongMethod:InventoryWasteLogDialog.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun InventoryWasteLogDialog( uiState: InventoryScreenState, appSettings: AppSettings, )</ID>
     <ID>LongMethod:ItemCustomizationDialog.kt$@OptIn(ExperimentalLayoutApi::class) @Composable fun ItemCustomizationDialog( item: CartItem, allAddons: List&lt;ProductAddon&gt;, currencySymbol: String, onSaveCustomization: (String, List&lt;ProductAddon&gt;) -&gt; Unit, onClearCustomization: () -&gt; Unit, onDismiss: () -&gt; Unit, )</ID>
     <ID>LongMethod:LegacyReportBody.kt$@Suppress("LongParameterList") @Composable internal fun LegacyReportBody( view: LegacyReportView, summary: FinancialSummary, orders: List&lt;Order&gt;, expenses: List&lt;Expense&gt;, purchases: List&lt;PurchaseInvoice&gt;, returns: List&lt;ReturnTransaction&gt;, purchaseReturns: List&lt;PurchaseReturnEntry&gt;, customers: List&lt;Customer&gt;, inventoryValuation: Long, totalSupplierDebt: Long, currencySymbol: String, orderSearchQuery: String, onOrderSearchQueryChange: (String) -&gt; Unit, onOpenPrint: () -&gt; Unit, viewModel: PosViewModel, )</ID>
     <ID>LongMethod:LicenseActivationDialog.kt$@Composable fun LicenseActivationDialog(onDismiss: () -&gt; Unit)</ID>
@@ -584,23 +604,24 @@
     <ID>LongMethod:PosRepositoryOperations.kt$internal suspend fun runCheckout( dao: PosDao, cartItems: List&lt;CartItem&gt;, taxRate: Double, paymentMethod: String, customerId: Long?, shiftId: Long?, customerName: String, customerPhone: String, customerAddress: String, orderType: String, deliveryFee: Long, orderDiscountType: String, orderDiscountValue: Double, pointsRedeemed: Int, cashPaid: Long, cardPaid: Long, qrPaid: Long, creditAmount: Long, requireShift: Boolean, allowNegativeStock: Boolean, enableAutoBomDeduction: Boolean, blockExpiredSales: Boolean, userId: Long?, replaceOrderId: Long?, enableLoyaltyPoints: Boolean, tableNumber: String?, prepSecondsOverride: Int?, ): Long</ID>
     <ID>LongMethod:PosRepositoryOperations.kt$internal suspend fun runProcessReturn( dao: PosDao, order: Order, itemsToReturn: List&lt;Pair&lt;OrderItem, Long&gt;&gt;, reason: String, refundMethod: String, shouldRestock: Boolean, shiftId: Long?, userId: Long?, ): Long</ID>
     <ID>LongMethod:PosScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun PosScreen( viewModel: PosViewModel, onBack: () -&gt; Unit, onNavigateToShifts: (() -&gt; Unit)? = null, )</ID>
-    <ID>LongMethod:PosTopBar.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun PosTopBar( onBack: () -&gt; Unit, heldCount: Int, cartCount: Int, onOpenHeldInvoices: () -&gt; Unit, onOpenCart: () -&gt; Unit, )</ID>
+    <ID>LongMethod:PosTopBar.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun PosTopBar( onBack: () -&gt; Unit, heldCount: Int, cartCount: Int, onOpenHeldInvoices: () -&gt; Unit, onOpenCart: () -&gt; Unit, showTableMap: Boolean = false, onOpenTableMap: () -&gt; Unit = {}, )</ID>
     <ID>LongMethod:PrinterBluetoothCard.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun PrinterBluetoothCard( uiState: PrinterSettingsScreenState, btPermissionLauncher: ManagedActivityResultLauncher&lt;String, Boolean&gt;, bluetoothPrintersState: MutableState&lt;List&lt;Pair&lt;String, String&gt;&gt;&gt;, )</ID>
     <ID>LongMethod:PrinterBluetoothCard.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun PrinterBluetoothPrinterList( bluetoothPrintersList: List&lt;Pair&lt;String, String&gt;&gt;, uiState: PrinterSettingsScreenState, )</ID>
     <ID>LongMethod:PrinterConfig.kt$PrinterConfigManager$fun generateCustomizedEscPosBytes( order: Order, items: List&lt;OrderItem&gt;, settings: PrinterSettings, currencySymbol: String = "ج.م", cashierName: String = "", ): ByteArray</ID>
     <ID>LongMethod:PrinterConnectionTab.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun PrinterNetworkCard( uiState: PrinterSettingsScreenState, viewModel: PosViewModel, activeSettings: PrinterSettings, isTestingState: MutableState&lt;Boolean&gt;, )</ID>
+    <ID>LongMethod:PrinterDiscoveryConfirm.kt$@Composable internal fun DiscoveryConfirmStep( entry: DiscoveryEntry, printerSettings: PrinterSettings, a4Enabled: Boolean, onUse: (PrintStation) -&gt; Unit, onBack: () -&gt; Unit, )</ID>
     <ID>LongMethod:PrinterKitchenTab.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun PrinterKitchenTab( uiState: PrinterSettingsScreenState, viewModel: PosViewModel, activeSettings: PrinterSettings, kitchenPreviewText: String, )</ID>
     <ID>LongMethod:PrinterLivePreviewTab.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun PrinterLivePreviewTab( uiState: PrinterSettingsScreenState, viewModel: PosViewModel, activeSettings: PrinterSettings, livePreviewText: String, livePreviewBitmap: android.graphics.Bitmap?, )</ID>
     <ID>LongMethod:PrinterLogoCard.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun PrinterLogoPickerSection( uiState: PrinterSettingsScreenState, logoPickerLauncher: ManagedActivityResultLauncher&lt;PickVisualMediaRequest, Uri?&gt;, )</ID>
     <ID>LongMethod:PrinterPaperCard.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun PrinterPaperCard( uiState: PrinterSettingsScreenState, )</ID>
     <ID>LongMethod:PrinterPaperCard.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun PrinterReceiptStyleOptions( uiState: PrinterSettingsScreenState, )</ID>
     <ID>LongMethod:PrinterReceiptTab.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun PrinterStoreInfoCard( uiState: PrinterSettingsScreenState, )</ID>
-    <ID>LongMethod:PrinterRoutingSection.kt$internal fun LazyListScope.printRoutingItems( stations: List&lt;PrintStation&gt;, defaultLabel: String, followKitchenLabel: String, table: PrintRoutingTable, categories: List&lt;Category&gt;, onTableChange: (PrintRoutingTable) -&gt; Unit, )</ID>
+    <ID>LongMethod:PrinterRoutingSection.kt$internal fun LazyListScope.printRoutingItems( stations: List&lt;PrintStation&gt;, defaultLabel: String, followKitchenLabel: String, table: PrintRoutingTable, categories: List&lt;Category&gt;, warehouseEnabled: Boolean, onTableChange: (PrintRoutingTable) -&gt; Unit, )</ID>
     <ID>LongMethod:PrinterSettingsScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun PrinterSettingsScreen( viewModel: PosViewModel, onBack: () -&gt; Unit, )</ID>
     <ID>LongMethod:PrinterSettingsStore.kt$PrinterSettingsStore$fun getSettings(context: Context): PrinterSettings</ID>
-    <ID>LongMethod:PrinterStationDialog.kt$@Composable fun PrinterStationDialog( initial: PrintStation?, others: List&lt;PrintStation&gt;, btPermissionLauncher: ManagedActivityResultLauncher&lt;String, Boolean&gt;, bluetoothPrintersState: MutableState&lt;List&lt;Pair&lt;String, String&gt;&gt;&gt;, onDismiss: () -&gt; Unit, onSave: (PrintStation) -&gt; Unit, )</ID>
+    <ID>LongMethod:PrinterStationDialog.kt$@Suppress("LongParameterList") @Composable fun PrinterStationDialog( initial: PrintStation?, others: List&lt;PrintStation&gt;, a4Enabled: Boolean, btPermissionLauncher: ManagedActivityResultLauncher&lt;String, Boolean&gt;, bluetoothPrintersState: MutableState&lt;List&lt;Pair&lt;String, String&gt;&gt;&gt;, onDismiss: () -&gt; Unit, onSave: (PrintStation) -&gt; Unit, suggested: PrintStation? = null, )</ID>
     <ID>LongMethod:PrinterStationDialog.kt$@SuppressLint("InlinedApi") @Composable private fun StationBluetoothFields( btName: String, btMac: String, onPick: (String, String) -&gt; Unit, onNameChange: (String) -&gt; Unit, onMacChange: (String) -&gt; Unit, btPermissionLauncher: ManagedActivityResultLauncher&lt;String, Boolean&gt;, bluetoothPrintersState: MutableState&lt;List&lt;Pair&lt;String, String&gt;&gt;&gt;, )</ID>
-    <ID>LongMethod:PrinterStationsTab.kt$@Composable fun PrinterStationsTab( defaultStation: PrintStation, printerSettings: PrinterSettings, categories: List&lt;Category&gt;, btPermissionLauncher: ManagedActivityResultLauncher&lt;String, Boolean&gt;, bluetoothPrintersState: MutableState&lt;List&lt;Pair&lt;String, String&gt;&gt;&gt;, )</ID>
+    <ID>LongMethod:PrinterStationsTab.kt$@Suppress("LongParameterList") @Composable fun PrinterStationsTab( defaultStation: PrintStation, printerSettings: PrinterSettings, categories: List&lt;Category&gt;, a4Enabled: Boolean, warehouseEnabled: Boolean, discoveryEnabled: Boolean, btPermissionLauncher: ManagedActivityResultLauncher&lt;String, Boolean&gt;, bluetoothPrintersState: MutableState&lt;List&lt;Pair&lt;String, String&gt;&gt;&gt;, )</ID>
     <ID>LongMethod:PrinterTicketsAndLabels.kt$PrinterTicketsAndLabels$internal fun buildKitchenLines( order: Order, items: List&lt;OrderItem&gt;, settings: PrinterSettings, sectionTitle: String = "", ): List&lt;KitchenLine&gt;</ID>
     <ID>LongMethod:PrinterTicketsAndLabels.kt$PrinterTicketsAndLabels$internal fun generatePreviewText( order: Order, items: List&lt;OrderItem&gt;, settings: PrinterSettings, currencySymbol: String = "ج.م", cashierName: String = "", ): String</ID>
     <ID>LongMethod:PrinterTransport.kt$PrinterTransport$suspend fun sendBluetoothPrintJob( context: Context, macAddress: String, bytes: ByteArray, ): Result&lt;String&gt;</ID>
@@ -641,12 +662,14 @@
     <ID>LongMethod:ReportChartView.kt$@Composable fun ReportChartView( chart: ReportChart, modifier: Modifier = Modifier, )</ID>
     <ID>LongMethod:ReportExportDialog.kt$@Composable fun ReportExportDialog( job: ReportExportJob, onDismiss: () -&gt; Unit, onPrint: () -&gt; Unit, onSavePdf: () -&gt; Unit, onSaveCsv: () -&gt; Unit, onShareText: () -&gt; Unit, )</ID>
     <ID>LongMethod:ReportExportHost.kt$@Composable internal fun ReportExportHost( exportJob: ReportExportJob?, onDismiss: () -&gt; Unit, )</ID>
+    <ID>LongMethod:ReportParamPickerDialog.kt$@Composable fun ReportParamPickerDialog( def: ReportDef, optionsFor: (ReportParam) -&gt; List&lt;ReportParamValue&gt;, onDismiss: () -&gt; Unit, onConfirm: (Map&lt;ReportParam, ReportParamValue&gt;) -&gt; Unit, )</ID>
     <ID>LongMethod:ReportViewerScreen.kt$@Composable fun ReportTableContent( request: ReportRequest, table: ReportTable, storeName: String, branchName: String, periodText: String, modifier: Modifier = Modifier, )</ID>
     <ID>LongMethod:ReportsDateRange.kt$fun reportFilterRange( preset: ReportDateFilterPreset, customStart: Long, customEnd: Long, ): Pair&lt;Long, Long&gt;</ID>
     <ID>LongMethod:ReportsQueriesList.kt$@Composable private fun ReportsPeriodBar( startLabel: String, endLabel: String, onPickStart: () -&gt; Unit, onPickEnd: () -&gt; Unit, onQuickPeriods: () -&gt; Unit, onSavePeriod: () -&gt; Unit, )</ID>
     <ID>LongMethod:ReportsScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun ReportsScreen( viewModel: PosViewModel, onBack: () -&gt; Unit, )</ID>
     <ID>LongMethod:ReturnConfirmDialog.kt$@Composable fun ReturnConfirmDialog( order: Order, orderItems: List&lt;OrderItem&gt;, returnedQuantities: MutableMap&lt;Long, Long&gt;, selectedReason: String, customReason: String, refundMethod: String, shouldRestockBOM: Boolean, viewModel: ReturnsViewModel, onDismiss: () -&gt; Unit, onReturnProcessed: (String) -&gt; Unit, )</ID>
     <ID>LongMethod:ReturnOrderPickerItems.kt$@Composable internal fun ReturnCardFooter( amountText: String, isCancelled: Boolean, canReturn: Boolean, stateLabel: String, previewTag: String?, returnTag: String?, onPreviewClick: () -&gt; Unit, onReturnClick: () -&gt; Unit, )</ID>
+    <ID>LongMethod:ReturnOrderPickerItems.kt$@Composable internal fun ReturnSalesInvoiceCard( order: Order, currency: String, dateText: String, onPreviewClick: () -&gt; Unit, onReturnClick: () -&gt; Unit, )</ID>
     <ID>LongMethod:ReturnReasonItem.kt$@OptIn(ExperimentalLayoutApi::class) fun LazyListScope.ReturnReasonItem( selectedReason: String, customReason: String, refundMethod: String, shouldRestockBOM: Boolean, onSelectedReasonChange: (String) -&gt; Unit, onCustomReasonChange: (String) -&gt; Unit, onRefundMethodChange: (String) -&gt; Unit, onShouldRestockBOMChange: (Boolean) -&gt; Unit, )</ID>
     <ID>LongMethod:ReturnSearchItem.kt$fun LazyListScope.ReturnSearchItem( searchQuery: String, onSearchQueryChange: (String) -&gt; Unit, onScanClick: () -&gt; Unit, availableCount: Int, isOrderSelected: Boolean, selectedFilter: String = INVOICE_FILTER_ACTIVE, onFilterSelected: (String) -&gt; Unit = {}, )</ID>
     <ID>LongMethod:ReturnSubmitItem.kt$fun LazyListScope.ReturnSubmitItem( order: Order, orderItems: List&lt;OrderItem&gt;, returnedQuantities: MutableMap&lt;Long, Long&gt;, currency: String, viewModel: ReturnsViewModel, onConfirmRequest: () -&gt; Unit, )</ID>
@@ -694,6 +717,8 @@
     <ID>LongMethod:SyncPayloadConverterStage3Test.kt$SyncPayloadConverterStage3Test$@Test fun roundTrip_productWithCategoryAndStockItem_acrossDatabasesWithDifferentIds()</ID>
     <ID>LongMethod:SyncPayloadConverterStage3Test.kt$SyncPayloadConverterStage3Test$@Test fun roundTrip_stockMovementWithBatchAndRefUuid()</ID>
     <ID>LongMethod:SyncSettingsScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun SyncSettingsScreen( viewModel: PosViewModel, onBack: () -&gt; Unit, )</ID>
+    <ID>LongMethod:TableMapDialog.kt$@Composable internal fun TableMapDialog( viewModel: PosViewModel, heldInvoices: List&lt;HeldInvoiceWithDetails&gt;, currencySymbol: String, onOpenCart: () -&gt; Unit, onDismiss: () -&gt; Unit, )</ID>
+    <ID>LongMethod:TableMapEditorDialog.kt$@Composable internal fun TableEditorDialog( initial: TableDef, replacing: String?, existing: List&lt;TableDef&gt;, locked: Boolean, onSave: (TableDef) -&gt; Unit, onDelete: () -&gt; Unit, onDismiss: () -&gt; Unit, )</ID>
     <ID>LongMethod:TaxSettingsDialog.kt$@Composable fun TaxSettingsDialog( viewModel: PosViewModel, onDismiss: () -&gt; Unit, )</ID>
     <ID>LongMethod:UnitConversionsDialog.kt$@Composable fun UnitConversionsDialog( ingredient: Ingredient, viewModel: InventoryViewModel, currencySymbol: String, onDismiss: () -&gt; Unit, )</ID>
     <ID>LongMethod:UserCardComponents.kt$@Composable fun ChangePasswordDialog( user: User, onDismiss: () -&gt; Unit, onSave: (String) -&gt; Unit, )</ID>
@@ -748,7 +773,7 @@
     <ID>LongParameterList:EscPosHelper.kt$EscPosHelper$( storeName: String = "Mo'men POS", branchName: String = "الفرع الرئيسي", taxNumber: String = "", periodTitle: String = "اليوم", fromDateTimeStr: String = "", toDateTimeStr: String = "", generatedAtStr: String = "", cashierName: String = "المسؤول", currencySymbol: String = "ج.م", ordersCount: Int = 0, grossSales: Long = 0L, totalDiscounts: Long = 0L, totalDelivery: Long = 0L, taxAmount: Long = 0L, foodCost: Long = 0L, grossProfit: Long = 0L, expensesTotal: Long = 0L, netProfit: Long = 0L, purchasesTotal: Long = 0L, returnsTotal: Long = 0L, purchaseReturnsTotal: Long = 0L, cancelledSalesTotal: Long = 0L, cancelledPurchasesTotal: Long = 0L, cashSales: Long = 0L, cardSales: Long = 0L, qrSales: Long = 0L, dineInCount: Int = 0, takeawayCount: Int = 0, deliveryCount: Int = 0, )</ID>
     <ID>LongParameterList:FinancialSummaryTab.kt$( netProfit: Long, grossProfit: Long, grossMargin: Double, totalGrossSales: Long, totalRevenueWithoutTax: Long, totalTax: Long, totalDiscounts: Long, totalDeliveryFees: Long, totalFoodCost: Long, totalExpenses: Long, totalPurchases: Long, totalRefunds: Long, refundedRevenueWithoutTax: Long = 0L, restockedCost: Long = 0L, salesReturnsCount: Int = 0, cancelledSalesValue: Long = 0L, cancelledSalesCount: Int = 0, purchaseReturnsTotal: Long = 0L, purchaseReturnsCount: Int = 0, cancelledPurchasesValue: Long = 0L, cancelledPurchasesCount: Int = 0, purchasesCount: Int = 0, ordersCount: Int, cashSales: Long, cardSales: Long, qrSales: Long, creditSales: Long = 0L, dineInCount: Int, takeawayCount: Int, deliveryCount: Int, inventoryValuation: Long, totalSupplierDebt: Long, currencySymbol: String, onOpenPrint: () -&gt; Unit, )</ID>
     <ID>LongParameterList:HeldInvoicesUi.kt$( heldInvoices: List&lt;HeldInvoiceWithDetails&gt;, currencySymbol: String, onRestore: (HeldInvoiceWithDetails) -&gt; Unit, onDelete: (Long) -&gt; Unit, onDismiss: () -&gt; Unit, showTableNumbers: Boolean = false, )</ID>
-    <ID>LongParameterList:InventoryTopBar.kt$( viewModel: PosViewModel, inventoryViewModel: InventoryViewModel, uiState: InventoryScreenState, onBack: () -&gt; Unit, createCsvLauncher: ManagedActivityResultLauncher&lt;String, Uri?&gt;, importCsvLauncher: ManagedActivityResultLauncher&lt;Array&lt;String&gt;, Uri?&gt;, )</ID>
+    <ID>LongParameterList:InventoryTopBar.kt$( viewModel: PosViewModel, inventoryViewModel: InventoryViewModel, uiState: InventoryScreenState, appSettings: AppSettings, onBack: () -&gt; Unit, createCsvLauncher: ManagedActivityResultLauncher&lt;String, Uri?&gt;, importCsvLauncher: ManagedActivityResultLauncher&lt;Array&lt;String&gt;, Uri?&gt;, )</ID>
     <ID>LongParameterList:InventoryViewModel.kt$InventoryViewModel$( name: String, unit: String, costPerUnit: Double, stockQuantity: Double, minStockAlert: Double, itemType: String = "RAW", trackingMode: String = "SIMPLE", category: String = "", )</ID>
     <ID>LongParameterList:InventoryViewModel.kt$InventoryViewModel$( name: String, unit: String, costPerUnit: Long, stockQuantity: Long, minStockAlert: Long, itemType: String = DEFAULT_ITEM_TYPE, trackingMode: String = DEFAULT_TRACKING_MODE, category: String = "", )</ID>
     <ID>LongParameterList:InvoicePreview.kt$( selectedFilter: String, onFilterSelected: (String) -&gt; Unit, activeLabel: String, doneLabel: String, accent: Color, doneKey: String, )</ID>
@@ -792,12 +817,12 @@
     <ID>LongParameterList:PosRepository.kt$PosRepository$( order: Order, itemsToReturn: List&lt;Pair&lt;OrderItem, Long&gt;&gt;, reason: String, refundMethod: String, shouldRestock: Boolean = true, shiftId: Long? = null, userId: Long? = null, )</ID>
     <ID>LongParameterList:PosRepositoryOperations.kt$( dao: PosDao, cartItems: List&lt;CartItem&gt;, taxRate: Double, paymentMethod: String, customerId: Long?, shiftId: Long?, customerName: String, customerPhone: String, customerAddress: String, orderType: String, deliveryFee: Long, orderDiscountType: String, orderDiscountValue: Double, pointsRedeemed: Int, cashPaid: Long, cardPaid: Long, qrPaid: Long, creditAmount: Long, requireShift: Boolean, allowNegativeStock: Boolean, enableAutoBomDeduction: Boolean, blockExpiredSales: Boolean, userId: Long?, replaceOrderId: Long?, enableLoyaltyPoints: Boolean, tableNumber: String?, prepSecondsOverride: Int?, )</ID>
     <ID>LongParameterList:PosRepositoryOperations.kt$( dao: PosDao, order: Order, itemsToReturn: List&lt;Pair&lt;OrderItem, Long&gt;&gt;, reason: String, refundMethod: String, shouldRestock: Boolean, shiftId: Long?, userId: Long?, )</ID>
+    <ID>LongParameterList:PosTopBar.kt$( onBack: () -&gt; Unit, heldCount: Int, cartCount: Int, onOpenHeldInvoices: () -&gt; Unit, onOpenCart: () -&gt; Unit, showTableMap: Boolean = false, onOpenTableMap: () -&gt; Unit = {}, )</ID>
     <ID>LongParameterList:PosViewModel.kt$PosViewModel$( paymentMethod: String = PaymentMethod.CASH, cashPaid: Long = 0L, cardPaid: Long = 0L, qrPaid: Long = 0L, creditAmount: Long = 0L, customerName: String = "عميل نقدي عام", customerPhone: String = "", customerAddress: String = "", onFailure: (String) -&gt; Unit = {}, onSuccess: (Order, List&lt;OrderItem&gt;) -&gt; Unit, )</ID>
     <ID>LongParameterList:PrintDispatcher.kt$PrintDispatcher$( context: Context, docType: PrintDocType, settings: PrinterSettings, station: PrintStation, route: Route, generate: (PrinterSettings) -&gt; ByteArray, )</ID>
     <ID>LongParameterList:PrinterConnectionTab.kt$( uiState: PrinterSettingsScreenState, viewModel: PosViewModel, activeSettings: PrinterSettings, btPermissionLauncher: ManagedActivityResultLauncher&lt;String, Boolean&gt;, bluetoothPrintersState: MutableState&lt;List&lt;Pair&lt;String, String&gt;&gt;&gt;, isTestingState: MutableState&lt;Boolean&gt;, )</ID>
-    <ID>LongParameterList:PrinterRoutingSection.kt$( stations: List&lt;PrintStation&gt;, defaultLabel: String, followKitchenLabel: String, table: PrintRoutingTable, categories: List&lt;Category&gt;, onTableChange: (PrintRoutingTable) -&gt; Unit, )</ID>
+    <ID>LongParameterList:PrinterRoutingSection.kt$( stations: List&lt;PrintStation&gt;, defaultLabel: String, followKitchenLabel: String, table: PrintRoutingTable, categories: List&lt;Category&gt;, warehouseEnabled: Boolean, onTableChange: (PrintRoutingTable) -&gt; Unit, )</ID>
     <ID>LongParameterList:PrinterStationDialog.kt$( btName: String, btMac: String, onPick: (String, String) -&gt; Unit, onNameChange: (String) -&gt; Unit, onMacChange: (String) -&gt; Unit, btPermissionLauncher: ManagedActivityResultLauncher&lt;String, Boolean&gt;, bluetoothPrintersState: MutableState&lt;List&lt;Pair&lt;String, String&gt;&gt;&gt;, )</ID>
-    <ID>LongParameterList:PrinterStationDialog.kt$( initial: PrintStation?, others: List&lt;PrintStation&gt;, btPermissionLauncher: ManagedActivityResultLauncher&lt;String, Boolean&gt;, bluetoothPrintersState: MutableState&lt;List&lt;Pair&lt;String, String&gt;&gt;&gt;, onDismiss: () -&gt; Unit, onSave: (PrintStation) -&gt; Unit, )</ID>
     <ID>LongParameterList:PrinterStationsTab.kt$( title: String, summary: String, paperWidth: Int, note: String? = null, onEdit: (() -&gt; Unit)? = null, onDelete: (() -&gt; Unit)? = null, )</ID>
     <ID>LongParameterList:ProductAddonCard.kt$( addon: ProductAddon, categoryHasAddons: Boolean, linkedStockItemName: String?, currencySymbol: String, onToggleAvailable: () -&gt; Unit, onEdit: () -&gt; Unit, onDelete: () -&gt; Unit, )</ID>
     <ID>LongParameterList:ProductAddonsTab.kt$( viewModel: ProductsViewModel, uiState: ProductsScreenState, filteredAddons: List&lt;ProductAddon&gt;, addonCategoryFilterOptions: List&lt;String&gt;, allCategoriesList: List&lt;Category&gt;, allStockItems: List&lt;StockItem&gt;, appSettings: AppSettings, )</ID>
@@ -849,6 +874,7 @@
     <ID>LongParameterList:StockDao.kt$StockDao$( itemId: Long, qty: Long, type: String, refType: String, refId: Long, allowNegative: Boolean, note: String = "", userId: Long? = null, skipExpiredBefore: String? = null, )</ID>
     <ID>LongParameterList:StockDao.kt$StockDao$( itemId: Long, qty: Long, type: String, refType: String, refId: Long, orderId: Long, )</ID>
     <ID>LongParameterList:StockDao.kt$StockDao$( itemId: Long, qty: Long, unitCost: Long?, type: String, refType: String, refId: Long, batchNumber: String = "", expiryDate: String = "", targetBatchId: Long? = null, note: String = "", userId: Long? = null, )</ID>
+    <ID>LongParameterList:StockDocuments.kt$StockDocuments$( movement: StockMovement, itemName: String, unit: String, text: WarehouseDocText, currency: String, formatDate: (Long) -&gt; String = WarehouseDocuments::defaultDate, )</ID>
     <ID>LongParameterList:StockOperations.kt$StockOperations$( name: String, unit: String, costPerUnit: Long, stockQuantity: Long, minStockAlert: Long, itemType: String, trackingMode: String, category: String = "", )</ID>
     <ID>LongParameterList:StockTestBase.kt$StockTestBase$( name: String, opening: Double, cost: Double = 10.0, mode: String = "SIMPLE", batch: String = "", expiry: String = "", )</ID>
     <ID>LongParameterList:SupplierCard.kt$( supplier: Supplier, currencySymbol: String, onClick: () -&gt; Unit, onPayDebt: () -&gt; Unit, onEdit: () -&gt; Unit, onDelete: () -&gt; Unit, )</ID>
@@ -861,6 +887,8 @@
     <ID>LongParameterList:SyncMergeDerivedState.kt$( sqlite: SupportSQLiteDatabase, incomingDeviceId: String, localDeviceId: String, affectedStockItems: MutableSet&lt;Long&gt;, affectedBatches: MutableSet&lt;Long&gt;, affectedCustomers: MutableSet&lt;Long&gt;, affectedSuppliers: MutableSet&lt;Long&gt;, )</ID>
     <ID>LongParameterList:SyncMergeRowApplier.kt$( sqlite: SupportSQLiteDatabase, tableName: String, rowUuid: String, values: ContentValues, incomingHlc: Long, incomingDeviceId: String, localDeviceId: String, affectedStockItems: MutableSet&lt;Long&gt;, affectedBatches: MutableSet&lt;Long&gt;, affectedCustomers: MutableSet&lt;Long&gt;, affectedSuppliers: MutableSet&lt;Long&gt;, )</ID>
     <ID>LongParameterList:SyncMergeStorage.kt$( tableName: String, id: Long, values: ContentValues, stockItems: MutableSet&lt;Long&gt;, customers: MutableSet&lt;Long&gt;, suppliers: MutableSet&lt;Long&gt;, )</ID>
+    <ID>LongParameterList:TableMapEditorDialog.kt$( initial: TableDef, replacing: String?, existing: List&lt;TableDef&gt;, locked: Boolean, onSave: (TableDef) -&gt; Unit, onDelete: () -&gt; Unit, onDismiss: () -&gt; Unit, )</ID>
+    <ID>LongParameterList:TableMapTile.kt$( number: String, shape: String, seats: Int, status: TableStatus, amountText: String?, modifier: Modifier = Modifier, selected: Boolean = false, onClick: (() -&gt; Unit)? = null, onLongClick: (() -&gt; Unit)? = null, )</ID>
     <ID>LongParameterList:UserCardComponents.kt$( user: User, isCurrentLoggedIn: Boolean, onEditPermissions: () -&gt; Unit, onChangePassword: () -&gt; Unit, onToggleActive: (Boolean) -&gt; Unit, onDelete: () -&gt; Unit, )</ID>
     <ID>LongParameterList:VariantEditorDialog.kt$( viewModel: ProductsViewModel, product: Product, existing: ProductVariantView?, stockItems: List&lt;StockItem&gt;, currencySymbol: String, onDismiss: () -&gt; Unit, onSaved: () -&gt; Unit, )</ID>
     <ID>LongParameterList:VariantRecipeOperations.kt$VariantRecipeOperations$( private val scope: CoroutineScope, private val repository: PosRepository, private val permissions: PermissionGate, private val getProductById: suspend (Long) -&gt; Product?, private val loadProductCostAnalysis: (Product) -&gt; Unit, private val logFailure: (Throwable) -&gt; Unit, private val userMessage: (Throwable?, String) -&gt; String, )</ID>
@@ -878,6 +906,7 @@
     <ID>LoopWithTooManyJumpStatements:SyncMergeEngine.kt$SyncMergeEngine$for</ID>
     <ID>LoopWithTooManyJumpStatements:SyncPayloadConverter.kt$SyncPayloadConverter$for</ID>
     <ID>LoopWithTooManyJumpStatements:SyncPayloadConverter.kt$SyncPayloadConverter$while</ID>
+    <ID>LoopWithTooManyJumpStatements:TableMap.kt$TableMapRules$for</ID>
     <ID>MagicNumber:ActiveShiftTabContent.kt$1.3f</ID>
     <ID>MagicNumber:AddEditProductDialog.kt$5.0</ID>
     <ID>MagicNumber:AppSettingsBackupSection.kt$168</ID>
@@ -1222,6 +1251,7 @@
     <ID>MagicNumber:PrinterConfig.kt$PrinterConfigManager$32</ID>
     <ID>MagicNumber:PrinterConfig.kt$PrinterConfigManager$42</ID>
     <ID>MagicNumber:PrinterConfig.kt$PrinterConfigManager$58</ID>
+    <ID>MagicNumber:PrinterDiscoveryDialog.kt$0.95f</ID>
     <ID>MagicNumber:PrinterEscPosCommands.kt$PrinterEscPosCommands$0x0A</ID>
     <ID>MagicNumber:PrinterEscPosCommands.kt$PrinterEscPosCommands$0x11</ID>
     <ID>MagicNumber:PrinterEscPosCommands.kt$PrinterEscPosCommands$0x19</ID>
@@ -1237,6 +1267,38 @@
     <ID>MagicNumber:PrinterEscPosCommands.kt$PrinterEscPosCommands$0xFA</ID>
     <ID>MagicNumber:PrinterEscPosCommands.kt$PrinterEscPosCommands$22</ID>
     <ID>MagicNumber:PrinterEscPosCommands.kt$PrinterEscPosCommands$70</ID>
+    <ID>MagicNumber:PrinterGuesser.kt$PrinterGuesser$0x0100</ID>
+    <ID>MagicNumber:PrinterGuesser.kt$PrinterGuesser$0x0200</ID>
+    <ID>MagicNumber:PrinterGuesser.kt$PrinterGuesser$0x0300</ID>
+    <ID>MagicNumber:PrinterGuesser.kt$PrinterGuesser$0x03F0</ID>
+    <ID>MagicNumber:PrinterGuesser.kt$PrinterGuesser$0x0400</ID>
+    <ID>MagicNumber:PrinterGuesser.kt$PrinterGuesser$0x0416</ID>
+    <ID>MagicNumber:PrinterGuesser.kt$PrinterGuesser$0x043D</ID>
+    <ID>MagicNumber:PrinterGuesser.kt$PrinterGuesser$0x0482</ID>
+    <ID>MagicNumber:PrinterGuesser.kt$PrinterGuesser$0x0483</ID>
+    <ID>MagicNumber:PrinterGuesser.kt$PrinterGuesser$0x04A9</ID>
+    <ID>MagicNumber:PrinterGuesser.kt$PrinterGuesser$0x04B8</ID>
+    <ID>MagicNumber:PrinterGuesser.kt$PrinterGuesser$0x04DD</ID>
+    <ID>MagicNumber:PrinterGuesser.kt$PrinterGuesser$0x04E8</ID>
+    <ID>MagicNumber:PrinterGuesser.kt$PrinterGuesser$0x04F9</ID>
+    <ID>MagicNumber:PrinterGuesser.kt$PrinterGuesser$0x0500</ID>
+    <ID>MagicNumber:PrinterGuesser.kt$PrinterGuesser$0x0519</ID>
+    <ID>MagicNumber:PrinterGuesser.kt$PrinterGuesser$0x05CA</ID>
+    <ID>MagicNumber:PrinterGuesser.kt$PrinterGuesser$0x06BC</ID>
+    <ID>MagicNumber:PrinterGuesser.kt$PrinterGuesser$0x0700</ID>
+    <ID>MagicNumber:PrinterGuesser.kt$PrinterGuesser$0x0800</ID>
+    <ID>MagicNumber:PrinterGuesser.kt$PrinterGuesser$0x0900</ID>
+    <ID>MagicNumber:PrinterGuesser.kt$PrinterGuesser$0x0924</ID>
+    <ID>MagicNumber:PrinterGuesser.kt$PrinterGuesser$0x0DD4</ID>
+    <ID>MagicNumber:PrinterGuesser.kt$PrinterGuesser$0x0FE6</ID>
+    <ID>MagicNumber:PrinterGuesser.kt$PrinterGuesser$0x132B</ID>
+    <ID>MagicNumber:PrinterGuesser.kt$PrinterGuesser$0x1504</ID>
+    <ID>MagicNumber:PrinterGuesser.kt$PrinterGuesser$0x154F</ID>
+    <ID>MagicNumber:PrinterGuesser.kt$PrinterGuesser$0x1D90</ID>
+    <ID>MagicNumber:PrinterGuesser.kt$PrinterGuesser$0x1FC9</ID>
+    <ID>MagicNumber:PrinterGuesser.kt$PrinterGuesser$0x20D1</ID>
+    <ID>MagicNumber:PrinterGuesser.kt$PrinterGuesser$0x28E9</ID>
+    <ID>MagicNumber:PrinterGuesser.kt$PrinterGuesser$0x6868</ID>
     <ID>MagicNumber:PrinterPaperCard.kt$130</ID>
     <ID>MagicNumber:PrinterPaperCard.kt$160</ID>
     <ID>MagicNumber:PrinterPaperCard.kt$190</ID>
@@ -1263,6 +1325,11 @@
     <ID>MagicNumber:PrinterStationDialog.kt$5</ID>
     <ID>MagicNumber:PrinterStationDialog.kt$80</ID>
     <ID>MagicNumber:PrinterStationDialog.kt$9100</ID>
+    <ID>MagicNumber:PrinterTestPage.kt$PrinterTestPage$0x40</ID>
+    <ID>MagicNumber:PrinterTestPage.kt$PrinterTestPage$0x42</ID>
+    <ID>MagicNumber:PrinterTestPage.kt$PrinterTestPage$0x45</ID>
+    <ID>MagicNumber:PrinterTestPage.kt$PrinterTestPage$0x56</ID>
+    <ID>MagicNumber:PrinterTestPage.kt$PrinterTestPage$0x61</ID>
     <ID>MagicNumber:PrinterTicketsAndLabels.kt$PrinterTicketsAndLabels$32</ID>
     <ID>MagicNumber:PrinterTicketsAndLabels.kt$PrinterTicketsAndLabels$42</ID>
     <ID>MagicNumber:PrinterTicketsAndLabels.kt$PrinterTicketsAndLabels$58</ID>
@@ -1395,9 +1462,6 @@
     <ID>MagicNumber:ReportChartView.kt$0.1f</ID>
     <ID>MagicNumber:ReportChartView.kt$0.8f</ID>
     <ID>MagicNumber:ReportExporter.kt$ReportExporter$1.2f</ID>
-    <ID>MagicNumber:ReportExporter.kt$ReportExporter$3</ID>
-    <ID>MagicNumber:ReportExporter.kt$ReportExporter$4</ID>
-    <ID>MagicNumber:ReportExporter.kt$ReportExporter$500</ID>
     <ID>MagicNumber:ReportExporter.kt$ReportExporter$60</ID>
     <ID>MagicNumber:ReportModels.kt$FinancialSummary$100.0</ID>
     <ID>MagicNumber:ReportOperations.kt$ReportOperations$60</ID>
@@ -1421,7 +1485,6 @@
     <ID>MagicNumber:ReportRenderer.kt$ReportRenderer$4</ID>
     <ID>MagicNumber:ReportRenderer.kt$ReportRenderer$50</ID>
     <ID>MagicNumber:ReportRenderer.kt$ReportRenderer$595</ID>
-    <ID>MagicNumber:ReportRenderer.kt$ReportRenderer$6</ID>
     <ID>MagicNumber:ReportRenderer.kt$ReportRenderer$60</ID>
     <ID>MagicNumber:ReportRenderer.kt$ReportRenderer$6f</ID>
     <ID>MagicNumber:ReportRenderer.kt$ReportRenderer$842</ID>
@@ -1458,6 +1521,7 @@
     <ID>MagicNumber:StockStrategy.kt$RecipeStockStrategy$1000</ID>
     <ID>MagicNumber:StoreSalesReports.kt$SalesStoreReports$1.1f</ID>
     <ID>MagicNumber:StoreSalesReports.kt$SalesStoreReports$1.5f</ID>
+    <ID>MagicNumber:SubnetPlan.kt$SubnetPlan$3</ID>
     <ID>MagicNumber:SupplierPaymentReports.kt$SupplierPaymentReports$0.9f</ID>
     <ID>MagicNumber:SupplierPaymentReports.kt$SupplierPaymentReports$1.1f</ID>
     <ID>MagicNumber:SupplierPaymentReports.kt$SupplierPaymentReports$1.2f</ID>
@@ -1499,6 +1563,11 @@
     <ID>MagicNumber:SyncTransport.kt$DriveSyncTransport$500</ID>
     <ID>MagicNumber:SyncTransport.kt$DriveSyncTransport$599</ID>
     <ID>MagicNumber:SyncUiHelpers.kt$0xFFB45309</ID>
+    <ID>MagicNumber:TableMap.kt$TableMapRules$10</ID>
+    <ID>MagicNumber:TableMap.kt$TableMapRules$4</ID>
+    <ID>MagicNumber:TableMap.kt$TableMapRules$6</ID>
+    <ID>MagicNumber:TableMap.kt$TableMapRules$88</ID>
+    <ID>MagicNumber:TableMap.kt$TableMapRules$92</ID>
     <ID>MagicNumber:TaxReturnReports.kt$TaxReturnReports$0.8f</ID>
     <ID>MagicNumber:TaxReturnReports.kt$TaxReturnReports$1.2f</ID>
     <ID>MagicNumber:TaxReturnReports.kt$TaxReturnReports$1.5f</ID>
@@ -1536,11 +1605,6 @@
     <ID>MatchingDeclarationName:UserModels.kt$User</ID>
     <ID>MaxLineLength:ActivationScreen.kt$else -&gt; "مفتاح غير صالح، تأكد من نسخه كاملاً بدون مسافات زائدة (بصمة التطبيق: ${LicenseManager.keyFingerprint()})"</ID>
     <ID>MaxLineLength:ActiveShiftTabContent.kt$Icon(Icons.Default.AccountBalanceWallet, contentDescription = null, tint = Sky400, modifier = Modifier.size(20.dp))</ID>
-    <ID>MaxLineLength:ActiveShiftTabContent.kt$Text("بدء وردية جديدة", fontWeight = FontWeight.Bold, fontSize = 15.sp, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)</ID>
-    <ID>MaxLineLength:ActiveShiftTabContent.kt$Text("تقفيل الوردية", fontWeight = FontWeight.Bold, color = Color.White, fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)</ID>
-    <ID>MaxLineLength:ActiveShiftTabContent.kt$Text("معاينة تقرير X", fontWeight = FontWeight.Bold, color = PosPrimary, fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)</ID>
-    <ID>MaxLineLength:ActiveShiftTabContent.kt$text = "= عهدة البداية (${Money.format(activeShift.openingCash)}) + نقدية المبيعات (${Money.format(liveStats.currentCashSales)}) - المرتجعات (${Money.format(liveStats.currentReturns)}) - المصروفات (${Money.format(liveStats.currentExpenses)})"</ID>
-    <ID>MaxLineLength:AddEditCategoryDialog.kt$text = "تنبيه: يوجد $productCount صنف مرتبط بهذه الفئة. بحذف الفئة ستصبح هذه الأصناف بلا فئة محددة وستظهر في تبويب «الكل»."</ID>
     <ID>MaxLineLength:AddEditProductDialog.kt$Card</ID>
     <ID>MaxLineLength:AddEditProductDialog.kt$OutlinedTextField(value = costInput, onValueChange = { costInput = it }, label = { Text("التكلفة ($currencySymbol)") }, modifier = Modifier.weight(1f), keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal))</ID>
     <ID>MaxLineLength:AddEditProductDialog.kt$OutlinedTextField(value = minStockInput, onValueChange = { minStockInput = it }, label = { Text("تنبيه النقص") }, modifier = Modifier.weight(1f), keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal))</ID>
@@ -1549,10 +1613,6 @@
     <ID>MaxLineLength:AddEditProductDialog.kt$OutlinedTextField(value = stockInput, onValueChange = { stockInput = it }, label = { Text("المخزون") }, modifier = Modifier.weight(1f), keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal))</ID>
     <ID>MaxLineLength:AddEditProductDialog.kt$options = listOf(CategoryNames.NONE_LABEL) + existingCategories.filter { it != CategoryNames.ALL &amp;&amp; it != CategoryNames.NONE_LABEL }</ID>
     <ID>MaxLineLength:AddEditProductDialog.kt$trailingIcon = { if (productView == null) ExposedDropdownMenuDefaults.TrailingIcon(expanded = trackingModeExpanded) }</ID>
-    <ID>MaxLineLength:AddOrEditUserDialog.kt$Text("إلغاء", color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)</ID>
-    <ID>MaxLineLength:AddOrEditUserDialog.kt$Text("تخصيص الصلاحيات الفردية بالتفصيل:", fontSize = 13.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)</ID>
-    <ID>MaxLineLength:AddOrEditUserDialog.kt$Text("قوالب الصلاحيات الجاهزة:", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)</ID>
-    <ID>MaxLineLength:AddOrEditUserDialog.kt$Text(if (isEdit) "حفظ التعديلات" else "إضافة المستخدم", maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)</ID>
     <ID>MaxLineLength:AddOrEditUserDialog.kt$label = { Text(rLabel, fontSize = 11.sp, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false) }</ID>
     <ID>MaxLineLength:AddOrEditUserDialog.kt$var canAccessInventory by remember { mutableStateOf(user?.canAccessInventory ?: (role == UserRole.ADMIN || role == UserRole.INVENTORY_MANAGER)) }</ID>
     <ID>MaxLineLength:AddOrEditUserDialog.kt$var canAccessPurchases by remember { mutableStateOf(user?.canAccessPurchases ?: (role == UserRole.ADMIN || role == UserRole.INVENTORY_MANAGER)) }</ID>
@@ -1643,34 +1703,16 @@
     <ID>MaxLineLength:AppIconsPartC.kt$"m1 9 2 2c4.97-4.97 13.03-4.97 18 0l2-2C16.93 2.93 7.08 2.93 1 9zm8 8 3 3 3-3a4.237 4.237 0 0 0-6 0zm-4-4 2 2a7.074 7.074 0 0 1 10 0l2-2C15.14 9.14 8.87 9.14 5 13z"</ID>
     <ID>MaxLineLength:AppIconsPartC.kt$"m21.9 8.89-1.05-4.37c-.22-.9-1-1.52-1.91-1.52H5.05c-.9 0-1.69.63-1.9 1.52L2.1 8.89c-.24 1.02-.02 2.06.62 2.88.08.11.19.19.28.29V19c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2v-6.94c.09-.09.2-.18.28-.28.64-.82.87-1.87.62-2.89zm-2.99-3.9 1.05 4.37c.1.42.01.84-.25 1.17-.14.18-.44.47-.94.47-.61 0-1.14-.49-1.21-1.14L16.98 5l1.93-.01zM13 5h1.96l.54 4.52c.05.39-.07.78-.33 1.07-.22.26-.54.41-.95.41-.67 0-1.22-.59-1.22-1.31V5zM8.49 9.52 9.04 5H11v4.69c0 .72-.55 1.31-1.29 1.31-.34 0-.65-.15-.89-.41a1.42 1.42 0 0 1-.33-1.07zm-4.45-.16L5.05 5h1.97l-.58 4.86c-.08.65-.6 1.14-1.21 1.14-.49 0-.8-.29-.93-.47-.27-.32-.36-.75-.26-1.17zM5 19v-6.03c.08.01.15.03.23.03.87 0 1.66-.36 2.24-.95.6.6 1.4.95 2.31.95.87 0 1.65-.36 2.23-.93.59.57 1.39.93 2.29.93.84 0 1.64-.35 2.24-.95.58.59 1.37.95 2.24.95.08 0 .15-.02.23-.03V19H5z"</ID>
     <ID>MaxLineLength:AppIconsPartC.kt$"m23 12-2.44-2.79.34-3.69-3.61-.82-1.89-3.2L12 2.96 8.6 1.5 6.71 4.69 3.1 5.5l.34 3.7L1 12l2.44 2.79-.34 3.7 3.61.82L8.6 22.5l3.4-1.47 3.4 1.46 1.89-3.19 3.61-.82-.34-3.69L23 12zm-12.91 4.72-3.8-3.81 1.48-1.48 2.32 2.33 5.85-5.87 1.48 1.48-7.33 7.35z"</ID>
-    <ID>MaxLineLength:AppSettingsBackupSection.kt$label = { Text("الفترة (1–168 ساعة)", fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false) }</ID>
-    <ID>MaxLineLength:AppSettingsBackupSection.kt$text = if (settings.backupDirectoryUri.isBlank()) "اختيار مجلد النسخ الاحتياطي" else "تغيير مجلد النسخ الاحتياطي"</ID>
-    <ID>MaxLineLength:AppSettingsFactoryResetSection.kt$"هل أنت متأكد تماماً من رغبتك في حذف وتصفير قاعدة البيانات بالكامل؟ سيتم تسجيل خروجك وسيعود التطبيق لحالته الأولية لإنشاء حساب المدير والوردية من جديد."</ID>
     <ID>MaxLineLength:AppSettingsFactoryResetSection.kt$Toast.makeText(context, "تمت تهيئة المصنع وإعادة تعيين التطبيق بالكامل بنجاح!", Toast.LENGTH_LONG).show()</ID>
     <ID>MaxLineLength:AppSettingsFactoryResetSection.kt$Toast.makeText(context, "فشلت عملية إعادة التعيين، يرجى المحاولة لاحقاً.", Toast.LENGTH_SHORT).show()</ID>
-    <ID>MaxLineLength:AppSettingsFactoryResetSection.kt$text = "تحذير: هذا الإجراء سيقوم بحذف كافة الفواتير والمبيعات والمخازن والوردية الحالية وحسابات الكاشير تماماً. لا يمكن التراجع عن هذا الإجراء بعد تنفيذه."</ID>
-    <ID>MaxLineLength:AppSettingsHeaderItems.kt$Text("الافتراضي", fontSize = 12.sp, color = Slate600, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)</ID>
-    <ID>MaxLineLength:AppSettingsHeaderItems.kt$Text("تفعيل الكل", fontSize = 12.sp, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)</ID>
-    <ID>MaxLineLength:AppSettingsHeaderItems.kt$placeholder = { Text("بحث عن ميزة معينة...", fontSize = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false) }</ID>
-    <ID>MaxLineLength:AppSettingsIdentitySection.kt$label = { Text("اسم النشاط التجاري / المطعم", fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false) }</ID>
-    <ID>MaxLineLength:AppSettingsIdentitySection.kt$label = { Text("رمز العملة المطبقة (مثال: ج.م ، ر.س ، $)", fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false) }</ID>
     <ID>MaxLineLength:AppSettingsIdentitySection.kt$val currentSectorPair = sectors.firstOrNull { it.first == settings.businessSector } ?: (settings.businessSector to settings.businessSector)</ID>
+    <ID>MaxLineLength:AppSettingsManager.kt$AppSettings$// --- 6.4 اكتشاف الطابعات تلقائياً (خطة الطاولات، المرحلة 9): افتراضيها false فيبقى السلوك الحالي كما هو. بتحتاج محطات الطباعة المتعددة كمان ---</ID>
     <ID>MaxLineLength:AppSettingsManager.kt$AppSettingsManager$fun</ID>
-    <ID>MaxLineLength:AppSettingsOpsSections.kt$description = "إظهار نوع منتج «وصفة» وشاشة الوصفات في الرئيسية والقائمة الجانبية. عند التعطيل لا يمكن إنشاء منتجات جديدة بوصفة"</ID>
-    <ID>MaxLineLength:AppSettingsPosSection.kt$Text("صوت الباركود 🔔", fontSize = 11.sp, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)</ID>
-    <ID>MaxLineLength:AppSettingsPosSection.kt$Text("صوت السلة 🛒", fontSize = 11.sp, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)</ID>
-    <ID>MaxLineLength:AppSettingsPosSection.kt$label = { Text("نسبة الضريبة (%)", fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false) }</ID>
     <ID>MaxLineLength:AppSettingsSearch.kt$AppSettingsKeywords$"طاولات ترابيزة رقم الطاولة دفع مجزأ تقسيم آجل اجل ديون دين ولاء نقاط تعليق معلقة فواتير سفري تيك اواي takeaway دليفري توصيل delivery "</ID>
     <ID>MaxLineLength:ArabicIngredientCard.kt$containerColor = if (isLowStock) MaterialTheme.colorScheme.errorContainer.copy(alpha = 0.15f) else MaterialTheme.colorScheme.surface</ID>
-    <ID>MaxLineLength:ArabicIngredientCard.kt$text = "تنبيه: الرصيد الحالي أقل من حد الأمان المحدد (${Qty.format(ingredient.minStockAlert, ingredient.unit)})"</ID>
-    <ID>MaxLineLength:ArabicIngredientCard.kt$text = "سعر التكلفة: ${Money.formatCost(ingredient.costPerUnitMilli, false, currencySymbol)} $currencySymbol / ${ingredient.unit}"</ID>
     <ID>MaxLineLength:BackupOperations.kt$BackupOperations$"فشل استرجاع النسخة: الملف يحتوي على ${violations.size} مخالفة في ربط المخزون بالمنتجات (${first.messageArabic}). تم إلغاء الاستعادة لحماية البيانات."</ID>
     <ID>MaxLineLength:BackupOperations.kt$BackupOperations$"فشل الاسترجاع: الملف يحتوي على ${violations.size} مخالفة في ربط المخزون بالمنتجات (${first.messageArabic}). تم إلغاء الاستعادة لحماية البيانات."</ID>
     <ID>MaxLineLength:BackupRestoreScreen.kt$Text("حفظ النسخة", fontWeight = FontWeight.Bold, fontSize = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)</ID>
-    <ID>MaxLineLength:BackupRestoreScreen.kt$text = "اختر ملف النسخة الاحتياطية المحفوظ سابقاً لاستعادة جميع بيانات النظام بدقة. سيتم استبدال البيانات الحالية بالبيانات المسترجعة."</ID>
-    <ID>MaxLineLength:BackupRestoreScreen.kt$text = "تقوم هذه العملية بإنشاء ملف نسخة احتياطية آمن وشامل يحتوي على كل المنتجات، المكونات، شجرة الوصفات، الفواتير، العملاء، الموردين، والمصروفات. يمكنك حفظه في Google Drive أو الهاتف ومشاركته."</ID>
-    <ID>MaxLineLength:BackupRestoreScreen.kt$text = "تلميح: عند الضغط على حفظ، يمكنك اختيار مجلد Google Drive من القائمة الجانبية لنافذة حفظ الملفات في أندرويد لحفظها مباشرة في السحابة."</ID>
-    <ID>MaxLineLength:BackupRestoreScreen.kt$text = "تنبيه: سيتم استبدال كافة البيانات المسجلة حالياً بالبيانات الموجودة في ملف النسخة الاحتياطية المسترجعة.\n\nهل أنت متأكد من رغبتك في المتابعة؟"</ID>
     <ID>MaxLineLength:BackupRoundTripTest.kt$BackupRoundTripTest$dao.stockIn(itemId, q(50.0), unitCost = c(12.0), type = "PURCHASE", refType = "PURCHASE", refId = 10L, batchNumber = "B-02", expiryDate = "2027-06-01")</ID>
     <ID>MaxLineLength:CallerIdComponents.kt$Icon(Icons.Default.History, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(14.dp))</ID>
     <ID>MaxLineLength:CallerIdComponents.kt$Text("تسجيل عميل جديد", fontSize = 13.sp, color = Color.White, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)</ID>
@@ -1678,14 +1720,11 @@
     <ID>MaxLineLength:CallerIdComponents.kt$Text("فتح فاتورة دليفري", fontSize = 13.sp, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)</ID>
     <ID>MaxLineLength:CallerIdComponents.kt$Toast.makeText(context, "تم تسجيل العميل (${savedCustomer.name}) وربطه بالفاتورة بنجاح!", Toast.LENGTH_LONG).show()</ID>
     <ID>MaxLineLength:CallerIdComponents.kt$text = "العنوان: ${if (isRegistered &amp;&amp; !customer?.address.isNullOrBlank()) customer?.address else "غير مسجل (سيتم حفظه في الفاتورة)"}"</ID>
-    <ID>MaxLineLength:CameraPermissionDeniedFullScreen.kt$Text("المتابعة بالإدخال اليدوي", fontWeight = FontWeight.Bold, color = Color.White, fontSize = 14.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)</ID>
     <ID>MaxLineLength:CancelInvoiceDialog.kt$placeholder = { Text(if (selectedTab == 0) "بحث برقم الفاتورة أو العميل..." else "بحث برقم الفاتورة أو المورد...", maxLines = 1, overflow = TextOverflow.Ellipsis) }</ID>
-    <ID>MaxLineLength:CancelInvoiceDialog.kt$text = "عند تأكيد الإلغاء سيتم فوراً:\n1. إرجاع جميع كميات المواد المباعة إلى المخزون تلقائياً.\n2. خصم المبلغ من رصيد الصندوق وإثبات حركة استرداد نقدية.\n3. تغيير حالة الفاتورة إلى 'ملغاة'."</ID>
     <ID>MaxLineLength:CancelInvoiceDialog.kt$text = "عند تأكيد الإلغاء سيتم فوراً:\n1. خصم المواد الموردة من المخزون تلقائياً.\n2. استرجاع المبلغ المسدد نقداً (${Money.format(targetInvoice.paidAmount)} ${appSettings.currencySymbol}) إلى خزينة الصندوق.\n3. خصم المتبقي الآجل من رصيد ومستحقات المورد.\n4. تغيير حالة الفاتورة إلى 'ملغاة'."</ID>
     <ID>MaxLineLength:CancelInvoiceDialog.kt$text = "فواتير المشتريات (${purchaseInvoices.count { it.paymentStatus != PurchasePaymentStatus.CANCELLED }})"</ID>
     <ID>MaxLineLength:CancelInvoiceDialog.kt$text = if (selectedTab == 0) "إلغاء الفاتورة واسترجاع المواد للمخزون وتسوية الصندوق" else "إلغاء فاتورة التوريد وخصم المواد من المخزون واسترداد المبالغ"</ID>
     <ID>MaxLineLength:CancelInvoiceDialog.kt$value = Money.format((Money.multiplyPriceByQty(it.unitPrice, it.quantity) - it.discountAmount).coerceAtLeast(0L))</ID>
-    <ID>MaxLineLength:CartCustomerCard.kt$text = "تم استبدال $redeemedPoints نقطة (-${redeemedPoints / 10} ${appSettings.currencySymbol})"</ID>
     <ID>MaxLineLength:CartCustomerSections.kt$color = if (orderDiscountType != DiscountType.NONE) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurface</ID>
     <ID>MaxLineLength:CartCustomerSections.kt$containerColor = if (orderDiscountType != DiscountType.NONE) MaterialTheme.colorScheme.errorContainer.copy(alpha = 0.35f) else MaterialTheme.colorScheme.surfaceVariant</ID>
     <ID>MaxLineLength:CartCustomerSections.kt$if (orderDiscountType != DiscountType.NONE) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.outlineVariant</ID>
@@ -1696,25 +1735,13 @@
     <ID>MaxLineLength:CartTotalsAndActions.kt$Text("+${Money.format(activeDeliveryFee)} ${appSettings.currencySymbol}", color = Amber600, fontSize = 12.sp, fontWeight = FontWeight.Bold)</ID>
     <ID>MaxLineLength:CartTotalsAndActions.kt$Text("-${Money.format(itemDiscountsSum)} ${appSettings.currencySymbol}", color = Red600, fontSize = 12.sp, fontWeight = FontWeight.Bold)</ID>
     <ID>MaxLineLength:CartTotalsAndActions.kt$Text("-${Money.format(orderDiscountAmt)} ${appSettings.currencySymbol}", color = Red600, fontSize = 12.sp, fontWeight = FontWeight.Bold)</ID>
-    <ID>MaxLineLength:CartTotalsAndActions.kt$Text("ضريبة القيمة المضافة (${appSettings.vatRatePercent}%):", color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 12.sp)</ID>
     <ID>MaxLineLength:CartTotalsAndActions.kt$qrPaid = if (uiState.selectedPaymentMethod != PaymentMethod.CASH &amp;&amp; uiState.selectedPaymentMethod != PaymentMethod.CARD) total else 0L</ID>
-    <ID>MaxLineLength:CashDrawerScreen.kt$Text("إلغاء", color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)</ID>
-    <ID>MaxLineLength:CashDrawerScreen.kt$Text("تأكيد", fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)</ID>
     <ID>MaxLineLength:CashDrawerScreen.kt$containerColor = if (adjustmentType == "IN") PosSuccess else MaterialTheme.colorScheme.surfaceVariant</ID>
     <ID>MaxLineLength:CashDrawerScreen.kt$containerColor = if (adjustmentType == "OUT") PosDanger else MaterialTheme.colorScheme.surfaceVariant</ID>
-    <ID>MaxLineLength:CashDrawerScreen.kt$label = { Text("المبلغ (${appSettings.currencySymbol})", maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false) }</ID>
     <ID>MaxLineLength:CashMovementReports.kt$"كل حركات الدرج النقدي: وارد (إيداع، مبيعات نقدية، عهدة افتتاحية، سداد عملاء...) وصادر (سحب، مصروفات، مرتجعات نقدية، سداد موردين، إغلاق وردية...)."</ID>
     <ID>MaxLineLength:CashMovementReports.kt$"لا يوجد دفتر حركات للبطاقة، فتُشتق حركتها من الفواتير (الجزء المدفوع بالبطاقة) ودفعات سداد العملاء والمرتجعات المردودة على البطاقة."</ID>
-    <ID>MaxLineLength:CreatePurchaseReturnTab.kt$"المستلم: ${item.quantity.formatQty()} ${item.unit} • المتبقي للإرجاع: ${maxQty.formatQty()} ${item.unit}"</ID>
-    <ID>MaxLineLength:CreatePurchaseReturnTab.kt$FilterChip(selected = refundMethod != "CASH", onClick = { refundMethod = "SUPPLIER_BALANCE" }, label = { Text("خصم من حساب المورد") })</ID>
     <ID>MaxLineLength:CreatePurchaseReturnTab.kt$Toast.makeText(context, if (success) "$message (${Money.format(amount)} $currency)" else message, Toast.LENGTH_LONG).show()</ID>
-    <ID>MaxLineLength:CustomerCard.kt$text = if (customer.creditBalance &gt; 0L) "عليه: ${Money.format(customer.creditBalance)}" else "له: ${Money.format(-customer.creditBalance)}"</ID>
     <ID>MaxLineLength:CustomerInvoiceReports.kt$CustomerInvoiceReports$"الفواتير الملغاة مستبعدة (انظر تقرير الفواتير الملغاة). المدفوع = الإجمالي − الآجل وقت البيع، ولا يشمل ما سُدِّد لاحقًا."</ID>
-    <ID>MaxLineLength:CustomerProfileContactsCard.kt$Icon(Icons.Default.Delete, contentDescription = "حذف", modifier = Modifier.size(14.dp), tint = MaterialTheme.colorScheme.error.copy(alpha = 0.8f))</ID>
-    <ID>MaxLineLength:CustomerProfileContactsCard.kt$Icon(Icons.Default.Edit, contentDescription = "إضافة العنوان الرئيسي", modifier = Modifier.size(14.dp), tint = PosPrimary.copy(alpha = 0.8f))</ID>
-    <ID>MaxLineLength:CustomerProfileContactsCard.kt$Icon(Icons.Default.Edit, contentDescription = "تعديل العنوان الرئيسي", modifier = Modifier.size(14.dp), tint = PosPrimary.copy(alpha = 0.8f))</ID>
-    <ID>MaxLineLength:CustomerProfileContactsCard.kt$Icon(Icons.Default.Edit, contentDescription = "تعديل الهاتف الرئيسي", modifier = Modifier.size(14.dp), tint = PosPrimary.copy(alpha = 0.8f))</ID>
-    <ID>MaxLineLength:CustomerProfileContactsCard.kt$Icon(Icons.Default.Edit, contentDescription = "تعديل", modifier = Modifier.size(14.dp), tint = PosPrimary.copy(alpha = 0.8f))</ID>
     <ID>MaxLineLength:CustomerProfileContactsCard.kt$Icon(Icons.Default.LocationOn, contentDescription = null, modifier = Modifier.size(14.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)</ID>
     <ID>MaxLineLength:CustomerProfileContactsCard.kt$Icon(Icons.Default.Phone, contentDescription = null, modifier = Modifier.size(14.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)</ID>
     <ID>MaxLineLength:CustomerTransactionReports.kt$CustomerTransactionReports$"كل صف = مبلغ ردّه المتجر للعميل (نقدًا أو بطاقة) عن مرتجع. الراجع على حساب العميل لا يُعدّ صرفًا، ويظهر في كشف الحساب."</ID>
@@ -1726,54 +1753,18 @@
     <ID>MaxLineLength:DashboardDrawerSections.kt$badgeTextColor = if (activeShift != null) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onErrorContainer</ID>
     <ID>MaxLineLength:DiscountDialogs.kt$var discountType by remember { mutableStateOf(if (item.itemDiscountType != DiscountType.NONE) item.itemDiscountType else DiscountType.PERCENTAGE) }</ID>
     <ID>MaxLineLength:DrawerExtraDialogs.kt$modifier = Modifier.fillMaxWidth().clickable { invoicePreview.showPurchase(suppliersViewModel, inv) }</ID>
-    <ID>MaxLineLength:DrawerInfoDialogs.kt$"نظام سحابي ومحلي متكامل لإدارة نقاط البيع، المخزون، التكاليف، وفواتير الكاشير مع دعم الطابعات الحرارية وكاميرا الباركود."</ID>
     <ID>MaxLineLength:ExpensesScreen.kt$Text("إلغاء", color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)</ID>
     <ID>MaxLineLength:ExpensesScreen.kt$Text(if (isSavingExpense) "جارٍ الحفظ..." else "حفظ", fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)</ID>
     <ID>MaxLineLength:ExpensesScreen.kt$Toast.makeText(context, if (success) "تم حذف المصروف واسترجاع المبلغ للخزينة بنجاح" else "تعذر حذف المصروف؛ تأكد من الصلاحيات", Toast.LENGTH_SHORT).show()</ID>
     <ID>MaxLineLength:ExpensesScreen.kt$text = { Text("هل أنت متأكد من حذف مصروف \"" + exp.title + "\" بقيمة " + Money.format(exp.amount) + " " + appSettings.currencySymbol + "؟ سيتم استرجاع المبلغ إلى الخزينة تلقائياً.") }</ID>
     <ID>MaxLineLength:ExportSourceReports.kt$LegacyListReports$private fun isPurchaseCancelled(invoice: PurchaseInvoice): Boolean</ID>
-    <ID>MaxLineLength:FinancialSummaryTab.kt$ArabicReportStatRow(label = "إجمالي الربح التشغيلي (Gross Profit)", value = "${Money.format(grossProfit)} $currencySymbol", color = PosSuccess, isBold = true)</ID>
-    <ID>MaxLineLength:FinancialSummaryTab.kt$ArabicReportStatRow(label = "إجمالي المبيعات الشاملة", value = "${Money.format(totalGrossSales)} $currencySymbol", color = PosPrimary, isBold = true)</ID>
-    <ID>MaxLineLength:FinancialSummaryTab.kt$ArabicReportStatRow(label = "إجمالي فواتير المشتريات الفعلية ($purchasesCount فاتورة، بدون الملغاة)", value = "${Money.format(totalPurchases)} $currencySymbol", color = PosPrimary, isBold = true)</ID>
-    <ID>MaxLineLength:FinancialSummaryTab.kt$ArabicReportStatRow(label = "إجمالي مديونيات ومستحقات الموردين الحالية", value = "${Money.format(totalSupplierDebt)} $currencySymbol", color = if (totalSupplierDebt &gt; 0L) PosDanger else PosSuccess)</ID>
-    <ID>MaxLineLength:FinancialSummaryTab.kt$ArabicReportStatRow(label = "الخصومات والتخفيضات الممنوحة", value = "-${Money.format(totalDiscounts)} $currencySymbol", color = PosDanger)</ID>
-    <ID>MaxLineLength:FinancialSummaryTab.kt$ArabicReportStatRow(label = "القيمة الإجمالية للمخزون الحالي بالمستودع", value = "${Money.format(inventoryValuation)} $currencySymbol", color = PosSecondary)</ID>
-    <ID>MaxLineLength:FinancialSummaryTab.kt$ArabicReportStatRow(label = "المصروفات والنثريات التشغيلية", value = "-${Money.format(totalExpenses)} $currencySymbol", color = PosDanger)</ID>
-    <ID>MaxLineLength:FinancialSummaryTab.kt$ArabicReportStatRow(label = "تكلفة المكونات والمواد المباعة (COGS)", value = "-${Money.format(totalFoodCost)} $currencySymbol", color = PosDanger)</ID>
-    <ID>MaxLineLength:FinancialSummaryTab.kt$ArabicReportStatRow(label = "تكلفة المواد المرتجعة للمخزون", value = "+${Money.format(restockedCost)} $currencySymbol", color = PosSuccess)</ID>
-    <ID>MaxLineLength:FinancialSummaryTab.kt$ArabicReportStatRow(label = "رسوم التوصيل المحصلة", value = "+${Money.format(totalDeliveryFees)} $currencySymbol", color = PosSuccess)</ID>
-    <ID>MaxLineLength:FinancialSummaryTab.kt$ArabicReportStatRow(label = "صافي الربح الصافي النهائي", value = "${Money.format(netProfit)} $currencySymbol", color = if (netProfit &gt;= 0L) PosSuccess else PosDanger, isBold = true)</ID>
-    <ID>MaxLineLength:FinancialSummaryTab.kt$ArabicReportStatRow(label = "صافي المبيعات (بدون الضريبة)", value = "${Money.format(totalRevenueWithoutTax)} $currencySymbol", color = PosPrimary)</ID>
-    <ID>MaxLineLength:FinancialSummaryTab.kt$ArabicReportStatRow(label = "صافي المشتريات بعد المرتجعات", value = "${Money.format(totalPurchases - purchaseReturnsTotal)} $currencySymbol", color = PosPrimary, isBold = true)</ID>
-    <ID>MaxLineLength:FinancialSummaryTab.kt$ArabicReportStatRow(label = "ضريبة القيمة المضافة المحصلة", value = "${Money.format(totalTax)} $currencySymbol", color = MaterialTheme.colorScheme.onSurfaceVariant)</ID>
-    <ID>MaxLineLength:FinancialSummaryTab.kt$ArabicReportStatRow(label = "قيمة الطلبات الملغية ($cancelledSalesCount فاتورة)", value = "${Money.format(cancelledSalesValue)} $currencySymbol", color = PosDanger)</ID>
-    <ID>MaxLineLength:FinancialSummaryTab.kt$ArabicReportStatRow(label = "قيمة المرتجعات ($salesReturnsCount إشعار)", value = "${Money.format(totalRefunds)} $currencySymbol", color = PosDanger)</ID>
-    <ID>MaxLineLength:FinancialSummaryTab.kt$ArabicReportStatRow(label = "قيمة فواتير المشتريات الملغاة ($cancelledPurchasesCount فاتورة)", value = "${Money.format(cancelledPurchasesValue)} $currencySymbol", color = PosDanger)</ID>
-    <ID>MaxLineLength:FinancialSummaryTab.kt$ArabicReportStatRow(label = "مرتجعات المبيعات (بدون الضريبة)", value = "-${Money.format(refundedRevenueWithoutTax)} $currencySymbol", color = PosDanger)</ID>
-    <ID>MaxLineLength:FinancialSummaryTab.kt$ArabicReportStatRow(label = "مرتجعات المشتريات للموردين ($purchaseReturnsCount مرتجع)", value = "-${Money.format(purchaseReturnsTotal)} $currencySymbol", color = PosDanger)</ID>
-    <ID>MaxLineLength:FinancialSummaryTab.kt$ArabicReportStatRow(label = "🍽️ طلبات الصالة (محلي)", value = "$dineInCount طلب", color = MaterialTheme.colorScheme.onSurface)</ID>
-    <ID>MaxLineLength:FinancialSummaryTab.kt$ArabicReportStatRow(label = "💳 مبيعات بطاقات بنكية وشبكة", value = "${Money.format(cardSales)} $currencySymbol", color = PosPrimary)</ID>
-    <ID>MaxLineLength:FinancialSummaryTab.kt$ArabicReportStatRow(label = "💵 مبيعات نقدية (كاش)", value = "${Money.format(cashSales)} $currencySymbol", color = PosSuccess)</ID>
-    <ID>MaxLineLength:FinancialSummaryTab.kt$ArabicReportStatRow(label = "📒 مبيعات آجلة (على العملاء)", value = "${Money.format(creditSales)} $currencySymbol", color = PosDanger)</ID>
-    <ID>MaxLineLength:FinancialSummaryTab.kt$ArabicReportStatRow(label = "📱 مبيعات محفظة إلكترونية وQR", value = "${Money.format(qrSales)} $currencySymbol", color = Violet500)</ID>
-    <ID>MaxLineLength:FinancialSummaryTab.kt$ArabicReportStatRow(label = "🛍️ طلبات السفري (تيك أواي)", value = "$takeawayCount طلب", color = MaterialTheme.colorScheme.onSurface)</ID>
-    <ID>MaxLineLength:FinancialSummaryTab.kt$ArabicReportStatRow(label = "🛵 طلبات الدليفري (توصيل)", value = "$deliveryCount طلب", color = MaterialTheme.colorScheme.onSurface)</ID>
     <ID>MaxLineLength:HeldInvoicesUi.kt$Icon(Icons.Default.PauseCircle, contentDescription = null, tint = Color.LightGray, modifier = Modifier.size(48.dp))</ID>
-    <ID>MaxLineLength:HeldInvoicesUi.kt$Icon(Icons.Default.PlayArrow, contentDescription = "استرجاع", modifier = Modifier.size(16.dp))</ID>
-    <ID>MaxLineLength:HeldInvoicesUi.kt$val itemsSummary = itemDetails.cartItems.joinToString("، ") { "${it.quantity.formatQty()}x ${it.product.name}" }</ID>
-    <ID>MaxLineLength:InventoryDeleteDialog.kt$Text("حذف المادة الخام من المخزن", fontWeight = FontWeight.Bold, fontSize = 16.sp, color = MaterialTheme.colorScheme.onSurface)</ID>
     <ID>MaxLineLength:InventoryDeleteDialog.kt$Toast.makeText(context, "تعذر حذف المادة لوجود فواتير مبيعات أو مشتريات تاريخية مرتبطة بها", Toast.LENGTH_LONG).show()</ID>
     <ID>MaxLineLength:InventoryDeleteDialog.kt$Toast.makeText(context, "تم حذف المادة الخام وإلغاء جميع ارتباطاتها بنجاح", Toast.LENGTH_SHORT).show()</ID>
-    <ID>MaxLineLength:InventoryDeleteDialog.kt$text = "تنبيه: هذه المادة مرتبطة بوصفات تصنيع أو فواتير. يمكنك إزالة جميع ارتباطاتها والمسح نهائياً بالضغط على (حذف إجباري وتفريغ)."</ID>
-    <ID>MaxLineLength:InventoryIngredientList.kt$text = if (uiState.searchQuery.isNotBlank() || uiState.selectedFilter != "ALL") "لا توجد مواد خام تطابق البحث أو الفلتر المطلوب" else "لا توجد مواد خام مسجلة حالياً، أضف مادة للبدء"</ID>
     <ID>MaxLineLength:InventoryRestockDialog.kt$if (success) "تم تحديث المخزون والتكلفة وحركة الصندوق." else "تعذر تسجيل التوريد؛ تحقق من الكمية والتكلفة."</ID>
     <ID>MaxLineLength:InventorySearchFilters.kt$containerColor = if (lowStockItems.isNotEmpty()) PosDanger.copy(alpha = 0.12f) else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f)</ID>
     <ID>MaxLineLength:InventoryWasteDialog.kt$if (success) "تم تسجيل الهالك وخصمه من المخزون." else "تعذر تسجيل الهالك؛ راجع الكمية والصلاحية."</ID>
-    <ID>MaxLineLength:ItemCustomizationDialog.kt$Text("اختيارات سريعة مجهزة:", fontSize = 11.5.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurfaceVariant)</ID>
     <ID>MaxLineLength:ItemCustomizationDialog.kt$if</ID>
-    <ID>MaxLineLength:ItemCustomizationDialog.kt$listOf("بدون بصل", "سبايسي / حار", "بدون مخلل", "زيادة صوص", "مستوي جيداً", "بدون ثوم", "بدون طماطم", "بدون شطة")</ID>
-    <ID>MaxLineLength:ItemCustomizationDialog.kt$text = if (addonsExtraUnit &gt; 0) "+ إضافات: ${Money.format(addonsExtraUnit)} $currencySymbol" else "بدون إضافات"</ID>
-    <ID>MaxLineLength:ItemCustomizationDialog.kt$text = if (addonsExtraUnit &gt; 0) "حفظ وتطبيق (${Money.format(lineSubtotal)} $currencySymbol)" else "حفظ التعديلات"</ID>
     <ID>MaxLineLength:KitchenDisplayRepository.kt$KitchenDisplayRepository$suspend fun getKitchenOrderItems(orderIds: List&lt;Long&gt;): List&lt;OrderItem&gt;</ID>
     <ID>MaxLineLength:KitchenFieldsPersistenceTest.kt$KitchenFieldsPersistenceTest$sqlite.execSQL("INSERT INTO held_invoices (referenceNote, orderType, deliveryFee, discountType, discountValue, customerName, customerPhone, customerAddress, createdAt) VALUES ('x','DINE_IN',0,'NONE',0,'عميل','','',1)")</ID>
     <ID>MaxLineLength:KitchenOperations.kt$KitchenOperations$private fun describe(line: CartItem): String</ID>
@@ -1786,7 +1777,6 @@
     <ID>MaxLineLength:NewPurchaseTab.kt$PurchaseSummaryCard(uiState = uiState, viewModel = viewModel, editingPurchaseInvoice = editingPurchaseInvoice, invoiceSubtotal = invoiceSubtotal, context = context)</ID>
     <ID>MaxLineLength:OpenOrdersSummary.kt$OpenOrdersSummary.Companion$fun of(openTableNumbers: List&lt;String?&gt;): OpenOrdersSummary</ID>
     <ID>MaxLineLength:OrderDao.kt$OrderDao$"SELECT order_item_ingredients.* FROM order_item_ingredients INNER JOIN order_items ON order_items.id = order_item_ingredients.orderItemId WHERE order_items.orderId = :orderId"</ID>
-    <ID>MaxLineLength:OrderItemsReturnSelector.kt$Icon(Icons.Default.Remove, contentDescription = "إنقاص", modifier = Modifier.size(16.dp), tint = MaterialTheme.colorScheme.onSurface)</ID>
     <ID>MaxLineLength:OrdersListComponents.kt$containerColor = if (isCancelled) MaterialTheme.colorScheme.errorContainer.copy(alpha = 0.25f) else MaterialTheme.colorScheme.surface</ID>
     <ID>MaxLineLength:OrdersListComponents.kt$text = "${order.customerName} ${if (order.customerPhone.isNotBlank()) "(${order.customerPhone})" else ""} • ${formattedDate.asLtr()}"</ID>
     <ID>MaxLineLength:OrdersScreen.kt$matchesQuery &amp;&amp; matchesStatus &amp;&amp; matchesType &amp;&amp; matchesPreset &amp;&amp; matchesFromDate &amp;&amp; matchesToDate &amp;&amp; matchesFromTime &amp;&amp; matchesToTime</ID>
@@ -1795,9 +1785,6 @@
     <ID>MaxLineLength:OrdersScreen.kt$remember</ID>
     <ID>MaxLineLength:PartiesViewModel.kt$PartiesViewModel$fun observeExtraAddresses(customerId: Long): kotlinx.coroutines.flow.Flow&lt;List&lt;CustomerAddress&gt;&gt;</ID>
     <ID>MaxLineLength:PastShiftItemCard.kt$Icon(Icons.AutoMirrored.Filled.ReceiptLong, contentDescription = null, tint = Color.White, modifier = Modifier.size(14.dp))</ID>
-    <ID>MaxLineLength:PastShiftItemCard.kt$Text("إلى: $endStr", fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)</ID>
-    <ID>MaxLineLength:PastShiftItemCard.kt$Text("تقرير Z", fontSize = 11.sp, fontWeight = FontWeight.Bold, color = Color.White, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)</ID>
-    <ID>MaxLineLength:PastShiftItemCard.kt$Text("من: $startStr", fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)</ID>
     <ID>MaxLineLength:PastShiftsTabContent.kt$Icon(Icons.Default.History, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(32.dp))</ID>
     <ID>MaxLineLength:PaymentSplitDialog.kt$leadingIcon = { Icon(Icons.Default.AccountBalanceWallet, contentDescription = null, modifier = Modifier.size(14.dp)) }</ID>
     <ID>MaxLineLength:PaymentSplitDialog.kt$leadingIcon = { Icon(Icons.Default.CreditCard, contentDescription = null, modifier = Modifier.size(14.dp)) }</ID>
@@ -1831,49 +1818,33 @@
     <ID>MaxLineLength:PosCustomerDialogs.kt$Icon(Icons.Default.PersonAdd, contentDescription = null, tint = Color.LightGray, modifier = Modifier.size(42.dp))</ID>
     <ID>MaxLineLength:PosCustomerDialogs.kt$border = androidx.compose.foundation.BorderStroke(1.dp, if (selected) PosPrimary else MaterialTheme.colorScheme.outlineVariant)</ID>
     <ID>MaxLineLength:PosCustomerDialogs.kt$colors = CardDefaults.cardColors(containerColor = if (selected) PosPrimary.copy(alpha = 0.08f) else MaterialTheme.colorScheme.surface)</ID>
-    <ID>MaxLineLength:PosOrderSummaryBar.kt$Text("كاش فوري ⚡", fontWeight = FontWeight.Bold, fontSize = 12.5.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)</ID>
     <ID>MaxLineLength:PosOrderSummaryBar.kt$Toast.makeText(context, "تم إتمام البيع النقدي السريع ${invoiceNumberLtr(order.orderNumber)} بنجاح!", Toast.LENGTH_SHORT).show()</ID>
-    <ID>MaxLineLength:PosPaymentDialogsHost.kt$Text("عفواً، لا يمكن إتمام أي عملية بيع بدون وجود وردية عمل نشطة ومفتوحة. يرجى التوجه لصفحة الورديات وفتح وردية جديدة أولاً.")</ID>
-    <ID>MaxLineLength:PosPaymentDialogsHost.kt$creditHint = if (appSettings.enableCreditSales &amp;&amp; selectedCustomer == null) "اختر عميلاً مسجلاً من السلة لإتاحة البيع الآجل." else null</ID>
+    <ID>MaxLineLength:PosRepository.kt$PosRepository$suspend</ID>
     <ID>MaxLineLength:PosRepository.kt$PosRepository$suspend fun getUnitConversionsForStockItemSync(stockItemId: Long): List&lt;UnitConversion&gt;</ID>
-    <ID>MaxLineLength:PosScreen.kt$Text("تنبيه: لا توجد وردية مفتوحة حالياً (انقر هنا لفتح وردية)", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = Red800)</ID>
     <ID>MaxLineLength:PosScreen.kt$val taxRatePercent = if (appSettings.taxRate &lt;= 1.0 &amp;&amp; appSettings.taxRate &gt; 0.0) appSettings.taxRate * 100.0 else appSettings.taxRate</ID>
     <ID>MaxLineLength:PrintDispatcherTest.kt$PrintDispatcherTest$private fun settingsFor(printer: FakePrinter)</ID>
     <ID>MaxLineLength:PrintDispatcherTest.kt$PrintDispatcherTest$val settings = PrinterSettings(connectionType = "NETWORK", networkIpAddress = "127.0.0.1", networkPort = closedPort(), paperWidth = 58)</ID>
     <ID>MaxLineLength:PrintQueueRulesTest.kt$PrintQueueRulesTest$val all = failed.zip(done + failed.map { it.copy(status = PrintJobStatus.DONE, id = "x" + it.id) }).flatMap { listOf(it.first, it.second) }</ID>
     <ID>MaxLineLength:PrintRoutingTable.kt$PrintRoutingTable$)</ID>
+    <ID>MaxLineLength:PrintTemplates.kt$PrintTemplates$fun</ID>
     <ID>MaxLineLength:PrinterBluetoothCard.kt$ContextCompat.checkSelfPermission(context, Manifest.permission.BLUETOOTH_CONNECT) != PackageManager.PERMISSION_GRANTED</ID>
     <ID>MaxLineLength:PrinterBluetoothCard.kt$Toast.makeText(context, "لم يتم العثور على أجهزة مقترنة. تأكد من تشغيل البلوتوث وإقران الطابعة أولاً", Toast.LENGTH_LONG).show()</ID>
-    <ID>MaxLineLength:PrinterKitchenTab.kt$SettingSwitchRow("طباعة بون المطبخ تلقائياً", "يُطبع مع كل فاتورة بعد إنهاء الدفع على نفس الطابعة", kitchenAutoPrint) { kitchenAutoPrint = it }</ID>
-    <ID>MaxLineLength:PrinterKitchenTab.kt$SettingSwitchRow("هاتف وعنوان التوصيل", "يظهر فقط إذا كانت البيانات مسجلة", kitchenShowDeliveryInfo) { kitchenShowDeliveryInfo = it }</ID>
-    <ID>MaxLineLength:PrinterLogoCard.kt$Text("أو اختر أيقونة الشعار المعتمدة للطباعة:", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, fontWeight = FontWeight.Medium)</ID>
-    <ID>MaxLineLength:PrinterPaperCard.kt$Text("إعدادات طباعة فاتورة العميل ($paperWidth مم):", fontWeight = FontWeight.Bold, fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurface)</ID>
-    <ID>MaxLineLength:PrinterPaperCard.kt$Text("طريقة الإرسال (لو الطابعة ما طبعتش الصورة جرّب القديمة)", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)</ID>
-    <ID>MaxLineLength:PrinterPaperCard.kt$Text("عرض الطباعة بالنقاط (لو الفاتورة بتتقص من الأطراف اختار 512)", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)</ID>
-    <ID>MaxLineLength:PrinterPaperCard.kt$Text("ورق صغير 58 مم", fontWeight = FontWeight.Bold, fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurface)</ID>
-    <ID>MaxLineLength:PrinterPaperCard.kt$Text("ورق عريض 80 مم", fontWeight = FontWeight.Bold, fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurface)</ID>
+    <ID>MaxLineLength:PrinterGuesser.kt$PrinterGuesser$private fun isBluetoothPrinterClass(deviceClass: Int)</ID>
     <ID>MaxLineLength:PrinterReceiptTab.kt$SettingSwitchRow("تعليقات المطبخ على الصنف", "مثل: بدون بصل. مخصصة للمطبخ وغالباً لا تُعرض للعميل", receiptShowItemNotes) { receiptShowItemNotes = it }</ID>
     <ID>MaxLineLength:PrinterReceiptTab.kt$SettingSwitchRow("هاتف وعنوان العميل", "يظهر فقط إذا كانت البيانات مسجلة", receiptShowCustomerInfo) { receiptShowCustomerInfo = it }</ID>
     <ID>MaxLineLength:PrinterReceiptTab.kt$Text("حفظ الإعدادات", fontWeight = FontWeight.Bold, fontSize = 14.sp, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)</ID>
+    <ID>MaxLineLength:PrinterRoutingSection.kt$fun optionsFor(docType: PrintDocType): List&lt;Pair&lt;String?, String&gt;&gt;</ID>
     <ID>MaxLineLength:PrinterSettingsScreen.kt$OrderItem(id = 1, orderId = 1001, productId = 1, productName = "كافيه لاتيه", quantity = 2000L, unitPrice = 1600L, addonsText = "شوت إضافي", variantName = "كبير")</ID>
     <ID>MaxLineLength:PrinterSettingsScreen.kt$OrderItem(id = 2, orderId = 1001, productId = 2, productName = "برجر كلاسيك بالجبن", quantity = 1000L, unitPrice = 3200L, itemNote = "بدون بصل", addonsText = "جبن زيادة|صلصة")</ID>
-    <ID>MaxLineLength:PrinterSettingsScreen.kt$Toast.makeText(context, "لم يتم العثور على أجهزة بلوتوث مقترنة. قم بإقران الطابعة أولاً من إعدادات الهاتف", Toast.LENGTH_LONG).show()</ID>
-    <ID>MaxLineLength:PrinterSettingsScreen.kt$text = { Text("الربط والاتصال", fontWeight = if (selectedTab == 0) FontWeight.Bold else FontWeight.Normal, fontSize = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false) }</ID>
-    <ID>MaxLineLength:PrinterSettingsScreen.kt$text = { Text("المطبخ", fontWeight = if (selectedTab == 3) FontWeight.Bold else FontWeight.Normal, fontSize = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false) }</ID>
-    <ID>MaxLineLength:PrinterSettingsScreen.kt$text = { Text("المعاينة الحية", fontWeight = if (selectedTab == 2) FontWeight.Bold else FontWeight.Normal, fontSize = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false) }</ID>
-    <ID>MaxLineLength:PrinterSettingsScreen.kt$text = { Text("تخصيص الفاتورة", fontWeight = if (selectedTab == 1) FontWeight.Bold else FontWeight.Normal, fontSize = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false) }</ID>
     <ID>MaxLineLength:PrinterSettingsScreen.kt$val livePreviewText = PrinterConfigManager.generatePreviewText(previewOrder, previewItems, activeSettings, appSettings.currencySymbol, previewCashier)</ID>
+    <ID>MaxLineLength:PrinterStationDialog.kt$StationChoiceChip(R.string.printer_station_conn_bluetooth, connection == "BLUETOOTH") { selectConnection("BLUETOOTH") }</ID>
     <ID>MaxLineLength:PrinterStationsTab.kt$.</ID>
-    <ID>MaxLineLength:ProductAddonsTab.kt$text = "إضافات الأصناف والمشروبات: تظهر في شاشة المبيعات عند النقر على تخصيص الصنف. يتم ربطها بالفئات التي تدعم الإضافات (أو كإضافات عامة) ويمكن ربطها بمادة خام لخصمها آلياً من المخزون."</ID>
     <ID>MaxLineLength:ProductItemCard.kt$Text("${Money.format(product.price)} $currencySymbol", color = PosPrimary, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)</ID>
-    <ID>MaxLineLength:ProductItemCard.kt$Text("خدمة (بدون مخزون)", fontSize = 12.sp, color = Color.DarkGray, maxLines = 1, overflow = TextOverflow.Ellipsis)</ID>
     <ID>MaxLineLength:ProductStockLinkValidator.kt$ProductStockLinkValidator$messageArabic = "نمط تتبع المنتج (${product.trackingMode}) لا يطابق نمط تتبع صنف المخزون المرتبط (${stockItem.trackingMode})."</ID>
     <ID>MaxLineLength:ProductionReadyPosTest.kt$ProductionReadyPosTest$println("DEBUG: itemsSubtotal = $itemsSubtotal, orderDiscountAmt = $orderDiscountAmt, taxable = $taxable, tax = $tax, grandTotal = $grandTotal")</ID>
     <ID>MaxLineLength:ProductionReadyPosTest.kt$ProductionReadyPosTest$val ingredient = Ingredient(id = 1, name = "Beef", unit = "g", costPerUnitMilli = c(0.1), stockQuantity = initialStock, minStockAlert = q(500.0))</ID>
     <ID>MaxLineLength:ProductsScreen.kt$(addon.name.contains(uiState.addonSearchQuery, ignoreCase = true) || addon.categoryName.contains(uiState.addonSearchQuery, ignoreCase = true))</ID>
     <ID>MaxLineLength:PurchaseAddItemCard.kt$itemSecondaryText = { "${it.stockQuantity.formatQty(it.unit)} • ${Money.format(Money.milliQirshToQirsh(it.costPerUnitMilli), true, appSettings.currencySymbol)}" }</ID>
-    <ID>MaxLineLength:PurchaseAddItemCard.kt$label = { Text("الكمية (${selectedPurchaseUnit?.unitName ?: selectedStockItemForAdd?.unit ?: "وحدة"})", maxLines = 1, overflow = TextOverflow.Ellipsis) }</ID>
-    <ID>MaxLineLength:PurchaseAddItemCard.kt$label = { Text("سعر الشراء${selectedPurchaseUnit?.let { " لكل ${it.unitName}" } ?: ""} (${appSettings.currencySymbol})", maxLines = 1, overflow = TextOverflow.Ellipsis) }</ID>
     <ID>MaxLineLength:PurchaseAddItemCard.kt$optionToString = { "${it.name} (${it.unit}) - ${Money.format(Money.milliQirshToQirsh(it.costPerUnitMilli), true, appSettings.currencySymbol)}" }</ID>
     <ID>MaxLineLength:PurchaseDraftItemsCard.kt$"${item.quantity.formatQty()} ${item.stockItem.unit} × ${Money.format(Money.fromPounds(item.unitCost), true, appSettings.currencySymbol)}"</ID>
     <ID>MaxLineLength:PurchaseHistoryTab.kt$Icon(Icons.AutoMirrored.Filled.ReceiptLong, contentDescription = null, tint = Color.LightGray, modifier = Modifier.size(56.dp))</ID>
@@ -1881,50 +1852,34 @@
     <ID>MaxLineLength:PurchaseInvoiceDetailsDialog.kt$Text("${Money.format(invoice.paidAmount)} $currencySymbol", fontWeight = FontWeight.Bold, fontSize = 14.sp, color = PosSuccess)</ID>
     <ID>MaxLineLength:PurchaseInvoiceDetailsDialog.kt$Text("${Money.format(invoice.totalAmount)} $currencySymbol", fontWeight = FontWeight.Bold, fontSize = 14.sp, color = MaterialTheme.colorScheme.onSurface)</ID>
     <ID>MaxLineLength:PurchaseInvoiceDetailsDialog.kt$Text("${Money.format(unpaid)} $currencySymbol", fontWeight = FontWeight.Bold, fontSize = 14.sp, color = if (unpaid &gt; 0L) PosDanger else PosSuccess)</ID>
-    <ID>MaxLineLength:PurchaseInvoiceDetailsDialog.kt$Text("المواد والخامات الموردة:", fontWeight = FontWeight.Bold, fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurface)</ID>
-    <ID>MaxLineLength:PurchaseInvoiceDetailsDialog.kt$Text("المورد: ${invoice.supplierName} • ${dateStr.asLtr()}", fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)</ID>
     <ID>MaxLineLength:PurchaseOperations.kt$PurchaseOperations$"تم حفظ تعديلات فاتورة المشتريات: صدرت الفاتورة #$invoiceNumber بدلاً من #${oldEditInvoice.invoiceNumber} (ألغيت القديمة) وتم تحديث المخزون والصندوق بنجاح!"</ID>
     <ID>MaxLineLength:PurchaseSummaryCard.kt$color = if (remainingDebt &gt; 0) MaterialTheme.colorScheme.errorContainer.copy(alpha = 0.3f) else PosSuccess.copy(alpha = 0.12f)</ID>
-    <ID>MaxLineLength:PurchaseSupplierCard.kt$Text("جوال: ${supp.phone.ifBlank { "غير مسجل" }}", fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)</ID>
-    <ID>MaxLineLength:PurchaseSupplierCard.kt$text = if (supp.balance &gt; 0) "مستحقات سابقة: ${Money.format(supp.balance)} ${appSettings.currencySymbol}" else "الحساب خالص"</ID>
     <ID>MaxLineLength:PurchasesExpensesTab.kt$border = BorderStroke(1.dp, if (isCancelledPurchase) PosDanger.copy(alpha = 0.5f) else MaterialTheme.colorScheme.outlineVariant)</ID>
     <ID>MaxLineLength:PurchasesScreen.kt$DraftPurchaseItem(stockItem, Qty.toDouble(item.quantity), Money.costToPounds(item.unitCostMilli), item.batchNumber, item.expiryDate)</ID>
     <ID>MaxLineLength:PurchasesScreen.kt$NewPurchaseTab(uiState = uiState, suppliers = suppliers, stockItems = stockItems, addItemConversions = addItemConversions, purchaseUnitConversionsEnabled = purchaseUnitConversionsEnabled, context = context, viewModel = viewModel, editingPurchaseInvoice = editingPurchaseInvoice, invoiceSubtotal = invoiceSubtotal)</ID>
     <ID>MaxLineLength:PurchasesScreen.kt$PurchaseHistoryTab(uiState = uiState, viewModel = suppliersViewModel, purchaseInvoices = purchaseInvoices, appSettings = appSettings)</ID>
     <ID>MaxLineLength:PurchasesScreen.kt$PurchasesDialogs(uiState = uiState, viewModel = viewModel, inventoryViewModel = inventoryViewModel, suppliersViewModel = suppliersViewModel, stockItems = stockItems, productViews = productViews, context = context)</ID>
-    <ID>MaxLineLength:PurchasesScreen.kt$Text("تعديل فاتورة التوريد ${invoiceNumberLtr(invoice.invoiceNumber)}", fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))</ID>
-    <ID>MaxLineLength:PurchasesScreen.kt$Text("سجل المشتريات (${purchaseInvoices.size})", fontWeight = FontWeight.Bold, fontSize = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)</ID>
-    <ID>MaxLineLength:PurchasesScreen.kt$Text("فاتورة توريد", fontWeight = FontWeight.Bold, fontSize = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)</ID>
     <ID>MaxLineLength:RecipeEngineScreen.kt$Text("${Qty.format(detail.quantityRequired)} ${detail.unit}", fontWeight = FontWeight.Bold, fontSize = 13.sp, color = PosPrimary)</ID>
     <ID>MaxLineLength:RecipeEngineScreen.kt$color = if (isSelected) PosPrimary.copy(alpha = 0.12f) else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.4f)</ID>
     <ID>MaxLineLength:RecipeEngineScreen.kt$val profitPercent: Double = if (prod.price &gt; 0L) (profitMargin.toDouble() / prod.price.toDouble()) * 100.0 else 0.0</ID>
+    <ID>MaxLineLength:ReportExporter.kt$ReportExporter$)</ID>
     <ID>MaxLineLength:ReportsPrefs.kt$ReportsPrefs$fun getCashMethodName(context: Context): String?</ID>
     <ID>MaxLineLength:ReportsScreen.kt$*</ID>
     <ID>MaxLineLength:ReturnReasonItem.kt$containerColor = if (refundMethod == m) Rose600.copy(alpha = 0.12f) else MaterialTheme.colorScheme.surfaceVariant</ID>
-    <ID>MaxLineLength:ReturnSearchItem.kt$leadingIcon = { Icon(Icons.Default.Search, contentDescription = "بحث برقم الفاتورة أو امسح الباركود", tint = MaterialTheme.colorScheme.onSurfaceVariant) }</ID>
-    <ID>MaxLineLength:ReturnSearchItem.kt$placeholder = { Text("بحث برقم الفاتورة أو امسح الباركود...", maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false) }</ID>
     <ID>MaxLineLength:ReturnSettlementDaoTest.kt$ReturnSettlementDaoTest$private suspend fun openShift(): Long</ID>
     <ID>MaxLineLength:ReturnWorkflowItems.kt$Text("${Money.format(itemsSubtotal)} $currency", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface)</ID>
     <ID>MaxLineLength:ReturnWorkflowItems.kt$Text("${Money.format(order.taxAmount)} $currency", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface)</ID>
     <ID>MaxLineLength:ReturnWorkflowItems.kt$Text("${Money.format(order.totalAmount)} $currency", fontSize = 14.sp, fontWeight = FontWeight.Black, color = PosPrimary)</ID>
     <ID>MaxLineLength:ReturnWorkflowItems.kt$Text("+${Money.format(order.deliveryFee)} $currency", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface)</ID>
     <ID>MaxLineLength:ReturnWorkflowItems.kt$Text("-${Money.format(order.discountAmount)} $currency", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = PosDanger)</ID>
-    <ID>MaxLineLength:ReturnWorkflowItems.kt$Text("الإجمالي الكلي للفاتورة:", fontSize = 13.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface)</ID>
-    <ID>MaxLineLength:ReturnWorkflowItems.kt$Text("تغيير", fontSize = 12.sp, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)</ID>
-    <ID>MaxLineLength:ReturnsCustomersTab.kt$ArabicReportStatRow(label = "فواتير مرتبطة بعملاء مسجلين بالفترة", value = "$linkedOrders فاتورة", color = PosSuccess, isBold = true)</ID>
     <ID>MaxLineLength:ReturnsCustomersTab.kt$suppliersViewModel.getPurchaseInvoiceById(entry.purchaseInvoiceId)?.let { invoicePreview.showPurchase(suppliersViewModel, it) }</ID>
-    <ID>MaxLineLength:ReturnsCustomersTab.kt$text = "مرتجعات المبيعات في الفترة (${returns.size}) — ${Money.format(returns.sumOf { it.totalRefundAmount })} $currencySymbol"</ID>
-    <ID>MaxLineLength:ReturnsCustomersTab.kt$text = "مرتجعات المشتريات للموردين (${purchaseReturns.size}) — ${Money.format(purchaseReturns.sumOf { it.amount })} $currencySymbol"</ID>
     <ID>MaxLineLength:ReturnsScreen.kt$// كمية الإرجاع بثلاث منازل عشرية كحد أقصى بدون الأصفار الزائدة. يبقى في هذا الملف لأن حارس NoRawMilliFormatTest يعرف القيمة المزدوجة بالاسم ReturnsScreen.kt</ID>
-    <ID>MaxLineLength:ReturnsScreen.kt$Text("مرتجع مشتريات", fontWeight = if (selectedTab == 1) FontWeight.Bold else FontWeight.Normal, fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)</ID>
     <ID>MaxLineLength:SafSyncTransport.kt$SafSyncTransport$private fun rootDocumentUri(tree: Uri): Uri</ID>
     <ID>MaxLineLength:SettingsPrintingOperations.kt$SettingsPrintingOperations$OrderItem(id = 1, orderId = 9999, productId = 1, productName = "كافيه لاتيه", quantity = 2000L, unitPrice = 1600L, addonsText = "شوت إضافي", variantName = "كبير")</ID>
     <ID>MaxLineLength:SettingsPrintingOperations.kt$SettingsPrintingOperations$OrderItem(id = 1L, orderId = sampleOrderId, productId = 1L, productName = "كافيه لاتيه", quantity = 2000L, unitPrice = 1600L, addonsText = "شوت إضافي", variantName = "كبير")</ID>
     <ID>MaxLineLength:SettingsPrintingOperations.kt$SettingsPrintingOperations$OrderItem(id = 2, orderId = 9999, productId = 2, productName = "برجر كلاسيك بالجبن", quantity = 1000L, unitPrice = 3200L, itemNote = "بدون بصل", addonsText = "جبن زيادة|صلصة")</ID>
     <ID>MaxLineLength:SettingsPrintingOperations.kt$SettingsPrintingOperations$OrderItem(id = 2L, orderId = sampleOrderId, productId = 2L, productName = "برجر كلاسيك بالجبن", quantity = 1000L, unitPrice = 3200L, itemNote = "بدون بصل", addonsText = "جبن زيادة|صلصة")</ID>
     <ID>MaxLineLength:SettingsPrintingOperations.kt$SettingsPrintingOperations$OrderItem(id = 3L, orderId = sampleOrderId, productId = 3L, productName = "بطاطس مقلية مقرمشة", quantity = 1000L, unitPrice = 1400L)</ID>
-    <ID>MaxLineLength:ShiftManagementScreen.kt$Text("الوردية الحالية (X)", fontWeight = FontWeight.Bold, fontSize = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)</ID>
-    <ID>MaxLineLength:ShiftManagementScreen.kt$Text("سجل الإغلاقات (Z)", fontWeight = FontWeight.Bold, fontSize = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)</ID>
     <ID>MaxLineLength:ShiftOperations.kt$ShiftOperations$"توجد وردية مفتوحة بالفعل (رقم: ${currentOpenShift.shiftNumber} - الكاشير: ${currentOpenShift.cashierName}). يرجى إغلاقها أولاً قبل فتح وردية جديدة."</ID>
     <ID>MaxLineLength:ShiftOperations.kt$ShiftOperations$"توجد وردية مفتوحة بالفعل (رقم: ${it.shiftNumber} - الكاشير: ${it.cashierName}). يرجى إغلاقها أولاً قبل فتح وردية جديدة."</ID>
     <ID>MaxLineLength:SplitPaymentCreditSalesTest.kt$SplitPaymentCreditSalesTest$private suspend fun openShift(): Long</ID>
@@ -1953,16 +1908,15 @@
     <ID>MaxLineLength:StockOperations.kt$StockOperations$fun getUnitConversions(stockItemId: Long): kotlinx.coroutines.flow.Flow&lt;List&lt;UnitConversion&gt;&gt;</ID>
     <ID>MaxLineLength:StockQueriesDao.kt$StockQueriesDao$"SELECT * FROM stock_batches WHERE itemId = :itemId AND qtyRemaining &gt; 0 ORDER BY CASE WHEN expiryDate='' THEN 1 ELSE 0 END, expiryDate ASC, receivedAt ASC"</ID>
     <ID>MaxLineLength:StockTestBase.kt$StockTestBase$StockItem(name = name, unit = "قطعة", costPerUnitMilli = Money.costFromPounds(cost), stockQuantity = 0L, minStockAlert = 0L)</ID>
+    <ID>MaxLineLength:SubnetPlan.kt$SubnetPlan$fun formatIpv4(value: Long): String</ID>
     <ID>MaxLineLength:SupplierPaymentReports.kt$SupplierPaymentReports$"كل صف = دفعة سداد دفعناها للمورد من الصندوق. المدفوع وقت الشراء داخل الفاتورة ليس سندًا مستقلًا (انظر تقرير الفواتير لمورد)."</ID>
     <ID>MaxLineLength:SupplierPaymentReports.kt$SupplierPaymentReports$private fun isBank(paymentType: String): Boolean</ID>
-    <ID>MaxLineLength:SuppliersListBody.kt$Text("قائمة الموردين المعتمدين (اضغط لعرض كشف الحساب وفواتير التوريد):", fontWeight = FontWeight.Bold, fontSize = 13.sp, color = MaterialTheme.colorScheme.onBackground)</ID>
     <ID>MaxLineLength:SuppliersViewModel.kt$SuppliersViewModel$fun getPurchaseInvoicesForSupplier(supplierId: Long): Flow&lt;List&lt;PurchaseInvoice&gt;&gt;</ID>
     <ID>MaxLineLength:SuppliersViewModelTest.kt$SuppliersViewModelTest$val viewModel = SuppliersViewModel(ApplicationProvider.getApplicationContext&lt;Context&gt;() as Application, PosRepository(dao), LookupRepository(dao))</ID>
     <ID>MaxLineLength:SwitchCashierDialog.kt$Icon(Icons.Default.CheckCircle, contentDescription = "الكاشير المحدد", tint = PosPrimary, modifier = Modifier.size(18.dp))</ID>
     <ID>MaxLineLength:SwitchCashierDialog.kt$Text("أو أدخل اسماً مخصصاً:", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)</ID>
     <ID>MaxLineLength:SwitchCashierDialog.kt$Text("اختر من الكاشيرات والمستخدمين المسجلين:", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)</ID>
     <ID>MaxLineLength:SwitchCashierDialog.kt$if (user.displayName.contains("(")) user.displayName else "${user.displayName} (${if (user.role == UserRole.ADMIN) "المدير المسؤول" else "كاشير"})"</ID>
-    <ID>MaxLineLength:SwitchCashierDialog.kt$text = "لا يوجد كاشيرات مسجلين في النظام بعد. يمكنك إضافة كاشير من شاشة إدارة المستخدمين والصلاحيات أو كتابة اسم مخصص أدناه."</ID>
     <ID>MaxLineLength:SwitchCashierDialog.kt$val isSelected = user.displayName == currentName || displayNameWithRole == currentName || user.username == currentName</ID>
     <ID>MaxLineLength:SyncCoordinator.kt$SyncCoordinator$private fun sha256Hex(data: ByteArray): String</ID>
     <ID>MaxLineLength:SyncJoinPolicy.kt$DeviceCodeClaims$fun</ID>
@@ -1975,22 +1929,25 @@
     <ID>MaxLineLength:SyncMergeEngineStage4Test.kt$SyncMergeEngineStage4Test$StockMovement(itemId = initialStockA, type = "RESTOCK", qtyDelta = 50000L, unitCostMilli = 20000L, balanceAfter = 50000L, refType = "MANUAL", refId = 0L, batchId = initialBatchA)</ID>
     <ID>MaxLineLength:SyncMergeEngineStage4Test.kt$SyncMergeEngineStage4Test$StockMovement(itemId = initialStockB, type = "RESTOCK", qtyDelta = 50000L, unitCostMilli = 20000L, balanceAfter = 50000L, refType = "MANUAL", refId = 0L, batchId = initialBatchB)</ID>
     <ID>MaxLineLength:SyncMergeRowApplier.kt$if</ID>
-    <ID>MaxLineLength:SyncSettingsScreen.kt$"(مثلاً «مزامنة المتجر») واختره من هنا على كل جهاز. تُحفظ فيه ملفات المزامنة؛ لا تعدّل ما بداخله ولا تحذفه. "</ID>
     <ID>MaxLineLength:SyncSettingsScreen.kt$"الجهاز ${peer.deviceCode.ifBlank { peer.deviceId.take(4) }} • آخر دفعة مطبّقة ${peer.lastBatchApplied} • آخر ظهور ${formatSyncTime(peer.lastSeenAt)}"</ID>
-    <ID>MaxLineLength:SyncSettingsScreen.kt$"لا يوجد متجر في المجلد ${state.linkedLabel ?: ""}. إن أكّدت يُنشأ متجر جديد وتُرفع بيانات هذا الجهاز كلقطة أولى. "</ID>
     <ID>MaxLineLength:SyncSettingsScreen.kt$JoinUi.Message("صيغة المتجر على Drive أحدث من هذا التطبيق أو يتطلب إصداراً أحدث. حدّث التطبيق ثم أعد المحاولة.")</ID>
     <ID>MaxLineLength:SyncSettingsScreen.kt$Text("مجلد Drive: ${state.linkedLabel ?: if (state.linkedEmail != null) "مربوط" else "غير مربوط"}", fontSize = 13.sp)</ID>
     <ID>MaxLineLength:SyncSettingsScreen.kt$toast("تعذّر رفع ${result.unsentOperations} عملية. أكّد المتابعة من النافذة التالية أو أعد المحاولة.")</ID>
     <ID>MaxLineLength:SyncTransport.kt$DriveSyncTransport$var urlStr = "$baseUrl?spaces=appDataFolder&amp;q=$encodedQuery&amp;pageSize=$pageSize&amp;orderBy=createdTime&amp;fields=nextPageToken,files(id,name,size,createdTime)"</ID>
     <ID>MaxLineLength:SyncTransport.kt$SyncTransport$suspend</ID>
+    <ID>MaxLineLength:TableMap.kt$TableMapRules$fun</ID>
     <ID>MaxLineLength:TaxReturnReports.kt$TaxReturnReports$"أساس المرتجع وضريبته بنفس معادلة ملخص الأرباح: قيمة المرتجع موزَّعة بنسبة أساس الفاتورة وضريبتها (بعد استبعاد رسوم التوصيل)."</ID>
     <ID>MaxLineLength:TrialServer.kt$TrialServer$private const</ID>
     <ID>MaxLineLength:UnitConversionCalculatorTest.kt$UnitConversionCalculatorTest$// Example: 2 cartons, each carton has 24 pieces (conversionFactor = 24_000 milli-units), costing 240.00 EGP (24000 qirsh) per carton.</ID>
     <ID>MaxLineLength:UnitConversionsDialog.kt$costText = if (conv.defaultPurchaseCost &gt; 0L) Money.toPounds(conv.defaultPurchaseCost).toString() else ""</ID>
-    <ID>MaxLineLength:UserCardComponents.kt$Icon(Icons.Default.Delete, contentDescription = "حذف", tint = PosDanger.copy(alpha = 0.8f), modifier = Modifier.size(18.dp))</ID>
     <ID>MaxLineLength:UserCardComponents.kt$Text(text = "⚠️ $errorText", color = PosDanger, fontSize = 11.sp, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)</ID>
     <ID>MaxLineLength:VariantEditorDialog.kt$RadioButton(selected = mode == VariantStockMode.PRODUCT_RECIPE, onClick = { mode = VariantStockMode.PRODUCT_RECIPE })</ID>
     <ID>MaxLineLength:VariantRecipeTest.kt$VariantRecipeTest$val json = """{"version":1,"productVariants":[{"id":1,"productId":2,"name":"M","combinationKey":"3","barcode":"","stockItemId":5,"isActive":true,"sortOrder":0}]}"""</ID>
+    <ID>MaxLineLength:WarehouseDocumentsTest.kt$WarehouseDocumentsTest$)</ID>
+    <ID>MaxLineLength:WarehouseDocumentsTest.kt$WarehouseDocumentsTest$fun refund(table: com.moamen.pos.ui.screens.reports.ReportTable)</ID>
+    <ID>MaxLineLength:WarehouseDocumentsTest.kt$WarehouseDocumentsTest$private fun returnItem(batch: String = "")</ID>
+    <ID>MaxLineLength:WarehouseDocumentsTest.kt$WarehouseDocumentsTest$val items = listOf(stock("x", 1000L, min = 3000L), stock("y", 0L, min = 5000L), stock("z", 4000L, min = 4000L), stock("w", 1000L, min = 3000L))</ID>
+    <ID>MaxLineLength:WarehousePrintingTest.kt$WarehousePrintingTest$val table = ReportTable("t", columns = listOf(ReportColumn("a"), ReportColumn("b")), rows = listOf(ReportTableRow(listOf("1", "2"))))</ID>
     <ID>MayBeConst:EscPosHelper.kt$EscPosHelper$private val ESC: Byte = 0x1B</ID>
     <ID>MayBeConst:EscPosHelper.kt$EscPosHelper$private val GS: Byte = 0x1D</ID>
     <ID>MayBeConst:EscPosHelper.kt$EscPosHelper$private val LF: Byte = 0x0A</ID>
@@ -2017,6 +1974,8 @@
     <ID>ReturnCount:AutoBackupManager.kt$AutoBackupWorker$private fun writeToChosenFolder( context: Context, treeUriString: String, fileName: String, json: String, ): Boolean</ID>
     <ID>ReturnCount:BackupCrypto.kt$BackupCrypto$fun decrypt( encryptedData: String, password: String, ): String?</ID>
     <ID>ReturnCount:BackupSectionsCatalog.kt$fun resolveProductCategory(raw: Any?): Long?</ID>
+    <ID>ReturnCount:CartDraft.kt$CartDrafts$fun decode(json: String?): CartDraft?</ID>
+    <ID>ReturnCount:CartDraftSync.kt$CartDraftSync$private suspend fun restore()</ID>
     <ID>ReturnCount:CartHeldOrders.kt$internal fun CartOperations.holdCurrentCart( referenceNote: String, onSuccess: () -&gt; Unit, onFailure: (String) -&gt; Unit, )</ID>
     <ID>ReturnCount:CartOperations.kt$CartOperations$fun addSelectedProductVariant(variant: ProductVariantView)</ID>
     <ID>ReturnCount:CartOperations.kt$CartOperations$fun redeemPointsForDiscount(points: Int)</ID>
@@ -2079,6 +2038,7 @@
     <ID>ReturnCount:StockDao.kt$StockDao$@Transaction suspend fun stockIn( itemId: Long, qty: Long, unitCost: Long?, type: String, refType: String, refId: Long, batchNumber: String = "", expiryDate: String = "", targetBatchId: Long? = null, note: String = "", userId: Long? = null, ): Boolean</ID>
     <ID>ReturnCount:StockDao.kt$StockDao$@Transaction suspend fun stockOut( itemId: Long, qty: Long, type: String, refType: String, refId: Long, allowNegative: Boolean, note: String = "", userId: Long? = null, skipExpiredBefore: String? = null, ): Boolean</ID>
     <ID>ReturnCount:StockOperations.kt$StockOperations$fun saveUnitConversion( conversion: UnitConversion, onComplete: (Boolean, String) -&gt; Unit, )</ID>
+    <ID>ReturnCount:SubnetPlan.kt$SubnetPlan$fun parseIpv4(text: String): Long?</ID>
     <ID>ReturnCount:SupplierDao.kt$SupplierDao$@Transaction suspend fun deleteSupplierIfUnused(id: Long): Boolean</ID>
     <ID>ReturnCount:SupplierDao.kt$SupplierDao$@Transaction suspend fun paySupplierDebt( supplierId: Long, paymentAmount: Long, notes: String = "", ): Boolean</ID>
     <ID>ReturnCount:SupplierDao.kt$SupplierDao$@Transaction suspend fun removeOrDeactivateSupplier( id: Long, userId: Long? = null, ): RemovalOutcome</ID>
@@ -2096,8 +2056,10 @@
     <ID>ReturnCount:SyncMergeRowApplier.kt$internal fun SyncMergeEngine.applyRowByConflictPolicy( sqlite: SupportSQLiteDatabase, tableName: String, rowUuid: String, values: ContentValues, incomingHlc: Long, incomingDeviceId: String, localDeviceId: String, affectedStockItems: MutableSet&lt;Long&gt;, affectedBatches: MutableSet&lt;Long&gt;, affectedCustomers: MutableSet&lt;Long&gt;, affectedSuppliers: MutableSet&lt;Long&gt;, ): Boolean</ID>
     <ID>ReturnCount:SyncMergeRowApplier.kt$internal fun SyncMergeEngine.applyShiftOwnerWins( sqlite: SupportSQLiteDatabase, existingId: Long?, values: ContentValues, incomingDeviceId: String, localDeviceId: String, ): Boolean</ID>
     <ID>ReturnCount:SyncPayloadConverter.kt$SyncPayloadConverter$fun jsonToRowValues( db: SupportSQLiteDatabase, tableName: String, json: JSONObject, ): DeserializedRowResult</ID>
+    <ID>ReturnCount:TableMap.kt$TableMapRules$fun validate( candidate: TableDef, existing: List&lt;TableDef&gt;, replacing: String?, ): TableMapProblem?</ID>
     <ID>ReturnCount:TrialServer.kt$TrialServer$fun sync(context: Context): Boolean</ID>
     <ID>ReturnCount:VatRateSanitizer.kt$internal fun sanitizeStoredVatRate( exactText: String?, legacyValue: Double?, ): Double</ID>
+    <ID>SpreadOperator:WarehouseDocuments.kt$WarehouseDocText.Companion$(id, *args.toTypedArray())</ID>
     <ID>SwallowedException:AuthOperations.kt$AuthOperations$e: android.database.sqlite.SQLiteConstraintException</ID>
     <ID>SwallowedException:CatalogOperations.kt$CatalogOperations$e: android.database.sqlite.SQLiteConstraintException</ID>
     <ID>SwallowedException:CustomerDebtPaymentDialog.kt$e: ArithmeticException</ID>
@@ -2116,6 +2078,7 @@
     <ID>TooGenericExceptionCaught:PrinterTransport.kt$PrinterTransport$e3: Exception</ID>
     <ID>TooGenericExceptionCaught:SyncManagerCycle.kt$e: Exception</ID>
     <ID>TooManyFunctions:AppDatabase.kt$AppDatabase$Companion</ID>
+    <ID>TooManyFunctions:AppSettingsManager.kt$AppSettingsManager</ID>
     <ID>TooManyFunctions:AuditDao.kt$AuditDao : NumberingDao</ID>
     <ID>TooManyFunctions:BackupCsv.kt$BackupCsv</ID>
     <ID>TooManyFunctions:BackupHelper.kt$BackupHelper</ID>
@@ -2216,7 +2179,7 @@
     <ID>UnusedPrivateMember:SearchableDropdown.kt$@Preview(name = "قائمة قابلة للبحث - فاتح RTL", showBackground = true) @Composable private fun SearchableStringDropdownLightPreview()</ID>
     <ID>UnusedPrivateProperty:AddEditProductDialog.kt$var categoryExpanded by rememberSaveable { mutableStateOf(false) }</ID>
     <ID>UnusedPrivateProperty:CloseShiftDialog.kt$val isSurplus = diff &gt; 0.01</ID>
-    <ID>UnusedPrivateProperty:DashboardScreen.kt$val createBackupLauncher = rememberLauncherForActivityResult( contract = ActivityResultContracts.CreateDocument("application/json"), ) { uri: Uri? -&gt; val backupJson = uiState.pendingBackupJson if (uri != null &amp;&amp; backupJson != null) { val success = BackupHelper.writeTextToUri(context, uri, backupJson) if (success) { Toast.makeText(context, "تم حفظ النسخة الاحتياطية بنجاح على الهاتف / جوجل درايف!", Toast.LENGTH_LONG).show() } } uiState.pendingBackupJson = null }</ID>
+    <ID>UnusedPrivateProperty:DashboardScreen.kt$val createBackupLauncher = rememberLauncherForActivityResult( contract = ActivityResultContracts.CreateDocument("application/json"), ) { uri: Uri? -&gt; val backupJson = uiState.pendingBackupJson if (uri != null &amp;&amp; backupJson != null) { val success = BackupHelper.writeTextToUri(context, uri, backupJson) if (success) { Toast.makeText(context, context.getString(R.string.dashboard_screen_1), Toast.LENGTH_LONG).show() } } uiState.pendingBackupJson = null }</ID>
     <ID>UnusedPrivateProperty:DashboardScreen.kt$val restoreBackupLauncher = rememberLauncherForActivityResult( contract = ActivityResultContracts.OpenDocument(), ) { uri: Uri? -&gt; if (uri != null) { val content = BackupHelper.readTextFromUri(context, uri) if (!content.isNullOrBlank()) { syncBackupViewModel.restoreFullBackup(content) { success, msg -&gt; Toast.makeText(context, msg, Toast.LENGTH_LONG).show() } } } }</ID>
     <ID>UnusedPrivateProperty:EscPosHelper.kt$EscPosHelper$private val CMD_ALIGN_CENTER = byteArrayOf(ESC, 0x61, 0x01)</ID>
     <ID>UnusedPrivateProperty:EscPosHelper.kt$EscPosHelper$private val CMD_ALIGN_LEFT = byteArrayOf(ESC, 0x61, 0x00)</ID>
