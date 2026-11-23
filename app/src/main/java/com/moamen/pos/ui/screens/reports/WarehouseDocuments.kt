@@ -162,7 +162,16 @@ object WarehouseDocuments {
         value: String,
     ): ReportTableRow =
         ReportTableRow(
-            cells = List(columnCount) { index -> if (index == 0) label else if (index == TOTAL_COLUMN) value else "" },
+            cells =
+                List(columnCount) { index ->
+                    if (index == 0) {
+                        label
+                    } else if (index == TOTAL_COLUMN) {
+                        value
+                    } else {
+                        ""
+                    }
+                },
             isEmphasized = true,
         )
 

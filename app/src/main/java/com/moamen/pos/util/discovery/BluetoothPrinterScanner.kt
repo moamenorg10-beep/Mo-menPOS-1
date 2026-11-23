@@ -88,7 +88,9 @@ class BluetoothPrinterScanner(
                             candidateOf(device, paired = false)?.let { trySend(it) }
                         }
 
-                        BluetoothAdapter.ACTION_DISCOVERY_FINISHED -> finished.complete(Unit)
+                        BluetoothAdapter.ACTION_DISCOVERY_FINISHED -> {
+                            finished.complete(Unit)
+                        }
                     }
                 }
             }

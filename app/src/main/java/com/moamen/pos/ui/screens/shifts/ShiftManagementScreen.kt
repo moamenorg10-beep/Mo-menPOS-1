@@ -89,7 +89,7 @@ fun ShiftManagementScreen(
                             color = Color.White,
                         )
                         Text(
-                            text = stringResource(R.string.shifts_shift_management_screen_2, appSettings.currentCashierName),
+                            text = stringResource(R.string.shifts_shift_management_screen_2, appSettings.currentCashierName.toString()),
                             fontSize = 12.sp,
                             color = Color.White.copy(alpha = 0.85f),
                         )

@@ -90,7 +90,11 @@ fun ReturnVoucherCard(
                     Spacer(modifier = Modifier.width(10.dp))
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            text = stringResource(R.string.returns_return_voucher_card_1, invoiceNumberLtr(returnTx.returnNumber)),
+                            text =
+                                stringResource(
+                                    R.string.returns_return_voucher_card_1,
+                                    invoiceNumberLtr(returnTx.returnNumber).toString(),
+                                ),
                             fontWeight = FontWeight.Bold,
                             fontSize = 14.sp,
                             color = MaterialTheme.colorScheme.onSurface,
@@ -99,11 +103,12 @@ fun ReturnVoucherCard(
                         )
                         Spacer(modifier = Modifier.height(2.dp))
                         Text(
-                            text = stringResource(
-                                R.string.returns_return_voucher_card_4,
-                                invoiceNumberLtr(returnTx.orderNumber),
-                                formattedDate.asLtr(),
-                            ),
+                            text =
+                                stringResource(
+                                    R.string.returns_return_voucher_card_4,
+                                    invoiceNumberLtr(returnTx.orderNumber).toString(),
+                                    formattedDate.asLtr().toString(),
+                                ),
                             fontSize = 11.sp,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             maxLines = 1,
@@ -152,13 +157,13 @@ fun ReturnVoucherCard(
             ) {
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        text = stringResource(R.string.common_22, returnTx.customerName),
+                        text = stringResource(R.string.common_22, returnTx.customerName.toString()),
                         fontSize = 12.sp,
                         color = MaterialTheme.colorScheme.onSurface,
                         fontWeight = FontWeight.Medium,
                     )
                     Text(
-                        text = stringResource(R.string.reports_returns_customers_tab_1, returnTx.reason),
+                        text = stringResource(R.string.reports_returns_customers_tab_1, returnTx.reason.toString()),
                         fontSize = 11.sp,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )

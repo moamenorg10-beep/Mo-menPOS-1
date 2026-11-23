@@ -105,7 +105,11 @@ fun InventoryIntegrityDialog(uiState: InventoryScreenState) {
                                 ) {
                                     Column(modifier = Modifier.padding(8.dp)) {
                                         Text(
-                                            stringResource(R.string.inventory_integrity_dialog_4, v.productId, v.rule),
+                                            stringResource(
+                                                R.string.inventory_integrity_dialog_4,
+                                                v.productId.toString(),
+                                                v.rule.toString(),
+                                            ),
                                             fontWeight = FontWeight.Bold,
                                             fontSize = 12.sp,
                                             color = MaterialTheme.colorScheme.primary,

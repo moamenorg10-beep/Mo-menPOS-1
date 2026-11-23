@@ -397,7 +397,7 @@ fun CancelInvoiceDialog(
             },
             title = {
                 Text(
-                    text = stringResource(R.string.cancel_invoice_dialog_15, invoiceNumberLtr(targetInvoice.invoiceNumber)),
+                    text = stringResource(R.string.cancel_invoice_dialog_15, invoiceNumberLtr(targetInvoice.invoiceNumber).toString()),
                     fontWeight = FontWeight.Bold,
                     fontSize = 17.sp,
                     textAlign = TextAlign.Center,
@@ -408,7 +408,7 @@ fun CancelInvoiceDialog(
             text = {
                 Column {
                     Text(
-                        text = stringResource(R.string.common_4, targetInvoice.supplierName),
+                        text = stringResource(R.string.common_4, targetInvoice.supplierName.toString()),
                         fontWeight = FontWeight.Bold,
                         fontSize = 13.sp,
                     )
@@ -487,7 +487,7 @@ fun CancelInvoiceDialog(
             },
             title = {
                 Text(
-                    text = stringResource(R.string.cancel_invoice_dialog_14, invoiceNumberLtr(targetOrder.orderNumber)),
+                    text = stringResource(R.string.cancel_invoice_dialog_14, invoiceNumberLtr(targetOrder.orderNumber).toString()),
                     fontWeight = FontWeight.Bold,
                     fontSize = 17.sp,
                     textAlign = TextAlign.Center,

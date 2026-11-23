@@ -80,13 +80,13 @@ fun InventoryHistoryDialog(
             ) {
                 Column(modifier = Modifier.padding(16.dp)) {
                     Text(
-                        stringResource(R.string.inventory_history_dialog_5, ing.name),
+                        stringResource(R.string.inventory_history_dialog_5, ing.name.toString()),
                         fontWeight = FontWeight.Bold,
                         fontSize = 17.sp,
                         color = PosPrimary,
                     )
                     Text(
-                        stringResource(R.string.inventory_history_dialog_1, Qty.format(ing.stockQuantity, ing.unit)),
+                        stringResource(R.string.inventory_history_dialog_1, (Qty.format(ing.stockQuantity, ing.unit)).toString()),
                         fontSize = 12.sp,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )

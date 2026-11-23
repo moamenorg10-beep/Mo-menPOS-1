@@ -370,7 +370,7 @@ fun RecipeEngineScreen(
         AlertDialog(
             onDismissRequest = { ingredientToDeleteFromRecipe = null },
             title = { Text(stringResource(R.string.recipe_engine_screen_17)) },
-            text = { Text(stringResource(R.string.recipe_engine_screen_24, name)) },
+            text = { Text(stringResource(R.string.recipe_engine_screen_24, name.toString())) },
             confirmButton = {
                 TextButton(
                     onClick = {

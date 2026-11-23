@@ -79,7 +79,7 @@ fun InventoryDeleteDialog(
                     }
                     Spacer(modifier = Modifier.height(10.dp))
                     Text(
-                        text = stringResource(R.string.inventory_delete_dialog_5, ing.name),
+                        text = stringResource(R.string.inventory_delete_dialog_5, ing.name.toString()),
                         fontSize = 13.5.sp,
                         color = MaterialTheme.colorScheme.onSurface,
                     )

@@ -44,7 +44,7 @@ fun ProductsTabRow(
         Tab(
             selected = uiState.selectedTab == 1,
             onClick = { uiState.selectedTab = 1 },
-            text = { Text(stringResource(R.string.products_tab_row_2, allCategoriesCount), fontWeight = FontWeight.Bold) },
+            text = { Text(stringResource(R.string.products_tab_row_2, allCategoriesCount.toString()), fontWeight = FontWeight.Bold) },
             icon = { Icon(Icons.Default.Category, contentDescription = null, modifier = Modifier.size(18.dp)) },
         )
         Tab(

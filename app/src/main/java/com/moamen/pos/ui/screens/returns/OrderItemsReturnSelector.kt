@@ -118,12 +118,13 @@ fun OrderItemsReturnSelector(
                             overflow = TextOverflow.Ellipsis,
                         )
                         Text(
-                            text = stringResource(
-                                R.string.returns_order_items_return_3,
-                                Money.format(orderItem.unitPrice),
-                                currency,
-                                orderItem.quantity.formatQty(),
-                            ),
+                            text =
+                                stringResource(
+                                    R.string.returns_order_items_return_3,
+                                    Money.format(orderItem.unitPrice).toString(),
+                                    currency.toString(),
+                                    orderItem.quantity.formatQty().toString(),
+                                ),
                             fontSize = 11.sp,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             maxLines = 1,
@@ -139,13 +140,13 @@ fun OrderItemsReturnSelector(
                                     alreadyReturnedQty > 0L -> {
                                         stringResource(
                                             R.string.returns_order_items_return_5,
-                                            maxQty.formatQty(),
-                                            alreadyReturnedQty.formatQty(),
+                                            maxQty.formatQty().toString(),
+                                            alreadyReturnedQty.formatQty().toString(),
                                         )
                                     }
 
                                     else -> {
-                                        stringResource(R.string.returns_order_items_return_4, maxQty.formatQty())
+                                        stringResource(R.string.returns_order_items_return_4, maxQty.formatQty().toString())
                                     }
                                 },
                             fontSize = 11.sp,
@@ -156,7 +157,7 @@ fun OrderItemsReturnSelector(
                         )
                         if (orderItem.addonsText.isNotBlank()) {
                             Text(
-                                text = stringResource(R.string.returns_order_items_return_2, orderItem.addonsText),
+                                text = stringResource(R.string.returns_order_items_return_2, orderItem.addonsText.toString()),
                                 fontSize = 11.sp,
                                 color = PosPrimary,
                                 maxLines = 1,

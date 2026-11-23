@@ -177,9 +177,14 @@ fun CartOrderDiscountCard(
                     Spacer(modifier = Modifier.width(8.dp))
                     Column {
                         Text(
-                            text = if (orderDiscountType != DiscountType.NONE) stringResource(
-                                R.string.pos_cart_customer_sections_7,
-                            ) else stringResource(R.string.pos_cart_customer_sections_1),
+                            text =
+                                if (orderDiscountType != DiscountType.NONE) {
+                                    stringResource(
+                                        R.string.pos_cart_customer_sections_7,
+                                    )
+                                } else {
+                                    stringResource(R.string.pos_cart_customer_sections_1)
+                                },
                             fontWeight = FontWeight.Bold,
                             fontSize = 13.sp,
                             color = if (orderDiscountType != DiscountType.NONE) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurface,
@@ -187,9 +192,13 @@ fun CartOrderDiscountCard(
                         Text(
                             text =
                                 if (orderDiscountType == DiscountType.PERCENTAGE) {
-                                    stringResource(R.string.pos_cart_customer_sections_9, orderDiscountValue)
+                                    stringResource(R.string.pos_cart_customer_sections_9, orderDiscountValue.toString())
                                 } else if (orderDiscountType == DiscountType.FIXED) {
-                                    stringResource(R.string.pos_cart_customer_sections_8, orderDiscountValue, appSettings.currencySymbol)
+                                    stringResource(
+                                        R.string.pos_cart_customer_sections_8,
+                                        orderDiscountValue.toString(),
+                                        appSettings.currencySymbol.toString(),
+                                    )
                                 } else {
                                     stringResource(R.string.pos_cart_customer_sections_10)
                                 },
@@ -372,7 +381,7 @@ internal fun CartContactDropdownField(
                     androidx.compose.material3.DropdownMenuItem(
                         text = {
                             Text(
-                                text = if (isPrimary) stringResource(R.string.pos_cart_customer_sections_3, value) else value,
+                                text = if (isPrimary) stringResource(R.string.pos_cart_customer_sections_3, value.toString()) else value,
                                 fontWeight = if (value == selected) FontWeight.Bold else FontWeight.Normal,
                             )
                         },

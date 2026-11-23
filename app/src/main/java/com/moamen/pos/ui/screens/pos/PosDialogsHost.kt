@@ -95,7 +95,7 @@ fun PosLoyaltyBarcodeDialogs(
                             color = PosPrimary,
                         )
                         Text(
-                            stringResource(R.string.pos_dialogs_host_5, cust.points, appSettings.currencySymbol),
+                            stringResource(R.string.pos_dialogs_host_5, cust.points.toString(), appSettings.currencySymbol.toString()),
                             fontSize = 12.sp,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -117,7 +117,11 @@ fun PosLoyaltyBarcodeDialogs(
                         if (pts >= 10) {
                             Spacer(modifier = Modifier.height(8.dp))
                             Text(
-                                stringResource(R.string.pos_dialogs_host_7, Money.format(discountVal), appSettings.currencySymbol),
+                                stringResource(
+                                    R.string.pos_dialogs_host_7,
+                                    Money.format(discountVal).toString(),
+                                    appSettings.currencySymbol.toString(),
+                                ),
                                 fontWeight = FontWeight.Bold,
                                 fontSize = 13.sp,
                                 color = PosSuccess,
@@ -194,15 +198,19 @@ fun PosProductDialogs(
                                 Text(
                                     if (choice.isAvailable) {
                                         "${Money.format(effectivePrice)} ${appSettings.currencySymbol}" +
-                                            if (choice.tracksStock) stringResource(
-                                                R.string.pos_dialogs_host_1,
-                                                choice.stockQuantity.formatQty(choice.stockUnit),
-                                            ) else ""
+                                            if (choice.tracksStock) {
+                                                stringResource(
+                                                    R.string.pos_dialogs_host_1,
+                                                    choice.stockQuantity.formatQty(choice.stockUnit).toString(),
+                                                )
+                                            } else {
+                                                ""
+                                            }
                                     } else {
                                         stringResource(
                                             R.string.pos_dialogs_host_2,
-                                            Money.format(effectivePrice),
-                                            appSettings.currencySymbol,
+                                            Money.format(effectivePrice).toString(),
+                                            appSettings.currencySymbol.toString(),
                                         )
                                     },
                                     style =

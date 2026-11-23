@@ -211,7 +211,7 @@ fun OrdersQueryTabContent(
                                 verticalAlignment = Alignment.CenterVertically,
                             ) {
                                 Text(
-                                    text = stringResource(R.string.common_22, order.customerName),
+                                    text = stringResource(R.string.common_22, order.customerName.toString()),
                                     fontSize = 12.sp,
                                     color = MaterialTheme.colorScheme.onSurface,
                                     modifier = Modifier.weight(1f),
@@ -242,7 +242,12 @@ fun OrdersQueryTabContent(
                                         else -> stringResource(R.string.reports_orders_query_tab_6)
                                     }
                                 Text(
-                                    text = stringResource(R.string.reports_orders_query_tab_4, typeLabel, order.paymentMethod),
+                                    text =
+                                        stringResource(
+                                            R.string.reports_orders_query_tab_4,
+                                            typeLabel.toString(),
+                                            order.paymentMethod.toString(),
+                                        ),
                                     fontSize = 11.sp,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                                     modifier = Modifier.weight(1f),
@@ -252,7 +257,12 @@ fun OrdersQueryTabContent(
                                 Spacer(modifier = Modifier.width(8.dp))
                                 val profit = (order.totalAmount - order.taxAmount) - order.totalFoodCost
                                 Text(
-                                    text = stringResource(R.string.reports_orders_query_tab_3, Money.format(profit), currencySymbol),
+                                    text =
+                                        stringResource(
+                                            R.string.reports_orders_query_tab_3,
+                                            Money.format(profit).toString(),
+                                            currencySymbol.toString(),
+                                        ),
                                     fontSize = 11.sp,
                                     fontWeight = FontWeight.Bold,
                                     color = if (profit >= 0) PosSuccess else PosDanger,

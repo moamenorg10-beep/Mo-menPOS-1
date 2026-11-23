@@ -74,7 +74,7 @@ fun InventoryCategoryDialog(
                             .verticalScroll(rememberScrollState()),
                 ) {
                     Text(
-                        text = stringResource(R.string.inventory_category_dialog_1, ing.name),
+                        text = stringResource(R.string.inventory_category_dialog_1, ing.name.toString()),
                         fontWeight = FontWeight.Bold,
                         fontSize = 16.sp,
                         color = MaterialTheme.colorScheme.onSurface,

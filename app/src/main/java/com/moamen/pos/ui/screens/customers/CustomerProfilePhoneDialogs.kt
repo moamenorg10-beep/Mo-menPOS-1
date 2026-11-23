@@ -132,7 +132,7 @@ fun CustomerProfilePhoneDialogs(
         AlertDialog(
             onDismissRequest = { uiState.phoneToDelete = null },
             title = { Text(stringResource(R.string.customers_customer_profile_1)) },
-            text = { Text(stringResource(R.string.customers_customer_profile_34, p.phone)) },
+            text = { Text(stringResource(R.string.customers_customer_profile_34, p.phone.toString())) },
             confirmButton = {
                 Button(
                     onClick = {

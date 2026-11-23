@@ -65,9 +65,10 @@ fun ReportParamPickerDialog(
                     )
                     if (options.isEmpty()) {
                         Text(
-                            text = stringResource(
-                                R.string.reports_report_param_picker_5,
-                            ) + param.labelAr + stringResource(R.string.reports_report_param_picker_1),
+                            text =
+                                stringResource(
+                                    R.string.reports_report_param_picker_5,
+                                ) + param.labelAr + stringResource(R.string.reports_report_param_picker_1),
                             fontSize = 12.sp,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )

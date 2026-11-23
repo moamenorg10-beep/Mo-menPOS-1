@@ -73,7 +73,7 @@ fun MultiValueField(
                     },
                     label = {
                         Text(
-                            stringResource(R.string.customers_multi_value_field_1, label, index + 1),
+                            stringResource(R.string.customers_multi_value_field_1, label.toString(), (index + 1).toString()),
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
                             softWrap = false,

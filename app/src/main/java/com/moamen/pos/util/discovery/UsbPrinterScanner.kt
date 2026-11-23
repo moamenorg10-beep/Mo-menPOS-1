@@ -30,7 +30,12 @@ class UsbPrinterScanner(
     private fun manager(): UsbManager? = context.getSystemService(Context.USB_SERVICE) as? UsbManager
 
     /** كل جهاز USB موصول يبان إنه ممكن يكون طابعة (غير الطابعات بيتشال في الدمج). */
-    fun scan(): List<PrinterCandidate> = manager()?.deviceList?.values.orEmpty().map { candidateOf(it) }
+    fun scan(): List<PrinterCandidate> =
+        manager()
+            ?.deviceList
+            ?.values
+            .orEmpty()
+            .map { candidateOf(it) }
 
     private fun candidateOf(device: UsbDevice): PrinterCandidate {
         var printerInterface = false

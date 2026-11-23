@@ -138,9 +138,14 @@ fun LazyListScope.AppSettingsIdentitySection(
                                     overflow = TextOverflow.Ellipsis,
                                 )
                                 Text(
-                                    text = if (settings.storeLogoUri.isNotBlank()) stringResource(
-                                        R.string.appsettings_app_settings_26,
-                                    ) else stringResource(R.string.appsettings_app_settings_52),
+                                    text =
+                                        if (settings.storeLogoUri.isNotBlank()) {
+                                            stringResource(
+                                                R.string.appsettings_app_settings_26,
+                                            )
+                                        } else {
+                                            stringResource(R.string.appsettings_app_settings_52)
+                                        },
                                     fontSize = 11.sp,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                                     maxLines = 1,
@@ -181,9 +186,13 @@ fun LazyListScope.AppSettingsIdentitySection(
                                 Icon(Icons.Default.AddPhotoAlternate, contentDescription = null, modifier = Modifier.size(16.dp))
                                 Spacer(modifier = Modifier.width(4.dp))
                                 Text(
-                                    if (settings.storeLogoUri.isNotBlank()) stringResource(
-                                        R.string.common_27,
-                                    ) else stringResource(R.string.appsettings_app_settings_1),
+                                    if (settings.storeLogoUri.isNotBlank()) {
+                                        stringResource(
+                                            R.string.common_27,
+                                        )
+                                    } else {
+                                        stringResource(R.string.appsettings_app_settings_1)
+                                    },
                                     fontSize = 12.sp,
                                     fontWeight = FontWeight.Bold,
                                     maxLines = 1,
@@ -212,11 +221,12 @@ fun LazyListScope.AppSettingsIdentitySection(
                         selectedOption = currentSectorPair,
                         onOptionSelected = { (secKey, secLabel) ->
                             if (applyAndSave(settings.applyPreset(secKey))) {
-                                Toast.makeText(
-                                    context,
-                                    stringResource(R.string.appsettings_app_settings_25, secLabel),
-                                    Toast.LENGTH_SHORT,
-                                ).show()
+                                Toast
+                                    .makeText(
+                                        context,
+                                        "تم تطبيق قالب $secLabel",
+                                        Toast.LENGTH_SHORT,
+                                    ).show()
                             }
                         },
                         optionToString = { it.second },

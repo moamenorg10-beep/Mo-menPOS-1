@@ -85,12 +85,13 @@ fun ReturnsAndCustomersTabContent(
         if (showSalesReturns) {
             item {
                 Text(
-                    text = stringResource(
-                        R.string.reports_returns_customers_tab_10,
-                        returns.size,
-                        Money.format(returns.sumOf { it.totalRefundAmount }),
-                        currencySymbol,
-                    ),
+                    text =
+                        stringResource(
+                            R.string.reports_returns_customers_tab_10,
+                            returns.size,
+                            (Money.format(returns.sumOf { it.totalRefundAmount })).toString(),
+                            currencySymbol.toString(),
+                        ),
                     fontWeight = FontWeight.Bold,
                     fontSize = 15.sp,
                     color = Rose700,
@@ -126,12 +127,13 @@ fun ReturnsAndCustomersTabContent(
             item {
                 Spacer(modifier = Modifier.height(6.dp))
                 Text(
-                    text = stringResource(
-                        R.string.reports_returns_customers_tab_11,
-                        purchaseReturns.size,
-                        Money.format(purchaseReturns.sumOf { it.amount }),
-                        currencySymbol,
-                    ),
+                    text =
+                        stringResource(
+                            R.string.reports_returns_customers_tab_11,
+                            purchaseReturns.size,
+                            (Money.format(purchaseReturns.sumOf { it.amount })).toString(),
+                            currencySymbol.toString(),
+                        ),
                     fontWeight = FontWeight.Bold,
                     fontSize = 15.sp,
                     color = PosDanger,
@@ -172,7 +174,11 @@ fun ReturnsAndCustomersTabContent(
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
                             Text(
-                                text = stringResource(R.string.reports_returns_customers_tab_9, invoiceNumberLtr(entry.invoiceNumber)),
+                                text =
+                                    stringResource(
+                                        R.string.reports_returns_customers_tab_9,
+                                        invoiceNumberLtr(entry.invoiceNumber).toString(),
+                                    ),
                                 fontWeight = FontWeight.Bold,
                                 fontSize = 14.sp,
                                 color = MaterialTheme.colorScheme.onSurface,
@@ -197,7 +203,7 @@ fun ReturnsAndCustomersTabContent(
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
                             Text(
-                                text = stringResource(R.string.common_4, entry.supplierName),
+                                text = stringResource(R.string.common_4, entry.supplierName.toString()),
                                 fontSize = 12.sp,
                                 color = MaterialTheme.colorScheme.onSurface,
                                 modifier = Modifier.weight(1f),
@@ -216,7 +222,7 @@ fun ReturnsAndCustomersTabContent(
                         if (entry.reason.isNotBlank()) {
                             Spacer(modifier = Modifier.height(2.dp))
                             Text(
-                                text = stringResource(R.string.reports_returns_customers_tab_1, entry.reason),
+                                text = stringResource(R.string.reports_returns_customers_tab_1, entry.reason.toString()),
                                 fontSize = 11.sp,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
@@ -255,13 +261,13 @@ fun ReturnsAndCustomersTabContent(
                         val totalPoints = customers.sumOf { it.points }
                         ArabicReportStatRow(
                             label = stringResource(R.string.reports_returns_customers_tab_4),
-                            value = stringResource(R.string.common_34, totalPoints),
+                            value = stringResource(R.string.common_34, totalPoints.toString()),
                             color = Amber700,
                         )
                         val linkedOrders = orders.count { it.customerId != null && it.customerId > 0 }
                         ArabicReportStatRow(
                             label = stringResource(R.string.reports_returns_customers_tab_6),
-                            value = stringResource(R.string.reports_returns_customers_tab_2, linkedOrders),
+                            value = stringResource(R.string.reports_returns_customers_tab_2, linkedOrders.toString()),
                             color = PosSuccess,
                             isBold = true,
                         )

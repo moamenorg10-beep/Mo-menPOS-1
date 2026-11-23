@@ -174,11 +174,20 @@ private fun ThermalTestSection(
         Text(stringResource(if (testing) R.string.printer_discovery_testing else R.string.printer_discovery_test_print))
     }
     when (outcome) {
-        TestPrintOutcome.Sent -> Text(stringResource(R.string.printer_discovery_test_ok), fontSize = 12.sp)
-        TestPrintOutcome.UsbDenied -> Text(stringResource(R.string.printer_discovery_usb_denied), fontSize = 12.sp, color = PosDanger)
-        is TestPrintOutcome.Failed ->
-            Text(stringResource(R.string.printer_discovery_test_failed, outcome.reason), fontSize = 12.sp, color = PosDanger)
+        TestPrintOutcome.Sent -> {
+            Text(stringResource(R.string.printer_discovery_test_ok), fontSize = 12.sp)
+        }
 
-        null -> Unit
+        TestPrintOutcome.UsbDenied -> {
+            Text(stringResource(R.string.printer_discovery_usb_denied), fontSize = 12.sp, color = PosDanger)
+        }
+
+        is TestPrintOutcome.Failed -> {
+            Text(stringResource(R.string.printer_discovery_test_failed, outcome.reason), fontSize = 12.sp, color = PosDanger)
+        }
+
+        null -> {
+            Unit
+        }
     }
 }

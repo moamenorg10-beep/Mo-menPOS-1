@@ -381,11 +381,12 @@ private fun SearchableDropdownPreview(darkTheme: Boolean) {
         CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
             SearchableStringDropdown(
                 label = stringResource(R.string.common_8),
-                options = listOf(
-                    stringResource(R.string.components_searchable_dropdown_5),
-                    stringResource(R.string.components_searchable_dropdown_6),
-                    stringResource(R.string.components_searchable_dropdown_2),
-                ),
+                options =
+                    listOf(
+                        stringResource(R.string.components_searchable_dropdown_5),
+                        stringResource(R.string.components_searchable_dropdown_6),
+                        stringResource(R.string.components_searchable_dropdown_2),
+                    ),
                 selectedOption = stringResource(R.string.components_searchable_dropdown_5),
                 onOptionSelected = {},
                 modifier = Modifier.padding(UiSpacing.large),

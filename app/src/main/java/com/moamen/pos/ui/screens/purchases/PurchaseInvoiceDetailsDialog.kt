@@ -96,13 +96,17 @@ fun PurchaseInvoiceDetailsDialog(
                     ) {
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
-                                text = stringResource(R.string.purchases_purchase_invoice_6, invoiceNumberLtr(invoice.invoiceNumber)),
+                                text =
+                                    stringResource(
+                                        R.string.purchases_purchase_invoice_6,
+                                        invoiceNumberLtr(invoice.invoiceNumber).toString(),
+                                    ),
                                 fontWeight = FontWeight.Bold,
                                 fontSize = 16.sp,
                                 color = PosPrimary,
                             )
                             Text(
-                                stringResource(R.string.common_10, invoice.supplierName, dateStr.asLtr()),
+                                stringResource(R.string.common_10, invoice.supplierName.toString(), dateStr.asLtr().toString()),
                                 fontSize = 11.sp,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
@@ -225,7 +229,7 @@ fun PurchaseInvoiceDetailsDialog(
                     if (invoice.notes.isNotBlank()) {
                         Spacer(modifier = Modifier.height(6.dp))
                         Text(
-                            stringResource(R.string.common_16, invoice.notes),
+                            stringResource(R.string.common_16, invoice.notes.toString()),
                             fontSize = 11.sp,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )

@@ -109,7 +109,7 @@ fun StartShiftDialog(
                 Spacer(modifier = Modifier.height(12.dp))
 
                 Text(
-                    stringResource(R.string.shifts_start_shift_dialog_5, currencySymbol),
+                    stringResource(R.string.shifts_start_shift_dialog_5, currencySymbol.toString()),
                     fontSize = 12.sp,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.onSurface,
@@ -129,9 +129,13 @@ fun StartShiftDialog(
                 )
                 if (!isOpeningCashValid) {
                     Text(
-                        if (requireOpeningCash) stringResource(
-                            R.string.shifts_start_shift_dialog_2,
-                        ) else stringResource(R.string.shifts_close_shift_dialog_1),
+                        if (requireOpeningCash) {
+                            stringResource(
+                                R.string.shifts_start_shift_dialog_2,
+                            )
+                        } else {
+                            stringResource(R.string.shifts_close_shift_dialog_1)
+                        },
                         color = MaterialTheme.colorScheme.error,
                         fontSize = 12.sp,
                         maxLines = 1,

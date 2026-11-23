@@ -113,7 +113,13 @@ fun HoldInvoiceNoteDialog(
                 }
                 Spacer(modifier = Modifier.height(UiSpacing.small))
                 Text(
-                    text = stringResource(R.string.pos_held_invoices_ui_12, cartCount, Money.format(cartTotal), currencySymbol),
+                    text =
+                        stringResource(
+                            R.string.pos_held_invoices_ui_12,
+                            cartCount.toString(),
+                            Money.format(cartTotal).toString(),
+                            currencySymbol.toString(),
+                        ),
                     fontSize = 13.sp,
                     color = Color.DarkGray,
                 )
@@ -259,10 +265,13 @@ fun HeldInvoicesModalSheet(
                                                 color = PosPrimary.copy(alpha = 0.15f),
                                             ) {
                                                 Text(
-                                                    text = held.referenceNote.ifBlank { stringResource(
-                                                        R.string.pos_held_invoices_ui_14,
-                                                        held.id,
-                                                    ) },
+                                                    text =
+                                                        held.referenceNote.ifBlank {
+                                                            stringResource(
+                                                                R.string.pos_held_invoices_ui_14,
+                                                                held.id.toString(),
+                                                            )
+                                                        },
                                                     fontWeight = FontWeight.Bold,
                                                     color = PosPrimary,
                                                     fontSize = 13.sp,
@@ -320,18 +329,28 @@ fun HeldInvoicesModalSheet(
 
                                     if (held.customerName.isNotBlank() && held.customerName != "عميل نقدي عام") {
                                         Text(
-                                            stringResource(R.string.pos_held_invoices_ui_4, held.customerName, held.customerPhone),
+                                            stringResource(
+                                                R.string.pos_held_invoices_ui_4,
+                                                held.customerName.toString(),
+                                                held.customerPhone.toString(),
+                                            ),
                                             fontSize = 12.sp,
                                             color = Slate700,
                                         )
                                         Spacer(modifier = Modifier.height(4.dp))
                                     }
 
-                                    val itemsSummary = itemDetails.cartItems.joinToString(
-                                        stringResource(R.string.pos_cart_item_row_1),
-                                    ) { "${it.quantity.formatQty()}x ${it.product.name}" }
+                                    val itemsSummary =
+                                        itemDetails.cartItems.joinToString(
+                                            stringResource(R.string.pos_cart_item_row_1),
+                                        ) { "${it.quantity.formatQty()}x ${it.product.name}" }
                                     Text(
-                                        text = stringResource(R.string.pos_held_invoices_ui_3, itemDetails.totalItemsCount, itemsSummary),
+                                        text =
+                                            stringResource(
+                                                R.string.pos_held_invoices_ui_3,
+                                                itemDetails.totalItemsCount.toString(),
+                                                itemsSummary.toString(),
+                                            ),
                                         fontSize = 12.sp,
                                         color = Slate600,
                                         maxLines = 2,

@@ -59,7 +59,7 @@ fun ReturnConfirmDialog(
         },
         title = {
             Text(
-                text = stringResource(R.string.returns_return_confirm_dialog_2, invoiceNumberLtr(order.orderNumber)),
+                text = stringResource(R.string.returns_return_confirm_dialog_2, invoiceNumberLtr(order.orderNumber).toString()),
                 fontWeight = FontWeight.Bold,
                 fontSize = 16.sp,
                 textAlign = TextAlign.Center,
@@ -74,15 +74,26 @@ fun ReturnConfirmDialog(
                 )
                 Spacer(modifier = Modifier.height(6.dp))
                 Text(
-                    text = stringResource(R.string.returns_return_confirm_dialog_7, refundMethod),
+                    text = stringResource(R.string.returns_return_confirm_dialog_7, refundMethod.toString()),
                     fontSize = 12.sp,
                     color = Color.Gray,
                 )
                 Text(
-                    text = stringResource(
-                        R.string.returns_return_confirm_dialog_5,
-                        if (selectedReason == stringResource(R.string.returns_return_confirm_dialog_1)) customReason else selectedReason,
-                    ),
+                    text =
+                        stringResource(
+                            R.string.returns_return_confirm_dialog_5,
+                            (
+                                if (selectedReason ==
+                                    stringResource(
+                                        R.string.returns_return_confirm_dialog_1,
+                                    )
+                                ) {
+                                    customReason
+                                } else {
+                                    selectedReason
+                                }
+                            ).toString(),
+                        ),
                     fontSize = 12.sp,
                     color = Color.Gray,
                 )

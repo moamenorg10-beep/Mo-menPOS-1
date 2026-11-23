@@ -85,7 +85,7 @@ fun AppSettingsScreen(
             settings = newSettings
             true
         } else {
-            Toast.makeText(context, stringResource(R.string.appsettings_app_settings_41), Toast.LENGTH_SHORT).show()
+            Toast.makeText(context, "ليست لديك صلاحية تعديل الإعدادات", Toast.LENGTH_SHORT).show()
             false
         }
 

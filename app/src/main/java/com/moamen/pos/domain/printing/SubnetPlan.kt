@@ -35,8 +35,7 @@ object SubnetPlan {
         return value
     }
 
-    fun formatIpv4(value: Long): String =
-        (OCTETS - 1 downTo 0).joinToString(".") { ((value shr (it * BITS_PER_OCTET)) and OCTET_MASK).toString() }
+    fun formatIpv4(value: Long): String = (OCTETS - 1 downTo 0).joinToString(".") { ((value shr (it * BITS_PER_OCTET)) and OCTET_MASK).toString() }
 
     /** هل العنوان خاص (آمن نفحصه)؟ */
     fun isPrivate(value: Long): Boolean {

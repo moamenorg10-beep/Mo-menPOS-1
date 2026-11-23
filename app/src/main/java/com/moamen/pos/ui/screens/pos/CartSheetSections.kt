@@ -287,9 +287,13 @@ fun CartDeliveryFeeCard(
                             },
                             label = {
                                 Text(
-                                    if (presetFee == "0") stringResource(
-                                        R.string.pos_cart_sheet_sections_14,
-                                    ) else "$presetFee ${appSettings.currencySymbol}",
+                                    if (presetFee == "0") {
+                                        stringResource(
+                                            R.string.pos_cart_sheet_sections_14,
+                                        )
+                                    } else {
+                                        "$presetFee ${appSettings.currencySymbol}"
+                                    },
                                     fontSize = 11.sp,
                                     fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal,
                                 )

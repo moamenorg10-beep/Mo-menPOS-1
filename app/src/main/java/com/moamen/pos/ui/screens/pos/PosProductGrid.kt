@@ -143,9 +143,14 @@ fun PosProductGrid(
                     contentAlignment = Alignment.Center,
                 ) {
                     Text(
-                        text = if (searchQuery.isBlank()) stringResource(
-                            R.string.pos_product_grid_3,
-                        ) else stringResource(R.string.pos_product_grid_4),
+                        text =
+                            if (searchQuery.isBlank()) {
+                                stringResource(
+                                    R.string.pos_product_grid_3,
+                                )
+                            } else {
+                                stringResource(R.string.pos_product_grid_4)
+                            },
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }

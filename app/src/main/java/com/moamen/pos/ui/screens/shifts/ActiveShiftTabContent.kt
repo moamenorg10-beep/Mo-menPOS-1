@@ -229,11 +229,12 @@ fun ActiveShiftTabContent(
                                 val startTimeFormatted =
                                     AppDateFormatter("yyyy/MM/dd hh:mm a", Locale.US).format(Date(activeShift.startTime))
                                 Text(
-                                    text = stringResource(
-                                        R.string.shifts_active_shift_tab_8,
-                                        startTimeFormatted,
-                                        liveStats?.durationFormatted ?: "",
-                                    ),
+                                    text =
+                                        stringResource(
+                                            R.string.shifts_active_shift_tab_8,
+                                            startTimeFormatted.toString(),
+                                            (liveStats?.durationFormatted ?: "").toString(),
+                                        ),
                                     fontSize = 11.sp,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 )
@@ -248,7 +249,7 @@ fun ActiveShiftTabContent(
                                 modifier = Modifier.fillMaxWidth(),
                             ) {
                                 Text(
-                                    text = stringResource(R.string.common_32, activeShift.notes),
+                                    text = stringResource(R.string.common_32, activeShift.notes.toString()),
                                     fontSize = 11.sp,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                                     modifier = Modifier.padding(8.dp),
@@ -317,13 +318,14 @@ fun ActiveShiftTabContent(
                             Spacer(modifier = Modifier.height(6.dp))
 
                             Text(
-                                text = stringResource(
-                                    R.string.shifts_active_shift_tab_2,
-                                    Money.format(activeShift.openingCash),
-                                    Money.format(liveStats.currentCashSales),
-                                    Money.format(liveStats.currentReturns),
-                                    Money.format(liveStats.currentExpenses),
-                                ),
+                                text =
+                                    stringResource(
+                                        R.string.shifts_active_shift_tab_2,
+                                        Money.format(activeShift.openingCash).toString(),
+                                        Money.format(liveStats.currentCashSales).toString(),
+                                        Money.format(liveStats.currentReturns).toString(),
+                                        Money.format(liveStats.currentExpenses).toString(),
+                                    ),
                                 fontSize = 11.sp,
                                 color = Slate400,
                                 lineHeight = 16.sp,
@@ -351,7 +353,7 @@ fun ActiveShiftTabContent(
                         ShiftStatMiniCard(
                             title = stringResource(R.string.orders_screen_1),
                             value = "${Money.format(liveStats.currentTotalSales)} ${appSettings.currencySymbol}",
-                            subtitle = stringResource(R.string.shifts_active_shift_tab_1, liveStats.currentOrdersCount),
+                            subtitle = stringResource(R.string.shifts_active_shift_tab_1, liveStats.currentOrdersCount.toString()),
                             icon = Icons.AutoMirrored.Filled.TrendingUp,
                             accentColor = PosPrimary,
                             modifier = Modifier.weight(1f),

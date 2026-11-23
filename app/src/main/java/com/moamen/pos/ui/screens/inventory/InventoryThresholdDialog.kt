@@ -84,7 +84,7 @@ fun InventoryThresholdDialog(
                         Icon(Icons.Default.EditNotifications, contentDescription = null, tint = PosPrimary)
                         Spacer(modifier = Modifier.width(8.dp))
                         Text(
-                            text = stringResource(R.string.inventory_threshold_dialog_1, ing.name),
+                            text = stringResource(R.string.inventory_threshold_dialog_1, ing.name.toString()),
                             fontWeight = FontWeight.Bold,
                             fontSize = 16.sp,
                             color = MaterialTheme.colorScheme.onSurface,
@@ -101,7 +101,7 @@ fun InventoryThresholdDialog(
                     OutlinedTextField(
                         value = uiState.customThresholdText,
                         onValueChange = { uiState.customThresholdText = it },
-                        label = { Text(stringResource(R.string.inventory_threshold_dialog_2, ing.unit)) },
+                        label = { Text(stringResource(R.string.inventory_threshold_dialog_2, ing.unit.toString())) },
                         singleLine = true,
                         shape = RoundedCornerShape(10.dp),
                         modifier =

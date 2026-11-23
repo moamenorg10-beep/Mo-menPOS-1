@@ -76,13 +76,13 @@ fun InventoryReconcileDialog(
                             .verticalScroll(rememberScrollState()),
                 ) {
                     Text(
-                        stringResource(R.string.inventory_reconcile_dialog_4, ing.name),
+                        stringResource(R.string.inventory_reconcile_dialog_4, ing.name.toString()),
                         fontWeight = FontWeight.Bold,
                         fontSize = 17.sp,
                         color = PosPrimary,
                     )
                     Text(
-                        stringResource(R.string.inventory_reconcile_dialog_1, Qty.format(ing.stockQuantity, ing.unit)),
+                        stringResource(R.string.inventory_reconcile_dialog_1, (Qty.format(ing.stockQuantity, ing.unit)).toString()),
                         fontSize = 12.sp,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -90,7 +90,7 @@ fun InventoryReconcileDialog(
                     OutlinedTextField(
                         value = uiState.reconcileActualQtyText,
                         onValueChange = { uiState.reconcileActualQtyText = it },
-                        label = { Text(stringResource(R.string.inventory_reconcile_dialog_2, ing.unit)) },
+                        label = { Text(stringResource(R.string.inventory_reconcile_dialog_2, ing.unit.toString())) },
                         singleLine = true,
                         shape = RoundedCornerShape(10.dp),
                         modifier = Modifier.fillMaxWidth().testTag("reconcile_quantity_input"),

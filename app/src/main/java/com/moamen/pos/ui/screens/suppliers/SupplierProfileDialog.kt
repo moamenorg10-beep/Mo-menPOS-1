@@ -118,11 +118,12 @@ fun SupplierProfileDialog(
                 icon = Icons.Default.LocalShipping,
                 accent = Amber600,
                 title = liveSupplier.name,
-                subtitle = stringResource(
-                    R.string.suppliers_supplier_card_1,
-                    liveSupplier.category,
-                    liveSupplier.phone.ifBlank { "غير مسجل" },
-                ),
+                subtitle =
+                    stringResource(
+                        R.string.suppliers_supplier_card_1,
+                        liveSupplier.category.toString(),
+                        (liveSupplier.phone.ifBlank { stringResource(R.string.common_35) }).toString(),
+                    ),
             )
         }
 
@@ -130,9 +131,14 @@ fun SupplierProfileDialog(
             ProfileBalanceCard(
                 title = stringResource(R.string.suppliers_supplier_profile_4),
                 amountText = "${Money.format(balance)} $currencySymbol",
-                caption = if (balance > 0L) stringResource(
-                    R.string.suppliers_supplier_profile_11,
-                ) else stringResource(R.string.suppliers_supplier_profile_10),
+                caption =
+                    if (balance > 0L) {
+                        stringResource(
+                            R.string.suppliers_supplier_profile_11,
+                        )
+                    } else {
+                        stringResource(R.string.suppliers_supplier_profile_10)
+                    },
                 tone = if (balance > 0L) PosDanger else PosSuccess,
                 actionLabel = if (balance > 0L) stringResource(R.string.suppliers_supplier_profile_5) else null,
                 onAction =
@@ -195,18 +201,33 @@ fun SupplierProfileDialog(
                 ProfileRecordRow(
                     icon = Icons.AutoMirrored.Filled.ReceiptLong,
                     tone = PosPrimary,
-                    title = stringResource(R.string.common_1, invoiceNumberLtr(inv.invoiceNumber)),
+                    title = stringResource(R.string.common_1, invoiceNumberLtr(inv.invoiceNumber).toString()),
                     subtitle = formatProfileDate(inv.createdAt),
-                    detail = stringResource(R.string.suppliers_supplier_profile_3, paymentTypeLabel(
-                        inv.paymentType,
-                    ), when (inv.paymentStatus) {
-                        PurchasePaymentStatus.PAID -> "مسدد"
-                        PurchasePaymentStatus.PARTIAL -> "جزئي"
-                        else -> "آجل"
-                    }),
+                    detail =
+                        stringResource(
+                            R.string.suppliers_supplier_profile_3,
+                            paymentTypeLabel(
+                                inv.paymentType,
+                            ).toString(),
+                            (
+                                when (inv.paymentStatus) {
+                                    PurchasePaymentStatus.PAID -> stringResource(R.string.suppliers_supplier_profile_16)
+                                    PurchasePaymentStatus.PARTIAL -> stringResource(R.string.suppliers_supplier_profile_15)
+                                    else -> stringResource(R.string.suppliers_supplier_profile_14)
+                                }
+                            ).toString(),
+                        ),
                     amount = "${Money.format(inv.totalAmount)} $currencySymbol",
                     amountColor = PosPrimary,
-                    caption = if (remaining > 0L) stringResource(R.string.suppliers_supplier_profile_12, Money.format(remaining)) else null,
+                    caption =
+                        if (remaining > 0L) {
+                            stringResource(
+                                R.string.suppliers_supplier_profile_12,
+                                Money.format(remaining).toString(),
+                            )
+                        } else {
+                            null
+                        },
                     captionColor = PosDanger,
                     onClick = { invoicePreview.showPurchase(suppliersViewModel, inv) },
                 )

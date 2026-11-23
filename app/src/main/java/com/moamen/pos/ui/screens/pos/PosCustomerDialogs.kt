@@ -171,7 +171,10 @@ fun CustomerPickerModal(
                                             Text(cust.name, fontWeight = FontWeight.Bold, fontSize = 14.sp)
                                             Spacer(modifier = Modifier.height(2.dp))
                                             Text(
-                                                stringResource(R.string.common_12, cust.phone.ifBlank { "غير مسجل" }),
+                                                stringResource(
+                                                    R.string.common_12,
+                                                    (cust.phone.ifBlank { stringResource(R.string.common_35) }).toString(),
+                                                ),
                                                 fontSize = 11.sp,
                                                 color = Color.Gray,
                                             )
@@ -183,7 +186,7 @@ fun CustomerPickerModal(
                                                 color = Amber100,
                                             ) {
                                                 Text(
-                                                    stringResource(R.string.common_34, cust.points),
+                                                    stringResource(R.string.common_34, cust.points.toString()),
                                                     color = Amber700,
                                                     fontSize = 11.sp,
                                                     fontWeight = FontWeight.Bold,
@@ -193,7 +196,7 @@ fun CustomerPickerModal(
                                                 )
                                             }
                                             Text(
-                                                stringResource(R.string.customers_customer_card_1, cust.totalOrders),
+                                                stringResource(R.string.customers_customer_card_1, cust.totalOrders.toString()),
                                                 fontSize = 10.sp,
                                                 color = Color.Gray,
                                             )

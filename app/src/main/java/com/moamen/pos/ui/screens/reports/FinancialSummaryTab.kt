@@ -149,7 +149,7 @@ fun FinancialSummaryTabContent(
                             color = Color.White.copy(alpha = 0.2f),
                         ) {
                             Text(
-                                text = stringResource(R.string.reports_financial_summary_tab_28, formatGrossMargin(grossMargin)),
+                                text = stringResource(R.string.reports_financial_summary_tab_28, formatGrossMargin(grossMargin).toString()),
                                 color = Color.White,
                                 fontSize = 11.sp,
                                 fontWeight = FontWeight.Bold,
@@ -163,7 +163,7 @@ fun FinancialSummaryTabContent(
                             color = Color.White.copy(alpha = 0.2f),
                         ) {
                             Text(
-                                text = stringResource(R.string.reports_financial_summary_tab_2, ordersCount),
+                                text = stringResource(R.string.reports_financial_summary_tab_2, ordersCount.toString()),
                                 color = Color.White,
                                 fontSize = 11.sp,
                                 fontWeight = FontWeight.Bold,
@@ -178,7 +178,12 @@ fun FinancialSummaryTabContent(
                             color = Color.White.copy(alpha = 0.2f),
                         ) {
                             Text(
-                                text = stringResource(R.string.reports_financial_summary_tab_25, Money.format(avgOrder), currencySymbol),
+                                text =
+                                    stringResource(
+                                        R.string.reports_financial_summary_tab_25,
+                                        Money.format(avgOrder).toString(),
+                                        currencySymbol.toString(),
+                                    ),
                                 color = Color.White,
                                 fontSize = 11.sp,
                                 fontWeight = FontWeight.Bold,
@@ -216,12 +221,12 @@ fun FinancialSummaryTabContent(
                         isBold = true,
                     )
                     ArabicReportStatRow(
-                        label = stringResource(R.string.reports_financial_summary_tab_23, salesReturnsCount),
+                        label = stringResource(R.string.reports_financial_summary_tab_23, salesReturnsCount.toString()),
                         value = "${Money.format(totalRefunds)} $currencySymbol",
                         color = PosDanger,
                     )
                     ArabicReportStatRow(
-                        label = stringResource(R.string.reports_financial_summary_tab_22, cancelledSalesCount),
+                        label = stringResource(R.string.reports_financial_summary_tab_22, cancelledSalesCount.toString()),
                         value = "${Money.format(cancelledSalesValue)} $currencySymbol",
                         color = PosDanger,
                     )
@@ -331,17 +336,17 @@ fun FinancialSummaryTabContent(
                     HorizontalDivider(modifier = Modifier.padding(vertical = 6.dp), color = MaterialTheme.colorScheme.outlineVariant)
                     ArabicReportStatRow(
                         label = stringResource(R.string.reports_financial_summary_tab_29),
-                        value = stringResource(R.string.reports_financial_summary_tab_1, dineInCount),
+                        value = stringResource(R.string.reports_financial_summary_tab_1, dineInCount.toString()),
                         color = MaterialTheme.colorScheme.onSurface,
                     )
                     ArabicReportStatRow(
                         label = stringResource(R.string.reports_financial_summary_tab_34),
-                        value = stringResource(R.string.reports_financial_summary_tab_1, takeawayCount),
+                        value = stringResource(R.string.reports_financial_summary_tab_1, takeawayCount.toString()),
                         color = MaterialTheme.colorScheme.onSurface,
                     )
                     ArabicReportStatRow(
                         label = stringResource(R.string.reports_financial_summary_tab_35),
-                        value = stringResource(R.string.reports_financial_summary_tab_1, deliveryCount),
+                        value = stringResource(R.string.reports_financial_summary_tab_1, deliveryCount.toString()),
                         color = MaterialTheme.colorScheme.onSurface,
                     )
                 }
@@ -366,18 +371,18 @@ fun FinancialSummaryTabContent(
                     Spacer(modifier = Modifier.height(10.dp))
 
                     ArabicReportStatRow(
-                        label = stringResource(R.string.reports_financial_summary_tab_5, purchasesCount),
+                        label = stringResource(R.string.reports_financial_summary_tab_5, purchasesCount.toString()),
                         value = "${Money.format(totalPurchases)} $currencySymbol",
                         color = PosPrimary,
                         isBold = true,
                     )
                     ArabicReportStatRow(
-                        label = stringResource(R.string.reports_financial_summary_tab_27, purchaseReturnsCount),
+                        label = stringResource(R.string.reports_financial_summary_tab_27, purchaseReturnsCount.toString()),
                         value = "-${Money.format(purchaseReturnsTotal)} $currencySymbol",
                         color = PosDanger,
                     )
                     ArabicReportStatRow(
-                        label = stringResource(R.string.reports_financial_summary_tab_24, cancelledPurchasesCount),
+                        label = stringResource(R.string.reports_financial_summary_tab_24, cancelledPurchasesCount.toString()),
                         value = "${Money.format(cancelledPurchasesValue)} $currencySymbol",
                         color = PosDanger,
                     )

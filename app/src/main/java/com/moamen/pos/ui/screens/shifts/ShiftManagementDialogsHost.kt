@@ -125,7 +125,12 @@ fun ShiftManagementDialogsHost(
             onDismiss = { uiState.showSwitchCashierDialog = false },
             onSelect = { newName ->
                 shiftsViewModel.updateCurrentCashierName(newName)
-                Toast.makeText(context, context.getString(R.string.shifts_shift_management_2, newName), Toast.LENGTH_SHORT).show()
+                Toast
+                    .makeText(
+                        context,
+                        context.getString(R.string.shifts_shift_management_2, newName.toString()),
+                        Toast.LENGTH_SHORT,
+                    ).show()
                 uiState.showSwitchCashierDialog = false
             },
         )
@@ -158,7 +163,15 @@ fun ShiftManagementDialogsHost(
         AlertDialog(
             onDismissRequest = { uiState.shiftToDelete = null },
             title = { Text(stringResource(R.string.shifts_shift_management_3), fontWeight = FontWeight.Bold) },
-            text = { Text(stringResource(R.string.shifts_shift_management_6, invoiceNumberLtr(shift.shiftNumber), shift.cashierName)) },
+            text = {
+                Text(
+                    stringResource(
+                        R.string.shifts_shift_management_6,
+                        invoiceNumberLtr(shift.shiftNumber).toString(),
+                        shift.cashierName.toString(),
+                    ),
+                )
+            },
             confirmButton = {
                 Button(
                     onClick = {

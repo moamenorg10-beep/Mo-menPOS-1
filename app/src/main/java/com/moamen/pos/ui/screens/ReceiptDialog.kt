@@ -124,9 +124,14 @@ fun ReceiptDialog(
                             )
                             Spacer(modifier = Modifier.width(8.dp))
                             Text(
-                                text = if (showKitchen && kitchenText != null) stringResource(
-                                    R.string.receipt_dialog_7,
-                                ) else stringResource(R.string.receipt_dialog_2),
+                                text =
+                                    if (showKitchen && kitchenText != null) {
+                                        stringResource(
+                                            R.string.receipt_dialog_7,
+                                        )
+                                    } else {
+                                        stringResource(R.string.receipt_dialog_2)
+                                    },
                                 fontWeight = FontWeight.Bold,
                                 fontSize = 16.sp,
                                 color = MaterialTheme.colorScheme.onSurface,
@@ -191,18 +196,28 @@ fun ReceiptDialog(
                                 },
                                 label = {
                                     Text(
-                                        text = if (logoEnabled) stringResource(
-                                            R.string.receipt_dialog_5,
-                                        ) else stringResource(R.string.receipt_dialog_6),
+                                        text =
+                                            if (logoEnabled) {
+                                                stringResource(
+                                                    R.string.receipt_dialog_5,
+                                                )
+                                            } else {
+                                                stringResource(R.string.receipt_dialog_6)
+                                            },
                                         fontSize = 11.sp,
                                     )
                                 },
                                 leadingIcon = {
                                     Icon(
                                         imageVector = if (logoEnabled) Icons.Default.CheckCircle else Icons.Default.Close,
-                                        contentDescription = if (logoEnabled) stringResource(
-                                            R.string.receipt_dialog_3,
-                                        ) else stringResource(R.string.receipt_dialog_4),
+                                        contentDescription =
+                                            if (logoEnabled) {
+                                                stringResource(
+                                                    R.string.receipt_dialog_3,
+                                                )
+                                            } else {
+                                                stringResource(R.string.receipt_dialog_4)
+                                            },
                                         modifier = Modifier.size(14.dp),
                                     )
                                 },

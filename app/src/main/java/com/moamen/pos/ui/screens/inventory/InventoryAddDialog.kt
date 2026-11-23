@@ -126,7 +126,7 @@ fun InventoryAddDialog(
                         OutlinedTextField(
                             value = uiState.costInput,
                             onValueChange = { uiState.costInput = it },
-                            label = { Text(stringResource(R.string.inventory_add_dialog_7, appSettings.currencySymbol)) },
+                            label = { Text(stringResource(R.string.inventory_add_dialog_7, appSettings.currencySymbol.toString())) },
                             singleLine = true,
                             shape = RoundedCornerShape(10.dp),
                             modifier = Modifier.weight(1f),

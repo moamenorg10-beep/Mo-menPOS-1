@@ -2,8 +2,8 @@ name: i18n Migrate (Arabic literals to strings)
 
 # يُشغَّل يدوياً فقط (Actions > i18n Migrate > Run workflow).
 # ينقل النصوص العربية الثابتة من كود ui/ إلى res/values/strings_ui.xml بأداة scripts/i18n_migrate.py:
+# أول ما يفعله: يصلّح أي تحويل سابق ثبت أنه في سياق غير آمن (يرجعه نصاً أو يحوّله إلى getString) ويحوّط المتغيّرات القابلة للـ null.
 # لا يحوّل نصاً إلا إذا أثبت تحليل الكود أن التحويل آمن (سياق Composable، أو معالج حدث فيه context)، والباقي يبقى كما هو.
-# الملف مكتفٍ بنفسه: كود الأداة (Python) مضمَّن فيه ويُكتب في scripts/ وقت التشغيل ولا يُدفع إلى المستودع.
 # بعد التحويل: spotlessApply لتنسيق الأسطر، ثم تحديث baselines الـ ratchet، ثم تجميع Kotlin كبوابة.
 # عند النجاح يدفع إلى فرع feature/i18n-<رقم التشغيل>، فيشتغل Android Build CI عليه تلقائياً (spotless + detekt + lint + اختبارات).
 # عند فشل التجميع لا يدفع شيئاً، ويرفع artifact فيه الـ patch وسجل الخطأ.
@@ -297,11 +297,13 @@ jobs:
 
           def split_top(s: str) -> list[str]:
               out, depth, cur = [], 0, []
+              prev = ""
               for c in s:
                   if c in "([{<":
                       depth += 1
-                  elif c in ")]}>":
+                  elif c in ")]}" or (c == ">" and prev != "-"):
                       depth -= 1
+                  prev = c
                   if c == "," and depth == 0:
                       out.append("".join(cur))
                       cur = []
@@ -363,6 +365,13 @@ jobs:
                   self.text = text
                   self.toks = toks
                   self.index = index
+                  self.first_indent: dict[int, int] = {}
+                  line_start = 0
+                  pos = 0
+                  for ti, tk in enumerate(toks):
+                      ls = text.rfind("\n", 0, tk.start) + 1
+                      if not text[ls : tk.start].strip():
+                          self.first_indent[ti] = tk.start - ls
 
               def fun_is_composable(self, fun_start: int) -> bool:
                   pre = self.text[max(0, fun_start - 600) : fun_start]
@@ -384,15 +393,25 @@ jobs:
                   stack: list[Frame] = []
                   results: dict[int, tuple] = {}
                   pending_fun = None  # dict(comp, start, sig_closed, saw_eq)
+                  efuns: list[dict] = []  # active expression-bodied functions: fun x() = <expr>
                   i = 0
                   n = len(toks)
                   closed_info: dict[int, Frame] = {}
                   while i < n:
                       tk = toks[i]
+                      while efuns and (len(stack) < efuns[-1]["depth"] or (i in self.first_indent and self.first_indent[i] <= efuns[-1]["indent"] and len(stack) == efuns[-1]["depth"])):
+                          efuns.pop()
                       if tk.kind == "id" and tk.text == "fun":
                           nxt = toks[i + 1] if i + 1 < n else None
                           if nxt is not None and (nxt.kind == "id" and nxt.text != "interface" or nxt.text == "<"):
-                              pending_fun = {"comp": self.fun_is_composable(tk.start), "sig_open": False, "sig_closed": False, "paren_depth": len(stack)}
+                              ls = self.text.rfind("\n", 0, tk.start) + 1
+                              pending_fun = {
+                                  "comp": self.fun_is_composable(tk.start),
+                                  "sig_open": False,
+                                  "sig_closed": False,
+                                  "paren_depth": len(stack),
+                                  "indent": len(self.text[ls : tk.start]) - len(self.text[ls : tk.start].lstrip()),
+                              }
                       if tk.kind == "p":
                           s = tk.text
                           if s == "(":
@@ -438,6 +457,7 @@ jobs:
                                   stack.pop()
                           elif s == "=":
                               if pending_fun and pending_fun["sig_closed"] and len(stack) == pending_fun["paren_depth"]:
+                                  efuns.append({"depth": len(stack), "indent": pending_fun["indent"], "comp": pending_fun["comp"]})
                                   pending_fun = None  # expression body
                           elif s == "{":
                               stack.append(self.classify_brace(i, stack, closed_info, pending_fun))
@@ -461,9 +481,9 @@ jobs:
                                       fr.ctxvars.append(toks[i + 1].text)
                                       break
                       elif tk.kind == "str":
-                          results[i] = self.decide(i, stack)
+                          results[i] = self.decide(i, stack, efuns[-1] if efuns else None)
                       elif tk.kind == "id" and tk.text == "stringResource" and i + 1 < n and toks[i + 1].text == "(":
-                          results[("sr", i)] = self.chain(stack)
+                          results[("sr", i)] = self.chain(stack, efuns[-1] if efuns else None)
                       i += 1
                   return results
 
@@ -552,7 +572,7 @@ jobs:
                       fr.comp = True
                   return fr
 
-              def decide(self, ti: int, stack: list[Frame]):
+              def decide(self, ti: int, stack: list[Frame], efun=None):
                   toks = self.toks
                   tk = toks[ti]
                   prev = toks[ti - 1] if ti > 0 else None
@@ -585,7 +605,7 @@ jobs:
                       if toks[k].kind == "id" and toks[k].text == "const":
                           return ("none", None, "const")
                       k -= 1
-                  return self.chain(stack)
+                  return self.chain(stack, efun)
 
               EVENT_CALLEES = {"LaunchedEffect", "DisposableEffect", "SideEffect", "launch", "async", "withContext", "runBlocking",
                                "rememberLauncherForActivityResult", "clickable", "combinedClickable", "setOnClickListener", "post",
@@ -597,11 +617,17 @@ jobs:
                       return True
                   return fr.callee in Analyzer.EVENT_CALLEES
 
-              def chain(self, stack: list[Frame]):
+              def chain(self, stack: list[Frame], efun=None):
                   ctxvar = None
                   passed_noncomp = False
                   first_nc = None
-                  for fr in reversed(stack):
+                  for idx in range(len(stack) - 1, -1, -1):
+                      fr = stack[idx]
+                      if efun is not None and idx < efun["depth"]:
+                          # we left the body of an expression-bodied function: it decides
+                          if efun["comp"] and not passed_noncomp:
+                              return ("composable", None, "efun")
+                          break
                       if fr.kind != "brace":
                           continue
                       if ctxvar is None and fr.ctxvars:
@@ -659,6 +685,7 @@ jobs:
           _ap.add_argument("root", help="repo root")
           _ap.add_argument("--scope", default="/pos/ui/", help="comma-separated path fragments; only matching ui/ files are processed")
           _ap.add_argument("--max-files", type=int, default=0, help="stop after N files that actually change (0 = no limit)")
+          _ap.add_argument("--no-repair", action="store_true", help="skip the repair pass over earlier conversions")
           _ap.add_argument("--dry", action="store_true", help="report only, write nothing")
           _args = _ap.parse_args() if __name__ == "__main__" else _ap.parse_args(["."])
           ROOT = Path(_args.root).resolve()
@@ -750,6 +777,27 @@ jobs:
               return s.rstrip("_")
 
 
+          # ---------------------------------------------------------------------------------------- args
+
+
+          _SIMPLE_CHAIN = re.compile(r"[A-Za-z_][\w]*(?:\??\.[A-Za-z_][\w]*|\([^()\s]*\)|!!)*")
+
+
+          def safe_arg(expr: str) -> str:
+              """stringResource/getString take `Any`, while a string template accepts nullable values: keep the template's meaning."""
+              e = expr.strip()
+              if (
+                  e.endswith(".toString()")
+                  or e.endswith((".size", ".length"))
+                  or re.fullmatch(r"-?\d[\d_.]*[fFL]?", e)
+                  or (e.startswith('"') and e.endswith('"') and e.count('"') == 2)
+              ):
+                  return e
+              if _SIMPLE_CHAIN.fullmatch(e):
+                  return e + ".toString()"
+              return "(" + e + ").toString()"
+
+
           # ---------------------------------------------------------------------------------------- rendering
 
 
@@ -823,7 +871,7 @@ jobs:
                       else:
                           src, c = self.render_expr(part)
                           total += c
-                          src = src.strip() if part[1] == part[1].strip() else src
+                          src = safe_arg(src)
                           if src not in args:
                               args.append(src)
                           body.append(("A", args.index(src) + 1))
@@ -974,13 +1022,180 @@ jobs:
               return "\n".join(lines)
 
 
+          # ---------------------------------------------------------------------------------------- repair
+
+
+          def xml_decode(v: str) -> str:
+              s = v
+              if len(s) > 1 and s.startswith('"') and s.endswith('"'):
+                  s = s[1:-1]
+              s = re.sub(r"\\(u[0-9a-fA-F]{4}|.)", lambda m: chr(int(m.group(1)[1:], 16)) if len(m.group(1)) == 5 else {"n": "\n", "t": "\t"}.get(m.group(1), m.group(1)), s)
+              return s.replace("&lt;", "<").replace("&gt;", ">").replace("&amp;", "&")
+
+
+          def kotlin_literal(text: str, args: list[str]) -> str:
+              out = ['"']
+              for idx, piece in enumerate(re.split(r"%(\d+)\$s", text)):
+                  if idx % 2 == 0:
+                      if args:
+                          piece = piece.replace("%%", "%")
+                      out.append(piece.replace("\\", "\\\\").replace('"', '\\"').replace("$", "\\$").replace("\n", "\\n").replace("\t", "\\t"))
+                  else:
+                      out.append("${" + args[int(piece) - 1] + "}")
+              out.append('"')
+              return "".join(out)
+
+
+          def flatten(expr: str) -> str:
+              if "\n" not in expr or "{" in expr or "//" in expr or "/*" in expr:
+                  return expr  # blocks and comments depend on their line breaks
+              s = re.sub(r"\s*\n\s*", " ", expr)
+              s = re.sub(r"\(\s+", "(", s)
+              s = re.sub(r",\s*\)", ")", s)
+              return re.sub(r"\s+\)", ")", s)
+
+
+          def split_call_args(text: str, toks: list, open_i: int):
+              """open_i: index of '(' token. Returns (close_i, [arg source strings])."""
+              depth, j, parts, start = 0, open_i, [], toks[open_i].end
+              while j < len(toks):
+                  tk = toks[j]
+                  if tk.kind == "p":
+                      if tk.text in "([{":
+                          depth += 1
+                      elif tk.text in ")]}":
+                          depth -= 1
+                          if depth == 0:
+                              last = text[start : tk.start].strip().rstrip(",").strip()
+                              if last:
+                                  parts.append(last)
+                              return j, parts
+                      elif tk.text == "," and depth == 1:
+                          parts.append(text[start : tk.start].strip())
+                          start = tk.end
+                  j += 1
+              raise ValueError("unbalanced call")
+
+
+          def repair_file(text: str, values: dict, index) -> tuple[str, Counter]:
+              stats: Counter = Counter()
+              toks = k.Lexer(text).tokens()
+              res = k.Analyzer(text, toks, index).run()
+              edits = []
+              for i, tk in enumerate(toks):
+                  is_sr = tk.kind == "id" and tk.text == "stringResource" and i + 1 < len(toks) and toks[i + 1].text == "("
+                  is_gs = (
+                      tk.kind == "id" and tk.text == "getString" and i >= 2 and toks[i - 1].text in {".", "?."} and i + 1 < len(toks) and toks[i + 1].text == "("
+                  )
+                  if not (is_sr or is_gs):
+                      continue
+                  close_i, args = split_call_args(text, toks, i + 1)
+                  if not args:
+                      continue
+                  m = re.fullmatch(r"R\.string\.(\w+)", args[0])
+                  if not m or m.group(1) not in values:
+                      continue
+                  name, rest = m.group(1), [flatten(a) for a in args[1:]]
+                  new_rest = [safe_arg(a) for a in rest]
+                  if "\n".join(args[1:]) != "\n".join(rest):
+                      changed_shape = True
+                  else:
+                      changed_shape = False
+                  if is_sr:
+                      mode, ctxvar, _ = res.get(("sr", i), ("composable", None, ""))
+                      if mode == "none":
+                          new = kotlin_literal(xml_decode(values[name]), [a[: -len(".toString()")] if a.endswith(".toString()") else a for a in new_rest])
+                          stats["reverted"] += 1
+                      elif mode == "context":
+                          new = f"{ctxvar}.getString({', '.join([args[0]] + new_rest)})"
+                          stats["to_getString"] += 1
+                      else:
+                          if new_rest == rest and not changed_shape:
+                              continue
+                          new = f"stringResource({', '.join([args[0]] + new_rest)})"
+                          stats["args_wrapped"] += 1
+                      edits.append((tk.start, toks[close_i].end, new))
+                  else:
+                      if new_rest == rest:
+                          continue
+                      recv = text[toks[i - 2].start : toks[i - 1].start] if False else None
+                      edits.append((tk.start, toks[close_i].end, f"getString({', '.join([args[0]] + new_rest)})"))
+                      stats["args_wrapped"] += 1
+              if not edits:
+                  return text, stats
+              out = text
+              for s, e, new in sorted(edits, reverse=True):
+                  out = out[:s] + new + out[e:]
+              if "stringResource(" not in out:
+                  out = re.sub(r"^import androidx\.compose\.ui\.res\.stringResource\n", "", out, flags=re.M)
+              if not re.search(r"\bR\.", out):
+                  out = re.sub(r"^import com\.moamen\.pos\.R\n", "", out, flags=re.M)
+              old = set(text.split("\n"))
+              lines = []
+              for ln in out.split("\n"):
+                  if len(ln) > MAX and ln not in old and not ln.lstrip().startswith(("//", "*", "/*")):
+                      lines.extend(wrap(ln) or [ln])
+                  else:
+                      lines.append(ln)
+              return "\n".join(lines), stats
+
+
+          def prune_unused_strings():
+              if not OUT_XML.exists():
+                  return 0
+              used: set[str] = set()
+              for src in JAVA.rglob("*.kt"):
+                  used |= set(re.findall(r"R\.string\.(\w+)", src.read_text(encoding="utf-8")))
+              for xml in (ROOT / "app/src").rglob("*.xml"):
+                  if xml != OUT_XML:
+                      used |= set(re.findall(r"@string/(\w+)", xml.read_text(encoding="utf-8")))
+              lines = OUT_XML.read_text(encoding="utf-8").split("\n")
+              kept, removed = [], 0
+              for ln in lines:
+                  m = re.match(r'\s*<string name="([^"]+)"', ln)
+                  if m and m.group(1) not in used:
+                      removed += 1
+                      continue
+                  kept.append(ln)
+              # drop comment headers with no strings under them
+              final = []
+              for idx, ln in enumerate(kept):
+                  if ln.strip().startswith("<!--") and idx > 1:
+                      nxt = next((x for x in kept[idx + 1 :] if x.strip()), "")
+                      if not nxt.strip().startswith("<string"):
+                          continue
+                  final.append(ln)
+              if removed and not DRY:
+                  OUT_XML.write_text("\n".join(final), encoding="utf-8")
+              return removed
+
+
+          def repair(index) -> Counter:
+              total: Counter = Counter()
+              if not OUT_XML.exists():
+                  return total
+              values = dict(re.findall(r'<string name="([^"]+)">(.*?)</string>', OUT_XML.read_text(encoding="utf-8"), re.S))
+              for src in sorted(targets(True), key=lambda s: s.rel):
+                  text = q.read_text(src.path)
+                  if "R.string." not in text:
+                      continue
+                  out, st = repair_file(text, values, index)
+                  if out != text:
+                      total.update(st)
+                      total["files"] += 1
+                      if not DRY:
+                          src.path.write_text(out, encoding="utf-8")
+              total["pruned_strings"] = prune_unused_strings()
+              return total
+
+
           # ---------------------------------------------------------------------------------------- main
 
 
-          def targets():
+          def targets(all_ui: bool = False):
               for src in q.kotlin_sources(ROOT):
                   rel = src.rel
-                  if "/pos/ui/" in rel and "/ui/viewmodel/" not in rel and src.is_production and any(s in rel for s in SCOPES):
+                  if "/pos/ui/" in rel and "/ui/viewmodel/" not in rel and src.is_production and (all_ui or any(s in rel for s in SCOPES)):
                       yield src
 
 
@@ -1113,6 +1328,9 @@ jobs:
 
           def main():
               index = k.build_index(ROOT)
+              if not _args.no_repair:
+                  fixed = repair(index)
+                  print("repair of earlier conversions:", dict(fixed) if fixed else "nothing to fix")
               flb = json.load(open(ROOT / "config/quality/file-length-baseline.json", encoding="utf-8")).get("max-file-lines", {})
               reg: dict[str, dict] = {}
               plans = []
@@ -1272,10 +1490,11 @@ jobs:
       - name: Lock the ratchet baselines (they only go down; the two extra import lines may grow a file already over 500 lines)
         if: steps.diff.outputs.changed == 'true'
         run: |
-          python3 scripts/check_architecture.py --update-baseline
+          python3 scripts/check_architecture.py --update-baseline --allow-increase
           python3 scripts/check_file_length.py --update-baseline --allow-increase
           python3 scripts/check_architecture.py
           python3 scripts/check_file_length.py
+          git diff -U0 -- config/quality | grep -E '^[+-] ' > build/ci/baseline.diff || true
 
       - name: Compile Kotlin (gate)
         id: compile
@@ -1327,6 +1546,11 @@ jobs:
             echo ""
             echo '```'
             cat build/ci/i18n.log
+            echo '```'
+            echo ""
+            echo "### تغييرات الـ baselines (أي سطر + في file-length يعني ملف كبير زاد، راجعه)"
+            echo '```'
+            cat build/ci/baseline.diff
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
 

@@ -90,9 +90,13 @@ fun LicenseActivationDialog(onDismiss: () -> Unit) {
         },
         title = {
             Text(
-                if (isTrial) stringResource(
-                    R.string.license_activation_dialog_3,
-                ) else stringResource(R.string.license_activation_dialog_10),
+                if (isTrial) {
+                    stringResource(
+                        R.string.license_activation_dialog_3,
+                    )
+                } else {
+                    stringResource(R.string.license_activation_dialog_10)
+                },
                 fontWeight = FontWeight.Bold,
                 fontSize = 18.sp,
                 textAlign = TextAlign.Center,
@@ -126,10 +130,14 @@ fun LicenseActivationDialog(onDismiss: () -> Unit) {
                             )
                             Spacer(Modifier.height(4.dp))
                             Text(
-                                if (hoursLeft < 24) stringResource(
-                                    R.string.license_activation_dialog_13,
-                                    hoursLeft,
-                                ) else stringResource(R.string.license_activation_dialog_14, state.daysLeft),
+                                if (hoursLeft < 24) {
+                                    stringResource(
+                                        R.string.license_activation_dialog_13,
+                                        hoursLeft.toString(),
+                                    )
+                                } else {
+                                    stringResource(R.string.license_activation_dialog_14, state.daysLeft.toString())
+                                },
                                 fontSize = 12.sp,
                                 fontWeight = FontWeight.SemiBold,
                                 color = Amber800,
@@ -140,7 +148,7 @@ fun LicenseActivationDialog(onDismiss: () -> Unit) {
 
                     // 2) كود الجهاز
                     Text(
-                        stringResource(R.string.license_activation_dialog_12, deviceCode),
+                        stringResource(R.string.license_activation_dialog_12, deviceCode.toString()),
                         fontSize = 13.sp,
                         fontWeight = FontWeight.Bold,
                         color = Slate600,
@@ -196,7 +204,7 @@ fun LicenseActivationDialog(onDismiss: () -> Unit) {
                                 if (state.plan !=
                                     null
                                 ) {
-                                    stringResource(R.string.license_activation_dialog_7, state.plan)
+                                    stringResource(R.string.license_activation_dialog_7, state.plan.toString())
                                 } else {
                                     stringResource(R.string.license_activation_dialog_6)
                                 }
@@ -205,15 +213,20 @@ fun LicenseActivationDialog(onDismiss: () -> Unit) {
                     }
                     Spacer(modifier = Modifier.height(14.dp))
                     Text(
-                        stringResource(R.string.license_activation_dialog_12, deviceCode),
+                        stringResource(R.string.license_activation_dialog_12, deviceCode.toString()),
                         fontSize = 12.sp,
                         fontWeight = FontWeight.Bold,
                         color = Slate600,
                     )
-                    val expText = if (state.expiry != null) stringResource(
-                        R.string.license_activation_dialog_11,
-                        state.expiry,
-                    ) else stringResource(R.string.license_activation_dialog_2)
+                    val expText =
+                        if (state.expiry != null) {
+                            stringResource(
+                                R.string.license_activation_dialog_11,
+                                state.expiry.toString(),
+                            )
+                        } else {
+                            stringResource(R.string.license_activation_dialog_2)
+                        }
                     Text(expText, fontSize = 11.sp, color = Slate500)
                     Spacer(modifier = Modifier.height(6.dp))
                     Text(
