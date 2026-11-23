@@ -39,6 +39,7 @@ import org.junit.Assert.assertNull
 import org.junit.Assert.assertSame
 import org.junit.Assert.assertTrue
 import org.junit.Before
+import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.Robolectric
@@ -55,6 +56,10 @@ import java.util.concurrent.atomic.AtomicInteger
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [36])
 class PrintA4StationTest {
+    /** `A4PdfPrinter.print` بتنتقل لـ AppDispatchers.main؛ من غير ده `runBlocking` على خيط Robolectric الرئيسي بيتعلّق للأبد. */
+    @get:Rule
+    val mainDispatcher = MainDispatcherSwapRule()
+
     private lateinit var context: Context
 
     private val default = PrintStation(PrintStation.DEFAULT_ID, "NETWORK", "", "", "192.168.1.50", 9100, 58)

@@ -144,7 +144,7 @@ android {
                     listOf(
                         file("${project.rootDir}/app/.robolectric"),
                         file("${project.rootDir}/.robolectric"),
-                    ).firstOrNull { it.isDirectory && it.resolve("android-all-instrumented-16-robolectric-13921718-2-i7.jar").isFile }
+                    ).firstOrNull { it.isDirectory && it.resolve("android-all-instrumented-16-robolectric-13921718-i7.jar").isFile }
                 if (customRoboDir != null) {
                     it.systemProperty("robolectric.dependency.dir", customRoboDir.absolutePath)
                     it.systemProperty("robolectric.offline", "true")
@@ -181,8 +181,7 @@ tasks.withType<org.gradle.api.tasks.testing.Test>().configureEach {
     timeout.set(Duration.ofMinutes(25))
     jvmArgs("--add-opens=java.base/jdk.internal.access=ALL-UNNAMED")
     testLogging {
-        // started/passed يظهران مع طابع زمني في سجل GitHub: الفجوة بينهما = زمن الاختبار، وآخر started بلا passed = الاختبار العالق.
-        events("started", "passed", "failed")
+        events("failed")
         exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL
     }
 }

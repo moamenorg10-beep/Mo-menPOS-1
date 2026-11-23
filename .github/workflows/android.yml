@@ -105,35 +105,16 @@ jobs:
           path: |
             ~/.m2/repository/org/robolectric
             ~/.cache/robolectric
-            .robolectric
-          key: ${{ runner.os }}-robolectric-sdk36-13921718-2-${{ hashFiles('**/libs.versions.toml') }}
+          key: ${{ runner.os }}-robolectric-${{ hashFiles('**/libs.versions.toml') }}
           restore-keys: |
-            ${{ runner.os }}-robolectric-sdk36-13921718-2-
-          # احفظ الكاش حتى لو فشلت الاختبارات، وإلا يُعاد التحميل من الشبكة في كل تشغيل.
-          save-always: true
-
-      # build.gradle.kts يفعّل robolectric.offline تلقائياً عند وجود هذا الـ jar في .robolectric/.
-      # التحميل هنا بإعادة محاولة (يشمل 429)؛ إن فشل نكمل بوضع Robolectric العادي بدل إفشال الـ job.
-      - name: Fetch Robolectric Android jar (enables offline mode)
-        continue-on-error: true
-        shell: bash
-        run: |
-          jar=android-all-instrumented-16-robolectric-13921718-2-i7.jar
-          base=https://repo1.maven.org/maven2/org/robolectric/android-all-instrumented/16-robolectric-13921718-2-i7
-          if [ ! -s ".robolectric/$jar" ]; then
-            mkdir -p .robolectric
-            curl -fsSL --retry 8 --retry-delay 10 --retry-all-errors -o ".robolectric/$jar" "$base/$jar"
-            expected="$(curl -fsSL --retry 8 --retry-delay 10 --retry-all-errors "$base/$jar.sha1" | awk '{print $1}')"
-            echo "$expected  .robolectric/$jar" | sha1sum -c -
-          fi
-          ls -l .robolectric
+            ${{ runner.os }}-robolectric-
 
       - name: Make gradlew executable
         run: chmod +x gradlew
 
       - name: Run Unit Tests and Verify Coverage
         shell: bash
-        run: mkdir -p build/ci && ./gradlew :app:testDebugUnitTest :keygen:testDebugUnitTest koverVerify koverXmlReport koverHtmlReport --continue --no-daemon 2>&1 | tee build/ci/tests.log
+        run: mkdir -p build/ci && ./gradlew :app:testDebugUnitTest :keygen:testDebugUnitTest koverVerify koverXmlReport koverHtmlReport --no-daemon 2>&1 | tee build/ci/tests.log
 
       - name: Error digest (short list of what failed, paste it as-is)
         if: failure()
