@@ -19,7 +19,7 @@
         errorLine2="                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/moamen/pos/util/ImageStorage.kt"
-            line="102"
+            line="104"
             column="23"/>
     </issue>
 
@@ -35,91 +35,393 @@
     </issue>
 
     <issue
-        id="LocalContextResourcesRead"
-        message="Reading Resources using LocalContext.current.resources is not configuration-aware and may return stale values if the Configuration changes"
-        errorLine1="                if (maxPx > 0) (maxPx / context.resources.displayMetrics.density).dp else 0.dp"
-        errorLine2="                                        ~~~~~~~~~~~~~~~~~">
+        id="LocalContextGetResourceValueCall"
+        message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
+        errorLine1="                        Toast.makeText(context, context.getString(R.string.products_add_edit_product_16), Toast.LENGTH_LONG).show()"
+        errorLine2="                                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/moamen/pos/ui/screens/products/AddEditProductDialog.kt"
+            line="165"
+            column="49"/>
+    </issue>
+
+    <issue
+        id="LocalContextGetResourceValueCall"
+        message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
+        errorLine1="                onResult(true, context.getString(R.string.products_add_edit_product_18))"
+        errorLine2="                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/moamen/pos/ui/screens/products/AddEditProductDialog.kt"
+            line="458"
+            column="32"/>
+    </issue>
+
+    <issue
+        id="LocalContextGetResourceValueCall"
+        message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
+        errorLine1="                        Toast.makeText(context, context.getString(R.string.appsettings_app_settings_27), Toast.LENGTH_SHORT).show()"
+        errorLine2="                                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/moamen/pos/ui/screens/appsettings/AppSettingsScreen.kt"
+            line="100"
+            column="49"/>
+    </issue>
+
+    <issue
+        id="LocalContextGetResourceValueCall"
+        message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
+        errorLine1="                    Toast.makeText(context, context.getString(R.string.appsettings_app_settings_2), Toast.LENGTH_SHORT).show()"
+        errorLine2="                                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/moamen/pos/ui/screens/appsettings/AppSettingsScreen.kt"
+            line="103"
+            column="45"/>
+    </issue>
+
+    <issue
+        id="LocalContextGetResourceValueCall"
+        message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
+        errorLine1="                    Toast.makeText(context, context.getString(R.string.backup_restore_screen_20), Toast.LENGTH_LONG).show()"
+        errorLine2="                                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/moamen/pos/ui/screens/BackupRestoreScreen.kt"
+            line="125"
+            column="45"/>
+    </issue>
+
+    <issue
+        id="LocalContextGetResourceValueCall"
+        message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
+        errorLine1="                    Toast.makeText(context, context.getString(R.string.backup_restore_screen_23), Toast.LENGTH_SHORT).show()"
+        errorLine2="                                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/moamen/pos/ui/screens/BackupRestoreScreen.kt"
+            line="127"
+            column="45"/>
+    </issue>
+
+    <issue
+        id="LocalContextGetResourceValueCall"
+        message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
+        errorLine1="                    Toast.makeText(context, context.getString(R.string.backup_restore_screen_10), Toast.LENGTH_SHORT).show()"
+        errorLine2="                                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/moamen/pos/ui/screens/BackupRestoreScreen.kt"
+            line="148"
+            column="45"/>
+    </issue>
+
+    <issue
+        id="LocalContextGetResourceValueCall"
+        message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
+        errorLine1="                Toast.makeText(context, context.getString(R.string.barcode_permission_denied_toast), Toast.LENGTH_SHORT).show()"
+        errorLine2="                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/moamen/pos/ui/screens/barcode/BarcodeScannerModal.kt"
-            line="111"
+            line="89"
             column="41"/>
     </issue>
 
     <issue
-        id="LocalContextResourcesRead"
-        message="Reading Resources using LocalContext.current.resources is not configuration-aware and may return stale values if the Configuration changes"
-        errorLine1="                val resourceId = context.resources.getIdentifier(&quot;navigation_bar_height&quot;, &quot;dimen&quot;, &quot;android&quot;)"
-        errorLine2="                                 ~~~~~~~~~~~~~~~~~">
+        id="LocalContextGetResourceValueCall"
+        message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
+        errorLine1="                    Toast.makeText(context, context.getString(R.string.customers_screen_2), Toast.LENGTH_SHORT).show()"
+        errorLine2="                                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/moamen/pos/ui/screens/barcode/BarcodeScannerModal.kt"
-            line="124"
-            column="34"/>
+            file="src/main/java/com/moamen/pos/ui/screens/customers/CustomersScreen.kt"
+            line="68"
+            column="45"/>
     </issue>
 
     <issue
-        id="LocalContextResourcesRead"
-        message="Reading Resources using LocalContext.current.resources is not configuration-aware and may return stale values if the Configuration changes"
-        errorLine1="                    val px = context.resources.getDimensionPixelSize(resourceId)"
-        errorLine2="                             ~~~~~~~~~~~~~~~~~">
+        id="LocalContextGetResourceValueCall"
+        message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
+        errorLine1="                    Toast.makeText(context, context.getString(R.string.dashboard_screen_1), Toast.LENGTH_LONG).show()"
+        errorLine2="                                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/moamen/pos/ui/screens/barcode/BarcodeScannerModal.kt"
+            file="src/main/java/com/moamen/pos/ui/screens/dashboard/DashboardScreen.kt"
+            line="125"
+            column="45"/>
+    </issue>
+
+    <issue
+        id="LocalContextGetResourceValueCall"
+        message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
+        errorLine1="                Toast.makeText(context, context.getString(R.string.barcode_camera_unavailable), Toast.LENGTH_SHORT).show()"
+        errorLine2="                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/moamen/pos/ui/screens/barcode/FullScreenCameraScanner.kt"
             line="126"
-            column="30"/>
+            column="41"/>
     </issue>
 
     <issue
-        id="LocalContextResourcesRead"
-        message="Reading Resources using LocalContext.current.resources is not configuration-aware and may return stale values if the Configuration changes"
-        errorLine1="                    (px / context.resources.displayMetrics.density).dp"
-        errorLine2="                          ~~~~~~~~~~~~~~~~~">
+        id="LocalContextGetResourceValueCall"
+        message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
+        errorLine1="                    Toast.makeText(context, context.getString(R.string.inventory_screen_2), Toast.LENGTH_SHORT).show()"
+        errorLine2="                                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/moamen/pos/ui/screens/barcode/BarcodeScannerModal.kt"
-            line="127"
+            file="src/main/java/com/moamen/pos/ui/screens/inventory/InventoryScreen.kt"
+            line="64"
+            column="45"/>
+    </issue>
+
+    <issue
+        id="LocalContextGetResourceValueCall"
+        message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
+        errorLine1="                        Toast.makeText(context, context.getString(R.string.barcode_manual_empty_toast), Toast.LENGTH_SHORT).show()"
+        errorLine2="                                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/moamen/pos/ui/screens/barcode/ManualBarcodeInputSheet.kt"
+            line="236"
+            column="49"/>
+    </issue>
+
+    <issue
+        id="LocalContextGetResourceValueCall"
+        message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
+        errorLine1="                        statusMessage = if (success) &quot;✅ $msg&quot; else context.getString(R.string.barcode_manual_not_found, barcodeInput)"
+        errorLine2="                                                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/moamen/pos/ui/screens/barcode/ManualBarcodeInputSheet.kt"
+            line="241"
+            column="68"/>
+    </issue>
+
+    <issue
+        id="LocalContextGetResourceValueCall"
+        message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
+        errorLine1="                uiState.customerNameInput = context.getString(R.string.pos_screen_2)"
+        errorLine2="                                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/moamen/pos/ui/screens/pos/PosScreen.kt"
+            line="128"
+            column="45"/>
+    </issue>
+
+    <issue
+        id="LocalContextGetResourceValueCall"
+        message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
+        errorLine1="                    Toast.makeText(context, context.getString(R.string.printer_settings_screen_8), Toast.LENGTH_SHORT).show()"
+        errorLine2="                                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/moamen/pos/ui/screens/printer/PrinterSettingsScreen.kt"
+            line="89"
+            column="45"/>
+    </issue>
+
+    <issue
+        id="LocalContextGetResourceValueCall"
+        message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
+        errorLine1="                    Toast.makeText(context, context.getString(R.string.appsettings_app_settings_2), Toast.LENGTH_SHORT).show()"
+        errorLine2="                                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/moamen/pos/ui/screens/printer/PrinterSettingsScreen.kt"
+            line="91"
+            column="45"/>
+    </issue>
+
+    <issue
+        id="LocalContextGetResourceValueCall"
+        message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
+        errorLine1="                    Toast.makeText(context, context.getString(R.string.printer_settings_screen_9), Toast.LENGTH_LONG).show()"
+        errorLine2="                                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/moamen/pos/ui/screens/printer/PrinterSettingsScreen.kt"
+            line="114"
+            column="45"/>
+    </issue>
+
+    <issue
+        id="LocalContextGetResourceValueCall"
+        message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
+        errorLine1="                            context.getString(R.string.printer_settings_screen_7, bluetoothPrintersList.size),"
+        errorLine2="                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/moamen/pos/ui/screens/printer/PrinterSettingsScreen.kt"
+            line="119"
+            column="29"/>
+    </issue>
+
+    <issue
+        id="LocalContextGetResourceValueCall"
+        message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
+        errorLine1="                Toast.makeText(context, context.getString(R.string.printer_settings_screen_10), Toast.LENGTH_LONG).show()"
+        errorLine2="                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/moamen/pos/ui/screens/printer/PrinterSettingsScreen.kt"
+            line="124"
+            column="41"/>
+    </issue>
+
+    <issue
+        id="LocalContextGetResourceValueCall"
+        message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
+        errorLine1="                onResult(true, context.getString(R.string.products_dialogs_host_2, code.toString()))"
+        errorLine2="                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/moamen/pos/ui/screens/products/ProductsDialogsHost.kt"
+            line="258"
+            column="32"/>
+    </issue>
+
+    <issue
+        id="LocalContextGetResourceValueCall"
+        message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
+        errorLine1="                                context.getString("
+        errorLine2="                                ^">
+        <location
+            file="src/main/java/com/moamen/pos/ui/screens/reports/ReportExportHost.kt"
+            line="78"
+            column="33"/>
+    </issue>
+
+    <issue
+        id="LocalContextGetResourceValueCall"
+        message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
+        errorLine1="                                context.getString(R.string.reports_report_export_host_2)"
+        errorLine2="                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/moamen/pos/ui/screens/reports/ReportExportHost.kt"
+            line="82"
+            column="33"/>
+    </issue>
+
+    <issue
+        id="LocalContextGetResourceValueCall"
+        message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
+        errorLine1="                                context.getString("
+        errorLine2="                                ^">
+        <location
+            file="src/main/java/com/moamen/pos/ui/screens/reports/ReportExportHost.kt"
+            line="119"
+            column="33"/>
+    </issue>
+
+    <issue
+        id="LocalContextGetResourceValueCall"
+        message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
+        errorLine1="                                context.getString(R.string.reports_report_export_host_1)"
+        errorLine2="                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/moamen/pos/ui/screens/reports/ReportExportHost.kt"
+            line="123"
+            column="33"/>
+    </issue>
+
+    <issue
+        id="LocalContextGetResourceValueCall"
+        message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
+        errorLine1="                        if (printed.viaSystemDialog) context.getString(R.string.print_a4_dialog_opened) else &quot;تم إرسال التقرير إلى الطابعة&quot;"
+        errorLine2="                                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/moamen/pos/ui/screens/reports/ReportExportHost.kt"
+            line="139"
+            column="54"/>
+    </issue>
+
+    <issue
+        id="LocalContextGetResourceValueCall"
+        message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
+        errorLine1="                Toast.makeText(context, context.getString(R.string.reports_screen_3), Toast.LENGTH_SHORT).show()"
+        errorLine2="                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/moamen/pos/ui/screens/reports/ReportsScreen.kt"
+            line="362"
+            column="41"/>
+    </issue>
+
+    <issue
+        id="LocalContextGetResourceValueCall"
+        message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
+        errorLine1="                        context.getString(R.string.shifts_shift_management_2, newName.toString()),"
+        errorLine2="                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/moamen/pos/ui/screens/shifts/ShiftManagementDialogsHost.kt"
+            line="131"
+            column="25"/>
+    </issue>
+
+    <issue
+        id="LocalContextGetResourceValueCall"
+        message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
+        errorLine1="                        putExtra(Intent.EXTRA_SUBJECT, context.getString(R.string.shifts_shift_management_1))"
+        errorLine2="                                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/moamen/pos/ui/screens/shifts/ShiftManagementDialogsHost.kt"
+            line="153"
+            column="56"/>
+    </issue>
+
+    <issue
+        id="LocalContextGetResourceValueCall"
+        message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
+        errorLine1="                context.startActivity(Intent.createChooser(intent, context.getString(R.string.shifts_shift_management_4)))"
+        errorLine2="                                                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/moamen/pos/ui/screens/shifts/ShiftManagementDialogsHost.kt"
+            line="156"
+            column="68"/>
+    </issue>
+
+    <issue
+        id="LocalContextGetResourceValueCall"
+        message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
+        errorLine1="                    Toast.makeText(context, context.getString(R.string.suppliers_screen_2), Toast.LENGTH_SHORT).show()"
+        errorLine2="                                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/moamen/pos/ui/screens/suppliers/SuppliersScreen.kt"
+            line="79"
+            column="45"/>
+    </issue>
+
+    <issue
+        id="LocalContextGetResourceValueCall"
+        message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
+        errorLine1="                toast(context.getString(R.string.sync_settings_screen_43))"
+        errorLine2="                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/moamen/pos/ui/screens/sync/SyncSettingsScreen.kt"
+            line="152"
+            column="23"/>
+    </issue>
+
+    <issue
+        id="LocalContextGetResourceValueCall"
+        message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
+        errorLine1="                    toast(context.getString(R.string.sync_settings_screen_27))"
+        errorLine2="                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/moamen/pos/ui/screens/sync/SyncSettingsScreen.kt"
+            line="167"
             column="27"/>
     </issue>
 
     <issue
-        id="ModifierParameter"
-        message="Modifier parameter should be the first optional parameter"
-        errorLine1="    modifier: Modifier = Modifier,"
-        errorLine2="    ~~~~~~~~">
+        id="LocalContextGetResourceValueCall"
+        message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
+        errorLine1="            Toast.makeText(context, context.getString(R.string.table_map_selected_toast, slot.number), Toast.LENGTH_SHORT).show()"
+        errorLine2="                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/moamen/pos/ui/screens/customers/MultiValueField.kt"
-            line="41"
-            column="5"/>
+            file="src/main/java/com/moamen/pos/ui/screens/pos/TableMapDialog.kt"
+            line="109"
+            column="37"/>
     </issue>
 
     <issue
-        id="ModifierParameter"
-        message="Modifier parameter should be the first optional parameter"
-        errorLine1="    modifier: Modifier = Modifier,"
-        errorLine2="    ~~~~~~~~">
+        id="StringFormatMatches"
+        message="Suspicious argument type for formatting argument #1 in `printer_settings_screen_7`: conversion is `s`, received `int` (argument #2 in method call) (Did you mean formatting character `d`, &apos;o&apos; or `x`?)"
+        errorLine1="                            context.getString(R.string.printer_settings_screen_7, bluetoothPrintersList.size),"
+        errorLine2="                                                                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/moamen/pos/ui/components/SearchableDropdown.kt"
-            line="71"
-            column="5"/>
-    </issue>
-
-    <issue
-        id="DiscouragedApi"
-        message="Use of this function is discouraged because resource reflection makes it harder to perform build optimizations and compile-time verification of code. It is much more efficient to retrieve resources by identifier (e.g. `R.foo.bar`) than by name (e.g. `getIdentifier(&quot;bar&quot;, &quot;foo&quot;, null)`)."
-        errorLine1="                val resourceId = context.resources.getIdentifier(&quot;navigation_bar_height&quot;, &quot;dimen&quot;, &quot;android&quot;)"
-        errorLine2="                                                   ~~~~~~~~~~~~~">
+            file="src/main/java/com/moamen/pos/ui/screens/printer/PrinterSettingsScreen.kt"
+            line="119"
+            column="83"/>
         <location
-            file="src/main/java/com/moamen/pos/ui/screens/barcode/BarcodeScannerModal.kt"
-            line="124"
-            column="52"/>
-    </issue>
-
-    <issue
-        id="HardwareIds"
-        message="Using `getString` to get device identifiers is not recommended"
-        errorLine1="            Settings.Secure.getString("
-        errorLine2="            ^">
-        <location
-            file="src/main/java/com/moamen/pos/util/LicenseManager.kt"
-            line="91"
-            column="13"/>
+            file="src/main/res/values/strings_ui.xml"
+            line="1038"
+            column="5"
+            message="Conflicting argument declaration here"/>
     </issue>
 
     <issue
@@ -129,206 +431,41 @@
         errorLine2="                                   ~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/moamen/pos/ui/screens/ActivationScreen.kt"
-            line="99"
+            line="101"
             column="36"/>
     </issue>
 
     <issue
-        id="AutoboxingStateCreation"
-        message="Prefer `mutableIntStateOf` instead of `mutableStateOf`"
-        errorLine1="    var selectedTabIndex by rememberSaveable { mutableStateOf(0) }"
-        errorLine2="                                               ~~~~~~~~~~~~~~">
+        id="TypographyDashes"
+        message="Replace &quot;-&quot; with an &quot;en dash&quot; character (–, &amp;#8211;) ?"
+        errorLine1="    &lt;string name=&quot;reports_custom_date_time_5&quot;>طوال اليوم\n00:00 - 23:59&lt;/string>"
+        errorLine2="                                              ~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/moamen/pos/ui/screens/appsettings/AppSettingsContent.kt"
-            line="46"
-            column="48"/>
-    </issue>
-
-    <issue
-        id="AutoboxingStateCreation"
-        message="Prefer `mutableIntStateOf` instead of `mutableStateOf`"
-        errorLine1="    var lensFacing by mutableStateOf(CameraSelector.LENS_FACING_BACK)"
-        errorLine2="                      ~~~~~~~~~~~~~~">
-        <location
-            file="src/main/java/com/moamen/pos/ui/screens/barcode/CameraScannerState.kt"
-            line="20"
-            column="23"/>
-    </issue>
-
-    <issue
-        id="AutoboxingStateCreation"
-        message="Prefer `mutableIntStateOf` instead of `mutableStateOf`"
-        errorLine1="    var selectedTabIndex by mutableStateOf(0)"
-        errorLine2="                            ~~~~~~~~~~~~~~">
-        <location
-            file="src/main/java/com/moamen/pos/ui/screens/purchases/PurchasesScreenState.kt"
-            line="24"
-            column="29"/>
-    </issue>
-
-    <issue
-        id="AutoboxingStateCreation"
-        message="Prefer `mutableLongStateOf` instead of `mutableStateOf`"
-        errorLine1="    var customStartMillis by rememberSaveable { mutableStateOf(savedPeriod?.startMillis ?: defaultStartMillis) }"
-        errorLine2="                                                ~~~~~~~~~~~~~~">
-        <location
-            file="src/main/java/com/moamen/pos/ui/screens/reports/ReportsScreen.kt"
-            line="66"
-            column="49"/>
-    </issue>
-
-    <issue
-        id="AutoboxingStateCreation"
-        message="Prefer `mutableLongStateOf` instead of `mutableStateOf`"
-        errorLine1="    var customEndMillis by rememberSaveable { mutableStateOf(savedPeriod?.endMillis ?: defaultEndMillis) }"
-        errorLine2="                                              ~~~~~~~~~~~~~~">
-        <location
-            file="src/main/java/com/moamen/pos/ui/screens/reports/ReportsScreen.kt"
-            line="67"
+            file="src/main/res/values/strings_ui.xml"
+            line="1220"
             column="47"/>
     </issue>
 
     <issue
-        id="AutoboxingStateCreation"
-        message="Prefer `mutableIntStateOf` instead of `mutableStateOf`"
-        errorLine1="    var step by remember(current) { mutableStateOf(1) }"
-        errorLine2="                                    ~~~~~~~~~~~~~~">
+        id="TypographyDashes"
+        message="Replace &quot;-&quot; with an &quot;en dash&quot; character (–, &amp;#8211;) ?"
+        errorLine1="    &lt;string name=&quot;reports_custom_date_time_7&quot;>وردية صباحية\n08:00 - 16:00&lt;/string>"
+        errorLine2="                                              ~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/moamen/pos/ui/screens/sync/SyncUiHelpers.kt"
-            line="123"
-            column="37"/>
+            file="src/main/res/values/strings_ui.xml"
+            line="1222"
+            column="47"/>
     </issue>
 
     <issue
-        id="AutoboxingStateCreation"
-        message="Prefer `mutableLongStateOf` instead of `mutableStateOf`"
-        errorLine1="    var editingId by rememberSaveable { mutableStateOf(0L) }"
-        errorLine2="                                        ~~~~~~~~~~~~~~">
+        id="TypographyDashes"
+        message="Replace &quot;-&quot; with an &quot;en dash&quot; character (–, &amp;#8211;) ?"
+        errorLine1="    &lt;string name=&quot;reports_custom_date_time_8&quot;>وردية مسائية\n16:00 - 23:59&lt;/string>"
+        errorLine2="                                              ~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/moamen/pos/ui/screens/inventory/UnitConversionsDialog.kt"
-            line="66"
-            column="41"/>
-    </issue>
-
-    <issue
-        id="AutoboxingStateValueProperty"
-        message="Reading `value` will cause an autoboxing operation. Use `intValue` to avoid unnecessary allocations."
-        errorLine1="        paperWidth = paperWidth.value,"
-        errorLine2="                                ~~~~~">
-        <location
-            file="src/main/java/com/moamen/pos/ui/screens/printer/PrinterSettingsScreenState.kt"
-            line="67"
-            column="33"/>
-    </issue>
-
-    <issue
-        id="AutoboxingStateValueProperty"
-        message="Reading `value` will cause an autoboxing operation. Use `intValue` to avoid unnecessary allocations."
-        errorLine1="        copiesCount = copiesCount.value,"
-        errorLine2="                                  ~~~~~">
-        <location
-            file="src/main/java/com/moamen/pos/ui/screens/printer/PrinterSettingsScreenState.kt"
-            line="83"
-            column="35"/>
-    </issue>
-
-    <issue
-        id="AutoboxingStateValueProperty"
-        message="Reading `value` will cause an autoboxing operation. Use `intValue` to avoid unnecessary allocations."
-        errorLine1="        rasterWidthDots = rasterWidthDots.value,"
-        errorLine2="                                          ~~~~~">
-        <location
-            file="src/main/java/com/moamen/pos/ui/screens/printer/PrinterSettingsScreenState.kt"
-            line="85"
-            column="43"/>
-    </issue>
-
-    <issue
-        id="AutoboxingStateValueProperty"
-        message="Reading `value` will cause an autoboxing operation. Use `intValue` to avoid unnecessary allocations."
-        errorLine1="        rasterThreshold = rasterThreshold.value,"
-        errorLine2="                                          ~~~~~">
-        <location
-            file="src/main/java/com/moamen/pos/ui/screens/printer/PrinterSettingsScreenState.kt"
-            line="87"
-            column="43"/>
-    </issue>
-
-    <issue
-        id="UnusedResources"
-        message="The resource `R.color.purple_200` appears to be unused"
-        errorLine1="    &lt;color name=&quot;purple_200&quot;>#FFBB86FC&lt;/color>"
-        errorLine2="           ~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/values/colors.xml"
-            line="3"
-            column="12"/>
-    </issue>
-
-    <issue
-        id="UnusedResources"
-        message="The resource `R.color.purple_500` appears to be unused"
-        errorLine1="    &lt;color name=&quot;purple_500&quot;>#FF6200EE&lt;/color>"
-        errorLine2="           ~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/values/colors.xml"
-            line="4"
-            column="12"/>
-    </issue>
-
-    <issue
-        id="UnusedResources"
-        message="The resource `R.color.purple_700` appears to be unused"
-        errorLine1="    &lt;color name=&quot;purple_700&quot;>#FF3700B3&lt;/color>"
-        errorLine2="           ~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/values/colors.xml"
-            line="5"
-            column="12"/>
-    </issue>
-
-    <issue
-        id="UnusedResources"
-        message="The resource `R.color.teal_200` appears to be unused"
-        errorLine1="    &lt;color name=&quot;teal_200&quot;>#FF03DAC5&lt;/color>"
-        errorLine2="           ~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/values/colors.xml"
-            line="6"
-            column="12"/>
-    </issue>
-
-    <issue
-        id="UnusedResources"
-        message="The resource `R.color.teal_700` appears to be unused"
-        errorLine1="    &lt;color name=&quot;teal_700&quot;>#FF018786&lt;/color>"
-        errorLine2="           ~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/values/colors.xml"
-            line="7"
-            column="12"/>
-    </issue>
-
-    <issue
-        id="UnusedResources"
-        message="The resource `R.color.black` appears to be unused"
-        errorLine1="    &lt;color name=&quot;black&quot;>#FF000000&lt;/color>"
-        errorLine2="           ~~~~~~~~~~~~">
-        <location
-            file="src/main/res/values/colors.xml"
-            line="8"
-            column="12"/>
-    </issue>
-
-    <issue
-        id="UnusedResources"
-        message="The resource `R.color.white` appears to be unused"
-        errorLine1="    &lt;color name=&quot;white&quot;>#FFFFFFFF&lt;/color>"
-        errorLine2="           ~~~~~~~~~~~~">
-        <location
-            file="src/main/res/values/colors.xml"
-            line="9"
-            column="12"/>
+            file="src/main/res/values/strings_ui.xml"
+            line="1223"
+            column="47"/>
     </issue>
 
     <issue
@@ -364,354 +501,6 @@
         message="Launcher icons should not fill every pixel of their square region; see the design guide for details">
         <location
             file="src/main/res/mipmap-xxxhdpi/ic_launcher.png"/>
-    </issue>
-
-    <issue
-        id="IconLocation"
-        message="Found bitmap drawable `res/drawable/gold_dollar_icon.png` in densityless folder">
-        <location
-            file="src/main/res/drawable/gold_dollar_icon.png"/>
-    </issue>
-
-    <issue
-        id="UseKtx"
-        message="Use the KTX extension function `SharedPreferences.edit` instead?"
-        errorLine1="                        prefs.edit().putString(&quot;storeLogoUri&quot;, resolved).apply()"
-        errorLine2="                        ~~~~~~~~~~~~">
-        <location
-            file="src/main/java/com/moamen/pos/util/AppSettingsManager.kt"
-            line="180"
-            column="25"/>
-    </issue>
-
-    <issue
-        id="UseKtx"
-        message="Use the KTX extension function `SharedPreferences.edit` instead?"
-        errorLine1="        context"
-        errorLine2="        ^">
-        <location
-            file="src/main/java/com/moamen/pos/util/AppSettingsManager.kt"
-            line="277"
-            column="9"/>
-    </issue>
-
-    <issue
-        id="UseKtx"
-        message="Use the KTX extension function `Bitmap.get` instead?"
-        errorLine1="                        val pixel = bitmap.getPixel(x, y)"
-        errorLine2="                                    ~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/java/com/moamen/pos/util/ArabicEscPosHelper.kt"
-            line="174"
-            column="37"/>
-    </issue>
-
-    <issue
-        id="UseKtx"
-        message="Use the KTX extension function `String.toUri` instead?"
-        errorLine1="            val treeUri = Uri.parse(treeUriString)"
-        errorLine2="                          ~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/java/com/moamen/pos/util/AutoBackupManager.kt"
-            line="159"
-            column="27"/>
-    </issue>
-
-    <issue
-        id="UseKtx"
-        message="Use the KTX extension function `SharedPreferences.edit` instead?"
-        errorLine1="                printerPrefs.edit().clear().apply()"
-        errorLine2="                ~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/java/com/moamen/pos/ui/viewmodel/BackupOperations.kt"
-            line="290"
-            column="17"/>
-    </issue>
-
-    <issue
-        id="UseKtx"
-        message="Use the KTX extension function `SharedPreferences.edit` instead?"
-        errorLine1="                            printerPrefs.edit().clear().apply()"
-        errorLine2="                            ~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/java/com/moamen/pos/ui/viewmodel/BackupOperations.kt"
-            line="335"
-            column="29"/>
-    </issue>
-
-    <issue
-        id="UseKtx"
-        message="Use the KTX extension function `SharedPreferences.edit` instead?"
-        errorLine1="        prefs"
-        errorLine2="        ^">
-        <location
-            file="src/main/java/com/moamen/pos/sync/DriveAuth.kt"
-            line="72"
-            column="9"/>
-    </issue>
-
-    <issue
-        id="UseKtx"
-        message="Use the KTX extension function `SharedPreferences.edit` instead?"
-        errorLine1="        prefs"
-        errorLine2="        ^">
-        <location
-            file="src/main/java/com/moamen/pos/sync/DriveAuth.kt"
-            line="85"
-            column="9"/>
-    </issue>
-
-    <issue
-        id="UseKtx"
-        message="Use the KTX extension function `SharedPreferences.edit` instead?"
-        errorLine1="        prefs.edit().putBoolean(KEY_NEEDS_RELINK, true).apply()"
-        errorLine2="        ~~~~~~~~~~~~">
-        <location
-            file="src/main/java/com/moamen/pos/sync/DriveAuth.kt"
-            line="94"
-            column="9"/>
-    </issue>
-
-    <issue
-        id="UseKtx"
-        message="Use the KTX extension function `SharedPreferences.edit` instead?"
-        errorLine1="        prefs"
-        errorLine2="        ^">
-        <location
-            file="src/main/java/com/moamen/pos/sync/DriveAuth.kt"
-            line="98"
-            column="9"/>
-    </issue>
-
-    <issue
-        id="UseKtx"
-        message="Use the KTX extension function `String.toUri` instead?"
-        errorLine1="                    Uri.parse(accountEmail)"
-        errorLine2="                    ~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/java/com/moamen/pos/sync/FolderAuth.kt"
-            line="24"
-            column="21"/>
-    </issue>
-
-    <issue
-        id="UseKtx"
-        message="Use the KTX function `createBitmap` instead?"
-        errorLine1="            val flat = Bitmap.createBitmap(transformed.width, transformed.height, Bitmap.Config.ARGB_8888)"
-        errorLine2="                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/java/com/moamen/pos/util/ImageStorage.kt"
-            line="60"
-            column="24"/>
-    </issue>
-
-    <issue
-        id="UseKtx"
-        message="Use the KTX extension function `String.toUri` instead?"
-        errorLine1="                val uri = Uri.parse(imageUriOrPath)"
-        errorLine2="                          ~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/java/com/moamen/pos/util/ImageStorage.kt"
-            line="240"
-            column="27"/>
-    </issue>
-
-    <issue
-        id="UseKtx"
-        message="Use the KTX extension function `SharedPreferences.edit` instead?"
-        errorLine1="            prefs.edit().putString(K_TOKEN, input.filterNot { it.isWhitespace() }).apply()"
-        errorLine2="            ~~~~~~~~~~~~">
-        <location
-            file="src/main/java/com/moamen/pos/util/LicenseManager.kt"
-            line="128"
-            column="13"/>
-    </issue>
-
-    <issue
-        id="UseKtx"
-        message="Use the KTX extension function `SharedPreferences.edit` instead?"
-        errorLine1="            if (commitClock &amp;&amp; now > lastSeen) prefs.edit().putLong(K_LAST_SEEN, now).apply()"
-        errorLine2="                                               ~~~~~~~~~~~~">
-        <location
-            file="src/main/java/com/moamen/pos/util/LicenseManager.kt"
-            line="153"
-            column="48"/>
-    </issue>
-
-    <issue
-        id="UseKtx"
-        message="Use the KTX extension function `SharedPreferences.edit` instead?"
-        errorLine1="            prefs"
-        errorLine2="            ^">
-        <location
-            file="src/main/java/com/moamen/pos/util/LicenseManager.kt"
-            line="174"
-            column="13"/>
-    </issue>
-
-    <issue
-        id="UseKtx"
-        message="Use the KTX extension function `SharedPreferences.edit` instead?"
-        errorLine1="        if (now > lastSeen) prefs.edit().putLong(K_LAST_SEEN, now).apply()"
-        errorLine2="                            ~~~~~~~~~~~~">
-        <location
-            file="src/main/java/com/moamen/pos/util/LicenseManager.kt"
-            line="196"
-            column="29"/>
-    </issue>
-
-    <issue
-        id="UseKtx"
-        message="Use the KTX extension function `SharedPreferences.edit` instead?"
-        errorLine1="                        prefs.edit().putString(&quot;logoUri&quot;, resolved).apply()"
-        errorLine2="                        ~~~~~~~~~~~~">
-        <location
-            file="src/main/java/com/moamen/pos/util/PrinterConfig.kt"
-            line="45"
-            column="25"/>
-    </issue>
-
-    <issue
-        id="UseKtx"
-        message="Use the KTX function `createBitmap` instead?"
-        errorLine1="            val scratch = Bitmap.createBitmap(1, 1, Bitmap.Config.ARGB_8888)"
-        errorLine2="                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/java/com/moamen/pos/util/ReceiptBitmapRenderer.kt"
-            line="107"
-            column="27"/>
-    </issue>
-
-    <issue
-        id="UseKtx"
-        message="Use the KTX function `createBitmap` instead?"
-        errorLine1="            val bmp = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)"
-        errorLine2="                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/java/com/moamen/pos/util/ReceiptBitmapRenderer.kt"
-            line="110"
-            column="23"/>
-    </issue>
-
-    <issue
-        id="UseKtx"
-        message="Use the KTX extension function `Canvas.withTranslation` instead?"
-        errorLine1="            canvas.save()"
-        errorLine2="            ~~~~~~~~~~~~~">
-        <location
-            file="src/main/java/com/moamen/pos/util/ReceiptBitmapRenderer.kt"
-            line="220"
-            column="13"/>
-    </issue>
-
-    <issue
-        id="UseKtx"
-        message="Use the KTX extension function `Canvas.withSave` instead?"
-        errorLine1="            canvas.save()"
-        errorLine2="            ~~~~~~~~~~~~~">
-        <location
-            file="src/main/java/com/moamen/pos/util/ReceiptBitmapRenderer.kt"
-            line="243"
-            column="13"/>
-    </issue>
-
-    <issue
-        id="UseKtx"
-        message="Use the KTX function `createBitmap` instead?"
-        errorLine1="            val bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)"
-        errorLine2="                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/java/com/moamen/pos/ui/screens/reports/ReportRenderer.kt"
-            line="125"
-            column="26"/>
-    </issue>
-
-    <issue
-        id="UseKtx"
-        message="Use the KTX extension function `Canvas.withTranslation` instead?"
-        errorLine1="                    canvas.save()"
-        errorLine2="                    ~~~~~~~~~~~~~">
-        <location
-            file="src/main/java/com/moamen/pos/ui/screens/reports/ReportRenderer.kt"
-            line="131"
-            column="21"/>
-    </issue>
-
-    <issue
-        id="UseKtx"
-        message="Use the KTX extension function `Canvas.withTranslation` instead?"
-        errorLine1="                    canvas.save()"
-        errorLine2="                    ~~~~~~~~~~~~~">
-        <location
-            file="src/main/java/com/moamen/pos/ui/screens/reports/ReportRenderer.kt"
-            line="213"
-            column="21"/>
-    </issue>
-
-    <issue
-        id="UseKtx"
-        message="Use the KTX extension function `Canvas.withTranslation` instead?"
-        errorLine1="                canvas.save()"
-        errorLine2="                ~~~~~~~~~~~~~">
-        <location
-            file="src/main/java/com/moamen/pos/ui/screens/reports/ReportRenderer.kt"
-            line="228"
-            column="17"/>
-    </issue>
-
-    <issue
-        id="UseKtx"
-        message="Use the KTX extension function `SharedPreferences.edit` instead?"
-        errorLine1="        context"
-        errorLine2="        ^">
-        <location
-            file="src/main/java/com/moamen/pos/util/ReportsPrefs.kt"
-            line="40"
-            column="9"/>
-    </issue>
-
-    <issue
-        id="UseKtx"
-        message="Use the KTX extension function `SharedPreferences.edit` instead?"
-        errorLine1="        context"
-        errorLine2="        ^">
-        <location
-            file="src/main/java/com/moamen/pos/util/ReportsPrefs.kt"
-            line="61"
-            column="9"/>
-    </issue>
-
-    <issue
-        id="UseKtx"
-        message="Use the KTX extension function `SharedPreferences.edit` instead?"
-        errorLine1="        context"
-        errorLine2="        ^">
-        <location
-            file="src/main/java/com/moamen/pos/util/ReportsPrefs.kt"
-            line="74"
-            column="9"/>
-    </issue>
-
-    <issue
-        id="UseKtx"
-        message="Use the KTX extension function `SharedPreferences.edit` instead?"
-        errorLine1="        context"
-        errorLine2="        ^">
-        <location
-            file="src/main/java/com/moamen/pos/util/ReportsPrefs.kt"
-            line="82"
-            column="9"/>
-    </issue>
-
-    <issue
-        id="UseKtx"
-        message="Use the KTX extension function `String.toUri` instead?"
-        errorLine1="        return Uri.parse(raw)"
-        errorLine2="               ~~~~~~~~~~~~~~">
-        <location
-            file="src/main/java/com/moamen/pos/sync/SafSyncTransport.kt"
-            line="39"
-            column="16"/>
     </issue>
 
 </issues>
