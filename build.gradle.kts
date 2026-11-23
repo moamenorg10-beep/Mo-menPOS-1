@@ -28,6 +28,21 @@ plugins {
     alias(libs.plugins.google.devtools.ksp)
     alias(libs.plugins.detekt)
     alias(libs.plugins.kover)
+    alias(libs.plugins.spotless)
+}
+
+spotless {
+    val composeRules = "io.nlopez.compose.rules:ktlint:0.6.8"
+    kotlin {
+        target("**/*.kt")
+        targetExclude("**/build/**", "**/.gradle/**")
+        ktlint(libs.versions.ktlint.get()).customRuleSets(listOf(composeRules))
+    }
+    kotlinGradle {
+        target("**/*.gradle.kts")
+        targetExclude("**/build/**", "**/.gradle/**")
+        ktlint(libs.versions.ktlint.get())
+    }
 }
 
 android {
