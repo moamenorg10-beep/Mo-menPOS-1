@@ -50,7 +50,7 @@
     "app/src/main/java/com/moamen/pos/ui/screens/ActivationScreen.kt": 7,
     "app/src/main/java/com/moamen/pos/ui/screens/ActivationSupport.kt": 5,
     "app/src/main/java/com/moamen/pos/ui/screens/BackupRestoreScreen.kt": 6,
-    "app/src/main/java/com/moamen/pos/ui/screens/CallerIdComponents.kt": 19,
+    "app/src/main/java/com/moamen/pos/ui/screens/CallerIdComponents.kt": 11,
     "app/src/main/java/com/moamen/pos/ui/screens/CancelInvoiceDialog.kt": 17,
     "app/src/main/java/com/moamen/pos/ui/screens/CashDrawerScreen.kt": 6,
     "app/src/main/java/com/moamen/pos/ui/screens/DrawerInfoDialogs.kt": 2,

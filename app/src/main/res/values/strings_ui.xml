@@ -134,13 +134,11 @@
     <string name="caller_id_components_3">ملاحظات إضافية</string>
     <string name="caller_id_components_5">إغلاق النافذة</string>
     <string name="caller_id_components_6">اضغط لتسجيل بيانات وعنوان العميل الفوري</string>
-    <string name="caller_id_components_8">الطلبات السابقة: %1$s</string>
     <string name="caller_id_components_9">العنوان بالتفصيل</string>
     <string name="caller_id_components_10">تحديث بيانات العميل</string>
     <string name="caller_id_components_12">تم التقاط رقم الهاتف آلياً من المكالمة الواردة. يرجى إدخال الاسم والعنوان لحفظ العميل مباشرة:</string>
     <string name="caller_id_components_15">عنوان التوصيل *</string>
     <string name="caller_id_components_20">مكالمة واردة</string>
-    <string name="caller_id_components_21">مكالمة واردة: %1$s</string>
     <string name="caller_id_components_22">ملاحظات / علامة مميزة</string>
     <!-- ui/screens/CancelInvoiceCards.kt -->
     <string name="cancel_invoice_cards_1">طريقة الدفع: %1$s • النوع: %2$s</string>
@@ -1593,4 +1591,15 @@
     <string name="suppliers_supplier_profile_14">آجل</string>
     <string name="suppliers_supplier_profile_15">جزئي</string>
     <string name="suppliers_supplier_profile_16">مسدد</string>
+
+    <!-- ui/screens/CallerIdBanner.kt -->
+    <string name="caller_id_banner_registered">عميل مسجل</string>
+    <string name="caller_id_banner_new_number">رقم جديد</string>
+    <string name="caller_id_banner_address_missing">العنوان غير مسجل (سيتم حفظه في الفاتورة)</string>
+    <string name="caller_id_banner_orders_label">الطلبات السابقة</string>
+    <string name="caller_id_banner_spent_label">إجمالي المشتريات</string>
+    <string name="caller_id_banner_spent_value">%1$s %2$s</string>
+    <string name="caller_id_banner_open_delivery">فتح فاتورة دليفري</string>
+    <string name="caller_id_banner_edit">تعديل البيانات</string>
+    <string name="caller_id_banner_register">تسجيل عميل جديد</string>
 </resources>

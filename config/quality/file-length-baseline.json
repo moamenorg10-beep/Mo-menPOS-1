@@ -3,7 +3,6 @@
   "max-file-lines": {
     "app/src/main/java/com/moamen/pos/ui/screens/ActivationScreen.kt": 538,
     "app/src/main/java/com/moamen/pos/ui/screens/BackupRestoreScreen.kt": 576,
-    "app/src/main/java/com/moamen/pos/ui/screens/CallerIdComponents.kt": 620,
     "app/src/main/java/com/moamen/pos/ui/screens/CancelInvoiceDialog.kt": 560,
     "app/src/main/java/com/moamen/pos/ui/screens/OrdersScreen.kt": 636,
     "app/src/main/java/com/moamen/pos/ui/screens/PaymentSplitDialog.kt": 505,

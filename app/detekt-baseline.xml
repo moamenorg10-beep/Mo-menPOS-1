@@ -153,6 +153,16 @@
     <ID>FunctionNaming:ArabicDashboardCard.kt$@Composable fun ArabicDashboardCard( item: ArabicDashboardItem, onClick: () -&gt; Unit, )</ID>
     <ID>FunctionNaming:ArabicIngredientCard.kt$@Composable fun ArabicIngredientCard( ingredient: Ingredient, isLowStock: Boolean, currencySymbol: String = "ج.م", onRestock: () -&gt; Unit, onWaste: () -&gt; Unit, onReconcile: () -&gt; Unit, onViewHistory: () -&gt; Unit, onEditThreshold: () -&gt; Unit, onDelete: () -&gt; Unit, onManageUnits: (() -&gt; Unit)? = null, onEditCategory: (() -&gt; Unit)? = null, )</ID>
     <ID>FunctionNaming:BackupRestoreScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun BackupRestoreScreen( viewModel: PosViewModel, onBack: () -&gt; Unit, )</ID>
+    <ID>FunctionNaming:CallerIdBanner.kt$@Composable internal fun CallerIdBanner( state: IncomingCallData, currencySymbol: String, onClose: () -&gt; Unit, onOpenDelivery: () -&gt; Unit, onSecondaryAction: () -&gt; Unit, )</ID>
+    <ID>FunctionNaming:CallerIdBanner.kt$@Composable private fun BannerActions( isRegistered: Boolean, onOpenDelivery: () -&gt; Unit, onSecondaryAction: () -&gt; Unit, )</ID>
+    <ID>FunctionNaming:CallerIdBanner.kt$@Composable private fun BannerDetails( state: IncomingCallData, currencySymbol: String, )</ID>
+    <ID>FunctionNaming:CallerIdBanner.kt$@Composable private fun BannerHeader( state: IncomingCallData, accent: Color, onClose: () -&gt; Unit, )</ID>
+    <ID>FunctionNaming:CallerIdBanner.kt$@Composable private fun ButtonLabel( icon: ImageVector, label: String, )</ID>
+    <ID>FunctionNaming:CallerIdBanner.kt$@Composable private fun CallAvatar( initial: String?, accent: Color, )</ID>
+    <ID>FunctionNaming:CallerIdBanner.kt$@Composable private fun CloseButton(onClose: () -&gt; Unit)</ID>
+    <ID>FunctionNaming:CallerIdBanner.kt$@Composable private fun InfoRow( icon: ImageVector, text: String, tint: Color, )</ID>
+    <ID>FunctionNaming:CallerIdBanner.kt$@Composable private fun StatTile( label: String, value: String, modifier: Modifier = Modifier, )</ID>
+    <ID>FunctionNaming:CallerIdBanner.kt$@Composable private fun StatusChip(isRegistered: Boolean)</ID>
     <ID>FunctionNaming:CallerIdComponents.kt$@Composable fun CallerIdOverlay( viewModel: PosViewModel, onOpenPosDelivery: () -&gt; Unit = {}, )</ID>
     <ID>FunctionNaming:CameraPermissionDeniedFullScreen.kt$@Composable fun CameraPermissionDeniedFullScreen( onRequestPermission: () -&gt; Unit, onOpenManualInput: () -&gt; Unit, onDismiss: () -&gt; Unit, topSafeMargin: Dp, bottomSafeMargin: Dp, )</ID>
     <ID>FunctionNaming:CameraPreviewLayer.kt$@OptIn(ExperimentalGetImage::class) @Composable fun CameraPreviewLayer( uiState: CameraScannerState, barcodeScanner: BarcodeScanner, cameraExecutor: ExecutorService, onBarcodeDetected: (String, (Boolean, String) -&gt; Unit) -&gt; Unit, onDismiss: () -&gt; Unit, triggerHaptic: (Boolean) -&gt; Unit, rebindCamera: (ProcessCameraProvider, Preview, ImageAnalysis) -&gt; Unit, )</ID>
@@ -1714,12 +1724,7 @@
     <ID>MaxLineLength:BackupOperations.kt$BackupOperations$"فشل الاسترجاع: الملف يحتوي على ${violations.size} مخالفة في ربط المخزون بالمنتجات (${first.messageArabic}). تم إلغاء الاستعادة لحماية البيانات."</ID>
     <ID>MaxLineLength:BackupRestoreScreen.kt$Text("حفظ النسخة", fontWeight = FontWeight.Bold, fontSize = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)</ID>
     <ID>MaxLineLength:BackupRoundTripTest.kt$BackupRoundTripTest$dao.stockIn(itemId, q(50.0), unitCost = c(12.0), type = "PURCHASE", refType = "PURCHASE", refId = 10L, batchNumber = "B-02", expiryDate = "2027-06-01")</ID>
-    <ID>MaxLineLength:CallerIdComponents.kt$Icon(Icons.Default.History, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(14.dp))</ID>
-    <ID>MaxLineLength:CallerIdComponents.kt$Text("تسجيل عميل جديد", fontSize = 13.sp, color = Color.White, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)</ID>
-    <ID>MaxLineLength:CallerIdComponents.kt$Text("تعديل البيانات", fontSize = 13.sp, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)</ID>
-    <ID>MaxLineLength:CallerIdComponents.kt$Text("فتح فاتورة دليفري", fontSize = 13.sp, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)</ID>
     <ID>MaxLineLength:CallerIdComponents.kt$Toast.makeText(context, "تم تسجيل العميل (${savedCustomer.name}) وربطه بالفاتورة بنجاح!", Toast.LENGTH_LONG).show()</ID>
-    <ID>MaxLineLength:CallerIdComponents.kt$text = "العنوان: ${if (isRegistered &amp;&amp; !customer?.address.isNullOrBlank()) customer?.address else "غير مسجل (سيتم حفظه في الفاتورة)"}"</ID>
     <ID>MaxLineLength:CancelInvoiceDialog.kt$placeholder = { Text(if (selectedTab == 0) "بحث برقم الفاتورة أو العميل..." else "بحث برقم الفاتورة أو المورد...", maxLines = 1, overflow = TextOverflow.Ellipsis) }</ID>
     <ID>MaxLineLength:CancelInvoiceDialog.kt$text = "عند تأكيد الإلغاء سيتم فوراً:\n1. خصم المواد الموردة من المخزون تلقائياً.\n2. استرجاع المبلغ المسدد نقداً (${Money.format(targetInvoice.paidAmount)} ${appSettings.currencySymbol}) إلى خزينة الصندوق.\n3. خصم المتبقي الآجل من رصيد ومستحقات المورد.\n4. تغيير حالة الفاتورة إلى 'ملغاة'."</ID>
     <ID>MaxLineLength:CancelInvoiceDialog.kt$text = "فواتير المشتريات (${purchaseInvoices.count { it.paymentStatus != PurchasePaymentStatus.CANCELLED }})"</ID>
