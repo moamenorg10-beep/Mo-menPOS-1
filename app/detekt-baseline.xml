@@ -158,7 +158,7 @@
     <ID>FunctionNaming:CallerIdBanner.kt$@Composable private fun BannerDetails( state: IncomingCallData, currencySymbol: String, )</ID>
     <ID>FunctionNaming:CallerIdBanner.kt$@Composable private fun BannerHeader( state: IncomingCallData, accent: Color, onClose: () -&gt; Unit, )</ID>
     <ID>FunctionNaming:CallerIdBanner.kt$@Composable private fun ButtonLabel( icon: ImageVector, label: String, )</ID>
-    <ID>FunctionNaming:CallerIdBanner.kt$@Composable private fun CallAvatar( initial: String?, accent: Color, )</ID>
+    <ID>FunctionNaming:CallerIdBanner.kt$@Composable private fun CallAvatar( name: String?, accent: Color, )</ID>
     <ID>FunctionNaming:CallerIdBanner.kt$@Composable private fun CloseButton(onClose: () -&gt; Unit)</ID>
     <ID>FunctionNaming:CallerIdBanner.kt$@Composable private fun InfoRow( icon: ImageVector, text: String, tint: Color, )</ID>
     <ID>FunctionNaming:CallerIdBanner.kt$@Composable private fun StatTile( label: String, value: String, modifier: Modifier = Modifier, )</ID>

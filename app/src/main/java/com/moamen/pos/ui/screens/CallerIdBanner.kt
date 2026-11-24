@@ -118,7 +118,7 @@ private fun BannerHeader(
                 .padding(start = 16.dp, end = 12.dp, top = 14.dp, bottom = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        CallAvatar(initial = customer?.name?.trim()?.firstOrNull()?.uppercase(), accent = accent)
+        CallAvatar(name = customer?.name, accent = accent)
 
         Spacer(modifier = Modifier.width(12.dp))
 
@@ -182,9 +182,10 @@ private fun CloseButton(onClose: () -> Unit) {
 /** دائرة اللون: الحرف الأول من اسم العميل المسجل أو سماعة الهاتف للرقم الجديد، وحولها حلقة تنبض كالرنين. */
 @Composable
 private fun CallAvatar(
-    initial: String?,
+    name: String?,
     accent: Color,
 ) {
+    val initial = name?.firstOrNull { !it.isWhitespace() }?.uppercase()
     val transition = rememberInfiniteTransition(label = "caller_pulse")
     val pulseSpec =
         infiniteRepeatable<Float>(
