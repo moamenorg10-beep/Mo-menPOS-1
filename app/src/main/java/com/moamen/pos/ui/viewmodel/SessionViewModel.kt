@@ -2,6 +2,7 @@ package com.moamen.pos.ui.viewmodel
 
 import android.app.Application
 import android.content.Context
+import androidx.core.content.edit
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.moamen.pos.data.model.User
@@ -50,7 +51,7 @@ class SessionViewModel(
     /** نفس [users] لكن `null` = لسه قاعدة البيانات ما ردّتش، و`emptyList()` = فعلاً مفيش مستخدمين. */
     val usersOrNull: StateFlow<List<User>?> =
         repository.allUsers
-            .onEach { list -> sessionCache.edit().putBoolean(KEY_HAD_USERS, list.isNotEmpty()).apply() }
+            .onEach { list -> sessionCache.edit { putBoolean(KEY_HAD_USERS, list.isNotEmpty()) } }
             .map<List<User>, List<User>?> { it }
             .stateIn(
                 viewModelScope,
