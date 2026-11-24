@@ -1,6 +1,7 @@
 package com.moamen.pos.ui.viewmodel
 
 import android.app.Application
+import android.content.Context
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.moamen.pos.data.model.User
@@ -10,9 +11,13 @@ import com.moamen.pos.util.PrinterConfigManager
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.stateIn
 
 private const val WHILE_SUBSCRIBED_TIMEOUT_MILLIS = 5_000L
+private const val SESSION_CACHE_PREFS = "session_cache"
+private const val KEY_HAD_USERS = "had_users"
 
 /** الجلسة: المستخدم الحالي، الدخول والخروج، وإدارة المستخدمين. المنطق في [AuthOperations]. */
 class SessionViewModel(
@@ -33,6 +38,25 @@ class SessionViewModel(
             SharingStarted.WhileSubscribed(WHILE_SUBSCRIBED_TIMEOUT_MILLIS),
             emptyList(),
         )
+
+    private val sessionCache = application.getSharedPreferences(SESSION_CACHE_PREFS, Context.MODE_PRIVATE)
+
+    /**
+     * هل كان في قاعدة البيانات مستخدمون آخر مرة اتفتح فيها التطبيق؟ قراءة فورية (بدون انتظار Room)،
+     * عشان شاشة الدخول تظهر صح من أول إطار بدل ما تظهر نافذة إنشاء المستخدم الأول للحظة.
+     */
+    val hadUsersLastTime: Boolean = sessionCache.getBoolean(KEY_HAD_USERS, false)
+
+    /** نفس [users] لكن `null` = لسه قاعدة البيانات ما ردّتش، و`emptyList()` = فعلاً مفيش مستخدمين. */
+    val usersOrNull: StateFlow<List<User>?> =
+        repository.allUsers
+            .onEach { list -> sessionCache.edit().putBoolean(KEY_HAD_USERS, list.isNotEmpty()).apply() }
+            .map<List<User>, List<User>?> { it }
+            .stateIn(
+                viewModelScope,
+                SharingStarted.WhileSubscribed(WHILE_SUBSCRIBED_TIMEOUT_MILLIS),
+                null,
+            )
 
     val activeUsers: StateFlow<List<User>> =
         repository.activeUsers.stateIn(

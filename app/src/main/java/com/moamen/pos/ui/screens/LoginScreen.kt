@@ -90,8 +90,12 @@ fun LoginScreen(
     onBack: (() -> Unit)? = null,
 ) {
     val context = LocalContext.current
-    val (allUsers, activeUsers, currentUser) = rememberSessionUsersState()
+    val (_, activeUsers, currentUser) = rememberSessionUsersState()
     val sessionViewModel: SessionViewModel = koinViewModel()
+    // null = قاعدة البيانات لسه ما ردّتش. في الحالة دي نعتمد على آخر حالة معروفة بدل ما نفترض إن مفيش مستخدمين.
+    val loadedUsers by sessionViewModel.usersOrNull.collectAsStateWithLifecycle()
+    val allUsers = loadedUsers.orEmpty()
+    val showInitialSetup = loadedUsers?.isEmpty() ?: !sessionViewModel.hadUsersLastTime
     val appSettings by viewModel.appSettings.collectAsStateWithLifecycle()
 
     // قائمة المستخدمين النشطين
@@ -236,7 +240,7 @@ fun LoginScreen(
 
                 Spacer(modifier = Modifier.height(24.dp))
 
-                if (allUsers.isEmpty()) {
+                if (showInitialSetup) {
                     InitialAdminSetupCard(onSetupComplete = onLoginSuccess)
                 } else {
                     // بطاقة تسجيل الدخول
