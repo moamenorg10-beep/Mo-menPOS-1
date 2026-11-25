@@ -19,8 +19,8 @@ fun reportFilterRange(
     preset: ReportDateFilterPreset,
     customStart: Long,
     customEnd: Long,
-): Pair<Long, Long> {
-    return when (preset) {
+): Pair<Long, Long> =
+    when (preset) {
         ReportDateFilterPreset.TODAY -> {
             val start =
                 Calendar
@@ -148,7 +148,6 @@ fun reportFilterRange(
             customStart to customEnd
         }
     }
-}
 
 // بداية ونهاية اليوم الحالي (القيم الابتدائية للمدى المخصص)
 internal fun reportTodayBounds(): Pair<Long, Long> {
