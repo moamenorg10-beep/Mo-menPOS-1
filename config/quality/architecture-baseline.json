@@ -193,6 +193,7 @@
     "app/src/main/java/com/moamen/pos/util/BackupSectionsSales.kt": 6,
     "app/src/main/java/com/moamen/pos/util/BackupValidator.kt": 2,
     "app/src/main/java/com/moamen/pos/util/BidiText.kt": 3,
+    "app/src/main/java/com/moamen/pos/util/EscPosHelper.kt": 65,
     "app/src/main/java/com/moamen/pos/util/Money.kt": 3,
     "app/src/main/java/com/moamen/pos/util/PrinterConfig.kt": 36,
     "app/src/main/java/com/moamen/pos/util/PrinterSettings.kt": 5,
