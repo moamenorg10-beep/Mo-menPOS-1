@@ -40,8 +40,8 @@ object EscPosHelper {
 
         val sb = StringBuilder()
         sb.appendLine(EQUALS_LINE)
-        sb.appendLine(centerText(storeName, 32))
-        sb.appendLine(centerText(RECEIPT_TITLE, 32))
+        sb.appendLine(centerText(storeName, RECEIPT_TEXT_WIDTH))
+        sb.appendLine(centerText(RECEIPT_TITLE, RECEIPT_TEXT_WIDTH))
         sb.appendLine(SEPARATOR)
         sb.appendLine("رقم الفاتورة:  ${order.orderNumber}")
         sb.appendLine("التاريخ:       $dateStr")
@@ -52,7 +52,7 @@ object EscPosHelper {
         if (order.customerAddress.isNotBlank()) sb.appendLine("عنوان التوصيل: ${order.customerAddress}")
         sb.appendLine("طريقة الدفع:   ${getPaymentLabel(order.paymentMethod)}")
         sb.appendLine(SEPARATOR)
-        sb.appendLine(formatColumns("الصنف والكمية", "السعر", 32))
+        sb.appendLine(formatColumns("الصنف والكمية", "السعر", RECEIPT_TEXT_WIDTH))
         sb.appendLine(SEPARATOR)
         for ((itemIndex, item) in items.withIndex()) {
             val finalPrice = Money.multiplyPriceByQty(item.unitPrice, item.quantity) - item.discountAmount
@@ -62,7 +62,7 @@ object EscPosHelper {
                 ReceiptLayout.itemTitle(item.productName, item.variantName),
                 "× ${item.quantity.formatQty()}",
                 price,
-                32,
+                RECEIPT_TEXT_WIDTH,
             )) {
                 sb.appendLine(row)
             }
@@ -72,18 +72,18 @@ object EscPosHelper {
         }
         sb.appendLine(SEPARATOR)
         val itemsSubtotal = items.sumOf { Money.multiplyPriceByQty(it.unitPrice, it.quantity) - it.discountAmount }
-        sb.appendLine(formatColumns("مجموع الأصناف:", "${Money.format(itemsSubtotal)} $currencySymbol", 32))
+        sb.appendLine(formatColumns("مجموع الأصناف:", "${Money.format(itemsSubtotal)} $currencySymbol", RECEIPT_TEXT_WIDTH))
         if (order.discountAmount > 0L) {
-            sb.appendLine(formatColumns("خصم الفاتورة:", "-${Money.format(order.discountAmount)} $currencySymbol", 32))
+            sb.appendLine(formatColumns("خصم الفاتورة:", "-${Money.format(order.discountAmount)} $currencySymbol", RECEIPT_TEXT_WIDTH))
         }
         if (order.deliveryFee > 0L) {
-            sb.appendLine(formatColumns("رسوم التوصيل:", "+${Money.format(order.deliveryFee)} $currencySymbol", 32))
+            sb.appendLine(formatColumns("رسوم التوصيل:", "+${Money.format(order.deliveryFee)} $currencySymbol", RECEIPT_TEXT_WIDTH))
         }
-        sb.appendLine(formatColumns("الضريبة:", "${Money.format(order.taxAmount)} $currencySymbol", 32))
+        sb.appendLine(formatColumns("الضريبة:", "${Money.format(order.taxAmount)} $currencySymbol", RECEIPT_TEXT_WIDTH))
         sb.appendLine("--------------------------------")
-        sb.appendLine(formatColumns("الإجمالي المطلوب:", "${Money.format(order.totalAmount)} $currencySymbol", 32))
+        sb.appendLine(formatColumns("الإجمالي المطلوب:", "${Money.format(order.totalAmount)} $currencySymbol", RECEIPT_TEXT_WIDTH))
         sb.appendLine("================================")
-        sb.appendLine(centerText("شكراً لزيارتكم! نتشرف بكم دائماً", 32))
+        sb.appendLine(centerText("شكراً لزيارتكم! نتشرف بكم دائماً", RECEIPT_TEXT_WIDTH))
         return sb.toString()
     }
 
@@ -105,9 +105,9 @@ object EscPosHelper {
 
         val sb = StringBuilder()
         sb.appendLine(EQUALS_SEPARATOR)
-        sb.appendLine(centerText(storeName, 32))
-        sb.appendLine(centerText(RETURN_REFUND_VOUCHER_TITLE_AR, 32))
-        sb.appendLine(centerText(RETURN_REFUND_VOUCHER_TITLE_EN, 32))
+        sb.appendLine(centerText(storeName, RECEIPT_TEXT_WIDTH))
+        sb.appendLine(centerText(RETURN_REFUND_VOUCHER_TITLE_AR, RECEIPT_TEXT_WIDTH))
+        sb.appendLine(centerText(RETURN_REFUND_VOUCHER_TITLE_EN, RECEIPT_TEXT_WIDTH))
         sb.appendLine(DASHES_SEPARATOR)
         sb.appendLine("رقم إشعار المرتجع: #${returnTx.returnNumber}")
         sb.appendLine("رقم الفاتورة الأصلية: #${returnTx.orderNumber}")
@@ -118,7 +118,7 @@ object EscPosHelper {
         val restockStr = if (returnTx.restockedToInventory) "نعم (تمت استعادة المكونات)" else "لا (تالف/إتلاف)"
         sb.appendLine("إعادة للمخزون:     $restockStr")
         sb.appendLine(DASHES_SEPARATOR)
-        sb.appendLine(formatColumns("الأصناف المسترجعة", "المبلغ", 32))
+        sb.appendLine(formatColumns("الأصناف المسترجعة", "المبلغ", RECEIPT_TEXT_WIDTH))
         sb.appendLine(DASHES_SEPARATOR)
         for (item in items) {
             val price = "${Money.format(item.refundSubtotal)} $currencySymbol"
@@ -126,7 +126,7 @@ object EscPosHelper {
                 ReceiptLayout.itemTitle(item.productName, item.variantName),
                 "× ${item.quantityReturned.formatQty()}",
                 price,
-                32,
+                RECEIPT_TEXT_WIDTH,
             )) {
                 sb.appendLine(row)
             }
@@ -138,13 +138,19 @@ object EscPosHelper {
         // المسترد فعلياً للعميل = المرتجع ناقص الجزء الآجل الذي أُلغي من دينه (لم يُدفع أصلاً)
         val cancelledCredit = returnTx.totalRefundAmount - returnTx.settledAmount
         if (cancelledCredit > 0L) {
-            sb.appendLine(formatColumns("قيمة المرتجع:", "${Money.format(returnTx.totalRefundAmount)} $currencySymbol", 32))
-            sb.appendLine(formatColumns("ملغى من الآجل:", "${Money.format(cancelledCredit)} $currencySymbol", 32))
+            sb.appendLine(formatColumns("قيمة المرتجع:", "${Money.format(returnTx.totalRefundAmount)} $currencySymbol", RECEIPT_TEXT_WIDTH))
+            sb.appendLine(formatColumns("ملغى من الآجل:", "${Money.format(cancelledCredit)} $currencySymbol", RECEIPT_TEXT_WIDTH))
         }
-        sb.appendLine(formatColumns("إجمالي المبلغ المسترد:", "${Money.format(returnTx.settledAmount)} $currencySymbol", 32))
+        sb.appendLine(
+            formatColumns(
+                "إجمالي المبلغ المسترد:",
+                "${Money.format(returnTx.settledAmount)} $currencySymbol",
+                RECEIPT_TEXT_WIDTH,
+            ),
+        )
         sb.appendLine(EQUALS_SEPARATOR)
-        sb.appendLine(centerText(RETURN_REFUND_SETTLEMENT_SUCCESS_MESSAGE, 32))
-        sb.appendLine(centerText(OFFICIAL_RETURN_VOUCHER_NOTICE, 32))
+        sb.appendLine(centerText(RETURN_REFUND_SETTLEMENT_SUCCESS_MESSAGE, RECEIPT_TEXT_WIDTH))
+        sb.appendLine(centerText(OFFICIAL_RETURN_VOUCHER_NOTICE, RECEIPT_TEXT_WIDTH))
         return sb.toString()
     }
 
@@ -220,7 +226,7 @@ object EscPosHelper {
     private fun formatColumns(
         left: String,
         right: String,
-        totalWidth: Int = 32,
+        totalWidth: Int = RECEIPT_TEXT_WIDTH,
     ): String {
         val available = totalWidth - right.length
         val truncatedLeft = if (left.length > available - 1) left.take(available - 1) else left
