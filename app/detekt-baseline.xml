@@ -27,7 +27,6 @@
     <ID>ComplexCondition:ShiftDao.kt$ShiftDao$shift.id != 0L || shift.status != ShiftStatus.OPEN || shift.openingCash &lt; 0L || getActiveShiftSync() != null</ID>
     <ID>ComplexCondition:StockDao.kt$StockDao$countHistoricalOrderItemsForIngredient(id) &gt; 0 || countPurchaseItemsForIngredient(id) &gt; 0 || countProductsUsingStockItem(id) &gt; 0 || countAddonsUsingStockItem(id) &gt; 0 || countVariantsUsingStockItem(id) &gt; 0 || countVariantRecipesForIngredient(id) &gt; 0</ID>
     <ID>ComplexCondition:StockDao.kt$StockDao$countRecipesForIngredient(id) &gt; 0 || countPurchaseItemsForIngredient(id) &gt; 0 || countHistoricalOrderItemsForIngredient(id) &gt; 0 || countNonOpeningMovements(id) &gt; 0 || countVariantRecipesForIngredient(id) &gt; 0 || countVariantsUsingStockItem(id) &gt; 0 || countProductsUsingStockItem(id) &gt; 0 || countAddonsUsingStockItem(id) &gt; 0</ID>
-    <ID>ComplexCondition:StockDao.kt$StockDao$ingredient.stockQuantity != 0L || countRecipesForIngredient(id) &gt; 0 || countPurchaseItemsForIngredient(id) &gt; 0 || countHistoricalOrderItemsForIngredient(id) &gt; 0</ID>
     <ID>ComplexCondition:SyncManagerCycle.kt$result.error == null &amp;&amp; (gapSuspected || trigger == SyncTrigger.RESUMED || trigger == SyncTrigger.JOINED)</ID>
     <ID>ComplexCondition:SyncMergeRowApplier.kt$type != null &amp;&amp; refUuid != null &amp;&amp; itemId != null &amp;&amp; type.contains("RETURN")</ID>
     <ID>ComplexCondition:TaxSettingsDialog.kt$enableTax &amp;&amp; (rate == null || !rate.isFinite() || rate &lt; 0.0 || rate &gt; 100.0)</ID>
@@ -47,7 +46,6 @@
     <ID>CyclomaticComplexMethod:BackupSerializerSectionsA.kt$internal fun appendPartiesPurchasesBackupSections( root: JSONObject, data: FullBackupData, )</ID>
     <ID>CyclomaticComplexMethod:BackupSerializerSectionsB.kt$internal fun appendCatalogPeopleBackupSections( root: JSONObject, data: FullBackupData, )</ID>
     <ID>CyclomaticComplexMethod:BackupSerializerSectionsB.kt$internal fun appendStockAuditBackupSections( root: JSONObject, data: FullBackupData, )</ID>
-    <ID>CyclomaticComplexMethod:CallerIdComponents.kt$@Composable fun CallerIdOverlay( viewModel: PosViewModel, onOpenPosDelivery: () -&gt; Unit = {}, )</ID>
     <ID>CyclomaticComplexMethod:CancelInvoiceDialog.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun CancelInvoiceDialog( viewModel: PosViewModel, onDismiss: () -&gt; Unit, )</ID>
     <ID>CyclomaticComplexMethod:CheckoutOperations.kt$CheckoutOperations$fun checkout( paymentMethod: String, cashPaid: Long, cardPaid: Long, qrPaid: Long, creditAmount: Long, customerName: String, customerPhone: String, customerAddress: String, onFailure: (String) -&gt; Unit, onSuccess: (Order, List&lt;OrderItem&gt;) -&gt; Unit, )</ID>
     <ID>CyclomaticComplexMethod:CloseShiftDialog.kt$@Composable fun CloseShiftDialog( shift: Shift, stats: ShiftLiveStats, currencySymbol: String, onDismiss: () -&gt; Unit, onConfirm: (Double, String) -&gt; Unit, )</ID>
@@ -67,8 +65,8 @@
     <ID>CyclomaticComplexMethod:LoginScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun LoginScreen( viewModel: PosViewModel, onLoginSuccess: () -&gt; Unit, onBack: (() -&gt; Unit)? = null, )</ID>
     <ID>CyclomaticComplexMethod:MainActivity.kt$MainActivity$override fun onCreate(savedInstanceState: Bundle?)</ID>
     <ID>CyclomaticComplexMethod:OrderDao.kt$OrderDao$@Transaction suspend fun executeCheckoutTransaction( order: Order, cartItems: List&lt;CartItem&gt;, pointsRedeemed: Int = 0, allowNegativeStock: Boolean = false, enableAutoBomDeduction: Boolean = true, blockExpiredSales: Boolean = false, enableLoyaltyPoints: Boolean = true, ): Long</ID>
-    <ID>CyclomaticComplexMethod:OrderItemsReturnSelector.kt$@Composable fun OrderItemsReturnSelector( order: Order, orderItems: List&lt;OrderItem&gt;, returnedQuantities: MutableMap&lt;Long, Long&gt;, maxQuantities: Map&lt;Long, Long&gt;, /** بنود الفاتورة التي يسمح تصنيفها بالكميات الكسرية؛ يظهر لها حقل إدخال رقمي. */ decimalItemIds: Set&lt;Long&gt;, currency: String, onQuantityChanged: (Long, Long) -&gt; Unit, )</ID>
-    <ID>CyclomaticComplexMethod:OrdersListComponents.kt$@Composable fun ArabicOrderCard( order: Order, formattedDate: String, currencySymbol: String = "ج.م", isAdmin: Boolean = false, onReprint: () -&gt; Unit, onCancelOrder: () -&gt; Unit = {}, )</ID>
+    <ID>CyclomaticComplexMethod:OrderItemsReturnSelector.kt$@Composable fun OrderItemsReturnSelector( orderItems: List&lt;OrderItem&gt;, returnedQuantities: MutableMap&lt;Long, Long&gt;, maxQuantities: Map&lt;Long, Long&gt;, /** بنود الفاتورة التي يسمح تصنيفها بالكميات الكسرية؛ يظهر لها حقل إدخال رقمي. */ decimalItemIds: Set&lt;Long&gt;, currency: String, onQuantityChanged: (Long, Long) -&gt; Unit, )</ID>
+    <ID>CyclomaticComplexMethod:OrdersListComponents.kt$@Composable fun ArabicOrderCard( order: Order, formattedDate: String, currencySymbol: String = "ج.م", onReprint: () -&gt; Unit, )</ID>
     <ID>CyclomaticComplexMethod:OrdersQueryTab.kt$@Composable fun OrdersQueryTabContent( orders: List&lt;Order&gt;, currencySymbol: String, searchQuery: String, onSearchQueryChange: (String) -&gt; Unit, viewModel: PosViewModel, )</ID>
     <ID>CyclomaticComplexMethod:OrdersScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun OrdersScreen( viewModel: PosViewModel, onBack: () -&gt; Unit, )</ID>
     <ID>CyclomaticComplexMethod:PastShiftItemCard.kt$@Composable fun PastShiftItemCard( shift: Shift, currencySymbol: String, onViewZReport: () -&gt; Unit, onDelete: () -&gt; Unit, )</ID>
@@ -91,7 +89,7 @@
     <ID>CyclomaticComplexMethod:PurchaseAddItemCard.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun PurchaseAddItemCard( uiState: PurchasesScreenState, stockItems: List&lt;StockItem&gt;, addItemConversions: List&lt;UnitConversion&gt;, purchaseUnitConversionsEnabled: Boolean, context: android.content.Context, appSettings: AppSettings, )</ID>
     <ID>CyclomaticComplexMethod:PurchaseDao.kt$PurchaseDao$@Transaction suspend fun executePurchaseReturnTransaction( invoiceId: Long, returnedQuantities: Map&lt;Long, Long&gt;, refundMethod: String, reason: String, userId: Long? = null, ): Long</ID>
     <ID>CyclomaticComplexMethod:PurchaseDao.kt$PurchaseDao$@Transaction suspend fun executePurchaseTransaction( invoice: PurchaseInvoice, items: List&lt;PurchaseItem&gt;, userId: Long? = null, ): Long</ID>
-    <ID>CyclomaticComplexMethod:PurchaseInvoiceCard.kt$@Composable fun PurchaseInvoiceCard( invoice: PurchaseInvoice, currencySymbol: String, onClick: () -&gt; Unit, onDelete: () -&gt; Unit, )</ID>
+    <ID>CyclomaticComplexMethod:PurchaseInvoiceCard.kt$@Composable fun PurchaseInvoiceCard( invoice: PurchaseInvoice, currencySymbol: String, onClick: () -&gt; Unit, )</ID>
     <ID>CyclomaticComplexMethod:PurchaseOperations.kt$PurchaseOperations$fun createInvoice( supplierId: Long, supplierName: String, items: List&lt;PurchaseItem&gt;, paidAmount: Long, paymentType: String, notes: String, onComplete: (Boolean, String) -&gt; Unit, )</ID>
     <ID>CyclomaticComplexMethod:PurchaseSummaryCard.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun PurchaseSummaryCard( uiState: PurchasesScreenState, viewModel: PosViewModel, editingPurchaseInvoice: PurchaseInvoice?, invoiceSubtotal: Double, context: android.content.Context, )</ID>
     <ID>CyclomaticComplexMethod:RasterEncoder.kt$RasterEncoder$fun toRasterBytes( bitmap: Bitmap, mode: String = "GSV0", threshold: Int = 160, bandHeight: Int = 64, ): ByteArray</ID>
@@ -119,7 +117,7 @@
     <ID>CyclomaticComplexMethod:SyncMergeRowApplier.kt$internal fun SyncMergeEngine.resolveUniqueConstraintsBeforeInsert( sqlite: SupportSQLiteDatabase, tableName: String, values: ContentValues, incomingDeviceId: String, )</ID>
     <ID>CyclomaticComplexMethod:SyncPayloadConverter.kt$SyncPayloadConverter$fun jsonToRowValues( db: SupportSQLiteDatabase, tableName: String, json: JSONObject, ): DeserializedRowResult</ID>
     <ID>CyclomaticComplexMethod:SyncPayloadConverter.kt$SyncPayloadConverter$fun rowToJson( db: SupportSQLiteDatabase, tableName: String, cursor: Cursor, ): JSONObject</ID>
-    <ID>CyclomaticComplexMethod:SyncSettingsScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun SyncSettingsScreen( viewModel: PosViewModel, onBack: () -&gt; Unit, )</ID>
+    <ID>CyclomaticComplexMethod:SyncSettingsScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun SyncSettingsScreen( onBack: () -&gt; Unit, )</ID>
     <ID>CyclomaticComplexMethod:TableMapDialog.kt$@Composable internal fun TableMapDialog( viewModel: PosViewModel, heldInvoices: List&lt;HeldInvoiceWithDetails&gt;, currencySymbol: String, onOpenCart: () -&gt; Unit, onDismiss: () -&gt; Unit, )</ID>
     <ID>CyclomaticComplexMethod:UserCardComponents.kt$@OptIn(ExperimentalLayoutApi::class) @Composable fun UserCardItem( user: User, isCurrentLoggedIn: Boolean, onEditPermissions: () -&gt; Unit, onChangePassword: () -&gt; Unit, onToggleActive: (Boolean) -&gt; Unit, onDelete: () -&gt; Unit, )</ID>
     <ID>CyclomaticComplexMethod:VariantEditorDialog.kt$@Composable internal fun VariantEditorDialog( viewModel: ProductsViewModel, product: Product, existing: ProductVariantView?, stockItems: List&lt;StockItem&gt;, currencySymbol: String, onDismiss: () -&gt; Unit, onSaved: () -&gt; Unit, )</ID>
@@ -135,7 +133,7 @@
     <ID>FunctionNaming:AppSettingsComponents.kt$@Composable internal fun CategoryHeader( title: String, subtitle: String, icon: ImageVector, iconColor: Color, )</ID>
     <ID>FunctionNaming:AppSettingsComponents.kt$@Composable internal fun FeatureToggleItem( title: String, description: String, icon: ImageVector, iconColor: Color, checked: Boolean, onCheckedChange: (Boolean) -&gt; Unit, testTag: String, enabled: Boolean = true, )</ID>
     <ID>FunctionNaming:AppSettingsComponents.kt$@Composable internal fun SettingsCard(content: @Composable () -&gt; Unit)</ID>
-    <ID>FunctionNaming:AppSettingsContent.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun AppSettingsContent( paddingValues: PaddingValues, uiState: AppSettingsScreenState, context: Context, viewModel: PosViewModel, onBack: () -&gt; Unit, applyAndSave: (AppSettings) -&gt; Boolean, pickLogoLauncher: ManagedActivityResultLauncher&lt;PickVisualMediaRequest, Uri?&gt;, pickBackupDirLauncher: ManagedActivityResultLauncher&lt;Uri?, Uri?&gt;, onOpenSyncSettings: () -&gt; Unit = {}, )</ID>
+    <ID>FunctionNaming:AppSettingsContent.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun AppSettingsContent( paddingValues: PaddingValues, uiState: AppSettingsScreenState, context: Context, onBack: () -&gt; Unit, applyAndSave: (AppSettings) -&gt; Boolean, pickLogoLauncher: ManagedActivityResultLauncher&lt;PickVisualMediaRequest, Uri?&gt;, pickBackupDirLauncher: ManagedActivityResultLauncher&lt;Uri?, Uri?&gt;, onOpenSyncSettings: () -&gt; Unit = {}, )</ID>
     <ID>FunctionNaming:AppSettingsFactoryResetSection.kt$@OptIn(ExperimentalMaterial3Api::class) fun LazyListScope.AppSettingsFactoryResetSection( uiState: AppSettingsScreenState, context: Context, syncBackupViewModel: SyncBackupViewModel, onBack: () -&gt; Unit, )</ID>
     <ID>FunctionNaming:AppSettingsHeaderItems.kt$@OptIn(ExperimentalMaterial3Api::class) fun LazyListScope.AppSettingsQuickCardItem( uiState: AppSettingsScreenState, context: Context, applyAndSave: (AppSettings) -&gt; Boolean, )</ID>
     <ID>FunctionNaming:AppSettingsHeaderItems.kt$@OptIn(ExperimentalMaterial3Api::class) fun LazyListScope.AppSettingsSearchItem( uiState: AppSettingsScreenState, )</ID>
@@ -149,10 +147,10 @@
     <ID>FunctionNaming:AppSettingsScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun AppSettingsScreen( viewModel: PosViewModel, onBack: () -&gt; Unit, onOpenSyncSettings: () -&gt; Unit = {}, )</ID>
     <ID>FunctionNaming:AppSettingsSyncSection.kt$fun LazyListScope.AppSettingsSyncSection( uiState: AppSettingsScreenState, context: Context, syncBackupViewModel: SyncBackupViewModel, sessionViewModel: SessionViewModel, onOpenSyncSettings: () -&gt; Unit, )</ID>
     <ID>FunctionNaming:AppSettingsTabs.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable internal fun AppSettingsTabRow( selectedIndex: Int, onSelect: (Int) -&gt; Unit, )</ID>
-    <ID>FunctionNaming:AppSettingsTopBar.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun AppSettingsTopBar( uiState: AppSettingsScreenState, context: Context, onBack: () -&gt; Unit, applyAndSave: (AppSettings) -&gt; Boolean, )</ID>
+    <ID>FunctionNaming:AppSettingsTopBar.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun AppSettingsTopBar( uiState: AppSettingsScreenState, onBack: () -&gt; Unit, )</ID>
     <ID>FunctionNaming:ArabicDashboardCard.kt$@Composable fun ArabicDashboardCard( item: ArabicDashboardItem, onClick: () -&gt; Unit, )</ID>
     <ID>FunctionNaming:ArabicIngredientCard.kt$@Composable fun ArabicIngredientCard( ingredient: Ingredient, isLowStock: Boolean, currencySymbol: String = "ج.م", onRestock: () -&gt; Unit, onWaste: () -&gt; Unit, onReconcile: () -&gt; Unit, onViewHistory: () -&gt; Unit, onEditThreshold: () -&gt; Unit, onDelete: () -&gt; Unit, onManageUnits: (() -&gt; Unit)? = null, onEditCategory: (() -&gt; Unit)? = null, )</ID>
-    <ID>FunctionNaming:BackupRestoreScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun BackupRestoreScreen( viewModel: PosViewModel, onBack: () -&gt; Unit, )</ID>
+    <ID>FunctionNaming:BackupRestoreScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun BackupRestoreScreen( onBack: () -&gt; Unit, )</ID>
     <ID>FunctionNaming:CallerIdBanner.kt$@Composable internal fun CallerIdBanner( state: IncomingCallData, currencySymbol: String, onClose: () -&gt; Unit, onOpenDelivery: () -&gt; Unit, onSecondaryAction: () -&gt; Unit, )</ID>
     <ID>FunctionNaming:CallerIdBanner.kt$@Composable private fun BannerActions( isRegistered: Boolean, onOpenDelivery: () -&gt; Unit, onSecondaryAction: () -&gt; Unit, )</ID>
     <ID>FunctionNaming:CallerIdBanner.kt$@Composable private fun BannerDetails( state: IncomingCallData, currencySymbol: String, )</ID>
@@ -197,28 +195,28 @@
     <ID>FunctionNaming:CreatePurchaseReturnTab.kt$@Composable internal fun ReturnPurchaseInvoiceCard( invoice: PurchaseInvoice, currency: String, dateText: String, onPreviewClick: () -&gt; Unit, onReturnClick: () -&gt; Unit, )</ID>
     <ID>FunctionNaming:CreateReturnTab.kt$@OptIn(ExperimentalLayoutApi::class) @Composable fun CreateReturnTab( viewModel: PosViewModel, orders: List&lt;Order&gt;, currency: String, onReturnProcessed: (String) -&gt; Unit, )</ID>
     <ID>FunctionNaming:CustomDateTimeRangeDialog.kt$@Composable fun CustomDateTimeRangeDialog( initialStartMillis: Long, initialEndMillis: Long, onDismiss: () -&gt; Unit, onApply: (Long, Long) -&gt; Unit, )</ID>
-    <ID>FunctionNaming:CustomerAddDialog.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun CustomerAddDialog( uiState: CustomersScreenState, viewModel: PosViewModel, context: Context, )</ID>
+    <ID>FunctionNaming:CustomerAddDialog.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun CustomerAddDialog( uiState: CustomersScreenState, context: Context, )</ID>
     <ID>FunctionNaming:CustomerCard.kt$@Composable fun CustomerCard( customer: Customer, onClick: () -&gt; Unit, onEdit: () -&gt; Unit, onDelete: () -&gt; Unit, )</ID>
     <ID>FunctionNaming:CustomerDebtPaymentDialog.kt$@Composable fun CustomerDebtPaymentDialog( customer: Customer, currencySymbol: String, onDismiss: () -&gt; Unit, onConfirm: (Long, String) -&gt; Unit, )</ID>
-    <ID>FunctionNaming:CustomerEditDialog.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun CustomerEditDialog( customerForEdit: Customer, uiState: CustomersScreenState, viewModel: PosViewModel, customersViewModel: CustomersViewModel, context: Context, )</ID>
-    <ID>FunctionNaming:CustomerProfileAddressDialogs.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun CustomerProfileAddressDialogs( viewModel: PosViewModel, liveCustomer: Customer, uiState: CustomerProfileState, )</ID>
+    <ID>FunctionNaming:CustomerEditDialog.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun CustomerEditDialog( customerForEdit: Customer, uiState: CustomersScreenState, customersViewModel: CustomersViewModel, context: Context, )</ID>
+    <ID>FunctionNaming:CustomerProfileAddressDialogs.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun CustomerProfileAddressDialogs( liveCustomer: Customer, uiState: CustomerProfileState, )</ID>
     <ID>FunctionNaming:CustomerProfileContactsCard.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun CustomerProfileContactsCard( liveCustomer: Customer, extraPhones: List&lt;CustomerPhone&gt;, extraAddresses: List&lt;CustomerAddress&gt;, uiState: CustomerProfileState, )</ID>
     <ID>FunctionNaming:CustomerProfileDialog.kt$@Composable fun CustomerProfileDialog( customer: Customer, viewModel: PosViewModel, customersViewModel: CustomersViewModel, currencySymbol: String, onDismiss: () -&gt; Unit, )</ID>
-    <ID>FunctionNaming:CustomerProfilePhoneDialogs.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun CustomerProfilePhoneDialogs( viewModel: PosViewModel, liveCustomer: Customer, uiState: CustomerProfileState, )</ID>
-    <ID>FunctionNaming:CustomerProfileSubDialogs.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun CustomerProfileSubDialogs( viewModel: PosViewModel, liveCustomer: Customer, currencySymbol: String, debtContext: Context, uiState: CustomerProfileState, )</ID>
+    <ID>FunctionNaming:CustomerProfilePhoneDialogs.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun CustomerProfilePhoneDialogs( liveCustomer: Customer, uiState: CustomerProfileState, )</ID>
+    <ID>FunctionNaming:CustomerProfileSubDialogs.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun CustomerProfileSubDialogs( liveCustomer: Customer, currencySymbol: String, debtContext: Context, uiState: CustomerProfileState, )</ID>
     <ID>FunctionNaming:CustomersDialogsHost.kt$@Composable fun CustomersDialogsHost( viewModel: PosViewModel, customersViewModel: CustomersViewModel, uiState: CustomersScreenState, appSettings: AppSettings, context: Context, )</ID>
     <ID>FunctionNaming:CustomersListBody.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun CustomersListBody( innerPadding: PaddingValues, customers: List&lt;Customer&gt;, filteredCustomers: List&lt;Customer&gt;, uiState: CustomersScreenState, )</ID>
     <ID>FunctionNaming:CustomersScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun CustomersScreen( viewModel: PosViewModel, onBack: () -&gt; Unit, )</ID>
-    <ID>FunctionNaming:CustomersTopBar.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun CustomersTopBar( onBack: () -&gt; Unit, viewModel: PosViewModel, uiState: CustomersScreenState, createCsvLauncher: ManagedActivityResultLauncher&lt;String, Uri?&gt;, importCsvLauncher: ManagedActivityResultLauncher&lt;Array&lt;String&gt;, Uri?&gt;, )</ID>
-    <ID>FunctionNaming:DashboardAlertsDialog.kt$@Composable fun DashboardAlertsDialog( lowStockIngredients: List&lt;Ingredient&gt;, lowStockProducts: List&lt;ProductView&gt;, nearExpiryProducts: List&lt;ProductView&gt;, currencySymbol: String, onNavigate: (String) -&gt; Unit, onDismiss: () -&gt; Unit, )</ID>
-    <ID>FunctionNaming:DashboardDialogsHost.kt$@Composable fun DashboardDialogsHost( viewModel: PosViewModel, uiState: DashboardScreenState, appSettings: AppSettings, lowStockItems: List&lt;StockItem&gt;, lowStockProducts: List&lt;ProductView&gt;, nearExpiryProducts: List&lt;ProductView&gt;, onNavigate: (String) -&gt; Unit, navigateWithPermission: (String) -&gt; Unit, )</ID>
-    <ID>FunctionNaming:DashboardDrawerContent.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun DashboardDrawerContent( drawerState: DrawerState, scope: CoroutineScope, viewModel: PosViewModel, appSettings: AppSettings, currentUser: User?, activeShift: Shift?, products: List&lt;Product&gt;, uiState: DashboardScreenState, context: Context, onNavigate: (String) -&gt; Unit, navigateWithPermission: (String) -&gt; Unit, )</ID>
+    <ID>FunctionNaming:CustomersTopBar.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun CustomersTopBar( onBack: () -&gt; Unit, uiState: CustomersScreenState, createCsvLauncher: ManagedActivityResultLauncher&lt;String, Uri?&gt;, importCsvLauncher: ManagedActivityResultLauncher&lt;Array&lt;String&gt;, Uri?&gt;, )</ID>
+    <ID>FunctionNaming:DashboardAlertsDialog.kt$@Composable fun DashboardAlertsDialog( lowStockIngredients: List&lt;Ingredient&gt;, lowStockProducts: List&lt;ProductView&gt;, nearExpiryProducts: List&lt;ProductView&gt;, onNavigate: (String) -&gt; Unit, onDismiss: () -&gt; Unit, )</ID>
+    <ID>FunctionNaming:DashboardDialogsHost.kt$@Composable fun DashboardDialogsHost( viewModel: PosViewModel, uiState: DashboardScreenState, lowStockItems: List&lt;StockItem&gt;, lowStockProducts: List&lt;ProductView&gt;, nearExpiryProducts: List&lt;ProductView&gt;, onNavigate: (String) -&gt; Unit, navigateWithPermission: (String) -&gt; Unit, )</ID>
+    <ID>FunctionNaming:DashboardDrawerContent.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun DashboardDrawerContent( drawerState: DrawerState, scope: CoroutineScope, appSettings: AppSettings, currentUser: User?, activeShift: Shift?, products: List&lt;Product&gt;, uiState: DashboardScreenState, context: Context, onNavigate: (String) -&gt; Unit, navigateWithPermission: (String) -&gt; Unit, )</ID>
     <ID>FunctionNaming:DashboardDrawerHeader.kt$@OptIn(ExperimentalMaterial3Api::class) fun LazyListScope.DashboardDrawerHeaderItem( settingsViewModel: SettingsViewModel, appSettings: AppSettings, currentUser: User?, drawerState: DrawerState, scope: CoroutineScope, onNavigate: (String) -&gt; Unit, navigateWithPermission: (String) -&gt; Unit, )</ID>
     <ID>FunctionNaming:DashboardDrawerRows.kt$@Composable fun MposDrawerRow( title: String, icon: ImageVector? = null, customIcon: @Composable (() -&gt; Unit)? = null, badge: String? = null, badgeColor: Color = MaterialTheme.colorScheme.primaryContainer, badgeTextColor: Color = MaterialTheme.colorScheme.onPrimaryContainer, testTag: String = "", onClick: () -&gt; Unit, )</ID>
     <ID>FunctionNaming:DashboardDrawerRows.kt$@Composable fun MposDrawerSectionHeader(title: String)</ID>
-    <ID>FunctionNaming:DashboardDrawerSections.kt$@OptIn(ExperimentalMaterial3Api::class) fun LazyListScope.DashboardDrawerBackupSection( scope: CoroutineScope, drawerState: DrawerState, appSettings: AppSettings, uiState: DashboardScreenState, onNavigate: (String) -&gt; Unit, navigateWithPermission: (String) -&gt; Unit, context: Context, )</ID>
+    <ID>FunctionNaming:DashboardDrawerSections.kt$@OptIn(ExperimentalMaterial3Api::class) fun LazyListScope.DashboardDrawerBackupSection( scope: CoroutineScope, drawerState: DrawerState, appSettings: AppSettings, uiState: DashboardScreenState, onNavigate: (String) -&gt; Unit, context: Context, )</ID>
     <ID>FunctionNaming:DashboardDrawerSections.kt$@OptIn(ExperimentalMaterial3Api::class) fun LazyListScope.DashboardDrawerInvoiceSection( scope: CoroutineScope, drawerState: DrawerState, uiState: DashboardScreenState, appSettings: AppSettings, navigateWithPermission: (String) -&gt; Unit, )</ID>
-    <ID>FunctionNaming:DashboardDrawerSections.kt$@OptIn(ExperimentalMaterial3Api::class) fun LazyListScope.DashboardDrawerOperationsSection( scope: CoroutineScope, drawerState: DrawerState, viewModel: PosViewModel, appSettings: AppSettings, activeShift: Shift?, products: List&lt;Product&gt;, navigateWithPermission: (String) -&gt; Unit, )</ID>
+    <ID>FunctionNaming:DashboardDrawerSections.kt$@OptIn(ExperimentalMaterial3Api::class) fun LazyListScope.DashboardDrawerOperationsSection( scope: CoroutineScope, drawerState: DrawerState, appSettings: AppSettings, activeShift: Shift?, products: List&lt;Product&gt;, navigateWithPermission: (String) -&gt; Unit, )</ID>
     <ID>FunctionNaming:DashboardDrawerSections.kt$@OptIn(ExperimentalMaterial3Api::class) fun LazyListScope.DashboardDrawerSystemSection( scope: CoroutineScope, drawerState: DrawerState, appSettings: AppSettings, uiState: DashboardScreenState, onNavigate: (String) -&gt; Unit, navigateWithPermission: (String) -&gt; Unit, )</ID>
     <ID>FunctionNaming:DashboardScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun DashboardScreen( viewModel: PosViewModel, onNavigate: (String) -&gt; Unit, )</ID>
     <ID>FunctionNaming:DashboardTopBar.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun DashboardTopBar( appSettings: AppSettings, activeShift: Shift?, totalAlertsCount: Int, drawerState: DrawerState, scope: CoroutineScope, uiState: DashboardScreenState, onNavigate: (String) -&gt; Unit, )</ID>
@@ -248,7 +246,7 @@
     <ID>FunctionNaming:InventoryScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun InventoryScreen( viewModel: PosViewModel, onBack: () -&gt; Unit, )</ID>
     <ID>FunctionNaming:InventorySearchFilters.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun InventorySearchFilters( ingredients: List&lt;Ingredient&gt;, lowStockItems: List&lt;Ingredient&gt;, uiState: InventoryScreenState, categories: List&lt;String&gt; = emptyList(), )</ID>
     <ID>FunctionNaming:InventoryThresholdDialog.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun InventoryThresholdDialog( ing: Ingredient, uiState: InventoryScreenState, viewModel: InventoryViewModel, )</ID>
-    <ID>FunctionNaming:InventoryTopBar.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun InventoryTopBar( viewModel: PosViewModel, inventoryViewModel: InventoryViewModel, uiState: InventoryScreenState, appSettings: AppSettings, onBack: () -&gt; Unit, createCsvLauncher: ManagedActivityResultLauncher&lt;String, Uri?&gt;, importCsvLauncher: ManagedActivityResultLauncher&lt;Array&lt;String&gt;, Uri?&gt;, )</ID>
+    <ID>FunctionNaming:InventoryTopBar.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun InventoryTopBar( inventoryViewModel: InventoryViewModel, uiState: InventoryScreenState, appSettings: AppSettings, onBack: () -&gt; Unit, createCsvLauncher: ManagedActivityResultLauncher&lt;String, Uri?&gt;, importCsvLauncher: ManagedActivityResultLauncher&lt;Array&lt;String&gt;, Uri?&gt;, )</ID>
     <ID>FunctionNaming:InventoryWasteDialog.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun InventoryWasteDialog( ing: Ingredient, uiState: InventoryScreenState, viewModel: InventoryViewModel, )</ID>
     <ID>FunctionNaming:InventoryWasteLogDialog.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun InventoryWasteLogDialog( uiState: InventoryScreenState, appSettings: AppSettings, )</ID>
     <ID>FunctionNaming:InvoicePreview.kt$@Composable fun InvoicePreviewHost( state: InvoicePreviewState, viewModel: PosViewModel, )</ID>
@@ -286,9 +284,9 @@
     <ID>FunctionNaming:MultiValueField.kt$@Composable fun MultiValueField( label: String, addButtonText: String, primary: String, onPrimaryChange: (String) -&gt; Unit, extras: List&lt;String&gt;, onExtrasChange: (List&lt;String&gt;) -&gt; Unit, modifier: Modifier = Modifier, keyboardType: KeyboardType = KeyboardType.Text, )</ID>
     <ID>FunctionNaming:NewPurchaseTab.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun NewPurchaseTab( uiState: PurchasesScreenState, suppliers: List&lt;Supplier&gt;, stockItems: List&lt;StockItem&gt;, addItemConversions: List&lt;UnitConversion&gt;, purchaseUnitConversionsEnabled: Boolean, context: android.content.Context, viewModel: PosViewModel, editingPurchaseInvoice: PurchaseInvoice?, invoiceSubtotal: Double, )</ID>
     <ID>FunctionNaming:OpenOrdersCloseWarning.kt$@Composable fun OpenOrdersCloseWarning( summary: OpenOrdersSummary, onConfirm: () -&gt; Unit, onDismiss: () -&gt; Unit, )</ID>
-    <ID>FunctionNaming:OrderItemsReturnSelector.kt$@Composable fun OrderItemsReturnSelector( order: Order, orderItems: List&lt;OrderItem&gt;, returnedQuantities: MutableMap&lt;Long, Long&gt;, maxQuantities: Map&lt;Long, Long&gt;, /** بنود الفاتورة التي يسمح تصنيفها بالكميات الكسرية؛ يظهر لها حقل إدخال رقمي. */ decimalItemIds: Set&lt;Long&gt;, currency: String, onQuantityChanged: (Long, Long) -&gt; Unit, )</ID>
+    <ID>FunctionNaming:OrderItemsReturnSelector.kt$@Composable fun OrderItemsReturnSelector( orderItems: List&lt;OrderItem&gt;, returnedQuantities: MutableMap&lt;Long, Long&gt;, maxQuantities: Map&lt;Long, Long&gt;, /** بنود الفاتورة التي يسمح تصنيفها بالكميات الكسرية؛ يظهر لها حقل إدخال رقمي. */ decimalItemIds: Set&lt;Long&gt;, currency: String, onQuantityChanged: (Long, Long) -&gt; Unit, )</ID>
     <ID>FunctionNaming:OrderItemsReturnSelector.kt$@Composable private fun FractionalQtyField( itemId: Long, currentQty: Long, maxQty: Long, onQuantityChanged: (Long, Long) -&gt; Unit, )</ID>
-    <ID>FunctionNaming:OrdersListComponents.kt$@Composable fun ArabicOrderCard( order: Order, formattedDate: String, currencySymbol: String = "ج.م", isAdmin: Boolean = false, onReprint: () -&gt; Unit, onCancelOrder: () -&gt; Unit = {}, )</ID>
+    <ID>FunctionNaming:OrdersListComponents.kt$@Composable fun ArabicOrderCard( order: Order, formattedDate: String, currencySymbol: String = "ج.م", onReprint: () -&gt; Unit, )</ID>
     <ID>FunctionNaming:OrdersListComponents.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun FilterDropdownMenu( label: String, selectedValue: String, options: List&lt;String&gt;, onOptionSelected: (String) -&gt; Unit, modifier: Modifier = Modifier, )</ID>
     <ID>FunctionNaming:OrdersQueryTab.kt$@Composable fun OrdersQueryTabContent( orders: List&lt;Order&gt;, currencySymbol: String, searchQuery: String, onSearchQueryChange: (String) -&gt; Unit, viewModel: PosViewModel, )</ID>
     <ID>FunctionNaming:OrdersScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun OrdersScreen( viewModel: PosViewModel, onBack: () -&gt; Unit, )</ID>
@@ -311,18 +309,18 @@
     <ID>FunctionNaming:PosTopBar.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun PosTopBar( onBack: () -&gt; Unit, heldCount: Int, cartCount: Int, onOpenHeldInvoices: () -&gt; Unit, onOpenCart: () -&gt; Unit, showTableMap: Boolean = false, onOpenTableMap: () -&gt; Unit = {}, )</ID>
     <ID>FunctionNaming:PrinterBluetoothCard.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun PrinterBluetoothCard( uiState: PrinterSettingsScreenState, btPermissionLauncher: ManagedActivityResultLauncher&lt;String, Boolean&gt;, bluetoothPrintersState: MutableState&lt;List&lt;Pair&lt;String, String&gt;&gt;&gt;, )</ID>
     <ID>FunctionNaming:PrinterBluetoothCard.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun PrinterBluetoothPrinterList( bluetoothPrintersList: List&lt;Pair&lt;String, String&gt;&gt;, uiState: PrinterSettingsScreenState, )</ID>
-    <ID>FunctionNaming:PrinterConnectionTab.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun PrinterConnectionTab( uiState: PrinterSettingsScreenState, viewModel: PosViewModel, activeSettings: PrinterSettings, btPermissionLauncher: ManagedActivityResultLauncher&lt;String, Boolean&gt;, bluetoothPrintersState: MutableState&lt;List&lt;Pair&lt;String, String&gt;&gt;&gt;, isTestingState: MutableState&lt;Boolean&gt;, )</ID>
+    <ID>FunctionNaming:PrinterConnectionTab.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun PrinterConnectionTab( uiState: PrinterSettingsScreenState, activeSettings: PrinterSettings, btPermissionLauncher: ManagedActivityResultLauncher&lt;String, Boolean&gt;, bluetoothPrintersState: MutableState&lt;List&lt;Pair&lt;String, String&gt;&gt;&gt;, isTestingState: MutableState&lt;Boolean&gt;, )</ID>
     <ID>FunctionNaming:PrinterConnectionTab.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun PrinterConnectionTypeCard( uiState: PrinterSettingsScreenState, )</ID>
-    <ID>FunctionNaming:PrinterConnectionTab.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun PrinterNetworkCard( uiState: PrinterSettingsScreenState, viewModel: PosViewModel, activeSettings: PrinterSettings, isTestingState: MutableState&lt;Boolean&gt;, )</ID>
-    <ID>FunctionNaming:PrinterConnectionTab.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun PrinterSaveTestRow( viewModel: PosViewModel, activeSettings: PrinterSettings, )</ID>
+    <ID>FunctionNaming:PrinterConnectionTab.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun PrinterNetworkCard( uiState: PrinterSettingsScreenState, activeSettings: PrinterSettings, isTestingState: MutableState&lt;Boolean&gt;, )</ID>
+    <ID>FunctionNaming:PrinterConnectionTab.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun PrinterSaveTestRow( activeSettings: PrinterSettings, )</ID>
     <ID>FunctionNaming:PrinterDiscoveryConfirm.kt$@Composable internal fun DiscoveryConfirmStep( entry: DiscoveryEntry, printerSettings: PrinterSettings, a4Enabled: Boolean, onUse: (PrintStation) -&gt; Unit, onBack: () -&gt; Unit, )</ID>
     <ID>FunctionNaming:PrinterDiscoveryConfirm.kt$@Composable private fun ThermalTestSection( paper: Int, testing: Boolean, outcome: TestPrintOutcome?, onPaper: (Int) -&gt; Unit, onTest: () -&gt; Unit, )</ID>
     <ID>FunctionNaming:PrinterDiscoveryDialog.kt$@Composable fun PrinterDiscoveryDialog( stations: List&lt;PrintStation&gt;, printerSettings: PrinterSettings, a4Enabled: Boolean, onUse: (PrintStation) -&gt; Unit, onDismiss: () -&gt; Unit, )</ID>
     <ID>FunctionNaming:PrinterDiscoveryDialog.kt$@Composable private fun DiscoveryResults( state: PrinterDiscoveryState, entries: List&lt;DiscoveryEntry&gt;, )</ID>
     <ID>FunctionNaming:PrinterDiscoveryDialog.kt$@Composable private fun DiscoveryStatus( state: PrinterDiscoveryState, count: Int, )</ID>
     <ID>FunctionNaming:PrinterDiscoveryRows.kt$@Composable internal fun DiscoveryRow( entry: DiscoveryEntry, defaultLabel: String, onClick: () -&gt; Unit, )</ID>
-    <ID>FunctionNaming:PrinterKitchenTab.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun PrinterKitchenTab( uiState: PrinterSettingsScreenState, viewModel: PosViewModel, activeSettings: PrinterSettings, kitchenPreviewText: String, )</ID>
-    <ID>FunctionNaming:PrinterLivePreviewTab.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun PrinterLivePreviewTab( uiState: PrinterSettingsScreenState, viewModel: PosViewModel, activeSettings: PrinterSettings, livePreviewText: String, livePreviewBitmap: android.graphics.Bitmap?, )</ID>
+    <ID>FunctionNaming:PrinterKitchenTab.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun PrinterKitchenTab( uiState: PrinterSettingsScreenState, activeSettings: PrinterSettings, kitchenPreviewText: String, )</ID>
+    <ID>FunctionNaming:PrinterLivePreviewTab.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun PrinterLivePreviewTab( uiState: PrinterSettingsScreenState, activeSettings: PrinterSettings, livePreviewText: String, livePreviewBitmap: android.graphics.Bitmap?, )</ID>
     <ID>FunctionNaming:PrinterLogoCard.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun PrinterLogoCard( uiState: PrinterSettingsScreenState, logoPickerLauncher: ManagedActivityResultLauncher&lt;PickVisualMediaRequest, Uri?&gt;, )</ID>
     <ID>FunctionNaming:PrinterLogoCard.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun PrinterLogoPickerSection( uiState: PrinterSettingsScreenState, logoPickerLauncher: ManagedActivityResultLauncher&lt;PickVisualMediaRequest, Uri?&gt;, )</ID>
     <ID>FunctionNaming:PrinterPaperCard.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun PrinterPaperCard( uiState: PrinterSettingsScreenState, )</ID>
@@ -330,7 +328,7 @@
     <ID>FunctionNaming:PrinterPaperCard.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun PrinterReceiptStyleOptions( uiState: PrinterSettingsScreenState, )</ID>
     <ID>FunctionNaming:PrinterReceiptTab.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun PrinterCustomerReceiptCard( uiState: PrinterSettingsScreenState, )</ID>
     <ID>FunctionNaming:PrinterReceiptTab.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun PrinterFooterCard( uiState: PrinterSettingsScreenState, )</ID>
-    <ID>FunctionNaming:PrinterReceiptTab.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun PrinterReceiptTab( uiState: PrinterSettingsScreenState, viewModel: PosViewModel, activeSettings: PrinterSettings, logoPickerLauncher: ManagedActivityResultLauncher&lt;PickVisualMediaRequest, Uri?&gt;, )</ID>
+    <ID>FunctionNaming:PrinterReceiptTab.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun PrinterReceiptTab( uiState: PrinterSettingsScreenState, activeSettings: PrinterSettings, logoPickerLauncher: ManagedActivityResultLauncher&lt;PickVisualMediaRequest, Uri?&gt;, )</ID>
     <ID>FunctionNaming:PrinterReceiptTab.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun PrinterStoreInfoCard( uiState: PrinterSettingsScreenState, )</ID>
     <ID>FunctionNaming:PrinterRoutingSection.kt$@Composable private fun QueueJobCard( job: PrintJobRecord, stationLabel: String, retrying: Boolean, onRetry: () -&gt; Unit, onDiscard: () -&gt; Unit, )</ID>
     <ID>FunctionNaming:PrinterRoutingSection.kt$@Composable private fun RoutingRow( title: String, selectedLabel: String, options: List&lt;Pair&lt;String?, String&gt;&gt;, tag: String, onSelect: (String?) -&gt; Unit, )</ID>
@@ -371,14 +369,14 @@
     <ID>FunctionNaming:PurchaseAddItemCard.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun PurchaseAddItemCard( uiState: PurchasesScreenState, stockItems: List&lt;StockItem&gt;, addItemConversions: List&lt;UnitConversion&gt;, purchaseUnitConversionsEnabled: Boolean, context: android.content.Context, appSettings: AppSettings, )</ID>
     <ID>FunctionNaming:PurchaseDraftItemsCard.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun PurchaseDraftItemsCard( uiState: PurchasesScreenState, appSettings: AppSettings, )</ID>
     <ID>FunctionNaming:PurchaseHistoryTab.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun PurchaseHistoryTab( uiState: PurchasesScreenState, viewModel: SuppliersViewModel, purchaseInvoices: List&lt;PurchaseInvoice&gt;, appSettings: AppSettings, )</ID>
-    <ID>FunctionNaming:PurchaseInvoiceCard.kt$@Composable fun PurchaseInvoiceCard( invoice: PurchaseInvoice, currencySymbol: String, onClick: () -&gt; Unit, onDelete: () -&gt; Unit, )</ID>
+    <ID>FunctionNaming:PurchaseInvoiceCard.kt$@Composable fun PurchaseInvoiceCard( invoice: PurchaseInvoice, currencySymbol: String, onClick: () -&gt; Unit, )</ID>
     <ID>FunctionNaming:PurchaseInvoiceDetailsDialog.kt$@Composable fun PurchaseInvoiceDetailsDialog( invoice: PurchaseInvoice, viewModel: SuppliersViewModel, currencySymbol: String, onDismiss: () -&gt; Unit, )</ID>
     <ID>FunctionNaming:PurchaseQuickAddDialogs.kt$@Composable fun QuickAddStockItemDialog( onSave: (String, String, Double, Double, Double, String) -&gt; Unit, onDismiss: () -&gt; Unit, existingCategories: List&lt;String&gt; = emptyList(), )</ID>
     <ID>FunctionNaming:PurchaseQuickAddDialogs.kt$@Composable fun QuickAddSupplierDialog( onSave: (String, String, String) -&gt; Unit, onDismiss: () -&gt; Unit, )</ID>
     <ID>FunctionNaming:PurchaseReturnPrintPrompt.kt$@Composable internal fun PurchaseReturnPrintPrompt( returned: PurchaseReturnWithItems, currency: String, onDismiss: () -&gt; Unit, )</ID>
     <ID>FunctionNaming:PurchaseSummaryCard.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun PurchaseSummaryCard( uiState: PurchasesScreenState, viewModel: PosViewModel, editingPurchaseInvoice: PurchaseInvoice?, invoiceSubtotal: Double, context: android.content.Context, )</ID>
     <ID>FunctionNaming:PurchaseSupplierCard.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun PurchaseSupplierCard( uiState: PurchasesScreenState, suppliers: List&lt;Supplier&gt;, appSettings: AppSettings, )</ID>
-    <ID>FunctionNaming:PurchasesDialogs.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun PurchasesDialogs( uiState: PurchasesScreenState, viewModel: PosViewModel, inventoryViewModel: InventoryViewModel, suppliersViewModel: SuppliersViewModel, stockItems: List&lt;StockItem&gt;, productViews: List&lt;ProductView&gt;, context: android.content.Context, )</ID>
+    <ID>FunctionNaming:PurchasesDialogs.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun PurchasesDialogs( uiState: PurchasesScreenState, inventoryViewModel: InventoryViewModel, suppliersViewModel: SuppliersViewModel, stockItems: List&lt;StockItem&gt;, productViews: List&lt;ProductView&gt;, context: android.content.Context, )</ID>
     <ID>FunctionNaming:PurchasesExpensesTab.kt$@Composable fun PurchasesAndExpensesTabContent( expenses: List&lt;Expense&gt;, purchases: List&lt;PurchaseInvoice&gt;, currencySymbol: String, viewModel: PosViewModel, showPurchases: Boolean = true, showExpenses: Boolean = true, )</ID>
     <ID>FunctionNaming:PurchasesScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun PurchasesScreen( viewModel: PosViewModel, onBack: () -&gt; Unit, )</ID>
     <ID>FunctionNaming:ReceiptDialog.kt$@Composable fun ReceiptDialog( receiptText: String, onDismiss: () -&gt; Unit, /** نص معاينة بون المطبخ؛ إذا وُجد يظهر مبدّل بين فاتورة العميل وفاتورة المطبخ. */ kitchenText: String? = null, /** طباعة فاتورة العميل فعلياً على الطابعة؛ إذا كانت null يختفي زر الطباعة. */ onPrintReceipt: (() -&gt; Unit)? = null, /** طباعة بون المطبخ فعلياً على الطابعة. */ onPrintKitchen: (() -&gt; Unit)? = null, /** يرسم صورة الفاتورة (شكل المربعات) للمعاينة؛ لو null أو رجّع null يظهر النص العادي. */ receiptImage: (suspend () -&gt; android.graphics.Bitmap?)? = null, )</ID>
@@ -406,7 +404,7 @@
     <ID>FunctionNaming:ReportsQueriesList.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable private fun CashMethodChoice( selected: ReportCashMethod, onSelected: (ReportCashMethod) -&gt; Unit, )</ID>
     <ID>FunctionNaming:ReportsScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun ReportsScreen( viewModel: PosViewModel, onBack: () -&gt; Unit, )</ID>
     <ID>FunctionNaming:ReportsTopBar.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun ReportsTopBar( onBack: () -&gt; Unit, onProfitSummaryClick: () -&gt; Unit, )</ID>
-    <ID>FunctionNaming:ResponsiveDialog.kt$@Composable fun ResponsiveDialog( onDismissRequest: () -&gt; Unit, modifier: Modifier = Modifier, maxWidth: Dp = 560.dp, content: @Composable BoxScope.() -&gt; Unit, )</ID>
+    <ID>FunctionNaming:ResponsiveDialog.kt$@Composable fun ResponsiveDialog( onDismissRequest: () -&gt; Unit, maxWidth: Dp = 560.dp, content: @Composable BoxScope.() -&gt; Unit, )</ID>
     <ID>FunctionNaming:ResponsiveDialog.kt$@Composable internal fun ResponsiveDialogBounds( modifier: Modifier = Modifier, maxWidth: Dp = 560.dp, content: @Composable BoxScope.() -&gt; Unit, )</ID>
     <ID>FunctionNaming:ResponsiveDialog.kt$@Composable private fun ResponsiveDialogPreview(darkTheme: Boolean)</ID>
     <ID>FunctionNaming:ResponsiveDialog.kt$@Preview(name = "نافذة تابلت RTL - داكن", widthDp = 800, heightDp = 600, showBackground = true) @Composable private fun ResponsiveDialogDarkPreview()</ID>
@@ -419,7 +417,7 @@
     <ID>FunctionNaming:ReturnSubmitItem.kt$fun LazyListScope.ReturnSubmitItem( order: Order, orderItems: List&lt;OrderItem&gt;, returnedQuantities: MutableMap&lt;Long, Long&gt;, currency: String, viewModel: ReturnsViewModel, onConfirmRequest: () -&gt; Unit, )</ID>
     <ID>FunctionNaming:ReturnVoucherCard.kt$@Composable fun ReturnVoucherCard( returnTx: ReturnTransaction, currency: String, formattedDate: String, onReprint: () -&gt; Unit, /** معاينة الإشعار عند الضغط على البطاقة كلها (اختياري). */ onClick: (() -&gt; Unit)? = null, )</ID>
     <ID>FunctionNaming:ReturnWorkflowItems.kt$fun LazyListScope.ReturnInvoiceDetailsItem( order: Order, orderItems: List&lt;OrderItem&gt;, currency: String, )</ID>
-    <ID>FunctionNaming:ReturnWorkflowItems.kt$fun LazyListScope.ReturnItemsSelectionItem( order: Order, orderItems: List&lt;OrderItem&gt;, returnedQuantities: MutableMap&lt;Long, Long&gt;, maxQuantities: Map&lt;Long, Long&gt;, decimalItemIds: Set&lt;Long&gt;, currency: String, )</ID>
+    <ID>FunctionNaming:ReturnWorkflowItems.kt$fun LazyListScope.ReturnItemsSelectionItem( orderItems: List&lt;OrderItem&gt;, returnedQuantities: MutableMap&lt;Long, Long&gt;, maxQuantities: Map&lt;Long, Long&gt;, decimalItemIds: Set&lt;Long&gt;, currency: String, )</ID>
     <ID>FunctionNaming:ReturnWorkflowItems.kt$fun LazyListScope.ReturnSelectedOrderBanner( order: Order, currency: String, onChangeOrder: () -&gt; Unit, /** معاينة الفاتورة المحددة عند الضغط على البطاقة. */ onPreview: (() -&gt; Unit)? = null, )</ID>
     <ID>FunctionNaming:ReturnsCustomersTab.kt$@Composable fun ReturnsAndCustomersTabContent( returns: List&lt;ReturnTransaction&gt;, purchaseReturns: List&lt;PurchaseReturnEntry&gt;, customers: List&lt;Customer&gt;, orders: List&lt;Order&gt;, currencySymbol: String, viewModel: PosViewModel, showSalesReturns: Boolean = true, showPurchaseReturns: Boolean = true, showCustomerStats: Boolean = true, )</ID>
     <ID>FunctionNaming:ReturnsScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun ReturnsScreen( viewModel: PosViewModel, onBack: () -&gt; Unit, )</ID>
@@ -441,20 +439,20 @@
     <ID>FunctionNaming:ShiftStatMiniCard.kt$@Composable fun ShiftStatMiniCard( title: String, value: String, subtitle: String, icon: androidx.compose.ui.graphics.vector.ImageVector, accentColor: Color, modifier: Modifier = Modifier, )</ID>
     <ID>FunctionNaming:StartShiftDialog.kt$@Composable fun StartShiftDialog( defaultCashier: String, currencySymbol: String, onDismiss: () -&gt; Unit, onConfirm: (Double, String, String) -&gt; Unit, /** من الإعدادات: عند التفعيل لا تُقبل عهدة افتتاحية بقيمة صفر. */ requireOpeningCash: Boolean = false, )</ID>
     <ID>FunctionNaming:StockCategoryField.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun StockCategoryField( value: String, onValueChange: (String) -&gt; Unit, existingCategories: List&lt;String&gt;, modifier: Modifier = Modifier, )</ID>
-    <ID>FunctionNaming:SupplierAddDialog.kt$@Composable fun SupplierAddDialog( viewModel: PosViewModel, uiState: SuppliersScreenState, )</ID>
+    <ID>FunctionNaming:SupplierAddDialog.kt$@Composable fun SupplierAddDialog( uiState: SuppliersScreenState, )</ID>
     <ID>FunctionNaming:SupplierCard.kt$@Composable fun SupplierCard( supplier: Supplier, currencySymbol: String, onClick: () -&gt; Unit, onPayDebt: () -&gt; Unit, onEdit: () -&gt; Unit, onDelete: () -&gt; Unit, )</ID>
-    <ID>FunctionNaming:SupplierEditDialog.kt$@Composable fun SupplierEditDialog( viewModel: PosViewModel, uiState: SuppliersScreenState, )</ID>
+    <ID>FunctionNaming:SupplierEditDialog.kt$@Composable fun SupplierEditDialog( uiState: SuppliersScreenState, )</ID>
     <ID>FunctionNaming:SupplierProfileDialog.kt$@Composable fun SupplierProfileDialog( supplier: Supplier, viewModel: PosViewModel, currencySymbol: String, onPayDebt: (Supplier) -&gt; Unit, onDismiss: () -&gt; Unit, )</ID>
     <ID>FunctionNaming:SuppliersDialogsHost.kt$@Composable fun SuppliersDialogsHost( viewModel: PosViewModel, uiState: SuppliersScreenState, appSettings: AppSettings, )</ID>
     <ID>FunctionNaming:SuppliersListBody.kt$@Composable fun ColumnScope.SuppliersListBody( uiState: SuppliersScreenState, filteredSuppliers: List&lt;Supplier&gt;, appSettings: AppSettings, )</ID>
     <ID>FunctionNaming:SuppliersScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun SuppliersScreen( viewModel: PosViewModel, onBack: () -&gt; Unit, )</ID>
     <ID>FunctionNaming:SuppliersSearchBar.kt$@Composable fun SuppliersSearchBar(uiState: SuppliersScreenState)</ID>
     <ID>FunctionNaming:SuppliersSummaryCard.kt$@Composable fun SuppliersSummaryCard( suppliers: List&lt;Supplier&gt;, totalSupplierDebt: Long, appSettings: AppSettings, )</ID>
-    <ID>FunctionNaming:SuppliersTopBar.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun SuppliersTopBar( viewModel: PosViewModel, uiState: SuppliersScreenState, createCsvLauncher: ManagedActivityResultLauncher&lt;String, Uri?&gt;, importCsvLauncher: ManagedActivityResultLauncher&lt;Array&lt;String&gt;, Uri?&gt;, onBack: () -&gt; Unit, )</ID>
+    <ID>FunctionNaming:SuppliersTopBar.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun SuppliersTopBar( uiState: SuppliersScreenState, createCsvLauncher: ManagedActivityResultLauncher&lt;String, Uri?&gt;, importCsvLauncher: ManagedActivityResultLauncher&lt;Array&lt;String&gt;, Uri?&gt;, onBack: () -&gt; Unit, )</ID>
     <ID>FunctionNaming:SwitchCashierDialog.kt$@Composable fun SwitchCashierDialog( currentName: String, registeredUsers: List&lt;User&gt; = emptyList(), onDismiss: () -&gt; Unit, onSelect: (String) -&gt; Unit, )</ID>
-    <ID>FunctionNaming:SyncSettingsScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun SyncSettingsScreen( viewModel: PosViewModel, onBack: () -&gt; Unit, )</ID>
+    <ID>FunctionNaming:SyncSettingsScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun SyncSettingsScreen( onBack: () -&gt; Unit, )</ID>
     <ID>FunctionNaming:SyncUiHelpers.kt$@Composable fun SyncDestructiveDialog()</ID>
-    <ID>FunctionNaming:SyncUiHelpers.kt$@Composable fun SyncStatusBanner( viewModel: PosViewModel, modifier: Modifier = Modifier, )</ID>
+    <ID>FunctionNaming:SyncUiHelpers.kt$@Composable fun SyncStatusBanner( modifier: Modifier = Modifier, )</ID>
     <ID>FunctionNaming:TableMapDialog.kt$@Composable internal fun TableMapDialog( viewModel: PosViewModel, heldInvoices: List&lt;HeldInvoiceWithDetails&gt;, currencySymbol: String, onOpenCart: () -&gt; Unit, onDismiss: () -&gt; Unit, )</ID>
     <ID>FunctionNaming:TableMapDialog.kt$@Composable private fun LegendItem( status: TableStatus, label: String, )</ID>
     <ID>FunctionNaming:TableMapDialog.kt$@Composable private fun TableMapEmptyState( onAdd: () -&gt; Unit, onGenerate: () -&gt; Unit, )</ID>
@@ -462,7 +460,7 @@
     <ID>FunctionNaming:TableMapEditorDialog.kt$@Composable internal fun TableEditorDialog( initial: TableDef, replacing: String?, existing: List&lt;TableDef&gt;, locked: Boolean, onSave: (TableDef) -&gt; Unit, onDelete: () -&gt; Unit, onDismiss: () -&gt; Unit, )</ID>
     <ID>FunctionNaming:TableMapTile.kt$@Composable internal fun TableTile( number: String, shape: String, seats: Int, status: TableStatus, amountText: String?, modifier: Modifier = Modifier, selected: Boolean = false, onClick: (() -&gt; Unit)? = null, onLongClick: (() -&gt; Unit)? = null, )</ID>
     <ID>FunctionNaming:TaxSettingsDialog.kt$@Composable fun TaxSettingsDialog( viewModel: PosViewModel, onDismiss: () -&gt; Unit, )</ID>
-    <ID>FunctionNaming:Theme.kt$@Composable fun MyApplicationTheme( darkTheme: Boolean = isSystemInDarkTheme(), dynamicColor: Boolean = false, content: @Composable () -&gt; Unit, )</ID>
+    <ID>FunctionNaming:Theme.kt$@Composable fun MyApplicationTheme( darkTheme: Boolean = isSystemInDarkTheme(), content: @Composable () -&gt; Unit, )</ID>
     <ID>FunctionNaming:UnitConversionsDialog.kt$@Composable fun UnitConversionsDialog( ingredient: Ingredient, viewModel: InventoryViewModel, currencySymbol: String, onDismiss: () -&gt; Unit, )</ID>
     <ID>FunctionNaming:UserCardComponents.kt$@Composable fun ChangePasswordDialog( user: User, onDismiss: () -&gt; Unit, onSave: (String) -&gt; Unit, )</ID>
     <ID>FunctionNaming:UserCardComponents.kt$@OptIn(ExperimentalLayoutApi::class) @Composable fun UserCardItem( user: User, isCurrentLoggedIn: Boolean, onEditPermissions: () -&gt; Unit, onChangePassword: () -&gt; Unit, onToggleActive: (Boolean) -&gt; Unit, onDelete: () -&gt; Unit, )</ID>
@@ -484,7 +482,7 @@
     <ID>LongMethod:AppDatabase.kt$AppDatabase.Companion$private fun installHlcTriggers(db: androidx.sqlite.db.SupportSQLiteDatabase)</ID>
     <ID>LongMethod:AppSettingsBackupSection.kt$@OptIn(ExperimentalMaterial3Api::class) fun LazyListScope.AppSettingsBackupSection( uiState: AppSettingsScreenState, applyAndSave: (AppSettings) -&gt; Boolean, pickBackupDirLauncher: ManagedActivityResultLauncher&lt;Uri?, Uri?&gt;, )</ID>
     <ID>LongMethod:AppSettingsComponents.kt$@Composable internal fun FeatureToggleItem( title: String, description: String, icon: ImageVector, iconColor: Color, checked: Boolean, onCheckedChange: (Boolean) -&gt; Unit, testTag: String, enabled: Boolean = true, )</ID>
-    <ID>LongMethod:AppSettingsContent.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun AppSettingsContent( paddingValues: PaddingValues, uiState: AppSettingsScreenState, context: Context, viewModel: PosViewModel, onBack: () -&gt; Unit, applyAndSave: (AppSettings) -&gt; Boolean, pickLogoLauncher: ManagedActivityResultLauncher&lt;PickVisualMediaRequest, Uri?&gt;, pickBackupDirLauncher: ManagedActivityResultLauncher&lt;Uri?, Uri?&gt;, onOpenSyncSettings: () -&gt; Unit = {}, )</ID>
+    <ID>LongMethod:AppSettingsContent.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun AppSettingsContent( paddingValues: PaddingValues, uiState: AppSettingsScreenState, context: Context, onBack: () -&gt; Unit, applyAndSave: (AppSettings) -&gt; Boolean, pickLogoLauncher: ManagedActivityResultLauncher&lt;PickVisualMediaRequest, Uri?&gt;, pickBackupDirLauncher: ManagedActivityResultLauncher&lt;Uri?, Uri?&gt;, onOpenSyncSettings: () -&gt; Unit = {}, )</ID>
     <ID>LongMethod:AppSettingsFactoryResetSection.kt$@OptIn(ExperimentalMaterial3Api::class) fun LazyListScope.AppSettingsFactoryResetSection( uiState: AppSettingsScreenState, context: Context, syncBackupViewModel: SyncBackupViewModel, onBack: () -&gt; Unit, )</ID>
     <ID>LongMethod:AppSettingsHeaderItems.kt$@OptIn(ExperimentalMaterial3Api::class) fun LazyListScope.AppSettingsQuickCardItem( uiState: AppSettingsScreenState, context: Context, applyAndSave: (AppSettings) -&gt; Boolean, )</ID>
     <ID>LongMethod:AppSettingsIdentitySection.kt$@OptIn(ExperimentalMaterial3Api::class) fun LazyListScope.AppSettingsIdentitySection( uiState: AppSettingsScreenState, context: Context, applyAndSave: (AppSettings) -&gt; Boolean, pickLogoLauncher: ManagedActivityResultLauncher&lt;PickVisualMediaRequest, Uri?&gt;, )</ID>
@@ -500,7 +498,7 @@
     <ID>LongMethod:ArabicDashboardCard.kt$@Composable fun ArabicDashboardCard( item: ArabicDashboardItem, onClick: () -&gt; Unit, )</ID>
     <ID>LongMethod:ArabicIngredientCard.kt$@Composable fun ArabicIngredientCard( ingredient: Ingredient, isLowStock: Boolean, currencySymbol: String = "ج.م", onRestock: () -&gt; Unit, onWaste: () -&gt; Unit, onReconcile: () -&gt; Unit, onViewHistory: () -&gt; Unit, onEditThreshold: () -&gt; Unit, onDelete: () -&gt; Unit, onManageUnits: (() -&gt; Unit)? = null, onEditCategory: (() -&gt; Unit)? = null, )</ID>
     <ID>LongMethod:BackupDao.kt$BackupDao$@Transaction suspend fun restoreFullDatabase( ingredients: List&lt;Ingredient&gt;, products: List&lt;Product&gt;, recipes: List&lt;Recipe&gt;, orders: List&lt;Order&gt;, orderItems: List&lt;OrderItem&gt;, expenses: List&lt;Expense&gt;, cashTransactions: List&lt;CashTransaction&gt;, customers: List&lt;Customer&gt;, suppliers: List&lt;Supplier&gt;, purchaseInvoices: List&lt;PurchaseInvoice&gt; = emptyList(), purchaseItems: List&lt;PurchaseItem&gt; = emptyList(), returnTransactions: List&lt;ReturnTransaction&gt; = emptyList(), returnItems: List&lt;ReturnItem&gt; = emptyList(), shifts: List&lt;Shift&gt; = emptyList(), users: List&lt;User&gt; = emptyList(), heldInvoices: List&lt;HeldInvoice&gt; = emptyList(), heldInvoiceItems: List&lt;HeldInvoiceItem&gt; = emptyList(), orderItemIngredients: List&lt;OrderItemIngredient&gt; = emptyList(), productAddons: List&lt;ProductAddon&gt; = emptyList(), productAttributes: List&lt;ProductAttribute&gt; = emptyList(), productAttributeValues: List&lt;ProductAttributeValue&gt; = emptyList(), productVariants: List&lt;ProductVariant&gt; = emptyList(), variantAttributeValues: List&lt;VariantAttributeValue&gt; = emptyList(), variantRecipes: List&lt;VariantRecipe&gt; = emptyList(), stockMovements: List&lt;StockMovement&gt; = emptyList(), stockBatches: List&lt;StockBatch&gt; = emptyList(), categories: List&lt;Category&gt; = emptyList(), unitConversions: List&lt;UnitConversion&gt; = emptyList(), restoreExtendedData: Boolean = false, customerPayments: List&lt;CustomerPayment&gt; = emptyList(), customerPhones: List&lt;CustomerPhone&gt; = emptyList(), customerAddresses: List&lt;CustomerAddress&gt; = emptyList(), purchaseReturnTransactions: List&lt;PurchaseReturnTransaction&gt; = emptyList(), purchaseReturnItems: List&lt;PurchaseReturnItem&gt; = emptyList(), auditLogs: List&lt;AuditLog&gt; = emptyList(), )</ID>
-    <ID>LongMethod:BackupRestoreScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun BackupRestoreScreen( viewModel: PosViewModel, onBack: () -&gt; Unit, )</ID>
+    <ID>LongMethod:BackupRestoreScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun BackupRestoreScreen( onBack: () -&gt; Unit, )</ID>
     <ID>LongMethod:BackupRestorer.kt$BackupRestorer$fun parseFullBackupJson( jsonString: String, requireAllSections: Boolean, ): FullBackupData</ID>
     <ID>LongMethod:BackupRoundTripTest.kt$BackupRoundTripTest$@Test fun variantMetadataAndLineSnapshotsRoundTripAndLegacyBackupDefaultsEmpty()</ID>
     <ID>LongMethod:BackupSectionsCatalog.kt$internal fun readCategoriesAndProducts(root: JSONObject): CategoriesAndProducts</ID>
@@ -535,20 +533,20 @@
     <ID>LongMethod:CreatePurchaseReturnTab.kt$@Composable internal fun ReturnPurchaseInvoiceCard( invoice: PurchaseInvoice, currency: String, dateText: String, onPreviewClick: () -&gt; Unit, onReturnClick: () -&gt; Unit, )</ID>
     <ID>LongMethod:CreateReturnTab.kt$@OptIn(ExperimentalLayoutApi::class) @Composable fun CreateReturnTab( viewModel: PosViewModel, orders: List&lt;Order&gt;, currency: String, onReturnProcessed: (String) -&gt; Unit, )</ID>
     <ID>LongMethod:CustomDateTimeRangeDialog.kt$@Composable fun CustomDateTimeRangeDialog( initialStartMillis: Long, initialEndMillis: Long, onDismiss: () -&gt; Unit, onApply: (Long, Long) -&gt; Unit, )</ID>
-    <ID>LongMethod:CustomerAddDialog.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun CustomerAddDialog( uiState: CustomersScreenState, viewModel: PosViewModel, context: Context, )</ID>
+    <ID>LongMethod:CustomerAddDialog.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun CustomerAddDialog( uiState: CustomersScreenState, context: Context, )</ID>
     <ID>LongMethod:CustomerCard.kt$@Composable fun CustomerCard( customer: Customer, onClick: () -&gt; Unit, onEdit: () -&gt; Unit, onDelete: () -&gt; Unit, )</ID>
     <ID>LongMethod:CustomerDebtPaymentDialog.kt$@Composable fun CustomerDebtPaymentDialog( customer: Customer, currencySymbol: String, onDismiss: () -&gt; Unit, onConfirm: (Long, String) -&gt; Unit, )</ID>
-    <ID>LongMethod:CustomerEditDialog.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun CustomerEditDialog( customerForEdit: Customer, uiState: CustomersScreenState, viewModel: PosViewModel, customersViewModel: CustomersViewModel, context: Context, )</ID>
-    <ID>LongMethod:CustomerProfileAddressDialogs.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun CustomerProfileAddressDialogs( viewModel: PosViewModel, liveCustomer: Customer, uiState: CustomerProfileState, )</ID>
+    <ID>LongMethod:CustomerEditDialog.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun CustomerEditDialog( customerForEdit: Customer, uiState: CustomersScreenState, customersViewModel: CustomersViewModel, context: Context, )</ID>
+    <ID>LongMethod:CustomerProfileAddressDialogs.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun CustomerProfileAddressDialogs( liveCustomer: Customer, uiState: CustomerProfileState, )</ID>
     <ID>LongMethod:CustomerProfileContactsCard.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun CustomerProfileContactsCard( liveCustomer: Customer, extraPhones: List&lt;CustomerPhone&gt;, extraAddresses: List&lt;CustomerAddress&gt;, uiState: CustomerProfileState, )</ID>
-    <ID>LongMethod:CustomerProfilePhoneDialogs.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun CustomerProfilePhoneDialogs( viewModel: PosViewModel, liveCustomer: Customer, uiState: CustomerProfileState, )</ID>
+    <ID>LongMethod:CustomerProfilePhoneDialogs.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun CustomerProfilePhoneDialogs( liveCustomer: Customer, uiState: CustomerProfileState, )</ID>
     <ID>LongMethod:CustomerStatement.kt$CustomerStatementEngine$fun build( raw: CustomerLedgerRaw, from: Long, ): CustomerStatement</ID>
     <ID>LongMethod:CustomerStatementReports.kt$CustomerStatementReports$fun customerStatement( def: ReportDef, raw: CustomerLedgerRaw, customer: CustomerInfoRow, from: Long, detailed: Boolean, hideBalance: Boolean, hideOpening: Boolean, showCash: Boolean, formats: ReportFormats, ): ReportTable</ID>
     <ID>LongMethod:CustomerStatementReports.kt$CustomerStatementReports$fun openingCash( def: ReportDef, raw: CustomerLedgerRaw, from: Long, formats: ReportFormats, ): ReportTable</ID>
     <ID>LongMethod:CustomersListBody.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun CustomersListBody( innerPadding: PaddingValues, customers: List&lt;Customer&gt;, filteredCustomers: List&lt;Customer&gt;, uiState: CustomersScreenState, )</ID>
     <ID>LongMethod:CustomersScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun CustomersScreen( viewModel: PosViewModel, onBack: () -&gt; Unit, )</ID>
-    <ID>LongMethod:DashboardAlertsDialog.kt$@Composable fun DashboardAlertsDialog( lowStockIngredients: List&lt;Ingredient&gt;, lowStockProducts: List&lt;ProductView&gt;, nearExpiryProducts: List&lt;ProductView&gt;, currencySymbol: String, onNavigate: (String) -&gt; Unit, onDismiss: () -&gt; Unit, )</ID>
-    <ID>LongMethod:DashboardDrawerContent.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun DashboardDrawerContent( drawerState: DrawerState, scope: CoroutineScope, viewModel: PosViewModel, appSettings: AppSettings, currentUser: User?, activeShift: Shift?, products: List&lt;Product&gt;, uiState: DashboardScreenState, context: Context, onNavigate: (String) -&gt; Unit, navigateWithPermission: (String) -&gt; Unit, )</ID>
+    <ID>LongMethod:DashboardAlertsDialog.kt$@Composable fun DashboardAlertsDialog( lowStockIngredients: List&lt;Ingredient&gt;, lowStockProducts: List&lt;ProductView&gt;, nearExpiryProducts: List&lt;ProductView&gt;, onNavigate: (String) -&gt; Unit, onDismiss: () -&gt; Unit, )</ID>
+    <ID>LongMethod:DashboardDrawerContent.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun DashboardDrawerContent( drawerState: DrawerState, scope: CoroutineScope, appSettings: AppSettings, currentUser: User?, activeShift: Shift?, products: List&lt;Product&gt;, uiState: DashboardScreenState, context: Context, onNavigate: (String) -&gt; Unit, navigateWithPermission: (String) -&gt; Unit, )</ID>
     <ID>LongMethod:DashboardDrawerHeader.kt$@OptIn(ExperimentalMaterial3Api::class) fun LazyListScope.DashboardDrawerHeaderItem( settingsViewModel: SettingsViewModel, appSettings: AppSettings, currentUser: User?, drawerState: DrawerState, scope: CoroutineScope, onNavigate: (String) -&gt; Unit, navigateWithPermission: (String) -&gt; Unit, )</ID>
     <ID>LongMethod:DashboardItems.kt$fun buildDashboardItems( appSettings: AppSettings, cashBalance: Double, expenses: List&lt;Expense&gt;, ingredients: List&lt;StockItem&gt;, lowStockItems: List&lt;StockItem&gt;, ): List&lt;ArabicDashboardItem&gt;</ID>
     <ID>LongMethod:DashboardScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun DashboardScreen( viewModel: PosViewModel, onNavigate: (String) -&gt; Unit, )</ID>
@@ -579,7 +577,7 @@
     <ID>LongMethod:InventoryScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun InventoryScreen( viewModel: PosViewModel, onBack: () -&gt; Unit, )</ID>
     <ID>LongMethod:InventorySearchFilters.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun InventorySearchFilters( ingredients: List&lt;Ingredient&gt;, lowStockItems: List&lt;Ingredient&gt;, uiState: InventoryScreenState, categories: List&lt;String&gt; = emptyList(), )</ID>
     <ID>LongMethod:InventoryThresholdDialog.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun InventoryThresholdDialog( ing: Ingredient, uiState: InventoryScreenState, viewModel: InventoryViewModel, )</ID>
-    <ID>LongMethod:InventoryTopBar.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun InventoryTopBar( viewModel: PosViewModel, inventoryViewModel: InventoryViewModel, uiState: InventoryScreenState, appSettings: AppSettings, onBack: () -&gt; Unit, createCsvLauncher: ManagedActivityResultLauncher&lt;String, Uri?&gt;, importCsvLauncher: ManagedActivityResultLauncher&lt;Array&lt;String&gt;, Uri?&gt;, )</ID>
+    <ID>LongMethod:InventoryTopBar.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun InventoryTopBar( inventoryViewModel: InventoryViewModel, uiState: InventoryScreenState, appSettings: AppSettings, onBack: () -&gt; Unit, createCsvLauncher: ManagedActivityResultLauncher&lt;String, Uri?&gt;, importCsvLauncher: ManagedActivityResultLauncher&lt;Array&lt;String&gt;, Uri?&gt;, )</ID>
     <ID>LongMethod:InventoryWasteDialog.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun InventoryWasteDialog( ing: Ingredient, uiState: InventoryScreenState, viewModel: InventoryViewModel, )</ID>
     <ID>LongMethod:InventoryWasteLogDialog.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun InventoryWasteLogDialog( uiState: InventoryScreenState, appSettings: AppSettings, )</ID>
     <ID>LongMethod:ItemCustomizationDialog.kt$@OptIn(ExperimentalLayoutApi::class) @Composable fun ItemCustomizationDialog( item: CartItem, allAddons: List&lt;ProductAddon&gt;, currencySymbol: String, onSaveCustomization: (String, List&lt;ProductAddon&gt;) -&gt; Unit, onClearCustomization: () -&gt; Unit, onDismiss: () -&gt; Unit, )</ID>
@@ -594,8 +592,8 @@
     <ID>LongMethod:NoDefaultCategoryBehaviorTest.kt$NoDefaultCategoryBehaviorTest$@Test fun backupHelper_legacyStringCategoryId_isMappedToCategoryRow_andCreatedWhenMissing()</ID>
     <ID>LongMethod:OrderDao.kt$OrderDao$@Transaction suspend fun executeCancelOrderTransaction( orderId: Long, reason: String = "إلغاء بناء على طلب العميل", cancelledBy: Long? = null, ): Boolean</ID>
     <ID>LongMethod:OrderDao.kt$OrderDao$@Transaction suspend fun executeCheckoutTransaction( order: Order, cartItems: List&lt;CartItem&gt;, pointsRedeemed: Int = 0, allowNegativeStock: Boolean = false, enableAutoBomDeduction: Boolean = true, blockExpiredSales: Boolean = false, enableLoyaltyPoints: Boolean = true, ): Long</ID>
-    <ID>LongMethod:OrderItemsReturnSelector.kt$@Composable fun OrderItemsReturnSelector( order: Order, orderItems: List&lt;OrderItem&gt;, returnedQuantities: MutableMap&lt;Long, Long&gt;, maxQuantities: Map&lt;Long, Long&gt;, /** بنود الفاتورة التي يسمح تصنيفها بالكميات الكسرية؛ يظهر لها حقل إدخال رقمي. */ decimalItemIds: Set&lt;Long&gt;, currency: String, onQuantityChanged: (Long, Long) -&gt; Unit, )</ID>
-    <ID>LongMethod:OrdersListComponents.kt$@Composable fun ArabicOrderCard( order: Order, formattedDate: String, currencySymbol: String = "ج.م", isAdmin: Boolean = false, onReprint: () -&gt; Unit, onCancelOrder: () -&gt; Unit = {}, )</ID>
+    <ID>LongMethod:OrderItemsReturnSelector.kt$@Composable fun OrderItemsReturnSelector( orderItems: List&lt;OrderItem&gt;, returnedQuantities: MutableMap&lt;Long, Long&gt;, maxQuantities: Map&lt;Long, Long&gt;, /** بنود الفاتورة التي يسمح تصنيفها بالكميات الكسرية؛ يظهر لها حقل إدخال رقمي. */ decimalItemIds: Set&lt;Long&gt;, currency: String, onQuantityChanged: (Long, Long) -&gt; Unit, )</ID>
+    <ID>LongMethod:OrdersListComponents.kt$@Composable fun ArabicOrderCard( order: Order, formattedDate: String, currencySymbol: String = "ج.م", onReprint: () -&gt; Unit, )</ID>
     <ID>LongMethod:OrdersQueryTab.kt$@Composable fun OrdersQueryTabContent( orders: List&lt;Order&gt;, currencySymbol: String, searchQuery: String, onSearchQueryChange: (String) -&gt; Unit, viewModel: PosViewModel, )</ID>
     <ID>LongMethod:OrdersScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun OrdersScreen( viewModel: PosViewModel, onBack: () -&gt; Unit, )</ID>
     <ID>LongMethod:PastShiftItemCard.kt$@Composable fun PastShiftItemCard( shift: Shift, currencySymbol: String, onViewZReport: () -&gt; Unit, onDelete: () -&gt; Unit, )</ID>
@@ -618,10 +616,10 @@
     <ID>LongMethod:PrinterBluetoothCard.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun PrinterBluetoothCard( uiState: PrinterSettingsScreenState, btPermissionLauncher: ManagedActivityResultLauncher&lt;String, Boolean&gt;, bluetoothPrintersState: MutableState&lt;List&lt;Pair&lt;String, String&gt;&gt;&gt;, )</ID>
     <ID>LongMethod:PrinterBluetoothCard.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun PrinterBluetoothPrinterList( bluetoothPrintersList: List&lt;Pair&lt;String, String&gt;&gt;, uiState: PrinterSettingsScreenState, )</ID>
     <ID>LongMethod:PrinterConfig.kt$PrinterConfigManager$fun generateCustomizedEscPosBytes( order: Order, items: List&lt;OrderItem&gt;, settings: PrinterSettings, currencySymbol: String = "ج.م", cashierName: String = "", ): ByteArray</ID>
-    <ID>LongMethod:PrinterConnectionTab.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun PrinterNetworkCard( uiState: PrinterSettingsScreenState, viewModel: PosViewModel, activeSettings: PrinterSettings, isTestingState: MutableState&lt;Boolean&gt;, )</ID>
+    <ID>LongMethod:PrinterConnectionTab.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun PrinterNetworkCard( uiState: PrinterSettingsScreenState, activeSettings: PrinterSettings, isTestingState: MutableState&lt;Boolean&gt;, )</ID>
     <ID>LongMethod:PrinterDiscoveryConfirm.kt$@Composable internal fun DiscoveryConfirmStep( entry: DiscoveryEntry, printerSettings: PrinterSettings, a4Enabled: Boolean, onUse: (PrintStation) -&gt; Unit, onBack: () -&gt; Unit, )</ID>
-    <ID>LongMethod:PrinterKitchenTab.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun PrinterKitchenTab( uiState: PrinterSettingsScreenState, viewModel: PosViewModel, activeSettings: PrinterSettings, kitchenPreviewText: String, )</ID>
-    <ID>LongMethod:PrinterLivePreviewTab.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun PrinterLivePreviewTab( uiState: PrinterSettingsScreenState, viewModel: PosViewModel, activeSettings: PrinterSettings, livePreviewText: String, livePreviewBitmap: android.graphics.Bitmap?, )</ID>
+    <ID>LongMethod:PrinterKitchenTab.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun PrinterKitchenTab( uiState: PrinterSettingsScreenState, activeSettings: PrinterSettings, kitchenPreviewText: String, )</ID>
+    <ID>LongMethod:PrinterLivePreviewTab.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun PrinterLivePreviewTab( uiState: PrinterSettingsScreenState, activeSettings: PrinterSettings, livePreviewText: String, livePreviewBitmap: android.graphics.Bitmap?, )</ID>
     <ID>LongMethod:PrinterLogoCard.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun PrinterLogoPickerSection( uiState: PrinterSettingsScreenState, logoPickerLauncher: ManagedActivityResultLauncher&lt;PickVisualMediaRequest, Uri?&gt;, )</ID>
     <ID>LongMethod:PrinterPaperCard.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun PrinterPaperCard( uiState: PrinterSettingsScreenState, )</ID>
     <ID>LongMethod:PrinterPaperCard.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun PrinterReceiptStyleOptions( uiState: PrinterSettingsScreenState, )</ID>
@@ -657,14 +655,14 @@
     <ID>LongMethod:PurchaseDao.kt$PurchaseDao$@Transaction suspend fun executePurchaseTransaction( invoice: PurchaseInvoice, items: List&lt;PurchaseItem&gt;, userId: Long? = null, ): Long</ID>
     <ID>LongMethod:PurchaseDraftItemsCard.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun PurchaseDraftItemsCard( uiState: PurchasesScreenState, appSettings: AppSettings, )</ID>
     <ID>LongMethod:PurchaseHistoryTab.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun PurchaseHistoryTab( uiState: PurchasesScreenState, viewModel: SuppliersViewModel, purchaseInvoices: List&lt;PurchaseInvoice&gt;, appSettings: AppSettings, )</ID>
-    <ID>LongMethod:PurchaseInvoiceCard.kt$@Composable fun PurchaseInvoiceCard( invoice: PurchaseInvoice, currencySymbol: String, onClick: () -&gt; Unit, onDelete: () -&gt; Unit, )</ID>
+    <ID>LongMethod:PurchaseInvoiceCard.kt$@Composable fun PurchaseInvoiceCard( invoice: PurchaseInvoice, currencySymbol: String, onClick: () -&gt; Unit, )</ID>
     <ID>LongMethod:PurchaseInvoiceDetailsDialog.kt$@Composable fun PurchaseInvoiceDetailsDialog( invoice: PurchaseInvoice, viewModel: SuppliersViewModel, currencySymbol: String, onDismiss: () -&gt; Unit, )</ID>
     <ID>LongMethod:PurchaseOperations.kt$PurchaseOperations$fun createInvoice( supplierId: Long, supplierName: String, items: List&lt;PurchaseItem&gt;, paidAmount: Long, paymentType: String, notes: String, onComplete: (Boolean, String) -&gt; Unit, )</ID>
     <ID>LongMethod:PurchaseQuickAddDialogs.kt$@Composable fun QuickAddStockItemDialog( onSave: (String, String, Double, Double, Double, String) -&gt; Unit, onDismiss: () -&gt; Unit, existingCategories: List&lt;String&gt; = emptyList(), )</ID>
     <ID>LongMethod:PurchaseQuickAddDialogs.kt$@Composable fun QuickAddSupplierDialog( onSave: (String, String, String) -&gt; Unit, onDismiss: () -&gt; Unit, )</ID>
     <ID>LongMethod:PurchaseSummaryCard.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun PurchaseSummaryCard( uiState: PurchasesScreenState, viewModel: PosViewModel, editingPurchaseInvoice: PurchaseInvoice?, invoiceSubtotal: Double, context: android.content.Context, )</ID>
     <ID>LongMethod:PurchaseSupplierCard.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun PurchaseSupplierCard( uiState: PurchasesScreenState, suppliers: List&lt;Supplier&gt;, appSettings: AppSettings, )</ID>
-    <ID>LongMethod:PurchasesDialogs.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun PurchasesDialogs( uiState: PurchasesScreenState, viewModel: PosViewModel, inventoryViewModel: InventoryViewModel, suppliersViewModel: SuppliersViewModel, stockItems: List&lt;StockItem&gt;, productViews: List&lt;ProductView&gt;, context: android.content.Context, )</ID>
+    <ID>LongMethod:PurchasesDialogs.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun PurchasesDialogs( uiState: PurchasesScreenState, inventoryViewModel: InventoryViewModel, suppliersViewModel: SuppliersViewModel, stockItems: List&lt;StockItem&gt;, productViews: List&lt;ProductView&gt;, context: android.content.Context, )</ID>
     <ID>LongMethod:PurchasesExpensesTab.kt$@Composable fun PurchasesAndExpensesTabContent( expenses: List&lt;Expense&gt;, purchases: List&lt;PurchaseInvoice&gt;, currencySymbol: String, viewModel: PosViewModel, showPurchases: Boolean = true, showExpenses: Boolean = true, )</ID>
     <ID>LongMethod:PurchasesScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun PurchasesScreen( viewModel: PosViewModel, onBack: () -&gt; Unit, )</ID>
     <ID>LongMethod:ReceiptDialog.kt$@Composable fun ReceiptDialog( receiptText: String, onDismiss: () -&gt; Unit, /** نص معاينة بون المطبخ؛ إذا وُجد يظهر مبدّل بين فاتورة العميل وفاتورة المطبخ. */ kitchenText: String? = null, /** طباعة فاتورة العميل فعلياً على الطابعة؛ إذا كانت null يختفي زر الطباعة. */ onPrintReceipt: (() -&gt; Unit)? = null, /** طباعة بون المطبخ فعلياً على الطابعة. */ onPrintKitchen: (() -&gt; Unit)? = null, /** يرسم صورة الفاتورة (شكل المربعات) للمعاينة؛ لو null أو رجّع null يظهر النص العادي. */ receiptImage: (suspend () -&gt; android.graphics.Bitmap?)? = null, )</ID>
@@ -702,9 +700,9 @@
     <ID>LongMethod:StartShiftDialog.kt$@Composable fun StartShiftDialog( defaultCashier: String, currencySymbol: String, onDismiss: () -&gt; Unit, onConfirm: (Double, String, String) -&gt; Unit, /** من الإعدادات: عند التفعيل لا تُقبل عهدة افتتاحية بقيمة صفر. */ requireOpeningCash: Boolean = false, )</ID>
     <ID>LongMethod:StockDao.kt$StockDao$@Transaction suspend fun stockOut( itemId: Long, qty: Long, type: String, refType: String, refId: Long, allowNegative: Boolean, note: String = "", userId: Long? = null, skipExpiredBefore: String? = null, ): Boolean</ID>
     <ID>LongMethod:StockLedgerTest.kt$StockLedgerTest$@Test fun checkoutUsesEachVariantStockAndKeepsVariantLinesSeparate()</ID>
-    <ID>LongMethod:SupplierAddDialog.kt$@Composable fun SupplierAddDialog( viewModel: PosViewModel, uiState: SuppliersScreenState, )</ID>
+    <ID>LongMethod:SupplierAddDialog.kt$@Composable fun SupplierAddDialog( uiState: SuppliersScreenState, )</ID>
     <ID>LongMethod:SupplierCard.kt$@Composable fun SupplierCard( supplier: Supplier, currencySymbol: String, onClick: () -&gt; Unit, onPayDebt: () -&gt; Unit, onEdit: () -&gt; Unit, onDelete: () -&gt; Unit, )</ID>
-    <ID>LongMethod:SupplierEditDialog.kt$@Composable fun SupplierEditDialog( viewModel: PosViewModel, uiState: SuppliersScreenState, )</ID>
+    <ID>LongMethod:SupplierEditDialog.kt$@Composable fun SupplierEditDialog( uiState: SuppliersScreenState, )</ID>
     <ID>LongMethod:SupplierProfileDialog.kt$@Composable fun SupplierProfileDialog( supplier: Supplier, viewModel: PosViewModel, currencySymbol: String, onPayDebt: (Supplier) -&gt; Unit, onDismiss: () -&gt; Unit, )</ID>
     <ID>LongMethod:SupplierReports.kt$SupplierReports$fun purchasesReport( def: ReportDef, raw: PurchasesReportRaw, formats: ReportFormats, ): ReportTable</ID>
     <ID>LongMethod:SupplierStatement.kt$SupplierStatementEngine$fun build( raw: SupplierLedgerRaw, from: Long, ): SupplierStatement</ID>
@@ -726,7 +724,7 @@
     <ID>LongMethod:SyncPayloadConverter.kt$SyncPayloadConverter$fun rowToJson( db: SupportSQLiteDatabase, tableName: String, cursor: Cursor, ): JSONObject</ID>
     <ID>LongMethod:SyncPayloadConverterStage3Test.kt$SyncPayloadConverterStage3Test$@Test fun roundTrip_productWithCategoryAndStockItem_acrossDatabasesWithDifferentIds()</ID>
     <ID>LongMethod:SyncPayloadConverterStage3Test.kt$SyncPayloadConverterStage3Test$@Test fun roundTrip_stockMovementWithBatchAndRefUuid()</ID>
-    <ID>LongMethod:SyncSettingsScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun SyncSettingsScreen( viewModel: PosViewModel, onBack: () -&gt; Unit, )</ID>
+    <ID>LongMethod:SyncSettingsScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun SyncSettingsScreen( onBack: () -&gt; Unit, )</ID>
     <ID>LongMethod:TableMapDialog.kt$@Composable internal fun TableMapDialog( viewModel: PosViewModel, heldInvoices: List&lt;HeldInvoiceWithDetails&gt;, currencySymbol: String, onOpenCart: () -&gt; Unit, onDismiss: () -&gt; Unit, )</ID>
     <ID>LongMethod:TableMapEditorDialog.kt$@Composable internal fun TableEditorDialog( initial: TableDef, replacing: String?, existing: List&lt;TableDef&gt;, locked: Boolean, onSave: (TableDef) -&gt; Unit, onDelete: () -&gt; Unit, onDismiss: () -&gt; Unit, )</ID>
     <ID>LongMethod:TaxSettingsDialog.kt$@Composable fun TaxSettingsDialog( viewModel: PosViewModel, onDismiss: () -&gt; Unit, )</ID>
@@ -741,7 +739,7 @@
     <ID>LongParameterList:AddEditAddonDialog.kt$( addon: ProductAddon?, categoriesList: List&lt;Category&gt;, stockItems: List&lt;StockItem&gt;, currencySymbol: String, onDismiss: () -&gt; Unit, onSave: (name: String, category: String, price: Double, cost: Double, linkedStockItemId: Long?, linkedQty: Double) -&gt; Unit, )</ID>
     <ID>LongParameterList:AppContainer.kt$AppContainer$( val database: AppDatabase, val posRepository: PosRepository, val reportRepository: ReportRepository, val customerContactsRepository: CustomerContactsRepository, val lookupRepository: LookupRepository, val exportRepository: ExportRepository, val databaseMaintenance: DatabaseMaintenance, )</ID>
     <ID>LongParameterList:AppSettingsComponents.kt$( title: String, description: String, icon: ImageVector, iconColor: Color, checked: Boolean, onCheckedChange: (Boolean) -&gt; Unit, testTag: String, enabled: Boolean = true, )</ID>
-    <ID>LongParameterList:AppSettingsContent.kt$( paddingValues: PaddingValues, uiState: AppSettingsScreenState, context: Context, viewModel: PosViewModel, onBack: () -&gt; Unit, applyAndSave: (AppSettings) -&gt; Boolean, pickLogoLauncher: ManagedActivityResultLauncher&lt;PickVisualMediaRequest, Uri?&gt;, pickBackupDirLauncher: ManagedActivityResultLauncher&lt;Uri?, Uri?&gt;, onOpenSyncSettings: () -&gt; Unit = {}, )</ID>
+    <ID>LongParameterList:AppSettingsContent.kt$( paddingValues: PaddingValues, uiState: AppSettingsScreenState, context: Context, onBack: () -&gt; Unit, applyAndSave: (AppSettings) -&gt; Boolean, pickLogoLauncher: ManagedActivityResultLauncher&lt;PickVisualMediaRequest, Uri?&gt;, pickBackupDirLauncher: ManagedActivityResultLauncher&lt;Uri?, Uri?&gt;, onOpenSyncSettings: () -&gt; Unit = {}, )</ID>
     <ID>LongParameterList:ArabicIngredientCard.kt$( ingredient: Ingredient, isLowStock: Boolean, currencySymbol: String = "ج.م", onRestock: () -&gt; Unit, onWaste: () -&gt; Unit, onReconcile: () -&gt; Unit, onViewHistory: () -&gt; Unit, onEditThreshold: () -&gt; Unit, onDelete: () -&gt; Unit, onManageUnits: (() -&gt; Unit)? = null, onEditCategory: (() -&gt; Unit)? = null, )</ID>
     <ID>LongParameterList:AuditDao.kt$AuditDao$( action: String, entityType: String, entityId: Long?, userId: Long? = null, before: String? = null, after: String? = null, details: String = "", shiftId: Long? = null, )</ID>
     <ID>LongParameterList:AuthOperations.kt$AuthOperations$( username: String, displayName: String, password: String, role: String, canAccessPos: Boolean, canAccessInventory: Boolean, canAccessReports: Boolean, canAccessPurchases: Boolean, canAccessExpenses: Boolean, canAccessCashSafe: Boolean, canAccessReturns: Boolean, canAccessRecipes: Boolean, canAccessShifts: Boolean, canAccessSettings: Boolean, canManageUsers: Boolean, canSellOnCredit: Boolean, onComplete: (Boolean, String) -&gt; Unit, )</ID>
@@ -769,21 +767,18 @@
     <ID>LongParameterList:CustomerProfileSummarySection.kt$( liveCustomer: Customer, customerPayments: List&lt;CustomerPayment&gt;, customerOrders: List&lt;Order&gt;, totalSpent: Long, currencySymbol: String, uiState: CustomerProfileState, )</ID>
     <ID>LongParameterList:CustomerStatement.kt$CustomerStatementEngine.Event$( val type: StatementEntryType, val time: Long, val seq: Long, val ref: String, val orderId: Long?, val note: String, val debit: Long, val credit: Long, val affects: Boolean, )</ID>
     <ID>LongParameterList:CustomerStatementReports.kt$CustomerStatementReports$( def: ReportDef, raw: CustomerLedgerRaw, customer: CustomerInfoRow, from: Long, detailed: Boolean, hideBalance: Boolean, hideOpening: Boolean, showCash: Boolean, formats: ReportFormats, )</ID>
-    <ID>LongParameterList:DashboardAlertsDialog.kt$( lowStockIngredients: List&lt;Ingredient&gt;, lowStockProducts: List&lt;ProductView&gt;, nearExpiryProducts: List&lt;ProductView&gt;, currencySymbol: String, onNavigate: (String) -&gt; Unit, onDismiss: () -&gt; Unit, )</ID>
-    <ID>LongParameterList:DashboardDialogsHost.kt$( viewModel: PosViewModel, uiState: DashboardScreenState, appSettings: AppSettings, lowStockItems: List&lt;StockItem&gt;, lowStockProducts: List&lt;ProductView&gt;, nearExpiryProducts: List&lt;ProductView&gt;, onNavigate: (String) -&gt; Unit, navigateWithPermission: (String) -&gt; Unit, )</ID>
-    <ID>LongParameterList:DashboardDrawerContent.kt$( drawerState: DrawerState, scope: CoroutineScope, viewModel: PosViewModel, appSettings: AppSettings, currentUser: User?, activeShift: Shift?, products: List&lt;Product&gt;, uiState: DashboardScreenState, context: Context, onNavigate: (String) -&gt; Unit, navigateWithPermission: (String) -&gt; Unit, )</ID>
+    <ID>LongParameterList:DashboardDialogsHost.kt$( viewModel: PosViewModel, uiState: DashboardScreenState, lowStockItems: List&lt;StockItem&gt;, lowStockProducts: List&lt;ProductView&gt;, nearExpiryProducts: List&lt;ProductView&gt;, onNavigate: (String) -&gt; Unit, navigateWithPermission: (String) -&gt; Unit, )</ID>
+    <ID>LongParameterList:DashboardDrawerContent.kt$( drawerState: DrawerState, scope: CoroutineScope, appSettings: AppSettings, currentUser: User?, activeShift: Shift?, products: List&lt;Product&gt;, uiState: DashboardScreenState, context: Context, onNavigate: (String) -&gt; Unit, navigateWithPermission: (String) -&gt; Unit, )</ID>
     <ID>LongParameterList:DashboardDrawerHeader.kt$( settingsViewModel: SettingsViewModel, appSettings: AppSettings, currentUser: User?, drawerState: DrawerState, scope: CoroutineScope, onNavigate: (String) -&gt; Unit, navigateWithPermission: (String) -&gt; Unit, )</ID>
     <ID>LongParameterList:DashboardDrawerRows.kt$( title: String, icon: ImageVector? = null, customIcon: @Composable (() -&gt; Unit)? = null, badge: String? = null, badgeColor: Color = MaterialTheme.colorScheme.primaryContainer, badgeTextColor: Color = MaterialTheme.colorScheme.onPrimaryContainer, testTag: String = "", onClick: () -&gt; Unit, )</ID>
+    <ID>LongParameterList:DashboardDrawerSections.kt$( scope: CoroutineScope, drawerState: DrawerState, appSettings: AppSettings, activeShift: Shift?, products: List&lt;Product&gt;, navigateWithPermission: (String) -&gt; Unit, )</ID>
+    <ID>LongParameterList:DashboardDrawerSections.kt$( scope: CoroutineScope, drawerState: DrawerState, appSettings: AppSettings, uiState: DashboardScreenState, onNavigate: (String) -&gt; Unit, context: Context, )</ID>
     <ID>LongParameterList:DashboardDrawerSections.kt$( scope: CoroutineScope, drawerState: DrawerState, appSettings: AppSettings, uiState: DashboardScreenState, onNavigate: (String) -&gt; Unit, navigateWithPermission: (String) -&gt; Unit, )</ID>
-    <ID>LongParameterList:DashboardDrawerSections.kt$( scope: CoroutineScope, drawerState: DrawerState, appSettings: AppSettings, uiState: DashboardScreenState, onNavigate: (String) -&gt; Unit, navigateWithPermission: (String) -&gt; Unit, context: Context, )</ID>
-    <ID>LongParameterList:DashboardDrawerSections.kt$( scope: CoroutineScope, drawerState: DrawerState, viewModel: PosViewModel, appSettings: AppSettings, activeShift: Shift?, products: List&lt;Product&gt;, navigateWithPermission: (String) -&gt; Unit, )</ID>
     <ID>LongParameterList:DashboardTopBar.kt$( appSettings: AppSettings, activeShift: Shift?, totalAlertsCount: Int, drawerState: DrawerState, scope: CoroutineScope, uiState: DashboardScreenState, onNavigate: (String) -&gt; Unit, )</ID>
     <ID>LongParameterList:DiscountDialogs.kt$( subtotal: Long, currencySymbol: String = "ج.م", currentType: String, currentValue: Double, onApplyDiscount: (String, Double) -&gt; Unit, onClearDiscount: () -&gt; Unit, onDismiss: () -&gt; Unit, )</ID>
-    <ID>LongParameterList:EscPosHelper.kt$EscPosHelper$( invoice: PurchaseInvoice, returnedItems: List&lt;Pair&lt;PurchaseItem, Long&gt;&gt;, totalRefund: Long, reason: String, refundMethod: String, storeName: String = "Mo'men POS", currencySymbol: String = "ج.م", )</ID>
-    <ID>LongParameterList:EscPosHelper.kt$EscPosHelper$( storeName: String = "Mo'men POS", branchName: String = "الفرع الرئيسي", taxNumber: String = "", periodTitle: String = "اليوم", fromDateTimeStr: String = "", toDateTimeStr: String = "", generatedAtStr: String = "", cashierName: String = "المسؤول", currencySymbol: String = "ج.م", ordersCount: Int = 0, grossSales: Long = 0L, totalDiscounts: Long = 0L, totalDelivery: Long = 0L, taxAmount: Long = 0L, foodCost: Long = 0L, grossProfit: Long = 0L, expensesTotal: Long = 0L, netProfit: Long = 0L, purchasesTotal: Long = 0L, returnsTotal: Long = 0L, purchaseReturnsTotal: Long = 0L, cancelledSalesTotal: Long = 0L, cancelledPurchasesTotal: Long = 0L, cashSales: Long = 0L, cardSales: Long = 0L, qrSales: Long = 0L, dineInCount: Int = 0, takeawayCount: Int = 0, deliveryCount: Int = 0, )</ID>
     <ID>LongParameterList:FinancialSummaryTab.kt$( netProfit: Long, grossProfit: Long, grossMargin: Double, totalGrossSales: Long, totalRevenueWithoutTax: Long, totalTax: Long, totalDiscounts: Long, totalDeliveryFees: Long, totalFoodCost: Long, totalExpenses: Long, totalPurchases: Long, totalRefunds: Long, refundedRevenueWithoutTax: Long = 0L, restockedCost: Long = 0L, salesReturnsCount: Int = 0, cancelledSalesValue: Long = 0L, cancelledSalesCount: Int = 0, purchaseReturnsTotal: Long = 0L, purchaseReturnsCount: Int = 0, cancelledPurchasesValue: Long = 0L, cancelledPurchasesCount: Int = 0, purchasesCount: Int = 0, ordersCount: Int, cashSales: Long, cardSales: Long, qrSales: Long, creditSales: Long = 0L, dineInCount: Int, takeawayCount: Int, deliveryCount: Int, inventoryValuation: Long, totalSupplierDebt: Long, currencySymbol: String, onOpenPrint: () -&gt; Unit, )</ID>
     <ID>LongParameterList:HeldInvoicesUi.kt$( heldInvoices: List&lt;HeldInvoiceWithDetails&gt;, currencySymbol: String, onRestore: (HeldInvoiceWithDetails) -&gt; Unit, onDelete: (Long) -&gt; Unit, onDismiss: () -&gt; Unit, showTableNumbers: Boolean = false, )</ID>
-    <ID>LongParameterList:InventoryTopBar.kt$( viewModel: PosViewModel, inventoryViewModel: InventoryViewModel, uiState: InventoryScreenState, appSettings: AppSettings, onBack: () -&gt; Unit, createCsvLauncher: ManagedActivityResultLauncher&lt;String, Uri?&gt;, importCsvLauncher: ManagedActivityResultLauncher&lt;Array&lt;String&gt;, Uri?&gt;, )</ID>
+    <ID>LongParameterList:InventoryTopBar.kt$( inventoryViewModel: InventoryViewModel, uiState: InventoryScreenState, appSettings: AppSettings, onBack: () -&gt; Unit, createCsvLauncher: ManagedActivityResultLauncher&lt;String, Uri?&gt;, importCsvLauncher: ManagedActivityResultLauncher&lt;Array&lt;String&gt;, Uri?&gt;, )</ID>
     <ID>LongParameterList:InventoryViewModel.kt$InventoryViewModel$( name: String, unit: String, costPerUnit: Double, stockQuantity: Double, minStockAlert: Double, itemType: String = "RAW", trackingMode: String = "SIMPLE", category: String = "", )</ID>
     <ID>LongParameterList:InventoryViewModel.kt$InventoryViewModel$( name: String, unit: String, costPerUnit: Long, stockQuantity: Long, minStockAlert: Long, itemType: String = DEFAULT_ITEM_TYPE, trackingMode: String = DEFAULT_TRACKING_MODE, category: String = "", )</ID>
     <ID>LongParameterList:InvoicePreview.kt$( selectedFilter: String, onFilterSelected: (String) -&gt; Unit, activeLabel: String, doneLabel: String, accent: Color, doneKey: String, )</ID>
@@ -794,8 +789,7 @@
     <ID>LongParameterList:NewPurchaseTab.kt$( uiState: PurchasesScreenState, suppliers: List&lt;Supplier&gt;, stockItems: List&lt;StockItem&gt;, addItemConversions: List&lt;UnitConversion&gt;, purchaseUnitConversionsEnabled: Boolean, context: android.content.Context, viewModel: PosViewModel, editingPurchaseInvoice: PurchaseInvoice?, invoiceSubtotal: Double, )</ID>
     <ID>LongParameterList:OrderDao.kt$OrderDao$( oldOrderId: Long, newOrder: Order, cartItems: List&lt;CartItem&gt;, pointsRedeemed: Int = 0, allowNegativeStock: Boolean = false, enableAutoBomDeduction: Boolean = true, blockExpiredSales: Boolean = false, enableLoyaltyPoints: Boolean = true, userId: Long? = null, )</ID>
     <ID>LongParameterList:OrderDao.kt$OrderDao$( order: Order, cartItems: List&lt;CartItem&gt;, pointsRedeemed: Int = 0, allowNegativeStock: Boolean = false, enableAutoBomDeduction: Boolean = true, blockExpiredSales: Boolean = false, enableLoyaltyPoints: Boolean = true, )</ID>
-    <ID>LongParameterList:OrderItemsReturnSelector.kt$( order: Order, orderItems: List&lt;OrderItem&gt;, returnedQuantities: MutableMap&lt;Long, Long&gt;, maxQuantities: Map&lt;Long, Long&gt;, /** بنود الفاتورة التي يسمح تصنيفها بالكميات الكسرية؛ يظهر لها حقل إدخال رقمي. */ decimalItemIds: Set&lt;Long&gt;, currency: String, onQuantityChanged: (Long, Long) -&gt; Unit, )</ID>
-    <ID>LongParameterList:OrdersListComponents.kt$( order: Order, formattedDate: String, currencySymbol: String = "ج.م", isAdmin: Boolean = false, onReprint: () -&gt; Unit, onCancelOrder: () -&gt; Unit = {}, )</ID>
+    <ID>LongParameterList:OrderItemsReturnSelector.kt$( orderItems: List&lt;OrderItem&gt;, returnedQuantities: MutableMap&lt;Long, Long&gt;, maxQuantities: Map&lt;Long, Long&gt;, /** بنود الفاتورة التي يسمح تصنيفها بالكميات الكسرية؛ يظهر لها حقل إدخال رقمي. */ decimalItemIds: Set&lt;Long&gt;, currency: String, onQuantityChanged: (Long, Long) -&gt; Unit, )</ID>
     <ID>LongParameterList:PartiesViewModel.kt$PartiesViewModel$( name: String, phone: String, address: String = "", notes: String = "", extraPhones: List&lt;String&gt; = emptyList(), extraAddresses: List&lt;String&gt; = emptyList(), onComplete: ((Long) -&gt; Unit)? = null, )</ID>
     <ID>LongParameterList:PaymentSplitDialog.kt$( totalAmount: Long, currencySymbol: String, onDismiss: () -&gt; Unit, onConfirm: (Long, Long, Long, Long) -&gt; Unit, allowSplit: Boolean = true, allowCredit: Boolean = true, creditHint: String? = null, defaultMethod: String = PaymentMethod.CASH, )</ID>
     <ID>LongParameterList:Phase2ReportsTest.kt$Phase2ReportsTest$( at: Long, total: Long, method: String = "نقدي", status: String = "COMPLETED", tax: Long = 0L, discount: Long = 0L, delivery: Long = 0L, cash: Long = 0L, card: Long = 0L, qr: Long = 0L, credit: Long = 0L, customerId: Long? = null, customerName: String = "عميل نقدي عام", cancelReason: String? = null, cancelledAt: Long? = null, cancelledBy: Long? = null, )</ID>
@@ -830,7 +824,6 @@
     <ID>LongParameterList:PosTopBar.kt$( onBack: () -&gt; Unit, heldCount: Int, cartCount: Int, onOpenHeldInvoices: () -&gt; Unit, onOpenCart: () -&gt; Unit, showTableMap: Boolean = false, onOpenTableMap: () -&gt; Unit = {}, )</ID>
     <ID>LongParameterList:PosViewModel.kt$PosViewModel$( paymentMethod: String = PaymentMethod.CASH, cashPaid: Long = 0L, cardPaid: Long = 0L, qrPaid: Long = 0L, creditAmount: Long = 0L, customerName: String = "عميل نقدي عام", customerPhone: String = "", customerAddress: String = "", onFailure: (String) -&gt; Unit = {}, onSuccess: (Order, List&lt;OrderItem&gt;) -&gt; Unit, )</ID>
     <ID>LongParameterList:PrintDispatcher.kt$PrintDispatcher$( context: Context, docType: PrintDocType, settings: PrinterSettings, station: PrintStation, route: Route, generate: (PrinterSettings) -&gt; ByteArray, )</ID>
-    <ID>LongParameterList:PrinterConnectionTab.kt$( uiState: PrinterSettingsScreenState, viewModel: PosViewModel, activeSettings: PrinterSettings, btPermissionLauncher: ManagedActivityResultLauncher&lt;String, Boolean&gt;, bluetoothPrintersState: MutableState&lt;List&lt;Pair&lt;String, String&gt;&gt;&gt;, isTestingState: MutableState&lt;Boolean&gt;, )</ID>
     <ID>LongParameterList:PrinterRoutingSection.kt$( stations: List&lt;PrintStation&gt;, defaultLabel: String, followKitchenLabel: String, table: PrintRoutingTable, categories: List&lt;Category&gt;, warehouseEnabled: Boolean, onTableChange: (PrintRoutingTable) -&gt; Unit, )</ID>
     <ID>LongParameterList:PrinterStationDialog.kt$( btName: String, btMac: String, onPick: (String, String) -&gt; Unit, onNameChange: (String) -&gt; Unit, onMacChange: (String) -&gt; Unit, btPermissionLauncher: ManagedActivityResultLauncher&lt;String, Boolean&gt;, bluetoothPrintersState: MutableState&lt;List&lt;Pair&lt;String, String&gt;&gt;&gt;, )</ID>
     <ID>LongParameterList:PrinterStationsTab.kt$( title: String, summary: String, paperWidth: Int, note: String? = null, onEdit: (() -&gt; Unit)? = null, onDelete: (() -&gt; Unit)? = null, )</ID>
@@ -850,7 +843,7 @@
     <ID>LongParameterList:ProfilePageComponents.kt$( icon: ImageVector, tone: Color, title: String, subtitle: String, detail: String? = null, amount: String, amountColor: Color, caption: String? = null, captionColor: Color = Color.Unspecified, /** معاينة الفاتورة عند الضغط على السجل (اختياري). */ onClick: (() -&gt; Unit)? = null, )</ID>
     <ID>LongParameterList:ProfilePageComponents.kt$( title: String, amountText: String, caption: String, tone: Color, actionLabel: String? = null, onAction: (() -&gt; Unit)? = null, )</ID>
     <ID>LongParameterList:PurchaseAddItemCard.kt$( uiState: PurchasesScreenState, stockItems: List&lt;StockItem&gt;, addItemConversions: List&lt;UnitConversion&gt;, purchaseUnitConversionsEnabled: Boolean, context: android.content.Context, appSettings: AppSettings, )</ID>
-    <ID>LongParameterList:PurchasesDialogs.kt$( uiState: PurchasesScreenState, viewModel: PosViewModel, inventoryViewModel: InventoryViewModel, suppliersViewModel: SuppliersViewModel, stockItems: List&lt;StockItem&gt;, productViews: List&lt;ProductView&gt;, context: android.content.Context, )</ID>
+    <ID>LongParameterList:PurchasesDialogs.kt$( uiState: PurchasesScreenState, inventoryViewModel: InventoryViewModel, suppliersViewModel: SuppliersViewModel, stockItems: List&lt;StockItem&gt;, productViews: List&lt;ProductView&gt;, context: android.content.Context, )</ID>
     <ID>LongParameterList:PurchasesExpensesTab.kt$( expenses: List&lt;Expense&gt;, purchases: List&lt;PurchaseInvoice&gt;, currencySymbol: String, viewModel: PosViewModel, showPurchases: Boolean = true, showExpenses: Boolean = true, )</ID>
     <ID>LongParameterList:ReceiptDialog.kt$( receiptText: String, onDismiss: () -&gt; Unit, /** نص معاينة بون المطبخ؛ إذا وُجد يظهر مبدّل بين فاتورة العميل وفاتورة المطبخ. */ kitchenText: String? = null, /** طباعة فاتورة العميل فعلياً على الطابعة؛ إذا كانت null يختفي زر الطباعة. */ onPrintReceipt: (() -&gt; Unit)? = null, /** طباعة بون المطبخ فعلياً على الطابعة. */ onPrintKitchen: (() -&gt; Unit)? = null, /** يرسم صورة الفاتورة (شكل المربعات) للمعاينة؛ لو null أو رجّع null يظهر النص العادي. */ receiptImage: (suspend () -&gt; android.graphics.Bitmap?)? = null, )</ID>
     <ID>LongParameterList:ReportBlocks.kt$ReportBlocks$( text: String, width: Int, size: Float, bold: Boolean, align: Layout.Alignment, color: Int, )</ID>
@@ -867,7 +860,6 @@
     <ID>LongParameterList:ReturnReasonItem.kt$( selectedReason: String, customReason: String, refundMethod: String, shouldRestockBOM: Boolean, onSelectedReasonChange: (String) -&gt; Unit, onCustomReasonChange: (String) -&gt; Unit, onRefundMethodChange: (String) -&gt; Unit, onShouldRestockBOMChange: (Boolean) -&gt; Unit, )</ID>
     <ID>LongParameterList:ReturnSearchItem.kt$( searchQuery: String, onSearchQueryChange: (String) -&gt; Unit, onScanClick: () -&gt; Unit, availableCount: Int, isOrderSelected: Boolean, selectedFilter: String = INVOICE_FILTER_ACTIVE, onFilterSelected: (String) -&gt; Unit = {}, )</ID>
     <ID>LongParameterList:ReturnSubmitItem.kt$( order: Order, orderItems: List&lt;OrderItem&gt;, returnedQuantities: MutableMap&lt;Long, Long&gt;, currency: String, viewModel: ReturnsViewModel, onConfirmRequest: () -&gt; Unit, )</ID>
-    <ID>LongParameterList:ReturnWorkflowItems.kt$( order: Order, orderItems: List&lt;OrderItem&gt;, returnedQuantities: MutableMap&lt;Long, Long&gt;, maxQuantities: Map&lt;Long, Long&gt;, decimalItemIds: Set&lt;Long&gt;, currency: String, )</ID>
     <ID>LongParameterList:ReturnsCustomersTab.kt$( returns: List&lt;ReturnTransaction&gt;, purchaseReturns: List&lt;PurchaseReturnEntry&gt;, customers: List&lt;Customer&gt;, orders: List&lt;Order&gt;, currencySymbol: String, viewModel: PosViewModel, showSalesReturns: Boolean = true, showPurchaseReturns: Boolean = true, showCustomerStats: Boolean = true, )</ID>
     <ID>LongParameterList:ReturnsViewModel.kt$ReturnsViewModel$( order: Order, itemsToReturn: List&lt;Pair&lt;OrderItem, Double&gt;&gt;, reason: String, refundMethod: String, shouldRestockBOM: Boolean, onResult: (Boolean, String, ReturnTransaction?, List&lt;ReturnItem&gt;?) -&gt; Unit, )</ID>
     <ID>LongParameterList:ReturnsViewModel.kt$ReturnsViewModel$( order: Order, itemsToReturn: List&lt;Pair&lt;OrderItem, Long&gt;&gt;, reason: String, refundMethod: String, shouldRestockBOM: Boolean, onResult: (Boolean, String, ReturnTransaction?, List&lt;ReturnItem&gt;?) -&gt; Unit, )</ID>
@@ -926,19 +918,6 @@
     <ID>MagicNumber:AppSettingsManager.kt$AppSettingsManager$168</ID>
     <ID>MagicNumber:AppSettingsManager.kt$AppSettingsManager$24</ID>
     <ID>MagicNumber:AppSettingsSearch.kt$100.0</ID>
-    <ID>MagicNumber:ArabicEscPosHelper.kt$ArabicEscPosHelper$0.114</ID>
-    <ID>MagicNumber:ArabicEscPosHelper.kt$ArabicEscPosHelper$0.299</ID>
-    <ID>MagicNumber:ArabicEscPosHelper.kt$ArabicEscPosHelper$0.587</ID>
-    <ID>MagicNumber:ArabicEscPosHelper.kt$ArabicEscPosHelper$0x1B</ID>
-    <ID>MagicNumber:ArabicEscPosHelper.kt$ArabicEscPosHelper$0x30</ID>
-    <ID>MagicNumber:ArabicEscPosHelper.kt$ArabicEscPosHelper$0x40</ID>
-    <ID>MagicNumber:ArabicEscPosHelper.kt$ArabicEscPosHelper$0x76</ID>
-    <ID>MagicNumber:ArabicEscPosHelper.kt$ArabicEscPosHelper$0xFF</ID>
-    <ID>MagicNumber:ArabicEscPosHelper.kt$ArabicEscPosHelper$16</ID>
-    <ID>MagicNumber:ArabicEscPosHelper.kt$ArabicEscPosHelper$160</ID>
-    <ID>MagicNumber:ArabicEscPosHelper.kt$ArabicEscPosHelper$256</ID>
-    <ID>MagicNumber:ArabicEscPosHelper.kt$ArabicEscPosHelper$7</ID>
-    <ID>MagicNumber:ArabicEscPosHelper.kt$ArabicEscPosHelper$8</ID>
     <ID>MagicNumber:ArabicIngredientCard.kt$2.5</ID>
     <ID>MagicNumber:AuthOperations.kt$AuthOperations$1000L</ID>
     <ID>MagicNumber:AuthOperations.kt$AuthOperations$4</ID>
@@ -994,18 +973,14 @@
     <ID>MagicNumber:Color.kt$0xCC0F172A</ID>
     <ID>MagicNumber:Color.kt$0xF00F172A</ID>
     <ID>MagicNumber:Color.kt$0xF20F172A</ID>
-    <ID>MagicNumber:Color.kt$0xFF001141</ID>
     <ID>MagicNumber:Color.kt$0xFF001D6C</ID>
     <ID>MagicNumber:Color.kt$0xFF002D9C</ID>
-    <ID>MagicNumber:Color.kt$0xFF0043CE</ID>
     <ID>MagicNumber:Color.kt$0xFF0051C7</ID>
     <ID>MagicNumber:Color.kt$0xFF007AFF</ID>
-    <ID>MagicNumber:Color.kt$0xFF009D9A</ID>
     <ID>MagicNumber:Color.kt$0xFF0284C7</ID>
     <ID>MagicNumber:Color.kt$0xFF047857</ID>
     <ID>MagicNumber:Color.kt$0xFF059669</ID>
     <ID>MagicNumber:Color.kt$0xFF065F46</ID>
-    <ID>MagicNumber:Color.kt$0xFF08BDBA</ID>
     <ID>MagicNumber:Color.kt$0xFF0D9488</ID>
     <ID>MagicNumber:Color.kt$0xFF0F172A</ID>
     <ID>MagicNumber:Color.kt$0xFF0F62FE</ID>
@@ -1021,7 +996,6 @@
     <ID>MagicNumber:Color.kt$0xFF1E3A8A</ID>
     <ID>MagicNumber:Color.kt$0xFF1F2937</ID>
     <ID>MagicNumber:Color.kt$0xFF22C55E</ID>
-    <ID>MagicNumber:Color.kt$0xFF24A148</ID>
     <ID>MagicNumber:Color.kt$0xFF2563EB</ID>
     <ID>MagicNumber:Color.kt$0xFF25D366</ID>
     <ID>MagicNumber:Color.kt$0xFF262626</ID>
@@ -1044,7 +1018,6 @@
     <ID>MagicNumber:Color.kt$0xFF64748B</ID>
     <ID>MagicNumber:Color.kt$0xFF6F6F6F</ID>
     <ID>MagicNumber:Color.kt$0xFF750E13</ID>
-    <ID>MagicNumber:Color.kt$0xFF78A9FF</ID>
     <ID>MagicNumber:Color.kt$0xFF7C3AED</ID>
     <ID>MagicNumber:Color.kt$0xFF7E22CE</ID>
     <ID>MagicNumber:Color.kt$0xFF7F1D1D</ID>
@@ -1057,10 +1030,7 @@
     <ID>MagicNumber:Color.kt$0xFF94A3B8</ID>
     <ID>MagicNumber:Color.kt$0xFF991B1B</ID>
     <ID>MagicNumber:Color.kt$0xFF9A3412</ID>
-    <ID>MagicNumber:Color.kt$0xFFA56EFF</ID>
-    <ID>MagicNumber:Color.kt$0xFFA6C8FF</ID>
     <ID>MagicNumber:Color.kt$0xFFA7F3D0</ID>
-    <ID>MagicNumber:Color.kt$0xFFA8A8A8</ID>
     <ID>MagicNumber:Color.kt$0xFFAF52DE</ID>
     <ID>MagicNumber:Color.kt$0xFFB45309</ID>
     <ID>MagicNumber:Color.kt$0xFFBBF7D0</ID>
@@ -1070,13 +1040,11 @@
     <ID>MagicNumber:Color.kt$0xFFD0D7DE</ID>
     <ID>MagicNumber:Color.kt$0xFFD0E2FF</ID>
     <ID>MagicNumber:Color.kt$0xFFD1FAE5</ID>
-    <ID>MagicNumber:Color.kt$0xFFD2A106</ID>
     <ID>MagicNumber:Color.kt$0xFFD97706</ID>
     <ID>MagicNumber:Color.kt$0xFFDA1E28</ID>
     <ID>MagicNumber:Color.kt$0xFFDB2777</ID>
     <ID>MagicNumber:Color.kt$0xFFDC2626</ID>
     <ID>MagicNumber:Color.kt$0xFFE07000</ID>
-    <ID>MagicNumber:Color.kt$0xFFE0E0E0</ID>
     <ID>MagicNumber:Color.kt$0xFFE11D48</ID>
     <ID>MagicNumber:Color.kt$0xFFE2E8F0</ID>
     <ID>MagicNumber:Color.kt$0xFFE5E9F0</ID>
@@ -1156,19 +1124,6 @@
     <ID>MagicNumber:DataTransferOperations.kt$DataTransferOperations$9</ID>
     <ID>MagicNumber:DrawerExtraDialogs.kt$0.88f</ID>
     <ID>MagicNumber:DrawerExtraDialogs.kt$0.95f</ID>
-    <ID>MagicNumber:EscPosHelper.kt$EscPosHelper$0x0A</ID>
-    <ID>MagicNumber:EscPosHelper.kt$EscPosHelper$0x11</ID>
-    <ID>MagicNumber:EscPosHelper.kt$EscPosHelper$0x19</ID>
-    <ID>MagicNumber:EscPosHelper.kt$EscPosHelper$0x1B</ID>
-    <ID>MagicNumber:EscPosHelper.kt$EscPosHelper$0x21</ID>
-    <ID>MagicNumber:EscPosHelper.kt$EscPosHelper$0x40</ID>
-    <ID>MagicNumber:EscPosHelper.kt$EscPosHelper$0x42</ID>
-    <ID>MagicNumber:EscPosHelper.kt$EscPosHelper$0x45</ID>
-    <ID>MagicNumber:EscPosHelper.kt$EscPosHelper$0x56</ID>
-    <ID>MagicNumber:EscPosHelper.kt$EscPosHelper$0x61</ID>
-    <ID>MagicNumber:EscPosHelper.kt$EscPosHelper$0x70</ID>
-    <ID>MagicNumber:EscPosHelper.kt$EscPosHelper$0xFA</ID>
-    <ID>MagicNumber:EscPosHelper.kt$EscPosHelper$32</ID>
     <ID>MagicNumber:ExportSourceReports.kt$LegacyListReports$0.9f</ID>
     <ID>MagicNumber:ExportSourceReports.kt$LegacyListReports$1.1f</ID>
     <ID>MagicNumber:ExportSourceReports.kt$LegacyListReports$1.3f</ID>
@@ -1274,7 +1229,6 @@
     <ID>MagicNumber:PrinterEscPosCommands.kt$PrinterEscPosCommands$0x70</ID>
     <ID>MagicNumber:PrinterEscPosCommands.kt$PrinterEscPosCommands$0x74</ID>
     <ID>MagicNumber:PrinterEscPosCommands.kt$PrinterEscPosCommands$0xFA</ID>
-    <ID>MagicNumber:PrinterEscPosCommands.kt$PrinterEscPosCommands$22</ID>
     <ID>MagicNumber:PrinterEscPosCommands.kt$PrinterEscPosCommands$70</ID>
     <ID>MagicNumber:PrinterGuesser.kt$PrinterGuesser$0x0100</ID>
     <ID>MagicNumber:PrinterGuesser.kt$PrinterGuesser$0x0200</ID>
@@ -1359,7 +1313,6 @@
     <ID>MagicNumber:ProductsViewModel.kt$ProductsViewModel$3</ID>
     <ID>MagicNumber:ProductsViewModel.kt$ProductsViewModel$999999999</ID>
     <ID>MagicNumber:ProfilePageComponents.kt$50</ID>
-    <ID>MagicNumber:Qty.kt$Qty$1000L</ID>
     <ID>MagicNumber:Qty.kt$Qty$3</ID>
     <ID>MagicNumber:RasterEncoder.kt$RasterEncoder$0.114</ID>
     <ID>MagicNumber:RasterEncoder.kt$RasterEncoder$0.299</ID>
@@ -1520,7 +1473,6 @@
     <ID>MagicNumber:ShiftOperations.kt$ShiftOperations$1000</ID>
     <ID>MagicNumber:ShiftOperations.kt$ShiftOperations$60</ID>
     <ID>MagicNumber:SoundHelper.kt$SoundHelper$100</ID>
-    <ID>MagicNumber:SoundHelper.kt$SoundHelper$120</ID>
     <ID>MagicNumber:SoundHelper.kt$SoundHelper$150</ID>
     <ID>MagicNumber:SoundHelper.kt$SoundHelper$200</ID>
     <ID>MagicNumber:SoundHelper.kt$SoundHelper$300</ID>
@@ -1551,7 +1503,6 @@
     <ID>MagicNumber:SyncManager.kt$SyncManager$5_000</ID>
     <ID>MagicNumber:SyncManagerIdentity.kt$3</ID>
     <ID>MagicNumber:SyncMergeDerivedState.kt$3</ID>
-    <ID>MagicNumber:SyncMergeDerivedState.kt$4</ID>
     <ID>MagicNumber:SyncMergeEngine.kt$SyncMergeEngine$3</ID>
     <ID>MagicNumber:SyncMergeEngine.kt$SyncMergeEngine$999</ID>
     <ID>MagicNumber:SyncMergeRowApplier.kt$4</ID>
@@ -1861,7 +1812,7 @@
     <ID>MaxLineLength:PurchasesScreen.kt$DraftPurchaseItem(stockItem, Qty.toDouble(item.quantity), Money.costToPounds(item.unitCostMilli), item.batchNumber, item.expiryDate)</ID>
     <ID>MaxLineLength:PurchasesScreen.kt$NewPurchaseTab(uiState = uiState, suppliers = suppliers, stockItems = stockItems, addItemConversions = addItemConversions, purchaseUnitConversionsEnabled = purchaseUnitConversionsEnabled, context = context, viewModel = viewModel, editingPurchaseInvoice = editingPurchaseInvoice, invoiceSubtotal = invoiceSubtotal)</ID>
     <ID>MaxLineLength:PurchasesScreen.kt$PurchaseHistoryTab(uiState = uiState, viewModel = suppliersViewModel, purchaseInvoices = purchaseInvoices, appSettings = appSettings)</ID>
-    <ID>MaxLineLength:PurchasesScreen.kt$PurchasesDialogs(uiState = uiState, viewModel = viewModel, inventoryViewModel = inventoryViewModel, suppliersViewModel = suppliersViewModel, stockItems = stockItems, productViews = productViews, context = context)</ID>
+    <ID>MaxLineLength:PurchasesScreen.kt$PurchasesDialogs(uiState = uiState, inventoryViewModel = inventoryViewModel, suppliersViewModel = suppliersViewModel, stockItems = stockItems, productViews = productViews, context = context)</ID>
     <ID>MaxLineLength:RecipeEngineScreen.kt$Text("${Qty.format(detail.quantityRequired)} ${detail.unit}", fontWeight = FontWeight.Bold, fontSize = 13.sp, color = PosPrimary)</ID>
     <ID>MaxLineLength:RecipeEngineScreen.kt$color = if (isSelected) PosPrimary.copy(alpha = 0.12f) else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.4f)</ID>
     <ID>MaxLineLength:RecipeEngineScreen.kt$val profitPercent: Double = if (prod.price &gt; 0L) (profitMargin.toDouble() / prod.price.toDouble()) * 100.0 else 0.0</ID>
@@ -1951,7 +1902,6 @@
     <ID>MaxLineLength:WarehouseDocumentsTest.kt$WarehouseDocumentsTest$private fun returnItem(batch: String = "")</ID>
     <ID>MaxLineLength:WarehouseDocumentsTest.kt$WarehouseDocumentsTest$val items = listOf(stock("x", 1000L, min = 3000L), stock("y", 0L, min = 5000L), stock("z", 4000L, min = 4000L), stock("w", 1000L, min = 3000L))</ID>
     <ID>MaxLineLength:WarehousePrintingTest.kt$WarehousePrintingTest$val table = ReportTable("t", columns = listOf(ReportColumn("a"), ReportColumn("b")), rows = listOf(ReportTableRow(listOf("1", "2"))))</ID>
-    <ID>MayBeConst:EscPosHelper.kt$EscPosHelper$private val ESC: Byte = 0x1B</ID>
     <ID>NestedBlockDepth:AppSettingsSearch.kt$internal fun sanitizeDecimalInput( raw: String, maxIntegerDigits: Int = 3, maxDecimals: Int = 2, ): String</ID>
     <ID>NestedBlockDepth:ArabicEscPosHelper.kt$ArabicEscPosHelper$fun shapeArabic(text: String): String</ID>
     <ID>NestedBlockDepth:CallReceiver.kt$CallReceiver$private fun getRecentIncomingCallNumber(context: Context): String?</ID>
@@ -2076,7 +2026,6 @@
     <ID>TooGenericExceptionCaught:SyncManagerCycle.kt$e: Exception</ID>
     <ID>TooManyFunctions:AppDatabase.kt$AppDatabase$Companion</ID>
     <ID>TooManyFunctions:AppSettingsManager.kt$AppSettingsManager</ID>
-    <ID>TooManyFunctions:AuditDao.kt$AuditDao : NumberingDao</ID>
     <ID>TooManyFunctions:BackupCsv.kt$BackupCsv</ID>
     <ID>TooManyFunctions:BackupHelper.kt$BackupHelper</ID>
     <ID>TooManyFunctions:BackupJsonReaders.kt$com.moamen.pos.util.BackupJsonReaders.kt</ID>
@@ -2128,18 +2077,14 @@
     <ID>TooManyFunctions:SupplierReports.kt$SupplierReports</ID>
     <ID>TooManyFunctions:SuppliersViewModel.kt$SuppliersViewModel : AndroidViewModel</ID>
     <ID>TooManyFunctions:SyncCoordinator.kt$SyncCoordinator</ID>
-    <ID>TooManyFunctions:SyncDao.kt$SyncDao</ID>
     <ID>TooManyFunctions:SyncJoinService.kt$SyncJoinService</ID>
     <ID>TooManyFunctions:SyncManager.kt$SyncManager</ID>
     <ID>TooManyFunctions:SyncOperations.kt$SyncOperations : SyncDestructiveGuard</ID>
     <ID>TooManyFunctions:SyncSwitchPolicy.kt$SyncSwitchPolicy</ID>
     <ID>TooManyFunctions:SyncTransport.kt$DriveSyncTransport : SyncTransport</ID>
     <ID>TooManyFunctions:UserDao.kt$UserDao</ID>
-    <ID>UnusedParameter:CartCustomerSections.kt$viewModel: PosViewModel</ID>
-    <ID>UnusedParameter:DashboardDrawerSections.kt$navigateWithPermission: (String) -&gt; Unit</ID>
     <ID>UnusedParameter:ProductsViewModel.kt$ProductsViewModel$businessType: String = "GENERAL"</ID>
     <ID>UnusedParameter:QueriesPhase8PdfTest.kt$QueriesPhase8PdfTest.ShadowPdfDocument$page: PdfDocument.Page</ID>
-    <ID>UnusedParameter:ResponsiveDialog.kt$modifier: Modifier = Modifier</ID>
     <ID>UnusedPrivateMember:ResponsiveDialog.kt$@Preview(name = "نافذة تابلت RTL - داكن", widthDp = 800, heightDp = 600, showBackground = true) @Composable private fun ResponsiveDialogDarkPreview()</ID>
     <ID>UnusedPrivateMember:ResponsiveDialog.kt$@Preview(name = "نافذة هاتف RTL - فاتح", widthDp = 360, heightDp = 640, showBackground = true) @Composable private fun ResponsiveDialogLightPreview()</ID>
     <ID>UnusedPrivateMember:SearchableDropdown.kt$@Preview(name = "قائمة قابلة للبحث - داكن RTL", showBackground = true) @Composable private fun SearchableStringDropdownDarkPreview()</ID>
