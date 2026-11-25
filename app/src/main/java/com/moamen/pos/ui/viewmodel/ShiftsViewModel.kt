@@ -103,8 +103,6 @@ class ShiftsViewModel(
             currentUserId = { sessionState.currentUser.value?.id },
         )
 
-    val shiftActionInProgress: StateFlow<Boolean> = shiftOps.actionInProgress
-
     fun calculateShiftLiveStats(shift: Shift): ShiftLiveStats = shiftOps.calculateShiftLiveStats(shift)
 
     fun startShift(

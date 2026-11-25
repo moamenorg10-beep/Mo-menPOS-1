@@ -19,8 +19,6 @@ import com.moamen.pos.util.AppSettings
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
@@ -50,7 +48,6 @@ internal class ShiftOperations(
     private val onShiftClosed: () -> Unit = {},
 ) {
     private val _actionInProgress = MutableStateFlow(false)
-    val actionInProgress: StateFlow<Boolean> = _actionInProgress.asStateFlow()
 
     fun calculateShiftLiveStats(shift: Shift): ShiftLiveStats {
         val startTime = shift.startTime

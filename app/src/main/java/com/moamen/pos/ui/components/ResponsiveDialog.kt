@@ -35,7 +35,6 @@ import com.moamen.pos.ui.theme.UiSpacing
 @Composable
 fun ResponsiveDialog(
     onDismissRequest: () -> Unit,
-    modifier: Modifier = Modifier,
     maxWidth: Dp = 560.dp,
     content: @Composable BoxScope.() -> Unit,
 ) {

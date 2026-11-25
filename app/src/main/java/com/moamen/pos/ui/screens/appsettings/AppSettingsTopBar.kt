@@ -1,7 +1,5 @@
 package com.moamen.pos.ui.screens.appsettings
 
-import android.content.Context
-import android.widget.Toast
 import androidx.compose.foundation.layout.Column
 import androidx.compose.material.icons.Icons
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -24,15 +22,12 @@ import com.moamen.pos.ui.icons.ArrowBack
 import com.moamen.pos.ui.icons.RestartAlt
 import com.moamen.pos.ui.theme.CarbonGray90
 import com.moamen.pos.ui.theme.PosPrimary
-import com.moamen.pos.util.AppSettings
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AppSettingsTopBar(
     uiState: AppSettingsScreenState,
-    context: Context,
     onBack: () -> Unit,
-    applyAndSave: (AppSettings) -> Boolean,
 ) {
     val settings by uiState.settings
     TopAppBar(

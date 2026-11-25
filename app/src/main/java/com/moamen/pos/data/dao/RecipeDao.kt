@@ -108,9 +108,6 @@ interface RecipeDao {
     suspend fun getRecipeDetailsForProductSync(productId: Long): List<RecipeDetail>
 
     @Query("SELECT * FROM recipes")
-    fun getAllRecipes(): Flow<List<Recipe>>
-
-    @Query("SELECT * FROM recipes")
     suspend fun getAllRecipesSync(): List<Recipe>
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)

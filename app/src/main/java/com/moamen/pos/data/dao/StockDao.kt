@@ -52,20 +52,6 @@ interface StockDao : StockQueriesDao {
     }
 
     @Transaction
-    suspend fun deleteIngredientIfUnused(id: Long): Boolean {
-        val ingredient = getIngredientById(id) ?: return false
-        if (ingredient.stockQuantity != 0L ||
-            countRecipesForIngredient(id) > 0 || countPurchaseItemsForIngredient(id) > 0 ||
-            countHistoricalOrderItemsForIngredient(id) > 0
-        ) {
-            return false
-        }
-
-        deleteIngredientRow(id)
-        return true
-    }
-
-    @Transaction
     suspend fun receiveStockItem(
         id: Long,
         quantity: Long,

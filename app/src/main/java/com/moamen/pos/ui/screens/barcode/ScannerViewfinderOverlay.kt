@@ -33,12 +33,6 @@ fun ScannerViewfinderOverlay(
     bottomSafeMargin: Dp,
 ) {
     // أبعاد الإطار بحسب نوع الفحص المختار بتأثير حركي ناعم
-    val targetWidthDp =
-        when (targetMode) {
-            ScannerTargetMode.AUTO -> 260.dp
-            ScannerTargetMode.QR_CODE -> 240.dp
-            ScannerTargetMode.BARCODE -> 280.dp
-        }
     val targetHeightDp =
         when (targetMode) {
             ScannerTargetMode.AUTO -> 220.dp
@@ -46,11 +40,6 @@ fun ScannerViewfinderOverlay(
             ScannerTargetMode.BARCODE -> 160.dp
         }
 
-    val animatedBoxWidth by animateDpAsState(
-        targetValue = targetWidthDp,
-        animationSpec = tween(durationMillis = 300),
-        label = "box_width",
-    )
     val animatedBoxHeight by animateDpAsState(
         targetValue = targetHeightDp,
         animationSpec = tween(durationMillis = 300),

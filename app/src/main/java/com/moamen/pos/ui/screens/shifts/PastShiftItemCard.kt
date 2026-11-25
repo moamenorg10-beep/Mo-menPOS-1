@@ -59,7 +59,6 @@ fun PastShiftItemCard(
     val diff = shift.cashDifference
     val isMatched = kotlin.math.abs(diff) < 0.01
     val isDeficit = diff < -0.01
-    val isSurplus = diff > 0.01
 
     Card(
         modifier =

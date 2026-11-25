@@ -1,6 +1,5 @@
 package com.moamen.pos.data
 
-import com.moamen.pos.data.dao.ReportDao
 import com.moamen.pos.data.model.Order
 import com.moamen.pos.data.model.OrderItem
 import com.moamen.pos.data.model.ReturnItem

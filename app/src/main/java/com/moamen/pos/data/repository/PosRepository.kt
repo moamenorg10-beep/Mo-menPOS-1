@@ -29,14 +29,11 @@ import com.moamen.pos.data.model.ProductView
 import com.moamen.pos.data.model.PurchaseInvoice
 import com.moamen.pos.data.model.PurchaseItem
 import com.moamen.pos.data.model.PurchaseReturnWithItems
-import com.moamen.pos.data.model.Recipe
 import com.moamen.pos.data.model.RemovalOutcome
-import com.moamen.pos.data.model.ReturnItem
 import com.moamen.pos.data.model.ReturnTransaction
 import com.moamen.pos.data.model.Shift
 import com.moamen.pos.data.model.StockItem
 import com.moamen.pos.data.model.Supplier
-import com.moamen.pos.data.model.TableNumbers
 import com.moamen.pos.data.model.UnitConversion
 import com.moamen.pos.data.model.User
 import com.moamen.pos.data.model.appResultOf
@@ -98,7 +95,6 @@ class PosRepository(
 
     val allExpenses: Flow<List<Expense>> = dao.getAllExpenses()
     val allCashTransactions: Flow<List<CashTransaction>> = dao.getAllCashTransactions()
-    val allRecipes: Flow<List<Recipe>> = dao.getAllRecipes()
     val allCustomers: Flow<List<Customer>> = dao.getAllCustomers()
     val allCustomerPayments: Flow<List<CustomerPayment>> = dao.getAllCustomerPayments()
 
@@ -114,7 +110,6 @@ class PosRepository(
     val allSuppliers: Flow<List<Supplier>> = dao.getAllSuppliers()
     val allPurchaseInvoices: Flow<List<PurchaseInvoice>> = dao.getAllPurchaseInvoices()
     val allReturnTransactions: Flow<List<ReturnTransaction>> = dao.getAllReturnTransactions()
-    val allReturnItems: Flow<List<ReturnItem>> = dao.observeAllReturnItems()
 
     /**
      * تقرير الفترة [from, to] (المرحلة 7-أ): يُعاد تحميله عند أي تغيّر في جداول التقرير. القيمة الأولى فورية.

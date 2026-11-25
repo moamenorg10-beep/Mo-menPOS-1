@@ -71,7 +71,6 @@ import com.moamen.pos.ui.theme.PosWarning
 import com.moamen.pos.ui.viewmodel.CustomersViewModel
 import com.moamen.pos.ui.viewmodel.InventoryViewModel
 import com.moamen.pos.ui.viewmodel.OrdersViewModel
-import com.moamen.pos.ui.viewmodel.PosViewModel
 import com.moamen.pos.ui.viewmodel.ProductsViewModel
 import com.moamen.pos.ui.viewmodel.SuppliersViewModel
 import com.moamen.pos.ui.viewmodel.SyncBackupViewModel
@@ -85,7 +84,6 @@ import java.util.Locale
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun BackupRestoreScreen(
-    viewModel: PosViewModel,
     onBack: () -> Unit,
 ) {
     val syncBackupViewModel: SyncBackupViewModel = activitySyncBackupViewModel()

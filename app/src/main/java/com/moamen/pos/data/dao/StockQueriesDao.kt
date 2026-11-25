@@ -110,10 +110,6 @@ interface StockQueriesDao : ExpenseCashDao {
     @Query("SELECT * FROM stock_movements WHERE refType = 'PURCHASE_INVOICE' AND refId = :invoiceId AND type = 'PURCHASE_RETURN'")
     suspend fun getPurchaseReturnMovements(invoiceId: Long): List<StockMovement>
 
-    /** كل حركات مرتجع المشتريات (لتقارير الفترة): تحمل وقت التنفيذ الفعلي لكل مرتجع. استعلام قراءة فقط بدون أي تغيير في المخطط. */
-    @Query("SELECT * FROM stock_movements WHERE refType = 'PURCHASE_INVOICE' AND type = 'PURCHASE_RETURN' ORDER BY createdAt ASC, id ASC")
-    fun observeAllPurchaseReturnMovements(): Flow<List<StockMovement>>
-
     @Insert
     suspend fun insertStockMovementRow(movement: StockMovement): Long
 

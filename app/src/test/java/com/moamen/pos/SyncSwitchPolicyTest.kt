@@ -36,13 +36,6 @@ class SyncSwitchPolicyTest {
     }
 
     @Test
-    fun capture_dependsOnStoreNotOnSwitch() {
-        // التعطيل لا يوقف الالتقاط: شرطه وجود متجر فقط
-        assertTrue(SyncSwitchPolicy.capturesChanges("store_1"))
-        assertFalse(SyncSwitchPolicy.capturesChanges(""))
-    }
-
-    @Test
     fun switch_isForAdminWithSettingsOnly() {
         assertTrue(SyncSwitchPolicy.canChangeSwitch(isAdmin = true, hasSettingsPermission = true))
         assertFalse(SyncSwitchPolicy.canChangeSwitch(isAdmin = true, hasSettingsPermission = false))

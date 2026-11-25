@@ -5,10 +5,6 @@ import androidx.room.OnConflictStrategy
 import androidx.room.Query
 import androidx.room.Transaction
 import com.moamen.pos.data.model.AuditLog
-import com.moamen.pos.data.model.DeviceInfo
-import com.moamen.pos.data.model.DeviceOrigin
-import kotlinx.coroutines.flow.Flow
-import java.util.UUID
 
 /**
  * سجل التدقيق (المرحلة 5-ج). جزء من PosDao.
@@ -28,12 +24,6 @@ interface AuditDao : NumberingDao {
     @Query("SELECT id FROM shifts WHERE status = 'OPEN' ORDER BY startTime DESC LIMIT 1")
     suspend fun currentOpenShiftId(): Long?
 
-    @Query("SELECT * FROM audit_log ORDER BY createdAt DESC, id DESC LIMIT :limit")
-    fun observeAuditLog(limit: Int): Flow<List<AuditLog>>
-
-    @Query("SELECT * FROM audit_log ORDER BY createdAt DESC, id DESC LIMIT :limit")
-    suspend fun getAuditLogSync(limit: Int): List<AuditLog>
-
     @Query("SELECT * FROM audit_log WHERE entityType = :entityType AND entityId = :entityId ORDER BY createdAt DESC, id DESC")
     suspend fun getAuditLogForEntity(
         entityType: String,
@@ -52,9 +42,6 @@ interface AuditDao : NumberingDao {
      */
     @Insert(onConflict = OnConflictStrategy.IGNORE)
     suspend fun restoreAuditLogRows(entries: List<AuditLog>): List<Long>
-
-    @Query("SELECT COUNT(*) FROM audit_log")
-    suspend fun countAuditLog(): Int
 
     /**
      * يسجّل صف تدقيق. يُستدعى من داخل معاملة العملية نفسها.

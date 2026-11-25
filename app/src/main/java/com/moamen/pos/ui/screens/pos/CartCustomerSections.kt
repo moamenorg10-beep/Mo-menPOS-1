@@ -96,7 +96,7 @@ fun CartDeliveryAddressField(
 ) {
     if (orderType == OrderType.DELIVERY) {
         Spacer(modifier = Modifier.height(8.dp))
-        val addressOptions = if (selectedCustomer != null) customerAddressOptions(selectedCustomer, viewModel) else emptyList()
+        val addressOptions = if (selectedCustomer != null) customerAddressOptions(selectedCustomer) else emptyList()
         if (addressOptions.size > 1) {
             CartContactDropdownField(
                 label = stringResource(R.string.pos_cart_customer_sections_15),
@@ -302,7 +302,6 @@ fun CartPaymentMethodSelector(
 @Composable
 internal fun customerPhoneOptions(
     customer: Customer,
-    viewModel: PosViewModel,
 ): List<Pair<String, Boolean>> {
     val partiesViewModel: PartiesViewModel = koinViewModel()
     val extra =
@@ -320,7 +319,6 @@ internal fun customerPhoneOptions(
 @Composable
 private fun customerAddressOptions(
     customer: Customer,
-    viewModel: PosViewModel,
 ): List<Pair<String, Boolean>> {
     val partiesViewModel: PartiesViewModel = koinViewModel()
     val extra =

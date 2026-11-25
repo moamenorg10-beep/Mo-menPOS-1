@@ -47,7 +47,6 @@ fun PurchaseInvoiceCard(
     invoice: PurchaseInvoice,
     currencySymbol: String,
     onClick: () -> Unit,
-    onDelete: () -> Unit,
 ) {
     val locale = LocalConfiguration.current.locales[0]
     val dateStr = AppDateFormatter("yyyy/MM/dd - hh:mm a", locale).format(Date(invoice.createdAt))

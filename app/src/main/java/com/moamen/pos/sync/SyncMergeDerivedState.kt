@@ -14,7 +14,7 @@ internal fun SyncMergeEngine.retrySyncPending(
 ): Int {
     val pendingCursor =
         sqlite.query(
-            "SELECT id, tableName, rowUuid, payload, missingParentUuid FROM sync_pending ORDER BY id ASC",
+            "SELECT id, tableName, rowUuid, payload FROM sync_pending ORDER BY id ASC",
         )
 
     data class PendingRow(
@@ -22,12 +22,11 @@ internal fun SyncMergeEngine.retrySyncPending(
         val table: String,
         val rowUuid: String,
         val payloadStr: String,
-        val missingUuid: String,
     )
     val pendingRows = mutableListOf<PendingRow>()
     pendingCursor.use {
         while (it.moveToNext()) {
-            pendingRows.add(PendingRow(it.getLong(0), it.getString(1), it.getString(2), it.getString(3), it.getString(4)))
+            pendingRows.add(PendingRow(it.getLong(0), it.getString(1), it.getString(2), it.getString(3)))
         }
     }
 

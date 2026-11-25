@@ -16,38 +16,11 @@ import java.util.Locale
  * متوافق مع طابعات الإيصالات الحرارية عبر البلوتوث والشبكة (LAN / WiFi / Bluetooth)
  */
 object EscPosHelper {
-    private val ESC: Byte = 0x1B
-    private val GS: Byte = 0x1D
-    private val LF: Byte = 0x0A
-
-    private val CMD_INIT = byteArrayOf(ESC, 0x40)
-    private val CMD_ALIGN_LEFT = byteArrayOf(ESC, 0x61, 0x00)
-    private val CMD_ALIGN_CENTER = byteArrayOf(ESC, 0x61, 0x01)
-    private val CMD_ALIGN_RIGHT = byteArrayOf(ESC, 0x61, 0x02)
-
-    private val CMD_BOLD_ON = byteArrayOf(ESC, 0x45, 0x01)
-    private val CMD_BOLD_OFF = byteArrayOf(ESC, 0x45, 0x00)
-    private val CMD_DOUBLE_SIZE_ON = byteArrayOf(GS, 0x21, 0x11)
-    private val CMD_DOUBLE_SIZE_OFF = byteArrayOf(GS, 0x21, 0x00)
-
-    val CMD_KICK_DRAWER = byteArrayOf(ESC, 0x70, 0x00, 0x19, (0xFA).toByte())
-    val CMD_CUT_PAPER = byteArrayOf(GS, 0x56, 0x42, 0x00)
-
     private const val DEFAULT_STORE_NAME = "مطعم وكافيه Mo'men POS"
     private const val DEFAULT_CURRENCY_SYMBOL = "ج.م"
     private const val SEPARATOR = "--------------------------------"
     private const val EQUALS_LINE = "================================"
     private const val RECEIPT_TITLE = "فاتورة ضريبية مبسطة"
-
-    fun buildEscPosBytes(
-        order: Order,
-        items: List<OrderItem>,
-        storeName: String = DEFAULT_STORE_NAME,
-        currencySymbol: String = DEFAULT_CURRENCY_SYMBOL,
-    ): ByteArray {
-        val settings = PrinterSettings(storeName = storeName)
-        return PrinterConfigManager.generateCustomizedEscPosBytes(order, items, settings, currencySymbol)
-    }
 
     fun buildTextReceipt(
         order: Order,
@@ -233,140 +206,6 @@ object EscPosHelper {
         sb.appendLine(FULL_SEPARATOR)
         sb.appendLine(centerText("تم تسجيل التوريد للمخازن بنجاح", RECEIPT_TEXT_WIDTH))
         sb.appendLine(centerText("*** فاتورة توريد رسمية ***", RECEIPT_TEXT_WIDTH))
-        return sb.toString()
-    }
-
-    fun buildPurchaseReturnReceiptText(
-        invoice: PurchaseInvoice,
-        returnedItems: List<Pair<PurchaseItem, Long>>,
-        totalRefund: Long,
-        reason: String,
-        refundMethod: String,
-        storeName: String = "Mo'men POS",
-        currencySymbol: String = "ج.م",
-    ): String {
-        val sdf = AppDateFormatter("yyyy/MM/dd HH:mm", Locale.forLanguageTag("ar"))
-        val dateStr = sdf.format(Date())
-
-        val sb = StringBuilder()
-        sb.appendLine("================================")
-        sb.appendLine(centerText(storeName, 32))
-        sb.appendLine(centerText("إشعار مدين - مرتجع مشتريات", 32))
-        sb.appendLine(centerText("PURCHASE RETURN DEBIT NOTE", 32))
-        sb.appendLine("--------------------------------")
-        sb.appendLine("رقم فاتورة التوريد: #${invoice.invoiceNumber}")
-        sb.appendLine("التاريخ والوقت:    $dateStr")
-        sb.appendLine("اسم المورّد:      ${invoice.supplierName}")
-        sb.appendLine("طريقة الاسترداد:   $refundMethod")
-        sb.appendLine("سبب الإرجاع:       $reason")
-        sb.appendLine("--------------------------------")
-        sb.appendLine(formatColumns("المواد المرتجعة", "المبلغ", 32))
-        sb.appendLine("--------------------------------")
-        for ((item, qty) in returnedItems) {
-            val subtotal = Money.costForQty(qty, item.unitCostMilli)
-            val price = "${Money.format(subtotal)} $currencySymbol"
-            for (row in ReceiptLayout.labelAmountRows(item.itemName, "× ${qty.formatQty()} ${item.unit}", price, 32)) sb.appendLine(row)
-        }
-        sb.appendLine("--------------------------------")
-        sb.appendLine(formatColumns("إجمالي قيمة المرتجع:", "${Money.format(totalRefund)} $currencySymbol", 32))
-        sb.appendLine("================================")
-        sb.appendLine(centerText("تم خصم المواد من المخزون وتسوية الحساب", 32))
-        sb.appendLine(centerText("*** إشعار مرتجع مشتريات معتمد ***", 32))
-        return sb.toString()
-    }
-
-    fun buildFinancialReportReceiptText(
-        storeName: String = "Mo'men POS",
-        branchName: String = "الفرع الرئيسي",
-        taxNumber: String = "",
-        periodTitle: String = "اليوم",
-        fromDateTimeStr: String = "",
-        toDateTimeStr: String = "",
-        generatedAtStr: String = "",
-        cashierName: String = "المسؤول",
-        currencySymbol: String = "ج.م",
-        ordersCount: Int = 0,
-        grossSales: Long = 0L,
-        totalDiscounts: Long = 0L,
-        totalDelivery: Long = 0L,
-        taxAmount: Long = 0L,
-        foodCost: Long = 0L,
-        grossProfit: Long = 0L,
-        expensesTotal: Long = 0L,
-        netProfit: Long = 0L,
-        purchasesTotal: Long = 0L,
-        returnsTotal: Long = 0L,
-        purchaseReturnsTotal: Long = 0L,
-        cancelledSalesTotal: Long = 0L,
-        cancelledPurchasesTotal: Long = 0L,
-        cashSales: Long = 0L,
-        cardSales: Long = 0L,
-        qrSales: Long = 0L,
-        dineInCount: Int = 0,
-        takeawayCount: Int = 0,
-        deliveryCount: Int = 0,
-    ): String {
-        val sb = StringBuilder()
-        sb.appendLine("================================")
-        sb.appendLine(centerText(storeName, 32))
-        if (branchName.isNotBlank()) sb.appendLine(centerText(branchName, 32))
-        sb.appendLine(centerText("تقرير الاستعلامات والمبيعات الشامل", 32))
-        sb.appendLine(centerText("PERIOD FINANCIAL REPORT", 32))
-        sb.appendLine("================================")
-        if (taxNumber.isNotBlank()) sb.appendLine("الرقم الضريبي: $taxNumber")
-        sb.appendLine("الفترة المحددة: $periodTitle")
-        if (fromDateTimeStr.isNotBlank()) sb.appendLine("من:  $fromDateTimeStr")
-        if (toDateTimeStr.isNotBlank()) sb.appendLine("إلى: $toDateTimeStr")
-        sb.appendLine("تاريخ الطباعة: $generatedAtStr")
-        sb.appendLine("المسؤول:       $cashierName")
-        sb.appendLine("--------------------------------")
-        sb.appendLine(centerText("--- ملخص المبيعات والإيرادات ---", 32))
-        sb.appendLine(formatColumns("عدد الفواتير:", "$ordersCount فاتورة", 32))
-        sb.appendLine(formatColumns("إجمالي المبيعات:", "${Money.format(grossSales)} $currencySymbol", 32))
-        if (totalDiscounts > 0L) {
-            sb.appendLine(formatColumns("إجمالي الخصومات:", "-${Money.format(totalDiscounts)} $currencySymbol", 32))
-        }
-        if (totalDelivery > 0L) {
-            sb.appendLine(formatColumns("رسوم التوصيل:", "+${Money.format(totalDelivery)} $currencySymbol", 32))
-        }
-        sb.appendLine(formatColumns("الضريبة المحصلة:", "${Money.format(taxAmount)} $currencySymbol", 32))
-        val avgOrder = if (ordersCount > 0) grossSales / ordersCount else 0L
-        sb.appendLine(formatColumns("متوسط الفاتورة:", "${Money.format(avgOrder)} $currencySymbol", 32))
-
-        sb.appendLine("--------------------------------")
-        sb.appendLine(centerText("--- الأرباح وتكلفة التشغيل ---", 32))
-        sb.appendLine(formatColumns("تكلفة المواد (COGS):", "-${Money.format(foodCost)} $currencySymbol", 32))
-        sb.appendLine(formatColumns("إجمالي الربح التشغيلي:", "${Money.format(grossProfit)} $currencySymbol", 32))
-        sb.appendLine(formatColumns("المصروفات التشغيلية:", "-${Money.format(expensesTotal)} $currencySymbol", 32))
-        sb.appendLine("--------------------------------")
-        val netSymbol = if (netProfit >= 0L) "+" else ""
-        sb.appendLine(formatColumns("صافي الربح النهائي:", "$netSymbol${Money.format(netProfit)} $currencySymbol", 32))
-
-        sb.appendLine("--------------------------------")
-        sb.appendLine(centerText("--- المرتجعات والملغيات ---", 32))
-        sb.appendLine(formatColumns("مرتجعات المبيعات:", "${Money.format(returnsTotal)} $currencySymbol", 32))
-        sb.appendLine(formatColumns("فواتير مبيعات ملغاة:", "${Money.format(cancelledSalesTotal)} $currencySymbol", 32))
-        sb.appendLine("--------------------------------")
-        sb.appendLine(centerText("--- المشتريات ---", 32))
-        sb.appendLine(formatColumns("مشتريات التوريد:", "${Money.format(purchasesTotal)} $currencySymbol", 32))
-        sb.appendLine(formatColumns("مرتجعات المشتريات:", "-${Money.format(purchaseReturnsTotal)} $currencySymbol", 32))
-        sb.appendLine(formatColumns("فواتير مشتريات ملغاة:", "${Money.format(cancelledPurchasesTotal)} $currencySymbol", 32))
-
-        sb.appendLine("--------------------------------")
-        sb.appendLine(centerText("--- طرق الدفع والتوزيع ---", 32))
-        sb.appendLine(formatColumns("مبيعات نقدية (كاش):", "${Money.format(cashSales)} $currencySymbol", 32))
-        sb.appendLine(formatColumns("مبيعات بطاقة/شبكة:", "${Money.format(cardSales)} $currencySymbol", 32))
-        sb.appendLine(formatColumns("مبيعات إلكترونية/QR:", "${Money.format(qrSales)} $currencySymbol", 32))
-
-        sb.appendLine("--------------------------------")
-        sb.appendLine(centerText("--- توزيع أنواع الطلبات ---", 32))
-        sb.appendLine(formatColumns("صالة (محلي):", "$dineInCount طلب", 32))
-        sb.appendLine(formatColumns("سفري (تيك أواي):", "$takeawayCount طلب", 32))
-        sb.appendLine(formatColumns("دليفري (توصيل):", "$deliveryCount طلب", 32))
-
-        sb.appendLine("================================")
-        sb.appendLine(centerText("تم إنشاء التقرير بنجاح عبر النظام", 32))
-        sb.appendLine(centerText("*** تقرير إداري معتمد ***", 32))
         return sb.toString()
     }
 

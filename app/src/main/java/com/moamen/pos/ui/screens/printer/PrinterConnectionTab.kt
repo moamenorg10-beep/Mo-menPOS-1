@@ -49,7 +49,6 @@ import com.moamen.pos.ui.icons.Wifi
 import com.moamen.pos.ui.theme.PosPrimary
 import com.moamen.pos.ui.theme.PosSuccess
 import com.moamen.pos.ui.theme.Sky600
-import com.moamen.pos.ui.viewmodel.PosViewModel
 import com.moamen.pos.ui.viewmodel.SettingsViewModel
 import com.moamen.pos.util.PrinterSettings
 import org.koin.androidx.compose.koinViewModel
@@ -59,7 +58,6 @@ import org.koin.androidx.compose.koinViewModel
 @Composable
 fun PrinterConnectionTab(
     uiState: PrinterSettingsScreenState,
-    viewModel: PosViewModel,
     activeSettings: PrinterSettings,
     btPermissionLauncher: ManagedActivityResultLauncher<String, Boolean>,
     bluetoothPrintersState: MutableState<List<Pair<String, String>>>,
@@ -95,7 +93,6 @@ fun PrinterConnectionTab(
             item {
                 PrinterNetworkCard(
                     uiState = uiState,
-                    viewModel = viewModel,
                     activeSettings = activeSettings,
                     isTestingState = isTestingState,
                 )
@@ -110,7 +107,6 @@ fun PrinterConnectionTab(
         // زر حفظ وتجربة الطباعة
         item {
             PrinterSaveTestRow(
-                viewModel = viewModel,
                 activeSettings = activeSettings,
             )
         }
@@ -175,7 +171,6 @@ fun PrinterConnectionTypeCard(
 @Composable
 fun PrinterNetworkCard(
     uiState: PrinterSettingsScreenState,
-    viewModel: PosViewModel,
     activeSettings: PrinterSettings,
     isTestingState: MutableState<Boolean>,
 ) {
@@ -285,7 +280,6 @@ fun PrinterNetworkCard(
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun PrinterSaveTestRow(
-    viewModel: PosViewModel,
     activeSettings: PrinterSettings,
 ) {
     val settingsViewModel: SettingsViewModel = koinViewModel()

@@ -148,12 +148,3 @@ fun ProductsScreen(
         appSettings = appSettings,
     )
 }
-
-fun getDefaultCategoryForSector(sector: String): String =
-    when (sector) {
-        "SUPERMARKET" -> "مواد غذائية"
-        "PHARMACY" -> "أدوية"
-        "RETAIL" -> "ملابس"
-        "RESTAURANT" -> "وجبات"
-        else -> ""
-    }

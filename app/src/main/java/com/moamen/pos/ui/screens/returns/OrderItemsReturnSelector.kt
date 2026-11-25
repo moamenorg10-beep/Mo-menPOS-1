@@ -39,7 +39,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.moamen.pos.R
-import com.moamen.pos.data.model.Order
 import com.moamen.pos.data.model.OrderItem
 import com.moamen.pos.ui.icons.Add
 import com.moamen.pos.ui.icons.Remove
@@ -67,7 +66,6 @@ private val DECIMAL_QTY_INPUT = Regex("^\\d{0,7}([.,]\\d{0,3})?$")
  */
 @Composable
 fun OrderItemsReturnSelector(
-    order: Order,
     orderItems: List<OrderItem>,
     returnedQuantities: MutableMap<Long, Long>,
     maxQuantities: Map<Long, Long>,

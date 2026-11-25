@@ -73,7 +73,6 @@ fun CloseShiftDialog(
     val diff = (actualCash ?: 0.0) - Money.toPounds(stats.currentExpectedCash)
     val isMatched = kotlin.math.abs(diff) < 0.01
     val isDeficit = diff < -0.01
-    val isSurplus = diff > 0.01
 
     Dialog(onDismissRequest = onDismiss) {
         Card(

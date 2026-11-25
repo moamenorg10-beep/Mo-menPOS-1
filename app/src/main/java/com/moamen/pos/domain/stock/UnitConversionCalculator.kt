@@ -51,29 +51,4 @@ object UnitConversionCalculator {
             totalCostQirsh = totalCostQirsh,
         )
     }
-
-    /**
-     * يحسب كمية المخزون المخصومة بالميلي-وحدة عند بيع كمية من الوحدة الكبرى.
-     *
-     * @param saleQty كمية البيع بالميلي-وحدة (1 كرتونة = 1000L).
-     * @param conversionFactor معامل التحويل للوحدة الكبرى بالميلي-وحدة (مثلاً 24 قطعة = 24_000L).
-     */
-    fun calculateStockDeduction(
-        saleQty: Long,
-        conversionFactor: Long,
-    ): Long {
-        require(conversionFactor > 0L) { "معامل التحويل يجب أن يكون أكبر من الصفر" }
-        return (saleQty * conversionFactor) / 1000L
-    }
-
-    /**
-     * يحسب كمية العبوات الكبرى المعادلة لرصيد معين من الوحدات الأساسية.
-     */
-    fun calculatePackagesFromBase(
-        baseMilliUnits: Long,
-        conversionFactor: Long,
-    ): Long {
-        if (conversionFactor <= 0L) return 0L
-        return (baseMilliUnits * 1000L) / conversionFactor
-    }
 }

@@ -89,7 +89,6 @@ fun CustomersScreen(
         topBar = {
             CustomersTopBar(
                 onBack = onBack,
-                viewModel = viewModel,
                 uiState = uiState,
                 createCsvLauncher = createCsvLauncher,
                 importCsvLauncher = importCsvLauncher,

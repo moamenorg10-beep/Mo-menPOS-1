@@ -22,14 +22,6 @@ object KitchenDisplayRules {
         return active.isNotEmpty() && active.all { it.isReady }
     }
 
-    /** الحالة اللي بعد [current] لما الشيف يدوس الزر الرئيسي: جديد ← قيد التحضير ← جاهز. null = جاهز بالفعل. */
-    fun nextStatus(current: String): String? =
-        when (current) {
-            KitchenItemStatus.NEW -> KitchenItemStatus.PREPARING
-            KitchenItemStatus.PREPARING -> KitchenItemStatus.READY
-            else -> null
-        }
-
     /** نسخة من [ticket] بعد تغيير حالة السطر [ref] (لحساب «الطلب كله جهز» قبل التنبيه). */
     fun withStatus(
         ticket: KitchenTicket,

@@ -671,7 +671,6 @@
     <string name="dashboard_drawer_sections_16">مشاركة البرنامج</string>
     <string name="dashboard_drawer_sections_17">مغلقة</string>
     <!-- ui/screens/dashboard/DashboardScreen.kt -->
-    <string name="dashboard_screen_1">تم حفظ النسخة الاحتياطية بنجاح على الهاتف / جوجل درايف!</string>
     <!-- ui/screens/dashboard/DashboardTopBar.kt -->
     <string name="dashboard_top_bar_1">القائمة الجانبية</string>
     <string name="dashboard_top_bar_2">المتجر</string>

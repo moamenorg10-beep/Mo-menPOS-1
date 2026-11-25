@@ -25,7 +25,6 @@ import com.moamen.pos.ui.icons.History
 import com.moamen.pos.ui.theme.PosPrimary
 import com.moamen.pos.ui.viewmodel.DataTransferViewModel
 import com.moamen.pos.ui.viewmodel.InventoryViewModel
-import com.moamen.pos.ui.viewmodel.PosViewModel
 import com.moamen.pos.util.AppDateFormatter
 import com.moamen.pos.util.AppSettings
 import org.koin.androidx.compose.koinViewModel
@@ -35,7 +34,6 @@ import java.util.Locale
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun InventoryTopBar(
-    viewModel: PosViewModel,
     inventoryViewModel: InventoryViewModel,
     uiState: InventoryScreenState,
     appSettings: AppSettings,

@@ -317,7 +317,7 @@ fun MomenPosApp(viewModel: PosViewModel) {
     Column(modifier = Modifier.fillMaxSize()) {
         // لافتة المزامنة: إيقاف مؤقت (مع تصعيد)، جلسة Drive منتهية، ساعة غير مضبوطة. البيع لا يتأثر بأي منها.
         if (currentUser != null) {
-            SyncStatusBanner(viewModel = viewModel, modifier = Modifier.statusBarsPadding())
+            SyncStatusBanner(modifier = Modifier.statusBarsPadding())
         }
         Box(modifier = Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.TopCenter) {
             NavHost(
@@ -424,7 +424,6 @@ fun MomenPosApp(viewModel: PosViewModel) {
                 }
                 composable<BackupRestoreRoute> {
                     BackupRestoreScreen(
-                        viewModel = viewModel,
                         onBack = { navController.popBackStack() },
                     )
                 }
@@ -443,7 +442,6 @@ fun MomenPosApp(viewModel: PosViewModel) {
                 }
                 composable<SyncSettingsRoute> {
                     SyncSettingsScreen(
-                        viewModel = viewModel,
                         onBack = { navController.popBackStack() },
                     )
                 }

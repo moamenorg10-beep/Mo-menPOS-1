@@ -22,7 +22,6 @@ import com.moamen.pos.ui.icons.FileDownload
 import com.moamen.pos.ui.icons.FileUpload
 import com.moamen.pos.ui.theme.PosPrimary
 import com.moamen.pos.ui.viewmodel.DataTransferViewModel
-import com.moamen.pos.ui.viewmodel.PosViewModel
 import com.moamen.pos.util.AppDateFormatter
 import org.koin.androidx.compose.koinViewModel
 import java.util.Date
@@ -32,7 +31,6 @@ import java.util.Locale
 @Composable
 fun CustomersTopBar(
     onBack: () -> Unit,
-    viewModel: PosViewModel,
     uiState: CustomersScreenState,
     createCsvLauncher: ManagedActivityResultLauncher<String, Uri?>,
     importCsvLauncher: ManagedActivityResultLauncher<Array<String>, Uri?>,

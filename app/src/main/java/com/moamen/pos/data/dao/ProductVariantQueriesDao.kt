@@ -91,12 +91,6 @@ interface ProductVariantQueriesDao : CatalogDao {
         excludeId: Long,
     ): Int
 
-    @Query("SELECT COUNT(*) FROM product_variants WHERE barcode = :barcode AND barcode != '' AND id != :excludeId")
-    suspend fun countOtherVariantsWithBarcode(
-        barcode: String,
-        excludeId: Long,
-    ): Int
-
     @Query("SELECT COALESCE(MAX(sortOrder), -1) + 1 FROM product_variants WHERE productId = :productId")
     suspend fun nextVariantSortOrder(productId: Long): Int
 
@@ -123,9 +117,6 @@ interface ProductVariantQueriesDao : CatalogDao {
 
     @Query("SELECT * FROM product_variants WHERE barcode = :barcode AND isActive = 1 LIMIT 1")
     suspend fun getProductVariantByBarcode(barcode: String): ProductVariant?
-
-    @Query("SELECT COUNT(*) FROM product_variants WHERE barcode = :barcode AND barcode != ''")
-    suspend fun countVariantsWithBarcode(barcode: String): Int
 
     @Query("SELECT COUNT(*) FROM product_attribute_values WHERE id IN (:valueIds)")
     suspend fun countExistingAttributeValues(valueIds: List<Long>): Int

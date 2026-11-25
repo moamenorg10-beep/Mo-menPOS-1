@@ -856,7 +856,6 @@
     <ID>LongParameterList:ReportBlocks.kt$ReportBlocks$( text: String, width: Int, size: Float, bold: Boolean, align: Layout.Alignment, color: Int, )</ID>
     <ID>LongParameterList:ReportExportDialog.kt$( job: ReportExportJob, onDismiss: () -&gt; Unit, onPrint: () -&gt; Unit, onSavePdf: () -&gt; Unit, onSaveCsv: () -&gt; Unit, onShareText: () -&gt; Unit, )</ID>
     <ID>LongParameterList:ReportExportDialog.kt$( label: String, icon: ImageVector, tag: String, onClick: () -&gt; Unit, modifier: Modifier = Modifier, primary: Boolean = false, )</ID>
-    <ID>LongParameterList:ReportOperations.kt$ReportOperations$( filteredOrders: List&lt;Order&gt;, fromDateStr: String, toDateStr: String, fromTimeStr: String, toTimeStr: String, statusFilter: String, typeFilter: String, )</ID>
     <ID>LongParameterList:ReportRenderer.kt$ReportPrintStyle$( val title: Float, val sub: Float, val body: Float, val small: Float, val pad: Float, val gap: Float, val line: Float, val ink: Int, val muted: Int, val shade: Int?, )</ID>
     <ID>LongParameterList:ReportViewerScreen.kt$( request: ReportRequest, table: ReportTable, storeName: String, branchName: String, periodText: String, modifier: Modifier = Modifier, )</ID>
     <ID>LongParameterList:ReportViewerScreen.kt$( request: ReportRequest, table: ReportTable, storeName: String, branchName: String, periodText: String, onBack: () -&gt; Unit, /** المرحلة 8: فتح نافذة التصدير؛ null = بلا زر تصدير. يُخفى الزر لجداول الانتظار والخطأ. */ onExport: (() -&gt; Unit)? = null, )</ID>
@@ -1474,7 +1473,6 @@
     <ID>MagicNumber:ReportExporter.kt$ReportExporter$1.2f</ID>
     <ID>MagicNumber:ReportExporter.kt$ReportExporter$60</ID>
     <ID>MagicNumber:ReportModels.kt$FinancialSummary$100.0</ID>
-    <ID>MagicNumber:ReportOperations.kt$ReportOperations$60</ID>
     <ID>MagicNumber:ReportRenderer.kt$ReportRenderer$0x04</ID>
     <ID>MagicNumber:ReportRenderer.kt$ReportRenderer$0x1B</ID>
     <ID>MagicNumber:ReportRenderer.kt$ReportRenderer$0x40</ID>
@@ -1954,12 +1952,7 @@
     <ID>MaxLineLength:WarehouseDocumentsTest.kt$WarehouseDocumentsTest$val items = listOf(stock("x", 1000L, min = 3000L), stock("y", 0L, min = 5000L), stock("z", 4000L, min = 4000L), stock("w", 1000L, min = 3000L))</ID>
     <ID>MaxLineLength:WarehousePrintingTest.kt$WarehousePrintingTest$val table = ReportTable("t", columns = listOf(ReportColumn("a"), ReportColumn("b")), rows = listOf(ReportTableRow(listOf("1", "2"))))</ID>
     <ID>MayBeConst:EscPosHelper.kt$EscPosHelper$private val ESC: Byte = 0x1B</ID>
-    <ID>MayBeConst:EscPosHelper.kt$EscPosHelper$private val GS: Byte = 0x1D</ID>
-    <ID>MayBeConst:EscPosHelper.kt$EscPosHelper$private val LF: Byte = 0x0A</ID>
-    <ID>MayBeConst:Qty.kt$Qty$val ONE = 1000L</ID>
-    <ID>MayBeConst:Qty.kt$Qty$val ZERO = 0L</ID>
     <ID>NestedBlockDepth:AppSettingsSearch.kt$internal fun sanitizeDecimalInput( raw: String, maxIntegerDigits: Int = 3, maxDecimals: Int = 2, ): String</ID>
-    <ID>NestedBlockDepth:ArabicEscPosHelper.kt$ArabicEscPosHelper$fun convertBitmapToEscPosRaster(bitmap: android.graphics.Bitmap): ByteArray</ID>
     <ID>NestedBlockDepth:ArabicEscPosHelper.kt$ArabicEscPosHelper$fun shapeArabic(text: String): String</ID>
     <ID>NestedBlockDepth:CallReceiver.kt$CallReceiver$private fun getRecentIncomingCallNumber(context: Context): String?</ID>
     <ID>NestedBlockDepth:PrintRoutingStore.kt$PrintRoutingStore$internal fun decode(json: String?): PrintRoutingTable</ID>
@@ -2035,7 +2028,6 @@
     <ID>ReturnCount:SafSyncTransport.kt$SafSyncTransport$private fun uploadViaTempFile( parent: Uri, fileName: String, content: ByteArray, ): String?</ID>
     <ID>ReturnCount:ShiftDao.kt$ShiftDao$@Transaction suspend fun closeShiftTransaction( closedShift: Shift, cashTransaction: CashTransaction?, userId: Long? = null, ): Boolean</ID>
     <ID>ReturnCount:ShiftOperations.kt$ShiftOperations$fun closeShift( shift: Shift, actualCash: Long, closingNotes: String, onResult: (Shift?, String?, String?) -&gt; Unit, )</ID>
-    <ID>ReturnCount:StockDao.kt$StockDao$@Transaction suspend fun deleteIngredientIfUnused(id: Long): Boolean</ID>
     <ID>ReturnCount:StockDao.kt$StockDao$@Transaction suspend fun deleteStockItemIfUnused(id: Long): Boolean</ID>
     <ID>ReturnCount:StockDao.kt$StockDao$@Transaction suspend fun receiveStockItem( id: Long, quantity: Long, totalCost: Long, isCashPaid: Boolean = true, ): Boolean</ID>
     <ID>ReturnCount:StockDao.kt$StockDao$@Transaction suspend fun reconcileStock( itemId: Long, actualQty: Long, type: String = "ADJUSTMENT", note: String = "", userId: Long? = null, ): Boolean</ID>
@@ -2143,62 +2135,16 @@
     <ID>TooManyFunctions:SyncSwitchPolicy.kt$SyncSwitchPolicy</ID>
     <ID>TooManyFunctions:SyncTransport.kt$DriveSyncTransport : SyncTransport</ID>
     <ID>TooManyFunctions:UserDao.kt$UserDao</ID>
-    <ID>UnusedParameter:AppSettingsContent.kt$viewModel: PosViewModel</ID>
-    <ID>UnusedParameter:AppSettingsTopBar.kt$applyAndSave: (AppSettings) -&gt; Boolean</ID>
-    <ID>UnusedParameter:AppSettingsTopBar.kt$context: Context</ID>
-    <ID>UnusedParameter:BackupRestoreScreen.kt$viewModel: PosViewModel</ID>
     <ID>UnusedParameter:CartCustomerSections.kt$viewModel: PosViewModel</ID>
-    <ID>UnusedParameter:CustomerAddDialog.kt$viewModel: PosViewModel</ID>
-    <ID>UnusedParameter:CustomerEditDialog.kt$viewModel: PosViewModel</ID>
-    <ID>UnusedParameter:CustomerProfileAddressDialogs.kt$viewModel: PosViewModel</ID>
-    <ID>UnusedParameter:CustomerProfilePhoneDialogs.kt$viewModel: PosViewModel</ID>
-    <ID>UnusedParameter:CustomersTopBar.kt$viewModel: PosViewModel</ID>
-    <ID>UnusedParameter:DashboardAlertsDialog.kt$currencySymbol: String</ID>
     <ID>UnusedParameter:DashboardDrawerSections.kt$navigateWithPermission: (String) -&gt; Unit</ID>
-    <ID>UnusedParameter:DashboardDrawerSections.kt$viewModel: PosViewModel</ID>
-    <ID>UnusedParameter:InventoryTopBar.kt$viewModel: PosViewModel</ID>
-    <ID>UnusedParameter:OrderItemsReturnSelector.kt$order: Order</ID>
-    <ID>UnusedParameter:OrdersListComponents.kt$isAdmin: Boolean = false</ID>
-    <ID>UnusedParameter:OrdersListComponents.kt$onCancelOrder: () -&gt; Unit = {}</ID>
-    <ID>UnusedParameter:PrinterConnectionTab.kt$viewModel: PosViewModel</ID>
-    <ID>UnusedParameter:PrinterKitchenTab.kt$viewModel: PosViewModel</ID>
-    <ID>UnusedParameter:PrinterLivePreviewTab.kt$viewModel: PosViewModel</ID>
-    <ID>UnusedParameter:PrinterReceiptTab.kt$viewModel: PosViewModel</ID>
     <ID>UnusedParameter:ProductsViewModel.kt$ProductsViewModel$businessType: String = "GENERAL"</ID>
-    <ID>UnusedParameter:PurchaseInvoiceCard.kt$onDelete: () -&gt; Unit</ID>
-    <ID>UnusedParameter:PurchasesDialogs.kt$viewModel: PosViewModel</ID>
     <ID>UnusedParameter:QueriesPhase8PdfTest.kt$QueriesPhase8PdfTest.ShadowPdfDocument$page: PdfDocument.Page</ID>
     <ID>UnusedParameter:ResponsiveDialog.kt$modifier: Modifier = Modifier</ID>
-    <ID>UnusedParameter:SupplierAddDialog.kt$viewModel: PosViewModel</ID>
-    <ID>UnusedParameter:SupplierEditDialog.kt$viewModel: PosViewModel</ID>
-    <ID>UnusedParameter:SuppliersTopBar.kt$viewModel: PosViewModel</ID>
-    <ID>UnusedParameter:SyncSettingsScreen.kt$viewModel: PosViewModel</ID>
-    <ID>UnusedParameter:SyncSettingsState.kt$viewModel: PosViewModel</ID>
-    <ID>UnusedParameter:SyncUiHelpers.kt$viewModel: PosViewModel</ID>
-    <ID>UnusedParameter:Theme.kt$dynamicColor: Boolean = false</ID>
-    <ID>UnusedPrivateMember:PosViewModel.kt$PosViewModel$private fun hasPermission(vararg anyOf: Permission): Boolean</ID>
-    <ID>UnusedPrivateMember:PosViewModel.kt$PosViewModel$private fun isCurrentUserAdmin(): Boolean</ID>
     <ID>UnusedPrivateMember:ResponsiveDialog.kt$@Preview(name = "نافذة تابلت RTL - داكن", widthDp = 800, heightDp = 600, showBackground = true) @Composable private fun ResponsiveDialogDarkPreview()</ID>
     <ID>UnusedPrivateMember:ResponsiveDialog.kt$@Preview(name = "نافذة هاتف RTL - فاتح", widthDp = 360, heightDp = 640, showBackground = true) @Composable private fun ResponsiveDialogLightPreview()</ID>
     <ID>UnusedPrivateMember:SearchableDropdown.kt$@Preview(name = "قائمة قابلة للبحث - داكن RTL", showBackground = true) @Composable private fun SearchableStringDropdownDarkPreview()</ID>
     <ID>UnusedPrivateMember:SearchableDropdown.kt$@Preview(name = "قائمة قابلة للبحث - فاتح RTL", showBackground = true) @Composable private fun SearchableStringDropdownLightPreview()</ID>
-    <ID>UnusedPrivateProperty:AddEditProductDialog.kt$var categoryExpanded by rememberSaveable { mutableStateOf(false) }</ID>
-    <ID>UnusedPrivateProperty:CloseShiftDialog.kt$val isSurplus = diff &gt; 0.01</ID>
-    <ID>UnusedPrivateProperty:DashboardScreen.kt$val createBackupLauncher = rememberLauncherForActivityResult( contract = ActivityResultContracts.CreateDocument("application/json"), ) { uri: Uri? -&gt; val backupJson = uiState.pendingBackupJson if (uri != null &amp;&amp; backupJson != null) { val success = BackupHelper.writeTextToUri(context, uri, backupJson) if (success) { Toast.makeText(context, context.getString(R.string.dashboard_screen_1), Toast.LENGTH_LONG).show() } } uiState.pendingBackupJson = null }</ID>
-    <ID>UnusedPrivateProperty:DashboardScreen.kt$val restoreBackupLauncher = rememberLauncherForActivityResult( contract = ActivityResultContracts.OpenDocument(), ) { uri: Uri? -&gt; if (uri != null) { val content = BackupHelper.readTextFromUri(context, uri) if (!content.isNullOrBlank()) { syncBackupViewModel.restoreFullBackup(content) { success, msg -&gt; Toast.makeText(context, msg, Toast.LENGTH_LONG).show() } } } }</ID>
-    <ID>UnusedPrivateProperty:EscPosHelper.kt$EscPosHelper$private val CMD_ALIGN_CENTER = byteArrayOf(ESC, 0x61, 0x01)</ID>
-    <ID>UnusedPrivateProperty:EscPosHelper.kt$EscPosHelper$private val CMD_ALIGN_LEFT = byteArrayOf(ESC, 0x61, 0x00)</ID>
-    <ID>UnusedPrivateProperty:EscPosHelper.kt$EscPosHelper$private val CMD_ALIGN_RIGHT = byteArrayOf(ESC, 0x61, 0x02)</ID>
-    <ID>UnusedPrivateProperty:EscPosHelper.kt$EscPosHelper$private val CMD_BOLD_OFF = byteArrayOf(ESC, 0x45, 0x00)</ID>
-    <ID>UnusedPrivateProperty:EscPosHelper.kt$EscPosHelper$private val CMD_BOLD_ON = byteArrayOf(ESC, 0x45, 0x01)</ID>
-    <ID>UnusedPrivateProperty:EscPosHelper.kt$EscPosHelper$private val CMD_DOUBLE_SIZE_OFF = byteArrayOf(GS, 0x21, 0x00)</ID>
-    <ID>UnusedPrivateProperty:EscPosHelper.kt$EscPosHelper$private val CMD_DOUBLE_SIZE_ON = byteArrayOf(GS, 0x21, 0x11)</ID>
-    <ID>UnusedPrivateProperty:EscPosHelper.kt$EscPosHelper$private val CMD_INIT = byteArrayOf(ESC, 0x40)</ID>
-    <ID>UnusedPrivateProperty:EscPosHelper.kt$EscPosHelper$private val LF: Byte = 0x0A</ID>
     <ID>UnusedPrivateProperty:FinancialMathComprehensiveTest.kt$FinancialMathComprehensiveTest.Companion$private const val CATEGORY_MEALS_AND_BURGERS = "الوجبات والبرجر"</ID>
-    <ID>UnusedPrivateProperty:LoginScreen.kt$var dropdownExpanded by rememberSaveable { mutableStateOf(false) }</ID>
-    <ID>UnusedPrivateProperty:PastShiftItemCard.kt$val isSurplus = diff &gt; 0.01</ID>
-    <ID>UnusedPrivateProperty:PosViewModel.kt$PosViewModel$// نصوص التقارير في ReportOperations؛ هنا واجهة عامة ثابتة تفوّض إليه. private val reports = ReportOperations { _appSettings.value }</ID>
     <ID>UnusedPrivateProperty:ProductionReadyPosTest.kt$ProductionReadyPosTest$val adminUser = User( id = 1, username = "admin", displayName = "Admin", passwordHash = PasswordHasher.hash("Password123"), role = "ADMIN", canAccessSettings = true, isActive = true, )</ID>
     <ID>UnusedPrivateProperty:ProductionReadyPosTest.kt$ProductionReadyPosTest$val cashierUser = User( id = 2, username = "cashier", displayName = "Cashier", passwordHash = PasswordHasher.hash("Password123"), role = "CASHIER", canAccessSettings = false, isActive = true, )</ID>
     <ID>UnusedPrivateProperty:ProductionReadyPosTest.kt$ProductionReadyPosTest$val customerPoints = 200 // 1 point = 0.5 currency unit (example)</ID>
@@ -2206,11 +2152,6 @@
     <ID>UnusedPrivateProperty:ProductionReadyPosTest.kt$ProductionReadyPosTest$val originalSale = 1000.0</ID>
     <ID>UnusedPrivateProperty:ProductionReadyPosTest.kt$ProductionReadyPosTest$val refundAmount = 200.0</ID>
     <ID>UnusedPrivateProperty:ReceiptBitmapRenderer.kt$ReceiptBitmapRenderer$copy</ID>
-    <ID>UnusedPrivateProperty:RecipeEngineScreen.kt$val context = LocalContext.current</ID>
-    <ID>UnusedPrivateProperty:RecipeEngineScreen.kt$var expanded by rememberSaveable { mutableStateOf(false) }</ID>
-    <ID>UnusedPrivateProperty:ReportsDateRange.kt$val now = Calendar.getInstance()</ID>
-    <ID>UnusedPrivateProperty:ReturnsScreen.kt$val context = LocalContext.current</ID>
-    <ID>UnusedPrivateProperty:ScannerViewfinderOverlay.kt$val animatedBoxWidth by animateDpAsState( targetValue = targetWidthDp, animationSpec = tween(durationMillis = 300), label = "box_width", )</ID>
     <ID>UseCheckOrError:QueriesPhase8PdfTest.kt$QueriesPhase8PdfTest.ShadowPdfDocument$throw IllegalStateException("document is closed!")</ID>
     <ID>UseCheckOrError:StockLedgerTest.kt$StockLedgerTest$throw IllegalStateException("Order not found with id $orderId")</ID>
     <ID>UseCheckOrError:StockLedgerTest.kt$StockLedgerTest$throw IllegalStateException("Product not found for id $prodId")</ID>
@@ -2232,7 +2173,6 @@
     <ID>VariableNaming:CartOperations.kt$CartOperations$internal val _redeemedPoints = state.redeemedPoints</ID>
     <ID>VariableNaming:CartOperations.kt$CartOperations$internal val _selectedCustomer = state.selectedCustomer</ID>
     <ID>VariableNaming:PrinterEscPosCommands.kt$PrinterEscPosCommands$internal val CMD_ALIGN_CENTER = byteArrayOf(ESC, 0x61, 0x01)</ID>
-    <ID>VariableNaming:PrinterEscPosCommands.kt$PrinterEscPosCommands$internal val CMD_ALIGN_LEFT = byteArrayOf(ESC, 0x61, 0x00)</ID>
     <ID>VariableNaming:PrinterEscPosCommands.kt$PrinterEscPosCommands$internal val CMD_ALIGN_RIGHT = byteArrayOf(ESC, 0x61, 0x02)</ID>
     <ID>VariableNaming:PrinterEscPosCommands.kt$PrinterEscPosCommands$internal val CMD_BOLD_OFF = byteArrayOf(ESC, 0x45, 0x00)</ID>
     <ID>VariableNaming:PrinterEscPosCommands.kt$PrinterEscPosCommands$internal val CMD_BOLD_ON = byteArrayOf(ESC, 0x45, 0x01)</ID>
@@ -2241,7 +2181,6 @@
     <ID>VariableNaming:PrinterEscPosCommands.kt$PrinterEscPosCommands$internal val CMD_DOUBLE_SIZE_ON = byteArrayOf(GS, 0x21, 0x11)</ID>
     <ID>VariableNaming:PrinterEscPosCommands.kt$PrinterEscPosCommands$internal val CMD_INIT = byteArrayOf(ESC, 0x40)</ID>
     <ID>VariableNaming:PrinterEscPosCommands.kt$PrinterEscPosCommands$internal val CMD_KICK_DRAWER = byteArrayOf(ESC, 0x70, 0x00, 0x19, (0xFA).toByte())</ID>
-    <ID>VariableNaming:PrinterEscPosCommands.kt$PrinterEscPosCommands$internal val CMD_SELECT_CODEPAGE_CP864 = byteArrayOf(ESC, 0x74, 22) // CP864 (Arabic)</ID>
     <ID>VariableNaming:PrinterEscPosCommands.kt$PrinterEscPosCommands$internal val CMD_SELECT_CODEPAGE_W1256 = byteArrayOf(ESC, 0x74, 70) // Windows-1256 (Arabic)</ID>
     <ID>VariableNaming:PrinterEscPosCommands.kt$PrinterEscPosCommands$internal val ESC: Byte = 0x1B</ID>
     <ID>VariableNaming:PrinterEscPosCommands.kt$PrinterEscPosCommands$internal val GS: Byte = 0x1D</ID>

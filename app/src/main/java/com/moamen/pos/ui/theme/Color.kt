@@ -9,31 +9,23 @@ import androidx.compose.ui.graphics.Color
 // IBM Carbon Blues
 val CarbonBlue10 = Color(0xFFEDF5FF)
 val CarbonBlue20 = Color(0xFFD0E2FF)
-val CarbonBlue30 = Color(0xFFA6C8FF)
-val CarbonBlue40 = Color(0xFF78A9FF)
 val CarbonBlue50 = Color(0xFF4589FF)
 val CarbonBlue60 = Color(0xFF0F62FE) // Signature Carbon Interactive Primary
-val CarbonBlue70 = Color(0xFF0043CE)
 val CarbonBlue80 = Color(0xFF002D9C)
 val CarbonBlue90 = Color(0xFF001D6C)
-val CarbonBlue100 = Color(0xFF001141)
 
 // IBM Carbon Grays (Neutral scale)
 val CarbonWhite = Color(0xFFFFFFFF)
 val CarbonGray10 = Color(0xFFF4F4F4)
-val CarbonGray20 = Color(0xFFE0E0E0)
 val CarbonGray30 = Color(0xFFC6C6C6)
-val CarbonGray40 = Color(0xFFA8A8A8)
 val CarbonGray50 = Color(0xFF8D8D8D)
 val CarbonGray60 = Color(0xFF6F6F6F)
-val CarbonGray70 = Color(0xFF525252)
 val CarbonGray80 = Color(0xFF393939)
 val CarbonGray90 = Color(0xFF262626)
 val CarbonGray100 = Color(0xFF161616) // Carbon Dark Background
 
 // IBM Carbon Support Colors
 val CarbonGreen40 = Color(0xFF42BE65)
-val CarbonGreen50 = Color(0xFF24A148)
 val CarbonGreen60 = Color(0xFF198038)
 
 val CarbonRed50 = Color(0xFFFA4D56)
@@ -42,16 +34,11 @@ val CarbonRed80 = Color(0xFF8C1D24)
 val CarbonRed90 = Color(0xFF750E13)
 
 val CarbonYellow30 = Color(0xFFF1C21B)
-val CarbonYellow40 = Color(0xFFD2A106)
 
 val CarbonCyan40 = Color(0xFF33B1FF)
 val CarbonCyan50 = Color(0xFF1192E8)
 
-val CarbonPurple50 = Color(0xFFA56EFF)
 val CarbonPurple60 = Color(0xFF8A3FFC)
-
-val CarbonTeal40 = Color(0xFF08BDBA)
-val CarbonTeal50 = Color(0xFF009D9A)
 
 // Repeated UI colors; existing Carbon tokens are reused when the ARGB already matches.
 val Rose600 = Color(0xFFE11D48)
@@ -150,7 +137,6 @@ val Slate600Overlay20 = Color(0x33475569)
 // Mapped POS Core Semantic Palette (IBM Carbon)
 // ==========================================
 val PosPrimary = CarbonBlue60
-val PosPrimaryDark = CarbonBlue80
 val PosSecondary = CarbonCyan50
 val PosAccent = CarbonPurple60
 val PosSuccess = CarbonGreen60

@@ -1,7 +1,5 @@
 package com.moamen.pos.util
 
-import androidx.core.graphics.get
-
 /**
  * محرك تشكيل وعكس النصوص العربية المتوافق مع طابعات الإيصالات الحرارية ESC/POS
  * (Bluetooth / Network / USB).
@@ -144,49 +142,6 @@ object ArabicEscPosHelper {
     fun processForWindows1256(text: String): String {
         val cleaned = sanitizeEmojis(text)
         return reverseArabicRuns(cleaned)
-    }
-
-    /**
-     * تحويل صورة Bitmap أحادية اللون إلى أوامر ESC/POS Raster (GS v 0) متوافقة 100% مع كافة الطابعات الحرارية
-     */
-    fun convertBitmapToEscPosRaster(bitmap: android.graphics.Bitmap): ByteArray {
-        val width = bitmap.width
-        val height = bitmap.height
-        val widthBytes = (width + 7) / 8
-        val out = java.io.ByteArrayOutputStream()
-        // ESC @ (Initialize)
-        out.write(0x1B)
-        out.write(0x40)
-        // GS v 0 0 xL xH yL yH
-        out.write(0x1D)
-        out.write(0x76)
-        out.write(0x30)
-        out.write(0x00)
-        out.write(widthBytes % 256)
-        out.write(widthBytes / 256)
-        out.write(height % 256)
-        out.write(height / 256)
-
-        for (y in 0 until height) {
-            for (xByte in 0 until widthBytes) {
-                var byteVal = 0
-                for (bit in 0 until 8) {
-                    val x = xByte * 8 + bit
-                    if (x < width) {
-                        val pixel = bitmap[x, y]
-                        val r = (pixel shr 16) and 0xFF
-                        val g = (pixel shr 8) and 0xFF
-                        val b = pixel and 0xFF
-                        val luminance = (0.299 * r + 0.587 * g + 0.114 * b).toInt()
-                        if (luminance < 160) {
-                            byteVal = byteVal or (1 shl (7 - bit))
-                        }
-                    }
-                }
-                out.write(byteVal)
-            }
-        }
-        return out.toByteArray()
     }
 
     /**

@@ -200,7 +200,7 @@ fun CartCustomerCard(
         CartContactDropdownField(
             label = stringResource(R.string.pos_cart_customer_card_6),
             icon = Icons.Default.Phone,
-            options = customerPhoneOptions(customerForCard, viewModel),
+            options = customerPhoneOptions(customerForCard),
             selected = uiState.customerPhoneInput,
             onSelect = { phone ->
                 uiState.customerPhoneInput = phone

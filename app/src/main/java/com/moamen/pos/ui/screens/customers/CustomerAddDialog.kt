@@ -45,14 +45,12 @@ import androidx.compose.ui.window.DialogProperties
 import com.moamen.pos.R
 import com.moamen.pos.ui.theme.PosPrimary
 import com.moamen.pos.ui.viewmodel.PartiesViewModel
-import com.moamen.pos.ui.viewmodel.PosViewModel
 import org.koin.androidx.compose.koinViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun CustomerAddDialog(
     uiState: CustomersScreenState,
-    viewModel: PosViewModel,
     context: Context,
 ) {
     val partiesViewModel: PartiesViewModel = koinViewModel()

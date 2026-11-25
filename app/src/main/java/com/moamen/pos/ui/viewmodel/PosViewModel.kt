@@ -26,7 +26,6 @@ import com.moamen.pos.util.Money
 import com.moamen.pos.util.PrinterConfigManager
 import com.moamen.pos.util.PrinterSettings
 import com.moamen.pos.util.Qty
-import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -58,12 +57,8 @@ class PosViewModel(
     private val _currentUser = sessionState.currentUser
     val currentUser: StateFlow<User?> = _currentUser.asStateFlow()
 
-    // الصلاحيات في PermissionGate؛ هذه الدالة تفوّض إليه فتبقى كل نقاط الاستدعاء كما هي.
+    // الصلاحيات في PermissionGate.
     private val permissions = PermissionGate { _currentUser.value }
-
-    private fun hasPermission(vararg anyOf: Permission): Boolean = permissions.has(*anyOf)
-
-    private fun isCurrentUserAdmin(): Boolean = permissions.isAdmin()
 
     // --- Product Add-ons & Modifiers Management (Moved up to prevent uninitialized property Flow combine NPE) ---
     private val _allProductAddons = MutableStateFlow<List<ProductAddon>>(emptyList())
@@ -493,7 +488,4 @@ class PosViewModel(
         order: Order,
         onSuccess: () -> Unit,
     ) = cartOps.loadOrderForEdit(order, onSuccess)
-
-    // نصوص التقارير في ReportOperations؛ هنا واجهة عامة ثابتة تفوّض إليه.
-    private val reports = ReportOperations { _appSettings.value }
 }

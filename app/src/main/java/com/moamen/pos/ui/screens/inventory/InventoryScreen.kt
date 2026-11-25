@@ -114,7 +114,6 @@ fun InventoryScreen(
     Scaffold(
         topBar = {
             InventoryTopBar(
-                viewModel = viewModel,
                 inventoryViewModel = inventoryViewModel,
                 uiState = uiState,
                 appSettings = appSettings,

@@ -27,7 +27,6 @@ data class IncomingCallData(
     val totalSpent: Long = 0L,
     val lastOrderDate: String? = null,
     val lastOrderSummary: String = "",
-    val isDismissed: Boolean = false,
 )
 
 /**

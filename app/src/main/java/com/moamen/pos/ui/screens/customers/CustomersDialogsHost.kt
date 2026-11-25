@@ -66,7 +66,6 @@ fun CustomersDialogsHost(
         CustomerEditDialog(
             customerForEdit = customerForEdit,
             uiState = uiState,
-            viewModel = viewModel,
             customersViewModel = customersViewModel,
             context = context,
         )
@@ -75,7 +74,6 @@ fun CustomersDialogsHost(
     if (uiState.showAddDialog) {
         CustomerAddDialog(
             uiState = uiState,
-            viewModel = viewModel,
             context = context,
         )
     }

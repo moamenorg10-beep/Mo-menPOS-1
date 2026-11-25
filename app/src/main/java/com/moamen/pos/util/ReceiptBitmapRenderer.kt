@@ -95,7 +95,6 @@ object ReceiptBitmapRenderer {
         order: Order,
         items: List<OrderItem>,
         settings: PrinterSettings,
-        currencySymbol: String,
         cashierName: String,
     ): Bitmap {
         val width = widthPx(settings)
@@ -108,12 +107,12 @@ object ReceiptBitmapRenderer {
         try {
             // المرور الأول لحساب الطول فقط (الرسم خارج حدود الصورة بيتجاهل)، والتاني للرسم الفعلي.
             val scratch = createBitmap(1, 1)
-            val height = draw(Canvas(scratch), width, order, items, settings, currencySymbol, cashierName, logoBmp)
+            val height = draw(Canvas(scratch), width, order, items, settings, cashierName, logoBmp)
             scratch.recycle()
             val bmp = createBitmap(width, height)
             val canvas = Canvas(bmp)
             canvas.drawColor(WHITE)
-            draw(canvas, width, order, items, settings, currencySymbol, cashierName, logoBmp)
+            draw(canvas, width, order, items, settings, cashierName, logoBmp)
             return bmp
         } finally {
             logoBmp?.recycle()
@@ -135,8 +134,7 @@ object ReceiptBitmapRenderer {
         width: Int,
         order: Order,
         items: List<OrderItem>,
-        settings: PrinterSettings,
-        @Suppress("UNUSED_PARAMETER") currencySymbol: String, // واجهة الرسم تقبل الرمز لكن هذا التصميم لا يعرضه داخل الصفوف
+        settings: PrinterSettings, // واجهة الرسم تقبل الرمز لكن هذا التصميم لا يعرضه داخل الصفوف
         cashierName: String,
         logoBmp: Bitmap? = null,
     ): Int {
@@ -627,10 +625,9 @@ object ReceiptBitmapRenderer {
         order: Order,
         items: List<OrderItem>,
         settings: PrinterSettings,
-        currencySymbol: String,
         cashierName: String,
     ): ByteArray {
-        val bmp = render(order, items, settings, currencySymbol, cashierName)
+        val bmp = render(order, items, settings, cashierName)
         val raster =
             try {
                 RasterEncoder.toRasterBytes(bmp, settings.rasterMode, settings.rasterThreshold)

@@ -1,9 +1,6 @@
 package com.moamen.pos.ui.screens.dashboard
 
-import android.net.Uri
 import android.widget.Toast
-import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
@@ -29,17 +26,13 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.moamen.pos.R
 import com.moamen.pos.data.model.CashTxType
 import com.moamen.pos.data.model.ProductView
-import com.moamen.pos.data.model.StockItem
-import com.moamen.pos.ui.components.activitySyncBackupViewModel
 import com.moamen.pos.ui.viewmodel.InventoryViewModel
 import com.moamen.pos.ui.viewmodel.PosViewModel
 import com.moamen.pos.ui.viewmodel.ProductsViewModel
 import com.moamen.pos.ui.viewmodel.SessionViewModel
 import com.moamen.pos.ui.viewmodel.ShiftsViewModel
-import com.moamen.pos.util.BackupHelper
 import org.koin.androidx.compose.koinViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -48,7 +41,6 @@ fun DashboardScreen(
     viewModel: PosViewModel,
     onNavigate: (String) -> Unit,
 ) {
-    val syncBackupViewModel = activitySyncBackupViewModel()
     val context = LocalContext.current
     val drawerState = rememberDrawerState(initialValue = DrawerValue.Closed)
     val scope = rememberCoroutineScope()
@@ -114,34 +106,6 @@ fun DashboardScreen(
 
     val totalAlertsCount = (if (appSettings.enableLowStockBadge) lowStockItems.size else 0) + nearExpiryProducts.size
 
-    val createBackupLauncher =
-        rememberLauncherForActivityResult(
-            contract = ActivityResultContracts.CreateDocument("application/json"),
-        ) { uri: Uri? ->
-            val backupJson = uiState.pendingBackupJson
-            if (uri != null && backupJson != null) {
-                val success = BackupHelper.writeTextToUri(context, uri, backupJson)
-                if (success) {
-                    Toast.makeText(context, context.getString(R.string.dashboard_screen_1), Toast.LENGTH_LONG).show()
-                }
-            }
-            uiState.pendingBackupJson = null
-        }
-
-    val restoreBackupLauncher =
-        rememberLauncherForActivityResult(
-            contract = ActivityResultContracts.OpenDocument(),
-        ) { uri: Uri? ->
-            if (uri != null) {
-                val content = BackupHelper.readTextFromUri(context, uri)
-                if (!content.isNullOrBlank()) {
-                    syncBackupViewModel.restoreFullBackup(content) { success, msg ->
-                        Toast.makeText(context, msg, Toast.LENGTH_LONG).show()
-                    }
-                }
-            }
-        }
-
     // بطاقات التطبيق الرئيسية بتصميم أيقونات iOS الكبيرة والفاخرة مع دعم التفعيل والتعطيل
     val allDashboardItems =
         buildDashboardItems(
@@ -162,7 +126,6 @@ fun DashboardScreen(
             DashboardDrawerContent(
                 drawerState = drawerState,
                 scope = scope,
-                viewModel = viewModel,
                 appSettings = appSettings,
                 currentUser = currentUser,
                 activeShift = activeShift,
@@ -212,7 +175,6 @@ fun DashboardScreen(
         DashboardDialogsHost(
             viewModel = viewModel,
             uiState = uiState,
-            appSettings = appSettings,
             lowStockItems = lowStockItems,
             lowStockProducts = lowStockProducts,
             nearExpiryProducts = nearExpiryProducts,

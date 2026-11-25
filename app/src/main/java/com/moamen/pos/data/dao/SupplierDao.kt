@@ -21,10 +21,6 @@ interface SupplierDao : ExpenseCashDao {
     @Query("SELECT * FROM suppliers WHERE isActive = 1 AND deletedAt IS NULL ORDER BY name ASC")
     fun getAllSuppliers(): Flow<List<Supplier>>
 
-    /** الموردون الموقوفون (لإعادة التفعيل). */
-    @Query("SELECT * FROM suppliers WHERE isActive = 0 AND deletedAt IS NULL ORDER BY name ASC")
-    fun getInactiveSuppliers(): Flow<List<Supplier>>
-
     /** **كل** الصفوف بما فيها الموقوف (النسخ الاحتياطي والبحث بالمعرّف في التاريخ). لا تُفلتر. */
     @Query("SELECT * FROM suppliers ORDER BY name ASC")
     suspend fun getAllSuppliersSync(): List<Supplier>

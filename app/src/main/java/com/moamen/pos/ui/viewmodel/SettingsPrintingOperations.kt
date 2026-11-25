@@ -204,11 +204,10 @@ internal class SettingsPrintingOperations(
         val settings = PrinterConfigManager.getSettings(context).also { _printerSettings.value = it }
         // الصورة (الجدول) لكل المقاسات؛ النص فقط لو المستخدم اختار "نص عادي".
         if (settings.receiptStyle == "TEXT") return null
-        val currency = _appSettings.value.currencySymbol
         val cashier = cashierNameFor(order)
         return withContext(Dispatchers.Default) {
             runCatching {
-                ReceiptBitmapRenderer.render(order, items, settings, currency, cashier)
+                ReceiptBitmapRenderer.render(order, items, settings, cashier)
             }.getOrNull()
         }
     }

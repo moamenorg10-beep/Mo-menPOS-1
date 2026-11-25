@@ -20,7 +20,6 @@ fun reportFilterRange(
     customStart: Long,
     customEnd: Long,
 ): Pair<Long, Long> {
-    val now = Calendar.getInstance()
     return when (preset) {
         ReportDateFilterPreset.TODAY -> {
             val start =

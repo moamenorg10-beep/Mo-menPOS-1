@@ -134,9 +134,7 @@ fun AppSettingsScreen(
         topBar = {
             AppSettingsTopBar(
                 uiState = uiState,
-                context = context,
                 onBack = onBack,
-                applyAndSave = ::applyAndSave,
             )
         },
     ) { paddingValues ->
@@ -144,7 +142,6 @@ fun AppSettingsScreen(
             paddingValues = paddingValues,
             uiState = uiState,
             context = context,
-            viewModel = viewModel,
             onBack = onBack,
             applyAndSave = ::applyAndSave,
             pickLogoLauncher = pickLogoLauncher,

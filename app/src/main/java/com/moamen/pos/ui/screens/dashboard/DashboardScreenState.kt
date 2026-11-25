@@ -5,11 +5,10 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 
 /**
- * حالة شاشة الرئيسية: نوافذ الحوارات الظاهرة وملف النسخة الاحتياطية المؤقت قبل حفظه.
+ * حالة شاشة الرئيسية: نوافذ الحوارات الظاهرة.
  * تُنشأ مرة في DashboardScreen وتُمرَّر إلى الأجزاء كما هي، فتبقى القراءة والكتابة على الحقول نفسها.
  */
 class DashboardScreenState {
-    var pendingBackupJson by mutableStateOf<String?>(null)
     var showAlertsDialog by mutableStateOf(false)
     var showCancelInvoiceDialog by mutableStateOf(false)
     var showEditInvoiceDialog by mutableStateOf(false)

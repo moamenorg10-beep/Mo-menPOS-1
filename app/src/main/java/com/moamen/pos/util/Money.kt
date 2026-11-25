@@ -17,7 +17,6 @@ import java.util.Locale
  */
 object Money {
     const val QIRSH_PER_UNIT = 100L
-    const val MILLI_QIRSH_PER_QIRSH = 1000L
     const val MILLI_QIRSH_PER_UNIT = 100_000L
 
     private val BD_100 = BigDecimal.valueOf(100)
@@ -111,11 +110,6 @@ object Money {
             .valueOf(milliQirsh)
             .divide(BD_1000, 0, RoundingMode.HALF_UP)
             .longValueExact()
-
-    /**
-     * Converts Qirsh to Milli-Qirsh.
-     */
-    fun qirshToMilliQirsh(qirsh: Long): Long = qirsh * MILLI_QIRSH_PER_QIRSH
 
     /**
      * Calculates line subtotal in Qirsh:

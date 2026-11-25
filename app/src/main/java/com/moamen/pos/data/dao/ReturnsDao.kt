@@ -36,16 +36,10 @@ interface ReturnsDao : OrderDao {
     suspend fun getReturnItemsForReturnIdsSync(returnIds: List<Long>): List<ReturnItem>
 
     @Query("SELECT * FROM return_items WHERE returnTransactionId = :returnId")
-    fun getReturnItemsForReturn(returnId: Long): Flow<List<ReturnItem>>
-
-    @Query("SELECT * FROM return_items WHERE returnTransactionId = :returnId")
     suspend fun getReturnItemsForReturnSync(returnId: Long): List<ReturnItem>
 
     @Query("SELECT * FROM return_items")
     suspend fun getAllReturnItemsSync(): List<ReturnItem>
-
-    @Query("SELECT * FROM return_items")
-    fun observeAllReturnItems(): Flow<List<ReturnItem>>
 
     // ABORT (لا REPLACE): انظر OrderDao.insertOrder.
     @Insert(onConflict = OnConflictStrategy.ABORT)

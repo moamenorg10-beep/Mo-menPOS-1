@@ -268,7 +268,6 @@ fun LazyListScope.ReturnInvoiceDetailsItem(
 }
 
 fun LazyListScope.ReturnItemsSelectionItem(
-    order: Order,
     orderItems: List<OrderItem>,
     returnedQuantities: MutableMap<Long, Long>,
     maxQuantities: Map<Long, Long>,
@@ -320,7 +319,6 @@ fun LazyListScope.ReturnItemsSelectionItem(
                 Spacer(modifier = Modifier.height(12.dp))
 
                 OrderItemsReturnSelector(
-                    order = order,
                     orderItems = orderItems,
                     returnedQuantities = returnedQuantities,
                     maxQuantities = maxQuantities,

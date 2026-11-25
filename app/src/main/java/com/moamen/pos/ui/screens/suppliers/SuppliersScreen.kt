@@ -99,7 +99,6 @@ fun SuppliersScreen(
     Scaffold(
         topBar = {
             SuppliersTopBar(
-                viewModel = viewModel,
                 uiState = uiState,
                 createCsvLauncher = createCsvLauncher,
                 importCsvLauncher = importCsvLauncher,

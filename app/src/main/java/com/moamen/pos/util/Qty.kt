@@ -14,9 +14,6 @@ object Qty {
     const val FACTOR = 1000L
     val BD_FACTOR: BigDecimal = BigDecimal.valueOf(FACTOR)
 
-    val ZERO = 0L
-    val ONE = 1000L
-
     /**
      * Converts a Double quantity (e.g. 1.5) to milli-units (1500L).
      */

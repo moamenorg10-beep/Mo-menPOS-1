@@ -86,12 +86,6 @@ object SyncSwitchPolicy {
     /** الشبكة مسموحة في حالة واحدة فقط. التعطيل لا يُخرج أي طلب. */
     fun allowsNetwork(mode: SyncMode): Boolean = mode == SyncMode.ENABLED
 
-    /**
-     * التقاط التغييرات المحلية شرطه وجود متجر لا تفعيل المزامنة، فلا يضيع شيء أثناء الإيقاف.
-     * (مرآة لشرط المشغّلات؛ تُستعمل في الاختبارات والتوثيق.)
-     */
-    fun capturesChanges(storeId: String): Boolean = storeId.isNotBlank()
-
     /** المفتاح للمدير صاحب صلاحية الإعدادات فقط (شرط ربط Drive نفسه). غيره يرى الحالة للقراءة. */
     fun canChangeSwitch(
         isAdmin: Boolean,

@@ -22,13 +22,11 @@ import androidx.compose.ui.res.stringResource
 import com.moamen.pos.R
 import com.moamen.pos.data.model.Customer
 import com.moamen.pos.ui.viewmodel.PartiesViewModel
-import com.moamen.pos.ui.viewmodel.PosViewModel
 import org.koin.androidx.compose.koinViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun CustomerProfileAddressDialogs(
-    viewModel: PosViewModel,
     liveCustomer: Customer,
     uiState: CustomerProfileState,
 ) {

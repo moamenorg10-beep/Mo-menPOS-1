@@ -34,7 +34,6 @@ import com.moamen.pos.ui.icons.Storefront
 import com.moamen.pos.ui.icons.Undo
 import com.moamen.pos.ui.icons.VpnKey
 import com.moamen.pos.ui.screens.shareApp
-import com.moamen.pos.ui.viewmodel.PosViewModel
 import com.moamen.pos.util.AppSettings
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
@@ -103,7 +102,6 @@ fun LazyListScope.DashboardDrawerInvoiceSection(
 fun LazyListScope.DashboardDrawerOperationsSection(
     scope: CoroutineScope,
     drawerState: DrawerState,
-    viewModel: PosViewModel,
     appSettings: AppSettings,
     activeShift: Shift?,
     products: List<Product>,
@@ -230,7 +228,6 @@ fun LazyListScope.DashboardDrawerBackupSection(
     appSettings: AppSettings,
     uiState: DashboardScreenState,
     onNavigate: (String) -> Unit,
-    navigateWithPermission: (String) -> Unit,
     context: Context,
 ) {
     // ==========================================

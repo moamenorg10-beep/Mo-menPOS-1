@@ -152,13 +152,6 @@ class KitchenDisplayRulesTest {
     }
 
     @Test
-    fun nextStatus_walksNewPreparingReady() {
-        assertEquals(KitchenItemStatus.PREPARING, KitchenDisplayRules.nextStatus(KitchenItemStatus.NEW))
-        assertEquals(KitchenItemStatus.READY, KitchenDisplayRules.nextStatus(KitchenItemStatus.PREPARING))
-        assertNull(KitchenDisplayRules.nextStatus(KitchenItemStatus.READY))
-    }
-
-    @Test
     fun withStatus_updatesOnlyTheTargetLine_andSetsReadyAt() {
         val t = ticket(line(1, 60), line(2, 60))
         val after = KitchenDisplayRules.withStatus(t, KitchenLineRef(1L, null, 1), KitchenItemStatus.READY, now = 77L)

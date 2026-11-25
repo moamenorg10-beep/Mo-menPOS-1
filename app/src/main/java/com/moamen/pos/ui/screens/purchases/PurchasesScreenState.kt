@@ -36,9 +36,6 @@ class PurchasesScreenState {
     var selectedPurchaseUnit by mutableStateOf<UnitConversion?>(null)
     var showQuickAddSupplierDialog by mutableStateOf(false)
     var showQuickAddIngredientDialog by mutableStateOf(false)
-    var selectedInvoiceForDetails by mutableStateOf<PurchaseInvoice?>(null)
     var invoicePendingDelete by mutableStateOf<PurchaseInvoice?>(null)
     var receiptToView by mutableStateOf<String?>(null)
-    var supplierDropdownExpanded by mutableStateOf(false)
-    var ingredientDropdownExpanded by mutableStateOf(false)
 }

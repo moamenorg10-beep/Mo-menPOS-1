@@ -41,7 +41,6 @@ fun CustomerProfileDialog(
     val extraAddresses by customersViewModel.observeAddresses(liveCustomer.id).collectAsStateWithLifecycle(initialValue = emptyList())
 
     CustomerProfileSubDialogs(
-        viewModel = viewModel,
         liveCustomer = liveCustomer,
         currencySymbol = currencySymbol,
         debtContext = debtContext,

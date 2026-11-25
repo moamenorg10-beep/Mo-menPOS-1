@@ -176,7 +176,6 @@ fun AddEditProductDialog(
         onDismiss()
     }
 
-    var categoryExpanded by rememberSaveable { mutableStateOf(false) }
     var trackingModeExpanded by rememberSaveable { mutableStateOf(false) }
     var showCameraScannerModal by rememberSaveable { mutableStateOf(false) }
 

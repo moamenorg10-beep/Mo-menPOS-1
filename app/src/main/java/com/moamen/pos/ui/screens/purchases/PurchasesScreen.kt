@@ -237,5 +237,5 @@ fun PurchasesScreen(
         }
     }
 
-    PurchasesDialogs(uiState = uiState, viewModel = viewModel, inventoryViewModel = inventoryViewModel, suppliersViewModel = suppliersViewModel, stockItems = stockItems, productViews = productViews, context = context)
+    PurchasesDialogs(uiState = uiState, inventoryViewModel = inventoryViewModel, suppliersViewModel = suppliersViewModel, stockItems = stockItems, productViews = productViews, context = context)
 }

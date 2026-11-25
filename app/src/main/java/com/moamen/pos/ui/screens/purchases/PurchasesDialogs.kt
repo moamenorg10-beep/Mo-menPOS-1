@@ -14,7 +14,6 @@ import com.moamen.pos.ui.screens.ReceiptDialog
 import com.moamen.pos.ui.screens.barcode.BarcodeScannerModal
 import com.moamen.pos.ui.viewmodel.InventoryViewModel
 import com.moamen.pos.ui.viewmodel.PartiesViewModel
-import com.moamen.pos.ui.viewmodel.PosViewModel
 import com.moamen.pos.ui.viewmodel.SuppliersViewModel
 import com.moamen.pos.util.Money
 import com.moamen.pos.util.invoiceNumberLtr
@@ -24,7 +23,6 @@ import org.koin.androidx.compose.koinViewModel
 @Composable
 fun PurchasesDialogs(
     uiState: PurchasesScreenState,
-    viewModel: PosViewModel,
     inventoryViewModel: InventoryViewModel,
     suppliersViewModel: SuppliersViewModel,
     stockItems: List<StockItem>,

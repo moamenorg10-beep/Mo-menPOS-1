@@ -91,7 +91,6 @@ class ReceiptLogoToggleTest {
                 order = testOrder,
                 items = testItems,
                 settings = settings,
-                currencySymbol = "ج.م",
                 cashierName = "كاشير 1",
             )
 
@@ -116,7 +115,6 @@ class ReceiptLogoToggleTest {
                 order = testOrder,
                 items = testItems,
                 settings = settings,
-                currencySymbol = "ج.م",
                 cashierName = "كاشير 1",
             )
 
@@ -151,7 +149,6 @@ class ReceiptLogoToggleTest {
                     order = testOrder,
                     items = testItems,
                     settings = settings,
-                    currencySymbol = "ج.م",
                     cashierName = "كاشير 1",
                 )
 
@@ -171,7 +168,6 @@ class ReceiptLogoToggleTest {
                 testOrder,
                 testItems,
                 settingsDisabled,
-                "ج.م",
                 "كاشير 1",
             )
         assertTrue(bytesDisabled.isNotEmpty())
@@ -182,7 +178,6 @@ class ReceiptLogoToggleTest {
                 testOrder,
                 testItems,
                 settingsEnabled,
-                "ج.م",
                 "كاشير 1",
             )
         assertTrue(bytesEnabled.isNotEmpty())

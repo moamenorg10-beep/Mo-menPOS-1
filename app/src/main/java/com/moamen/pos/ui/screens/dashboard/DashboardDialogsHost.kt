@@ -10,13 +10,11 @@ import com.moamen.pos.ui.screens.HelpSupportDialog
 import com.moamen.pos.ui.screens.LicenseActivationDialog
 import com.moamen.pos.ui.screens.TaxSettingsDialog
 import com.moamen.pos.ui.viewmodel.PosViewModel
-import com.moamen.pos.util.AppSettings
 
 @Composable
 fun DashboardDialogsHost(
     viewModel: PosViewModel,
     uiState: DashboardScreenState,
-    appSettings: AppSettings,
     lowStockItems: List<StockItem>,
     lowStockProducts: List<ProductView>,
     nearExpiryProducts: List<ProductView>,
@@ -29,7 +27,6 @@ fun DashboardDialogsHost(
             lowStockIngredients = lowStockItems,
             lowStockProducts = lowStockProducts,
             nearExpiryProducts = nearExpiryProducts,
-            currencySymbol = appSettings.currencySymbol,
             onNavigate = { route ->
                 uiState.showAlertsDialog = false
                 navigateWithPermission(route)

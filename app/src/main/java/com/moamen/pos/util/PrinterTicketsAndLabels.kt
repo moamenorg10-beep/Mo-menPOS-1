@@ -195,39 +195,6 @@ open class PrinterTicketsAndLabels : PrinterEscPosCommands() {
         return stream.toByteArray()
     }
 
-    internal fun generateProductBarcodeLabelText(
-        product: Product,
-        storeName: String = "المتجر",
-        currencySymbol: String = "ج.م",
-        categoryName: String = "",
-    ): String {
-        val totalChars = 32
-
-        fun center(text: String): String {
-            if (text.length >= totalChars) return text
-            val leftPad = (totalChars - text.length) / 2
-            val rightPad = totalChars - text.length - leftPad
-            return " ".repeat(leftPad) + text + " ".repeat(rightPad)
-        }
-        val sb = StringBuilder()
-        sb.appendLine("=".repeat(totalChars))
-        sb.appendLine(center(storeName))
-        sb.appendLine(center(product.name))
-        val categoryLabelPart = if (categoryName.isNotBlank()) "القسم: $categoryName | " else ""
-        sb.appendLine(center("${categoryLabelPart}${product.unit}"))
-        sb.appendLine("-".repeat(totalChars))
-        sb.appendLine(center("السعر: ${Money.format(product.price)} $currencySymbol"))
-        if (product.wholesalePrice > 0L) {
-            sb.appendLine(center("الجملة: ${Money.format(product.wholesalePrice)} $currencySymbol"))
-        }
-        sb.appendLine("-".repeat(totalChars))
-        if (!product.barcode.isNullOrBlank()) {
-            sb.appendLine(center("رقم الباركود: ${product.barcode}"))
-        }
-        sb.appendLine("=".repeat(totalChars))
-        return sb.toString()
-    }
-
     /** أسطر الإضافات / التعليقات / الخصم تحت كل صنف في فاتورة العميل حسب الإعدادات. */
     internal fun receiptItemExtraLines(
         item: OrderItem,

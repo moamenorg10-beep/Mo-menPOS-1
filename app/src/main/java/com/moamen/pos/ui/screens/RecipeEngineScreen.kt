@@ -14,7 +14,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -24,7 +23,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.moamen.pos.R
-import com.moamen.pos.data.model.Product
 import com.moamen.pos.data.model.ProductView
 import com.moamen.pos.data.model.RecipeDetail
 import com.moamen.pos.data.model.StockItem
@@ -59,7 +57,6 @@ fun RecipeEngineScreen(
     viewModel: PosViewModel,
     onBack: () -> Unit,
 ) {
-    val context = LocalContext.current
     val inventoryViewModel: InventoryViewModel = koinViewModel()
     val productsViewModel: ProductsViewModel = koinViewModel()
     val allProductViews by productsViewModel.productViews.collectAsStateWithLifecycle()
@@ -451,7 +448,6 @@ fun AddIngredientToRecipeDialog(
 ) {
     var selectedId by remember { mutableStateOf<Long?>(null) }
     var qtyInput by rememberSaveable { mutableStateOf("") }
-    var expanded by rememberSaveable { mutableStateOf(false) }
 
     AlertDialog(
         onDismissRequest = onDismiss,

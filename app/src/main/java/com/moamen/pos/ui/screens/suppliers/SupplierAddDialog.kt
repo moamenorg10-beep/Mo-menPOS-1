@@ -41,13 +41,11 @@ import androidx.compose.ui.window.DialogProperties
 import com.moamen.pos.R
 import com.moamen.pos.ui.theme.PosPrimary
 import com.moamen.pos.ui.viewmodel.PartiesViewModel
-import com.moamen.pos.ui.viewmodel.PosViewModel
 import org.koin.androidx.compose.koinViewModel
 
 /** حوار إضافة مورد جديد. */
 @Composable
 fun SupplierAddDialog(
-    viewModel: PosViewModel,
     uiState: SuppliersScreenState,
 ) {
     val partiesViewModel: PartiesViewModel = koinViewModel()

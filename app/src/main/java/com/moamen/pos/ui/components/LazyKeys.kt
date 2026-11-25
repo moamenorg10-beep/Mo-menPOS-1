@@ -23,8 +23,6 @@ object LazyKeys {
 
     fun returnTx(id: Any) = key("return", id)
 
-    fun returnItem(id: Any) = key("return_item", id)
-
     fun shift(id: Any) = key("shift", id)
 
     fun user(id: Any) = key("user", id)

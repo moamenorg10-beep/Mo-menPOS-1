@@ -17,7 +17,6 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
-import androidx.compose.material3.Switch
 import androidx.compose.material3.Tab
 import androidx.compose.material3.TabRow
 import androidx.compose.material3.TabRowDefaults
@@ -34,7 +33,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -61,7 +59,6 @@ fun ReturnsScreen(
     viewModel: PosViewModel,
     onBack: () -> Unit,
 ) {
-    val context = LocalContext.current
     val ordersViewModel: OrdersViewModel = koinViewModel()
     val suppliersViewModel: SuppliersViewModel = koinViewModel()
     var selectedTab by remember { mutableIntStateOf(0) }

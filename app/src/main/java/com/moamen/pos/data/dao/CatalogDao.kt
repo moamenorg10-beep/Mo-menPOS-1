@@ -70,9 +70,6 @@ interface CatalogDao :
         return productId
     }
 
-    @Query("SELECT COUNT(*) FROM products WHERE barcode = :barcode AND barcode != ''")
-    suspend fun countProductsWithBarcode(barcode: String): Int
-
     @Transaction
     suspend fun reconcileProductStock(
         productId: Long,
@@ -101,10 +98,6 @@ interface CatalogDao :
     /** المنتجات الفعّالة فقط (شبكة البيع والقوائم). الموقوف والمحذوف منطقياً مستثنى (المرحلة 5-ج). */
     @Query("SELECT * FROM products WHERE isActive = 1 AND deletedAt IS NULL ORDER BY name ASC")
     fun getAllProducts(): Flow<List<Product>>
-
-    /** المنتجات الموقوفة (لإعادة التفعيل). */
-    @Query("SELECT * FROM products WHERE isActive = 0 AND deletedAt IS NULL ORDER BY name ASC")
-    fun getInactiveProducts(): Flow<List<Product>>
 
     /** **كل** الصفوف بما فيها الموقوف (النسخ الاحتياطي والبحث بالمعرّف في تاريخ الطلبات). لا تُفلتر. */
     @Query("SELECT * FROM products ORDER BY name ASC")
@@ -382,9 +375,6 @@ interface CatalogDao :
     suspend fun deleteAllProductAddons()
 
     // --- Recipes (Bill of Materials) ---
-    @Query("SELECT * FROM recipes WHERE productId = :productId")
-    fun getRecipesForProduct(productId: Long): Flow<List<Recipe>>
-
     @Query(
         """
         SELECT 

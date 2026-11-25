@@ -30,7 +30,6 @@ import com.moamen.pos.sync.SyncSwitchPolicy
 import com.moamen.pos.sync.ToggleResult
 import com.moamen.pos.ui.components.activitySyncBackupViewModel
 import com.moamen.pos.ui.theme.PosDanger
-import com.moamen.pos.ui.viewmodel.PosViewModel
 import com.moamen.pos.ui.viewmodel.SyncBackupViewModel
 import com.moamen.pos.util.AppDateFormatter
 import java.util.Date
@@ -74,7 +73,6 @@ internal fun formatSyncTime(ms: Long?): String {
  */
 @Composable
 fun SyncStatusBanner(
-    viewModel: PosViewModel,
     modifier: Modifier = Modifier,
 ) {
     val syncBackupViewModel: SyncBackupViewModel = activitySyncBackupViewModel()

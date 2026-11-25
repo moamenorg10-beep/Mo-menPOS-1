@@ -2,7 +2,6 @@ package com.moamen.pos.data.repository
 
 import com.moamen.pos.data.dao.PosDao
 import com.moamen.pos.data.model.Category
-import com.moamen.pos.data.model.OrderItem
 import com.moamen.pos.data.model.Product
 import com.moamen.pos.data.model.ProductAddon
 import com.moamen.pos.data.model.ProductAttribute
@@ -30,10 +29,6 @@ open class PosCatalogRepository(
     fun getProductsByCategory(categoryId: Long): Flow<List<Product>> = dao.getProductsByCategory(categoryId)
 
     fun getRecipeDetailsForProduct(productId: Long): Flow<List<RecipeDetail>> = dao.getRecipeDetailsForProduct(productId)
-
-    fun getOrderItems(orderId: Long): Flow<List<OrderItem>> = dao.getOrderItemsForOrder(orderId)
-
-    fun getReturnItems(returnId: Long): Flow<List<ReturnItem>> = dao.getReturnItemsForReturn(returnId)
 
     suspend fun getReturnItemsSync(returnId: Long): List<ReturnItem> = dao.getReturnItemsForReturnSync(returnId)
 
@@ -65,17 +60,6 @@ open class PosCatalogRepository(
         totalCost: Long,
         isCashPaid: Boolean = true,
     ): Boolean = dao.receiveStockItem(id, qty, totalCost, isCashPaid)
-
-    suspend fun stockInItem(
-        id: Long,
-        qty: Long,
-        unitCost: Long?,
-        type: String,
-        refType: String,
-        refId: Long,
-        batchNumber: String = "",
-        expiryDate: String = "",
-    ): Boolean = dao.stockIn(id, qty, unitCost, type, refType, refId, batchNumber, expiryDate)
 
     suspend fun stockIn(
         id: Long,

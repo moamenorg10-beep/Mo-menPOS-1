@@ -56,9 +56,7 @@ fun ArabicOrderCard(
     order: Order,
     formattedDate: String,
     currencySymbol: String = "ج.م",
-    isAdmin: Boolean = false,
     onReprint: () -> Unit,
-    onCancelOrder: () -> Unit = {},
 ) {
     val showTable = AppSettingsManager.isTableNumbersEnabled(LocalContext.current)
     val isCancelled = order.status == OrderStatus.CANCELLED

@@ -100,14 +100,14 @@ internal suspend fun SyncManager.runCycleLocked(trigger: SyncTrigger): CycleOutc
                 clockOffsetMs = result.clockOffsetMs ?: it.clockOffsetMs,
             )
         }
-        return CycleOutcome.Done(result.copy(alerts = alerts), rebuilt, maintenance)
+        return CycleOutcome.Done(result.copy(alerts = alerts), maintenance)
     } catch (e: CancellationException) {
         throw e
     } catch (e: Exception) {
         // هذه حدود دورة المزامنة؛ تعرض الواجهة أخطاء النقل وDB غير المتوقعة بدل إسقاط عامل المزامنة.
         val message = e.message ?: e.javaClass.simpleName
         runtime.update { it.copy(lastError = message) }
-        return CycleOutcome.Done(SyncResult(0, 0, 0, 0, null, error = message), false, null)
+        return CycleOutcome.Done(SyncResult(0, 0, 0, 0, null, error = message), null)
     } finally {
         runtime.update { it.copy(running = false) }
     }

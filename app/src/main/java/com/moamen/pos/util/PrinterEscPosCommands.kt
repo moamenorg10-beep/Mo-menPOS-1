@@ -16,8 +16,6 @@ open class PrinterEscPosCommands {
 
     internal val CMD_INIT = byteArrayOf(ESC, 0x40)
 
-    internal val CMD_ALIGN_LEFT = byteArrayOf(ESC, 0x61, 0x00)
-
     internal val CMD_ALIGN_CENTER = byteArrayOf(ESC, 0x61, 0x01)
 
     internal val CMD_ALIGN_RIGHT = byteArrayOf(ESC, 0x61, 0x02)
@@ -35,6 +33,4 @@ open class PrinterEscPosCommands {
     internal val CMD_CUT_PAPER = byteArrayOf(GS, 0x56, 0x42, 0x00)
 
     internal val CMD_SELECT_CODEPAGE_W1256 = byteArrayOf(ESC, 0x74, 70) // Windows-1256 (Arabic)
-
-    internal val CMD_SELECT_CODEPAGE_CP864 = byteArrayOf(ESC, 0x74, 22) // CP864 (Arabic)
 }

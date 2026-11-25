@@ -27,8 +27,6 @@ sealed class CycleOutcome {
 
     data class Done(
         val result: SyncResult,
-        /** طُبّقت لقطة لأن دفعات ينقصها الجهاز حُذفت بالتنظيف. */
-        val rebuiltFromSnapshot: Boolean,
         /** null إن لم يحن موعد فحص الصيانة. */
         val maintenance: MaintenanceReport?,
     ) : CycleOutcome()

@@ -28,16 +28,10 @@ interface PurchaseDao :
     NumberingDao {
     // --- Purchase returns (المرحلة 5-ب) ---
     @Query("SELECT * FROM purchase_return_transactions ORDER BY createdAt DESC, id DESC")
-    fun getAllPurchaseReturns(): Flow<List<PurchaseReturnTransaction>>
-
-    @Query("SELECT * FROM purchase_return_transactions ORDER BY createdAt DESC, id DESC")
     suspend fun getAllPurchaseReturnsSync(): List<PurchaseReturnTransaction>
 
     @Query("SELECT * FROM purchase_return_transactions WHERE purchaseInvoiceId = :invoiceId ORDER BY createdAt DESC, id DESC")
     suspend fun getPurchaseReturnsForInvoiceSync(invoiceId: Long): List<PurchaseReturnTransaction>
-
-    @Query("SELECT * FROM purchase_return_transactions WHERE id = :id")
-    suspend fun getPurchaseReturnById(id: Long): PurchaseReturnTransaction?
 
     @Query("SELECT * FROM purchase_return_items WHERE purchaseReturnId = :returnId ORDER BY id ASC")
     suspend fun getPurchaseReturnItemsSync(returnId: Long): List<PurchaseReturnItem>
@@ -70,9 +64,6 @@ interface PurchaseDao :
 
     @Query("SELECT * FROM purchase_invoices WHERE supplierId = :supplierId ORDER BY createdAt DESC")
     fun getPurchaseInvoicesForSupplier(supplierId: Long): Flow<List<PurchaseInvoice>>
-
-    @Query("SELECT * FROM purchase_invoices WHERE supplierId = :supplierId ORDER BY createdAt DESC")
-    suspend fun getPurchaseInvoicesForSupplierSync(supplierId: Long): List<PurchaseInvoice>
 
     @Query("SELECT * FROM purchase_items WHERE purchaseInvoiceId = :invoiceId")
     fun getPurchaseItemsForInvoice(invoiceId: Long): Flow<List<PurchaseItem>>

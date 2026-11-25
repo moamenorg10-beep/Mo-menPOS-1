@@ -100,7 +100,7 @@ class SyncJoinPolicyTest {
         assertTrue(DeviceCodeClaims.decide('A', "dev_1", claims) is ClaimDecision.Won)
 
         val loser = DeviceCodeClaims.decide('A', "dev_2", claims)
-        assertEquals(ClaimDecision.Lost('A', "dev_1"), loser)
+        assertEquals(ClaimDecision.Lost('A'), loser)
 
         // مطالبتي لم تظهر بعد في القائمة: لا أحكم، أعيد القراءة
         assertEquals(ClaimDecision.NotVisibleYet, DeviceCodeClaims.decide('A', "dev_3", claims))

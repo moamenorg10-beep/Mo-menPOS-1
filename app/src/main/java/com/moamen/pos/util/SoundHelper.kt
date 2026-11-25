@@ -58,22 +58,6 @@ object SoundHelper {
     }
 
     /**
-     * صوت نجاح العملية أو مطابقة الباركود
-     */
-    fun playSuccessBeep() {
-        try {
-            if (toneGenerator == null) {
-                initToneGenerator()
-            }
-            toneGenerator?.startTone(ToneGenerator.TONE_PROP_ACK, 120)
-        } catch (e: IllegalArgumentException) {
-            AppLog.e("SoundHelper", "Invalid success beep request", e)
-        } catch (e: IllegalStateException) {
-            AppLog.e("SoundHelper", "Failed to play success beep", e)
-        }
-    }
-
-    /**
      * صوت خطأ في الباركود أو عدم العثور على المنتج
      */
     fun playErrorBeep() {

@@ -66,7 +66,7 @@ fun SuppliersDialogsHost(
         )
     }
 
-    SupplierEditDialog(viewModel = viewModel, uiState = uiState)
+    SupplierEditDialog(uiState = uiState)
 
     // Modal: Pay Supplier Balance / Debt
     val supplierForPayment = uiState.supplierToPayDebt
@@ -84,5 +84,5 @@ fun SuppliersDialogsHost(
         )
     }
 
-    SupplierAddDialog(viewModel = viewModel, uiState = uiState)
+    SupplierAddDialog(uiState = uiState)
 }

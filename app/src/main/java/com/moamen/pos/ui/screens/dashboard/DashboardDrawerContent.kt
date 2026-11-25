@@ -19,7 +19,6 @@ import androidx.compose.ui.unit.dp
 import com.moamen.pos.data.model.Product
 import com.moamen.pos.data.model.Shift
 import com.moamen.pos.data.model.User
-import com.moamen.pos.ui.viewmodel.PosViewModel
 import com.moamen.pos.ui.viewmodel.SettingsViewModel
 import com.moamen.pos.util.AppSettings
 import kotlinx.coroutines.CoroutineScope
@@ -30,7 +29,6 @@ import org.koin.androidx.compose.koinViewModel
 fun DashboardDrawerContent(
     drawerState: DrawerState,
     scope: CoroutineScope,
-    viewModel: PosViewModel,
     appSettings: AppSettings,
     currentUser: User?,
     activeShift: Shift?,
@@ -74,7 +72,6 @@ fun DashboardDrawerContent(
                 DashboardDrawerOperationsSection(
                     scope = scope,
                     drawerState = drawerState,
-                    viewModel = viewModel,
                     appSettings = appSettings,
                     activeShift = activeShift,
                     products = products,
@@ -94,7 +91,6 @@ fun DashboardDrawerContent(
                     appSettings = appSettings,
                     uiState = uiState,
                     onNavigate = onNavigate,
-                    navigateWithPermission = navigateWithPermission,
                     context = context,
                 )
             }

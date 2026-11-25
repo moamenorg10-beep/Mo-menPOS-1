@@ -82,7 +82,6 @@ fun DashboardAlertsDialog(
     lowStockIngredients: List<Ingredient>,
     lowStockProducts: List<ProductView>,
     nearExpiryProducts: List<ProductView>,
-    currencySymbol: String,
     onNavigate: (String) -> Unit,
     onDismiss: () -> Unit,
 ) {

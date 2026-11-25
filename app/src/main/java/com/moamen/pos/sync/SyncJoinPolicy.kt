@@ -89,7 +89,6 @@ sealed class ClaimDecision {
     /** فاز جهاز آخر بالرمز؛ يجرب الجهاز الرمز التالي. */
     data class Lost(
         val code: Char,
-        val winnerDeviceId: String,
     ) : ClaimDecision()
 
     /** مطالبة الجهاز نفسه لم تظهر بعد في القائمة (تأخر التناسق في Drive)؛ تُعاد القراءة لاحقاً. */
@@ -134,7 +133,7 @@ object DeviceCodeClaims {
         return if (winner.deviceId == myDeviceId) {
             ClaimDecision.Won(code)
         } else {
-            ClaimDecision.Lost(code, winner.deviceId)
+            ClaimDecision.Lost(code)
         }
     }
 }

@@ -10,7 +10,6 @@ import com.moamen.pos.data.model.ProductCostAnalysis
 import com.moamen.pos.data.model.ProductVariantDraft
 import com.moamen.pos.data.model.ProductVariantView
 import com.moamen.pos.data.model.ProductView
-import com.moamen.pos.data.model.Recipe
 import com.moamen.pos.data.model.StockItem
 import com.moamen.pos.data.model.VariantRecipeDetail
 import com.moamen.pos.data.repository.PosRepository
@@ -91,10 +90,6 @@ class ProductsViewModel(
             val analysis = posRepository.getProductCostAnalysis(product)
             _selectedProductCostAnalysis.value = analysis
         }
-    }
-
-    fun clearProductCostAnalysis() {
-        _selectedProductCostAnalysis.value = null
     }
 
     // --- Products, Categories & Add-ons ---

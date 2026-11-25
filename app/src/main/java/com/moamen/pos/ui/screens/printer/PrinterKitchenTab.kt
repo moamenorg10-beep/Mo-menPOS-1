@@ -42,7 +42,6 @@ import com.moamen.pos.R
 import com.moamen.pos.ui.icons.Print
 import com.moamen.pos.ui.icons.Save
 import com.moamen.pos.ui.theme.PosPrimary
-import com.moamen.pos.ui.viewmodel.PosViewModel
 import com.moamen.pos.ui.viewmodel.SettingsViewModel
 import com.moamen.pos.util.PrinterSettings
 import org.koin.androidx.compose.koinViewModel
@@ -52,7 +51,6 @@ import org.koin.androidx.compose.koinViewModel
 @Composable
 fun PrinterKitchenTab(
     uiState: PrinterSettingsScreenState,
-    viewModel: PosViewModel,
     activeSettings: PrinterSettings,
     kitchenPreviewText: String,
 ) {

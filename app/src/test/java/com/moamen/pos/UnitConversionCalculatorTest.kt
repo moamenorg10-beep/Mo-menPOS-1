@@ -22,28 +22,4 @@ class UnitConversionCalculatorTest {
         // Unit cost in milli-qirsh = (24000 * 1,000,000) / 24000 = 1,000,000 milli-qirsh (= 1000 qirsh per piece = 10 EGP)
         assertEquals(1_000_000L, res.baseUnitCostMilliQirsh)
     }
-
-    @Test
-    fun testStockDeduction() {
-        // Selling 1.5 cartons where 1 carton = 12 pieces (12_000 milli-units)
-        // 1.5 * 12 = 18 pieces = 18_000 milli-units
-        val deduction =
-            UnitConversionCalculator.calculateStockDeduction(
-                saleQty = 1500L, // 1.5 cartons
-                conversionFactor = 12_000L,
-            )
-        assertEquals(18_000L, deduction)
-    }
-
-    @Test
-    fun testPackagesFromBase() {
-        // 50 base units (50_000 milli-units), carton size = 12 pieces (12_000 milli-units)
-        // 50 / 12 = 4.1666... cartons -> 4166 milli-units
-        val pkgs =
-            UnitConversionCalculator.calculatePackagesFromBase(
-                baseMilliUnits = 50_000L,
-                conversionFactor = 12_000L,
-            )
-        assertEquals(4166L, pkgs)
-    }
 }

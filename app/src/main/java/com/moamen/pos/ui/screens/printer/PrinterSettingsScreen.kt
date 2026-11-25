@@ -43,7 +43,6 @@ import com.moamen.pos.data.model.OrderItem
 import com.moamen.pos.data.model.OrderStatus
 import com.moamen.pos.data.model.PaymentMethod
 import com.moamen.pos.ui.icons.ArrowBack
-import com.moamen.pos.ui.icons.Bluetooth
 import com.moamen.pos.ui.icons.Edit
 import com.moamen.pos.ui.icons.Preview
 import com.moamen.pos.ui.icons.Print
@@ -183,7 +182,6 @@ fun PrinterSettingsScreen(
                             previewOrder,
                             previewItems,
                             activeSettings,
-                            appSettings.currencySymbol,
                             previewCashier,
                         )
                     }.getOrNull()
@@ -325,7 +323,6 @@ fun PrinterSettingsScreen(
                 0 -> {
                     PrinterConnectionTab(
                         uiState = uiState,
-                        viewModel = viewModel,
                         activeSettings = activeSettings,
                         btPermissionLauncher = btPermissionLauncher,
                         bluetoothPrintersState = bluetoothPrintersState,
@@ -336,7 +333,6 @@ fun PrinterSettingsScreen(
                 1 -> {
                     PrinterReceiptTab(
                         uiState = uiState,
-                        viewModel = viewModel,
                         activeSettings = activeSettings,
                         logoPickerLauncher = logoPickerLauncher,
                     )
@@ -345,7 +341,6 @@ fun PrinterSettingsScreen(
                 2 -> {
                     PrinterLivePreviewTab(
                         uiState = uiState,
-                        viewModel = viewModel,
                         activeSettings = activeSettings,
                         livePreviewText = livePreviewText,
                         livePreviewBitmap = livePreviewBitmap,
@@ -355,7 +350,6 @@ fun PrinterSettingsScreen(
                 3 -> {
                     PrinterKitchenTab(
                         uiState = uiState,
-                        viewModel = viewModel,
                         activeSettings = activeSettings,
                         kitchenPreviewText = kitchenPreviewText,
                     )

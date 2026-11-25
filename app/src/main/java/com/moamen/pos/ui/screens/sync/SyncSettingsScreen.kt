@@ -51,7 +51,6 @@ import com.moamen.pos.ui.components.activitySyncBackupViewModel
 import com.moamen.pos.ui.icons.ArrowBack
 import com.moamen.pos.ui.screens.appsettings.SettingsCard
 import com.moamen.pos.ui.theme.PosDanger
-import com.moamen.pos.ui.viewmodel.PosViewModel
 import com.moamen.pos.ui.viewmodel.SessionViewModel
 import com.moamen.pos.ui.viewmodel.SyncBackupViewModel
 import com.moamen.pos.util.AppDispatchers
@@ -66,7 +65,6 @@ import org.koin.androidx.compose.koinViewModel
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SyncSettingsScreen(
-    viewModel: PosViewModel,
     onBack: () -> Unit,
 ) {
     val syncBackupViewModel: SyncBackupViewModel = activitySyncBackupViewModel()

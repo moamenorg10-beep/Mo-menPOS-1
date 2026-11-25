@@ -10,7 +10,7 @@ import java.util.concurrent.atomic.AtomicLong
 class InMemorySyncTransport(
     private var simulatedLatencyMs: Long = 0L,
     private var shouldFailUpload: Boolean = false,
-    private var timeDriftMs: Long = 0L,
+    private val timeDriftMs: Long = 0L,
 ) : SyncTransport {
     private val files = ConcurrentHashMap<String, InMemoryFile>()
     private val sequence = AtomicLong()
@@ -27,10 +27,6 @@ class InMemorySyncTransport(
 
     fun setFailUpload(fail: Boolean) {
         shouldFailUpload = fail
-    }
-
-    fun setTimeDrift(drift: Long) {
-        timeDriftMs = drift
     }
 
     private fun currentServerTime(): Long = System.currentTimeMillis() + timeDriftMs

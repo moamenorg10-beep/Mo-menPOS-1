@@ -22,9 +22,6 @@ interface SyncDao {
     @Query("SELECT * FROM sync_state WHERE tableName = :tableName")
     suspend fun getSyncState(tableName: String): SyncState?
 
-    @Query("SELECT * FROM sync_state ORDER BY tableName ASC")
-    suspend fun getAllSyncStates(): List<SyncState>
-
     @Insert
     suspend fun enqueueSyncChange(change: SyncChange): Long
 

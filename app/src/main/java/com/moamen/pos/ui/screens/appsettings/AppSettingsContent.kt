@@ -22,7 +22,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.moamen.pos.ui.components.activitySyncBackupViewModel
-import com.moamen.pos.ui.viewmodel.PosViewModel
 import com.moamen.pos.ui.viewmodel.SessionViewModel
 import com.moamen.pos.util.AppSettings
 import org.koin.androidx.compose.koinViewModel
@@ -33,7 +32,6 @@ fun AppSettingsContent(
     paddingValues: PaddingValues,
     uiState: AppSettingsScreenState,
     context: Context,
-    viewModel: PosViewModel,
     onBack: () -> Unit,
     applyAndSave: (AppSettings) -> Boolean,
     pickLogoLauncher: ManagedActivityResultLauncher<PickVisualMediaRequest, Uri?>,

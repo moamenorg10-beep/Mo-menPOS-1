@@ -68,13 +68,12 @@ class ReceiptTaxDiscountToggleTest {
 
     @Test
     fun boxedReceipt_isShorterWhenTaxAndDiscountRowsAreHidden() {
-        val all = ReceiptBitmapRenderer.render(order, items, PrinterSettings(paperWidth = 80), "ج.م", "ADMIN")
+        val all = ReceiptBitmapRenderer.render(order, items, PrinterSettings(paperWidth = 80), "ADMIN")
         val none =
             ReceiptBitmapRenderer.render(
                 order,
                 items,
                 PrinterSettings(paperWidth = 80, appTaxEnabled = false, appDiscountEnabled = false),
-                "ج.م",
                 "ADMIN",
             )
         val taxOnly =
@@ -82,7 +81,6 @@ class ReceiptTaxDiscountToggleTest {
                 order,
                 items,
                 PrinterSettings(paperWidth = 80, appDiscountEnabled = false),
-                "ج.م",
                 "ADMIN",
             )
         assertTrue("إخفاء الصفين لازم يقصّر الفاتورة", none.height < all.height)
@@ -93,7 +91,7 @@ class ReceiptTaxDiscountToggleTest {
     fun boxedReceipt_rendersOn58mmAt384Dots() {
         val settings = PrinterSettings(paperWidth = 58, receiptStyle = "BOXED")
         assertEquals(384, ReceiptBitmapRenderer.widthPx(settings))
-        val bmp = ReceiptBitmapRenderer.render(order, items, settings, "ج.م", "ADMIN")
+        val bmp = ReceiptBitmapRenderer.render(order, items, settings, "ADMIN")
         assertEquals(384, bmp.width)
         assertTrue(bmp.height > 100)
         assertTrue(PrinterConfigManager.generateReceiptBytes(order, items, settings).isNotEmpty())

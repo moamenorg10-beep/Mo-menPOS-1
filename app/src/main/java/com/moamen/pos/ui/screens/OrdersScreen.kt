@@ -92,7 +92,6 @@ fun OrdersScreen(
     val activeShift by shiftsViewModel.activeShift.collectAsStateWithLifecycle()
     val allShifts by shiftsViewModel.shifts.collectAsStateWithLifecycle()
     val currentUser by sessionViewModel.currentUser.collectAsStateWithLifecycle()
-    val isAdmin = currentUser?.role?.uppercase() == "ADMIN"
 
     var receiptToView by remember { mutableStateOf<String?>(null) }
     var kitchenToView by remember { mutableStateOf<String?>(null) }
@@ -504,16 +503,12 @@ fun OrdersScreen(
                             order = order,
                             formattedDate = sdf.format(Date(order.createdAt)),
                             currencySymbol = appSettings.currencySymbol,
-                            isAdmin = isAdmin,
                             onReprint = {
                                 returnsViewModel.reprintOrderWithKitchen(order) { receiptText, kitchenText ->
                                     orderToReprint = order
                                     kitchenToView = kitchenText
                                     receiptToView = receiptText
                                 }
-                            },
-                            onCancelOrder = {
-                                orderToCancel = order
                             },
                         )
                     }

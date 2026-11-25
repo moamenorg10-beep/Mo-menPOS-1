@@ -40,7 +40,6 @@ import androidx.compose.ui.unit.sp
 import com.moamen.pos.R
 import com.moamen.pos.ui.icons.Save
 import com.moamen.pos.ui.theme.PosPrimary
-import com.moamen.pos.ui.viewmodel.PosViewModel
 import com.moamen.pos.ui.viewmodel.SettingsViewModel
 import com.moamen.pos.util.PrinterSettings
 import org.koin.androidx.compose.koinViewModel
@@ -50,7 +49,6 @@ import org.koin.androidx.compose.koinViewModel
 @Composable
 fun PrinterReceiptTab(
     uiState: PrinterSettingsScreenState,
-    viewModel: PosViewModel,
     activeSettings: PrinterSettings,
     logoPickerLauncher: ManagedActivityResultLauncher<PickVisualMediaRequest, Uri?>,
 ) {

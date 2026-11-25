@@ -126,7 +126,6 @@ class Phase5AuditAndSyncReadinessTest : StockTestBase() {
                 "customer_addresses",
             )
         assertEquals(planned, SyncPolicy.syncedTables.toSet())
-        assertTrue(SyncPolicy.OFFLINE_FIRST)
         // المحلي فقط بقرار الخطة
         assertEquals(SyncPolicy.Scope.LOCAL_ONLY, SyncPolicy.tables.getValue("held_invoices").scope)
     }

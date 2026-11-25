@@ -32,10 +32,6 @@ interface CustomerDao : ShiftDao {
     @Query("SELECT * FROM customers WHERE isActive = 1 AND deletedAt IS NULL ORDER BY name ASC")
     fun getAllCustomers(): Flow<List<Customer>>
 
-    /** العملاء الموقوفون (لإعادة التفعيل). */
-    @Query("SELECT * FROM customers WHERE isActive = 0 AND deletedAt IS NULL ORDER BY name ASC")
-    fun getInactiveCustomers(): Flow<List<Customer>>
-
     /** **كل** الصفوف بما فيها الموقوف (النسخ الاحتياطي والبحث بالمعرّف في التاريخ). لا تُفلتر. */
     @Query("SELECT * FROM customers ORDER BY name ASC")
     suspend fun getAllCustomersSync(): List<Customer>

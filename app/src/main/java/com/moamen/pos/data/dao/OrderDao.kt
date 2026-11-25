@@ -70,9 +70,6 @@ interface OrderDao :
     suspend fun getOrderById(orderId: Long): Order?
 
     @Query("SELECT * FROM order_items WHERE orderId = :orderId")
-    fun getOrderItemsForOrder(orderId: Long): Flow<List<OrderItem>>
-
-    @Query("SELECT * FROM order_items WHERE orderId = :orderId")
     suspend fun getOrderItemsForOrderSync(orderId: Long): List<OrderItem>
 
     @Query("SELECT * FROM order_items")

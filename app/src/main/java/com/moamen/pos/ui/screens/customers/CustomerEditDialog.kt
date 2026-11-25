@@ -48,7 +48,6 @@ import com.moamen.pos.data.model.Customer
 import com.moamen.pos.ui.theme.PosPrimary
 import com.moamen.pos.ui.viewmodel.CustomersViewModel
 import com.moamen.pos.ui.viewmodel.PartiesViewModel
-import com.moamen.pos.ui.viewmodel.PosViewModel
 import org.koin.androidx.compose.koinViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -56,7 +55,6 @@ import org.koin.androidx.compose.koinViewModel
 fun CustomerEditDialog(
     customerForEdit: Customer,
     uiState: CustomersScreenState,
-    viewModel: PosViewModel,
     customersViewModel: CustomersViewModel,
     context: Context,
 ) {

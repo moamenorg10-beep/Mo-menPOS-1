@@ -216,7 +216,7 @@ object PrinterConfigManager : PrinterTicketsAndLabels() {
         if (settings.receiptStyle != "TEXT") {
             val boxed =
                 runCatching {
-                    ReceiptBitmapRenderer.buildPrintBytes(order, items, settings, currencySymbol, cashierName)
+                    ReceiptBitmapRenderer.buildPrintBytes(order, items, settings, cashierName)
                 }.getOrNull()
             if (boxed != null) return boxed
         }

@@ -22,7 +22,6 @@ import com.moamen.pos.data.model.OrderStatus
 internal const val STATUS_CANCELLED = OrderStatus.CANCELLED
 internal const val STATUS_REFUNDED = OrderStatus.REFUNDED
 internal const val STATUS_PARTIALLY_REFUNDED = OrderStatus.PARTIALLY_REFUNDED
-internal const val PRINT_LABEL = "طباعة"
 internal const val DATE_TIME_PATTERN = "yyyy/MM/dd hh:mm a"
 
 @Composable

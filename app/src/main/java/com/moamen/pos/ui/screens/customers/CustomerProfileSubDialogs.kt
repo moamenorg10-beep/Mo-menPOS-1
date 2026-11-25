@@ -6,13 +6,11 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.runtime.Composable
 import com.moamen.pos.data.model.Customer
 import com.moamen.pos.ui.viewmodel.PartiesViewModel
-import com.moamen.pos.ui.viewmodel.PosViewModel
 import org.koin.androidx.compose.koinViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun CustomerProfileSubDialogs(
-    viewModel: PosViewModel,
     liveCustomer: Customer,
     currencySymbol: String,
     debtContext: Context,
@@ -20,12 +18,10 @@ fun CustomerProfileSubDialogs(
 ) {
     val partiesViewModel: PartiesViewModel = koinViewModel()
     CustomerProfilePhoneDialogs(
-        viewModel = viewModel,
         liveCustomer = liveCustomer,
         uiState = uiState,
     )
     CustomerProfileAddressDialogs(
-        viewModel = viewModel,
         liveCustomer = liveCustomer,
         uiState = uiState,
     )
