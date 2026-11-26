@@ -100,7 +100,15 @@ class Phase9StockBarcodeTest : StockTestBase() {
             val stockId = newItem("عصير")
             val productId =
                 dao.insertProductNew(Product(name = "عصير برتقال", price = m(8.0), barcode = "JUICE-1", stockItemId = stockId))
-            dao.insertProductVariant(ProductVariant(productId = productId, name = "كبير", price = m(12.0), barcode = "JUICE-L"))
+            dao.insertProductVariant(
+                ProductVariant(
+                    productId = productId,
+                    name = "كبير",
+                    combinationKey = "size=large",
+                    price = m(12.0),
+                    barcode = "JUICE-L",
+                ),
+            )
             dao.insertUnitConversion(
                 UnitConversion(stockItemId = stockId, unitName = "كرتونة", conversionFactor = 12_000L, barcode = "JUICE-BOX"),
             )
