@@ -405,8 +405,8 @@ class Phase3NumberingAndUniquenessTest : StockTestBase() {
             assertEquals(false, dao.isBarcodeTaken("FREE-1"))
             assertEquals(false, dao.isBarcodeTaken(""))
             assertEquals(false, dao.isBarcodeTaken(null))
-            // السجل الجاري تعديله مستثنى من الفحص
-            assertEquals(false, dao.isBarcodeTaken("P-1", exceptProductId = product))
+            // السجل الجاري تعديله ومادته المرتبطة (نفس الصنف، أخذت باركوده عند الإنشاء) مستثنيان من الفحص
+            assertEquals(false, dao.isBarcodeTaken("P-1", exceptProductId = product, exceptStockItemId = stockItemId))
             // باركود وحدة يطابق باركود منتج: يُرفض بالكود عند إنشاء منتج جديد
             assertEquals(
                 -1L,
