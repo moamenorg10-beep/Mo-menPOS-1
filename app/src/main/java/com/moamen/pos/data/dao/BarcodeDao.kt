@@ -54,6 +54,7 @@ interface BarcodeDao {
      * - حفظ **مادة مخزن**: مرّر `exceptStockItemId = id` و`exceptProductsOfStockItemId = id`
      *   ليجوز أن تحمل منتجاتها المرتبطة باركودها.
      */
+    @Suppress("LongParameterList") // معرّف استثناء لكل جدول من الأربعة + الاستثناء المشترك للمنتج ومادته
     @Transaction
     suspend fun isBarcodeTaken(
         rawBarcode: String?,

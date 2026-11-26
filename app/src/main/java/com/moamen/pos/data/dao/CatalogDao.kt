@@ -364,15 +364,14 @@ interface CatalogDao :
         old: Product,
         updated: Product,
     ) {
-        val stockId = updated.stockItemId ?: return
         val oldCode = Barcodes.normalize(old.barcode)
         val newCode = Barcodes.normalize(updated.barcode)
-        if (oldCode == newCode) return
-        val stock = getStockItemById(stockId) ?: return
-        val stockCode = Barcodes.normalize(stock.barcode)
-        if (stockCode != null && stockCode != oldCode) return
-        if (isBarcodeTaken(newCode, exceptProductId = updated.id, exceptStockItemId = stockId)) return
-        writeStockItemFromGateway(stock.copy(barcode = newCode))
+        val stock = updated.stockItemId?.takeIf { oldCode != newCode }?.let { getStockItemById(it) }
+        val stockCode = Barcodes.normalize(stock?.barcode)
+        val inSync = stockCode == null || stockCode == oldCode
+        if (stock != null && inSync && !isBarcodeTaken(newCode, exceptProductId = updated.id, exceptStockItemId = stock.id)) {
+            writeStockItemFromGateway(stock.copy(barcode = newCode))
+        }
     }
 
     @Query("DELETE FROM products")

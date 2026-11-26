@@ -464,6 +464,7 @@ class PosRepository(
     suspend fun getUnitConversionByBarcode(barcode: String): UnitConversion? = dao.getUnitConversionByBarcode(barcode)
 
     /** هل الباركود مستعمل في منتج أو متغير أو وحدة أو مادة؟ المنتج البسيط ومادته يتشاركان باركوداً ([BarcodeDao.isBarcodeTaken]). */
+    @Suppress("LongParameterList") // نفس معاملات BarcodeDao.isBarcodeTaken
     suspend fun isBarcodeTaken(
         barcode: String?,
         exceptProductId: Long = 0L,
