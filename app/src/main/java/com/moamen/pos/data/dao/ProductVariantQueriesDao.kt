@@ -5,11 +5,13 @@ import androidx.room.OnConflictStrategy
 import androidx.room.Query
 import androidx.room.Update
 import com.moamen.pos.data.model.ProductAttribute
+import com.moamen.pos.data.model.ProductBarcodeRow
 import com.moamen.pos.data.model.ProductAttributeValue
 import com.moamen.pos.data.model.ProductVariant
 import com.moamen.pos.data.model.VariantAttributeValue
 import com.moamen.pos.data.model.VariantRecipe
 import com.moamen.pos.data.model.VariantRecipeDetail
+import kotlinx.coroutines.flow.Flow
 
 /** استعلامات وإدراجات متغيّرات المنتجات المجرّدة (مقتطعة من ProductVariantDao دون تغيير). */
 interface ProductVariantQueriesDao : CatalogDao {
@@ -117,6 +119,18 @@ interface ProductVariantQueriesDao : CatalogDao {
 
     @Query("SELECT * FROM product_variants WHERE barcode = :barcode AND isActive = 1 LIMIT 1")
     suspend fun getProductVariantByBarcode(barcode: String): ProductVariant?
+
+    /** باركودات المتغيرات النشطة مع معرّف منتجها (لبحث شاشة المنتجات). */
+    @Query("SELECT productId, barcode FROM product_variants WHERE barcode IS NOT NULL AND barcode <> '' AND isActive = 1")
+    fun observeVariantBarcodes(): Flow<List<ProductBarcodeRow>>
+
+    /** باركودات وحدات التحويل النشطة مع معرّف كل منتج مرتبط بنفس صنف المخزون. */
+    @Query(
+        "SELECT p.id AS productId, uc.barcode AS barcode FROM unit_conversions uc " +
+            "JOIN products p ON p.stockItemId = uc.stockItemId " +
+            "WHERE uc.barcode IS NOT NULL AND uc.barcode <> '' AND uc.isActive = 1",
+    )
+    fun observeUnitConversionBarcodesByProduct(): Flow<List<ProductBarcodeRow>>
 
     @Query("SELECT COUNT(*) FROM product_attribute_values WHERE id IN (:valueIds)")
     suspend fun countExistingAttributeValues(valueIds: List<Long>): Int

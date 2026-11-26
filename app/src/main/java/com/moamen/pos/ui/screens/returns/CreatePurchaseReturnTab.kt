@@ -55,6 +55,7 @@ import com.moamen.pos.data.model.PurchasePaymentType
 import com.moamen.pos.data.model.PurchaseReturnWithItems
 import com.moamen.pos.ui.components.LazyKeys
 import com.moamen.pos.ui.icons.Search
+import com.moamen.pos.ui.screens.barcode.InvoiceScanButton
 import com.moamen.pos.ui.screens.CancelInvoiceCardFrame
 import com.moamen.pos.ui.screens.CancelStatusChip
 import com.moamen.pos.ui.screens.INVOICE_FILTER_ACTIVE
@@ -182,6 +183,9 @@ fun CreatePurchaseReturnTab(
                                 contentDescription = stringResource(R.string.returns_create_purchase_3),
                                 tint = Color.Gray,
                             )
+                        },
+                        trailingIcon = {
+                            InvoiceScanButton(onScanned = { searchQuery = it }, testTag = "purchase_return_scan_button")
                         },
                         singleLine = true,
                         shape = RoundedCornerShape(12.dp),

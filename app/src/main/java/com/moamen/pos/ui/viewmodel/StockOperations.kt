@@ -3,6 +3,7 @@ package com.moamen.pos.ui.viewmodel
 import com.moamen.pos.data.Barcodes
 import com.moamen.pos.data.ProductStockLinkValidator
 import com.moamen.pos.data.ProductStockViolation
+import com.moamen.pos.data.model.StockBarcodeMatch
 import com.moamen.pos.data.model.StockItem
 import com.moamen.pos.data.model.StockMovement
 import com.moamen.pos.data.model.UnitConversion
@@ -24,6 +25,8 @@ import kotlinx.coroutines.withContext
  *
  * @param currentUserId تُستدعى وقت الهدر والجرد لمعرفة المستخدم الحالي (لا تُحفظ نتيجتها).
  */
+private const val MSG_BARCODE_TAKEN = "الباركود مستخدم بالفعل في منتج أو متغير أو وحدة أو مادة أخرى"
+
 internal class StockOperations(
     private val scope: CoroutineScope,
     private val repository: PosRepository,
@@ -39,23 +42,102 @@ internal class StockOperations(
         itemType: String,
         trackingMode: String,
         category: String = "",
+        barcode: String? = null,
+        onComplete: (StockBarcodeResult) -> Unit = {},
     ) {
-        if (!permissions.has(Permission.INVENTORY)) return
-        scope.launch {
-            repository.createStockItemWithOpening(
-                StockItem(
-                    name = name,
-                    unit = unit,
-                    costPerUnitMilli = costPerUnit,
-                    stockQuantity = 0L,
-                    minStockAlert = minStockAlert,
-                    itemType = itemType,
-                    trackingMode = trackingMode,
-                    category = category,
-                ),
-                stockQuantity,
-            )
+        if (!permissions.has(Permission.INVENTORY)) {
+            onComplete(StockBarcodeResult.NO_PERMISSION)
+            return
         }
+        scope.launch {
+            // "" يصير NULL (القيد الفريد)، والتفرد يُفحص عبر المنتجات والمتغيرات والوحدات والمواد
+            val cleanBarcode = Barcodes.normalize(barcode)
+            if (repository.isBarcodeTaken(cleanBarcode)) {
+                onComplete(StockBarcodeResult.TAKEN)
+                return@launch
+            }
+            try {
+                repository.createStockItemWithOpening(
+                    StockItem(
+                        name = name,
+                        unit = unit,
+                        costPerUnitMilli = costPerUnit,
+                        stockQuantity = 0L,
+                        minStockAlert = minStockAlert,
+                        itemType = itemType,
+                        trackingMode = trackingMode,
+                        category = category,
+                        barcode = cleanBarcode,
+                    ),
+                    stockQuantity,
+                )
+            } catch (e: android.database.sqlite.SQLiteConstraintException) {
+                onComplete(StockBarcodeResult.TAKEN)
+                return@launch
+            }
+            onComplete(StockBarcodeResult.SAVED)
+        }
+    }
+
+    /** تعيين أو مسح باركود مادة قائمة (فارغ = إزالة الباركود). التفرد عبر المنتجات والمتغيرات والوحدات والمواد. */
+    fun setStockItemBarcode(
+        id: Long,
+        rawBarcode: String?,
+        onComplete: (StockBarcodeResult) -> Unit,
+    ) {
+        if (!permissions.has(Permission.INVENTORY)) {
+            onComplete(StockBarcodeResult.NO_PERMISSION)
+            return
+        }
+        scope.launch {
+            val item = repository.getStockItemById(id)
+            if (item == null) {
+                onComplete(StockBarcodeResult.NOT_FOUND)
+                return@launch
+            }
+            val cleanBarcode = Barcodes.normalize(rawBarcode)
+            if (repository.isBarcodeTaken(cleanBarcode, exceptStockItemId = id)) {
+                onComplete(StockBarcodeResult.TAKEN)
+                return@launch
+            }
+            try {
+                repository.updateStockItem(item.copy(barcode = cleanBarcode))
+            } catch (e: android.database.sqlite.SQLiteConstraintException) {
+                onComplete(StockBarcodeResult.TAKEN)
+                return@launch
+            }
+            onComplete(if (cleanBarcode == null) StockBarcodeResult.REMOVED else StockBarcodeResult.SAVED)
+        }
+    }
+
+    /**
+     * يحلّ باركوداً ممسوحاً إلى مادة مخزن: باركود المادة نفسها، وإلا باركود إحدى وحدات تحويلها.
+     * يرجّع null إن لم يكن الباركود لمادة (فيجرّب المستدعي مطابقة المنتجات).
+     */
+    fun resolveBarcode(
+        rawBarcode: String,
+        onResult: (StockBarcodeMatch?) -> Unit,
+    ) {
+        scope.launch {
+            val code = Barcodes.normalize(rawBarcode)
+            if (code == null) {
+                onResult(null)
+                return@launch
+            }
+            val direct = repository.getStockItemByBarcode(code)
+            if (direct != null) {
+                onResult(StockBarcodeMatch(direct))
+                return@launch
+            }
+            val conversion = repository.getUnitConversionByBarcode(code)
+            val item = conversion?.let { repository.getStockItemById(it.stockItemId) }
+            onResult(if (conversion != null && item != null && item.deletedAt == null) StockBarcodeMatch(item, conversion) else null)
+        }
+    }
+
+    /** باركود داخلي جديد غير مستعمل في أي جدول. */
+    fun generateBarcode(onGenerated: (String) -> Unit) {
+        scope.launch { onGenerated(repository.generateUniqueBarcode()) }
     }
 
     fun updateStockItem(item: StockItem) {
@@ -117,7 +199,7 @@ internal class StockOperations(
             // "" يصير NULL (القيد الفريد)، والتفرد يُفحص عبر المنتجات والمتغيرات والوحدات (المعطَّلة أيضاً)
             val cleanBarcode = Barcodes.normalize(conversion.barcode)
             if (repository.isBarcodeTaken(cleanBarcode, exceptUnitConversionId = conversion.id)) {
-                onComplete(false, "الباركود مستخدم بالفعل في منتج أو متغير أو وحدة أخرى")
+                onComplete(false, MSG_BARCODE_TAKEN)
                 return@launch
             }
             val toSave = conversion.copy(unitName = cleanName, barcode = cleanBarcode)
@@ -128,7 +210,7 @@ internal class StockOperations(
                     repository.updateUnitConversion(toSave)
                 }
             } catch (e: android.database.sqlite.SQLiteConstraintException) {
-                onComplete(false, "الباركود مستخدم بالفعل في منتج أو متغير أو وحدة أخرى")
+                onComplete(false, MSG_BARCODE_TAKEN)
                 return@launch
             }
             onComplete(true, "تم حفظ الوحدة")

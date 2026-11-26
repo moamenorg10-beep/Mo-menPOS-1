@@ -205,6 +205,11 @@ internal fun SyncMergeEngine.resolveUniqueConstraintsBeforeInsert(
         if (!barcode.isNullOrEmpty() && isExists(sqlite, "products", "barcode", barcode)) {
             values.putNull("barcode")
         }
+    } else if (tableName == "stock_items" && values.containsKey("barcode")) {
+        val barcode = values.getAsString("barcode")
+        if (!barcode.isNullOrEmpty() && isExists(sqlite, "stock_items", "barcode", barcode)) {
+            values.putNull("barcode")
+        }
     } else if (tableName == "categories" && values.containsKey("name")) {
         val name = values.getAsString("name")
         if (isExists(sqlite, "categories", "name", name)) {

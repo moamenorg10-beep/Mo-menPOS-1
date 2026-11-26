@@ -60,6 +60,11 @@ class PosRepository(
     val allStockItems: Flow<List<StockItem>> = dao.getAllStockItems()
     val allProducts: Flow<List<Product>> = dao.getAllProducts()
     val allProductViews: Flow<List<ProductView>> = dao.getAllProductViews()
+    /** باركودات المتغيرات ووحدات التحويل لكل منتج، يجمعها بحث شاشة المنتجات. */
+    val productExtraBarcodes: Flow<Map<Long, List<String>>> =
+        kotlinx.coroutines.flow.combine(dao.observeVariantBarcodes(), dao.observeUnitConversionBarcodesByProduct()) { variants, units ->
+            (variants + units).groupBy({ it.productId }, { it.barcode })
+        }
     val lowStockProducts: Flow<List<Product>> = dao.getLowStockProducts()
     val allCategories: Flow<List<Category>> = dao.getAllCategories()
     val ordersFrom: (Long) -> Flow<List<Order>> = dao::getOrdersFrom
@@ -457,13 +462,17 @@ class PosRepository(
 
     suspend fun getUnitConversionByBarcode(barcode: String): UnitConversion? = dao.getUnitConversionByBarcode(barcode)
 
-    /** هل الباركود مستعمل في منتج أو متغير أو وحدة؟ (استثنِ السجل الجاري تعديله بمعرّفه). */
+    /** هل الباركود مستعمل في منتج أو متغير أو وحدة أو مادة مخزن؟ (استثنِ السجل الجاري تعديله بمعرّفه). */
     suspend fun isBarcodeTaken(
         barcode: String?,
         exceptProductId: Long = 0L,
         exceptVariantId: Long = 0L,
         exceptUnitConversionId: Long = 0L,
-    ): Boolean = dao.isBarcodeTaken(barcode, exceptProductId, exceptVariantId, exceptUnitConversionId)
+        exceptStockItemId: Long = 0L,
+    ): Boolean = dao.isBarcodeTaken(barcode, exceptProductId, exceptVariantId, exceptUnitConversionId, exceptStockItemId)
+
+    /** مادة المخزن صاحبة هذا الباركود (غير المحذوفة)، أو null. */
+    suspend fun getStockItemByBarcode(barcode: String): StockItem? = dao.getStockItemByBarcode(barcode)
 
     suspend fun generateUniqueBarcode(prefix: String = "BR"): String = dao.generateUniqueBarcode(prefix)
 

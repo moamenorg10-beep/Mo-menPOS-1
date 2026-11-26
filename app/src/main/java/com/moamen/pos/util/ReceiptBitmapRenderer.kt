@@ -617,7 +617,7 @@ object ReceiptBitmapRenderer {
             y += l.height
         }
 
-        return (y + margin * 2).toInt()
+        return (y + ReceiptBarcode.draw(settings.receiptShowBarcode, canvas, order.orderNumber, left, y, inner, scale, gap) + margin * 2).toInt()
     }
 
     /** أوامر الطباعة الكاملة للفاتورة المرسومة: تهيئة + درج النقدية + الصورة + تغذية + قص. */

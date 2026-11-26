@@ -64,6 +64,7 @@ fun ArabicIngredientCard(
     onDelete: () -> Unit,
     onManageUnits: (() -> Unit)? = null,
     onEditCategory: (() -> Unit)? = null,
+    onEditBarcode: (() -> Unit)? = null,
 ) {
     // حساب النسبة المئوية للمخزون مقارنة بضعف حد الأمان لعرض مؤشر التقدم
     val maxReference = maxOf(ingredient.minStockAlert.toDouble() * 2.5, 1.0)
@@ -170,22 +171,43 @@ fun ArabicIngredientCard(
                 }
             }
 
-            // شارة التصنيف (نقرها تفتح تعديل التصنيف)
+            // شارتا التصنيف والباركود (نقر أي منهما يفتح تعديله)
             Spacer(modifier = Modifier.height(6.dp))
-            Surface(
-                shape = RoundedCornerShape(6.dp),
-                color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.6f),
-                modifier =
-                    Modifier
-                        .testTag("ingredient_category_${ingredient.id}")
-                        .let { m -> if (onEditCategory != null) m.clickable { onEditCategory() } else m },
-            ) {
-                Text(
-                    text = stringResource(R.string.inventory_arabic_ingredient_1, StockCategories.label(ingredient.category).toString()),
-                    fontSize = 11.5.sp,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp),
-                )
+            Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
+                Surface(
+                    shape = RoundedCornerShape(6.dp),
+                    color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.6f),
+                    modifier =
+                        Modifier
+                            .testTag("ingredient_category_${ingredient.id}")
+                            .let { m -> if (onEditCategory != null) m.clickable { onEditCategory() } else m },
+                ) {
+                    Text(
+                        text = stringResource(R.string.inventory_arabic_ingredient_1, StockCategories.label(ingredient.category).toString()),
+                        fontSize = 11.5.sp,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp),
+                    )
+                }
+                Surface(
+                    shape = RoundedCornerShape(6.dp),
+                    color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.6f),
+                    modifier =
+                        Modifier
+                            .testTag("ingredient_barcode_${ingredient.id}")
+                            .let { m -> if (onEditBarcode != null) m.clickable { onEditBarcode() } else m },
+                ) {
+                    Text(
+                        text =
+                            ingredient.barcode?.let { stringResource(R.string.inventory_barcode_chip, it) }
+                                ?: stringResource(R.string.inventory_barcode_chip_empty),
+                        fontSize = 11.5.sp,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp),
+                    )
+                }
             }
 
             Spacer(modifier = Modifier.height(8.dp))

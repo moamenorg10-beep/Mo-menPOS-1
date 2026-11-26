@@ -17,7 +17,7 @@ const val DEFAULT_ITEM_TYPE_RAW = "RAW"
 
 const val DEFAULT_TRACKING_MODE_SIMPLE = "SIMPLE"
 
-@Entity(tableName = "stock_items", indices = [Index(value = ["uuid"], unique = true)])
+@Entity(tableName = "stock_items", indices = [Index(value = ["uuid"], unique = true), Index(value = ["barcode"], unique = true)])
 data class StockItem(
     @PrimaryKey(autoGenerate = true) val id: Long = 0,
     val name: String,
@@ -33,9 +33,17 @@ data class StockItem(
     val hlc: Long = 0L,
     /** تصنيف الجرد (نص حر). الفارغ = «بدون تصنيف». يُنظَّف عبر [StockCategories.clean]. */
     @ColumnInfo(defaultValue = "") val category: String = "",
+    /** باركود المادة (يُمسح من شاشة المخزن). null = بلا باركود؛ فريد عبر المنتجات والمتغيرات والوحدات (BarcodeDao). */
+    val barcode: String? = null,
 )
 
 typealias Ingredient = StockItem
+
+/** نتيجة مسح باركود في المخزن: المادة، ومعها الوحدة (كرتونة مثلاً) إن كان المسح لباركود وحدة تحويل. */
+data class StockBarcodeMatch(
+    val item: StockItem,
+    val unit: UnitConversion? = null,
+)
 
 /**
  * Ledger for every stock change.

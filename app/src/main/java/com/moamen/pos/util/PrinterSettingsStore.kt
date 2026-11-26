@@ -72,6 +72,7 @@ object PrinterSettingsStore {
             receiptShowPaymentMethod = prefs.getBoolean("receiptShowPaymentMethod", true),
             receiptShowTax = prefs.getBoolean("receiptShowTax", true),
             receiptShowDiscount = prefs.getBoolean("receiptShowDiscount", true),
+            receiptShowBarcode = prefs.getBoolean("receiptShowBarcode", true),
             kitchenAutoPrint = prefs.getBoolean("kitchenAutoPrint", false),
             kitchenShowOrderNumber = prefs.getBoolean("kitchenShowOrderNumber", true),
             kitchenShowDateTime = prefs.getBoolean("kitchenShowDateTime", true),
@@ -129,6 +130,7 @@ object PrinterSettingsStore {
             putBoolean("receiptShowPaymentMethod", settings.receiptShowPaymentMethod)
             putBoolean("receiptShowTax", settings.receiptShowTax)
             putBoolean("receiptShowDiscount", settings.receiptShowDiscount)
+            putBoolean("receiptShowBarcode", settings.receiptShowBarcode)
             putBoolean("kitchenAutoPrint", settings.kitchenAutoPrint)
             putBoolean("kitchenShowOrderNumber", settings.kitchenShowOrderNumber)
             putBoolean("kitchenShowDateTime", settings.kitchenShowDateTime)

@@ -42,6 +42,8 @@ data class PrinterSettings(
     val receiptShowPaymentMethod: Boolean = true,
     val receiptShowTax: Boolean = true,
     val receiptShowDiscount: Boolean = true,
+    /** باركود Code128 لرقم الفاتورة أسفل الإيصال (يُمسَح في المرتجعات والإلغاء وسجل الطلبات). */
+    val receiptShowBarcode: Boolean = true,
     // ---- فاتورة (بون) المطبخ ----
     val kitchenAutoPrint: Boolean = false, // طباعة بون المطبخ تلقائياً مع إنهاء الفاتورة
     val kitchenShowOrderNumber: Boolean = true,

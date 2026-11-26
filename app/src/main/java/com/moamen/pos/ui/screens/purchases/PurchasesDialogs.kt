@@ -28,6 +28,7 @@ fun PurchasesDialogs(
     stockItems: List<StockItem>,
     productViews: List<ProductView>,
     context: android.content.Context,
+    purchaseUnitConversionsEnabled: Boolean = false,
 ) {
     val partiesViewModel: PartiesViewModel = koinViewModel()
     // Modal: Invoice Details / Thermal Receipt Preview
@@ -94,41 +95,62 @@ fun PurchasesDialogs(
         BarcodeScannerModal(
             onDismiss = { uiState.showBarcodeScannerForPurchase = false },
             onBarcodeScanned = { barcode, onResult ->
-                val matchingPV = productViews.find { it.product.barcode == barcode }
-                val matchingStockItem =
-                    if (matchingPV != null) {
-                        stockItems.find { it.name.equals(matchingPV.product.name, ignoreCase = true) }
-                    } else {
-                        stockItems.find { it.name.contains(barcode, ignoreCase = true) }
-                    }
-
-                if (matchingStockItem != null) {
-                    uiState.selectedStockItemForAdd = matchingStockItem
-                    uiState.itemCostInput =
-                        if (matchingStockItem.costPerUnitMilli > 0) Money.formatCost(matchingStockItem.costPerUnitMilli) else ""
-                    if (uiState.itemQuantityInput.isBlank()) uiState.itemQuantityInput = "1"
-                    onResult(true, "تم اختيار المادة: ${matchingStockItem.name}")
-                    uiState.showBarcodeScannerForPurchase = false
-                } else if (matchingPV != null) {
-                    val existingItem = stockItems.find { it.name == matchingPV.product.name }
-                    if (existingItem != null) {
-                        uiState.selectedStockItemForAdd = existingItem
-                        uiState.itemCostInput = if (matchingPV.costPrice > 0L) Money.format(matchingPV.costPrice) else ""
+                // 1) باركود مادة المخزن نفسها أو باركود إحدى وحدات تحويلها (كرتونة...)
+                inventoryViewModel.resolveStockBarcode(barcode) { match ->
+                    if (match != null) {
+                        val scannedUnit = match.unit?.takeIf { purchaseUnitConversionsEnabled }
+                        uiState.selectedStockItemForAdd = match.item
+                        uiState.selectedPurchaseUnit = scannedUnit
+                        uiState.itemCostInput =
+                            when {
+                                scannedUnit != null && scannedUnit.defaultPurchaseCost > 0L ->
+                                    Money.toPounds(scannedUnit.defaultPurchaseCost).toString()
+                                match.item.costPerUnitMilli > 0 -> Money.formatCost(match.item.costPerUnitMilli)
+                                else -> ""
+                            }
                         if (uiState.itemQuantityInput.isBlank()) uiState.itemQuantityInput = "1"
-                        onResult(true, "تم اختيار الصنف: ${matchingPV.product.name}")
-                    } else {
-                        inventoryViewModel.addStockItem(
-                            name = matchingPV.product.name,
-                            unit = matchingPV.product.unit,
-                            costPerUnit = matchingPV.costPrice,
-                            stockQuantity = 0L,
-                            minStockAlert = matchingPV.minStockAlert,
-                        )
-                        onResult(true, "تم تسجيل الصنف ${matchingPV.product.name} كبند توريد جديد!")
+                        val unitSuffix = scannedUnit?.let { " (${it.unitName})" }.orEmpty()
+                        onResult(true, context.getString(R.string.purchases_scan_item_selected, match.item.name, unitSuffix))
+                        uiState.showBarcodeScannerForPurchase = false
+                        return@resolveStockBarcode
                     }
-                    uiState.showBarcodeScannerForPurchase = false
-                } else {
-                    onResult(false, "باركود $barcode غير مسجل، يمكنك إضافة مادة جديدة")
+                    // 2) باركود منتج (السلوك السابق)
+                    val matchingPV = productViews.find { it.product.barcode == barcode }
+                    val matchingStockItem =
+                        if (matchingPV != null) {
+                            stockItems.find { it.name.equals(matchingPV.product.name, ignoreCase = true) }
+                        } else {
+                            stockItems.find { it.name.contains(barcode, ignoreCase = true) }
+                        }
+
+                    if (matchingStockItem != null) {
+                        uiState.selectedStockItemForAdd = matchingStockItem
+                        uiState.itemCostInput =
+                            if (matchingStockItem.costPerUnitMilli > 0) Money.formatCost(matchingStockItem.costPerUnitMilli) else ""
+                        if (uiState.itemQuantityInput.isBlank()) uiState.itemQuantityInput = "1"
+                        onResult(true, "تم اختيار المادة: ${matchingStockItem.name}")
+                        uiState.showBarcodeScannerForPurchase = false
+                    } else if (matchingPV != null) {
+                        val existingItem = stockItems.find { it.name == matchingPV.product.name }
+                        if (existingItem != null) {
+                            uiState.selectedStockItemForAdd = existingItem
+                            uiState.itemCostInput = if (matchingPV.costPrice > 0L) Money.format(matchingPV.costPrice) else ""
+                            if (uiState.itemQuantityInput.isBlank()) uiState.itemQuantityInput = "1"
+                            onResult(true, "تم اختيار الصنف: ${matchingPV.product.name}")
+                        } else {
+                            inventoryViewModel.addStockItem(
+                                name = matchingPV.product.name,
+                                unit = matchingPV.product.unit,
+                                costPerUnit = matchingPV.costPrice,
+                                stockQuantity = 0L,
+                                minStockAlert = matchingPV.minStockAlert,
+                            )
+                            onResult(true, "تم تسجيل الصنف ${matchingPV.product.name} كبند توريد جديد!")
+                        }
+                        uiState.showBarcodeScannerForPurchase = false
+                    } else {
+                        onResult(false, "باركود $barcode غير مسجل، يمكنك إضافة مادة جديدة")
+                    }
                 }
             },
         )

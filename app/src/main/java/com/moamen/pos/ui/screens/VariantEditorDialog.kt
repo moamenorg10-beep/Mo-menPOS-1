@@ -43,6 +43,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.moamen.pos.R
+import com.moamen.pos.ui.screens.barcode.BarcodeInputField
 import com.moamen.pos.data.model.Product
 import com.moamen.pos.data.model.ProductVariantView
 import com.moamen.pos.data.model.StockItem
@@ -132,12 +133,13 @@ internal fun VariantEditorDialog(
                     )
                 }
                 item {
-                    OutlinedTextField(
+                    BarcodeInputField(
                         value = barcode,
                         onValueChange = { barcode = it },
-                        label = { Text(stringResource(R.string.variant_editor_dialog_9)) },
+                        label = stringResource(R.string.variant_editor_dialog_9),
                         modifier = Modifier.fillMaxWidth(),
-                        singleLine = true,
+                        testTag = "variant_barcode_input",
+                        onGenerate = { barcode = viewModel.generateRandomBarcode() },
                     )
                 }
                 item {

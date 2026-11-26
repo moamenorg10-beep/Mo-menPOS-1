@@ -29,6 +29,7 @@ import com.moamen.pos.R
 import com.moamen.pos.data.StockCategories
 import com.moamen.pos.data.model.Ingredient
 import com.moamen.pos.ui.icons.Search
+import com.moamen.pos.ui.screens.barcode.InvoiceScanButton
 import com.moamen.pos.ui.theme.PosDanger
 import com.moamen.pos.ui.theme.PosPrimary
 import com.moamen.pos.ui.theme.PosSuccess
@@ -53,6 +54,13 @@ fun InventorySearchFilters(
             onValueChange = { uiState.searchQuery = it },
             placeholder = { Text(stringResource(R.string.inventory_search_filters_1)) },
             leadingIcon = { Icon(Icons.Default.Search, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant) },
+            trailingIcon = {
+                InvoiceScanButton(
+                    onScanned = { uiState.searchQuery = it },
+                    testTag = "inventory_scan_button",
+                    contentDescriptionRes = R.string.inventory_scan_button,
+                )
+            },
             singleLine = true,
             shape = RoundedCornerShape(10.dp),
             modifier =

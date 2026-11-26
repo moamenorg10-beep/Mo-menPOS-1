@@ -26,6 +26,7 @@ internal fun appendCoreSalesBackupSections(
         obj.put("deletedAt", item.deletedAt ?: JSONObject.NULL)
         obj.put("hlc", item.hlc)
         obj.put("category", item.category)
+        obj.put("barcode", item.barcode ?: JSONObject.NULL)
         stockItemsArr.put(obj)
     }
     root.put(JSON_STOCK_ITEMS, stockItemsArr)

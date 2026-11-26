@@ -37,6 +37,12 @@
     <uses-feature android:name="android.hardware.camera" android:required="false" />
     <uses-feature android:name="android.hardware.camera.autofocus" android:required="false" />
 
+    <!-- Package visibility (Android 11+): lets the app target WhatsApp / WhatsApp Business directly when sending an invoice to the customer. -->
+    <queries>
+        <package android:name="com.whatsapp" />
+        <package android:name="com.whatsapp.w4b" />
+    </queries>
+
     <application
         android:name=".PosApplication"
         android:allowBackup="false"

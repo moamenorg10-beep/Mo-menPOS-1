@@ -100,7 +100,10 @@ fun InventoryScreen(
     val filteredIngredients =
         ingredients.filter { ing ->
             val matchesCategory = activeCategory?.let { StockCategories.matches(ing.category, it) } ?: true
-            val matchesSearch = uiState.searchQuery.isBlank() || ing.name.contains(uiState.searchQuery, ignoreCase = true)
+            val matchesSearch =
+                uiState.searchQuery.isBlank() ||
+                    ing.name.contains(uiState.searchQuery, ignoreCase = true) ||
+                    ing.barcode.orEmpty().contains(uiState.searchQuery.trim())
             val isLow = ing.stockQuantity <= ing.minStockAlert
             val matchesFilter =
                 when (uiState.selectedFilter) {
@@ -182,6 +185,15 @@ fun InventoryScreen(
             uiState = uiState,
             viewModel = inventoryViewModel,
             existingCategories = categories,
+        )
+    }
+
+    // نافذة تعيين باركود المادة (مسح / كتابة / توليد)
+    uiState.barcodeEditIngredient?.let { ing ->
+        InventoryBarcodeDialog(
+            ing = ing,
+            uiState = uiState,
+            viewModel = inventoryViewModel,
         )
     }
 

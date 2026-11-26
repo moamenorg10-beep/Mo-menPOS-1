@@ -3,6 +3,7 @@ package com.moamen.pos.ui.viewmodel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.moamen.pos.data.ProductStockViolation
+import com.moamen.pos.data.model.StockBarcodeMatch
 import com.moamen.pos.data.model.StockItem
 import com.moamen.pos.data.model.StockMovement
 import com.moamen.pos.data.model.UnitConversion
@@ -64,7 +65,9 @@ class InventoryViewModel(
         itemType: String = DEFAULT_ITEM_TYPE,
         trackingMode: String = DEFAULT_TRACKING_MODE,
         category: String = "",
-    ) = stock.addStockItem(name, unit, costPerUnit, stockQuantity, minStockAlert, itemType, trackingMode, category)
+        barcode: String? = null,
+        onComplete: (StockBarcodeResult) -> Unit = {},
+    ) = stock.addStockItem(name, unit, costPerUnit, stockQuantity, minStockAlert, itemType, trackingMode, category, barcode, onComplete)
 
     fun addStockItem(
         name: String,
@@ -75,8 +78,13 @@ class InventoryViewModel(
         itemType: String = "RAW",
         trackingMode: String = "SIMPLE",
         category: String = "",
+        barcode: String? = null,
+        onComplete: (StockBarcodeResult) -> Unit = {},
     ) {
-        if (!permissions.has(Permission.INVENTORY)) return
+        if (!permissions.has(Permission.INVENTORY)) {
+            onComplete(StockBarcodeResult.NO_PERMISSION)
+            return
+        }
         addStockItem(
             name = name,
             unit = unit,
@@ -86,6 +94,8 @@ class InventoryViewModel(
             itemType = itemType,
             trackingMode = trackingMode,
             category = category,
+            barcode = barcode,
+            onComplete = onComplete,
         )
     }
 
@@ -121,7 +131,7 @@ class InventoryViewModel(
 
     fun saveUnitConversion(
         conversion: UnitConversion,
-        onComplete: (Boolean, String) -> Unit = { _, _ -> },
+        onComplete: (StockBarcodeResult) -> Unit = {},
     ) = stock.saveUnitConversion(conversion, onComplete)
 
     fun deleteUnitConversion(
@@ -138,10 +148,28 @@ class InventoryViewModel(
         itemType: String = "RAW",
         trackingMode: String = "SIMPLE",
         category: String = "",
+        barcode: String? = null,
+        onComplete: (StockBarcodeResult) -> Unit = {},
     ) {
-        if (!permissions.has(Permission.INVENTORY)) return
-        addStockItem(name, unit, costPerUnit, stockQuantity, minStockAlert, itemType, trackingMode, category)
+        if (!permissions.has(Permission.INVENTORY)) {
+            onComplete(StockBarcodeResult.NO_PERMISSION)
+            return
+        }
+        addStockItem(name, unit, costPerUnit, stockQuantity, minStockAlert, itemType, trackingMode, category, barcode, onComplete)
     }
+
+    fun setStockItemBarcode(
+        id: Long,
+        rawBarcode: String?,
+        onComplete: (StockBarcodeResult) -> Unit,
+    ) = stock.setStockItemBarcode(id, rawBarcode, onComplete)
+
+    fun generateStockBarcode(onGenerated: (String) -> Unit) = stock.generateBarcode(onGenerated)
+
+    fun resolveStockBarcode(
+        barcode: String,
+        onResult: (StockBarcodeMatch?) -> Unit,
+    ) = stock.resolveBarcode(barcode, onResult)
 
     fun updateIngredient(item: StockItem) = updateStockItem(item)
 

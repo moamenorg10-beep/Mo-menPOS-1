@@ -58,11 +58,11 @@ import com.moamen.pos.data.model.OrderType
 import com.moamen.pos.ui.components.LazyKeys
 import com.moamen.pos.ui.components.rememberOrdersFilterWindow
 import com.moamen.pos.ui.icons.ArrowBack
-import com.moamen.pos.ui.icons.Close
 import com.moamen.pos.ui.icons.Receipt
 import com.moamen.pos.ui.icons.RestartAlt
 import com.moamen.pos.ui.icons.Search
 import com.moamen.pos.ui.icons.Warning
+import com.moamen.pos.ui.screens.barcode.InvoiceSearchTrailing
 import com.moamen.pos.ui.theme.PosDanger
 import com.moamen.pos.ui.theme.PosPrimary
 import com.moamen.pos.ui.theme.PosSuccess
@@ -280,13 +280,7 @@ fun OrdersScreen(
                             modifier = Modifier.weight(1f),
                             placeholder = { Text("بحث برقم الفاتورة أو العميل...", maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false) },
                             leadingIcon = { Icon(Icons.Default.Search, contentDescription = "بحث", tint = PosPrimary) },
-                            trailingIcon = {
-                                if (searchQuery.isNotEmpty()) {
-                                    IconButton(onClick = { searchQuery = "" }) {
-                                        Icon(Icons.Default.Close, contentDescription = stringResource(R.string.common_clear))
-                                    }
-                                }
-                            },
+                            trailingIcon = { InvoiceSearchTrailing(searchQuery, { searchQuery = "" }, { searchQuery = it }, "orders_scan_button") },
                             singleLine = true,
                             maxLines = 1,
                             shape = RoundedCornerShape(10.dp),
@@ -535,6 +529,7 @@ fun OrdersScreen(
                 reprintOrder?.let { o ->
                     suspend { viewModel.renderReceiptBitmap(o) }
                 },
+            whatsappPhone = reprintOrder?.customerPhone,
             onDismiss = {
                 receiptToView = null
                 kitchenToView = null

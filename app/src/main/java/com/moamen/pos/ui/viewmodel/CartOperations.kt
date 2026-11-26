@@ -2,6 +2,7 @@ package com.moamen.pos.ui.viewmodel
 
 import android.content.Context
 import android.widget.Toast
+import com.moamen.pos.R
 import com.moamen.pos.data.model.CartItem
 import com.moamen.pos.data.model.Customer
 import com.moamen.pos.data.model.DiscountType
@@ -18,6 +19,7 @@ import com.moamen.pos.util.AppDispatchers
 import com.moamen.pos.util.AppSettings
 import com.moamen.pos.util.CartDraftStore
 import com.moamen.pos.util.PrinterSettings
+import com.moamen.pos.util.Qty
 import com.moamen.pos.util.RoomCartDraftStore
 import com.moamen.pos.util.SoundHelper
 import kotlinx.coroutines.CoroutineScope
@@ -255,14 +257,15 @@ internal class CartOperations(
         product: Product,
         playSound: Boolean = true,
         variant: ProductVariant? = null,
+        quantityMilli: Long = 1000L,
     ) {
         val current = _cart.value.toMutableList()
         val index = current.indexOfLine(product.id, variant?.id)
         if (index >= 0) {
             val existing = current[index]
-            current[index] = existing.copy(quantity = existing.quantity + 1000L)
+            current[index] = existing.copy(quantity = existing.quantity + quantityMilli)
         } else {
-            current.add(CartItem(product = product, quantity = 1000L, variant = variant))
+            current.add(CartItem(product = product, quantity = quantityMilli, variant = variant))
         }
         _cart.value = current
 
@@ -406,12 +409,47 @@ internal class CartOperations(
                     SoundHelper.playBarcodeBeep()
                 }
                 onResult(true, "تمت إضافة: ${product.name}")
-            } else {
-                if (appSettings().enableSoundEffects) {
-                    SoundHelper.playErrorBeep()
-                }
-                onResult(false, "لا يوجد منتج بهذا الباركود $barcode")
+                return@launch
             }
+            // باركود وحدة تحويل (كرتونة...): يُضاف المنتج المرتبط بنفس مادة المخزن بكمية = عدد وحدات الأساس في الوحدة
+            if (appSettings().enableUnitConversion) {
+                val conversion = repository.getUnitConversionByBarcode(cleanBarcode)
+                if (conversion != null) {
+                    val linked = repository.getActiveProductsByStockItem(conversion.stockItemId)
+                    val unitProduct = linked.singleOrNull()
+                    val failure =
+                        when {
+                            linked.isEmpty() -> context.getString(R.string.cashier_unit_no_product, conversion.unitName)
+                            unitProduct == null -> context.getString(R.string.cashier_unit_many_products, conversion.unitName)
+                            conversion.conversionFactor % 1000L != 0L && !allowsDecimal(unitProduct) ->
+                                context.getString(R.string.cashier_unit_no_decimal, unitProduct.name)
+                            else -> null
+                        }
+                    if (failure != null || unitProduct == null) {
+                        if (appSettings().enableSoundEffects) SoundHelper.playErrorBeep()
+                        onResult(false, failure ?: context.getString(R.string.cashier_unit_failed))
+                        return@launch
+                    }
+                    addToCart(unitProduct, playSound = false, quantityMilli = conversion.conversionFactor)
+                    if (appSettings().enableSoundEffects && appSettings().enableBarcodeBeep) {
+                        SoundHelper.playBarcodeBeep()
+                    }
+                    onResult(
+                        true,
+                        context.getString(
+                            R.string.cashier_unit_added,
+                            unitProduct.name,
+                            Qty.format(conversion.conversionFactor),
+                            conversion.unitName,
+                        ),
+                    )
+                    return@launch
+                }
+            }
+            if (appSettings().enableSoundEffects) {
+                SoundHelper.playErrorBeep()
+            }
+            onResult(false, "لا يوجد منتج بهذا الباركود $barcode")
         }
     }
 

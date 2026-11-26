@@ -1,6 +1,7 @@
 package com.moamen.pos.ui.screens
 
 import android.content.Intent
+import android.widget.Toast
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -69,6 +70,7 @@ import com.moamen.pos.ui.icons.Print
 import com.moamen.pos.ui.icons.Share
 import com.moamen.pos.ui.theme.PosPrimary
 import com.moamen.pos.util.PrinterConfigManager
+import com.moamen.pos.util.WhatsAppInvoiceSender
 
 @Composable
 fun ReceiptDialog(
@@ -82,6 +84,8 @@ fun ReceiptDialog(
     onPrintKitchen: (() -> Unit)? = null,
     /** يرسم صورة الفاتورة (شكل المربعات) للمعاينة؛ لو null أو رجّع null يظهر النص العادي. */
     receiptImage: (suspend () -> android.graphics.Bitmap?)? = null,
+    /** رقم العميل المسجل على الفاتورة؛ null يخفي زر واتساب (مشتريات/مرتجعات)، وفارغ يُظهره مع تنبيه عند الضغط. */
+    whatsappPhone: String? = null,
 ) {
     val context = LocalContext.current
     var showKitchen by rememberSaveable { mutableStateOf(false) }
@@ -308,6 +312,40 @@ fun ReceiptDialog(
                             )
                             Spacer(modifier = Modifier.width(4.dp))
                             Text(stringResource(R.string.common_share), fontSize = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        }
+
+                        if (whatsappPhone != null && !showKitchen) {
+                            val noPhoneMsg = stringResource(R.string.receipt_dialog_whatsapp_no_phone)
+                            val failedMsg = stringResource(R.string.receipt_dialog_whatsapp_failed)
+                            OutlinedButton(
+                                onClick = {
+                                    when (WhatsAppInvoiceSender.open(context, whatsappPhone, receiptText)) {
+                                        WhatsAppInvoiceSender.Result.OPENED -> Unit
+                                        WhatsAppInvoiceSender.Result.INVALID_PHONE ->
+                                            Toast.makeText(context, noPhoneMsg, Toast.LENGTH_LONG).show()
+                                        WhatsAppInvoiceSender.Result.FAILED ->
+                                            Toast.makeText(context, failedMsg, Toast.LENGTH_LONG).show()
+                                    }
+                                },
+                                modifier =
+                                    Modifier
+                                        .weight(1f)
+                                        .height(44.dp)
+                                        .testTag("whatsapp_receipt_button"),
+                            ) {
+                                Icon(
+                                    Icons.Default.Share,
+                                    contentDescription = stringResource(R.string.receipt_dialog_whatsapp),
+                                    modifier = Modifier.height(18.dp),
+                                )
+                                Spacer(modifier = Modifier.width(4.dp))
+                                Text(
+                                    stringResource(R.string.receipt_dialog_whatsapp),
+                                    fontSize = 13.sp,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                )
+                            }
                         }
 
                         if (activePrint != null) {

@@ -28,6 +28,9 @@ interface StockQueriesDao : ExpenseCashDao {
     @Query("SELECT * FROM stock_items WHERE id = :id")
     suspend fun getStockItemById(id: Long): StockItem?
 
+    @Query("SELECT * FROM stock_items WHERE barcode = :barcode AND deletedAt IS NULL LIMIT 1")
+    suspend fun getStockItemByBarcode(barcode: String): StockItem?
+
     @Query("SELECT * FROM stock_items WHERE stockQuantity <= minStockAlert ORDER BY stockQuantity ASC")
     fun getLowStockIngredients(): Flow<List<StockItem>>
 

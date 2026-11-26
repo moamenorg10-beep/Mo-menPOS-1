@@ -120,6 +120,12 @@ data class Category(
     val hlc: Long = 0L,
 )
 
+/** باركود إضافي يخص منتجاً (باركود متغير أو وحدة تحويل مرتبطة بصنف المنتج). نتيجة استعلام فقط، ليست جدولاً. */
+data class ProductBarcodeRow(
+    val productId: Long,
+    val barcode: String,
+)
+
 /**
  * Composite data structures for inventory.
  */

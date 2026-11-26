@@ -59,6 +59,14 @@ class ProductsViewModel(
             emptyList(),
         )
 
+    /** منتج → باركودات متغيراته ووحدات تحويله، حتى يجد البحث (والمسح) المنتج من أي باركود له. */
+    val productExtraBarcodes: StateFlow<Map<Long, List<String>>> =
+        posRepository.productExtraBarcodes.stateIn(
+            viewModelScope,
+            SharingStarted.WhileSubscribed(WHILE_SUBSCRIBED_TIMEOUT_MILLIS),
+            emptyMap(),
+        )
+
     val categories: StateFlow<List<Category>> =
         posRepository.allCategories.stateIn(
             viewModelScope,

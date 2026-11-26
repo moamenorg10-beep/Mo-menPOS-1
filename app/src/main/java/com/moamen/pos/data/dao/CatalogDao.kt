@@ -241,6 +241,10 @@ interface CatalogDao :
     @Query("SELECT * FROM products WHERE barcode = :barcode AND isActive = 1 AND deletedAt IS NULL LIMIT 1")
     suspend fun getProductByBarcode(barcode: String): Product?
 
+    /** المنتجات النشطة المرتبطة بمادة مخزن (حدّ 2 يكفي لمعرفة هل الربط وحيد أم ملتبس). للكاشير عند مسح باركود وحدة تحويل. */
+    @Query("SELECT * FROM products WHERE stockItemId = :stockItemId AND isActive = 1 AND deletedAt IS NULL ORDER BY id ASC LIMIT 2")
+    suspend fun getActiveProductsByStockItem(stockItemId: Long): List<Product>
+
     @Query(
         """
         SELECT p.* FROM products p 

@@ -42,6 +42,7 @@ class PrinterSettingsScreenState(
     val receiptShowPaymentMethod = mutableStateOf(saved.receiptShowPaymentMethod)
     val receiptShowTax = mutableStateOf(saved.receiptShowTax)
     val receiptShowDiscount = mutableStateOf(saved.receiptShowDiscount)
+    val receiptShowBarcode = mutableStateOf(saved.receiptShowBarcode)
     val kitchenAutoPrint = mutableStateOf(saved.kitchenAutoPrint)
     val kitchenShowOrderNumber = mutableStateOf(saved.kitchenShowOrderNumber)
     val kitchenShowDateTime = mutableStateOf(saved.kitchenShowDateTime)
@@ -93,6 +94,7 @@ fun PrinterSettingsScreenState.toPrinterSettings(
         receiptShowPaymentMethod = receiptShowPaymentMethod.value,
         receiptShowTax = receiptShowTax.value,
         receiptShowDiscount = receiptShowDiscount.value,
+        receiptShowBarcode = receiptShowBarcode.value,
         appTaxEnabled = enableVatTax,
         appDiscountEnabled = enableManualDiscount,
         kitchenAutoPrint = kitchenAutoPrint.value,

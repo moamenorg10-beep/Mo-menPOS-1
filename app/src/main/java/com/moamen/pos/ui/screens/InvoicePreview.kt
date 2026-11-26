@@ -143,6 +143,7 @@ fun InvoicePreviewHost(
             previewOrder?.let { o ->
                 suspend { viewModel.renderReceiptBitmap(o) }
             },
+        whatsappPhone = previewOrder?.customerPhone,
         onDismiss = { state.dismiss() },
     )
 }

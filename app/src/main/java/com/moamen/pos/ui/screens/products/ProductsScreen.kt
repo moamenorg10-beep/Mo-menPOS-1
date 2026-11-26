@@ -23,6 +23,7 @@ fun ProductsScreen(
 ) {
     val productsViewModel: ProductsViewModel = koinViewModel()
     val allProductViews by productsViewModel.productViews.collectAsStateWithLifecycle()
+    val extraBarcodes by productsViewModel.productExtraBarcodes.collectAsStateWithLifecycle()
     val allCategories by viewModel.allCategoryNames.collectAsStateWithLifecycle()
     val appSettings by viewModel.appSettings.collectAsStateWithLifecycle()
 
@@ -37,7 +38,7 @@ fun ProductsScreen(
     val categoryNameById = remember(allCategoriesList) { allCategoriesList.associate { it.id to it.name } }
 
     val filteredProducts =
-        remember(allProductViews, uiState.searchQuery, uiState.selectedCategoryFilter, categoryNameById) {
+        remember(allProductViews, uiState.searchQuery, uiState.selectedCategoryFilter, categoryNameById, extraBarcodes) {
             allProductViews.filter { pv ->
                 (
                     uiState.selectedCategoryFilter == "الكل" ||
@@ -47,7 +48,9 @@ fun ProductsScreen(
                         pv.product.name.contains(uiState.searchQuery, ignoreCase = true) ||
                             pv.product.barcode
                                 .orEmpty()
-                                .contains(uiState.searchQuery)
+                                .contains(uiState.searchQuery) ||
+                            // باركود متغير أو وحدة تحويل (كرتونة) يجد المنتج صاحبه
+                            extraBarcodes[pv.product.id].orEmpty().any { it.contains(uiState.searchQuery) }
                     )
             }
         }

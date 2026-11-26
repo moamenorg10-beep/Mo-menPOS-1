@@ -61,8 +61,8 @@ import com.moamen.pos.data.model.ProductView
 import com.moamen.pos.domain.kitchen.PrepTimeInput
 import com.moamen.pos.ui.components.SearchableStringDropdown
 import com.moamen.pos.ui.icons.QrCodeScanner
-import com.moamen.pos.ui.icons.Refresh
 import com.moamen.pos.ui.icons.ShoppingBag
+import com.moamen.pos.ui.screens.barcode.BarcodeInputField
 import com.moamen.pos.ui.screens.barcode.BarcodeScannerModal
 import com.moamen.pos.ui.theme.PosDanger
 import com.moamen.pos.util.AppDispatchers
@@ -324,17 +324,13 @@ fun AddEditProductDialog(
                             Card(modifier = Modifier.fillMaxWidth(), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)) {
                                 Column(modifier = Modifier.padding(10.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                                     Text(values.values.joinToString(" / "), fontWeight = FontWeight.Bold)
-                                    OutlinedTextField(
+                                    BarcodeInputField(
                                         value = row.barcode,
                                         onValueChange = { variantEditorValues[key] = row.copy(barcode = it) },
-                                        label = { Text(stringResource(R.string.products_add_edit_product_13)) },
-                                        trailingIcon = {
-                                            IconButton(onClick = { variantEditorValues[key] = row.copy(barcode = onGenerateBarcode()) }) {
-                                                Icon(Icons.Default.Refresh, contentDescription = "توليد باركود")
-                                            }
-                                        },
+                                        label = stringResource(R.string.products_add_edit_product_13),
                                         modifier = Modifier.fillMaxWidth(),
-                                        singleLine = true,
+                                        testTag = "product_variant_barcode_input",
+                                        onGenerate = { variantEditorValues[key] = row.copy(barcode = onGenerateBarcode()) },
                                     )
                                     Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                                         OutlinedTextField(

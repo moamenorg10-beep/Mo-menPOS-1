@@ -45,3 +45,10 @@ Added directly to schema v1 (the app has not shipped, so there is no Migration).
 These are not part of the backup file and do not travel with a restore on another device.
 - `momen_pos_app_feature_settings` (`AppSettings`): the feature switches `enableMultiPrintStations`, `enableTableNumbers`, `enableKitchenBatches`, `enableKitchenDisplay`, `enableCartDraft`, `enableA4Printing`, `enableWarehousePrinting`, `enableAutoDiscovery`. All default to off; turning one off hides the feature and restores the old behaviour, the database columns stay.
 - `momen_pos_printer_prefs`: the printer settings, the extra print stations (`PrintStationStore`, JSON, at most 8), the routing table (`PrintRoutingStore`) and the failed-print queue index. The queue bytes are files under `filesDir/print_queue` (at most 30 failed and 20 done entries). Factory reset clears these preferences (`factoryReset`, `factoryResetApp`); restoring a backup does not.
+
+## Stock item barcode (barcode coverage plan)
+- `stock_items.barcode TEXT` (nullable, unique index `index_stock_items_barcode`). `NULL` = no barcode; the app normalises blank input to `NULL` (`Barcodes.normalize`), so many items can have none.
+- Uniqueness is also enforced **across** `products`, `product_variants`, `unit_conversions` and `stock_items` by `BarcodeDao.isBarcodeTaken(..., exceptStockItemId)` before every save.
+- Added directly to schema v1 (the app has not shipped, so no Migration); the freeze was re-recorded. `1.json` was edited by hand (old `identityHash`): the first Gradle build rewrites it, then commit Room's version and run `python3 scripts/check_schema_freeze.py --freeze`. Devices that already hold a v1 database need their app data cleared or a reinstall.
+- **Sync:** the column travels with the row; on a barcode collision between devices `SyncMergeRowApplier` nulls the incoming barcode (same rule as `products`). **Backup:** `stock_items[].barcode` (old files without it restore as no barcode).
+- Receipt barcode: Code128-B of `orderNumber`, drawn by `ReceiptBarcode` at the bottom of the image receipt; toggle `PrinterSettings.receiptShowBarcode` (default on).

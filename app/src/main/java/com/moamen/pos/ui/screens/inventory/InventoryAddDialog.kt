@@ -41,6 +41,7 @@ import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import com.moamen.pos.R
 import com.moamen.pos.ui.components.StockCategoryField
+import com.moamen.pos.ui.screens.barcode.BarcodeInputField
 import com.moamen.pos.ui.theme.PosPrimary
 import com.moamen.pos.ui.viewmodel.InventoryViewModel
 import com.moamen.pos.util.AppSettings
@@ -184,6 +185,17 @@ fun InventoryAddDialog(
                         existingCategories = existingCategories,
                     )
 
+                    Spacer(modifier = Modifier.height(8.dp))
+
+                    BarcodeInputField(
+                        value = uiState.barcodeInput,
+                        onValueChange = { uiState.barcodeInput = it },
+                        label = stringResource(R.string.inventory_barcode_dialog_field),
+                        modifier = Modifier.fillMaxWidth(),
+                        testTag = "inventory_add_barcode_input",
+                        onGenerate = { viewModel.generateStockBarcode { uiState.barcodeInput = it } },
+                    )
+
                     Spacer(modifier = Modifier.height(16.dp))
 
                     Row(
@@ -204,14 +216,21 @@ fun InventoryAddDialog(
                                         stockQuantity = uiState.stockInput.toDoubleOrNull() ?: 100.0,
                                         minStockAlert = uiState.alertInput.toDoubleOrNull() ?: 20.0,
                                         category = uiState.categoryInput,
-                                    )
-                                    uiState.showAddDialog = false
-                                    uiState.nameInput = ""
-                                    uiState.costInput = ""
-                                    uiState.stockInput = ""
-                                    uiState.alertInput = ""
-                                    uiState.categoryInput = ""
-                                    Toast.makeText(context, "تم حفظ المادة الخام بنجاح!", Toast.LENGTH_SHORT).show()
+                                        barcode = uiState.barcodeInput,
+                                    ) { result ->
+                                        if (result.isSuccess) {
+                                            uiState.showAddDialog = false
+                                            uiState.nameInput = ""
+                                            uiState.costInput = ""
+                                            uiState.stockInput = ""
+                                            uiState.alertInput = ""
+                                            uiState.categoryInput = ""
+                                            uiState.barcodeInput = ""
+                                            Toast.makeText(context, "تم حفظ المادة الخام بنجاح!", Toast.LENGTH_SHORT).show()
+                                        } else {
+                                            Toast.makeText(context, context.getString(result.messageRes()), Toast.LENGTH_LONG).show()
+                                        }
+                                    }
                                 }
                             },
                             shape = RoundedCornerShape(10.dp),

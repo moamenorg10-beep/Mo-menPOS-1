@@ -5,7 +5,7 @@ import androidx.room.Transaction
 import com.moamen.pos.data.Barcodes
 
 /**
- * فحص تفرد الباركود **عبر** الجداول الثلاثة (منتج، متغير، وحدة). جزء من PosDao.
+ * فحص تفرد الباركود **عبر** الجداول الأربعة (منتج، متغير، وحدة، مادة مخزن). جزء من PosDao.
  *
  * كل جدول فيه فهرس فريد على باركوده، لكن SQLite لا يستطيع فرض التفرد بين جدولين،
  * فيُفحص هنا بالكود قبل الحفظ (المرحلة 3-ب). الفحص يشمل المعطَّل أيضاً لأن الفهرس الفريد يشمله.
@@ -29,8 +29,14 @@ interface BarcodeDao {
         exceptId: Long,
     ): Int
 
+    @Query("SELECT COUNT(*) FROM stock_items WHERE barcode = :barcode AND id != :exceptId")
+    suspend fun countStockItemsWithBarcodeExcept(
+        barcode: String,
+        exceptId: Long,
+    ): Int
+
     /**
-     * true إن كان الباركود مستعملاً في أي من الجداول الثلاثة. استثنِ السجل الجاري تعديله
+     * true إن كان الباركود مستعملاً في أي من الجداول الأربعة. استثنِ السجل الجاري تعديله
      * بمعرّفه (0 = لا استثناء). الباركود الفارغ أو null لا يُعدّ مستعملاً أبداً.
      */
     @Transaction
@@ -39,11 +45,13 @@ interface BarcodeDao {
         exceptProductId: Long = 0L,
         exceptVariantId: Long = 0L,
         exceptUnitConversionId: Long = 0L,
+        exceptStockItemId: Long = 0L,
     ): Boolean {
         val barcode = Barcodes.normalize(rawBarcode) ?: return false
         return countProductsWithBarcodeExcept(barcode, exceptProductId) > 0 ||
             countVariantsWithBarcodeExcept(barcode, exceptVariantId) > 0 ||
-            countUnitConversionsWithBarcodeExcept(barcode, exceptUnitConversionId) > 0
+            countUnitConversionsWithBarcodeExcept(barcode, exceptUnitConversionId) > 0 ||
+            countStockItemsWithBarcodeExcept(barcode, exceptStockItemId) > 0
     }
 
     /**

@@ -43,6 +43,8 @@ internal fun readStockItems(root: JSONObject): MutableList<StockItem> {
                     hlc = obj.optLong("hlc", 0L),
                     // نسخ قديمة بلا الحقل أو بقيمة null → «بدون تصنيف»
                     category = if (obj.isNull("category")) "" else StockCategories.clean(obj.optString("category", "")),
+                    // نسخ قديمة بلا الحقل → بلا باركود
+                    barcode = optBarcode(obj),
                 ),
             )
         }

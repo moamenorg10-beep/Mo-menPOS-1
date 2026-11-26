@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -38,6 +39,7 @@ import com.moamen.pos.ui.components.LazyKeys
 import com.moamen.pos.ui.icons.Close
 import com.moamen.pos.ui.icons.ReceiptLong
 import com.moamen.pos.ui.icons.Search
+import com.moamen.pos.ui.screens.barcode.InvoiceScanButton
 import com.moamen.pos.ui.viewmodel.SuppliersViewModel
 import com.moamen.pos.util.AppSettings
 
@@ -82,14 +84,17 @@ fun PurchaseHistoryTab(
                 Icon(Icons.Default.Search, contentDescription = stringResource(R.string.common_search), modifier = Modifier.size(18.dp))
             },
             trailingIcon = {
-                if (historySearchQuery.isNotEmpty()) {
-                    IconButton(onClick = { historySearchQuery = "" }) {
-                        Icon(
-                            Icons.Default.Close,
-                            contentDescription = stringResource(R.string.common_clear),
-                            modifier = Modifier.size(18.dp),
-                        )
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    if (historySearchQuery.isNotEmpty()) {
+                        IconButton(onClick = { historySearchQuery = "" }) {
+                            Icon(
+                                Icons.Default.Close,
+                                contentDescription = stringResource(R.string.common_clear),
+                                modifier = Modifier.size(18.dp),
+                            )
+                        }
                     }
+                    InvoiceScanButton(onScanned = { historySearchQuery = it }, testTag = "purchase_history_scan_button")
                 }
             },
             singleLine = true,

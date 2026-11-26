@@ -6,7 +6,7 @@
     "entities": [
       {
         "tableName": "stock_items",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `name` TEXT NOT NULL, `unit` TEXT NOT NULL, `costPerUnitMilli` INTEGER NOT NULL, `stockQuantity` INTEGER NOT NULL, `minStockAlert` INTEGER NOT NULL, `itemType` TEXT NOT NULL DEFAULT 'RAW', `trackingMode` TEXT NOT NULL DEFAULT 'SIMPLE', `updatedAt` INTEGER NOT NULL, `uuid` TEXT NOT NULL, `deletedAt` INTEGER, `hlc` INTEGER NOT NULL, `category` TEXT NOT NULL DEFAULT '')",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `name` TEXT NOT NULL, `unit` TEXT NOT NULL, `costPerUnitMilli` INTEGER NOT NULL, `stockQuantity` INTEGER NOT NULL, `minStockAlert` INTEGER NOT NULL, `itemType` TEXT NOT NULL DEFAULT 'RAW', `trackingMode` TEXT NOT NULL DEFAULT 'SIMPLE', `updatedAt` INTEGER NOT NULL, `uuid` TEXT NOT NULL, `deletedAt` INTEGER, `hlc` INTEGER NOT NULL, `category` TEXT NOT NULL DEFAULT '', `barcode` TEXT)",
         "fields": [
           {
             "fieldPath": "id",
@@ -87,6 +87,11 @@
             "affinity": "TEXT",
             "notNull": true,
             "defaultValue": "''"
+          },
+          {
+            "fieldPath": "barcode",
+            "columnName": "barcode",
+            "affinity": "TEXT"
           }
         ],
         "primaryKey": {
@@ -104,6 +109,15 @@
             ],
             "orders": [],
             "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_stock_items_uuid` ON `${TABLE_NAME}` (`uuid`)"
+          },
+          {
+            "name": "index_stock_items_barcode",
+            "unique": true,
+            "columnNames": [
+              "barcode"
+            ],
+            "orders": [],
+            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_stock_items_barcode` ON `${TABLE_NAME}` (`barcode`)"
           }
         ]
       },

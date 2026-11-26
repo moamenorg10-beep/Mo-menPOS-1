@@ -50,4 +50,11 @@ class InventoryScreenState {
     var selectedCategory by mutableStateOf<String?>(null)
     var categoryEditIngredient by mutableStateOf<Ingredient?>(null)
     var categoryEditText by mutableStateOf("")
+
+    /** باركود المادة الجديدة في نافذة الإضافة. */
+    var barcodeInput by mutableStateOf("")
+
+    /** مادة قائمة يُعدَّل باركودها (نافذة الباركود) ونصه الحالي. */
+    var barcodeEditIngredient by mutableStateOf<Ingredient?>(null)
+    var barcodeEditText by mutableStateOf("")
 }

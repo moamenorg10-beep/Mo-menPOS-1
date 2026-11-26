@@ -73,6 +73,7 @@ import com.moamen.pos.ui.components.rememberOrdersWindow
 import com.moamen.pos.ui.icons.Close
 import com.moamen.pos.ui.icons.DeleteForever
 import com.moamen.pos.ui.icons.Search
+import com.moamen.pos.ui.screens.barcode.InvoiceScanButton
 import com.moamen.pos.ui.icons.Warning
 import com.moamen.pos.ui.theme.PosDanger
 import com.moamen.pos.ui.viewmodel.PosViewModel
@@ -271,12 +272,10 @@ fun CancelInvoiceDialog(
                             onValueChange = { searchQuery = it },
                             placeholder = { Text(if (selectedTab == 0) "بحث برقم الفاتورة أو العميل..." else "بحث برقم الفاتورة أو المورد...", maxLines = 1, overflow = TextOverflow.Ellipsis) },
                             leadingIcon = { Icon(Icons.Default.Search, contentDescription = "بحث الفواتير", tint = Color.Gray) },
+                            trailingIcon = { InvoiceScanButton(onScanned = { searchQuery = it }, testTag = "cancel_scan_button") },
                             singleLine = true,
                             shape = RoundedCornerShape(12.dp),
-                            modifier =
-                                Modifier
-                                    .fillMaxWidth()
-                                    .testTag("cancel_search_input"),
+                            modifier = Modifier.fillMaxWidth().testTag("cancel_search_input"),
                         )
 
                         Spacer(modifier = Modifier.height(8.dp))

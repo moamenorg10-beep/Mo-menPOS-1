@@ -47,6 +47,7 @@ import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.moamen.pos.R
+import com.moamen.pos.ui.screens.barcode.BarcodeInputField
 import com.moamen.pos.data.model.Ingredient
 import com.moamen.pos.data.model.UnitConversion
 import com.moamen.pos.ui.icons.Delete
@@ -183,12 +184,13 @@ fun UnitConversionsDialog(
                                     singleLine = true,
                                     modifier = Modifier.fillMaxWidth(),
                                 )
-                                OutlinedTextField(
+                                BarcodeInputField(
                                     value = barcodeText,
                                     onValueChange = { barcodeText = it },
-                                    label = { Text(stringResource(R.string.inventory_unit_conversions_4)) },
-                                    singleLine = true,
+                                    label = stringResource(R.string.inventory_unit_conversions_4),
                                     modifier = Modifier.fillMaxWidth(),
+                                    testTag = "unit_conversion_barcode_input",
+                                    onGenerate = { viewModel.generateStockBarcode { barcodeText = it } },
                                 )
                                 OutlinedTextField(
                                     value = costText,

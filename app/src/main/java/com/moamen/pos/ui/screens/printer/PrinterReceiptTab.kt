@@ -269,6 +269,7 @@ fun PrinterCustomerReceiptCard(
     var receiptShowPaymentMethod by uiState.receiptShowPaymentMethod
     var receiptShowTax by uiState.receiptShowTax
     var receiptShowDiscount by uiState.receiptShowDiscount
+    var receiptShowBarcode by uiState.receiptShowBarcode
 
     Card(
         modifier = Modifier.fillMaxWidth(),
@@ -290,6 +291,7 @@ fun PrinterCustomerReceiptCard(
             SettingSwitchRow("طريقة الدفع", "نقدي / بطاقة / محفظة", receiptShowPaymentMethod) { receiptShowPaymentMethod = it }
             SettingSwitchRow("سطر الضريبة", "يظهر فقط لو الضريبة مفعّلة في إعدادات التطبيق", receiptShowTax) { receiptShowTax = it }
             SettingSwitchRow("سطر الخصم", "يظهر فقط لو الخصم مفعّل في إعدادات التطبيق", receiptShowDiscount) { receiptShowDiscount = it }
+            SettingSwitchRow(stringResource(R.string.printer_receipt_barcode_title), stringResource(R.string.printer_receipt_barcode_subtitle), receiptShowBarcode) { receiptShowBarcode = it }
         }
     }
 }

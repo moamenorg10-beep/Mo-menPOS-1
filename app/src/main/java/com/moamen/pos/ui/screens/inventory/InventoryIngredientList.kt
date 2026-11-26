@@ -102,6 +102,10 @@ fun InventoryIngredientList(
                         uiState.categoryEditIngredient = ing
                         uiState.categoryEditText = ing.category
                     },
+                    onEditBarcode = {
+                        uiState.barcodeEditIngredient = ing
+                        uiState.barcodeEditText = ing.barcode.orEmpty()
+                    },
                 )
             }
             item {
