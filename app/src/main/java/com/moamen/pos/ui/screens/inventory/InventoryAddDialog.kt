@@ -31,6 +31,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -55,6 +56,7 @@ fun InventoryAddDialog(
     existingCategories: List<String> = emptyList(),
 ) {
     val context = LocalContext.current
+    val resources = LocalResources.current
 
     Dialog(
         onDismissRequest = { uiState.showAddDialog = false },
@@ -228,7 +230,7 @@ fun InventoryAddDialog(
                                             uiState.barcodeInput = ""
                                             Toast.makeText(context, "تم حفظ المادة الخام بنجاح!", Toast.LENGTH_SHORT).show()
                                         } else {
-                                            Toast.makeText(context, context.getString(result.messageRes()), Toast.LENGTH_LONG).show()
+                                            Toast.makeText(context, resources.getString(result.messageRes()), Toast.LENGTH_LONG).show()
                                         }
                                     }
                                 }

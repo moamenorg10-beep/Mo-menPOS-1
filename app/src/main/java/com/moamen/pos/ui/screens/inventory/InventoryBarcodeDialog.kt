@@ -28,6 +28,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -112,6 +113,7 @@ private fun BarcodeDialogActions(
     viewModel: InventoryViewModel,
 ) {
     val context = LocalContext.current
+    val resources = LocalResources.current
     Row(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.End,
@@ -123,7 +125,7 @@ private fun BarcodeDialogActions(
         Button(
             onClick = {
                 viewModel.setStockItemBarcode(ing.id, uiState.barcodeEditText) { result ->
-                    Toast.makeText(context, context.getString(result.messageRes()), Toast.LENGTH_SHORT).show()
+                    Toast.makeText(context, resources.getString(result.messageRes()), Toast.LENGTH_SHORT).show()
                     if (result.isSuccess) uiState.barcodeEditIngredient = null
                 }
             },
