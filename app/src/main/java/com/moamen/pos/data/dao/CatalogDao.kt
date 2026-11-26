@@ -43,8 +43,13 @@ interface CatalogDao :
         val stockItemId =
             when (product.trackingMode) {
                 "SIMPLE", "BATCH" -> {
+                    // المنتج البسيط ومادته نفس الصنف: تأخذ المادة باركود المنتج (مفحوص أعلاه أنه غير مستعمل)
                     createStockItemWithOpening(
-                        requireNotNull(stockItem) { "stockItem required" }.copy(itemType = "RESALE", trackingMode = product.trackingMode),
+                        requireNotNull(stockItem).copy(
+                            itemType = "RESALE",
+                            trackingMode = product.trackingMode,
+                            barcode = cleanProduct.barcode,
+                        ),
                         openingQty,
                         batchNumber,
                         expiryDate,
@@ -337,6 +342,7 @@ interface CatalogDao :
     ) {
         val old = getProductById(product.id)
         updateProduct(product)
+        if (old != null) followProductBarcode(old, product)
         if (old != null && (old.price != product.price || old.wholesalePrice != product.wholesalePrice)) {
             logAudit(
                 action = AuditAction.PRICE_CHANGE,
@@ -348,6 +354,25 @@ interface CatalogDao :
                 details = product.name,
             )
         }
+    }
+
+    /**
+     * المنتج ومادته المرتبطة نفس الصنف: إن تغيّر باركود المنتج وكانت المادة تحمل باركوده القديم (أو بلا باركود)
+     * تلحق به. المادة التي لها باركود مختلف عمداً لا تُمسّ.
+     */
+    suspend fun followProductBarcode(
+        old: Product,
+        updated: Product,
+    ) {
+        val stockId = updated.stockItemId ?: return
+        val oldCode = Barcodes.normalize(old.barcode)
+        val newCode = Barcodes.normalize(updated.barcode)
+        if (oldCode == newCode) return
+        val stock = getStockItemById(stockId) ?: return
+        val stockCode = Barcodes.normalize(stock.barcode)
+        if (stockCode != null && stockCode != oldCode) return
+        if (isBarcodeTaken(newCode, exceptProductId = updated.id, exceptStockItemId = stockId)) return
+        writeStockItemFromGateway(stock.copy(barcode = newCode))
     }
 
     @Query("DELETE FROM products")

@@ -9,12 +9,23 @@ import com.moamen.pos.data.Barcodes
  *
  * كل جدول فيه فهرس فريد على باركوده، لكن SQLite لا يستطيع فرض التفرد بين جدولين،
  * فيُفحص هنا بالكود قبل الحفظ (المرحلة 3-ب). الفحص يشمل المعطَّل أيضاً لأن الفهرس الفريد يشمله.
+ *
+ * استثناء وحيد: المنتج البسيط (SIMPLE/BATCH) ومادة المخزن المرتبطة به (`products.stockItemId`) هما **نفس الصنف**
+ * فيجوز أن يحملا الباركود نفسه. أي تعارض آخر (منتج مع منتج، أو مع متغير/وحدة، أو مع مادة غير مرتبطة) يبقى مرفوضاً.
  */
 interface BarcodeDao {
-    @Query("SELECT COUNT(*) FROM products WHERE barcode = :barcode AND id != :exceptId")
+    /**
+     * [exceptLinkedStockItemId] > 0: المنتجات المرتبطة بهذه المادة لا تُعدّ تعارضاً (هي نفس الصنف).
+     * 0 = لا استثناء (لا منتج مرتبط بالمادة رقم 0).
+     */
+    @Query(
+        "SELECT COUNT(*) FROM products WHERE barcode = :barcode AND id != :exceptId " +
+            "AND (stockItemId IS NULL OR stockItemId != :exceptLinkedStockItemId)",
+    )
     suspend fun countProductsWithBarcodeExcept(
         barcode: String,
         exceptId: Long,
+        exceptLinkedStockItemId: Long,
     ): Int
 
     @Query("SELECT COUNT(*) FROM product_variants WHERE barcode = :barcode AND id != :exceptId")
@@ -38,6 +49,10 @@ interface BarcodeDao {
     /**
      * true إن كان الباركود مستعملاً في أي من الجداول الأربعة. استثنِ السجل الجاري تعديله
      * بمعرّفه (0 = لا استثناء). الباركود الفارغ أو null لا يُعدّ مستعملاً أبداً.
+     *
+     * - حفظ **منتج** مرتبط بمادة: مرّر `exceptStockItemId = product.stockItemId` ليجوز أن تحمل مادته باركوده.
+     * - حفظ **مادة مخزن**: مرّر `exceptStockItemId = id` و`exceptProductsOfStockItemId = id`
+     *   ليجوز أن تحمل منتجاتها المرتبطة باركودها.
      */
     @Transaction
     suspend fun isBarcodeTaken(
@@ -46,9 +61,10 @@ interface BarcodeDao {
         exceptVariantId: Long = 0L,
         exceptUnitConversionId: Long = 0L,
         exceptStockItemId: Long = 0L,
+        exceptProductsOfStockItemId: Long = 0L,
     ): Boolean {
         val barcode = Barcodes.normalize(rawBarcode) ?: return false
-        return countProductsWithBarcodeExcept(barcode, exceptProductId) > 0 ||
+        return countProductsWithBarcodeExcept(barcode, exceptProductId, exceptProductsOfStockItemId) > 0 ||
             countVariantsWithBarcodeExcept(barcode, exceptVariantId) > 0 ||
             countUnitConversionsWithBarcodeExcept(barcode, exceptUnitConversionId) > 0 ||
             countStockItemsWithBarcodeExcept(barcode, exceptStockItemId) > 0

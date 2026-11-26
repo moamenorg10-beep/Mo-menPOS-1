@@ -74,6 +74,87 @@ class Phase9StockBarcodeTest : StockTestBase() {
             assertTrue(repo.isBarcodeTaken("BC-PROD-1", exceptStockItemId = 0L))
         }
 
+    private suspend fun createSimpleProduct(
+        name: String,
+        barcode: String?,
+    ): Pair<Long, Long> {
+        val productId =
+            dao.createProductWithStock(
+                product = Product(name = name, price = m(5.0), barcode = barcode, trackingMode = "SIMPLE"),
+                stockItem = StockItem(name = name, unit = "قطعة", costPerUnitMilli = c(3.0), stockQuantity = 0L, minStockAlert = 0L),
+                openingQty = q(0.0),
+                recipeLines = emptyList(),
+            )
+        return productId to dao.getProductById(productId)!!.stockItemId!!
+    }
+
+    @Test
+    fun simpleProduct_andItsStockItem_mayShareTheSameBarcode() =
+        runBlocking {
+            val (productId, stockId) = createSimpleProduct("بيبسي", "SHARED-1")
+            // إنشاء المنتج ينسخ باركوده لمادته
+            assertEquals("SHARED-1", dao.getStockItemById(stockId)!!.barcode)
+            // حفظ المادة بباركود منتجها المرتبط مسموح، وحفظ المنتج بباركود مادته مسموح
+            assertFalse(repo.isBarcodeTaken("SHARED-1", exceptStockItemId = stockId, exceptProductsOfStockItemId = stockId))
+            assertFalse(repo.isBarcodeTaken("SHARED-1", exceptProductId = productId, exceptStockItemId = stockId))
+        }
+
+    @Test
+    fun sharedBarcode_isStillTakenForEverythingElse() =
+        runBlocking {
+            val (_, stockId) = createSimpleProduct("بيبسي", "SHARED-2")
+            val (otherProductId, otherStockId) = createSimpleProduct("سفن أب", "SEVEN-1")
+            // مادة غير مرتبطة، ومنتج آخر، وسجل جديد: كلها ما زالت ترى الباركود مستعملاً
+            assertTrue(repo.isBarcodeTaken("SHARED-2", exceptStockItemId = otherStockId, exceptProductsOfStockItemId = otherStockId))
+            assertTrue(repo.isBarcodeTaken("SHARED-2", exceptProductId = otherProductId, exceptStockItemId = otherStockId))
+            assertTrue(repo.isBarcodeTaken("SHARED-2"))
+            assertTrue(stockId != otherStockId)
+        }
+
+    @Test
+    fun createProduct_withBarcodeUsedByAnotherStockItem_isRejected() =
+        runBlocking {
+            newItem("سكر", "TAKEN-BY-STOCK")
+            val result =
+                dao.createProductWithStock(
+                    product = Product(name = "سكر معبأ", price = m(5.0), barcode = "TAKEN-BY-STOCK", trackingMode = "SIMPLE"),
+                    stockItem = StockItem(name = "سكر معبأ", unit = "قطعة", costPerUnitMilli = c(3.0), stockQuantity = 0L, minStockAlert = 0L),
+                    openingQty = q(0.0),
+                    recipeLines = emptyList(),
+                )
+            assertEquals(-1L, result)
+        }
+
+    @Test
+    fun editingProductBarcode_carriesItToLinkedStockItem_whenTheyWereInSync() =
+        runBlocking {
+            val (productId, stockId) = createSimpleProduct("شيبسي", "CHIPS-1")
+            val product = dao.getProductById(productId)!!
+            dao.updateProductAudited(product.copy(barcode = "CHIPS-2"))
+            assertEquals("CHIPS-2", dao.getProductById(productId)!!.barcode)
+            assertEquals("CHIPS-2", dao.getStockItemById(stockId)!!.barcode)
+        }
+
+    @Test
+    fun editingProductBarcode_leavesAStockItemWithItsOwnDifferentBarcode() =
+        runBlocking {
+            val (productId, stockId) = createSimpleProduct("عصير", "JUICE-A")
+            dao.writeStockItemFromGateway(dao.getStockItemById(stockId)!!.copy(barcode = "JUICE-STOCK-ONLY"))
+            val product = dao.getProductById(productId)!!
+            dao.updateProductAudited(product.copy(barcode = "JUICE-B"))
+            assertEquals("JUICE-STOCK-ONLY", dao.getStockItemById(stockId)!!.barcode)
+        }
+
+    @Test
+    fun editingProductBarcode_fillsAMissingStockBarcode_ofOldData() =
+        runBlocking {
+            val (productId, stockId) = createSimpleProduct("لبن", "MILK-1")
+            // بيانات قديمة: المادة بلا باركود
+            dao.writeStockItemFromGateway(dao.getStockItemById(stockId)!!.copy(barcode = null))
+            dao.updateProductAudited(dao.getProductById(productId)!!.copy(barcode = "MILK-2"))
+            assertEquals("MILK-2", dao.getStockItemById(stockId)!!.barcode)
+        }
+
     @Test
     fun duplicateItemBarcode_isRejectedByUniqueIndex() =
         runBlocking {

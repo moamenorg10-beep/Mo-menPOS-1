@@ -96,7 +96,8 @@ internal class StockOperations(
                 return@launch
             }
             val cleanBarcode = Barcodes.normalize(rawBarcode)
-            if (repository.isBarcodeTaken(cleanBarcode, exceptStockItemId = id)) {
+            // المنتجات البسيطة المرتبطة بالمادة نفس الصنف فيجوز أن تحمل باركودها
+            if (repository.isBarcodeTaken(cleanBarcode, exceptStockItemId = id, exceptProductsOfStockItemId = id)) {
                 onComplete(StockBarcodeResult.TAKEN)
                 return@launch
             }
@@ -111,7 +112,8 @@ internal class StockOperations(
     }
 
     /**
-     * يحلّ باركوداً ممسوحاً إلى مادة مخزن: باركود المادة نفسها، وإلا باركود إحدى وحدات تحويلها.
+     * يحلّ باركوداً ممسوحاً إلى مادة مخزن: باركود المادة نفسها، وإلا باركود إحدى وحدات تحويلها،
+     * وإلا باركود منتج بسيط مرتبط بالمادة.
      * يرجّع null إن لم يكن الباركود لمادة (فيجرّب المستدعي مطابقة المنتجات).
      */
     fun resolveBarcode(
@@ -131,7 +133,13 @@ internal class StockOperations(
             }
             val conversion = repository.getUnitConversionByBarcode(code)
             val item = conversion?.let { repository.getStockItemById(it.stockItemId) }
-            onResult(if (conversion != null && item != null && item.deletedAt == null) StockBarcodeMatch(item, conversion) else null)
+            if (conversion != null && item != null && item.deletedAt == null) {
+                onResult(StockBarcodeMatch(item, conversion))
+                return@launch
+            }
+            // منتج بسيط ومادته نفس الصنف: باركود المنتج يصل لمادته حتى لو لم يُنسخ إليها (بيانات أُنشئت قبل مشاركة الباركود)
+            val linked = repository.getProductByBarcode(code)?.stockItemId?.let { repository.getStockItemById(it) }
+            onResult(linked?.takeIf { it.deletedAt == null }?.let { StockBarcodeMatch(it) })
         }
     }
 

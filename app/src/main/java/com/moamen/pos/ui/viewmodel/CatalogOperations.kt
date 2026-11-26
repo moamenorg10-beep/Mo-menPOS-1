@@ -128,7 +128,8 @@ internal class CatalogOperations(
                 return@launch
             }
             val cleanBarcode = Barcodes.normalize(toSave.barcode)
-            if (repository.isBarcodeTaken(cleanBarcode, exceptProductId = toSave.id)) {
+            // مادة المخزن المرتبطة بالمنتج نفس الصنف فيجوز أن تحمل باركوده
+            if (repository.isBarcodeTaken(cleanBarcode, exceptProductId = toSave.id, exceptStockItemId = toSave.stockItemId ?: 0L)) {
                 onResult(false, "الباركود مستخدم بالفعل في منتج أو متغير أو وحدة أخرى")
                 return@launch
             }
