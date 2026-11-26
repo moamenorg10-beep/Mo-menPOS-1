@@ -473,7 +473,12 @@ class PosRepository(
         exceptProductsOfStockItemId: Long = 0L,
     ): Boolean =
         dao.isBarcodeTaken(
-            barcode, exceptProductId, exceptVariantId, exceptUnitConversionId, exceptStockItemId, exceptProductsOfStockItemId,
+            barcode,
+            exceptProductId,
+            exceptVariantId,
+            exceptUnitConversionId,
+            exceptStockItemId,
+            exceptProductsOfStockItemId,
         )
 
     /** مادة المخزن صاحبة هذا الباركود (غير المحذوفة)، أو null. */
