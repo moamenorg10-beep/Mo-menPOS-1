@@ -131,7 +131,7 @@ class InventoryViewModel(
 
     fun saveUnitConversion(
         conversion: UnitConversion,
-        onComplete: (StockBarcodeResult) -> Unit = {},
+        onComplete: (Boolean, String) -> Unit = { _, _ -> },
     ) = stock.saveUnitConversion(conversion, onComplete)
 
     fun deleteUnitConversion(
