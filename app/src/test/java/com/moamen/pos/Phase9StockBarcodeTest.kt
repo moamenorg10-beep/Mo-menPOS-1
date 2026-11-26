@@ -118,7 +118,8 @@ class Phase9StockBarcodeTest : StockTestBase() {
             val result =
                 dao.createProductWithStock(
                     product = Product(name = "سكر معبأ", price = m(5.0), barcode = "TAKEN-BY-STOCK", trackingMode = "SIMPLE"),
-                    stockItem = StockItem(name = "سكر معبأ", unit = "قطعة", costPerUnitMilli = c(3.0), stockQuantity = 0L, minStockAlert = 0L),
+                    stockItem =
+                        StockItem(name = "سكر معبأ", unit = "قطعة", costPerUnitMilli = c(3.0), stockQuantity = 0L, minStockAlert = 0L),
                     openingQty = q(0.0),
                     recipeLines = emptyList(),
                 )

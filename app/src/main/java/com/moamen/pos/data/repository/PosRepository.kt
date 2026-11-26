@@ -463,10 +463,7 @@ class PosRepository(
 
     suspend fun getUnitConversionByBarcode(barcode: String): UnitConversion? = dao.getUnitConversionByBarcode(barcode)
 
-    /**
-     * هل الباركود مستعمل في منتج أو متغير أو وحدة أو مادة مخزن؟ (استثنِ السجل الجاري تعديله بمعرّفه).
-     * المنتج البسيط ومادته المرتبطة نفس الصنف فيجوز أن يتشاركا الباركود: انظر [BarcodeDao.isBarcodeTaken].
-     */
+    /** هل الباركود مستعمل في منتج أو متغير أو وحدة أو مادة؟ المنتج البسيط ومادته يتشاركان باركوداً ([BarcodeDao.isBarcodeTaken]). */
     suspend fun isBarcodeTaken(
         barcode: String?,
         exceptProductId: Long = 0L,
@@ -476,12 +473,7 @@ class PosRepository(
         exceptProductsOfStockItemId: Long = 0L,
     ): Boolean =
         dao.isBarcodeTaken(
-            barcode,
-            exceptProductId,
-            exceptVariantId,
-            exceptUnitConversionId,
-            exceptStockItemId,
-            exceptProductsOfStockItemId,
+            barcode, exceptProductId, exceptVariantId, exceptUnitConversionId, exceptStockItemId, exceptProductsOfStockItemId,
         )
 
     /** مادة المخزن صاحبة هذا الباركود (غير المحذوفة)، أو null. */
