@@ -237,5 +237,13 @@ fun PurchasesScreen(
         }
     }
 
-    PurchasesDialogs(uiState = uiState, inventoryViewModel = inventoryViewModel, suppliersViewModel = suppliersViewModel, stockItems = stockItems, productViews = productViews, context = context, purchaseUnitConversionsEnabled = purchaseUnitConversionsEnabled)
+    PurchasesDialogs(
+        uiState = uiState,
+        inventoryViewModel = inventoryViewModel,
+        suppliersViewModel = suppliersViewModel,
+        stockItems = stockItems,
+        productViews = productViews,
+        context = context,
+        purchaseUnitConversionsEnabled = purchaseUnitConversionsEnabled,
+    )
 }

@@ -291,7 +291,11 @@ fun PrinterCustomerReceiptCard(
             SettingSwitchRow("طريقة الدفع", "نقدي / بطاقة / محفظة", receiptShowPaymentMethod) { receiptShowPaymentMethod = it }
             SettingSwitchRow("سطر الضريبة", "يظهر فقط لو الضريبة مفعّلة في إعدادات التطبيق", receiptShowTax) { receiptShowTax = it }
             SettingSwitchRow("سطر الخصم", "يظهر فقط لو الخصم مفعّل في إعدادات التطبيق", receiptShowDiscount) { receiptShowDiscount = it }
-            SettingSwitchRow(stringResource(R.string.printer_receipt_barcode_title), stringResource(R.string.printer_receipt_barcode_subtitle), receiptShowBarcode) { receiptShowBarcode = it }
+            SettingSwitchRow(
+                stringResource(R.string.printer_receipt_barcode_title),
+                stringResource(R.string.printer_receipt_barcode_subtitle),
+                receiptShowBarcode,
+            ) { receiptShowBarcode = it }
         }
     }
 }

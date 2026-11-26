@@ -19,6 +19,7 @@ object WhatsAppInvoiceSender {
 
     private const val MIN_DIGITS = 8
     private const val MAX_DIGITS = 15 // حد E.164
+    private const val DECIMAL_RADIX = 10
     private val WHATSAPP_PACKAGES = listOf("com.whatsapp", "com.whatsapp.w4b")
 
     enum class Result { OPENED, INVALID_PHONE, FAILED }
@@ -32,16 +33,9 @@ object WhatsAppInvoiceSender {
         defaultCountryCode: String = DEFAULT_COUNTRY_CODE,
     ): String? {
         val trimmed = raw.trim()
-        if (trimmed.isEmpty()) return null
-        val hasPlus = trimmed.startsWith("+")
-        val digits =
-            buildString {
-                for (ch in trimmed) {
-                    val d = Character.digit(ch, 10) // يقبل الأرقام العربية الهندية أيضاً
-                    if (d >= 0) append(d)
-                }
-            }
+        val digits = extractDigits(trimmed)
         if (digits.isEmpty()) return null
+        val hasPlus = trimmed.startsWith("+")
         val international =
             when {
                 hasPlus -> digits
@@ -53,6 +47,15 @@ object WhatsAppInvoiceSender {
         return international.takeIf { it.length in MIN_DIGITS..MAX_DIGITS }
     }
 
+    /** يستخرج الأرقام فقط من النص، ويقبل الأرقام العربية الهندية أيضاً. */
+    private fun extractDigits(text: String): String =
+        buildString {
+            for (ch in text) {
+                val d = Character.digit(ch, DECIMAL_RADIX)
+                if (d >= 0) append(d)
+            }
+        }
+
     /** نص الرسالة: الإيصال داخل كتلة أحادية العرض حتى تبقى أعمدته متراصّة في واتساب. */
     fun buildMessage(receiptText: String): String = "```\n${receiptText.trimEnd()}\n```"
 
@@ -62,7 +65,15 @@ object WhatsAppInvoiceSender {
         rawPhone: String,
         receiptText: String,
     ): Result {
-        val number = normalizePhone(rawPhone) ?: return Result.INVALID_PHONE
+        val number = normalizePhone(rawPhone)
+        return if (number == null) Result.INVALID_PHONE else launchChat(context, number, receiptText)
+    }
+
+    private fun launchChat(
+        context: Context,
+        number: String,
+        receiptText: String,
+    ): Result {
         val uri =
             Uri
                 .Builder()
@@ -72,15 +83,16 @@ object WhatsAppInvoiceSender {
                 .appendQueryParameter("text", buildMessage(receiptText))
                 .build()
         val candidates = WHATSAPP_PACKAGES.map { pkg -> viewIntent(context, uri).setPackage(pkg) } + viewIntent(context, uri)
-        for (intent in candidates) {
-            try {
-                context.startActivity(intent)
-                return Result.OPENED
-            } catch (_: ActivityNotFoundException) {
-                // جرّب المرشح التالي
+        val opened =
+            candidates.any { intent ->
+                try {
+                    context.startActivity(intent)
+                    true
+                } catch (_: ActivityNotFoundException) {
+                    false // جرّب المرشح التالي
+                }
             }
-        }
-        return Result.FAILED
+        return if (opened) Result.OPENED else Result.FAILED
     }
 
     private fun viewIntent(

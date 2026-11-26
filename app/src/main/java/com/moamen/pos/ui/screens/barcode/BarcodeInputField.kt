@@ -25,6 +25,7 @@ import com.moamen.pos.ui.theme.PosPrimary
  * [onGenerate] يحسب الباركود الجديد بنفسه ويمرّره إلى [onValueChange]؛ null يُخفي زر التوليد.
  * التفرد عبر الجداول يُفحص عند الحفظ (BarcodeDao.isBarcodeTaken) لا هنا.
  */
+@Suppress("LongParameterList") // حقل واجهة: القيمة + الحدث + التسمية + modifier + testTag + توليد اختياري؛ الأخيران لهما قيمة افتراضية
 @Composable
 fun BarcodeInputField(
     value: String,

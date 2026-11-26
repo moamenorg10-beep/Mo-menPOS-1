@@ -86,7 +86,9 @@ class Phase9StockBarcodeTest : StockTestBase() {
     fun unitConversionBarcode_resolvesToItsStockItem() =
         runBlocking {
             val id = newItem("مياه")
-            dao.insertUnitConversion(UnitConversion(stockItemId = id, unitName = "كرتونة", conversionFactor = 24_000L, barcode = "CARTON-24"))
+            dao.insertUnitConversion(
+                UnitConversion(stockItemId = id, unitName = "كرتونة", conversionFactor = 24_000L, barcode = "CARTON-24"),
+            )
             val conversion = repo.getUnitConversionByBarcode("CARTON-24")
             assertEquals(id, conversion?.stockItemId)
             assertEquals(24_000L, conversion?.conversionFactor)
@@ -99,7 +101,9 @@ class Phase9StockBarcodeTest : StockTestBase() {
             val productId =
                 dao.insertProductNew(Product(name = "عصير برتقال", price = m(8.0), barcode = "JUICE-1", stockItemId = stockId))
             dao.insertProductVariant(ProductVariant(productId = productId, name = "كبير", price = m(12.0), barcode = "JUICE-L"))
-            dao.insertUnitConversion(UnitConversion(stockItemId = stockId, unitName = "كرتونة", conversionFactor = 12_000L, barcode = "JUICE-BOX"))
+            dao.insertUnitConversion(
+                UnitConversion(stockItemId = stockId, unitName = "كرتونة", conversionFactor = 12_000L, barcode = "JUICE-BOX"),
+            )
 
             val extraBarcodes = repo.productExtraBarcodes.first()[productId].orEmpty()
             assertTrue("JUICE-L" in extraBarcodes)

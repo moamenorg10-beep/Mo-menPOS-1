@@ -42,6 +42,8 @@ import com.moamen.pos.ui.screens.barcode.BarcodeInputField
 import com.moamen.pos.ui.theme.PosPrimary
 import com.moamen.pos.ui.viewmodel.InventoryViewModel
 
+private const val DIALOG_WIDTH_FRACTION = 0.95f
+
 /** تعيين باركود لمادة قائمة بالمسح أو الكتابة أو التوليد. ترك الحقل فارغاً = إزالة الباركود. */
 @Composable
 fun InventoryBarcodeDialog(
@@ -49,7 +51,6 @@ fun InventoryBarcodeDialog(
     uiState: InventoryScreenState,
     viewModel: InventoryViewModel,
 ) {
-    val context = LocalContext.current
     Dialog(
         onDismissRequest = { uiState.barcodeEditIngredient = null },
         properties = DialogProperties(usePlatformDefaultWidth = false),
@@ -61,7 +62,7 @@ fun InventoryBarcodeDialog(
                 border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
                 modifier =
                     Modifier
-                        .fillMaxWidth(0.95f)
+                        .fillMaxWidth(DIALOG_WIDTH_FRACTION)
                         .widthIn(max = 500.dp)
                         .padding(horizontal = 16.dp, vertical = 24.dp)
                         .imePadding(),
@@ -97,30 +98,40 @@ fun InventoryBarcodeDialog(
 
                     Spacer(modifier = Modifier.height(16.dp))
 
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.End,
-                    ) {
-                        TextButton(onClick = { uiState.barcodeEditIngredient = null }) {
-                            Text(stringResource(R.string.common_cancel), color = MaterialTheme.colorScheme.onSurfaceVariant)
-                        }
-                        Spacer(modifier = Modifier.width(8.dp))
-                        Button(
-                            onClick = {
-                                viewModel.setStockItemBarcode(ing.id, uiState.barcodeEditText) { result ->
-                                    Toast.makeText(context, context.getString(result.messageRes()), Toast.LENGTH_SHORT).show()
-                                    if (result.isSuccess) uiState.barcodeEditIngredient = null
-                                }
-                            },
-                            shape = RoundedCornerShape(10.dp),
-                            colors = ButtonDefaults.buttonColors(containerColor = PosPrimary),
-                            modifier = Modifier.testTag("save_inventory_barcode_button"),
-                        ) {
-                            Text(stringResource(R.string.common_save), color = Color.White)
-                        }
-                    }
+                    BarcodeDialogActions(ing, uiState, viewModel)
                 }
             }
+        }
+    }
+}
+
+@Composable
+private fun BarcodeDialogActions(
+    ing: Ingredient,
+    uiState: InventoryScreenState,
+    viewModel: InventoryViewModel,
+) {
+    val context = LocalContext.current
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.End,
+    ) {
+        TextButton(onClick = { uiState.barcodeEditIngredient = null }) {
+            Text(stringResource(R.string.common_cancel), color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+        Spacer(modifier = Modifier.width(8.dp))
+        Button(
+            onClick = {
+                viewModel.setStockItemBarcode(ing.id, uiState.barcodeEditText) { result ->
+                    Toast.makeText(context, context.getString(result.messageRes()), Toast.LENGTH_SHORT).show()
+                    if (result.isSuccess) uiState.barcodeEditIngredient = null
+                }
+            },
+            shape = RoundedCornerShape(10.dp),
+            colors = ButtonDefaults.buttonColors(containerColor = PosPrimary),
+            modifier = Modifier.testTag("save_inventory_barcode_button"),
+        ) {
+            Text(stringResource(R.string.common_save), color = Color.White)
         }
     }
 }

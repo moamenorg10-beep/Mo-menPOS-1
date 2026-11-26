@@ -616,8 +616,8 @@ object ReceiptBitmapRenderer {
             drawLayout(l, left, y)
             y += l.height
         }
-
-        return (y + ReceiptBarcode.draw(settings.receiptShowBarcode, canvas, order.orderNumber, left, y, inner, scale, gap) + margin * 2).toInt()
+        val barcodeArea = ReceiptBarcode.Area(left, y, inner, scale, gap)
+        return (y + ReceiptBarcode.draw(settings.receiptShowBarcode, canvas, order.orderNumber, barcodeArea) + margin * 2).toInt()
     }
 
     /** أوامر الطباعة الكاملة للفاتورة المرسومة: تهيئة + درج النقدية + الصورة + تغذية + قص. */

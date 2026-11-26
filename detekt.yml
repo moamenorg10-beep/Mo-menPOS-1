@@ -9,6 +9,11 @@ complexity:
     active: true
     threshold: 60
 
+naming:
+  FunctionNaming:
+    active: true
+    ignoreAnnotated: ['Composable'] # اصطلاح Compose: أسماء الـ Composable بحرف كبير
+
 style:
   # Note: ForbiddenMethodCall needs type resolution, which the plain `detekt` task does not provide,
   # so these entries do not fire there. The same bans are enforced by scripts/check_architecture.py

@@ -183,7 +183,11 @@ fun ArabicIngredientCard(
                             .let { m -> if (onEditCategory != null) m.clickable { onEditCategory() } else m },
                 ) {
                     Text(
-                        text = stringResource(R.string.inventory_arabic_ingredient_1, StockCategories.label(ingredient.category).toString()),
+                        text =
+                            stringResource(
+                                R.string.inventory_arabic_ingredient_1,
+                                StockCategories.label(ingredient.category).toString(),
+                            ),
                         fontSize = 11.5.sp,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp),
