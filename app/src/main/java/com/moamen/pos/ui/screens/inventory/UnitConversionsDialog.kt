@@ -47,10 +47,10 @@ import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.moamen.pos.R
-import com.moamen.pos.ui.screens.barcode.BarcodeInputField
 import com.moamen.pos.data.model.Ingredient
 import com.moamen.pos.data.model.UnitConversion
 import com.moamen.pos.ui.icons.Delete
+import com.moamen.pos.ui.screens.barcode.BarcodeInputField
 import com.moamen.pos.ui.theme.PosDanger
 import com.moamen.pos.ui.viewmodel.InventoryViewModel
 import com.moamen.pos.util.Money

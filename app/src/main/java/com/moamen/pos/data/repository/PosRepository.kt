@@ -60,6 +60,7 @@ class PosRepository(
     val allStockItems: Flow<List<StockItem>> = dao.getAllStockItems()
     val allProducts: Flow<List<Product>> = dao.getAllProducts()
     val allProductViews: Flow<List<ProductView>> = dao.getAllProductViews()
+
     /** باركودات المتغيرات ووحدات التحويل لكل منتج، يجمعها بحث شاشة المنتجات. */
     val productExtraBarcodes: Flow<Map<Long, List<String>>> =
         kotlinx.coroutines.flow.combine(dao.observeVariantBarcodes(), dao.observeUnitConversionBarcodesByProduct()) { variants, units ->

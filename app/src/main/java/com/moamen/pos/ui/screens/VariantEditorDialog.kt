@@ -43,13 +43,13 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.moamen.pos.R
-import com.moamen.pos.ui.screens.barcode.BarcodeInputField
 import com.moamen.pos.data.model.Product
 import com.moamen.pos.data.model.ProductVariantView
 import com.moamen.pos.data.model.StockItem
 import com.moamen.pos.data.model.VariantStockMode
 import com.moamen.pos.ui.components.SearchableDropdown
 import com.moamen.pos.ui.icons.Delete
+import com.moamen.pos.ui.screens.barcode.BarcodeInputField
 import com.moamen.pos.ui.theme.PosDanger
 import com.moamen.pos.ui.viewmodel.ProductsViewModel
 import com.moamen.pos.util.Money

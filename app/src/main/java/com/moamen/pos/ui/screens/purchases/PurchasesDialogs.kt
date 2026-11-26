@@ -103,10 +103,17 @@ fun PurchasesDialogs(
                         uiState.selectedPurchaseUnit = scannedUnit
                         uiState.itemCostInput =
                             when {
-                                scannedUnit != null && scannedUnit.defaultPurchaseCost > 0L ->
+                                scannedUnit != null && scannedUnit.defaultPurchaseCost > 0L -> {
                                     Money.toPounds(scannedUnit.defaultPurchaseCost).toString()
-                                match.item.costPerUnitMilli > 0 -> Money.formatCost(match.item.costPerUnitMilli)
-                                else -> ""
+                                }
+
+                                match.item.costPerUnitMilli > 0 -> {
+                                    Money.formatCost(match.item.costPerUnitMilli)
+                                }
+
+                                else -> {
+                                    ""
+                                }
                             }
                         if (uiState.itemQuantityInput.isBlank()) uiState.itemQuantityInput = "1"
                         val unitSuffix = scannedUnit?.let { " (${it.unitName})" }.orEmpty()

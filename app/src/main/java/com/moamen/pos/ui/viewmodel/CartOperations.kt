@@ -419,11 +419,21 @@ internal class CartOperations(
                     val unitProduct = linked.singleOrNull()
                     val failure =
                         when {
-                            linked.isEmpty() -> context.getString(R.string.cashier_unit_no_product, conversion.unitName)
-                            unitProduct == null -> context.getString(R.string.cashier_unit_many_products, conversion.unitName)
-                            conversion.conversionFactor % 1000L != 0L && !allowsDecimal(unitProduct) ->
+                            linked.isEmpty() -> {
+                                context.getString(R.string.cashier_unit_no_product, conversion.unitName)
+                            }
+
+                            unitProduct == null -> {
+                                context.getString(R.string.cashier_unit_many_products, conversion.unitName)
+                            }
+
+                            conversion.conversionFactor % 1000L != 0L && !allowsDecimal(unitProduct) -> {
                                 context.getString(R.string.cashier_unit_no_decimal, unitProduct.name)
-                            else -> null
+                            }
+
+                            else -> {
+                                null
+                            }
                         }
                     if (failure != null || unitProduct == null) {
                         if (appSettings().enableSoundEffects) SoundHelper.playErrorBeep()

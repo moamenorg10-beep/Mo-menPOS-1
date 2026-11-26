@@ -4,7 +4,7 @@
     "app/src/main/java/com/moamen/pos/ui/screens/ActivationScreen.kt": 538,
     "app/src/main/java/com/moamen/pos/ui/screens/BackupRestoreScreen.kt": 574,
     "app/src/main/java/com/moamen/pos/ui/screens/CancelInvoiceDialog.kt": 559,
-    "app/src/main/java/com/moamen/pos/ui/screens/OrdersScreen.kt": 627,
+    "app/src/main/java/com/moamen/pos/ui/screens/OrdersScreen.kt": 626,
     "app/src/main/java/com/moamen/pos/ui/screens/PaymentSplitDialog.kt": 505,
     "app/src/main/java/com/moamen/pos/ui/screens/dashboard/DashboardAlertsDialog.kt": 578,
     "app/src/main/java/com/moamen/pos/ui/screens/shifts/ActiveShiftTabContent.kt": 502,

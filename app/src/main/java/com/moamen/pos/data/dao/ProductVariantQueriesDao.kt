@@ -5,8 +5,8 @@ import androidx.room.OnConflictStrategy
 import androidx.room.Query
 import androidx.room.Update
 import com.moamen.pos.data.model.ProductAttribute
-import com.moamen.pos.data.model.ProductBarcodeRow
 import com.moamen.pos.data.model.ProductAttributeValue
+import com.moamen.pos.data.model.ProductBarcodeRow
 import com.moamen.pos.data.model.ProductVariant
 import com.moamen.pos.data.model.VariantAttributeValue
 import com.moamen.pos.data.model.VariantRecipe

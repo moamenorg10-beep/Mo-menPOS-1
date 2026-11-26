@@ -320,11 +320,17 @@ fun ReceiptDialog(
                             OutlinedButton(
                                 onClick = {
                                     when (WhatsAppInvoiceSender.open(context, whatsappPhone, receiptText)) {
-                                        WhatsAppInvoiceSender.Result.OPENED -> Unit
-                                        WhatsAppInvoiceSender.Result.INVALID_PHONE ->
+                                        WhatsAppInvoiceSender.Result.OPENED -> {
+                                            Unit
+                                        }
+
+                                        WhatsAppInvoiceSender.Result.INVALID_PHONE -> {
                                             Toast.makeText(context, noPhoneMsg, Toast.LENGTH_LONG).show()
-                                        WhatsAppInvoiceSender.Result.FAILED ->
+                                        }
+
+                                        WhatsAppInvoiceSender.Result.FAILED -> {
                                             Toast.makeText(context, failedMsg, Toast.LENGTH_LONG).show()
+                                        }
                                     }
                                 },
                                 modifier =

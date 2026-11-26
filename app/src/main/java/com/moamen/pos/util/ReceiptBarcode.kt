@@ -35,7 +35,11 @@ internal object ReceiptBarcode {
         var y = top + gap * 1.5f
         val startX = left + (inner - modules.size * moduleW) / 2f
         val barH = BAR_HEIGHT * scale
-        val barPaint = Paint().apply { style = Paint.Style.FILL; color = Color.BLACK }
+        val barPaint =
+            Paint().apply {
+                style = Paint.Style.FILL
+                color = Color.BLACK
+            }
         var i = 0
         while (i < modules.size) {
             if (modules[i]) {
