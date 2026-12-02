@@ -36,8 +36,7 @@ object AutoBackupManager {
     internal fun isActive(
         context: Context,
         settings: AppSettings,
-    ): Boolean =
-        FeatureGate({ settings }, { LicenseManager.currentPlan(context) }, { false }).isOn(FeatureId.AUTO_BACKUP)
+    ): Boolean = FeatureGate({ settings }, { LicenseManager.currentPlan(context) }, { false }).isOn(FeatureId.AUTO_BACKUP)
 
     fun schedule(context: Context) {
         runCatching {

@@ -7,8 +7,7 @@ import org.junit.Test
 
 /** اختبارات سلامة سجل الوحدات (JUnit عادي بلا Android). */
 class FeatureRegistryTest {
-    private fun fullCatalog(override: (FeatureId) -> FeatureModule?): List<FeatureModule> =
-        FeatureId.entries.map { id -> override(id) ?: FeatureModule(id, FeatureTier.BASIC) }
+    private fun fullCatalog(override: (FeatureId) -> FeatureModule?): List<FeatureModule> = FeatureId.entries.map { id -> override(id) ?: FeatureModule(id, FeatureTier.BASIC) }
 
     private fun assertRejected(
         expectedPart: String,
@@ -93,11 +92,21 @@ class FeatureRegistryTest {
         val modules =
             fullCatalog {
                 when (it) {
-                    FeatureId.A4_PRINTING -> FeatureModule(it, FeatureTier.BASIC, setOf(FeatureId.PRINT_STATIONS))
-                    FeatureId.AUTO_DISCOVERY -> FeatureModule(it, FeatureTier.BASIC, setOf(FeatureId.PRINT_STATIONS))
-                    FeatureId.WAREHOUSE_PRINTING ->
+                    FeatureId.A4_PRINTING -> {
+                        FeatureModule(it, FeatureTier.BASIC, setOf(FeatureId.PRINT_STATIONS))
+                    }
+
+                    FeatureId.AUTO_DISCOVERY -> {
+                        FeatureModule(it, FeatureTier.BASIC, setOf(FeatureId.PRINT_STATIONS))
+                    }
+
+                    FeatureId.WAREHOUSE_PRINTING -> {
                         FeatureModule(it, FeatureTier.BASIC, setOf(FeatureId.A4_PRINTING, FeatureId.AUTO_DISCOVERY))
-                    else -> null
+                    }
+
+                    else -> {
+                        null
+                    }
                 }
             }
         assertEquals(FeatureId.entries.size, FeatureRegistry(modules).all.size)
