@@ -19,6 +19,7 @@ import androidx.compose.ui.unit.dp
 import com.moamen.pos.data.model.Product
 import com.moamen.pos.data.model.Shift
 import com.moamen.pos.data.model.User
+import com.moamen.pos.domain.feature.FeatureGate
 import com.moamen.pos.ui.viewmodel.SettingsViewModel
 import com.moamen.pos.util.AppSettings
 import kotlinx.coroutines.CoroutineScope
@@ -30,6 +31,7 @@ fun DashboardDrawerContent(
     drawerState: DrawerState,
     scope: CoroutineScope,
     appSettings: AppSettings,
+    features: FeatureGate,
     currentUser: User?,
     activeShift: Shift?,
     products: List<Product>,
@@ -73,6 +75,7 @@ fun DashboardDrawerContent(
                     scope = scope,
                     drawerState = drawerState,
                     appSettings = appSettings,
+                    features = features,
                     activeShift = activeShift,
                     products = products,
                     navigateWithPermission = navigateWithPermission,

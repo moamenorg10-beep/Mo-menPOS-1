@@ -37,12 +37,22 @@ object LicenseAdmin {
     private const val K_PUBLIC = "public_key"
     private const val K_LOG = "issued_log"
     private const val LOG_LIMIT = 50
+    private const val LOG_FIELDS_BEFORE_PLANS = 4
+    private const val LOG_FIELDS = 5
 
+    /** رمز الخطة الأساسية داخل المفتاح؛ يطابق `LicensePlans.BASIC_CODE` في التطبيق. */
+    const val PLAN_BASIC = "basic"
+
+    /** رمز الخطة المتقدمة داخل المفتاح؛ يطابق `LicensePlans.ADVANCED_CODE` في التطبيق. */
+    const val PLAN_ADVANCED = "advanced"
+
+    /** [plan] فارغ في السجلات القديمة التي سبقت الخطط. */
     data class Issued(
         val date: String,
         val name: String,
         val device: String,
         val expiry: String,
+        val plan: String = "",
     )
 
     private fun prefs(context: Context): SharedPreferences = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
@@ -153,7 +163,7 @@ object LicenseAdmin {
         privateKey: PrivateKey,
         deviceInput: String,
         days: Int?,
-        plan: String = "pro",
+        plan: String = PLAN_ADVANCED,
     ): String? {
         val device = normalizeDevice(deviceInput) ?: return null
         val expiry = if (days == null) "NEVER" else dayInt(days).toString()
@@ -192,6 +202,7 @@ object LicenseAdmin {
         name: String,
         device: String,
         days: Int?,
+        plan: String,
     ) {
         val line =
             listOf(
@@ -199,6 +210,7 @@ object LicenseAdmin {
                 name.replace("|", " ").replace("\n", " ").trim(),
                 device,
                 if (days == null) "NEVER" else dayInt(days).toString(),
+                plan,
             ).joinToString("|")
         val old =
             prefs(context)
@@ -217,7 +229,11 @@ object LicenseAdmin {
             .filter { it.isNotBlank() }
             .mapNotNull {
                 val f = it.split("|")
-                if (f.size == 4) Issued(f[0], f[1], f[2], f[3]) else null
+                when (f.size) {
+                    LOG_FIELDS_BEFORE_PLANS -> Issued(f[0], f[1], f[2], f[3])
+                    LOG_FIELDS -> Issued(f[0], f[1], f[2], f[3], f[4])
+                    else -> null
+                }
             }
 
     // ---------------- داخلي ----------------

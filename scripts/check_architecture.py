@@ -8,6 +8,12 @@ Rules
   no-blocking-calls      no ``GlobalScope`` / ``runBlocking`` in production code. Ratchet.
   no-direct-log          no ``android.util.Log`` / ``println`` / ``printStackTrace`` in production code:
                          log through ``AppLog`` (plan 5). Ratchet, baseline is empty.
+  no-direct-module-flags production code must not read an optional module's store switch
+                         (``settings.enableRecipes``, ``settings.autoBackupEnabled``...) directly: ask
+                         ``FeatureGate`` (Aronium gap plan, phase 0). The switch fields are taken from
+                         ``FeatureGate.storeSwitch`` itself, so a new module is covered the moment it is
+                         registered. ``FeatureGate`` and the preferences storage (``AppSettingsManager``)
+                         are exempt. Ratchet.
 
 "Ratchet" means the existing violations are recorded per file in
 ``config/quality/architecture-baseline.json``: a file may reduce its count but never raise it,
@@ -48,20 +54,47 @@ DIRECT_LOG = re.compile(
     r"|\.printStackTrace\s*\("
 )
 
-RULES = ("ui-no-data-access", "no-arabic-literals", "no-blocking-calls", "no-direct-log")
+FEATURE_GATE_FILE = "app/src/main/java/com/moamen/pos/domain/feature/FeatureGate.kt"
+# طبقة التخزين تقرأ كل حقل وتكتبه في SharedPreferences بحكم عملها، فليست قراءة لمعرفة هل الوحدة تعمل.
+MODULE_FLAG_STORAGE_FILE = "app/src/main/java/com/moamen/pos/util/AppSettingsManager.kt"
+STORE_SWITCH_ARM = re.compile(r"FeatureId\.\w+\s*->\s*(\w+)\s*$", re.MULTILINE)
+
+RULES = ("ui-no-data-access", "no-arabic-literals", "no-blocking-calls", "no-direct-log", "no-direct-module-flags")
 
 HINTS = {
     "ui-no-data-access": "UI code must go through a ViewModel/Repository, not Dao or AppDatabase (plan 3.3).",
     "no-arabic-literals": "Move the text to res/values/strings.xml and read it with stringResource() (plan 6.1).",
     "no-blocking-calls": "Use a suspend function or an injected CoroutineScope instead (plan 4.5).",
     "no-direct-log": "Log through com.moamen.pos.util.AppLog (AppLog.w/e/...), never android.util.Log or println (plan 5).",
+    "no-direct-module-flags": "Ask FeatureGate (isOn/isVisible/access) instead of reading the module's store switch (gap plan, phase 0).",
 }
+
+
+def module_switch_pattern(root: Path):
+    """Regex matching ``.<switchField>`` for every module switch, read from ``FeatureGate.storeSwitch``.
+
+    Returns ``None`` when the gate file is absent (repositories without the feature registry).
+    """
+    path = root / FEATURE_GATE_FILE
+    if not path.is_file():
+        return None
+    text = q.read_text(path)
+    start = text.find("fun AppSettings.storeSwitch")
+    if start < 0:
+        return None
+    end = text.find("/**", start)
+    body = text[start : end if end > 0 else len(text)]
+    fields = sorted({f for f in STORE_SWITCH_ARM.findall(body) if f != "syncLinked"})
+    if not fields:
+        return None
+    return re.compile(r"\.(?:" + "|".join(fields) + r")\b")
 
 
 def collect(root: Path):
     """Return ``(package_errors, counts_per_rule)`` for the repository at ``root``."""
     package_errors: List[str] = []
     counts: Dict[str, Dict[str, int]] = {rule: {} for rule in RULES}
+    module_flags = module_switch_pattern(root)
 
     for src in q.kotlin_sources(root):
         code, literals = q.scan(q.read_text(src.path))
@@ -102,6 +135,12 @@ def collect(root: Path):
                     direct = 1
                 if direct:
                     counts["no-direct-log"][src.rel] = direct
+
+            # --- no-direct-module-flags -------------------------------------------------------
+            if module_flags is not None and src.rel not in (FEATURE_GATE_FILE, MODULE_FLAG_STORAGE_FILE):
+                flags = len(module_flags.findall(q.strip_imports(code)))
+                if flags:
+                    counts["no-direct-module-flags"][src.rel] = flags
 
     return package_errors, counts
 

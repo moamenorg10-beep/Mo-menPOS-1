@@ -149,6 +149,7 @@ fun LazyListScope.AppSettingsSyncSection(
                                                         SkipReason.NEEDS_RELINK -> "يلزم ربط مجلد Drive من جديد من إعدادات المزامنة"
                                                         SkipReason.NO_SESSION -> "تعذّر الاتصال الآن، حاول لاحقاً"
                                                         SkipReason.IN_PROGRESS -> "هناك دورة مزامنة جارية بالفعل"
+                                                        SkipReason.PLAN_EXCLUDED -> context.getString(R.string.sync_skipped_plan_excluded)
                                                     }
                                                 }
                                             }

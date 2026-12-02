@@ -19,6 +19,7 @@ import com.moamen.pos.data.model.ProductView
 import com.moamen.pos.data.model.StockBatch
 import com.moamen.pos.data.model.User
 import com.moamen.pos.di.AppContainer
+import com.moamen.pos.domain.feature.FeatureGate
 import com.moamen.pos.util.AppDateFormatter
 import com.moamen.pos.util.AppSettings
 import com.moamen.pos.util.AppSettingsManager
@@ -110,6 +111,9 @@ class PosViewModel(
     private val _appSettings = settingsState.appSettings
     val appSettings: StateFlow<AppSettings> = _appSettings.asStateFlow()
 
+    /** بوابة الوحدات الاختيارية المشتركة (انظر [SettingsState.features]). */
+    val features: FeatureGate = settingsState.features
+
     // --- Thermal Printer Settings (ESC/POS Bluetooth & Network) ---
     private val _printerSettings = settingsState.printerSettings
     val printerSettings: StateFlow<PrinterSettings> = _printerSettings.asStateFlow()
@@ -182,6 +186,7 @@ class PosViewModel(
             context = application,
             state = cartState,
             appSettings = { _appSettings.value },
+            features = features,
             heldInvoices = { _heldInvoicesWithDetails.value },
             allProductAddons = { _allProductAddons.value },
             receiptSettings = { receiptSettings() },
@@ -433,6 +438,7 @@ class PosViewModel(
             cartState = cartState,
             checkoutState = checkoutState,
             appSettings = { _appSettings.value },
+            features = features,
             receiptSettings = { receiptSettings() },
             cashierNameFor = { order -> cashierNameFor(order) },
             currentUserId = { _currentUser.value?.id },

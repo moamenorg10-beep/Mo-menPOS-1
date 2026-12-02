@@ -6,6 +6,8 @@ import android.os.SystemClock
 import android.provider.Settings
 import android.util.Base64
 import androidx.core.content.edit
+import com.moamen.pos.domain.feature.LicensePlan
+import com.moamen.pos.domain.feature.LicensePlans
 import java.security.KeyFactory
 import java.security.MessageDigest
 import java.security.Signature
@@ -18,7 +20,8 @@ import kotlin.math.abs
  * التطبيق يحتوي المفتاح العام فقط، فلا يمكن توليد مفاتيح جديدة منه.
  *
  * صيغة المفتاح:  base64url(payload) + "." + base64url(signature DER)
- * صيغة payload:  DEVICE|EXPIRY|PLAN   مثال: A1B2C3D4E5F6|20271231|pro   (EXPIRY = NEVER للدائم)
+ * صيغة payload:  DEVICE|EXPIRY|PLAN   مثال: A1B2C3D4E5F6|20271231|advanced   (EXPIRY = NEVER للدائم)
+ * PLAN: `basic` أو `advanced`؛ والرمز القديم `pro` (قبل الخطط) يُعامل كمتقدمة، انظر [LicensePlans].
  */
 object LicenseManager {
     // المفاتيح العامة المقبولة لتوقيع التراخيص (ECDSA P-256). المفتاح الأول هو الحالي ويطابق المولّد (:keygen)،
@@ -106,12 +109,52 @@ object LicenseManager {
             .joinToString("-")
     }
 
+    /**
+     * يُستدعى بحالة الترخيص بعد كل فحص أو تفعيل. يضبطه `AppModule` ليغذّي `SettingsState.licensePlan`،
+     * فتتبع الوحدات المفتاح الحالي أينما جرى الفحص (التشغيل، الفحص الدوري، شاشة التفعيل أو نافذته)
+     * دون أن يتذكر كل مستدعٍ تحديث الخطة بنفسه.
+     */
+    @Volatile
+    var onStateChecked: ((State) -> Unit)? = null
+
+    /** آخر خطة حُسبت في هذه العملية، تقرؤها المسارات الكثيرة الاستدعاء (الطباعة) دون إعادة فحص التوقيع كل مرة. */
+    @Volatile
+    private var lastPlan: LicensePlan? = null
+
     /** يتحقق من المفتاح المحفوظ (يُستدعى عند كل تشغيل). */
-    fun check(context: Context): State {
+    fun check(context: Context): State =
+        checkNow(context).also {
+            lastPlan = planOf(it)
+            onStateChecked?.invoke(it)
+        }
+
+    private fun checkNow(context: Context): State {
         val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
         // لا يوجد مفتاح: الفترة التجريبية يحددها الخادم (TrialServer)
         val token = prefs.getString(K_TOKEN, null) ?: return trialState(context)
         return evaluate(context, token, commitClock = true)
+    }
+
+    /** خطة الترخيص التي تقرر الوحدات المتاحة، من حالة الترخيص [state] (الفترة التجريبية تفتح كل الوحدات). */
+    fun planOf(state: State): LicensePlan =
+        LicensePlans.resolve(
+            isTrial = state.result == Result.TRIAL,
+            isPaid = state.result == Result.VALID,
+            planCode = state.plan,
+        )
+
+    /** خطة الترخيص الآن لمن لا يصله الحقن (عمال الخلفية): آخر خطة محسوبة، وإن لم توجد فيفحص الترخيص. */
+    fun currentPlan(context: Context): LicensePlan = lastPlan ?: planOf(check(context))
+
+    /**
+     * آخر خطة محسوبة دون أي فحص، لقراءات الطباعة الكثيرة الاستدعاء. قبل أول فحص (والفحص يجري عند بدء التطبيق)
+     * تُعاد المتقدمة، كالقيمة الابتدائية في `SettingsState`، فلا تُحجب وحدة بسبب فحص لم يحدث بعد.
+     */
+    fun knownPlan(): LicensePlan = lastPlan ?: LicensePlan.ADVANCED
+
+    /** ينسى الخطة المخزّنة؛ للاختبارات كي لا تتسرّب خطة اختبار إلى اختبار آخر في العملية نفسها. */
+    internal fun forgetPlan() {
+        lastPlan = null
     }
 
     /** هل حُفظ مفتاح تفعيل على هذا الجهاز؟ (لو لا، فالتطبيق في وضع الفترة التجريبية) */
@@ -129,7 +172,7 @@ object LicenseManager {
         if (state.result == Result.VALID) {
             val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
             prefs.edit { putString(K_TOKEN, input.filterNot { it.isWhitespace() }) }
-            evaluate(context, input, commitClock = true)
+            check(context)
         }
         return state
     }

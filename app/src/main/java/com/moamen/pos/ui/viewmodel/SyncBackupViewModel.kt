@@ -6,6 +6,8 @@ import androidx.lifecycle.viewModelScope
 import com.moamen.pos.data.DatabaseMaintenance
 import com.moamen.pos.data.repository.PosRepository
 import com.moamen.pos.sync.SyncManager
+import com.moamen.pos.sync.SyncMode
+import kotlinx.coroutines.launch
 
 /** المزامنة بين أجهزة المتجر والنسخ الاحتياطي والاسترجاع وإعادة الضبط. المنطق في [SyncOperations] و[BackupOperations]. */
 class SyncBackupViewModel(
@@ -36,6 +38,13 @@ class SyncBackupViewModel(
             permissions = permissions,
             currentUserId = { sessionState.currentUser.value?.id },
         )
+
+    init {
+        // ربط المتجر بالمزامنة (مفعّلة أو موقوفة مؤقتاً) هو ما تعتمد عليه بوابة الوحدات للحكم بأن وحدة المزامنة قائمة
+        viewModelScope.launch {
+            sync.state.collect { settingsState.syncLinked.value = it.mode != SyncMode.UNLINKED }
+        }
+    }
 
     private val backup =
         BackupOperations(

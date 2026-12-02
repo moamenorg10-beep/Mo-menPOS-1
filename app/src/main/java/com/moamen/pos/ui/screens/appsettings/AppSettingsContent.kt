@@ -83,6 +83,13 @@ fun AppSettingsContent(
                 applyAndSave = applyAndSave,
             )
         }
+        if (showTab(AppSettingsTab.MODULES)) {
+            appSettingsModulesSection(
+                uiState = uiState,
+                context = context,
+                applyAndSave = applyAndSave,
+            )
+        }
         if (showTab(AppSettingsTab.SALES)) {
             AppSettingsPosSection(
                 uiState = uiState,

@@ -15,6 +15,8 @@ import com.moamen.pos.data.model.ProductVariant
 import com.moamen.pos.data.model.ProductVariantView
 import com.moamen.pos.data.repository.LookupRepository
 import com.moamen.pos.data.repository.PosRepository
+import com.moamen.pos.domain.feature.FeatureGate
+import com.moamen.pos.domain.feature.FeatureId
 import com.moamen.pos.util.AppDispatchers
 import com.moamen.pos.util.AppSettings
 import com.moamen.pos.util.CartDraftStore
@@ -39,6 +41,7 @@ import kotlinx.coroutines.withContext
  * (تبقى في الواجهة العامة لـ[PosViewModel]) عدا [addToCart] لأن دوالاً هنا تستدعيها بقيمها الافتراضية.
  *
  * @param appSettings تُستدعى وقت الحاجة لقراءة إعدادات التطبيق الحالية (لا تُحفظ نتيجتها).
+ * @param features بوابة الوحدات الاختيارية (البيع بالوزن وغيره) المشتركة مع بقية التطبيق.
  * @param heldInvoices تُستدعى لقراءة الفواتير المعلقة الحالية (لترقيم الملاحظة التلقائية).
  * @param allProductAddons تُستدعى لقراءة إضافات المنتجات الحالية (لتحميل طلب للتعديل).
  */
@@ -50,6 +53,7 @@ internal class CartOperations(
     internal val context: Context,
     internal val state: CartState,
     internal val appSettings: () -> AppSettings,
+    internal val features: FeatureGate,
     internal val heldInvoices: () -> List<HeldInvoiceWithDetails>,
     internal val allProductAddons: () -> List<ProductAddon>,
     receiptSettings: () -> PrinterSettings = { PrinterSettings() },
@@ -57,7 +61,7 @@ internal class CartOperations(
 ) {
     /** الإرسال للمطبخ بدفعات (المرحلة 5): بيشارك السلة والصلاحيات مع باقي عمليات السلة. */
     internal val kitchen =
-        KitchenOperations(scope, repository, lookups, permissions, context, state, appSettings, receiptSettings, currentUserId)
+        KitchenOperations(scope, repository, lookups, permissions, context, state, features, receiptSettings, currentUserId)
 
     internal val _cart = state.cart
     internal val _productVariantSelection = state.productVariantSelection
@@ -92,9 +96,9 @@ internal class CartOperations(
         return RoomCartDraftStore(repository)
     }
 
-    /** الكسور مسموحة فقط إذا فُعّل «البيع بالوزن» في الإعدادات وكانت فئة الصنف تسمح بالكميات العشرية. */
+    /** الكسور مسموحة فقط إذا كانت وحدة «البيع بالوزن» تعمل وكانت فئة الصنف تسمح بالكميات العشرية. */
     internal suspend fun allowsDecimal(product: Product): Boolean =
-        appSettings().enableWeightSales &&
+        features.isOn(FeatureId.WEIGHT_SALES) &&
             product.categoryId?.let { id -> lookups.getCategoryById(id)?.allowDecimalQty } == true
 
     /**
@@ -464,7 +468,7 @@ internal class CartOperations(
     }
 
     fun redeemPointsForDiscount(points: Int) {
-        if (!appSettings().enableLoyaltyPoints) return
+        if (!features.isOn(FeatureId.LOYALTY_POINTS)) return
         val cust = _selectedCustomer.value ?: return
         if (points <= 0 || points > cust.points) return
         val discountAmount = (points / 10.0)

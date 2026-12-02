@@ -4,6 +4,7 @@ import com.moamen.pos.data.model.OrderType
 import com.moamen.pos.data.model.TableNumberOutcome
 import com.moamen.pos.data.model.TableNumberProblem
 import com.moamen.pos.data.model.TableNumbers
+import com.moamen.pos.domain.feature.FeatureId
 
 /**
  * رقم الطاولة على السلة (خطة الطاولات، المرحلة 4). بيتحقق من الزر والصيغة وإن مفيش طلب مفتوح (فاتورة معلقة)
@@ -12,7 +13,7 @@ import com.moamen.pos.data.model.TableNumbers
  * رقم فاضي = مسح الطاولة.
  */
 internal fun CartOperations.setTableNumber(raw: String?): TableNumberOutcome {
-    if (!appSettings().enableTableNumbers) return TableNumberOutcome.DISABLED
+    if (!features.isOn(FeatureId.TABLE_NUMBERS)) return TableNumberOutcome.DISABLED
     if (_editingOrderId.value != null) return TableNumberOutcome.EDITING
     if (raw.isNullOrBlank()) {
         state.tableNumber.value = null

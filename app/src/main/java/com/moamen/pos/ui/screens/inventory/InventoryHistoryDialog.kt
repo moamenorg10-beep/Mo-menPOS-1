@@ -40,6 +40,8 @@ import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import com.moamen.pos.R
 import com.moamen.pos.data.model.Ingredient
+import com.moamen.pos.domain.feature.FeatureGate
+import com.moamen.pos.domain.feature.FeatureId
 import com.moamen.pos.ui.icons.Print
 import com.moamen.pos.ui.screens.reports.ReportPrinting
 import com.moamen.pos.ui.screens.reports.StockDocuments
@@ -59,6 +61,7 @@ fun InventoryHistoryDialog(
     ing: Ingredient,
     uiState: InventoryScreenState,
     appSettings: AppSettings,
+    features: FeatureGate,
 ) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
@@ -141,7 +144,7 @@ fun InventoryHistoryDialog(
                                             color = if (isPlus) PosSuccess else PosDanger,
                                         )
                                         // إذن الحركة كمستند مخزن (المرحلة 8)
-                                        if (appSettings.enableWarehousePrinting) {
+                                        if (features.isOn(FeatureId.WAREHOUSE_PRINTING, appSettings)) {
                                             IconButton(
                                                 onClick = {
                                                     val table =

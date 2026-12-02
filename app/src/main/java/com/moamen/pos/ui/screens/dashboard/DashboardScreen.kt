@@ -28,6 +28,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.moamen.pos.data.model.CashTxType
 import com.moamen.pos.data.model.ProductView
+import com.moamen.pos.domain.feature.FeatureId
 import com.moamen.pos.ui.viewmodel.InventoryViewModel
 import com.moamen.pos.ui.viewmodel.PosViewModel
 import com.moamen.pos.ui.viewmodel.ProductsViewModel
@@ -102,7 +103,7 @@ fun DashboardScreen(
 
     val nearExpiryAll by viewModel.nearExpiryProducts.collectAsStateWithLifecycle(initialValue = emptyList())
     // تنبيهات قرب الانتهاء تتبع إعداد «تتبع الصلاحية والتشغيلات»
-    val nearExpiryProducts = if (appSettings.enableBatchTracking) nearExpiryAll else emptyList()
+    val nearExpiryProducts = if (viewModel.features.isVisible(FeatureId.BATCH_TRACKING, appSettings)) nearExpiryAll else emptyList()
 
     val totalAlertsCount = (if (appSettings.enableLowStockBadge) lowStockItems.size else 0) + nearExpiryProducts.size
 
@@ -117,7 +118,7 @@ fun DashboardScreen(
         )
     val dashboardItems =
         remember(allDashboardItems, appSettings) {
-            filterDashboardItems(allDashboardItems, appSettings)
+            filterDashboardItems(allDashboardItems, appSettings, viewModel.features)
         }
 
     ModalNavigationDrawer(
@@ -127,6 +128,7 @@ fun DashboardScreen(
                 drawerState = drawerState,
                 scope = scope,
                 appSettings = appSettings,
+                features = viewModel.features,
                 currentUser = currentUser,
                 activeShift = activeShift,
                 products = products,

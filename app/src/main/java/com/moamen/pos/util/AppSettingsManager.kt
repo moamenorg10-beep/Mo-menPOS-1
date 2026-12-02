@@ -4,6 +4,10 @@ import android.content.Context
 import android.content.SharedPreferences
 import androidx.core.content.edit
 import com.moamen.pos.data.SectorPresets
+import com.moamen.pos.domain.feature.FeatureGate
+import com.moamen.pos.domain.feature.FeatureId
+import com.moamen.pos.domain.feature.SectorModules
+import com.moamen.pos.domain.feature.withSectorModules
 import com.moamen.pos.domain.pricing.sanitizeStoredVatRate
 
 private const val EMPTY_STRING = ""
@@ -134,17 +138,23 @@ object AppSettingsManager {
     /** هل الخصم اليدوي مفعّل؟ قراءة خفيفة للفاتورة (بدون تحميل كل الإعدادات). */
     fun isManualDiscountEnabled(context: Context): Boolean = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE).getBoolean("enableManualDiscount", true)
 
-    /** هل محطات الطباعة المتعددة مفعّلة؟ قراءة خفيفة لمسار الطباعة (بدون تحميل كل الإعدادات). */
-    fun isMultiPrintStationsEnabled(context: Context): Boolean = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE).getBoolean("enableMultiPrintStations", false)
+    /** هل محطات الطباعة المتعددة ظاهرة (مفعّل في الإعدادات وضمن خطة الترخيص)؟ قراءة لمسار الطباعة. */
+    fun isMultiPrintStationsEnabled(context: Context): Boolean = isModuleVisible(context, FeatureId.PRINT_STATIONS)
 
-    /** هل الطباعة على A4 مفعّلة؟ قراءة خفيفة لمسار الطباعة (بدون تحميل كل الإعدادات). */
-    fun isA4PrintingEnabled(context: Context): Boolean = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE).getBoolean("enableA4Printing", false)
+    /** هل الطباعة على A4 ظاهرة (مفعّل في الإعدادات وضمن خطة الترخيص)؟ قراءة لمسار الطباعة. */
+    fun isA4PrintingEnabled(context: Context): Boolean = isModuleVisible(context, FeatureId.A4_PRINTING)
 
-    /** هل طباعة مستندات المخزن مفعّلة؟ قراءة خفيفة لمسار الطباعة (بدون تحميل كل الإعدادات). */
-    fun isWarehousePrintingEnabled(context: Context): Boolean = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE).getBoolean("enableWarehousePrinting", false)
+    /** هل طباعة مستندات المخزن ظاهرة (مفعّل في الإعدادات وضمن خطة الترخيص)؟ قراءة لمسار الطباعة. */
+    fun isWarehousePrintingEnabled(context: Context): Boolean = isModuleVisible(context, FeatureId.WAREHOUSE_PRINTING)
 
-    /** هل رقم الطاولة مفعّل؟ قراءة خفيفة لمسار الطباعة (بدون تحميل كل الإعدادات). */
-    fun isTableNumbersEnabled(context: Context): Boolean = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE).getBoolean("enableTableNumbers", false)
+    /** هل رقم الطاولة ظاهر (مفعّل في الإعدادات وضمن خطة الترخيص)؟ قراءة لمسار الطباعة. */
+    fun isTableNumbersEnabled(context: Context): Boolean = isModuleVisible(context, FeatureId.TABLE_NUMBERS)
+
+    /** مصدر واحد لقراءات الطباعة غير المحقونة: الوحدة تُعدّ ظاهرة بحسب البوابة (إعدادات المتجر + خطة الترخيص). */
+    private fun isModuleVisible(
+        context: Context,
+        id: FeatureId,
+    ): Boolean = FeatureGate({ getSettings(context) }, { LicenseManager.knownPlan() }, { false }).isVisible(id)
 
     fun getSettings(context: Context): AppSettings {
         val prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
@@ -350,13 +360,11 @@ fun AppSettings.withFeatureDefaults(): AppSettings =
 
 fun AppSettings.applyPreset(sector: String): AppSettings {
     val p = SectorPresets.forSector(sector)
-    return copy(
+    val recipes = FeatureId.RECIPES in SectorModules.forSector(sector)
+    return withSectorModules(sector).copy(
         businessSector = sector,
-        enableBatchTracking = p.enableBatchTracking,
-        enableRecipes = p.enableRecipes,
-        enableWeightSales = p.enableWeightSales,
         blockExpiredSales = p.blockExpiredSales,
-        showRecipeBomCard = p.enableRecipes,
-        showRecipeBomDrawer = p.enableRecipes,
+        showRecipeBomCard = recipes,
+        showRecipeBomDrawer = recipes,
     )
 }

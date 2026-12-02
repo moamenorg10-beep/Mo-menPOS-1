@@ -408,4 +408,22 @@
     <string name="barcode_mode_qr_hint">ضع رمز QR داخل الإطار المربع</string>
     <string name="barcode_mode_barcode_title">باركود</string>
     <string name="barcode_mode_barcode_hint">ضع باركود الصنف داخل الإطار العريض</string>
+    <!-- تبويب الوحدات في الإعدادات (المرحلة 0، الخطوة 6) -->
+    <string name="settings_tab_interface">الواجهة</string>
+    <string name="settings_tab_modules">الوحدات</string>
+    <string name="settings_tab_sales">البيع والفواتير</string>
+    <string name="settings_tab_inventory_finance">المخزون والمالية</string>
+    <string name="settings_tab_store">المتجر</string>
+    <string name="settings_tab_data">البيانات</string>
+    <string name="modules_group_stock_title">المخزون والمنتجات</string>
+    <string name="modules_group_stock_subtitle">الوصفات والدُفعات والبيع بالوزن</string>
+    <string name="modules_group_customers_title">العملاء</string>
+    <string name="modules_group_customers_subtitle">البيع الآجل ونقاط الولاء</string>
+    <string name="modules_group_tables_title">الطاولات والمطبخ</string>
+    <string name="modules_group_tables_subtitle">أرقام الطاولات والإرسال للمطبخ وشاشة التحضير</string>
+    <string name="modules_group_printing_title">الطباعة</string>
+    <string name="modules_group_printing_subtitle">المحطات المتعددة وطباعة A4 ومستندات المخزن</string>
+    <string name="modules_plan_required">تتطلب الخطة المتقدمة</string>
+    <string name="settings_modules_keywords">وحدات وحده ميزات خصائص اضافات تفعيل تعطيل وصفات دفعات صلاحية وزن آجل اجل ولاء نقاط طاولات طاولة مطبخ تحضير طباعة محطات a4 مخزن اكتشاف خطة ترخيص ترقية modules</string>
+    <string name="sync_skipped_plan_excluded">خطة الترخيص الحالية لا تشمل المزامنة. بياناتك على الجهاز كما هي</string>
 </resources>

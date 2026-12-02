@@ -37,6 +37,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.moamen.pos.R
 import com.moamen.pos.data.model.Customer
+import com.moamen.pos.domain.feature.FeatureId
 import com.moamen.pos.ui.icons.Close
 import com.moamen.pos.ui.icons.Person
 import com.moamen.pos.ui.icons.PersonAdd
@@ -61,6 +62,7 @@ fun CartCustomerCard(
     viewModel: PosViewModel,
 ) {
     val customerForCard = selectedCustomer
+    val loyaltyOn = viewModel.features.isOn(FeatureId.LOYALTY_POINTS, appSettings)
     if (customerForCard != null) {
         Card(
             modifier = Modifier.fillMaxWidth(),
@@ -95,7 +97,7 @@ fun CartCustomerCard(
                                 fontSize = 14.sp,
                                 color = MaterialTheme.colorScheme.onSurface,
                             )
-                            if (appSettings.enableLoyaltyPoints) {
+                            if (loyaltyOn) {
                                 Spacer(modifier = Modifier.width(6.dp))
                                 Surface(
                                     shape = RoundedCornerShape(4.dp),
@@ -112,7 +114,7 @@ fun CartCustomerCard(
                                     )
                                 }
                             }
-                            if (appSettings.enableLoyaltyPoints && customerForCard.points >= 10 && redeemedPoints == 0) {
+                            if (loyaltyOn && customerForCard.points >= 10 && redeemedPoints == 0) {
                                 Spacer(modifier = Modifier.width(6.dp))
                                 Surface(
                                     shape = RoundedCornerShape(4.dp),

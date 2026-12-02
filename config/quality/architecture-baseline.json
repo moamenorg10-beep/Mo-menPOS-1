@@ -70,7 +70,6 @@
     "app/src/main/java/com/moamen/pos/ui/screens/appsettings/AppSettingsScreen.kt": 4,
     "app/src/main/java/com/moamen/pos/ui/screens/appsettings/AppSettingsSearch.kt": 15,
     "app/src/main/java/com/moamen/pos/ui/screens/appsettings/AppSettingsSyncSection.kt": 5,
-    "app/src/main/java/com/moamen/pos/ui/screens/appsettings/AppSettingsTabs.kt": 5,
     "app/src/main/java/com/moamen/pos/ui/screens/customers/CustomerAddDialog.kt": 1,
     "app/src/main/java/com/moamen/pos/ui/screens/customers/CustomerCard.kt": 1,
     "app/src/main/java/com/moamen/pos/ui/screens/customers/CustomerDebtPaymentDialog.kt": 1,
@@ -205,5 +204,6 @@
   },
   "no-blocking-calls": {},
   "no-direct-log": {},
+  "no-direct-module-flags": {},
   "ui-no-data-access": {}
 }

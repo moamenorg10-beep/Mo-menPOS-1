@@ -18,6 +18,9 @@ enum class SkipReason {
 
     /** دورة أخرى جارية؛ طُلب منها تكرار نفسها إن لزم. */
     IN_PROGRESS,
+
+    /** خطة الترخيص الحالية لا تشمل المزامنة: تتوقف الدورات وتبقى البيانات على الجهاز كما هي. */
+    PLAN_EXCLUDED,
 }
 
 sealed class CycleOutcome {

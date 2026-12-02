@@ -6,6 +6,7 @@ import androidx.lifecycle.viewModelScope
 import com.moamen.pos.data.model.Product
 import com.moamen.pos.data.repository.LookupRepository
 import com.moamen.pos.data.repository.PosRepository
+import com.moamen.pos.domain.feature.FeatureGate
 import com.moamen.pos.util.AppSettings
 import com.moamen.pos.util.PrinterSettings
 
@@ -18,6 +19,9 @@ class SettingsViewModel(
     settingsState: SettingsState,
     checkoutState: CheckoutState,
 ) : AndroidViewModel(application) {
+    /** بوابة الوحدات الاختيارية المشتركة، لشاشة «الوحدات» في الإعدادات. */
+    val features: FeatureGate = settingsState.features
+
     private val permissions = PermissionGate { sessionState.currentUser.value }
 
     private val settingsStore =

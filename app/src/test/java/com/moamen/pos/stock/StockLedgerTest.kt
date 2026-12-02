@@ -621,15 +621,15 @@ class StockLedgerTest : StockTestBase() {
     fun test16_sectorPresetsMatchExpectedDefaults() {
         val restaurant = SectorPresets.forSector("RESTAURANT")
         assertEquals("RECIPE", restaurant.defaultTrackingMode)
-        assertTrue(restaurant.enableRecipes)
+        assertFalse(restaurant.blockExpiredSales)
 
         val supermarket = SectorPresets.forSector("SUPERMARKET")
         assertEquals("SIMPLE", supermarket.defaultTrackingMode)
-        assertTrue(supermarket.enableWeightSales)
+        assertFalse(supermarket.blockExpiredSales)
 
         val pharmacy = SectorPresets.forSector("PHARMACY")
         assertEquals("BATCH", pharmacy.defaultTrackingMode)
-        assertTrue(pharmacy.enableBatchTracking)
+        assertEquals(SectorPresets.forSector("pharmacy"), pharmacy)
         assertTrue(pharmacy.blockExpiredSales)
     }
 

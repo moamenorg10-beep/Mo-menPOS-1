@@ -1,6 +1,8 @@
 package com.moamen.pos.di
 
 import com.moamen.pos.data.repository.KitchenDisplayRepository
+import com.moamen.pos.domain.feature.FeatureId
+import com.moamen.pos.sync.SyncManager
 import com.moamen.pos.ui.viewmodel.CartState
 import com.moamen.pos.ui.viewmodel.CheckoutState
 import com.moamen.pos.ui.viewmodel.CustomersViewModel
@@ -22,6 +24,7 @@ import com.moamen.pos.ui.viewmodel.ShiftsViewModel
 import com.moamen.pos.ui.viewmodel.SuppliersViewModel
 import com.moamen.pos.ui.viewmodel.SyncBackupViewModel
 import com.moamen.pos.util.AppSettingsManager
+import com.moamen.pos.util.LicenseManager
 import com.moamen.pos.util.PrinterConfigManager
 import org.koin.android.ext.koin.androidApplication
 import org.koin.android.ext.koin.androidContext
@@ -42,7 +45,11 @@ val appModule =
             SettingsState(
                 AppSettingsManager.getSettings(androidApplication()),
                 PrinterConfigManager.getSettings(androidApplication()),
-            )
+            ).also { settings ->
+                LicenseManager.onStateChecked = { settings.licensePlan.value = LicenseManager.planOf(it) }
+                SyncManager.get(androidApplication()).planAllowsSync = { settings.features.isIncludedInPlan(FeatureId.SYNC) }
+                LicenseManager.check(androidApplication())
+            }
         }
         viewModel { PosViewModel(androidApplication(), get(), get(), get(), get(), get()) }
         viewModel { ReturnsViewModel(androidApplication(), get(), get<AppContainer>().lookupRepository, get(), get()) }

@@ -13,6 +13,8 @@ import com.moamen.pos.data.model.ProductView
 import com.moamen.pos.data.model.StockItem
 import com.moamen.pos.data.model.VariantRecipeDetail
 import com.moamen.pos.data.repository.PosRepository
+import com.moamen.pos.domain.feature.FeatureGate
+import com.moamen.pos.domain.feature.FeatureId
 import com.moamen.pos.util.AppSettingsManager
 import com.moamen.pos.util.Money
 import com.moamen.pos.util.PrinterConfigManager
@@ -44,6 +46,9 @@ class ProductsViewModel(
 ) : AndroidViewModel(application) {
     private val permissions = PermissionGate { sessionState.currentUser.value }
     private val settingsStore = AppSettingsStore(viewModelScope, application, settingsState, permissions) { sessionState.currentUser.value }
+
+    /** بوابة الوحدات الاختيارية المشتركة (انظر [SettingsState.features]). */
+    val features: FeatureGate = settingsState.features
 
     val products: StateFlow<List<Product>> =
         posRepository.allProducts.stateIn(
@@ -162,6 +167,7 @@ class ProductsViewModel(
             scope = viewModelScope,
             repository = posRepository,
             permissions = permissions,
+            recipesEnabled = { features.isOn(FeatureId.RECIPES) },
             getProductById = { id -> posRepository.getProductById(id) },
             loadProductCostAnalysis = { loadProductCostAnalysis(it) },
             logFailure = { logFailure(it) },

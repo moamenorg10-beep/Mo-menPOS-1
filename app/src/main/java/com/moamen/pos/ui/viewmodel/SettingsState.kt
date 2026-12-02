@@ -1,5 +1,7 @@
 package com.moamen.pos.ui.viewmodel
 
+import com.moamen.pos.domain.feature.FeatureGate
+import com.moamen.pos.domain.feature.LicensePlan
 import com.moamen.pos.util.AppSettings
 import com.moamen.pos.util.PrinterSettings
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -17,6 +19,18 @@ class SettingsState(
 ) {
     val appSettings = MutableStateFlow(initialAppSettings)
     val printerSettings = MutableStateFlow(initialPrinterSettings)
+
+    /**
+     * خطة الترخيص الحالية. القيمة الابتدائية المتقدمة (تفتح كل الوحدات) لمن يبني الحالة بلا ترخيص كالاختبارات؛
+     * في التطبيق يغذّيها `LicenseManager.onStateChecked` (يضبطه `AppModule`) عند كل فحص أو تفعيل.
+     */
+    val licensePlan = MutableStateFlow(LicensePlan.ADVANCED)
+
+    /** هل المتجر مربوط بالمزامنة. تُغذّيها المزامنة عند ترحيل وحدتها (المرحلة 0، الخطوة 3). */
+    val syncLinked = MutableStateFlow(false)
+
+    /** بوابة الوحدات الاختيارية: تقرأ الإعدادات والخطة وحالة المزامنة من هذه الحالة المشتركة. */
+    val features = FeatureGate({ appSettings.value }, { licensePlan.value }, { syncLinked.value })
 
     /** يسلسل كتابة إعدادات التطبيق على القرص بين كل من يحفظها (انظر [AppSettingsStore]). */
     internal val saveMutex = Mutex()

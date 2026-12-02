@@ -17,6 +17,7 @@ import com.moamen.pos.R
 import com.moamen.pos.data.model.Category
 import com.moamen.pos.data.model.Product
 import com.moamen.pos.data.model.StockItem
+import com.moamen.pos.domain.feature.FeatureId
 import com.moamen.pos.ui.screens.ProductVariantsDialog
 import com.moamen.pos.ui.screens.barcode.BarcodeScannerModal
 import com.moamen.pos.ui.viewmodel.ProductsViewModel
@@ -107,9 +108,9 @@ private fun ProductCrudDialogs(
                     .orEmpty(),
             currentSector = appSettings.businessSector,
             currencySymbol = appSettings.currencySymbol,
-            enableRecipes = appSettings.enableRecipes,
-            enableBatchTracking = appSettings.enableBatchTracking,
-            enableKitchenDisplay = appSettings.enableKitchenDisplay,
+            enableRecipes = viewModel.features.isOn(FeatureId.RECIPES, appSettings),
+            enableBatchTracking = viewModel.features.isOn(FeatureId.BATCH_TRACKING, appSettings),
+            enableKitchenDisplay = viewModel.features.isOn(FeatureId.KITCHEN_DISPLAY, appSettings),
             onDismiss = {
                 uiState.showAddProductDialog = false
                 uiState.productToEdit = null

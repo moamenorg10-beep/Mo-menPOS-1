@@ -23,6 +23,7 @@ import androidx.compose.material3.Checkbox
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -37,10 +38,12 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
+import com.moamen.keygen.R
 import com.moamen.keygen.util.LicenseAdmin
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -229,6 +232,7 @@ private fun GeneratorForm(key: PrivateKey) {
     var name by remember { mutableStateOf("") }
     var daysText by remember { mutableStateOf("365") }
     var lifetime by remember { mutableStateOf(false) }
+    var plan by remember { mutableStateOf(LicenseAdmin.PLAN_ADVANCED) }
     var result by remember { mutableStateOf<String?>(null) }
     var error by remember { mutableStateOf<String?>(null) }
     var history by remember { mutableStateOf(LicenseAdmin.history(context)) }
@@ -270,6 +274,15 @@ private fun GeneratorForm(key: PrivateKey) {
         Checkbox(checked = lifetime, onCheckedChange = { lifetime = it })
         Text("دائم")
     }
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        Text(stringResource(R.string.plan_label))
+        Spacer(Modifier.width(8.dp))
+        RadioButton(selected = plan == LicenseAdmin.PLAN_BASIC, onClick = { plan = LicenseAdmin.PLAN_BASIC })
+        Text(stringResource(R.string.plan_basic))
+        Spacer(Modifier.width(8.dp))
+        RadioButton(selected = plan == LicenseAdmin.PLAN_ADVANCED, onClick = { plan = LicenseAdmin.PLAN_ADVANCED })
+        Text(stringResource(R.string.plan_advanced))
+    }
 
     if (error != null) {
         Spacer(Modifier.height(8.dp))
@@ -289,14 +302,14 @@ private fun GeneratorForm(key: PrivateKey) {
                 error = "كود الجهاز غير صالح (12 خانة مثل A1B2-C3D4-E5F6)"
                 result = null
             } else {
-                val issued = LicenseAdmin.issue(key, deviceClean, days)
+                val issued = LicenseAdmin.issue(key, deviceClean, days, plan)
                 if (issued == null) {
                     error = "تعذر إصدار المفتاح، أعد تثبيت المولّد"
                     result = null
                 } else {
                     error = null
                     result = issued
-                    LicenseAdmin.log(context, name, deviceClean, days)
+                    LicenseAdmin.log(context, name, deviceClean, days, plan)
                     history = LicenseAdmin.history(context)
                 }
             }
@@ -323,8 +336,14 @@ private fun GeneratorForm(key: PrivateKey) {
         Text("آخر المفاتيح الصادرة من هذا الجهاز:", style = MaterialTheme.typography.titleSmall)
         history.take(10).forEach {
             val exp = if (it.expiry == "NEVER") "دائم" else it.expiry
+            val planLabel =
+                when (it.plan) {
+                    LicenseAdmin.PLAN_BASIC -> stringResource(R.string.plan_basic)
+                    LicenseAdmin.PLAN_ADVANCED -> stringResource(R.string.plan_advanced)
+                    else -> "—"
+                }
             Text(
-                "${it.date} | ${it.name.ifBlank { "—" }} | ${it.device} | $exp",
+                "${it.date} | ${it.name.ifBlank { "—" }} | ${it.device} | $exp | $planLabel",
                 style = MaterialTheme.typography.bodySmall,
                 modifier = Modifier.padding(top = 4.dp),
             )

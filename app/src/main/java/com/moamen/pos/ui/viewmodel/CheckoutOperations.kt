@@ -8,6 +8,8 @@ import com.moamen.pos.data.model.OrderType
 import com.moamen.pos.data.repository.CustomerContactsRepository
 import com.moamen.pos.data.repository.LookupRepository
 import com.moamen.pos.data.repository.PosRepository
+import com.moamen.pos.domain.feature.FeatureGate
+import com.moamen.pos.domain.feature.FeatureId
 import com.moamen.pos.domain.kitchen.KitchenBatches
 import com.moamen.pos.util.AppDispatchers
 import com.moamen.pos.util.AppSettings
@@ -37,6 +39,7 @@ private const val RECEIPT_PREP_FAILED_MESSAGE = "تم تسجيل البيع، ل
  * للمعاملات (القيم الافتراضية تبقى في الواجهة العامة لـ[PosViewModel]).
  *
  * @param appSettings تُستدعى وقت الدفع لقراءة إعدادات التطبيق الحالية (لا تُحفظ نتيجتها).
+ * @param features بوابة الوحدات الاختيارية (البيع الآجل ونقاط الولاء) المشتركة مع بقية التطبيق.
  * @param receiptSettings تُستدعى لقراءة إعدادات الإيصال الحالية (الطابعة مع حالتي الضريبة والخصم).
  * @param cashierNameFor تحدد اسم الكاشير الذي يظهر على إيصال الطلب.
  * @param currentUserId تُستدعى وقت الدفع لمعرفة المستخدم الحالي (لا تُحفظ نتيجتها).
@@ -51,6 +54,7 @@ internal class CheckoutOperations(
     cartState: CartState,
     checkoutState: CheckoutState,
     private val appSettings: () -> AppSettings,
+    private val features: FeatureGate,
     private val receiptSettings: () -> PrinterSettings,
     private val cashierNameFor: suspend (Order) -> String,
     private val currentUserId: () -> Long?,
@@ -105,7 +109,7 @@ internal class CheckoutOperations(
                 val paidPartsCount = listOf(cashPaid, cardPaid, qrPaid).count { it > 0L }
                 if (currentCart.isEmpty()) {
                     failureMessage = "السلة فارغة."
-                } else if (creditAmount > 0 && !gateSettings.enableCreditSales) {
+                } else if (creditAmount > 0 && !features.isOn(FeatureId.CREDIT_SALES, gateSettings)) {
                     failureMessage = "البيع الآجل معطّل من الإعدادات."
                 } else if (creditAmount > 0 && !permissions.has(Permission.CREDIT_SALES)) {
                     failureMessage = "ليست لديك صلاحية البيع الآجل."
@@ -115,7 +119,7 @@ internal class CheckoutOperations(
                     failureMessage = "طلبات الدليفري معطّلة من الإعدادات."
                 } else if (_orderType.value == OrderType.TAKEAWAY && !gateSettings.enableTakeawayOrder) {
                     failureMessage = "الطلبات السفري معطّلة من الإعدادات."
-                } else if (!gateSettings.enableLoyaltyPoints && _redeemedPoints.value > 0) {
+                } else if (!features.isOn(FeatureId.LOYALTY_POINTS, gateSettings) && _redeemedPoints.value > 0) {
                     failureMessage = "نقاط الولاء معطّلة من الإعدادات. ألغِ استبدال النقاط."
                 } else if (creditAmount > 0 && customerId == null) {
                     failureMessage = "لا يمكن تسجيل بيع آجل لعميل نقدي عام. يرجى اختيار عميل مسجل."
@@ -134,7 +138,7 @@ internal class CheckoutOperations(
 
                         // الإرسال بدفعات: الأصناف اللي لسه ما اتبعتتش بتتختم دفعة أخيرة لو بون التحضير هيتطبع مع الفاتورة
                         val printPlan = receiptSettings()
-                        val kitchenBatchesOn = appSet.enableKitchenBatches && _editingOrderId.value == null
+                        val kitchenBatchesOn = features.isOn(FeatureId.KITCHEN_BATCHES, appSet) && _editingOrderId.value == null
                         val kitchenWillPrint =
                             printPlan.autoPrintOnCheckout && printPlan.connectionType != "NONE" && printPlan.kitchenAutoPrint
                         val finalBatch =
@@ -174,7 +178,7 @@ internal class CheckoutOperations(
                                 blockExpiredSales = appSet.blockExpiredSales,
                                 userId = currentUserId(),
                                 replaceOrderId = _editingOrderId.value,
-                                enableLoyaltyPoints = appSet.enableLoyaltyPoints,
+                                enableLoyaltyPoints = features.isOn(FeatureId.LOYALTY_POINTS, appSet),
                                 tableNumber = _tableNumber.value,
                                 prepSecondsOverride = _prepSecondsOverride.value,
                             )

@@ -51,6 +51,7 @@ class KitchenBatchFlowTest : StockTestBase() {
             context = ApplicationProvider.getApplicationContext<Context>(),
             state = state,
             appSettings = { AppSettings(enableKitchenBatches = enabled) },
+            features = testFeatures { AppSettings(enableKitchenBatches = enabled) },
             heldInvoices = { emptyList() },
             allProductAddons = { emptyList() },
             receiptSettings = { PrinterSettings() },

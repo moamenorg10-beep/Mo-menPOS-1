@@ -39,6 +39,7 @@ internal suspend fun SyncManager.runCycleLocked(trigger: SyncTrigger): CycleOutc
     val info = dao.ensureDeviceInfo()
     val mode = SyncSwitchPolicy.modeOf(info.storeId, info.syncEnabled)
     if (!SyncSwitchPolicy.allowsNetwork(mode)) return CycleOutcome.Skipped(SkipReason.NOT_ENABLED)
+    if (!planAllowsSync()) return CycleOutcome.Skipped(SkipReason.PLAN_EXCLUDED)
 
     if (auth != null) {
         if (auth.needsRelink()) return CycleOutcome.Skipped(SkipReason.NEEDS_RELINK)

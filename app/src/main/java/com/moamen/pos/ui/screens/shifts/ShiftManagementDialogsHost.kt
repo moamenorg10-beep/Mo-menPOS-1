@@ -18,6 +18,7 @@ import com.moamen.pos.R
 import com.moamen.pos.data.model.Shift
 import com.moamen.pos.data.model.ShiftLiveStats
 import com.moamen.pos.data.model.User
+import com.moamen.pos.domain.feature.FeatureId
 import com.moamen.pos.domain.shift.OpenOrdersSummary
 import com.moamen.pos.ui.theme.PosDanger
 import com.moamen.pos.ui.viewmodel.PosViewModel
@@ -97,7 +98,7 @@ fun ShiftManagementDialogsHost(
             onDismiss = { uiState.showCloseShiftDialog = false },
             onConfirm = { actualCash, closingNotes ->
                 // طلبات مفتوحة لسه ما اتدفعتش: تنبيه وتأكيد قبل القفل (مش منع)
-                if (appSettings.enableTableNumbers && openOrders.hasOpenOrders) {
+                if (viewModel.features.isVisible(FeatureId.TABLE_NUMBERS, appSettings) && openOrders.hasOpenOrders) {
                     uiState.pendingClose = actualCash to closingNotes
                 } else {
                     closeActiveShift(actualCash, closingNotes)

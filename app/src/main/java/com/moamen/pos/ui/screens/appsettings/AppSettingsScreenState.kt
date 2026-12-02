@@ -1,6 +1,7 @@
 package com.moamen.pos.ui.screens.appsettings
 
 import androidx.compose.runtime.MutableState
+import com.moamen.pos.domain.feature.FeatureGate
 import com.moamen.pos.util.AppSettings
 
 /**
@@ -15,4 +16,6 @@ class AppSettingsScreenState(
     val currencyInput: MutableState<String>,
     /** نافذة تأكيد «استعادة الافتراضي» (يفتحها زر الشريط العلوي وزر البطاقة السريعة). */
     val showResetConfirm: MutableState<Boolean>,
+    /** بوابة الوحدات الاختيارية: الأقسام تسأل عنها بدل قراءة مفتاح الوحدة مباشرة. */
+    val features: FeatureGate,
 )

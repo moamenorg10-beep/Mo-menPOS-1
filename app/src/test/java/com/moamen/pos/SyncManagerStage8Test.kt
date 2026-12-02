@@ -179,6 +179,22 @@ class SyncManagerStage8Test {
         }
 
     @Test
+    fun planExcludingSync_skipsCycles_butKeepsQueuedChanges(): Unit =
+        runBlocking {
+            joinAsFirstDevice()
+            addCustomer("c1")
+            val queued = manager.unsentNow()
+            assertTrue(queued > 0)
+
+            manager.planAllowsSync = { false }
+            assertEquals(CycleOutcome.Skipped(SkipReason.PLAN_EXCLUDED), manager.runCycle(SyncTrigger.MANUAL))
+            assertEquals("no data is dropped when the plan excludes sync", queued, manager.unsentNow())
+
+            manager.planAllowsSync = { true }
+            assertTrue(manager.runCycle(SyncTrigger.MANUAL) is CycleOutcome.Done)
+        }
+
+    @Test
     fun resume_afterPause_uploadsEverythingQueued(): Unit =
         runBlocking {
             joinAsFirstDevice()

@@ -1,12 +1,32 @@
 package com.moamen.pos.navigation
 
 import com.moamen.pos.data.model.User
+import com.moamen.pos.domain.feature.FeatureGate
+import com.moamen.pos.domain.feature.FeatureId
+
+/**
+ * الوحدة الاختيارية التي تقوم عليها الشاشة [route]، أو null إذا كانت الشاشة أساسية لا تتبع وحدة.
+ * الشاشة تُفتح ما دامت وحدتها ظاهرة (تعمل أو للقراءة فقط)، فإيقاف الوحدة أو خروجها من الخطة يخفي الشاشة ولا يمسّ بياناتها.
+ */
+fun featureForRoute(route: AppRoute): FeatureId? =
+    when (route) {
+        RecipeBomRoute -> FeatureId.RECIPES
+        KitchenDisplayRoute -> FeatureId.KITCHEN_DISPLAY
+        else -> null
+    }
 
 /**
  * هل [user] يقدر يفتح [route]؟ نفس قواعد الصلاحيات اللي كانت جوّه `MainActivity`، ومنفصلة هنا علشان تتختبر ولتخفيف الملف.
- * من غير مستخدم مسجّل دخول: ممنوع على كل المسارات.
+ * من غير مستخدم مسجّل دخول: ممنوع على كل المسارات. وإن كانت وحدة الشاشة مخفية ([featureForRoute]) فالمسار ممنوع حتى لمن يملك الصلاحية.
  */
 fun isRouteAllowed(
+    user: User?,
+    route: AppRoute,
+    features: FeatureGate,
+): Boolean = isRoleAllowed(user, route) && featureForRoute(route)?.let(features::isVisible) != false
+
+/** الشق الخاص بصلاحيات المستخدم فقط من [isRouteAllowed]. */
+internal fun isRoleAllowed(
     user: User?,
     route: AppRoute,
 ): Boolean =

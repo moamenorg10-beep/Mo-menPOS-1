@@ -33,6 +33,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.moamen.pos.R
 import com.moamen.pos.data.model.DiscountType
 import com.moamen.pos.data.model.OrderType
+import com.moamen.pos.domain.feature.FeatureId
 import com.moamen.pos.ui.icons.Warning
 import com.moamen.pos.ui.screens.barcode.BarcodeScannerModal
 import com.moamen.pos.ui.theme.Red300
@@ -146,7 +147,7 @@ fun PosScreen(
                 cartCount = cartCount,
                 onOpenHeldInvoices = { uiState.showHeldInvoicesSheet = true },
                 onOpenCart = { uiState.showCartSheet = true },
-                showTableMap = appSettings.enableTableNumbers && appSettings.enableTableMap,
+                showTableMap = viewModel.features.isOn(FeatureId.TABLE_MAP, appSettings),
                 onOpenTableMap = { uiState.showTableMap = true },
             )
         },

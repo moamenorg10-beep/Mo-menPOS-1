@@ -120,6 +120,7 @@ fun InventoryScreen(
                 inventoryViewModel = inventoryViewModel,
                 uiState = uiState,
                 appSettings = appSettings,
+                features = viewModel.features,
                 onBack = onBack,
                 createCsvLauncher = createCsvLauncher,
                 importCsvLauncher = importCsvLauncher,
@@ -239,6 +240,7 @@ fun InventoryScreen(
         InventoryWasteLogDialog(
             uiState = uiState,
             appSettings = appSettings,
+            features = viewModel.features,
         )
     }
 
@@ -257,6 +259,7 @@ fun InventoryScreen(
             ing = ing,
             uiState = uiState,
             appSettings = appSettings,
+            features = viewModel.features,
         )
     }
 

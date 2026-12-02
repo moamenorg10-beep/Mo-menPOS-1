@@ -79,6 +79,7 @@ class CartDraftSyncTest : StockTestBase() {
             context = context,
             state = state,
             appSettings = { settings },
+            features = testFeatures { settings },
             heldInvoices = { emptyList() },
             allProductAddons = { emptyList() },
         ).startDraftSync(store, SAVE_DELAY_MS)

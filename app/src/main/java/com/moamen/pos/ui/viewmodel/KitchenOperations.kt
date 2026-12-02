@@ -8,8 +8,9 @@ import com.moamen.pos.data.model.OrderItem
 import com.moamen.pos.data.model.OrderType
 import com.moamen.pos.data.repository.LookupRepository
 import com.moamen.pos.data.repository.PosRepository
+import com.moamen.pos.domain.feature.FeatureGate
+import com.moamen.pos.domain.feature.FeatureId
 import com.moamen.pos.domain.kitchen.KitchenBatches
-import com.moamen.pos.util.AppSettings
 import com.moamen.pos.util.PrintDispatcher
 import com.moamen.pos.util.PrintOutcome
 import com.moamen.pos.util.PrinterConfigManager
@@ -24,8 +25,9 @@ import kotlinx.coroutines.launch
  *
  * الحالة (السلة) في [CartState] ومنطق الدفعات في `KitchenBatches`؛ هنا الصلاحيات والطباعة وسجل التدقيق بس.
  * **ما بيلمسش المخزون خالص**: الخصم بيحصل عند الدفع في معاملة البيع زي ما كان.
- * الإرسال والإلغاء مقفولين من غير زر `enableKitchenBatches`.
+ * الإرسال والإلغاء مقفولين ما لم تكن وحدة `KITCHEN_BATCHES` تعمل (مفتاح المتجر والخطة).
  *
+ * @param features بوابة الوحدات الاختيارية المشتركة مع بقية التطبيق.
  * @param receiptSettings إعدادات الطابعة الحالية (بتتقرا وقت الاستدعاء).
  * @param currentUserId المستخدم الحالي (بيتقرا وقت الاستدعاء) لسجل التدقيق.
  */
@@ -36,7 +38,7 @@ internal class KitchenOperations(
     private val permissions: PermissionGate,
     private val context: Context,
     private val state: CartState,
-    private val appSettings: () -> AppSettings,
+    private val features: FeatureGate,
     private val receiptSettings: () -> PrinterSettings,
     private val currentUserId: () -> Long?,
 ) {
@@ -185,7 +187,7 @@ internal class KitchenOperations(
     private fun sendBlockedMessage(): String? =
         when {
             !permissions.has(Permission.POS) -> PERMISSION_DENIED_MESSAGE
-            !appSettings().enableKitchenBatches -> context.getString(R.string.kitchen_error_disabled)
+            !features.isOn(FeatureId.KITCHEN_BATCHES) -> context.getString(R.string.kitchen_error_disabled)
             state.editingOrderId.value != null -> context.getString(R.string.kitchen_error_editing)
             !KitchenBatches.hasPending(state.cart.value) -> context.getString(R.string.kitchen_error_nothing)
             else -> null
@@ -193,7 +195,7 @@ internal class KitchenOperations(
 
     private fun cancelBlockedMessage(reason: String): String? =
         when {
-            !appSettings().enableKitchenBatches -> context.getString(R.string.kitchen_error_disabled)
+            !features.isOn(FeatureId.KITCHEN_BATCHES) -> context.getString(R.string.kitchen_error_disabled)
             !permissions.has(Permission.RETURNS) -> context.getString(R.string.kitchen_error_cancel_permission)
             reason.isBlank() -> context.getString(R.string.kitchen_error_reason_required)
             else -> null

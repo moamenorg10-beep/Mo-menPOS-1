@@ -258,6 +258,50 @@ class ArchitectureCheckTest(unittest.TestCase):
             (self.repo.root / path).unlink()
         self.assertEqual(run_quiet(arch.run, self.repo.root), 0)
 
+    GATE = (
+        "package com.moamen.pos.domain.feature\n\n"
+        "internal fun AppSettings.storeSwitch(id: FeatureId, syncLinked: Boolean): Boolean =\n"
+        "    when (id) {\n"
+        "        FeatureId.RECIPES -> enableRecipes\n"
+        "        FeatureId.SYNC -> syncLinked\n"
+        "        FeatureId.AUTO_BACKUP -> autoBackupEnabled\n"
+        "    }\n\n"
+        "/** doc */\nclass FeatureGate\n"
+    )
+
+    def test_module_flag_reads_outside_the_gate_fail_and_the_gate_itself_is_exempt(self):
+        gate = "app/src/main/java/com/moamen/pos/domain/feature/FeatureGate.kt"
+        self.repo.write(gate, self.GATE)
+        self.assertEqual(run_quiet(arch.run, self.repo.root), 0)
+        for index, body in enumerate(
+            (
+                "fun f(s: S) = s.enableRecipes",
+                "fun f(s: S) = s.autoBackupEnabled && true",
+            )
+        ):
+            path = f"{self.base}/ui/Bad{index}.kt"
+            self.repo.write(path, f"package com.moamen.pos.ui\n\n{body}\n")
+            self.assertEqual(run_quiet(arch.run, self.repo.root), 1, body)
+            (self.repo.root / path).unlink()
+        self.assertEqual(run_quiet(arch.run, self.repo.root), 0)
+
+    def test_module_flag_rule_ignores_writes_comments_strings_tests_and_storage(self):
+        self.repo.write("app/src/main/java/com/moamen/pos/domain/feature/FeatureGate.kt", self.GATE)
+        self.repo.write(
+            f"{self.base}/ui/Ok.kt",
+            'package com.moamen.pos.ui\n\n/** s.enableRecipes */\nval a = "s.enableRecipes"\nfun f(s: S) = s.copy(enableRecipes = false)\n',
+        )
+        self.repo.write("app/src/test/java/com/moamen/pos/T.kt", "package com.moamen.pos\n\nfun t(s: S) = s.enableRecipes\n")
+        self.repo.write(
+            f"{self.base}/util/AppSettingsManager.kt",
+            "package com.moamen.pos.util\n\nfun f(s: S) = s.enableRecipes\n",
+        )
+        self.assertEqual(run_quiet(arch.run, self.repo.root), 0)
+
+    def test_module_flag_rule_is_off_when_the_repo_has_no_gate(self):
+        self.repo.write(f"{self.base}/ui/Plain.kt", "package com.moamen.pos.ui\n\nfun f(s: S) = s.enableRecipes\n")
+        self.assertEqual(run_quiet(arch.run, self.repo.root), 0)
+
     def test_apploog_methods_are_not_flagged(self):
         self.repo.write(
             f"{self.base}/util/Ok.kt",

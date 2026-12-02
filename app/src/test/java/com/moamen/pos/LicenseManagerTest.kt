@@ -3,7 +3,9 @@ package com.moamen.pos
 import android.content.Context
 import android.util.Base64
 import androidx.test.core.app.ApplicationProvider
+import com.moamen.pos.domain.feature.LicensePlan
 import com.moamen.pos.util.LicenseManager
+import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
@@ -17,6 +19,22 @@ import java.security.spec.X509EncodedKeySpec
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [36])
 class LicenseManagerTest {
+    @After
+    fun forgetPlan() = LicenseManager.forgetPlan()
+
+    @Test
+    fun testKnownPlanFollowsLastCheckAndDefaultsToAdvanced() {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        LicenseManager.forgetPlan()
+        assertEquals(LicensePlan.ADVANCED, LicenseManager.knownPlan())
+        LicenseManager.check(context)
+        assertEquals(LicensePlan.BASIC, LicenseManager.knownPlan())
+        val now = System.currentTimeMillis()
+        LicenseManager.applyTrialReply(context, serverNow = now, start = now, end = now + dayMs)
+        LicenseManager.check(context)
+        assertEquals(LicensePlan.TRIAL, LicenseManager.knownPlan())
+    }
+
     @Test
     fun testConfiguredPublicKeyIsValid() {
         val keyB64 = "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEwF1h5d+mEs0rQ+Modp0oSqfU1ikNEr3+XnohoF4eZpidLVy8YsIP4iycidt0aPj/C7+yZFMw/yMALYJmNDom3A=="

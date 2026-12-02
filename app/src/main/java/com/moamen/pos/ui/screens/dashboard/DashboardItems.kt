@@ -6,6 +6,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import com.moamen.pos.data.model.Expense
 import com.moamen.pos.data.model.StockItem
+import com.moamen.pos.domain.feature.FeatureGate
+import com.moamen.pos.domain.feature.FeatureId
 import com.moamen.pos.ui.icons.AccountBalanceWallet
 import com.moamen.pos.ui.icons.Assessment
 import com.moamen.pos.ui.icons.Inventory
@@ -128,6 +130,7 @@ fun buildDashboardItems(
 fun filterDashboardItems(
     allDashboardItems: List<ArabicDashboardItem>,
     appSettings: AppSettings,
+    features: FeatureGate,
 ): List<ArabicDashboardItem> =
     allDashboardItems.filter { item ->
         when (item.id) {
@@ -141,7 +144,7 @@ fun filterDashboardItems(
             "reports" -> appSettings.showReportsCard
             "products" -> appSettings.showProductsCard
             "returns" -> appSettings.showReturnsCard
-            "recipe_bom" -> appSettings.showRecipeBomCard && appSettings.enableRecipes
+            "recipe_bom" -> appSettings.showRecipeBomCard && features.isVisible(FeatureId.RECIPES, appSettings)
             else -> true
         }
     }

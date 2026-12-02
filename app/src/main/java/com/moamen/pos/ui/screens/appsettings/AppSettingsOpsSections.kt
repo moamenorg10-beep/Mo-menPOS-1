@@ -9,7 +9,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import com.moamen.pos.R
-import com.moamen.pos.ui.icons.AccessTime
 import com.moamen.pos.ui.icons.AccountBalanceWallet
 import com.moamen.pos.ui.icons.Assessment
 import com.moamen.pos.ui.icons.Calculate
@@ -17,13 +16,11 @@ import com.moamen.pos.ui.icons.Inventory
 import com.moamen.pos.ui.icons.LocalAtm
 import com.moamen.pos.ui.icons.MenuBook
 import com.moamen.pos.ui.icons.NotificationsActive
-import com.moamen.pos.ui.icons.Print
 import com.moamen.pos.ui.icons.ReceiptLong
 import com.moamen.pos.ui.icons.Warning
 import com.moamen.pos.ui.theme.Amber500
 import com.moamen.pos.ui.theme.Amber600
 import com.moamen.pos.ui.theme.Emerald600
-import com.moamen.pos.ui.theme.Indigo500
 import com.moamen.pos.ui.theme.Red500
 import com.moamen.pos.ui.theme.Red600
 import com.moamen.pos.ui.theme.Sky600
@@ -54,39 +51,6 @@ fun LazyListScope.AppSettingsRecipesSection(
 
         item {
             SettingsCard {
-                FeatureToggleItem(
-                    title = stringResource(R.string.appsettings_app_settings_ops_21),
-                    description = stringResource(R.string.appsettings_app_settings_ops_8),
-                    icon = Icons.AutoMirrored.Filled.MenuBook,
-                    iconColor = Indigo500,
-                    checked = settings.enableRecipes,
-                    onCheckedChange = { applyAndSave(settings.copy(enableRecipes = it, showRecipeBomCard = it, showRecipeBomDrawer = it)) },
-                    testTag = "toggle_enable_recipes",
-                )
-                HorizontalDivider(color = Slate100)
-
-                FeatureToggleItem(
-                    title = stringResource(R.string.appsettings_app_settings_ops_19),
-                    description = stringResource(R.string.appsettings_app_settings_ops_2),
-                    icon = Icons.Default.AccessTime,
-                    iconColor = Amber500,
-                    checked = settings.enableBatchTracking,
-                    onCheckedChange = { applyAndSave(settings.copy(enableBatchTracking = it)) },
-                    testTag = "toggle_enable_batch",
-                )
-                HorizontalDivider(color = Slate100)
-
-                FeatureToggleItem(
-                    title = stringResource(R.string.appsettings_app_settings_ops_23),
-                    description = stringResource(R.string.appsettings_app_settings_ops_16),
-                    icon = Icons.Default.Calculate,
-                    iconColor = Teal600,
-                    checked = settings.enableWeightSales,
-                    onCheckedChange = { applyAndSave(settings.copy(enableWeightSales = it)) },
-                    testTag = "toggle_enable_weight",
-                )
-                HorizontalDivider(color = Slate100)
-
                 FeatureToggleItem(
                     title = stringResource(R.string.appsettings_app_settings_ops_28),
                     description = stringResource(R.string.appsettings_app_settings_ops_24),
@@ -234,50 +198,6 @@ fun LazyListScope.AppSettingsInvoicesSection(
                     checked = settings.autoShowReceiptDialog,
                     onCheckedChange = { applyAndSave(settings.copy(autoShowReceiptDialog = it)) },
                     testTag = "toggle_auto_receipt_dialog",
-                )
-                HorizontalDivider(color = Slate100)
-
-                FeatureToggleItem(
-                    title = stringResource(R.string.settings_multi_print_stations_title),
-                    description = stringResource(R.string.settings_multi_print_stations_desc),
-                    icon = Icons.Default.Print,
-                    iconColor = Indigo500,
-                    checked = settings.enableMultiPrintStations,
-                    onCheckedChange = { applyAndSave(settings.copy(enableMultiPrintStations = it)) },
-                    testTag = "toggle_multi_print_stations",
-                )
-                HorizontalDivider(color = Slate100)
-
-                FeatureToggleItem(
-                    title = stringResource(R.string.settings_a4_printing_title),
-                    description = stringResource(R.string.settings_a4_printing_desc),
-                    icon = Icons.Default.Print,
-                    iconColor = Indigo500,
-                    checked = settings.enableA4Printing,
-                    onCheckedChange = { applyAndSave(settings.copy(enableA4Printing = it)) },
-                    testTag = "toggle_a4_printing",
-                )
-                HorizontalDivider(color = Slate100)
-
-                FeatureToggleItem(
-                    title = stringResource(R.string.settings_warehouse_printing_title),
-                    description = stringResource(R.string.settings_warehouse_printing_desc),
-                    icon = Icons.Default.Print,
-                    iconColor = Indigo500,
-                    checked = settings.enableWarehousePrinting,
-                    onCheckedChange = { applyAndSave(settings.copy(enableWarehousePrinting = it)) },
-                    testTag = "toggle_warehouse_printing",
-                )
-                HorizontalDivider(color = Slate100)
-
-                FeatureToggleItem(
-                    title = stringResource(R.string.settings_auto_discovery_title),
-                    description = stringResource(R.string.settings_auto_discovery_desc),
-                    icon = Icons.Default.Print,
-                    iconColor = Indigo500,
-                    checked = settings.enableAutoDiscovery,
-                    onCheckedChange = { applyAndSave(settings.copy(enableAutoDiscovery = it)) },
-                    testTag = "toggle_auto_discovery",
                 )
             }
         }

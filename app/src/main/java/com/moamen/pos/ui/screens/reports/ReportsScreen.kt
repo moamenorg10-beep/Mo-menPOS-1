@@ -23,6 +23,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.moamen.pos.R
 import com.moamen.pos.data.ReportData
+import com.moamen.pos.domain.feature.FeatureId
 import com.moamen.pos.ui.viewmodel.PosViewModel
 import com.moamen.pos.ui.viewmodel.ReportsViewModel
 import com.moamen.pos.util.AppDateFormatter
@@ -197,7 +198,8 @@ fun ReportsScreen(
         )
 
     fun openExport(table: ReportTable) {
-        exportJob = ReportExportJob(table, exportMeta(), WarehouseReports.docTypeFor(openDef?.id, appSettings.enableWarehousePrinting))
+        val warehousePrinting = viewModel.features.isOn(FeatureId.WAREHOUSE_PRINTING, appSettings)
+        exportJob = ReportExportJob(table, exportMeta(), WarehouseReports.docTypeFor(openDef?.id, warehousePrinting))
     }
 
     // جداول الصفوف القديمة المنقولة (عرضها التفاعلي يبقى، والتصدير من القوائم نفسها)

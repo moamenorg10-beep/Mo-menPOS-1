@@ -3,6 +3,7 @@ package com.moamen.pos.ui.viewmodel
 import com.moamen.pos.data.model.Order
 import com.moamen.pos.data.model.User
 import com.moamen.pos.data.repository.PosRepository
+import com.moamen.pos.domain.feature.FeatureId
 import com.moamen.pos.util.AppSettings
 import com.moamen.pos.util.PrinterSettings
 
@@ -29,7 +30,7 @@ internal class ReceiptContext(
         settingsState.printerSettings.value.copy(
             appTaxEnabled = settingsState.appSettings.value.enableVatTax,
             appDiscountEnabled = settingsState.appSettings.value.enableManualDiscount,
-            appTableNumbersEnabled = settingsState.appSettings.value.enableTableNumbers,
+            appTableNumbersEnabled = settingsState.features.isVisible(FeatureId.TABLE_NUMBERS),
             tableLabel = tableLabel,
         )
 

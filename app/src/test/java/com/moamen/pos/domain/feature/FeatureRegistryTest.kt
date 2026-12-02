@@ -1,0 +1,105 @@
+package com.moamen.pos.domain.feature
+
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Assert.fail
+import org.junit.Test
+
+/** اختبارات سلامة سجل الوحدات (JUnit عادي بلا Android). */
+class FeatureRegistryTest {
+    private fun fullCatalog(override: (FeatureId) -> FeatureModule?): List<FeatureModule> =
+        FeatureId.entries.map { id -> override(id) ?: FeatureModule(id, FeatureTier.BASIC) }
+
+    private fun assertRejected(
+        expectedPart: String,
+        modules: List<FeatureModule>,
+    ) {
+        try {
+            FeatureRegistry(modules)
+            fail("Registry accepted an invalid module list")
+        } catch (e: IllegalArgumentException) {
+            assertTrue("message was: ${e.message}", e.message.orEmpty().contains(expectedPart))
+        }
+    }
+
+    @Test
+    fun defaultRegistryCoversEveryFeatureExactlyOnce() {
+        val registry = FeatureRegistry.default
+        assertEquals(FeatureId.entries.toSet(), registry.all.map { it.id }.toSet())
+        assertEquals(FeatureId.entries.size, registry.all.size)
+    }
+
+    @Test
+    fun defaultRegistryKeepsDocumentedDependencies() {
+        val registry = FeatureRegistry.default
+        assertEquals(setOf(FeatureId.TABLE_NUMBERS), registry[FeatureId.TABLE_MAP].dependsOn)
+        assertEquals(setOf(FeatureId.PRINT_STATIONS), registry[FeatureId.A4_PRINTING].dependsOn)
+        assertEquals(setOf(FeatureId.PRINT_STATIONS), registry[FeatureId.AUTO_DISCOVERY].dependsOn)
+    }
+
+    @Test
+    fun approvedAdvancedPlanModulesAreAdvanced() {
+        val registry = FeatureRegistry.default
+        val advanced =
+            setOf(
+                FeatureId.RECIPES,
+                FeatureId.SYNC,
+                FeatureId.PRINT_STATIONS,
+                FeatureId.KITCHEN_DISPLAY,
+                FeatureId.TABLE_MAP,
+                FeatureId.AUTO_BACKUP,
+            )
+        advanced.forEach { assertEquals("$it", FeatureTier.ADVANCED, registry[it].tier) }
+        assertEquals(FeatureTier.BASIC, registry[FeatureId.CREDIT_SALES].tier)
+        assertEquals(FeatureTier.BASIC, registry[FeatureId.BATCH_TRACKING].tier)
+    }
+
+    @Test
+    fun rejectsDuplicateIds() {
+        val modules = fullCatalog { null } + FeatureModule(FeatureId.RECIPES, FeatureTier.BASIC)
+        assertRejected("Duplicate", modules)
+    }
+
+    @Test
+    fun rejectsMissingFeature() {
+        val modules = fullCatalog { null }.filter { it.id != FeatureId.SYNC }
+        assertRejected("without a module", modules)
+    }
+
+    @Test
+    fun rejectsSelfDependency() {
+        val modules =
+            fullCatalog {
+                if (it == FeatureId.RECIPES) FeatureModule(it, FeatureTier.BASIC, setOf(it)) else null
+            }
+        assertRejected("depends on itself", modules)
+    }
+
+    @Test
+    fun rejectsDependencyCycle() {
+        val modules =
+            fullCatalog {
+                when (it) {
+                    FeatureId.TABLE_MAP -> FeatureModule(it, FeatureTier.BASIC, setOf(FeatureId.TABLE_NUMBERS))
+                    FeatureId.TABLE_NUMBERS -> FeatureModule(it, FeatureTier.BASIC, setOf(FeatureId.TABLE_MAP))
+                    else -> null
+                }
+            }
+        assertRejected("cycle", modules)
+    }
+
+    @Test
+    fun acceptsDiamondDependenciesWithoutFalseCycle() {
+        val modules =
+            fullCatalog {
+                when (it) {
+                    FeatureId.A4_PRINTING -> FeatureModule(it, FeatureTier.BASIC, setOf(FeatureId.PRINT_STATIONS))
+                    FeatureId.AUTO_DISCOVERY -> FeatureModule(it, FeatureTier.BASIC, setOf(FeatureId.PRINT_STATIONS))
+                    FeatureId.WAREHOUSE_PRINTING ->
+                        FeatureModule(it, FeatureTier.BASIC, setOf(FeatureId.A4_PRINTING, FeatureId.AUTO_DISCOVERY))
+                    else -> null
+                }
+            }
+        assertEquals(FeatureId.entries.size, FeatureRegistry(modules).all.size)
+    }
+}

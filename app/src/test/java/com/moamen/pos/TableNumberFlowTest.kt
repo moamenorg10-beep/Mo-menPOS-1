@@ -88,6 +88,7 @@ class TableNumberFlowTest : StockTestBase() {
             context = context,
             state = state,
             appSettings = { AppSettings(enableTableNumbers = enabled) },
+            features = testFeatures { AppSettings(enableTableNumbers = enabled) },
             heldInvoices = { openOrders },
             allProductAddons = { emptyList() },
         )

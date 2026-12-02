@@ -29,8 +29,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.moamen.pos.R
-import com.moamen.pos.ui.icons.AccessTime
-import com.moamen.pos.ui.icons.AccountBalanceWallet
 import com.moamen.pos.ui.icons.Calculate
 import com.moamen.pos.ui.icons.CallSplit
 import com.moamen.pos.ui.icons.Discount
@@ -41,7 +39,6 @@ import com.moamen.pos.ui.icons.People
 import com.moamen.pos.ui.icons.QrCodeScanner
 import com.moamen.pos.ui.icons.Restaurant
 import com.moamen.pos.ui.icons.ShoppingCart
-import com.moamen.pos.ui.icons.Star
 import com.moamen.pos.ui.icons.VolumeUp
 import com.moamen.pos.ui.icons.Warning
 import com.moamen.pos.ui.theme.Amber500
@@ -49,7 +46,6 @@ import com.moamen.pos.ui.theme.Amber600
 import com.moamen.pos.ui.theme.Emerald500
 import com.moamen.pos.ui.theme.Emerald600
 import com.moamen.pos.ui.theme.Indigo500
-import com.moamen.pos.ui.theme.Rose600
 import com.moamen.pos.ui.theme.Sky600
 import com.moamen.pos.ui.theme.Slate100
 import com.moamen.pos.ui.theme.Violet500
@@ -200,30 +196,6 @@ fun LazyListScope.AppSettingsPosSection(
                 )
                 HorizontalDivider(color = Slate100)
 
-                // البيع الآجل
-                FeatureToggleItem(
-                    title = stringResource(R.string.appsettings_app_settings_pos_14),
-                    description = stringResource(R.string.appsettings_app_settings_pos_12),
-                    icon = Icons.Default.AccountBalanceWallet,
-                    iconColor = Rose600,
-                    checked = settings.enableCreditSales,
-                    onCheckedChange = { applyAndSave(settings.copy(enableCreditSales = it)) },
-                    testTag = "toggle_credit_sales",
-                )
-                HorizontalDivider(color = Slate100)
-
-                // نقاط الولاء
-                FeatureToggleItem(
-                    title = stringResource(R.string.appsettings_app_settings_pos_25),
-                    description = stringResource(R.string.appsettings_app_settings_pos_9),
-                    icon = Icons.Default.Star,
-                    iconColor = Amber500,
-                    checked = settings.enableLoyaltyPoints,
-                    onCheckedChange = { applyAndSave(settings.copy(enableLoyaltyPoints = it)) },
-                    testTag = "toggle_loyalty_points",
-                )
-                HorizontalDivider(color = Slate100)
-
                 // تعليق الفواتير
                 FeatureToggleItem(
                     title = stringResource(R.string.appsettings_app_settings_pos_20),
@@ -233,54 +205,6 @@ fun LazyListScope.AppSettingsPosSection(
                     checked = settings.enableHoldOrders,
                     onCheckedChange = { applyAndSave(settings.copy(enableHoldOrders = it)) },
                     testTag = "toggle_hold_orders",
-                )
-                HorizontalDivider(color = Slate100)
-
-                // رقم الطاولة على الطلب المفتوح
-                FeatureToggleItem(
-                    title = stringResource(R.string.settings_table_numbers_title),
-                    description = stringResource(R.string.settings_table_numbers_desc),
-                    icon = Icons.Default.Restaurant,
-                    iconColor = Amber600,
-                    checked = settings.enableTableNumbers,
-                    onCheckedChange = { applyAndSave(settings.copy(enableTableNumbers = it)) },
-                    testTag = "toggle_table_numbers",
-                )
-                HorizontalDivider(color = Slate100)
-
-                // خريطة الطاولات (بتشتغل بس لو رقم الطاولة مفعّل)
-                FeatureToggleItem(
-                    title = stringResource(R.string.settings_table_map_title),
-                    description = stringResource(R.string.settings_table_map_desc),
-                    icon = Icons.Default.Restaurant,
-                    iconColor = Emerald600,
-                    checked = settings.enableTableMap,
-                    onCheckedChange = { applyAndSave(settings.copy(enableTableMap = it)) },
-                    testTag = "toggle_table_map",
-                )
-                HorizontalDivider(color = Slate100)
-
-                // الإرسال للمطبخ بدفعات
-                FeatureToggleItem(
-                    title = stringResource(R.string.settings_kitchen_batches_title),
-                    description = stringResource(R.string.settings_kitchen_batches_desc),
-                    icon = Icons.Default.Restaurant,
-                    iconColor = Emerald600,
-                    checked = settings.enableKitchenBatches,
-                    onCheckedChange = { applyAndSave(settings.copy(enableKitchenBatches = it)) },
-                    testTag = "toggle_kitchen_batches",
-                )
-                HorizontalDivider(color = Slate100)
-
-                // شاشة التحضير
-                FeatureToggleItem(
-                    title = stringResource(R.string.settings_kitchen_display_title),
-                    description = stringResource(R.string.settings_kitchen_display_desc),
-                    icon = Icons.Default.AccessTime,
-                    iconColor = Emerald600,
-                    checked = settings.enableKitchenDisplay,
-                    onCheckedChange = { applyAndSave(settings.copy(enableKitchenDisplay = it)) },
-                    testTag = "toggle_kitchen_display",
                 )
                 HorizontalDivider(color = Slate100)
 

@@ -33,6 +33,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.moamen.pos.R
+import com.moamen.pos.domain.feature.FeatureId
 import com.moamen.pos.ui.icons.Refresh
 import com.moamen.pos.ui.icons.RestartAlt
 import com.moamen.pos.ui.icons.SettingsBackupRestore
@@ -67,14 +68,24 @@ fun LazyListScope.AppSettingsBackupSection(
 
         item {
             SettingsCard {
+                // النسخ التلقائي وحدة في الخطة المتقدمة؛ اليدوي متاح دائماً في قسم الاستعادة
+                val autoBackupIncluded = uiState.features.isIncludedInPlan(FeatureId.AUTO_BACKUP)
+                val autoBackupOn = uiState.features.isVisible(FeatureId.AUTO_BACKUP, settings)
+                val autoBackupDescription = stringResource(R.string.appsettings_app_settings_20)
                 FeatureToggleItem(
                     title = stringResource(R.string.appsettings_app_settings_24),
-                    description = stringResource(R.string.appsettings_app_settings_20),
+                    description =
+                        if (autoBackupIncluded) {
+                            autoBackupDescription
+                        } else {
+                            autoBackupDescription + "\n" + stringResource(R.string.modules_plan_required)
+                        },
                     icon = Icons.Default.SettingsBackupRestore,
                     iconColor = Emerald500,
-                    checked = settings.autoBackupEnabled,
+                    checked = autoBackupOn,
                     onCheckedChange = { applyAndSave(settings.copy(autoBackupEnabled = it)) },
                     testTag = "toggle_auto_backup_enabled",
+                    enabled = autoBackupIncluded || autoBackupOn,
                 )
                 HorizontalDivider(color = Slate100)
 

@@ -40,6 +40,7 @@ import com.moamen.pos.data.model.DiscountType
 import com.moamen.pos.data.model.OrderType
 import com.moamen.pos.data.model.PaymentMethod
 import com.moamen.pos.data.model.Shift
+import com.moamen.pos.domain.feature.FeatureId
 import com.moamen.pos.ui.icons.PauseCircle
 import com.moamen.pos.ui.theme.Amber600
 import com.moamen.pos.ui.theme.PosPrimary
@@ -213,7 +214,7 @@ fun CartActionButtons(
             onClick = {
                 if (activeShift == null) {
                     uiState.showNoShiftDialog = true
-                } else if (!appSettings.enableSplitPayment && !appSettings.enableCreditSales) {
+                } else if (!appSettings.enableSplitPayment && !viewModel.features.isOn(FeatureId.CREDIT_SALES, appSettings)) {
                     // الدفع المجزّأ والآجل معطّلان: بيع مباشر بطريقة الدفع المختارة دون نافذة
                     val total = currentOrderTotal()
                     viewModel.checkout(

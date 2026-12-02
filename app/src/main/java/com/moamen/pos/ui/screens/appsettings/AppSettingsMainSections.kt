@@ -9,6 +9,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import com.moamen.pos.R
+import com.moamen.pos.domain.feature.FeatureId
 import com.moamen.pos.ui.icons.AccountBalanceWallet
 import com.moamen.pos.ui.icons.Assessment
 import com.moamen.pos.ui.icons.AssignmentReturn
@@ -43,6 +44,7 @@ fun LazyListScope.AppSettingsMainCardsSection(
 ) {
     var settings by uiState.settings
     var searchQuery by uiState.searchQuery
+    val recipesVisible = uiState.features.isVisible(FeatureId.RECIPES, settings)
     // =========================================================================
     // 1. أقسام وبطاقات الواجهة الرئيسية
     // =========================================================================
@@ -162,10 +164,10 @@ fun LazyListScope.AppSettingsMainCardsSection(
                     description = stringResource(R.string.appsettings_app_settings_main_4),
                     icon = Icons.AutoMirrored.Filled.MenuBook,
                     iconColor = Indigo500,
-                    checked = settings.showRecipeBomCard && settings.enableRecipes,
+                    checked = settings.showRecipeBomCard && recipesVisible,
                     onCheckedChange = { applyAndSave(settings.copy(showRecipeBomCard = it)) },
                     testTag = "toggle_recipe_bom_card",
-                    enabled = settings.enableRecipes,
+                    enabled = recipesVisible,
                 )
             }
         }
@@ -179,6 +181,7 @@ fun LazyListScope.AppSettingsDrawerSection(
 ) {
     var settings by uiState.settings
     var searchQuery by uiState.searchQuery
+    val recipesVisible = uiState.features.isVisible(FeatureId.RECIPES, settings)
     // =========================================================================
     // 2. أقسام القائمة الجانبية
     // =========================================================================
@@ -210,10 +213,10 @@ fun LazyListScope.AppSettingsDrawerSection(
                     description = stringResource(R.string.appsettings_app_settings_main_10),
                     icon = Icons.AutoMirrored.Filled.MenuBook,
                     iconColor = Indigo500,
-                    checked = settings.showRecipeBomDrawer && settings.enableRecipes,
+                    checked = settings.showRecipeBomDrawer && recipesVisible,
                     onCheckedChange = { applyAndSave(settings.copy(showRecipeBomDrawer = it)) },
                     testTag = "toggle_recipe_drawer",
-                    enabled = settings.enableRecipes,
+                    enabled = recipesVisible,
                 )
                 HorizontalDivider(color = Slate100)
 

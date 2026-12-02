@@ -34,6 +34,8 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import com.moamen.pos.R
+import com.moamen.pos.domain.feature.FeatureGate
+import com.moamen.pos.domain.feature.FeatureId
 import com.moamen.pos.ui.screens.reports.ReportPrinting
 import com.moamen.pos.ui.screens.reports.StockDocuments
 import com.moamen.pos.ui.screens.reports.WarehouseDocText
@@ -50,6 +52,7 @@ import java.util.Locale
 fun InventoryWasteLogDialog(
     uiState: InventoryScreenState,
     appSettings: AppSettings,
+    features: FeatureGate,
 ) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
@@ -113,7 +116,7 @@ fun InventoryWasteLogDialog(
                     Spacer(modifier = Modifier.height(12.dp))
                     Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
                         // طباعة سجل الهالك كمستند مخزن (المرحلة 8)
-                        if (appSettings.enableWarehousePrinting && uiState.wasteRows.isNotEmpty()) {
+                        if (features.isOn(FeatureId.WAREHOUSE_PRINTING, appSettings) && uiState.wasteRows.isNotEmpty()) {
                             TextButton(
                                 onClick = {
                                     val text = WarehouseDocText.of(context)

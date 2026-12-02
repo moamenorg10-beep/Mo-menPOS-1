@@ -307,7 +307,7 @@ fun MomenPosApp(viewModel: PosViewModel) {
     }
 
     fun navigateWithPermission(route: AppRoute) {
-        val allowed = isRouteAllowed(currentUser, route)
+        val allowed = isRouteAllowed(currentUser, route, viewModel.features)
         if (allowed) {
             navController.navigateTo(route)
         } else {

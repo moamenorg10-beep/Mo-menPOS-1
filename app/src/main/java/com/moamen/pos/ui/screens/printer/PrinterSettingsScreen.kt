@@ -42,6 +42,7 @@ import com.moamen.pos.data.model.Order
 import com.moamen.pos.data.model.OrderItem
 import com.moamen.pos.data.model.OrderStatus
 import com.moamen.pos.data.model.PaymentMethod
+import com.moamen.pos.domain.feature.FeatureId
 import com.moamen.pos.ui.icons.ArrowBack
 import com.moamen.pos.ui.icons.Edit
 import com.moamen.pos.ui.icons.Preview
@@ -299,7 +300,7 @@ fun PrinterSettingsScreen(
                     icon = { Icon(Icons.Default.Print, contentDescription = null, modifier = Modifier.size(18.dp)) },
                 )
                 // تبويب المحطات بيظهر بس لما زر «محطات الطباعة المتعددة» مفعّل
-                if (appSettings.enableMultiPrintStations) {
+                if (viewModel.features.isVisible(FeatureId.PRINT_STATIONS, appSettings)) {
                     Tab(
                         selected = selectedTab == 4,
                         onClick = { selectedTab = 4 },
@@ -356,14 +357,14 @@ fun PrinterSettingsScreen(
                 }
 
                 4 -> {
-                    if (appSettings.enableMultiPrintStations) {
+                    if (viewModel.features.isVisible(FeatureId.PRINT_STATIONS, appSettings)) {
                         PrinterStationsTab(
                             defaultStation = PrintStation.fromSettings(currentSavedSettings),
                             printerSettings = currentSavedSettings,
                             categories = allCategories,
-                            a4Enabled = appSettings.enableA4Printing,
-                            warehouseEnabled = appSettings.enableWarehousePrinting,
-                            discoveryEnabled = appSettings.enableAutoDiscovery,
+                            a4Enabled = viewModel.features.isOn(FeatureId.A4_PRINTING, appSettings),
+                            warehouseEnabled = viewModel.features.isOn(FeatureId.WAREHOUSE_PRINTING, appSettings),
+                            discoveryEnabled = viewModel.features.isOn(FeatureId.AUTO_DISCOVERY, appSettings),
                             btPermissionLauncher = btPermissionLauncher,
                             bluetoothPrintersState = bluetoothPrintersState,
                         )

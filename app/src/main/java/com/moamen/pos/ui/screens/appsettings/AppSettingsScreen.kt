@@ -75,6 +75,7 @@ fun AppSettingsScreen(
                 storeNameInput = storeNameInputState,
                 currencyInput = currencyInputState,
                 showResetConfirm = resetConfirmState,
+                features = settingsViewModel.features,
             )
         }
     var settings by uiState.settings

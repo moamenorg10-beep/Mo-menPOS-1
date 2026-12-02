@@ -18,6 +18,8 @@ import androidx.compose.ui.unit.dp
 import com.moamen.pos.R
 import com.moamen.pos.data.model.Product
 import com.moamen.pos.data.model.Shift
+import com.moamen.pos.domain.feature.FeatureGate
+import com.moamen.pos.domain.feature.FeatureId
 import com.moamen.pos.ui.icons.AccessTime
 import com.moamen.pos.ui.icons.Build
 import com.moamen.pos.ui.icons.Close
@@ -103,6 +105,7 @@ fun LazyListScope.DashboardDrawerOperationsSection(
     scope: CoroutineScope,
     drawerState: DrawerState,
     appSettings: AppSettings,
+    features: FeatureGate,
     activeShift: Shift?,
     products: List<Product>,
     navigateWithPermission: (String) -> Unit,
@@ -142,7 +145,7 @@ fun LazyListScope.DashboardDrawerOperationsSection(
             )
         }
 
-        if (appSettings.showRecipeBomDrawer && appSettings.enableRecipes) {
+        if (appSettings.showRecipeBomDrawer && features.isVisible(FeatureId.RECIPES, appSettings)) {
             MposDrawerRow(
                 title = stringResource(R.string.dashboard_drawer_sections_15),
                 icon = Icons.AutoMirrored.Filled.MenuBook,
@@ -154,7 +157,7 @@ fun LazyListScope.DashboardDrawerOperationsSection(
             )
         }
 
-        if (appSettings.enableKitchenDisplay) {
+        if (features.isVisible(FeatureId.KITCHEN_DISPLAY, appSettings)) {
             MposDrawerRow(
                 title = stringResource(R.string.kitchen_display_title),
                 icon = Icons.Default.AccessTime,

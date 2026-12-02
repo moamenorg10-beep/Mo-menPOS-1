@@ -70,6 +70,10 @@ class SyncManager(
 
     internal val cycleLock = Mutex()
 
+    /** هل خطة الترخيص الحالية تشمل المزامنة. يضبطها التطبيق عند بدء الحالة المشتركة؛ الافتراضي السماح (الاختبارات). */
+    @Volatile
+    var planAllowsSync: () -> Boolean = { true }
+
     @Volatile
     internal var rerunRequested = false
 

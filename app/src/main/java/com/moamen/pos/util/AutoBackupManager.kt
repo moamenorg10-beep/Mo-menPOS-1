@@ -15,6 +15,8 @@ import androidx.work.PeriodicWorkRequestBuilder
 import androidx.work.WorkManager
 import androidx.work.WorkerParameters
 import com.moamen.pos.PosApplication
+import com.moamen.pos.domain.feature.FeatureGate
+import com.moamen.pos.domain.feature.FeatureId
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.withContext
 import java.io.File
@@ -27,10 +29,20 @@ object AutoBackupManager {
     private const val LAUNCH_WORK_NAME = "momen_pos_auto_backup_launch"
     private const val EXIT_WORK_NAME = "momen_pos_auto_backup_exit"
 
+    /**
+     * هل النسخ التلقائي يعمل الآن: فعّله المتجر وخطة الترخيص تشمله. عند تخفيض الخطة يتوقف التشغيل التلقائي
+     * (المجدول والعامل) وتبقى النسخ الموجودة، والنسخ اليدوي متاح دائماً.
+     */
+    internal fun isActive(
+        context: Context,
+        settings: AppSettings,
+    ): Boolean =
+        FeatureGate({ settings }, { LicenseManager.currentPlan(context) }, { false }).isOn(FeatureId.AUTO_BACKUP)
+
     fun schedule(context: Context) {
         runCatching {
             val settings = AppSettingsManager.getSettings(context)
-            if (!settings.autoBackupEnabled || settings.autoBackupIntervalHours <= 0) {
+            if (!isActive(context, settings) || settings.autoBackupIntervalHours <= 0) {
                 WorkManager.getInstance(context).cancelUniqueWork(PERIODIC_WORK_NAME)
                 return
             }
@@ -56,7 +68,7 @@ object AutoBackupManager {
     fun triggerOnLaunch(context: Context) {
         runCatching {
             val settings = AppSettingsManager.getSettings(context)
-            if (!settings.autoBackupEnabled || !settings.autoBackupOnLaunch) return
+            if (!isActive(context, settings) || !settings.autoBackupOnLaunch) return
 
             val request =
                 OneTimeWorkRequestBuilder<AutoBackupWorker>()
@@ -77,7 +89,7 @@ object AutoBackupManager {
     fun triggerOnExit(context: Context) {
         runCatching {
             val settings = AppSettingsManager.getSettings(context)
-            if (!settings.autoBackupEnabled || !settings.autoBackupOnExit) return
+            if (!isActive(context, settings) || !settings.autoBackupOnExit) return
 
             val request =
                 OneTimeWorkRequestBuilder<AutoBackupWorker>()
@@ -105,7 +117,7 @@ class AutoBackupWorker(
     private suspend fun runBackup(): Result {
         return try {
             val settings = AppSettingsManager.getSettings(applicationContext)
-            if (!settings.autoBackupEnabled) {
+            if (!AutoBackupManager.isActive(applicationContext, settings)) {
                 return Result.success()
             }
 

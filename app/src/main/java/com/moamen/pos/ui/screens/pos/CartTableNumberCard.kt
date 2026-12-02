@@ -37,6 +37,7 @@ import com.moamen.pos.R
 import com.moamen.pos.data.model.OrderType
 import com.moamen.pos.data.model.TableNumberOutcome
 import com.moamen.pos.data.model.TableNumbers
+import com.moamen.pos.domain.feature.FeatureId
 import com.moamen.pos.ui.theme.Amber100
 import com.moamen.pos.ui.theme.Amber700
 import com.moamen.pos.ui.theme.PosPrimary
@@ -67,7 +68,7 @@ fun CartTableNumberCard(
     editingOrderId: Long?,
     viewModel: PosViewModel,
 ) {
-    if (!appSettings.enableTableNumbers || orderType != OrderType.DINE_IN) return
+    if (!viewModel.features.isOn(FeatureId.TABLE_NUMBERS, appSettings) || orderType != OrderType.DINE_IN) return
     val table by viewModel.tableNumber.collectAsStateWithLifecycle()
     var showDialog by rememberSaveable { mutableStateOf(false) }
     val editing = editingOrderId != null

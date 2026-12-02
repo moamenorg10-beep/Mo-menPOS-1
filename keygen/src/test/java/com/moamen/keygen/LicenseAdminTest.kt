@@ -64,7 +64,7 @@ class LicenseAdminTest {
         assertTrue(LicenseAdmin.hasKey(context))
 
         val privateKey = LicenseAdmin.unlock(context, passphrase)
-        val token = LicenseAdmin.issue(privateKey, "A1B2-C3D4-E5F6", days = 30, plan = "pro")
+        val token = LicenseAdmin.issue(privateKey, "A1B2-C3D4-E5F6", days = 30, plan = LicenseAdmin.PLAN_BASIC)
         assertNotNull(token)
 
         // نفس خطوات LicenseManager.verifySignature لكن بالمفتاح العام الذي داخل التطبيق فعلاً
@@ -84,6 +84,7 @@ class LicenseAdminTest {
             }
         assertTrue("المفتاح الصادر لا يجتاز تحقق التطبيق", ok)
         assertTrue(String(payload).startsWith("A1B2C3D4E5F6|"))
+        assertTrue("الخطة داخل المفتاح الموقَّع", String(payload).endsWith("|basic"))
     }
 
     @Test

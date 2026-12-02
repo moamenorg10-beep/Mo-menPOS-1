@@ -37,6 +37,7 @@ import com.moamen.pos.R
 import com.moamen.pos.data.model.CartItem
 import com.moamen.pos.data.model.Customer
 import com.moamen.pos.data.model.HeldInvoiceWithDetails
+import com.moamen.pos.domain.feature.FeatureId
 import com.moamen.pos.ui.components.ResponsiveDialog
 import com.moamen.pos.ui.icons.Warning
 import com.moamen.pos.ui.screens.PaymentSplitDialog
@@ -66,7 +67,8 @@ fun PosCheckoutDialogs(
     // --- Payment Split Dialog ---
     if (uiState.showPaymentSplitDialog) {
         val orderTotal = currentOrderTotal()
-        val canUseCredit = appSettings.enableCreditSales && selectedCustomer != null
+        val creditEnabled = viewModel.features.isOn(FeatureId.CREDIT_SALES, appSettings)
+        val canUseCredit = creditEnabled && selectedCustomer != null
 
         PaymentSplitDialog(
             totalAmount = orderTotal,
@@ -74,7 +76,7 @@ fun PosCheckoutDialogs(
             allowSplit = appSettings.enableSplitPayment,
             allowCredit = canUseCredit,
             creditHint =
-                if (appSettings.enableCreditSales && selectedCustomer == null) {
+                if (creditEnabled && selectedCustomer == null) {
                     stringResource(
                         R.string.pos_payment_dialogs_host_1,
                     )
@@ -243,11 +245,11 @@ fun PosCustomerHeldDialogs(
                 Toast.makeText(context, "تم حذف الفاتورة المعلقة", Toast.LENGTH_SHORT).show()
             },
             onDismiss = { uiState.showHeldInvoicesSheet = false },
-            showTableNumbers = appSettings.enableTableNumbers,
+            showTableNumbers = viewModel.features.isVisible(FeatureId.TABLE_NUMBERS, appSettings),
         )
     }
 
-    if (uiState.showTableMap && appSettings.enableTableNumbers && appSettings.enableTableMap) {
+    if (uiState.showTableMap && viewModel.features.isOn(FeatureId.TABLE_MAP, appSettings)) {
         TableMapDialog(
             viewModel = viewModel,
             heldInvoices = heldInvoices,

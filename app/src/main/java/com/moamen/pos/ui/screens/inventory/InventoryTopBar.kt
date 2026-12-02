@@ -17,6 +17,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 import com.moamen.pos.R
+import com.moamen.pos.domain.feature.FeatureGate
+import com.moamen.pos.domain.feature.FeatureId
 import com.moamen.pos.ui.icons.ArrowBack
 import com.moamen.pos.ui.icons.CheckCircle
 import com.moamen.pos.ui.icons.FileDownload
@@ -37,6 +39,7 @@ fun InventoryTopBar(
     inventoryViewModel: InventoryViewModel,
     uiState: InventoryScreenState,
     appSettings: AppSettings,
+    features: FeatureGate,
     onBack: () -> Unit,
     createCsvLauncher: ManagedActivityResultLauncher<String, Uri?>,
     importCsvLauncher: ManagedActivityResultLauncher<Array<String>, Uri?>,
@@ -70,7 +73,7 @@ fun InventoryTopBar(
                 Icon(Icons.Default.History, contentDescription = stringResource(R.string.inventory_top_bar_2), tint = Color.White)
             }
             // كشف الأرصدة والنواقص (المرحلة 8): بيظهر لما زر «طباعة مستندات المخزن» مفعّل
-            if (appSettings.enableWarehousePrinting) {
+            if (features.isOn(FeatureId.WAREHOUSE_PRINTING, appSettings)) {
                 InventoryPrintMenu(inventoryViewModel = inventoryViewModel, currencySymbol = appSettings.currencySymbol)
             }
             IconButton(

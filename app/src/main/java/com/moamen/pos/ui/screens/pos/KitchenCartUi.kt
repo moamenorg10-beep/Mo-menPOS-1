@@ -37,6 +37,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.moamen.pos.R
 import com.moamen.pos.data.model.CartItem
+import com.moamen.pos.domain.feature.FeatureId
 import com.moamen.pos.domain.kitchen.KitchenBatches
 import com.moamen.pos.ui.icons.Close
 import com.moamen.pos.ui.icons.Restaurant
@@ -61,7 +62,7 @@ fun KitchenSendControls(
     viewModel: PosViewModel,
 ) {
     val context = LocalContext.current
-    if (!appSettings.enableKitchenBatches || editingOrderId != null) return
+    if (!viewModel.features.isOn(FeatureId.KITCHEN_BATCHES, appSettings) || editingOrderId != null) return
     OutlinedButton(
         onClick = {
             viewModel.kitchen.sendToKitchen { _, message ->

@@ -19,6 +19,7 @@ import kotlinx.coroutines.withContext
  * لا يعرف شيئاً عن الـViewModel: كل ما يحتاجه يصله عبر الـconstructor، ولا يحمل قيماً افتراضية
  * للمعاملات (القيم الافتراضية تبقى في الواجهة العامة لـ[PosViewModel]).
  *
+ * @param recipesEnabled true إذا كانت وحدة الوصفات تعمل بالكامل؛ وإلا تُمنع عمليات كتابة الوصفة (لا حذف لبياناتها).
  * @param getProductById تقرأ المنتج من قاعدة البيانات بعد تعديل الوصفة.
  * @param loadProductCostAnalysis تحدّث حالة تحليل التكلفة في الـViewModel (الحالة نفسها تبقى هناك).
  * @param logFailure تسجّل فشل العملية دون تسريب تفاصيلها.
@@ -28,6 +29,7 @@ internal class VariantRecipeOperations(
     private val scope: CoroutineScope,
     private val repository: PosRepository,
     private val permissions: PermissionGate,
+    private val recipesEnabled: () -> Boolean,
     private val getProductById: suspend (Long) -> Product?,
     private val loadProductCostAnalysis: (Product) -> Unit,
     private val logFailure: (Throwable) -> Unit,
@@ -194,7 +196,7 @@ internal class VariantRecipeOperations(
         productId: Long,
         recipeIngredients: List<Pair<Long, Long>>,
     ) {
-        if (!permissions.has(Permission.INVENTORY, Permission.RECIPES)) return
+        if (!permissions.has(Permission.INVENTORY, Permission.RECIPES) || !recipesEnabled()) return
         scope.launch {
             repository.deleteRecipesForProduct(productId)
             for ((ingId, qty) in recipeIngredients) {
@@ -218,7 +220,7 @@ internal class VariantRecipeOperations(
         stockItemId: Long,
         quantity: Long,
     ) {
-        if (!permissions.has(Permission.INVENTORY, Permission.RECIPES)) return
+        if (!permissions.has(Permission.INVENTORY, Permission.RECIPES) || !recipesEnabled()) return
         scope.launch {
             repository.insertRecipe(
                 Recipe(
@@ -238,7 +240,7 @@ internal class VariantRecipeOperations(
         productId: Long,
         stockItemId: Long,
     ) {
-        if (!permissions.has(Permission.INVENTORY, Permission.RECIPES)) return
+        if (!permissions.has(Permission.INVENTORY, Permission.RECIPES) || !recipesEnabled()) return
         scope.launch {
             val recipes = repository.getRecipeDetailsForProduct(productId).first()
             val target = recipes.find { it.stockItemId == stockItemId }
