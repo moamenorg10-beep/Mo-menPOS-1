@@ -7,7 +7,7 @@ import org.junit.Test
 
 /** اختبارات سلامة سجل الوحدات (JUnit عادي بلا Android). */
 class FeatureRegistryTest {
-    private fun fullCatalog(override: (FeatureId) -> FeatureModule?): List<FeatureModule> = FeatureId.entries.map { id -> override(id) ?: FeatureModule(id, FeatureTier.BASIC) }
+    private fun fullCatalog(f: (FeatureId) -> FeatureModule?) = FeatureId.entries.map { f(it) ?: FeatureModule(it, FeatureTier.BASIC) }
 
     private fun assertRejected(
         expectedPart: String,

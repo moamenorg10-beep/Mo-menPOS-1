@@ -225,6 +225,71 @@ private fun UnlockForm(onUnlocked: (PrivateKey) -> Unit) {
 // إصدار المفاتيح
 // ------------------------------------------------------------------
 
+/** أقصى مدة مسموحة لمفتاح غير دائم بالأيام. */
+private const val MAX_LICENSE_DAYS = 3650
+
+/** مدخلات نموذج الإصدار كما كتبها المشرف. */
+private class IssueRequest(
+    val device: String,
+    val name: String,
+    val daysText: String,
+    val lifetime: Boolean,
+    val plan: String,
+)
+
+/** نتيجة محاولة الإصدار: رسالة خطأ أو مفتاح، وليس الاثنين معاً. */
+private class IssueOutcome(
+    val error: String?,
+    val key: String?,
+)
+
+/** يتحقق من المدخلات ويصدر المفتاح ويسجّله في السجل المحلي. */
+private fun issueKey(
+    context: Context,
+    key: PrivateKey,
+    request: IssueRequest,
+): IssueOutcome {
+    val days: Int? = if (request.lifetime) null else request.daysText.toIntOrNull()
+    val daysOk = request.lifetime || (days != null && days in 1..MAX_LICENSE_DAYS)
+    val deviceClean = LicenseAdmin.normalizeDevice(request.device)
+    return when {
+        !daysOk -> {
+            IssueOutcome("المدة من 1 إلى 3650 يوماً", null)
+        }
+
+        deviceClean == null -> {
+            IssueOutcome("كود الجهاز غير صالح (12 خانة مثل A1B2-C3D4-E5F6)", null)
+        }
+
+        else -> {
+            val issued = LicenseAdmin.issue(key, deviceClean, days, request.plan)
+            if (issued == null) {
+                IssueOutcome("تعذر إصدار المفتاح، أعد تثبيت المولّد", null)
+            } else {
+                LicenseAdmin.log(context, request.name, deviceClean, days, request.plan)
+                IssueOutcome(null, issued)
+            }
+        }
+    }
+}
+
+/** اختيار خطة المفتاح (أساسية أو متقدمة). */
+@Composable
+private fun PlanSelector(
+    plan: String,
+    onPlanChange: (String) -> Unit,
+) {
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        Text(stringResource(R.string.plan_label))
+        Spacer(Modifier.width(8.dp))
+        RadioButton(selected = plan == LicenseAdmin.PLAN_BASIC, onClick = { onPlanChange(LicenseAdmin.PLAN_BASIC) })
+        Text(stringResource(R.string.plan_basic))
+        Spacer(Modifier.width(8.dp))
+        RadioButton(selected = plan == LicenseAdmin.PLAN_ADVANCED, onClick = { onPlanChange(LicenseAdmin.PLAN_ADVANCED) })
+        Text(stringResource(R.string.plan_advanced))
+    }
+}
+
 @Composable
 private fun GeneratorForm(key: PrivateKey) {
     val context = LocalContext.current
@@ -274,15 +339,7 @@ private fun GeneratorForm(key: PrivateKey) {
         Checkbox(checked = lifetime, onCheckedChange = { lifetime = it })
         Text("دائم")
     }
-    Row(verticalAlignment = Alignment.CenterVertically) {
-        Text(stringResource(R.string.plan_label))
-        Spacer(Modifier.width(8.dp))
-        RadioButton(selected = plan == LicenseAdmin.PLAN_BASIC, onClick = { plan = LicenseAdmin.PLAN_BASIC })
-        Text(stringResource(R.string.plan_basic))
-        Spacer(Modifier.width(8.dp))
-        RadioButton(selected = plan == LicenseAdmin.PLAN_ADVANCED, onClick = { plan = LicenseAdmin.PLAN_ADVANCED })
-        Text(stringResource(R.string.plan_advanced))
-    }
+    PlanSelector(plan = plan, onPlanChange = { plan = it })
 
     if (error != null) {
         Spacer(Modifier.height(8.dp))
@@ -292,27 +349,11 @@ private fun GeneratorForm(key: PrivateKey) {
     Spacer(Modifier.height(12.dp))
     Button(
         onClick = {
-            val days: Int? = if (lifetime) null else daysText.toIntOrNull()
-            val daysOk = lifetime || (days != null && days in 1..3650)
-            val deviceClean = LicenseAdmin.normalizeDevice(device)
-            if (!daysOk) {
-                error = "المدة من 1 إلى 3650 يوماً"
-                result = null
-            } else if (deviceClean == null) {
-                error = "كود الجهاز غير صالح (12 خانة مثل A1B2-C3D4-E5F6)"
-                result = null
-            } else {
-                val issued = LicenseAdmin.issue(key, deviceClean, days, plan)
-                if (issued == null) {
-                    error = "تعذر إصدار المفتاح، أعد تثبيت المولّد"
-                    result = null
-                } else {
-                    error = null
-                    result = issued
-                    LicenseAdmin.log(context, name, deviceClean, days, plan)
-                    history = LicenseAdmin.history(context)
-                }
-            }
+            val request = IssueRequest(device, name, daysText, lifetime, plan)
+            val outcome = issueKey(context, key, request)
+            error = outcome.error
+            result = outcome.key
+            if (outcome.key != null) history = LicenseAdmin.history(context)
         },
         modifier = Modifier.fillMaxWidth(),
     ) { Text("توليد المفتاح") }

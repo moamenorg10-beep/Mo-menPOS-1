@@ -8,7 +8,7 @@ import com.moamen.pos.util.AppSettings
  * حالة شاشة الإعدادات: كل حقل حالة مُحتفَظ به كما كان (MutableState) مع مفتاح إعادة الضبط الأصلي.
  * تُنشأ في AppSettingsScreen وتُمرَّر إلى الأجزاء، فتبقى القراءة والكتابة على الحقول نفسها.
  */
-class AppSettingsScreenState(
+data class AppSettingsScreenState(
     val settings: MutableState<AppSettings>,
     val searchQuery: MutableState<String>,
     val taxRateInput: MutableState<String>,

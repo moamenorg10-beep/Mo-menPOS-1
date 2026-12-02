@@ -27,25 +27,28 @@ class FeatureGateTest {
             autoBackupEnabled = false,
         )
 
-    /** نسخة من [allOff] يفتح فيها مفتاح الوحدة [id] وحده. */
-    private fun onlyOn(id: FeatureId): AppSettings =
-        when (id) {
-            FeatureId.RECIPES -> allOff.copy(enableRecipes = true)
-            FeatureId.BATCH_TRACKING -> allOff.copy(enableBatchTracking = true)
-            FeatureId.WEIGHT_SALES -> allOff.copy(enableWeightSales = true)
-            FeatureId.CREDIT_SALES -> allOff.copy(enableCreditSales = true)
-            FeatureId.LOYALTY_POINTS -> allOff.copy(enableLoyaltyPoints = true)
-            FeatureId.TABLE_NUMBERS -> allOff.copy(enableTableNumbers = true)
-            FeatureId.TABLE_MAP -> allOff.copy(enableTableMap = true)
-            FeatureId.KITCHEN_BATCHES -> allOff.copy(enableKitchenBatches = true)
-            FeatureId.KITCHEN_DISPLAY -> allOff.copy(enableKitchenDisplay = true)
-            FeatureId.PRINT_STATIONS -> allOff.copy(enableMultiPrintStations = true)
-            FeatureId.A4_PRINTING -> allOff.copy(enableA4Printing = true)
-            FeatureId.WAREHOUSE_PRINTING -> allOff.copy(enableWarehousePrinting = true)
-            FeatureId.AUTO_DISCOVERY -> allOff.copy(enableAutoDiscovery = true)
-            FeatureId.AUTO_BACKUP -> allOff.copy(autoBackupEnabled = true)
-            FeatureId.SYNC -> allOff
-        }
+    /** لكل وحدة دالة تفتح مفتاحها وحده في الإعدادات؛ المزامنة ليست حقلاً فتبقى الإعدادات كما هي. */
+    private val switchOn: Map<FeatureId, (AppSettings) -> AppSettings> =
+        mapOf(
+            FeatureId.RECIPES to { it.copy(enableRecipes = true) },
+            FeatureId.BATCH_TRACKING to { it.copy(enableBatchTracking = true) },
+            FeatureId.WEIGHT_SALES to { it.copy(enableWeightSales = true) },
+            FeatureId.CREDIT_SALES to { it.copy(enableCreditSales = true) },
+            FeatureId.LOYALTY_POINTS to { it.copy(enableLoyaltyPoints = true) },
+            FeatureId.TABLE_NUMBERS to { it.copy(enableTableNumbers = true) },
+            FeatureId.TABLE_MAP to { it.copy(enableTableMap = true) },
+            FeatureId.KITCHEN_BATCHES to { it.copy(enableKitchenBatches = true) },
+            FeatureId.KITCHEN_DISPLAY to { it.copy(enableKitchenDisplay = true) },
+            FeatureId.PRINT_STATIONS to { it.copy(enableMultiPrintStations = true) },
+            FeatureId.A4_PRINTING to { it.copy(enableA4Printing = true) },
+            FeatureId.WAREHOUSE_PRINTING to { it.copy(enableWarehousePrinting = true) },
+            FeatureId.AUTO_DISCOVERY to { it.copy(enableAutoDiscovery = true) },
+            FeatureId.AUTO_BACKUP to { it.copy(autoBackupEnabled = true) },
+            FeatureId.SYNC to { it },
+        )
+
+    /** نسخة من [allOff] يفتح فيها مفتاح الوحدة [id] وحده (يفشل الاختبار إن غابت وحدة عن الجدول). */
+    private fun onlyOn(id: FeatureId): AppSettings = switchOn.getValue(id)(allOff)
 
     private fun gate(
         settings: AppSettings,
