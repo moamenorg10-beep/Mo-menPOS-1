@@ -209,7 +209,12 @@ class PrintA4StationTest {
         assertFalse(AppSettingsManager.getSettings(context).enableA4Printing)
         assertFalse(AppSettingsManager.isA4PrintingEnabled(context))
 
+        // المفتاح وحده يُحفظ لكن الوحدة لا تعمل: A4 تحتاج محطات الطباعة المتعددة (اعتماد في بوابة الوحدات)
         AppSettingsManager.saveSettings(context, AppSettings(enableA4Printing = true))
+        assertTrue(AppSettingsManager.getSettings(context).enableA4Printing)
+        assertFalse(AppSettingsManager.isA4PrintingEnabled(context))
+
+        AppSettingsManager.saveSettings(context, AppSettings(enableMultiPrintStations = true, enableA4Printing = true))
         assertTrue(AppSettingsManager.getSettings(context).enableA4Printing)
         assertTrue(AppSettingsManager.isA4PrintingEnabled(context))
 
@@ -254,6 +259,8 @@ class PrintA4StationTest {
     fun wideReportHint_isBlankWhenToggleOff_andFilledWhenOn() {
         assertEquals("", PrinterConfigManager.getSettings(context).wideReportHint)
         enable(multi = false, a4Printing = true)
+        assertEquals("", PrinterConfigManager.getSettings(context).wideReportHint)
+        enable(multi = true, a4Printing = true)
         assertTrue(PrinterConfigManager.getSettings(context).wideReportHint.isNotBlank())
     }
 
