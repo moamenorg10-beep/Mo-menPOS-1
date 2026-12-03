@@ -68,6 +68,7 @@ class SectorModulesTest {
                 enableWarehousePrinting = true,
                 enableAutoDiscovery = true,
                 autoBackupEnabled = true,
+                enableCallerId = false,
             )
         SectorModules.managed.forEach { assertTrue("$it", it !in setOf(FeatureId.CREDIT_SALES, FeatureId.LOYALTY_POINTS)) }
         listOf("RESTAURANT", "PHARMACY", "SUPERMARKET", "GENERAL").forEach { sector ->
@@ -79,6 +80,7 @@ class SectorModulesTest {
             assertTrue(s.on(FeatureId.WAREHOUSE_PRINTING))
             assertTrue(s.on(FeatureId.AUTO_DISCOVERY))
             assertTrue(s.on(FeatureId.AUTO_BACKUP))
+            assertFalse(s.on(FeatureId.CALLER_ID))
         }
     }
 

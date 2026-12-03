@@ -92,6 +92,8 @@ data class AppSettings(
     val enableWarehousePrinting: Boolean = false,
     // --- 6.4 اكتشاف الطابعات تلقائياً (خطة الطاولات، المرحلة 9): افتراضيها false فيبقى السلوك الحالي كما هو. بتحتاج محطات الطباعة المتعددة كمان ---
     val enableAutoDiscovery: Boolean = false,
+    // --- 6.5 معرّف المتصل: وحدة متقدمة؛ افتراضيها true فيبقى سلوك من يملكه كما هو، وتحجبه الخطة الأساسية ---
+    val enableCallerId: Boolean = true,
     // --- 7. Automatic Backup ---
     val autoBackupEnabled: Boolean = false,
     val autoBackupOnLaunch: Boolean = true,
@@ -215,6 +217,7 @@ object AppSettingsManager {
             enableA4Printing = prefs.getBoolean("enableA4Printing", false),
             enableWarehousePrinting = prefs.getBoolean("enableWarehousePrinting", false),
             enableAutoDiscovery = prefs.getBoolean("enableAutoDiscovery", false),
+            enableCallerId = prefs.getBoolean("enableCallerId", true),
             autoBackupEnabled = prefs.getBoolean("autoBackupEnabled", false),
             autoBackupOnLaunch = prefs.getBoolean("autoBackupOnLaunch", true),
             autoBackupOnExit = prefs.getBoolean("autoBackupOnExit", false),
@@ -306,6 +309,7 @@ object AppSettingsManager {
             putBoolean("enableA4Printing", settings.enableA4Printing)
             putBoolean("enableWarehousePrinting", settings.enableWarehousePrinting)
             putBoolean("enableAutoDiscovery", settings.enableAutoDiscovery)
+            putBoolean("enableCallerId", settings.enableCallerId)
 
             putBoolean("autoBackupEnabled", settings.autoBackupEnabled)
             putBoolean("autoBackupOnLaunch", settings.autoBackupOnLaunch)

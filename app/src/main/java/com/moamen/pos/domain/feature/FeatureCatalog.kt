@@ -25,5 +25,6 @@ internal object FeatureCatalog {
             FeatureModule(FeatureId.AUTO_DISCOVERY, FeatureTier.ADVANCED, setOf(FeatureId.PRINT_STATIONS)),
             FeatureModule(FeatureId.SYNC, FeatureTier.ADVANCED),
             FeatureModule(FeatureId.AUTO_BACKUP, FeatureTier.ADVANCED),
+            FeatureModule(FeatureId.CALLER_ID, FeatureTier.ADVANCED),
         )
 }

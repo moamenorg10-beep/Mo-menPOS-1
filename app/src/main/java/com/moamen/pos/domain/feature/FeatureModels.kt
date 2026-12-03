@@ -20,6 +20,7 @@ enum class FeatureId {
     AUTO_DISCOVERY,
     SYNC,
     AUTO_BACKUP,
+    CALLER_ID,
 }
 
 /** أدنى مستوى خطة تُتاح فيه الوحدة. */

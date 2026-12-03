@@ -28,6 +28,7 @@ internal fun AppSettings.storeSwitch(
         FeatureId.AUTO_DISCOVERY -> enableAutoDiscovery
         FeatureId.SYNC -> syncLinked
         FeatureId.AUTO_BACKUP -> autoBackupEnabled
+        FeatureId.CALLER_ID -> enableCallerId
     }
 
 /**
@@ -54,6 +55,7 @@ internal fun AppSettings.withStoreSwitch(
         FeatureId.AUTO_DISCOVERY -> copy(enableAutoDiscovery = on)
         FeatureId.SYNC -> this
         FeatureId.AUTO_BACKUP -> copy(autoBackupEnabled = on)
+        FeatureId.CALLER_ID -> copy(enableCallerId = on)
     }
 
 /**

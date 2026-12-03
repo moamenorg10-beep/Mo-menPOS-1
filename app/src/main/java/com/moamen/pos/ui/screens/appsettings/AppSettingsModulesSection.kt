@@ -19,6 +19,7 @@ import com.moamen.pos.ui.icons.Calculate
 import com.moamen.pos.ui.icons.Inventory
 import com.moamen.pos.ui.icons.MenuBook
 import com.moamen.pos.ui.icons.People
+import com.moamen.pos.ui.icons.Phone
 import com.moamen.pos.ui.icons.Print
 import com.moamen.pos.ui.icons.Restaurant
 import com.moamen.pos.ui.icons.Star
@@ -117,6 +118,14 @@ private fun customerModules(): ModuleGroup =
                     Icons.Default.Star,
                     Amber500,
                     "toggle_loyalty_points",
+                ),
+                ModuleRow(
+                    FeatureId.CALLER_ID,
+                    R.string.settings_caller_id_title,
+                    R.string.settings_caller_id_desc,
+                    Icons.Default.Phone,
+                    Teal600,
+                    "toggle_caller_id",
                 ),
             ),
     )

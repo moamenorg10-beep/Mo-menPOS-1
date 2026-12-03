@@ -418,11 +418,13 @@
     <string name="modules_group_stock_title">المخزون والمنتجات</string>
     <string name="modules_group_stock_subtitle">الوصفات والدُفعات والبيع بالوزن</string>
     <string name="modules_group_customers_title">العملاء</string>
-    <string name="modules_group_customers_subtitle">البيع الآجل ونقاط الولاء</string>
+    <string name="modules_group_customers_subtitle">البيع الآجل ونقاط الولاء ومعرّف المتصل</string>
     <string name="modules_group_tables_title">الطاولات والمطبخ</string>
     <string name="modules_group_tables_subtitle">أرقام الطاولات والإرسال للمطبخ وشاشة التحضير</string>
     <string name="modules_group_printing_title">الطباعة</string>
     <string name="modules_group_printing_subtitle">المحطات المتعددة وطباعة A4 ومستندات المخزن</string>
+    <string name="settings_caller_id_title">معرّف المتصل</string>
+    <string name="settings_caller_id_desc">يعرض اسم المتصل وسجل طلباته عند اتصاله على هاتف المتجر، ويتيح فتح طلب توصيل أو تسجيل رقمه كعميل بضغطة. يحتاج إذنَي حالة الهاتف وسجل المكالمات. عند التعطيل لا تظهر نافذة المتصل</string>
     <string name="modules_plan_required">تتطلب الخطة المتقدمة</string>
     <string name="settings_modules_keywords">وحدات وحده ميزات خصائص اضافات تفعيل تعطيل وصفات دفعات صلاحية وزن آجل اجل ولاء نقاط طاولات طاولة مطبخ تحضير طباعة محطات a4 مخزن اكتشاف خطة ترخيص ترقية modules</string>
     <string name="sync_skipped_plan_excluded">خطة الترخيص الحالية لا تشمل المزامنة. بياناتك على الجهاز كما هي</string>

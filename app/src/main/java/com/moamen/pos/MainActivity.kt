@@ -41,6 +41,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import com.moamen.pos.domain.feature.FeatureId
 import com.moamen.pos.navigation.AppRoute
 import com.moamen.pos.navigation.AppSettingsRoute
 import com.moamen.pos.navigation.BackupRestoreRoute
@@ -184,7 +185,7 @@ class MainActivity : ComponentActivity() {
             DisposableEffect(Unit) {
                 CallReceiver.onIncomingCallListener = { incomingNumber ->
                     runOnUiThread {
-                        partiesViewModel.handleIncomingCall(incomingNumber)
+                        if (posViewModel.features.isOn(FeatureId.CALLER_ID)) partiesViewModel.handleIncomingCall(incomingNumber)
                     }
                 }
 

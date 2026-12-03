@@ -25,6 +25,7 @@ class FeatureGateTest {
             enableWarehousePrinting = false,
             enableAutoDiscovery = false,
             autoBackupEnabled = false,
+            enableCallerId = false,
         )
 
     /** لكل وحدة دالة تفتح مفتاحها وحده في الإعدادات؛ المزامنة ليست حقلاً فتبقى الإعدادات كما هي. */
@@ -44,6 +45,7 @@ class FeatureGateTest {
             FeatureId.WAREHOUSE_PRINTING to { it.copy(enableWarehousePrinting = true) },
             FeatureId.AUTO_DISCOVERY to { it.copy(enableAutoDiscovery = true) },
             FeatureId.AUTO_BACKUP to { it.copy(autoBackupEnabled = true) },
+            FeatureId.CALLER_ID to { it.copy(enableCallerId = true) },
             FeatureId.SYNC to { it },
         )
 
@@ -147,6 +149,17 @@ class FeatureGateTest {
                 assertEquals("$id $plan", FeatureAccess.OFF, gate(allOff, plan).access(id))
             }
         }
+    }
+
+    @Test
+    fun callerIdIsAnAdvancedModuleOnByDefaultThatTheBasicPlanBlocks() {
+        assertTrue(AppSettings().enableCallerId)
+        assertTrue(gate(AppSettings(), LicensePlan.ADVANCED).isOn(FeatureId.CALLER_ID))
+        assertTrue(gate(AppSettings(), LicensePlan.TRIAL).isOn(FeatureId.CALLER_ID))
+        val basic = gate(AppSettings(), LicensePlan.BASIC)
+        assertFalse(basic.isIncludedInPlan(FeatureId.CALLER_ID))
+        assertFalse(basic.isOn(FeatureId.CALLER_ID))
+        assertFalse(gate(allOff, LicensePlan.ADVANCED).isOn(FeatureId.CALLER_ID))
     }
 
     @Test
