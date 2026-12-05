@@ -88,10 +88,22 @@ internal class TaxCartOperations(
 
     fun setExempt(reason: String): TaxExemptOutcome =
         when {
-            !settings.value.enableTaxExemption -> TaxExemptOutcome.DISABLED
-            !permissions.isAdmin() -> TaxExemptOutcome.NOT_ALLOWED
-            reason.isBlank() -> TaxExemptOutcome.REASON_REQUIRED
-            state.cart.value.isEmpty() -> TaxExemptOutcome.EMPTY_CART
+            !settings.value.enableTaxExemption -> {
+                TaxExemptOutcome.DISABLED
+            }
+
+            !permissions.isAdmin() -> {
+                TaxExemptOutcome.NOT_ALLOWED
+            }
+
+            reason.isBlank() -> {
+                TaxExemptOutcome.REASON_REQUIRED
+            }
+
+            state.cart.value.isEmpty() -> {
+                TaxExemptOutcome.EMPTY_CART
+            }
+
             else -> {
                 state.taxExemptReason.value = reason.trim()
                 state.taxExempt.value = true

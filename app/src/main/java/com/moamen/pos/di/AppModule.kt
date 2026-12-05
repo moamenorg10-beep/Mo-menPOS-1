@@ -20,10 +20,10 @@ import com.moamen.pos.ui.viewmodel.SessionState
 import com.moamen.pos.ui.viewmodel.SessionViewModel
 import com.moamen.pos.ui.viewmodel.SettingsState
 import com.moamen.pos.ui.viewmodel.SettingsViewModel
-import com.moamen.pos.ui.viewmodel.TaxRatesViewModel
 import com.moamen.pos.ui.viewmodel.ShiftsViewModel
 import com.moamen.pos.ui.viewmodel.SuppliersViewModel
 import com.moamen.pos.ui.viewmodel.SyncBackupViewModel
+import com.moamen.pos.ui.viewmodel.TaxRatesViewModel
 import com.moamen.pos.util.AppSettingsManager
 import com.moamen.pos.util.LicenseManager
 import com.moamen.pos.util.PrinterConfigManager

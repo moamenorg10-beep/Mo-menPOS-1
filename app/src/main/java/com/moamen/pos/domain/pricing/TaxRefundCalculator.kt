@@ -24,6 +24,7 @@ object TaxRefundCalculator {
         if (lineQuantityMilli <= 0L || returningMilli <= 0L) return TaxRefundShare(0L, 0L)
         val before = alreadyReturnedMilli.coerceIn(0L, lineQuantityMilli)
         val after = (before + returningMilli).coerceIn(0L, lineQuantityMilli)
+
         fun cumulative(
             amount: Long,
             quantity: Long,

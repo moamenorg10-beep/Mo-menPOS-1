@@ -180,11 +180,14 @@ class TaxCalculatorTest {
 
     @Test
     fun breakdownGroupsByRate() {
-        val rows = TaxCalculator.breakdown(listOf(
-            TaxSnapshotLine("A", TaxKinds.PERCENT, 1400L, 100L, 14L),
-            TaxSnapshotLine("B", TaxKinds.PERCENT, 500L, 200L, 10L),
-            TaxSnapshotLine("A", TaxKinds.PERCENT, 1400L, 300L, 42L),
-        ))
+        val rows =
+            TaxCalculator.breakdown(
+                listOf(
+                    TaxSnapshotLine("A", TaxKinds.PERCENT, 1400L, 100L, 14L),
+                    TaxSnapshotLine("B", TaxKinds.PERCENT, 500L, 200L, 10L),
+                    TaxSnapshotLine("A", TaxKinds.PERCENT, 1400L, 300L, 42L),
+                ),
+            )
         assertEquals(2, rows.size)
         assertEquals(400L, rows[0].netAmount)
         assertEquals(56L, rows[0].taxAmount)

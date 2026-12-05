@@ -15,8 +15,17 @@ class ReceiptTaxLinesTest {
         tax: Long,
         kind: String = "PERCENT",
     ) = OrderItem(
-        id = id, orderId = 1L, productId = id, productName = "p$id", quantity = 1000L, unitPrice = net,
-        taxKind = kind, taxValue = value, taxName = name, taxNetAmount = net, taxAmount = tax,
+        id = id,
+        orderId = 1L,
+        productId = id,
+        productName = "p$id",
+        quantity = 1000L,
+        unitPrice = net,
+        taxKind = kind,
+        taxValue = value,
+        taxName = name,
+        taxNetAmount = net,
+        taxAmount = tax,
     )
 
     @Test

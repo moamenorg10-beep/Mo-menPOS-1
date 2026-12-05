@@ -18,6 +18,7 @@ import com.moamen.pos.util.Money
  *    أساس المرتجع = `refundedRevenueWithoutTax` وضريبته = قيمة المرتجع ناقص أساسه. صافي الضريبة = `summary.tax` − ضريبة المرتجعات.
  * المبالغ بالقرش وتُنسَّق عبر Money.format فقط.
  */
+
 /** تسميات صفوف النسب في الإقرار (تُقرأ من strings.xml في الشاشة؛ المنشئ الخالص يقبل أي نص). */
 class TaxReturnLabels(
     val noTax: String = "NO_TAX",
@@ -38,7 +39,6 @@ object TaxReturnReports {
     private const val EXEMPT_LABEL = "مبيعات بلا ضريبة"
     private const val RETURNS_LABEL = "يخصم: مرتجعات المبيعات"
     private const val NOT_COUNTED = "غير محتسبة"
-
 
     fun isBuilt(def: ReportDef): Boolean = def.id in BUILT_IDS
 
@@ -134,11 +134,12 @@ object TaxReturnReports {
         labels: TaxReturnLabels,
     ): List<ReportTableRow> {
         val rows =
-            raw.byRate.map { r ->
-                val rate = if (r.kind == TaxKinds.FIXED) Money.format(r.value) else "${TaxRateSpec.formatPercent(r.value)}%"
-                val label = if (r.name.isBlank() && r.value == 0L) labels.noTax else "${r.name.ifBlank { labels.tax }} ($rate)"
-                ReportTableRow(listOf(label, "", Money.format(r.net), Money.format(r.tax)))
-            }.toMutableList()
+            raw.byRate
+                .map { r ->
+                    val rate = if (r.kind == TaxKinds.FIXED) Money.format(r.value) else "${TaxRateSpec.formatPercent(r.value)}%"
+                    val label = if (r.name.isBlank() && r.value == 0L) labels.noTax else "${r.name.ifBlank { labels.tax }} ($rate)"
+                    ReportTableRow(listOf(label, "", Money.format(r.net), Money.format(r.tax)))
+                }.toMutableList()
         if (raw.legacySales.count > 0) {
             val legacy = raw.legacySales
             rows.add(ReportTableRow(listOf(labels.legacy, legacy.count.toString(), Money.format(legacy.base), Money.format(legacy.tax))))
