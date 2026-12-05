@@ -35,6 +35,7 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.moamen.pos.R
+import com.moamen.pos.domain.pricing.TaxRoundingModes
 import com.moamen.pos.ui.theme.Blue600
 import com.moamen.pos.ui.theme.PosPrimary
 import com.moamen.pos.ui.viewmodel.PosViewModel
@@ -54,7 +55,13 @@ fun TaxSettingsDialog(
     val appSettings by viewModel.appSettings.collectAsStateWithLifecycle()
 
     var enableTax by remember { mutableStateOf(appSettings.enableVatTax) }
-    var taxRate by remember { mutableStateOf(appSettings.vatRatePercent.toString()) }
+    val initialTaxRate = remember { appSettings.vatRatePercent.toString() }
+    var taxRate by remember { mutableStateOf(initialTaxRate) }
+    var multiRates by remember { mutableStateOf(appSettings.enableMultiTaxRates) }
+    var perLineRounding by remember { mutableStateOf(appSettings.taxRoundingMode == TaxRoundingModes.PER_LINE) }
+    var allowExemption by remember { mutableStateOf(appSettings.enableTaxExemption) }
+    var showRates by remember { mutableStateOf(false) }
+    if (showRates) TaxRatesDialog(onDismiss = { showRates = false })
 
     AlertDialog(
         onDismissRequest = onDismiss,
@@ -109,6 +116,13 @@ fun TaxSettingsDialog(
                     enabled = enableTax,
                     modifier = Modifier.fillMaxWidth(),
                 )
+
+                TaxOptionSwitch(R.string.tax_settings_multi_rates, multiRates, enableTax) { multiRates = it }
+                if (multiRates && enableTax) {
+                    TextButton(onClick = { showRates = true }) { Text(stringResource(R.string.tax_settings_manage_rates)) }
+                }
+                TaxOptionSwitch(R.string.tax_settings_rounding_per_line, perLineRounding, enableTax) { perLineRounding = it }
+                TaxOptionSwitch(R.string.tax_settings_exemption, allowExemption, enableTax) { allowExemption = it }
             }
         },
         confirmButton = {
@@ -123,7 +137,11 @@ fun TaxSettingsDialog(
                             settingsViewModel.updateAppSettings(
                                 appSettings.copy(
                                     enableVatTax = enableTax,
-                                    vatRatePercent = rate ?: appSettings.vatRatePercent,
+                                    // لا نكتب النسبة إلا إن عدّلها المستخدم هنا؛ وإلا قد تُرجع نسبة افتراضية غُيّرت من شاشة النسب أثناء فتح النافذة
+                                    vatRatePercent = if (taxRate != initialTaxRate) rate ?: appSettings.vatRatePercent else appSettings.vatRatePercent,
+                                    enableMultiTaxRates = multiRates,
+                                    taxRoundingMode = if (perLineRounding) TaxRoundingModes.PER_LINE else TaxRoundingModes.PER_INVOICE,
+                                    enableTaxExemption = allowExemption,
                                 ),
                             )
                         if (saved) {
@@ -147,4 +165,21 @@ fun TaxSettingsDialog(
             }
         },
     )
+}
+
+@Composable
+private fun TaxOptionSwitch(
+    labelRes: Int,
+    checked: Boolean,
+    enabled: Boolean,
+    onChange: (Boolean) -> Unit,
+) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(stringResource(labelRes), fontSize = 12.sp, modifier = Modifier.weight(1f))
+        Switch(checked = checked, enabled = enabled, onCheckedChange = onChange)
+    }
 }

@@ -362,7 +362,7 @@ class Phase2ReportsTest : StockTestBase() {
             assertEquals(listOf("شاي", "3", "123.50", "10.53"), t.rows[0].cells)
             assertEquals(listOf("قهوة", "4", "98.00", "7.47"), t.rows[1].cells)
             assertEquals("221.50", t.totals!!.cells[2])
-            assertTrue(t.notes.any { it.contains("قيد البيانات") })
+            assertTrue(t.notes.any { it.contains("ما قبل نظام النسب") })
         }
 
     @Test

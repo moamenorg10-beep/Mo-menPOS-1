@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- نموذج الضريبة (المرحلة 1): docs/TAX_MODEL.md -->
+    <string name="tax_default_rate_name">ضريبة القيمة المضافة</string>
+    <string name="tax_exempt_admin_only_at_checkout">إعفاء الفاتورة من الضريبة يحتاج صلاحية المدير. ألغِ الإعفاء أو سجّل الدخول بحساب المدير</string>
+    <string name="tax_exempt_disabled_at_checkout">إعفاء الفاتورة من الضريبة معطّل من الإعدادات. ألغِ الإعفاء أو فعّله ثم أعد المحاولة</string>
+    <string name="tax_exempt_summary_row">الفاتورة معفاة من الضريبة</string>
+    <string name="tax_row_percent_label">%1$s (%2$s%%):</string>
+    <string name="tax_row_fixed_label">%1$s (%2$s لكل وحدة):</string>
+    <string name="tax_exempt_button">إعفاء الفاتورة من الضريبة</string>
+    <string name="tax_exempt_cancel_button">إلغاء إعفاء الفاتورة من الضريبة</string>
+    <string name="tax_exempt_dialog_title">إعفاء الفاتورة من الضريبة</string>
+    <string name="tax_exempt_reason_label">سبب الإعفاء (إجباري)</string>
+    <string name="tax_exempt_confirm">تأكيد الإعفاء</string>
+    <string name="tax_dialog_cancel">إلغاء</string>
+    <string name="tax_exempt_admin_only">إعفاء الفاتورة من الضريبة للمدير فقط</string>
+    <string name="tax_exempt_reason_required">اكتب سبب الإعفاء</string>
+    <string name="tax_exempt_empty_cart">لا يمكن إعفاء سلة فارغة</string>
+    <string name="tax_report_zero_rate">مبيعات بنسبة صفر / معفاة</string>
+    <string name="tax_report_tax_word">ضريبة</string>
+    <string name="tax_report_legacy_row">ضريبة قبل نظام النسب</string>
+    <string name="tax_report_delivery_row">رسوم التوصيل (بدون ضريبة)</string>
+    <string name="tax_rates_title">نسب الضريبة</string>
+    <string name="tax_rates_add">إضافة نسبة</string>
+    <string name="tax_rates_edit">تعديل</string>
+    <string name="tax_rates_delete">حذف</string>
+    <string name="tax_rates_close">إغلاق</string>
+    <string name="tax_rates_make_default">جعلها الافتراضية</string>
+    <string name="tax_rates_default_badge">الافتراضية</string>
+    <string name="tax_rates_inactive_badge">غير مفعّلة</string>
+    <string name="tax_rates_fixed_value">%1$s لكل وحدة</string>
+    <string name="tax_rates_name">اسم النسبة</string>
+    <string name="tax_rates_kind_percent">نسبة مئوية</string>
+    <string name="tax_rates_kind_fixed">مبلغ ثابت للوحدة</string>
+    <string name="tax_rates_value_percent">النسبة %</string>
+    <string name="tax_rates_value_fixed">المبلغ لكل وحدة</string>
+    <string name="tax_rates_active">مفعّلة</string>
+    <string name="tax_rates_err_invalid">بيانات النسبة غير صالحة (الاسم مطلوب، والنسبة بين 0 و100)</string>
+    <string name="tax_rates_err_duplicate">يوجد نسبة بنفس الاسم</string>
+    <string name="tax_rates_err_not_found">النسبة غير موجودة</string>
+    <string name="tax_rates_err_in_use">لا يمكن حذف نسبة مستعملة في منتجات. غيّر نسبة تلك المنتجات أولاً</string>
+    <string name="tax_rates_err_default_protected">النسبة الافتراضية لا تُحذف ولا تُعطَّل ولا تتحول لمبلغ ثابت. اجعل نسبة أخرى افتراضية أولاً</string>
+    <string name="tax_rates_err_not_allowed">إدارة نسب الضريبة للمدير فقط</string>
+    <string name="tax_settings_multi_rates">نسب ضريبة متعددة</string>
+    <string name="tax_settings_manage_rates">إدارة النسب</string>
+    <string name="tax_settings_rounding_per_line">تقريب الضريبة لكل بند (الافتراضي: على الفاتورة)</string>
+    <string name="tax_settings_exemption">السماح بإعفاء فاتورة من الضريبة (للمدير بسبب مكتوب)</string>
+    <string name="tax_settings_saved">تم حفظ إعدادات الضرائب بنجاح</string>
+    <string name="product_tax_rate_label">نسبة الضريبة</string>
+    <string name="product_tax_rate_default">النسبة الافتراضية</string>
+    <string name="product_price_includes_tax">السعر شامل الضريبة</string>
+</resources>

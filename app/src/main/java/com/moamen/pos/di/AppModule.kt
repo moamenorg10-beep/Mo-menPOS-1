@@ -20,6 +20,7 @@ import com.moamen.pos.ui.viewmodel.SessionState
 import com.moamen.pos.ui.viewmodel.SessionViewModel
 import com.moamen.pos.ui.viewmodel.SettingsState
 import com.moamen.pos.ui.viewmodel.SettingsViewModel
+import com.moamen.pos.ui.viewmodel.TaxRatesViewModel
 import com.moamen.pos.ui.viewmodel.ShiftsViewModel
 import com.moamen.pos.ui.viewmodel.SuppliersViewModel
 import com.moamen.pos.ui.viewmodel.SyncBackupViewModel
@@ -77,5 +78,6 @@ val appModule =
             DataTransferViewModel(androidApplication(), get(), get<AppContainer>().exportRepository, get())
         }
         viewModel { SettingsViewModel(androidApplication(), get(), get<AppContainer>().lookupRepository, get(), get(), get()) }
+        viewModel { TaxRatesViewModel(androidApplication(), get<AppContainer>().taxRepository, get(), get()) }
         viewModel { SuppliersViewModel(androidApplication(), get(), get<AppContainer>().lookupRepository, get(), get()) }
     }

@@ -28,7 +28,7 @@ object ReportBuilders {
             SupplierReports.isBuilt(def) -> SupplierReports.build(request, reportRepository, formats)
             InventoryReports.isBuilt(def) -> InventoryReports.build(request, reportRepository, formats)
             CashExpenseReports.isBuilt(def) -> CashExpenseReports.build(request, reportRepository, formats)
-            TaxReturnReports.isBuilt(def) -> TaxReturnReports.build(request, reportRepository)
+            TaxReturnReports.isBuilt(def) -> TaxReturnReports.build(request, reportRepository, formats.taxLabels)
             else -> ReportTables.pending(def)
         }
     }

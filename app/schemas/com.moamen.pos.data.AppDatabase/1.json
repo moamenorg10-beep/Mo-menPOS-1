@@ -461,7 +461,7 @@
       },
       {
         "tableName": "products",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `name` TEXT NOT NULL, `categoryId` INTEGER, `price` INTEGER NOT NULL, `wholesalePrice` INTEGER NOT NULL, `barcode` TEXT, `imageUri` TEXT NOT NULL, `description` TEXT NOT NULL, `unit` TEXT NOT NULL, `trackingMode` TEXT NOT NULL DEFAULT 'SIMPLE', `stockItemId` INTEGER, `isActive` INTEGER NOT NULL DEFAULT 1, `deletedAt` INTEGER, `updatedAt` INTEGER NOT NULL, `uuid` TEXT NOT NULL, `hlc` INTEGER NOT NULL, `prepTimeSeconds` INTEGER, FOREIGN KEY(`categoryId`) REFERENCES `categories`(`id`) ON UPDATE NO ACTION ON DELETE RESTRICT , FOREIGN KEY(`stockItemId`) REFERENCES `stock_items`(`id`) ON UPDATE NO ACTION ON DELETE RESTRICT )",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `name` TEXT NOT NULL, `categoryId` INTEGER, `price` INTEGER NOT NULL, `wholesalePrice` INTEGER NOT NULL, `barcode` TEXT, `imageUri` TEXT NOT NULL, `description` TEXT NOT NULL, `unit` TEXT NOT NULL, `trackingMode` TEXT NOT NULL DEFAULT 'SIMPLE', `stockItemId` INTEGER, `isActive` INTEGER NOT NULL DEFAULT 1, `deletedAt` INTEGER, `updatedAt` INTEGER NOT NULL, `uuid` TEXT NOT NULL, `hlc` INTEGER NOT NULL, `prepTimeSeconds` INTEGER, `taxRateId` INTEGER, `priceIncludesTax` INTEGER NOT NULL DEFAULT 0, FOREIGN KEY(`categoryId`) REFERENCES `categories`(`id`) ON UPDATE NO ACTION ON DELETE RESTRICT , FOREIGN KEY(`stockItemId`) REFERENCES `stock_items`(`id`) ON UPDATE NO ACTION ON DELETE RESTRICT )",
         "fields": [
           {
             "fieldPath": "id",
@@ -561,6 +561,18 @@
             "fieldPath": "prepTimeSeconds",
             "columnName": "prepTimeSeconds",
             "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "taxRateId",
+            "columnName": "taxRateId",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "priceIncludesTax",
+            "columnName": "priceIncludesTax",
+            "affinity": "INTEGER",
+            "notNull": true,
+            "defaultValue": "0"
           }
         ],
         "primaryKey": {
@@ -1408,7 +1420,7 @@
       },
       {
         "tableName": "orders",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `orderNumber` TEXT NOT NULL, `customerId` INTEGER, `shiftId` INTEGER, `totalAmount` INTEGER NOT NULL, `taxAmount` INTEGER NOT NULL, `totalFoodCost` INTEGER NOT NULL, `status` TEXT NOT NULL, `paymentMethod` TEXT NOT NULL, `customerName` TEXT NOT NULL, `customerPhone` TEXT NOT NULL, `customerAddress` TEXT NOT NULL, `orderType` TEXT NOT NULL, `deliveryFee` INTEGER NOT NULL, `discountAmount` INTEGER NOT NULL, `discountType` TEXT NOT NULL, `discountValue` REAL NOT NULL, `createdAt` INTEGER NOT NULL, `userId` INTEGER, `pointsEarned` INTEGER NOT NULL, `pointsRedeemed` INTEGER NOT NULL, `cashPaid` INTEGER NOT NULL, `cardPaid` INTEGER NOT NULL, `qrPaid` INTEGER NOT NULL, `creditAmount` INTEGER NOT NULL, `deviceId` TEXT, `seq` INTEGER, `branchId` TEXT, `cancelledAt` INTEGER, `cancelledBy` INTEGER, `cancelReason` TEXT, `updatedAt` INTEGER NOT NULL, `uuid` TEXT NOT NULL, `deletedAt` INTEGER, `tableNumber` TEXT, `prepSecondsOverride` INTEGER, FOREIGN KEY(`shiftId`) REFERENCES `shifts`(`id`) ON UPDATE NO ACTION ON DELETE SET NULL , FOREIGN KEY(`customerId`) REFERENCES `customers`(`id`) ON UPDATE NO ACTION ON DELETE SET NULL , FOREIGN KEY(`userId`) REFERENCES `users`(`id`) ON UPDATE NO ACTION ON DELETE SET NULL , FOREIGN KEY(`cancelledBy`) REFERENCES `users`(`id`) ON UPDATE NO ACTION ON DELETE SET NULL )",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `orderNumber` TEXT NOT NULL, `customerId` INTEGER, `shiftId` INTEGER, `totalAmount` INTEGER NOT NULL, `taxAmount` INTEGER NOT NULL, `totalFoodCost` INTEGER NOT NULL, `status` TEXT NOT NULL, `paymentMethod` TEXT NOT NULL, `customerName` TEXT NOT NULL, `customerPhone` TEXT NOT NULL, `customerAddress` TEXT NOT NULL, `orderType` TEXT NOT NULL, `deliveryFee` INTEGER NOT NULL, `discountAmount` INTEGER NOT NULL, `discountType` TEXT NOT NULL, `discountValue` REAL NOT NULL, `createdAt` INTEGER NOT NULL, `userId` INTEGER, `pointsEarned` INTEGER NOT NULL, `pointsRedeemed` INTEGER NOT NULL, `cashPaid` INTEGER NOT NULL, `cardPaid` INTEGER NOT NULL, `qrPaid` INTEGER NOT NULL, `creditAmount` INTEGER NOT NULL, `deviceId` TEXT, `seq` INTEGER, `branchId` TEXT, `cancelledAt` INTEGER, `cancelledBy` INTEGER, `cancelReason` TEXT, `updatedAt` INTEGER NOT NULL, `uuid` TEXT NOT NULL, `deletedAt` INTEGER, `tableNumber` TEXT, `prepSecondsOverride` INTEGER, `taxExempt` INTEGER NOT NULL DEFAULT 0, FOREIGN KEY(`shiftId`) REFERENCES `shifts`(`id`) ON UPDATE NO ACTION ON DELETE SET NULL , FOREIGN KEY(`customerId`) REFERENCES `customers`(`id`) ON UPDATE NO ACTION ON DELETE SET NULL , FOREIGN KEY(`userId`) REFERENCES `users`(`id`) ON UPDATE NO ACTION ON DELETE SET NULL , FOREIGN KEY(`cancelledBy`) REFERENCES `users`(`id`) ON UPDATE NO ACTION ON DELETE SET NULL )",
         "fields": [
           {
             "fieldPath": "id",
@@ -1613,6 +1625,13 @@
             "fieldPath": "prepSecondsOverride",
             "columnName": "prepSecondsOverride",
             "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "taxExempt",
+            "columnName": "taxExempt",
+            "affinity": "INTEGER",
+            "notNull": true,
+            "defaultValue": "0"
           }
         ],
         "primaryKey": {
@@ -1755,7 +1774,7 @@
       },
       {
         "tableName": "order_items",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `orderId` INTEGER NOT NULL, `productId` INTEGER NOT NULL, `productName` TEXT NOT NULL, `quantity` INTEGER NOT NULL, `unitPrice` INTEGER NOT NULL, `unitCostQirsh` INTEGER NOT NULL, `discountAmount` INTEGER NOT NULL, `discountType` TEXT NOT NULL, `discountValue` REAL NOT NULL, `itemNote` TEXT NOT NULL DEFAULT '', `addonsText` TEXT NOT NULL DEFAULT '', `variantId` INTEGER, `variantName` TEXT NOT NULL DEFAULT '', `uuid` TEXT NOT NULL, `deletedAt` INTEGER, `kitchenBatch` INTEGER NOT NULL DEFAULT 0, `kitchenStatus` TEXT NOT NULL DEFAULT 'NEW', `kitchenSentAt` INTEGER, `kitchenReadyAt` INTEGER, `kitchenCancelledAt` INTEGER, FOREIGN KEY(`orderId`) REFERENCES `orders`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE , FOREIGN KEY(`productId`) REFERENCES `products`(`id`) ON UPDATE NO ACTION ON DELETE RESTRICT )",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `orderId` INTEGER NOT NULL, `productId` INTEGER NOT NULL, `productName` TEXT NOT NULL, `quantity` INTEGER NOT NULL, `unitPrice` INTEGER NOT NULL, `unitCostQirsh` INTEGER NOT NULL, `discountAmount` INTEGER NOT NULL, `discountType` TEXT NOT NULL, `discountValue` REAL NOT NULL, `itemNote` TEXT NOT NULL DEFAULT '', `addonsText` TEXT NOT NULL DEFAULT '', `variantId` INTEGER, `variantName` TEXT NOT NULL DEFAULT '', `uuid` TEXT NOT NULL, `deletedAt` INTEGER, `kitchenBatch` INTEGER NOT NULL DEFAULT 0, `kitchenStatus` TEXT NOT NULL DEFAULT 'NEW', `kitchenSentAt` INTEGER, `kitchenReadyAt` INTEGER, `kitchenCancelledAt` INTEGER, `taxKind` TEXT NOT NULL DEFAULT '', `taxValue` INTEGER NOT NULL DEFAULT 0, `taxName` TEXT NOT NULL DEFAULT '', `taxNetAmount` INTEGER NOT NULL DEFAULT 0, `taxAmount` INTEGER NOT NULL DEFAULT 0, `priceIncludesTax` INTEGER NOT NULL DEFAULT 0, FOREIGN KEY(`orderId`) REFERENCES `orders`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE , FOREIGN KEY(`productId`) REFERENCES `products`(`id`) ON UPDATE NO ACTION ON DELETE RESTRICT )",
         "fields": [
           {
             "fieldPath": "id",
@@ -1882,6 +1901,48 @@
             "fieldPath": "kitchenCancelledAt",
             "columnName": "kitchenCancelledAt",
             "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "taxKind",
+            "columnName": "taxKind",
+            "affinity": "TEXT",
+            "notNull": true,
+            "defaultValue": "''"
+          },
+          {
+            "fieldPath": "taxValue",
+            "columnName": "taxValue",
+            "affinity": "INTEGER",
+            "notNull": true,
+            "defaultValue": "0"
+          },
+          {
+            "fieldPath": "taxName",
+            "columnName": "taxName",
+            "affinity": "TEXT",
+            "notNull": true,
+            "defaultValue": "''"
+          },
+          {
+            "fieldPath": "taxNetAmount",
+            "columnName": "taxNetAmount",
+            "affinity": "INTEGER",
+            "notNull": true,
+            "defaultValue": "0"
+          },
+          {
+            "fieldPath": "taxAmount",
+            "columnName": "taxAmount",
+            "affinity": "INTEGER",
+            "notNull": true,
+            "defaultValue": "0"
+          },
+          {
+            "fieldPath": "priceIncludesTax",
+            "columnName": "priceIncludesTax",
+            "affinity": "INTEGER",
+            "notNull": true,
+            "defaultValue": "0"
           }
         ],
         "primaryKey": {
@@ -2508,7 +2569,7 @@
       },
       {
         "tableName": "return_items",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `returnTransactionId` INTEGER NOT NULL, `productId` INTEGER NOT NULL, `productName` TEXT NOT NULL, `quantityReturned` INTEGER NOT NULL, `unitPrice` INTEGER NOT NULL, `refundSubtotal` INTEGER NOT NULL, `orderItemId` INTEGER, `variantId` INTEGER, `variantName` TEXT NOT NULL DEFAULT '', `addonsText` TEXT NOT NULL DEFAULT '', `uuid` TEXT NOT NULL, `deletedAt` INTEGER, FOREIGN KEY(`returnTransactionId`) REFERENCES `return_transactions`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE , FOREIGN KEY(`productId`) REFERENCES `products`(`id`) ON UPDATE NO ACTION ON DELETE RESTRICT )",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `returnTransactionId` INTEGER NOT NULL, `productId` INTEGER NOT NULL, `productName` TEXT NOT NULL, `quantityReturned` INTEGER NOT NULL, `unitPrice` INTEGER NOT NULL, `refundSubtotal` INTEGER NOT NULL, `orderItemId` INTEGER, `variantId` INTEGER, `variantName` TEXT NOT NULL DEFAULT '', `addonsText` TEXT NOT NULL DEFAULT '', `uuid` TEXT NOT NULL, `deletedAt` INTEGER, `refundTaxAmount` INTEGER NOT NULL DEFAULT 0, `taxKind` TEXT NOT NULL DEFAULT '', `taxValue` INTEGER NOT NULL DEFAULT 0, `taxName` TEXT NOT NULL DEFAULT '', FOREIGN KEY(`returnTransactionId`) REFERENCES `return_transactions`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE , FOREIGN KEY(`productId`) REFERENCES `products`(`id`) ON UPDATE NO ACTION ON DELETE RESTRICT )",
         "fields": [
           {
             "fieldPath": "id",
@@ -2586,6 +2647,34 @@
             "fieldPath": "deletedAt",
             "columnName": "deletedAt",
             "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "refundTaxAmount",
+            "columnName": "refundTaxAmount",
+            "affinity": "INTEGER",
+            "notNull": true,
+            "defaultValue": "0"
+          },
+          {
+            "fieldPath": "taxKind",
+            "columnName": "taxKind",
+            "affinity": "TEXT",
+            "notNull": true,
+            "defaultValue": "''"
+          },
+          {
+            "fieldPath": "taxValue",
+            "columnName": "taxValue",
+            "affinity": "INTEGER",
+            "notNull": true,
+            "defaultValue": "0"
+          },
+          {
+            "fieldPath": "taxName",
+            "columnName": "taxName",
+            "affinity": "TEXT",
+            "notNull": true,
+            "defaultValue": "''"
           }
         ],
         "primaryKey": {
@@ -5297,6 +5386,85 @@
             "batchNo"
           ]
         }
+      },
+      {
+        "tableName": "tax_rates",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `name` TEXT NOT NULL, `kind` TEXT NOT NULL DEFAULT 'PERCENT', `rateValue` INTEGER NOT NULL, `isDefault` INTEGER NOT NULL DEFAULT 0, `isActive` INTEGER NOT NULL DEFAULT 1, `deletedAt` INTEGER, `updatedAt` INTEGER NOT NULL, `uuid` TEXT NOT NULL)",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "name",
+            "columnName": "name",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "kind",
+            "columnName": "kind",
+            "affinity": "TEXT",
+            "notNull": true,
+            "defaultValue": "'PERCENT'"
+          },
+          {
+            "fieldPath": "rateValue",
+            "columnName": "rateValue",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "isDefault",
+            "columnName": "isDefault",
+            "affinity": "INTEGER",
+            "notNull": true,
+            "defaultValue": "0"
+          },
+          {
+            "fieldPath": "isActive",
+            "columnName": "isActive",
+            "affinity": "INTEGER",
+            "notNull": true,
+            "defaultValue": "1"
+          },
+          {
+            "fieldPath": "deletedAt",
+            "columnName": "deletedAt",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "updatedAt",
+            "columnName": "updatedAt",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "uuid",
+            "columnName": "uuid",
+            "affinity": "TEXT",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_tax_rates_uuid",
+            "unique": true,
+            "columnNames": [
+              "uuid"
+            ],
+            "orders": [],
+            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_tax_rates_uuid` ON `${TABLE_NAME}` (`uuid`)"
+          }
+        ]
       }
     ],
     "setupQueries": [

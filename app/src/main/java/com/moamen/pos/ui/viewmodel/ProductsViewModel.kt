@@ -138,6 +138,7 @@ class ProductsViewModel(
         recipeIngredients: List<Pair<Long, Long>> = emptyList(),
         imageUri: String = "",
         prepTimeSeconds: Int? = null,
+        tax: ProductTaxChoice = ProductTaxChoice(),
         onResult: (Boolean, String?) -> Unit = { _, _ -> },
     ) = catalog.addProduct(
         name,
@@ -156,6 +157,7 @@ class ProductsViewModel(
         recipeIngredients,
         imageUri,
         prepTimeSeconds,
+        tax,
         onResult,
     )
 

@@ -13,8 +13,10 @@ import com.moamen.pos.data.model.PaymentMethod
 import com.moamen.pos.data.model.ReturnItem
 import com.moamen.pos.data.model.ReturnTransaction
 import com.moamen.pos.data.model.TableNumbers
+import com.moamen.pos.domain.pricing.CartPricing
+import com.moamen.pos.domain.pricing.TaxCatalog
+import com.moamen.pos.domain.pricing.TaxContext
 import com.moamen.pos.util.BackupHelper
-import com.moamen.pos.util.Money
 
 // عمليات PosRepository الثقيلة (البيع والمرتجع والنسخ الاحتياطي) مقتطعة دون تغيير سلوك.
 private const val DISCOUNT_TYPE_NONE = DiscountType.NONE
@@ -55,6 +57,8 @@ internal suspend fun runCheckout(
     enableLoyaltyPoints: Boolean,
     tableNumber: String?,
     prepSecondsOverride: Int?,
+    taxContext: TaxContext? = null,
+    taxExemptReason: String = "",
 ): Long {
     if (cartItems.isEmpty()) return -1L
     if (!taxRate.isFinite() || taxRate !in 0.0..1.0 ||
@@ -73,18 +77,16 @@ internal suspend fun runCheckout(
         return -1L
     }
 
-    val itemsSubtotal = cartItems.sumOf { it.subtotal }
-    val orderDiscountAmount =
-        when (orderDiscountType) {
-            DiscountType.PERCENTAGE -> Money.percentageDiscount(itemsSubtotal, orderDiscountValue)
-            DiscountType.FIXED -> Money.fromPounds(orderDiscountValue).coerceAtMost(itemsSubtotal)
-            else -> 0L
-        }
-    val taxableSubtotal = (itemsSubtotal - orderDiscountAmount).coerceAtLeast(0L)
-    val taxRatePercent = if (taxRate <= 1.0 && taxRate > 0.0) taxRate * 100.0 else taxRate
-    val tax = Money.calculateTax(taxableSubtotal, taxRatePercent)
+    // مصدر الحساب الوحيد: CartPricing. بلا سياق صريح تُحسب نسبة عامة واحدة (السلوك القديم بالقرش).
+    val context = taxContext ?: TaxContext(TaxCatalog.singleRate(taxRate * 100.0))
+    val taxExempt = context.exempt && context.enabled
+    // الإعفاء الضريبي يحتاج سبباً مكتوباً (يُحفظ في سجل التدقيق داخل المعاملة)
+    if (taxExempt && taxExemptReason.isBlank()) return -1L
     val finalDeliveryFee = if (orderType == OrderType.DELIVERY) deliveryFee.coerceAtLeast(0L) else 0L
-    val total = taxableSubtotal + tax + finalDeliveryFee
+    val totals = CartPricing.price(cartItems, orderDiscountType, orderDiscountValue, finalDeliveryFee, context.copy(exempt = taxExempt))
+    val orderDiscountAmount = totals.orderDiscount
+    val tax = totals.taxAmount
+    val total = totals.total
 
     if (total != (cashPaid + cardPaid + qrPaid + creditAmount)) return -1L
     // الآجل يحتاج عميلاً مسجلاً (فرض على مستوى المستودع لا الواجهة فقط)
@@ -131,7 +133,9 @@ internal suspend fun runCheckout(
             // الطاولة للصالة بس (السفري والدليفري بيعرضوا الاسم أو رقم الفاتورة)
             tableNumber = if (orderType == OrderType.DINE_IN) TableNumbers.normalize(tableNumber) else null,
             prepSecondsOverride = prepSecondsOverride?.takeIf { it > 0 },
+            taxExempt = taxExempt,
         )
+    val taxLines = totals.invoice.lines
 
     return try {
         if (replaceOrderId == null) {
@@ -143,6 +147,8 @@ internal suspend fun runCheckout(
                 enableAutoBomDeduction = enableAutoBomDeduction,
                 blockExpiredSales = blockExpiredSales,
                 enableLoyaltyPoints = enableLoyaltyPoints,
+                taxLines = taxLines,
+                taxExemptReason = taxExemptReason,
             )
         } else {
             dao.executeReplaceOrderCheckoutTransaction(
@@ -155,6 +161,8 @@ internal suspend fun runCheckout(
                 blockExpiredSales = blockExpiredSales,
                 enableLoyaltyPoints = enableLoyaltyPoints,
                 userId = userId,
+                taxLines = taxLines,
+                taxExemptReason = taxExemptReason,
             )
         }
     } catch (e: IllegalStateException) {
@@ -188,10 +196,22 @@ internal suspend fun runProcessReturn(
         return -1L
     }
 
+    // المرتجع سابقاً لكل بند: أساس الفرق التراكمي في استرداد بنود لقطة الضريبة
+    val previousReturnIds = dao.getReturnTransactionsForOrderSync(order.id).map { it.id }
+    val alreadyReturned =
+        if (previousReturnIds.isEmpty()) {
+            emptyMap()
+        } else {
+            dao
+                .getReturnItemsForReturnIdsSync(previousReturnIds)
+                .filter { it.orderItemId != null }
+                .groupBy({ it.orderItemId!! }, { it.quantityReturned })
+                .mapValues { (_, quantities) -> quantities.sum() }
+        }
     val returnItems =
         requestedQuantities.map { (itemId, qtyToReturn) ->
             val orderItem = orderItemsById.getValue(itemId)
-            val subtotal = RefundCalculator.calculate(order, orderItems, mapOf(itemId to qtyToReturn))
+            val subtotal = RefundCalculator.calculate(order, orderItems, mapOf(itemId to qtyToReturn), alreadyReturned)
             ReturnItem(
                 returnTransactionId = 0L,
                 productId = orderItem.productId,
@@ -203,6 +223,10 @@ internal suspend fun runProcessReturn(
                 variantId = orderItem.variantId,
                 variantName = orderItem.variantName,
                 addonsText = orderItem.addonsText,
+                refundTaxAmount = RefundCalculator.refundTax(order, orderItem, qtyToReturn, subtotal, alreadyReturned),
+                taxKind = orderItem.taxKind,
+                taxValue = orderItem.taxValue,
+                taxName = orderItem.taxName,
             )
         }
 
@@ -274,6 +298,7 @@ internal suspend fun buildFullBackupData(dao: PosDao): BackupHelper.FullBackupDa
         customerPayments = dao.getAllCustomerPaymentsSync(),
         customerPhones = dao.getAllCustomerPhonesSync(),
         customerAddresses = dao.getAllCustomerAddressesSync(),
+        taxRates = dao.getAllTaxRatesSync(),
         purchaseReturnTransactions = dao.getAllPurchaseReturnsSync(),
         purchaseReturnItems = dao.getAllPurchaseReturnItemsSync(),
         auditLogs = dao.getAllAuditLogSync(),
@@ -312,6 +337,7 @@ internal suspend fun applyFullRestore(
         stockBatches = backupData.stockBatches,
         categories = backupData.categories,
         unitConversions = backupData.unitConversions,
+        taxRates = backupData.taxRates,
         customerPayments = backupData.customerPayments,
         customerPhones = backupData.customerPhones,
         customerAddresses = backupData.customerAddresses,

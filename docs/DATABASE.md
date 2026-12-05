@@ -41,6 +41,15 @@ Added directly to schema v1 (the app has not shipped, so there is no Migration).
 - The single row is enforced by `RoomCartDraftStore` (always writes `id = 1`), not by a trigger.
 - The old `filesDir/cart_draft.json` is deleted once on the first start (`CartDraftStore.deleteLegacyFile`); nothing is imported from it.
 
+## Multi-rate tax (Aronium gap plan, phase 1)
+Design and numeric examples: `docs/TAX_MODEL.md`. All columns were added directly to schema v1 (the app has not shipped, so no Migration); the freeze was re-recorded and `1.json` was edited by hand (old `identityHash`): the first Gradle build rewrites it, then commit Room's version and run `scripts/check_schema_freeze.py --freeze`.
+- `tax_rates`: `name`, `kind` (`PERCENT` = basis points, 1400 = 14%, or `FIXED` = qirsh per unit), `rateValue`, `isDefault`, `isActive`, `uuid`, `deletedAt`, `updatedAt`. One effective default row (`TaxRate.pickDefault`: newest `updatedAt`, then highest id). Soft delete only. **Sync:** last write wins, listed in `TABLE_DEPENDENCY_ORDER` before `products`; `products.taxRateId` is resolved by uuid through `SyncForeignKeys`. **Backup:** own section, old backup files without it restore with an empty table and the default row is recreated from the legacy rate.
+- `products`: `taxRateId` (`Long?`, null = default rate) and `priceIncludesTax` (default 0). With both at their defaults nothing changes for an existing store.
+- `orders.taxExempt` (default 0): the whole invoice is exempt. Checkout refuses (returns -1) an exempt invoice without a reason; the reason is written to `audit_log` as `TAX_EXEMPT` in the same transaction.
+- `order_items`: tax snapshot `taxKind` (empty = legacy invoice without a snapshot), `taxValue`, `taxName`, `taxNetAmount`, `taxAmount`, `priceIncludesTax`. Checkout verifies that the sum of line tax equals the invoice tax before committing.
+- `return_items`: `refundTaxAmount`, `taxKind`, `taxValue`, `taxName`, copied from the original line, so a later rate change never changes what a return refunds. Partial returns use cumulative differences (`RefundCalculator.refundTax` with `alreadyReturned`) so the pieces add up to the original sale exactly.
+- Legacy invoices (no snapshot) keep the proportional logic with the rate recorded on the invoice.
+
 ## Per-device settings outside the database
 These are not part of the backup file and do not travel with a restore on another device.
 - `momen_pos_app_feature_settings` (`AppSettings`): the feature switches `enableMultiPrintStations`, `enableTableNumbers`, `enableKitchenBatches`, `enableKitchenDisplay`, `enableCartDraft`, `enableA4Printing`, `enableWarehousePrinting`, `enableAutoDiscovery`. All default to off; turning one off hides the feature and restores the old behaviour, the database columns stay.

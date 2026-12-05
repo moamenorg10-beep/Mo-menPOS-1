@@ -4,6 +4,7 @@ import com.moamen.pos.data.model.CartItem
 import com.moamen.pos.data.model.Customer
 import com.moamen.pos.data.model.DiscountType
 import com.moamen.pos.data.model.OrderType
+import com.moamen.pos.data.model.TaxRate
 import kotlinx.coroutines.flow.MutableStateFlow
 
 /**
@@ -24,6 +25,16 @@ class CartState {
     val customerPhone = MutableStateFlow("")
     val customerAddress = MutableStateFlow("")
     val selectedCustomer = MutableStateFlow<Customer?>(null)
+
+    /** نسب الضريبة الحية من جدول `tax_rates` (تغذّيها `TaxCartOperations`)، وحالة إعفاء الفاتورة وسببها. */
+    val taxRates = MutableStateFlow<List<TaxRate>>(emptyList())
+    val taxExempt = MutableStateFlow(false)
+    val taxExemptReason = MutableStateFlow("")
+
+    fun clearTaxExempt() {
+        taxExempt.value = false
+        taxExemptReason.value = ""
+    }
 
     /** رقم الطاولة على السلة (صالة بس). null = من غير طاولة. */
     val tableNumber = MutableStateFlow<String?>(null)

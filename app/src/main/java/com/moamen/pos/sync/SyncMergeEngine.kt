@@ -58,6 +58,7 @@ class SyncMergeEngine(
             "users",
             "shifts",
             "product_attributes",
+            "tax_rates",
             // المستوى 1: تتبع المستوى 0
             "product_attribute_values",
             "products",

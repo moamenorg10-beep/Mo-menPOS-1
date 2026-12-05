@@ -259,6 +259,22 @@ internal fun appendStockAuditBackupSections(
     }
     root.put("unitConversions", unitConversionsArr)
 
+    val taxRatesArr = JSONArray()
+    for (item in data.taxRates) {
+        val obj = JSONObject()
+        obj.put("id", item.id)
+        obj.put("name", item.name)
+        obj.put("kind", item.kind)
+        obj.put("rateValue", item.rateValue)
+        obj.put("isDefault", item.isDefault)
+        obj.put("isActive", item.isActive)
+        obj.put("deletedAt", item.deletedAt ?: JSONObject.NULL)
+        obj.put("updatedAt", item.updatedAt)
+        obj.put("uuid", item.uuid)
+        taxRatesArr.put(obj)
+    }
+    root.put("taxRates", taxRatesArr)
+
     // المرحلة 7-ب: مرتجع المشتريات وسجل التدقيق
     val purchaseReturnsArr = JSONArray()
     for (item in data.purchaseReturnTransactions) {

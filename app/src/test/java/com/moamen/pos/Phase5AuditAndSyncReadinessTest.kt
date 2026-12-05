@@ -124,6 +124,7 @@ class Phase5AuditAndSyncReadinessTest : StockTestBase() {
                 "unit_conversions",
                 "customer_phones",
                 "customer_addresses",
+                "tax_rates",
             )
         assertEquals(planned, SyncPolicy.syncedTables.toSet())
         // المحلي فقط بقرار الخطة
@@ -172,6 +173,7 @@ class Phase5AuditAndSyncReadinessTest : StockTestBase() {
                 "unit_conversions",
                 "customer_phones",
                 "customer_addresses",
+                "tax_rates",
             )
         assertEquals(expected, SyncPolicy.updatedAtTables.toSet())
         for (table in SyncPolicy.updatedAtTables) assertTrue("$table بلا updatedAt", "updatedAt" in columns(table))

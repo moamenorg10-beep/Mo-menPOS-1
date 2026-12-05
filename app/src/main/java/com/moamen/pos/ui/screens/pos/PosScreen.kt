@@ -34,6 +34,7 @@ import com.moamen.pos.R
 import com.moamen.pos.data.model.DiscountType
 import com.moamen.pos.data.model.OrderType
 import com.moamen.pos.domain.feature.FeatureId
+import com.moamen.pos.domain.pricing.CartPricing
 import com.moamen.pos.ui.icons.Warning
 import com.moamen.pos.ui.screens.barcode.BarcodeScannerModal
 import com.moamen.pos.ui.theme.Red300
@@ -45,7 +46,6 @@ import com.moamen.pos.ui.viewmodel.CustomersViewModel
 import com.moamen.pos.ui.viewmodel.PosViewModel
 import com.moamen.pos.ui.viewmodel.ProductsViewModel
 import com.moamen.pos.ui.viewmodel.ShiftsViewModel
-import com.moamen.pos.util.Money
 import org.koin.androidx.compose.koinViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -101,20 +101,10 @@ fun PosScreen(
         }
     }
 
-    // إجمالي الفاتورة الحالي بنفس قواعد PosRepository.checkout (خصم -> ضريبة -> توصيل)
+    // إجمالي الفاتورة الحالي: نفس CartPricing الذي يحسب به المستودع (خصم -> ضريبة لكل بند -> توصيل)
     fun currentOrderTotal(): Long {
-        val itemsSubtotal = cart.sumOf { it.subtotal }
-        val orderDiscountAmount =
-            when (orderDiscountType) {
-                DiscountType.PERCENTAGE -> Money.percentageDiscount(itemsSubtotal, orderDiscountValue)
-                DiscountType.FIXED -> Money.fromPounds(orderDiscountValue).coerceAtMost(itemsSubtotal)
-                else -> 0L
-            }
-        val taxableSubtotal = (itemsSubtotal - orderDiscountAmount).coerceAtLeast(0L)
-        val taxRatePercent = if (appSettings.taxRate <= 1.0 && appSettings.taxRate > 0.0) appSettings.taxRate * 100.0 else appSettings.taxRate
-        val tax = Money.calculateTax(taxableSubtotal, taxRatePercent)
         val deliveryFeeVal = if (orderType == OrderType.DELIVERY) deliveryFee.coerceAtLeast(0L) else 0L
-        return taxableSubtotal + tax + deliveryFeeVal
+        return CartPricing.price(cart, orderDiscountType, orderDiscountValue, deliveryFeeVal, viewModel.tax.context.value).total
     }
 
     // Sync input fields when selectedCustomer changes

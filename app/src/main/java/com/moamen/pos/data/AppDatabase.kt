@@ -45,6 +45,7 @@ import com.moamen.pos.data.model.SyncOutbox
 import com.moamen.pos.data.model.SyncPeer
 import com.moamen.pos.data.model.SyncPending
 import com.moamen.pos.data.model.SyncState
+import com.moamen.pos.data.model.TaxRate
 import com.moamen.pos.data.model.UnitConversion
 import com.moamen.pos.data.model.User
 import com.moamen.pos.data.model.VariantAttributeValue
@@ -95,6 +96,7 @@ import com.moamen.pos.data.model.VariantRecipe
         SyncPeer::class,
         SyncPending::class,
         SyncOutbox::class,
+        TaxRate::class,
     ],
     version = 1,
     // يُحفظ مخطط القاعدة في app/schemas (room.schemaLocation في app/build.gradle.kts)

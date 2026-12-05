@@ -193,6 +193,9 @@ class PosViewModel(
             currentUserId = { _currentUser.value?.id },
         ).also { it.startDraftSync() }
 
+    // ضريبة السلة: سياق الحساب الحي وإعفاء الفاتورة ومزامنة النسبة الافتراضية (docs/TAX_MODEL.md)
+    internal val tax = TaxCartOperations.create(viewModelScope, container.taxRepository, cartState, permissions, _appSettings, application)
+
     /** الإرسال للمطبخ بدفعات والإلغاء بعد الإرسال (المرحلة 5). */
     internal val kitchen get() = cartOps.kitchen
 

@@ -107,7 +107,9 @@ open class PrinterTicketsAndLabels : PrinterEscPosCommands() {
             sb.appendLine(columns("رسوم التوصيل:", "+${Money.format(order.deliveryFee)} $currencySymbol"))
         }
         if (settings.showTaxRow) {
-            sb.appendLine(columns("ضريبة القيمة المضافة:", "${Money.format(order.taxAmount)} $currencySymbol"))
+            for (line in receiptTaxLines(order, items, "ضريبة القيمة المضافة:")) {
+                sb.appendLine(columns(line.label, "${Money.format(line.amount)} $currencySymbol"))
+            }
         }
         sb.appendLine(columns("الإجمالي النهائي:", "${Money.format(order.totalAmount)} $currencySymbol"))
         sb.appendLine(doubleSepLine)

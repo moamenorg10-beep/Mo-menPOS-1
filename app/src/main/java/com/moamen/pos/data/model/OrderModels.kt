@@ -104,6 +104,8 @@ data class Order(
     val tableNumber: String? = null,
     /** وقت تحضير الطلب بالثواني لو الشيف عدّله يدوياً (من غير ما يمس وقت المنتج). null = محسوب من أطول بند. */
     val prepSecondsOverride: Int? = null,
+    /** الفاتورة معفاة من الضريبة بالكامل (سببها في audit_log). */
+    @ColumnInfo(defaultValue = "0") val taxExempt: Boolean = false,
 ) {
     companion object {
         private const val EMPTY_STRING = ""
@@ -173,7 +175,23 @@ data class OrderItem(
     val kitchenReadyAt: Long? = null,
     /** وقت إلغاء البند بعد إرساله للمطبخ. البند ما بيتمسحش ويفضل ظاهر ملغي (المسؤول والسبب في سجل التدقيق). null = مش ملغي. */
     val kitchenCancelledAt: Long? = null,
+    /**
+     * لقطة الضريبة وقت البيع (docs/TAX_MODEL.md). [taxKind] فارغ = فاتورة قديمة بلا لقطة. [taxValue] أجزاء من عشرة آلاف
+     * للنسبة أو قرش للوحدة للمبلغ الثابت. [taxNetAmount] صافي البند بدون ضريبة بعد كل الخصومات، و[taxAmount] ضريبته.
+     */
+    @ColumnInfo(defaultValue = "") val taxKind: String = "",
+    @ColumnInfo(defaultValue = "0") val taxValue: Long = 0L,
+    @ColumnInfo(defaultValue = "") val taxName: String = "",
+    @ColumnInfo(defaultValue = "0") val taxNetAmount: Long = 0L,
+    @ColumnInfo(defaultValue = "0") val taxAmount: Long = 0L,
+    @ColumnInfo(defaultValue = "0") val priceIncludesTax: Boolean = false,
 ) {
+    /** للبند لقطة ضريبة (فاتورة أُنشئت بعد نموذج الضريبة المتعدد). */
+    val hasTaxSnapshot: Boolean get() = taxKind.isNotEmpty()
+
+    /** إجمالي البند بعد الخصومات مع الضريبة. صحيح لبنود اللقطة فقط. */
+    val taxSnapshotTotal: Long get() = taxNetAmount + taxAmount
+
     /** قائمة أسماء الإضافات بعد فك التجميع. */
     val addonNames: List<String>
         get() = addonsText.split("|").map { it.trim() }.filter { it.isNotEmpty() }

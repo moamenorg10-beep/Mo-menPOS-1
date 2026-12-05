@@ -54,6 +54,7 @@ internal class CatalogOperations(
         recipeIngredients: List<Pair<Long, Long>>,
         imageUri: String = "",
         prepTimeSeconds: Int? = null,
+        tax: ProductTaxChoice = ProductTaxChoice(),
         onResult: (Boolean, String?) -> Unit = { _, _ -> },
     ) {
         if (!permissions.has(Permission.INVENTORY)) return
@@ -70,6 +71,8 @@ internal class CatalogOperations(
                             barcode = generatedBarcode,
                             imageUri = imageUri,
                             prepTimeSeconds = prepTimeSeconds,
+                            taxRateId = tax.taxRateId,
+                            priceIncludesTax = tax.priceIncludesTax,
                             description = description.trim(),
                             unit = unit,
                             trackingMode = trackingMode,

@@ -11,7 +11,8 @@ import java.math.BigInteger
 // ------------------------------------------------------------------
 
 /**
- * يوزّع ضريبة كل فاتورة على بنودها بنسبة قيمة البند بعد خصمه (الكمية × السعر − خصم البند)، ثم يجمع بحسب الصنف.
+ * يجمع ضريبة كل صنف بحسب الصنف: بنود الفواتير الجديدة من لقطتها المحفوظة (الصافي والضريبة كما سُجِّلا)،
+ * والفواتير القديمة بلا لقطة تُوزَّع ضريبتها على بنودها بنسبة قيمة البند بعد خصمه (الكمية × السعر − خصم البند).
  * القسمة بالتقريب للأسفل وآخر بند يأخذ الباقي، فمجموع حصص الفاتورة = ضريبتها بالقرش بلا فرق تقريب.
  * فاتورة قيم بنودها صفر تُوزَّع ضريبتها بالتساوي.
  */
@@ -25,6 +26,16 @@ internal fun SalesStoreReports.allocateItemTax(rows: List<TaxItemRow>): List<Ite
     }
     val byProduct = LinkedHashMap<Long, Acc>()
     rows.groupBy { it.orderId }.values.forEach { group ->
+        if (group.all { it.taxKind.isNotEmpty() }) {
+            // لقطة محفوظة وقت البيع: الصافي والضريبة كما سُجِّلا، بلا توزيع
+            group.forEach { row ->
+                val acc = byProduct.getOrPut(row.productId) { Acc(row.productName) }
+                acc.qty += row.quantity
+                acc.net += row.taxNetAmount
+                acc.tax += row.itemTax
+            }
+            return@forEach
+        }
         val tax = group.first().orderTax
         val nets = group.map { (Money.multiplyPriceByQty(it.unitPrice, it.quantity) - it.discountAmount).coerceAtLeast(0L) }
         val sumNet = nets.sum()
@@ -74,9 +85,11 @@ internal fun SalesStoreReports.taxByItem(
         )
     val notes =
         mutableListOf(
-            "الضريبة موزّعة على بنود كل فاتورة بنسبة قيمة البند بعد خصمه؛ خصم الفاتورة ورسوم التوصيل خارج أساس التوزيع.",
+            "الفواتير الجديدة: الصافي والضريبة من لقطة كل بند وقت البيع (بعد خصم البند وحصته من خصم الفاتورة).",
         )
-    def.limitationAr?.let { notes.add("قيد البيانات: $it") }
+    if (rows.any { it.taxKind.isEmpty() }) {
+        notes.add("فواتير ما قبل نظام النسب: ضريبة الفاتورة موزّعة على بنودها بنسبة قيمة البند بعد خصمه.")
+    }
 
     val shares = allocateItemTax(rows)
     val unallocated = salesTax - shares.sumOf { it.tax }

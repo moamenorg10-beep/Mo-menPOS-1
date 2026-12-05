@@ -550,7 +550,7 @@ object ReceiptBitmapRenderer {
             val totals =
                 buildList {
                     if (settings.showDiscountRow) add(TotalRow("الخصم:", money(order.discountAmount)))
-                    if (settings.showTaxRow) add(TotalRow("الضريبة:", money(order.taxAmount)))
+                    if (settings.showTaxRow) receiptTaxLines(order, items, "الضريبة:").forEach { add(TotalRow(it.label, money(it.amount))) }
                     if (order.deliveryFee > 0L) add(TotalRow("التوصيل:", money(order.deliveryFee)))
                     add(TotalRow("الإجمالي:", money(order.totalAmount), highlight = true))
                 }

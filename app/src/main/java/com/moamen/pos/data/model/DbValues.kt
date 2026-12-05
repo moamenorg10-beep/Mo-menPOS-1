@@ -1,6 +1,8 @@
 // القيم النصية المسموحة لأعمدة الحالة والنوع، في مكان واحد. (المرحلة 6 من خطة قاعدة البيانات)
 package com.moamen.pos.data.model
 
+import com.moamen.pos.domain.pricing.TaxKinds
+
 /*
  * لماذا ثوابت `const val` وليس `enum class` + TypeConverter؟
  *  - الأعمدة تبقى `TEXT` بنفس القيم المخزَّنة اليوم، فلا يتغير شكل أي استعلام SQL ولا صيغة النسخ الاحتياطي.
@@ -280,6 +282,8 @@ object DbValues {
             EnumRule("cash_transactions", "category", CashCategory.ALL),
             EnumRule("shifts", "status", ShiftStatus.ALL),
             EnumRule("users", "role", UserRole.ALL),
+            // الضريبة (المرحلة 1): نوع النسبة. أعمدة taxKind على البنود خارج القواعد عمداً: الفارغ فيها = فاتورة قديمة بلا لقطة
+            EnumRule("tax_rates", "kind", TaxKinds.ALL),
         )
 
     /** (الجدول، العمود) يجب أن يكون **أكبر من صفر** (كميات ومبالغ لا معنى لصفرها). */
@@ -321,6 +325,13 @@ object DbValues {
             NumericRule("purchase_items", "unitCostMilli"),
             NumericRule("purchase_items", "totalCost"),
             NumericRule("cash_transactions", "amount"),
+            // لقطة الضريبة ونسب الضريبة: كلها صفر أو أكبر
+            NumericRule("tax_rates", "rateValue"),
+            NumericRule("order_items", "taxValue"),
+            NumericRule("order_items", "taxNetAmount"),
+            NumericRule("order_items", "taxAmount"),
+            NumericRule("return_items", "taxValue"),
+            NumericRule("return_items", "refundTaxAmount"),
         )
 
     internal fun matchOrFallback(

@@ -32,6 +32,7 @@ import com.moamen.pos.data.model.StockBatch
 import com.moamen.pos.data.model.StockItem
 import com.moamen.pos.data.model.StockMovement
 import com.moamen.pos.data.model.Supplier
+import com.moamen.pos.data.model.TaxRate
 import com.moamen.pos.data.model.UnitConversion
 import com.moamen.pos.data.model.User
 import com.moamen.pos.data.model.VariantAttributeValue
@@ -102,6 +103,7 @@ object BackupHelper {
         val variantAttributeValues: List<VariantAttributeValue> = emptyList(),
         val variantRecipes: List<VariantRecipe> = emptyList(),
         val unitConversions: List<UnitConversion> = emptyList(),
+        val taxRates: List<TaxRate> = emptyList(),
         val customerPayments: List<CustomerPayment> = emptyList(),
         val customerPhones: List<CustomerPhone> = emptyList(),
         val customerAddresses: List<CustomerAddress> = emptyList(),

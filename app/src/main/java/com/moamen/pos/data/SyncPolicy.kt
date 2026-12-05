@@ -96,6 +96,7 @@ object SyncPolicy {
             "recipes" to TablePolicy(synced, Conflict.LAST_WRITE_WINS),
             "order_item_ingredients" to TablePolicy(synced, Conflict.IMMUTABLE_AFTER_CREATE),
             "unit_conversions" to TablePolicy(synced, Conflict.LAST_WRITE_WINS),
+            "tax_rates" to TablePolicy(synced, Conflict.LAST_WRITE_WINS),
             "customer_phones" to TablePolicy(synced, Conflict.LAST_WRITE_WINS),
             "customer_addresses" to TablePolicy(synced, Conflict.LAST_WRITE_WINS),
         )
@@ -123,6 +124,7 @@ object SyncPolicy {
             "product_addons",
             "recipes",
             "unit_conversions",
+            "tax_rates",
             "customer_phones",
             "customer_addresses",
         )

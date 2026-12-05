@@ -191,6 +191,7 @@ fun CreateReturnTab(
                 order = order,
                 orderItems = orderItems,
                 returnedQuantities = returnedQuantities,
+                alreadyReturned = orderItems.associate { it.id to (it.quantity - (maxQuantities[it.id] ?: it.quantity)).coerceAtLeast(0L) },
                 currency = currency,
                 viewModel = returnsViewModel,
                 onConfirmRequest = { showConfirmDialog = true },

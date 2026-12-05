@@ -172,7 +172,9 @@ object PrinterConfigManager : PrinterTicketsAndLabels() {
                 writeLine(columns("رسوم التوصيل:", "+${Money.format(order.deliveryFee)} $currencySymbol"))
             }
             if (settings.receiptShowTax) {
-                writeLine(columns("ضريبة القيمة المضافة:", "${Money.format(order.taxAmount)} $currencySymbol"))
+                for (line in receiptTaxLines(order, items, "ضريبة القيمة المضافة:")) {
+                    writeLine(columns(line.label, "${Money.format(line.amount)} $currencySymbol"))
+                }
             }
 
             writeBytes(CMD_BOLD_ON)

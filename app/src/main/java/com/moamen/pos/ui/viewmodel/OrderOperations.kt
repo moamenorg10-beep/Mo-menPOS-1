@@ -228,5 +228,6 @@ internal class OrderOperations(
         order: Order,
         orderItems: List<OrderItem>,
         quantities: Map<Long, Long>,
-    ): Long = repository.calculateReturnRefundAmount(order, orderItems, quantities)
+        alreadyReturned: Map<Long, Long> = emptyMap(),
+    ): Long = repository.calculateReturnRefundAmount(order, orderItems, quantities, alreadyReturned)
 }

@@ -75,6 +75,7 @@ internal fun readOrders(root: JSONObject): MutableList<Order> {
                     deletedAt = optLongOrNull(obj, "deletedAt"),
                     tableNumber = TableNumbers.normalize(optStringOrNull(obj, "tableNumber")),
                     prepSecondsOverride = optNonNegativeIntOrNull(obj, "prepSecondsOverride"),
+                    taxExempt = obj.optBoolean("taxExempt", false),
                 ),
             )
         }
@@ -111,6 +112,12 @@ internal fun readOrderItems(root: JSONObject): MutableList<OrderItem> {
                     kitchenSentAt = optLongOrNull(obj, "kitchenSentAt"),
                     kitchenReadyAt = optLongOrNull(obj, "kitchenReadyAt"),
                     kitchenCancelledAt = optLongOrNull(obj, "kitchenCancelledAt"),
+                    taxKind = obj.optString("taxKind", ""),
+                    taxValue = obj.optLong("taxValue", 0L),
+                    taxName = obj.optString("taxName", ""),
+                    taxNetAmount = optMoney(obj, "taxNetAmount"),
+                    taxAmount = optMoney(obj, "taxAmount"),
+                    priceIncludesTax = obj.optBoolean("priceIncludesTax", false),
                 ),
             )
         }
@@ -364,6 +371,10 @@ internal fun readReturnItems(root: JSONObject): MutableList<ReturnItem> {
                     addonsText = obj.optString("addonsText", ""),
                     uuid = optUuid(obj),
                     deletedAt = optLongOrNull(obj, "deletedAt"),
+                    refundTaxAmount = optMoney(obj, "refundTaxAmount"),
+                    taxKind = obj.optString("taxKind", ""),
+                    taxValue = obj.optLong("taxValue", 0L),
+                    taxName = obj.optString("taxName", ""),
                 ),
             )
         }

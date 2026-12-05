@@ -20,6 +20,7 @@ import com.moamen.pos.data.model.OrderItemIngredient
 import com.moamen.pos.data.model.OrderStatus
 import com.moamen.pos.data.model.VariantStockMode
 import com.moamen.pos.data.paymentSplit
+import com.moamen.pos.domain.pricing.TaxLineResult
 import com.moamen.pos.util.AppDateFormatter
 import com.moamen.pos.util.Money
 import kotlinx.coroutines.flow.Flow
@@ -131,6 +132,8 @@ interface OrderDao :
         enableAutoBomDeduction: Boolean = true,
         blockExpiredSales: Boolean = false,
         enableLoyaltyPoints: Boolean = true,
+        taxLines: List<TaxLineResult>? = null,
+        taxExemptReason: String = "",
     ): Long {
         if (cartItems.isEmpty() || order.totalAmount < 0L ||
             order.taxAmount < 0L ||
@@ -147,6 +150,10 @@ interface OrderDao :
         ) {
             return -1L
         }
+
+        // لقطة الضريبة تطابق الفاتورة بالقرش، والإعفاء يحتاج سبباً مكتوباً يُحفظ في سجل التدقيق
+        if (!taxLinesConsistent(taxLines, cartItems.size, order)) return -1L
+        if (order.taxExempt && taxExemptReason.isBlank()) return -1L
 
         val loyaltyCustomer = order.customerId?.takeIf { it > 0L }?.let { getCustomerById(it) }
         // الآجل يحتاج عميلاً مسجلاً (حماية على مستوى المعاملة، لا الواجهة فقط)
@@ -285,8 +292,19 @@ interface OrderDao :
                 pointsRedeemed = redeemedPoints,
             )
         val orderId = insertOrder(numberedOrder)
+        if (numberedOrder.taxExempt) {
+            logAudit(
+                action = AuditAction.TAX_EXEMPT,
+                entityType = AuditEntity.ORDER,
+                entityId = orderId,
+                userId = numberedOrder.userId,
+                details = taxExemptReason.trim(),
+                shiftId = numberedOrder.shiftId,
+            )
+        }
         val orderItems =
             cartItems.mapIndexed { i, ci ->
+                val tax = taxLines?.get(i)
                 OrderItem(
                     orderId = orderId,
                     productId = ci.product.id,
@@ -306,7 +324,7 @@ interface OrderDao :
                     kitchenSentAt = ci.kitchenSentAt,
                     kitchenReadyAt = ci.kitchenReadyAt,
                     kitchenCancelledAt = ci.kitchenCancelledAt,
-                )
+                ).withTaxSnapshot(tax)
             }
         val orderItemIds = insertOrderItems(orderItems)
 
@@ -377,6 +395,8 @@ interface OrderDao :
         blockExpiredSales: Boolean = false,
         enableLoyaltyPoints: Boolean = true,
         userId: Long? = null,
+        taxLines: List<TaxLineResult>? = null,
+        taxExemptReason: String = "",
     ): Long {
         if (!executeCancelOrderTransaction(oldOrderId, "تم استبدالها بعد تعديل الفاتورة", userId)) return -1L
         val newOrderId =
@@ -388,6 +408,8 @@ interface OrderDao :
                 enableAutoBomDeduction = enableAutoBomDeduction,
                 blockExpiredSales = blockExpiredSales,
                 enableLoyaltyPoints = enableLoyaltyPoints,
+                taxLines = taxLines,
+                taxExemptReason = taxExemptReason,
             )
         check(newOrderId > 0L) { "order_edit_checkout_failed" }
         return newOrderId

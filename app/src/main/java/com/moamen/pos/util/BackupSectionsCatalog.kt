@@ -14,7 +14,9 @@ import com.moamen.pos.data.model.Recipe
 import com.moamen.pos.data.model.StockBatch
 import com.moamen.pos.data.model.StockItem
 import com.moamen.pos.data.model.StockMovement
+import com.moamen.pos.data.model.TaxRate
 import com.moamen.pos.data.model.UnitConversion
+import com.moamen.pos.domain.pricing.TaxKinds
 import com.moamen.pos.data.model.VariantAttributeValue
 import com.moamen.pos.data.model.VariantRecipe
 import com.moamen.pos.data.model.VariantStockMode
@@ -273,6 +275,29 @@ internal fun readVariantAttributeValues(root: JSONObject): MutableList<VariantAt
     return variantAttributeValues
 }
 
+/** نسب الضريبة. القسم غائب في النسخ القديمة (v1) فيُقرأ فارغاً، ويُنشأ الصف الافتراضي من الإعداد عند أول تشغيل. */
+internal fun readTaxRates(root: JSONObject): MutableList<TaxRate> {
+    val taxRates = mutableListOf<TaxRate>()
+    val arr = root.optJSONArray("taxRates") ?: return taxRates
+    for (i in 0 until arr.length()) {
+        val obj = arr.getJSONObject(i)
+        taxRates.add(
+            TaxRate(
+                id = obj.optLong("id", 0L),
+                name = obj.optString("name", ""),
+                kind = obj.optString("kind", TaxKinds.PERCENT),
+                rateValue = obj.optLong("rateValue", 0L),
+                isDefault = obj.optBoolean("isDefault", false),
+                isActive = obj.optBoolean("isActive", true),
+                deletedAt = optLongOrNull(obj, "deletedAt"),
+                updatedAt = obj.optLong("updatedAt", System.currentTimeMillis()),
+                uuid = optUuid(obj),
+            ),
+        )
+    }
+    return taxRates
+}
+
 internal fun readUnitConversions(root: JSONObject): MutableList<UnitConversion> {
     val unitConversions = mutableListOf<UnitConversion>()
     val unitConversionsArr = root.optJSONArray("unitConversions")
@@ -385,6 +410,8 @@ internal fun readCategoriesAndProducts(root: JSONObject): CategoriesAndProducts 
                     uuid = optUuid(obj),
                     hlc = obj.optLong("hlc", 0L),
                     prepTimeSeconds = optNonNegativeIntOrNull(obj, "prepTimeSeconds"),
+                    taxRateId = optLongOrNull(obj, "taxRateId"),
+                    priceIncludesTax = obj.optBoolean("priceIncludesTax", false),
                 ),
             )
         }

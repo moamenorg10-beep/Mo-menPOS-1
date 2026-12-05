@@ -21,6 +21,7 @@ import java.util.TimeZone
 /** تنسيق التواريخ للتقارير (أرقام لاتينية مثل Money.format) ومساعدات حدود اليوم والشهر. */
 class ReportFormats(
     val zone: TimeZone = TimeZone.getDefault(),
+    val taxLabels: TaxReturnLabels = TaxReturnLabels(),
 ) {
     internal val dayFormat = AppDateFormatter("yyyy/MM/dd", Locale.US, zone)
     internal val shortDayFormat = AppDateFormatter("MM/dd", Locale.US, zone)

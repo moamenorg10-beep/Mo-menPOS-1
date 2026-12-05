@@ -58,6 +58,9 @@ object AuditAction {
     const val SALE_RETURN = "SALE_RETURN"
     const val PURCHASE_RETURN = "PURCHASE_RETURN"
     const val PRICE_CHANGE = "PRICE_CHANGE"
+
+    /** فاتورة أُعفيت من الضريبة (السبب في details). */
+    const val TAX_EXEMPT = "TAX_EXEMPT"
     const val SHIFT_OPEN = "SHIFT_OPEN"
     const val SHIFT_CLOSE = "SHIFT_CLOSE"
     const val SHIFT_DELETE = "SHIFT_DELETE"

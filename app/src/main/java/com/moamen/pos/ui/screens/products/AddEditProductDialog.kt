@@ -65,6 +65,7 @@ import com.moamen.pos.ui.icons.ShoppingBag
 import com.moamen.pos.ui.screens.barcode.BarcodeInputField
 import com.moamen.pos.ui.screens.barcode.BarcodeScannerModal
 import com.moamen.pos.ui.theme.PosDanger
+import com.moamen.pos.ui.viewmodel.ProductTaxChoice
 import com.moamen.pos.util.AppDispatchers
 import com.moamen.pos.util.ImageStorage
 import com.moamen.pos.util.Money
@@ -111,6 +112,8 @@ fun AddEditProductDialog(
         imageUri: String,
         /** وقت التحضير بالثواني، أو null من غير وقت. */
         prepTimeSeconds: Int?,
+        /** نسبة ضريبة المنتج وهل سعره شامل الضريبة. */
+        tax: ProductTaxChoice,
     ) -> Unit,
 ) {
     val product = productView?.product
@@ -128,6 +131,7 @@ fun AddEditProductDialog(
     var description by remember { mutableStateOf(product?.description ?: "") }
     var prepTimeInput by remember { mutableStateOf(PrepTimeInput.toMinutesText(product?.prepTimeSeconds)) }
     val prepTime = PrepTimeInput.parse(prepTimeInput)
+    var taxChoice by remember { mutableStateOf(ProductTaxChoice(product?.taxRateId, product?.priceIncludesTax ?: false)) }
     var trackingMode by remember { mutableStateOf(product?.trackingMode ?: "SIMPLE") }
     var variantsEnabled by rememberSaveable { mutableStateOf(false) }
     var variantAttributesInput by rememberSaveable { mutableStateOf("") }
@@ -389,6 +393,7 @@ fun AddEditProductDialog(
                 if (enableKitchenDisplay) {
                     item { ProductPrepTimeField(prepTimeInput) { prepTimeInput = it } }
                 }
+                item { ProductTaxSection(taxChoice) { taxChoice = it } }
             }
         },
         confirmButton = {
@@ -435,6 +440,7 @@ fun AddEditProductDialog(
                     drafts,
                     imagePath,
                     (prepTime as? PrepTimeInput.Parsed.Value)?.seconds,
+                    taxChoice,
                 )
             }, enabled = canSaveVariants && !imageBusy && prepTime !is PrepTimeInput.Parsed.Invalid) {
                 Text(stringResource(R.string.common_save))

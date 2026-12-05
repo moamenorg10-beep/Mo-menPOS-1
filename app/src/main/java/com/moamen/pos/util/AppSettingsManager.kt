@@ -8,6 +8,7 @@ import com.moamen.pos.domain.feature.FeatureGate
 import com.moamen.pos.domain.feature.FeatureId
 import com.moamen.pos.domain.feature.SectorModules
 import com.moamen.pos.domain.feature.withSectorModules
+import com.moamen.pos.domain.pricing.TaxRoundingModes
 import com.moamen.pos.domain.pricing.sanitizeStoredVatRate
 
 private const val EMPTY_STRING = ""
@@ -44,6 +45,12 @@ data class AppSettings(
     // --- 4. POS & Sales Features ---
     val enableVatTax: Boolean = true,
     val vatRatePercent: Double = 14.0,
+    // نظام النسب المتعددة (docs/TAX_MODEL.md): مطفأ افتراضياً فيبقى سلوك المتاجر القائمة (نسبة واحدة وسعر غير شامل)
+    val enableMultiTaxRates: Boolean = false,
+    // PER_INVOICE (الافتراضي، يطابق الحساب القديم) أو PER_LINE
+    val taxRoundingMode: String = "PER_INVOICE",
+    // إعفاء فاتورة من الضريبة بسبب مكتوب؛ مطفأ افتراضياً ويحتاج صلاحية المدير
+    val enableTaxExemption: Boolean = false,
     val enableManualDiscount: Boolean = true,
     val enableCustomerTableInput: Boolean = true,
     val enableQuickCashCheckout: Boolean = true,
@@ -218,6 +225,9 @@ object AppSettingsManager {
             enableWarehousePrinting = prefs.getBoolean("enableWarehousePrinting", false),
             enableAutoDiscovery = prefs.getBoolean("enableAutoDiscovery", false),
             enableCallerId = prefs.getBoolean("enableCallerId", true),
+            enableMultiTaxRates = prefs.getBoolean("enableMultiTaxRates", false),
+            taxRoundingMode = TaxRoundingModes.normalize(prefs.getString("taxRoundingMode", null)),
+            enableTaxExemption = prefs.getBoolean("enableTaxExemption", false),
             autoBackupEnabled = prefs.getBoolean("autoBackupEnabled", false),
             autoBackupOnLaunch = prefs.getBoolean("autoBackupOnLaunch", true),
             autoBackupOnExit = prefs.getBoolean("autoBackupOnExit", false),
@@ -310,6 +320,9 @@ object AppSettingsManager {
             putBoolean("enableWarehousePrinting", settings.enableWarehousePrinting)
             putBoolean("enableAutoDiscovery", settings.enableAutoDiscovery)
             putBoolean("enableCallerId", settings.enableCallerId)
+            putBoolean("enableMultiTaxRates", settings.enableMultiTaxRates)
+            putString("taxRoundingMode", TaxRoundingModes.normalize(settings.taxRoundingMode))
+            putBoolean("enableTaxExemption", settings.enableTaxExemption)
 
             putBoolean("autoBackupEnabled", settings.autoBackupEnabled)
             putBoolean("autoBackupOnLaunch", settings.autoBackupOnLaunch)

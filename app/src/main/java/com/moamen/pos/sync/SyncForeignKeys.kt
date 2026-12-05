@@ -9,6 +9,7 @@ internal val SYNC_FOREIGN_KEYS: Map<String, List<ForeignKeyDef>> =
             listOf(
                 ForeignKeyDef("categoryId", "categories", "categoryUuid", nullable = true),
                 ForeignKeyDef("stockItemId", "stock_items", "stockItemUuid", nullable = true),
+                ForeignKeyDef("taxRateId", "tax_rates", "taxRateUuid", nullable = true),
             ),
         "product_attribute_values" to
             listOf(

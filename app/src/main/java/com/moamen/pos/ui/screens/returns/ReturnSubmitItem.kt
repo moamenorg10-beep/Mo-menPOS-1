@@ -43,6 +43,7 @@ fun LazyListScope.ReturnSubmitItem(
     order: Order,
     orderItems: List<OrderItem>,
     returnedQuantities: MutableMap<Long, Long>,
+    alreadyReturned: Map<Long, Long>,
     currency: String,
     viewModel: ReturnsViewModel,
     onConfirmRequest: () -> Unit,
@@ -56,6 +57,7 @@ fun LazyListScope.ReturnSubmitItem(
                 order,
                 orderItems,
                 returnedQuantities,
+                alreadyReturned,
             )
         val totalItemsCount = returnedQuantities.values.sum()
 

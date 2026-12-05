@@ -52,6 +52,8 @@ internal fun appendCoreSalesBackupSections(
         obj.put("uuid", item.uuid)
         obj.put("hlc", item.hlc)
         obj.put("prepTimeSeconds", item.prepTimeSeconds ?: JSONObject.NULL)
+        obj.put("taxRateId", item.taxRateId ?: JSONObject.NULL)
+        obj.put("priceIncludesTax", item.priceIncludesTax)
         productsArr.put(obj)
     }
     root.put("products", productsArr)
@@ -111,6 +113,7 @@ internal fun appendCoreSalesBackupSections(
         obj.put("deletedAt", item.deletedAt ?: JSONObject.NULL)
         obj.put("tableNumber", item.tableNumber ?: JSONObject.NULL)
         obj.put("prepSecondsOverride", item.prepSecondsOverride ?: JSONObject.NULL)
+        obj.put("taxExempt", item.taxExempt)
         ordersArr.put(obj)
     }
     root.put("orders", ordersArr)
@@ -140,6 +143,12 @@ internal fun appendCoreSalesBackupSections(
         obj.put("kitchenSentAt", item.kitchenSentAt ?: JSONObject.NULL)
         obj.put("kitchenReadyAt", item.kitchenReadyAt ?: JSONObject.NULL)
         obj.put("kitchenCancelledAt", item.kitchenCancelledAt ?: JSONObject.NULL)
+        obj.put("taxKind", item.taxKind)
+        obj.put("taxValue", item.taxValue)
+        obj.put("taxName", item.taxName)
+        obj.put("taxNetAmount", item.taxNetAmount)
+        obj.put("taxAmount", item.taxAmount)
+        obj.put("priceIncludesTax", item.priceIncludesTax)
         orderItemsArr.put(obj)
     }
     root.put("orderItems", orderItemsArr)
@@ -380,6 +389,10 @@ internal fun appendPartiesPurchasesBackupSections(
         obj.put("addonsText", item.addonsText)
         obj.put("uuid", item.uuid)
         obj.put("deletedAt", item.deletedAt ?: JSONObject.NULL)
+        obj.put("refundTaxAmount", item.refundTaxAmount)
+        obj.put("taxKind", item.taxKind)
+        obj.put("taxValue", item.taxValue)
+        obj.put("taxName", item.taxName)
         returnItemsArr.put(obj)
     }
     root.put("returnItems", returnItemsArr)

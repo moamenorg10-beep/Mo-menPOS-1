@@ -375,6 +375,7 @@ internal class CartOperations(
         _orderDiscountValue.value = 0.0
         _redeemedPoints.value = 0
         _editingOrderId.value = null
+        state.clearTaxExempt()
         state.tableNumber.value = null
         state.prepSecondsOverride.value = null
     }

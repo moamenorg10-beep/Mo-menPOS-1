@@ -48,10 +48,11 @@ interface StoreSalesDetailsQueries : ReportPeriodQueries {
         to: Long,
     ): List<CancelledOrderRow>
 
-    /** بنود الفواتير غير الملغاة ذات الضريبة فقط، لتوزيع ضريبة الفاتورة عليها (لا ضريبة مخزَّنة على البند). */
+    /** بنود الفواتير غير الملغاة ذات الضريبة: لقطة البند إن وُجدت، وإلا تُوزَّع ضريبة الفاتورة القديمة عليها. */
     @Query(
         "SELECT o.id AS orderId, o.taxAmount AS orderTax, oi.productId AS productId, oi.productName AS productName, " +
-            "oi.quantity AS quantity, oi.unitPrice AS unitPrice, oi.discountAmount AS discountAmount " +
+            "oi.quantity AS quantity, oi.unitPrice AS unitPrice, oi.discountAmount AS discountAmount, " +
+            "oi.taxKind AS taxKind, oi.taxNetAmount AS taxNetAmount, oi.taxAmount AS itemTax " +
             "FROM orders o JOIN order_items oi ON oi.orderId = o.id " +
             "WHERE o.createdAt BETWEEN :from AND :to AND o.status != 'CANCELLED' AND o.deletedAt IS NULL " +
             "AND oi.deletedAt IS NULL AND o.taxAmount > 0 ORDER BY o.id, oi.id",

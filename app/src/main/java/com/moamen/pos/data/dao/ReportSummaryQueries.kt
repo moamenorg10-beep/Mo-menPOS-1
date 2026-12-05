@@ -90,7 +90,12 @@ interface ReportSummaryQueries {
 
     @Query(
         "SELECT rt.totalRefundAmount AS refund, o.totalAmount AS orderTotal, " +
-            "o.deliveryFee AS orderDeliveryFee, o.taxAmount AS orderTax " +
+            "o.deliveryFee AS orderDeliveryFee, o.taxAmount AS orderTax, " +
+            // ضريبة المرتجع من لقطات بنوده؛ null إن لم تكن كل بنوده بلقطة (فيُحسب نسبياً)
+            "CASE WHEN EXISTS(SELECT 1 FROM return_items ri WHERE ri.returnTransactionId = rt.id AND ri.deletedAt IS NULL) " +
+            "AND NOT EXISTS(SELECT 1 FROM return_items ri WHERE ri.returnTransactionId = rt.id AND ri.deletedAt IS NULL " +
+            "AND ri.taxKind = '') THEN (SELECT COALESCE(SUM(ri.refundTaxAmount), 0) FROM return_items ri " +
+            "WHERE ri.returnTransactionId = rt.id AND ri.deletedAt IS NULL) ELSE NULL END AS refundTax " +
             "FROM return_transactions rt LEFT JOIN orders o ON o.id = rt.orderId " +
             "WHERE rt.createdAt BETWEEN :from AND :to AND rt.deletedAt IS NULL",
     )

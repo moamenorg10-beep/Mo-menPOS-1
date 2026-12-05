@@ -64,6 +64,10 @@ data class Product(
     val hlc: Long = 0L,
     /** وقت التحضير بالثواني (اختياري). null = المنتج ما بيدخلش في حساب وقت الطلب في شاشة التحضير. */
     val prepTimeSeconds: Int? = null,
+    /** نسبة الضريبة من tax_rates.id. null = النسبة الافتراضية. لا تُحترم إلا مع تفعيل النسب المتعددة (docs/TAX_MODEL.md). */
+    val taxRateId: Long? = null,
+    /** السعر المُدخل شامل الضريبة (تُستخرج منه لا تُضاف عليه). لا يُحترم إلا مع تفعيل النسب المتعددة. */
+    @ColumnInfo(defaultValue = "0") val priceIncludesTax: Boolean = false,
 )
 
 /**

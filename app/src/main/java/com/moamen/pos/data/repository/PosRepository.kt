@@ -37,6 +37,7 @@ import com.moamen.pos.data.model.Supplier
 import com.moamen.pos.data.model.UnitConversion
 import com.moamen.pos.data.model.User
 import com.moamen.pos.data.model.appResultOf
+import com.moamen.pos.domain.pricing.TaxContext
 import com.moamen.pos.util.BackupHelper
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
@@ -323,6 +324,8 @@ class PosRepository(
         enableLoyaltyPoints: Boolean = true,
         tableNumber: String? = null,
         prepSecondsOverride: Int? = null,
+        taxContext: TaxContext? = null,
+        taxExemptReason: String = "",
     ): Long =
         runCheckout(
             dao,
@@ -352,11 +355,10 @@ class PosRepository(
             enableLoyaltyPoints,
             tableNumber,
             prepSecondsOverride,
+            taxContext,
+            taxExemptReason,
         )
 
-    /**
-     * Process return/refund transaction
-     */
     suspend fun processReturn(
         order: Order,
         itemsToReturn: List<Pair<OrderItem, Long>>,
@@ -381,7 +383,8 @@ class PosRepository(
         order: Order,
         orderItems: List<OrderItem>,
         quantities: Map<Long, Long>,
-    ): Long = RefundCalculator.calculate(order, orderItems, quantities)
+        alreadyReturned: Map<Long, Long> = emptyMap(),
+    ): Long = RefundCalculator.calculate(order, orderItems, quantities, alreadyReturned)
 
     val allHeldInvoices: Flow<List<HeldInvoice>> = dao.getAllHeldInvoices()
 
@@ -410,9 +413,7 @@ class PosRepository(
         dao.deleteHeldInvoice(id)
     }
 
-    /**
-     * Cancels an order, restocks inventory ingredients and reverses cash safe
-     */
+    /** Cancels an order, restocks inventory ingredients and reverses cash safe. */
     suspend fun cancelOrder(
         orderId: Long,
         reason: String = "إلغاء بناء على طلب العميل",

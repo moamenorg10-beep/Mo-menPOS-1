@@ -135,6 +135,7 @@ private fun ProductCrudDialogs(
                 variants,
                 imageUri,
                 prepTime,
+                tax,
                 ->
                 val editedProduct = uiState.productToEdit
                 if (editedProduct != null) {
@@ -150,6 +151,8 @@ private fun ProductCrudDialogs(
                                 trackingMode = tMode,
                                 imageUri = imageUri,
                                 prepTimeSeconds = prepTime,
+                                taxRateId = tax.taxRateId,
+                                priceIncludesTax = tax.priceIncludesTax,
                             ),
                         categoryName = cat,
                         onResult = { ok, msg ->
@@ -169,6 +172,8 @@ private fun ProductCrudDialogs(
                                 trackingMode = tMode,
                                 imageUri = imageUri,
                                 prepTimeSeconds = prepTime,
+                                taxRateId = tax.taxRateId,
+                                priceIncludesTax = tax.priceIncludesTax,
                             ),
                         attributes = attributes,
                         variants = variants,
@@ -194,6 +199,7 @@ private fun ProductCrudDialogs(
                         businessType = bType,
                         imageUri = imageUri,
                         prepTimeSeconds = prepTime,
+                        tax = tax,
                         onResult = { ok, msg ->
                             if (!ok && msg != null) Toast.makeText(context, msg, Toast.LENGTH_LONG).show()
                         },

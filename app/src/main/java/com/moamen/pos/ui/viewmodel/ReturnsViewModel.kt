@@ -122,7 +122,8 @@ class ReturnsViewModel(
         order: Order,
         orderItems: List<OrderItem>,
         quantities: Map<Long, Long>,
-    ): Long = orderOps.calculateReturnRefundAmount(order, orderItems, quantities)
+        alreadyReturned: Map<Long, Long> = emptyMap(),
+    ): Long = orderOps.calculateReturnRefundAmount(order, orderItems, quantities, alreadyReturned)
 
     @JvmName("calculateReturnRefundAmountInt")
     fun calculateReturnRefundAmount(

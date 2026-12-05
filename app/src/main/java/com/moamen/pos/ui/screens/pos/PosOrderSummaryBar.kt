@@ -21,6 +21,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -31,12 +32,13 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.moamen.pos.R
 import com.moamen.pos.data.model.CartItem
-import com.moamen.pos.data.model.DiscountType
 import com.moamen.pos.data.model.OrderType
 import com.moamen.pos.data.model.PaymentMethod
 import com.moamen.pos.data.model.Shift
+import com.moamen.pos.domain.pricing.CartPricing
 import com.moamen.pos.ui.icons.ShoppingCart
 import com.moamen.pos.ui.theme.PosPrimary
 import com.moamen.pos.ui.theme.PosSuccess
@@ -82,17 +84,9 @@ fun PosOrderSummaryBar(
                         .navigationBarsPadding()
                         .padding(horizontal = 14.dp, vertical = 10.dp),
             ) {
-                val itemsSubtotal = cart.sumOf { it.subtotal }
-                val orderDiscountAmt: Long =
-                    when (orderDiscountType) {
-                        DiscountType.PERCENTAGE -> Money.percentageDiscount(itemsSubtotal, orderDiscountValue)
-                        DiscountType.FIXED -> Money.fromPounds(orderDiscountValue).coerceAtMost(itemsSubtotal)
-                        else -> 0L
-                    }
-                val taxable = (itemsSubtotal - orderDiscountAmt).coerceAtLeast(0L)
-                val effectiveTax = if (appSettings.enableVatTax) Money.calculateTax(taxable, appSettings.vatRatePercent) else 0L
-                val effectiveDelivery = if (orderType == OrderType.DELIVERY) deliveryFee else 0L
-                val estimatedTotal = taxable + effectiveTax + effectiveDelivery
+                val taxContext by viewModel.tax.context.collectAsStateWithLifecycle()
+                val effectiveDelivery = if (orderType == OrderType.DELIVERY) deliveryFee.coerceAtLeast(0L) else 0L
+                val estimatedTotal = CartPricing.price(cart, orderDiscountType, orderDiscountValue, effectiveDelivery, taxContext).total
 
                 Row(
                     modifier = Modifier.fillMaxWidth(),

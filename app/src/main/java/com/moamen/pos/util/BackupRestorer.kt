@@ -48,6 +48,7 @@ object BackupRestorer {
         val variantRecipes = readVariantRecipes(root)
         val variantAttributeValues = readVariantAttributeValues(root)
         val unitConversions = readUnitConversions(root)
+        val taxRates = readTaxRates(root)
         val purchaseReturnTransactions = readPurchaseReturnTransactions(root)
         val purchaseReturnItems = readPurchaseReturnItems(root)
         val auditLogs = readAuditLogs(root)
@@ -85,6 +86,7 @@ object BackupRestorer {
             variantAttributeValues = variantAttributeValues,
             variantRecipes = variantRecipes,
             unitConversions = unitConversions,
+            taxRates = taxRates,
             customerPayments = customerPayments,
             customerPhones = customerPhones,
             customerAddresses = customerAddresses,

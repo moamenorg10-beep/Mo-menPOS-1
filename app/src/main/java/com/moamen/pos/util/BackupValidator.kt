@@ -50,5 +50,17 @@ object BackupValidator {
         require(missingSections.isEmpty()) {
             "ملف النسخة الاحتياطية ناقص أو تالف. أقسام مفقودة: ${missingSections.joinToString()}"
         }
+        requireTaxRatesWhenReferenced(root)
+    }
+
+    /** نسخة قديمة بلا قسم النسب مقبولة، لكن منتجاً يشير إلى نسبة مع غياب القسم يعني ملفاً تالفاً (وإلا تُمسح النسب بصمت). */
+    private fun requireTaxRatesWhenReferenced(root: JSONObject) {
+        if (root.optJSONArray("taxRates") != null) return
+        val products = root.optJSONArray("products") ?: return
+        val referenced =
+            (0 until products.length()).any { i ->
+                products.optJSONObject(i)?.let { it.has("taxRateId") && !it.isNull("taxRateId") } == true
+            }
+        require(!referenced) { "Corrupt backup: products reference tax rates but the taxRates section is missing." }
     }
 }

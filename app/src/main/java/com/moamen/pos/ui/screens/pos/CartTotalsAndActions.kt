@@ -36,11 +36,11 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.moamen.pos.R
 import com.moamen.pos.data.model.CartItem
-import com.moamen.pos.data.model.DiscountType
-import com.moamen.pos.data.model.OrderType
 import com.moamen.pos.data.model.PaymentMethod
 import com.moamen.pos.data.model.Shift
 import com.moamen.pos.domain.feature.FeatureId
+import com.moamen.pos.domain.pricing.CartTotals
+import com.moamen.pos.domain.pricing.TaxContext
 import com.moamen.pos.ui.icons.PauseCircle
 import com.moamen.pos.ui.theme.Amber600
 import com.moamen.pos.ui.theme.PosPrimary
@@ -57,26 +57,15 @@ import kotlinx.coroutines.launch
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun CartTotalsSummary(
-    cart: List<CartItem>,
-    orderDiscountType: String,
-    orderDiscountValue: Double,
+    totals: CartTotals,
+    taxContext: TaxContext,
     appSettings: AppSettings,
-    orderType: String,
-    deliveryFee: Long,
 ) {
-    // 4. ملخص الحسابات والضريبة والدليفري والخصم
-    val itemsSubtotal = cart.sumOf { it.subtotal }
-    val itemDiscountsSum = cart.sumOf { it.itemDiscountAmount }
-    val orderDiscountAmt: Long =
-        when (orderDiscountType) {
-            DiscountType.PERCENTAGE -> Money.percentageDiscount(itemsSubtotal, orderDiscountValue)
-            DiscountType.FIXED -> Money.fromPounds(orderDiscountValue).coerceAtMost(itemsSubtotal)
-            else -> 0L
-        }
-    val taxable = (itemsSubtotal - orderDiscountAmt).coerceAtLeast(0L)
-    val tax = if (appSettings.enableVatTax) Money.calculateTax(taxable, appSettings.vatRatePercent) else 0L
-    val activeDeliveryFee = if (orderType == OrderType.DELIVERY) deliveryFee else 0L
-    val grandTotal = taxable + tax + activeDeliveryFee
+    // 4. ملخص الحسابات والضريبة والدليفري والخصم (كل الأرقام من CartPricing)
+    val itemDiscountsSum = totals.itemDiscounts
+    val orderDiscountAmt = totals.orderDiscount
+    val activeDeliveryFee = totals.deliveryFee
+    val grandTotal = totals.total
 
     Card(
         modifier = Modifier.fillMaxWidth(),
@@ -97,7 +86,7 @@ fun CartTotalsSummary(
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     fontSize = 12.sp,
                 )
-                Text("${Money.format(cart.sumOf { it.subtotalBeforeDiscount })} ${appSettings.currencySymbol}", fontSize = 12.sp)
+                Text("${Money.format(totals.subtotalBeforeDiscount)} ${appSettings.currencySymbol}", fontSize = 12.sp)
             }
 
             if (itemDiscountsSum > 0) {
@@ -130,17 +119,7 @@ fun CartTotalsSummary(
                 }
             }
 
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-            ) {
-                Text(
-                    stringResource(R.string.pos_cart_totals_and_actions_9, appSettings.vatRatePercent.toString()),
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    fontSize = 12.sp,
-                )
-                Text("${Money.format(tax)} ${appSettings.currencySymbol}", fontSize = 12.sp)
-            }
+            TaxSummaryRows(totals, taxContext, appSettings.currencySymbol)
 
             HorizontalDivider(modifier = Modifier.padding(vertical = 4.dp))
 

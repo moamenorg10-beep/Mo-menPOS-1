@@ -75,6 +75,10 @@ data class TaxItemRow(
     val quantity: Long,
     val unitPrice: Long,
     val discountAmount: Long,
+    /** لقطة الضريبة المحفوظة على البند؛ [taxKind] فارغ = فاتورة قديمة بلا لقطة (تُوزَّع ضريبتها). */
+    val taxKind: String = "",
+    val taxNetAmount: Long = 0L,
+    val itemTax: Long = 0L,
 )
 
 /** ضريبة عميل واحد في الفترة ([customerId] = null لفواتير العميل النقدي العام). */

@@ -112,4 +112,12 @@ data class ReturnItem(
     @ColumnInfo(defaultValue = "") val addonsText: String = "",
     val uuid: String = newRowUuid(),
     val deletedAt: Long? = null,
+    /**
+     * لقطة ضريبة المرتجع منسوخة من بند الفاتورة الأصلي (docs/TAX_MODEL.md): الضريبة المستردة [refundTaxAmount]
+     * جزء من [refundSubtotal] (الإجمالي بالضريبة). [taxKind] فارغ = مرتجع قديم أو بند فاتورة قديمة.
+     */
+    @ColumnInfo(defaultValue = "0") val refundTaxAmount: Long = 0L,
+    @ColumnInfo(defaultValue = "") val taxKind: String = "",
+    @ColumnInfo(defaultValue = "0") val taxValue: Long = 0L,
+    @ColumnInfo(defaultValue = "") val taxName: String = "",
 )

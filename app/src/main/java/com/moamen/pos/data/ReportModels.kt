@@ -43,7 +43,20 @@ data class SalesReturnRow(
     val orderTotal: Long?,
     val orderDeliveryFee: Long?,
     val orderTax: Long?,
-)
+    /** ضريبة المرتجع من لقطات بنوده؛ null إن كان فيه بند قديم بلا لقطة (فتُحسب نسبياً من الفاتورة). */
+    val refundTax: Long? = null,
+) {
+    /** أساس المرتجع بدون ضريبة: من لقطة الضريبة المحفوظة إن وُجدت، وإلا بالتوزيع النسبي القديم على الفاتورة. */
+    val baseExcludingTax: Long
+        get() {
+            val total = orderTotal
+            return when {
+                refundTax != null -> (refund - refundTax).coerceAtLeast(0L)
+                total == null -> refund
+                else -> RefundCalculator.calculateRefundAmountExcludingTax(total, orderDeliveryFee ?: 0L, orderTax ?: 0L, refund)
+            }
+        }
+}
 
 /** سطر مرتجع أُعيد للمخزون: الكمية (×1000) وتكلفة وحدة الصنف وقت البيع (بالقرش). */
 data class RestockedLine(
@@ -146,20 +159,7 @@ object FinancialSummaryCalculator {
             cancelledSalesCount = cancelledSales.count,
             salesReturnsCount = returnRows.size,
             totalRefunds = returnRows.sumOf { it.refund },
-            refundedRevenueWithoutTax =
-                returnRows.sumOf { row ->
-                    val total = row.orderTotal
-                    if (total == null) {
-                        row.refund
-                    } else {
-                        RefundCalculator.calculateRefundAmountExcludingTax(
-                            orderTotal = total,
-                            deliveryFee = row.orderDeliveryFee ?: 0L,
-                            tax = row.orderTax ?: 0L,
-                            refundAmount = row.refund,
-                        )
-                    }
-                },
+            refundedRevenueWithoutTax = returnRows.sumOf { it.baseExcludingTax },
             restockedCost = restockedLines.sumOf { Money.costForQty(it.quantity, it.unitCost) },
         )
 }

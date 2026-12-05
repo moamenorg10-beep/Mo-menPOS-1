@@ -17,14 +17,18 @@ import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.SheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.moamen.pos.data.model.CartItem
 import com.moamen.pos.data.model.Customer
+import com.moamen.pos.data.model.OrderType
 import com.moamen.pos.data.model.Shift
+import com.moamen.pos.domain.pricing.CartPricing
 import com.moamen.pos.ui.viewmodel.PosViewModel
 import com.moamen.pos.util.AppSettings
 import kotlinx.coroutines.CoroutineScope
@@ -146,14 +150,14 @@ fun CartPanel(
 
                 Spacer(modifier = Modifier.height(16.dp))
 
+                val taxContext by viewModel.tax.context.collectAsStateWithLifecycle()
+                val activeDeliveryFee = if (orderType == OrderType.DELIVERY) deliveryFee.coerceAtLeast(0L) else 0L
                 CartTotalsSummary(
-                    cart = cart,
-                    orderDiscountType = orderDiscountType,
-                    orderDiscountValue = orderDiscountValue,
+                    totals = CartPricing.price(cart, orderDiscountType, orderDiscountValue, activeDeliveryFee, taxContext),
+                    taxContext = taxContext,
                     appSettings = appSettings,
-                    orderType = orderType,
-                    deliveryFee = deliveryFee,
                 )
+                TaxExemptControl(viewModel)
 
                 Spacer(modifier = Modifier.height(16.dp))
 

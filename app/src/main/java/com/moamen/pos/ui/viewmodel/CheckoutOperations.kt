@@ -1,6 +1,7 @@
 package com.moamen.pos.ui.viewmodel
 
 import android.content.Context
+import com.moamen.pos.R
 import com.moamen.pos.data.model.DiscountType
 import com.moamen.pos.data.model.Order
 import com.moamen.pos.data.model.OrderItem
@@ -121,6 +122,10 @@ internal class CheckoutOperations(
                     failureMessage = "الطلبات السفري معطّلة من الإعدادات."
                 } else if (!features.isOn(FeatureId.LOYALTY_POINTS, gateSettings) && _redeemedPoints.value > 0) {
                     failureMessage = "نقاط الولاء معطّلة من الإعدادات. ألغِ استبدال النقاط."
+                } else if (draftState.taxExempt.value && !gateSettings.enableTaxExemption) {
+                    failureMessage = context.getString(R.string.tax_exempt_disabled_at_checkout)
+                } else if (draftState.taxExempt.value && !permissions.isAdmin()) {
+                    failureMessage = context.getString(R.string.tax_exempt_admin_only_at_checkout)
                 } else if (creditAmount > 0 && customerId == null) {
                     failureMessage = "لا يمكن تسجيل بيع آجل لعميل نقدي عام. يرجى اختيار عميل مسجل."
                 } else {
@@ -130,6 +135,7 @@ internal class CheckoutOperations(
                     } else {
                         val appSet = appSettings()
                         val effectiveTaxRate = appSet.taxRate
+                        val taxContext = buildTaxContext(draftState.taxRates.value, appSet, draftState.taxExempt.value)
                         val pointsToRedeem = _redeemedPoints.value
                         // الخصم اليدوي معطّل: يُهمل أي خصم على الفاتورة لم ينشأ من استبدال نقاط الولاء
                         val manualDiscountBlocked = !appSet.enableManualDiscount && pointsToRedeem == 0
@@ -181,6 +187,8 @@ internal class CheckoutOperations(
                                 enableLoyaltyPoints = features.isOn(FeatureId.LOYALTY_POINTS, appSet),
                                 tableNumber = _tableNumber.value,
                                 prepSecondsOverride = _prepSecondsOverride.value,
+                                taxContext = taxContext,
+                                taxExemptReason = draftState.taxExemptReason.value,
                             )
 
                         if (orderId <= 0) {
@@ -198,6 +206,7 @@ internal class CheckoutOperations(
                             _customerAddress.value = ""
                             _tableNumber.value = null
                             _prepSecondsOverride.value = null
+                            draftState.clearTaxExempt()
                             _lastCheckoutReceipt.value = null
                             // مسح المسودة فوراً مع نجاح الدفع (مش بعد تأخير الحفظ التلقائي): الفاتورة المدفوعة ما ترجعش سلة مفتوحة
                             draftState.draftClear()

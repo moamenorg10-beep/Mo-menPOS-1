@@ -2,6 +2,8 @@ package com.moamen.pos.data
 
 import com.moamen.pos.data.model.Order
 import com.moamen.pos.data.model.OrderItem
+import com.moamen.pos.domain.pricing.TaxRefundCalculator
+import com.moamen.pos.domain.pricing.TaxRefundShare
 import com.moamen.pos.util.Money
 import java.math.BigDecimal
 import java.math.RoundingMode
@@ -32,10 +34,15 @@ object RefundCalculator {
             .longValueExact()
     }
 
+    /**
+     * إجمالي الاسترداد (بالضريبة) لكميات [quantities] (مفتاحها معرّف البند). بنود اللقطة تُسترد بصافيها وضريبتها المحفوظين
+     * بفرق تراكمي مع [alreadyReturned] (المرتجع سابقاً لكل بند)، والبنود القديمة بالتوزيع النسبي القديم.
+     */
     fun calculate(
         order: Order,
         orderItems: List<OrderItem>,
         quantities: Map<Long, Long>,
+        alreadyReturned: Map<Long, Long> = emptyMap(),
     ): Long {
         val itemsById = orderItems.associateBy { it.id }
         if (quantities.any { (id, qty) ->
@@ -48,10 +55,36 @@ object RefundCalculator {
         val refundAmount =
             orderItems.sumOf { item ->
                 val quantity = quantities[item.id] ?: 0L
-                if (quantity <= 0L) 0L else calculateItemRefundAmount(order, orderItems, item, quantity)
+                when {
+                    quantity <= 0L -> 0L
+                    item.hasTaxSnapshot -> snapshotRefund(item, quantity, alreadyReturned).totalAmount
+                    else -> calculateItemRefundAmount(order, orderItems, item, quantity)
+                }
             }
         return refundAmount.coerceIn(0L, (order.totalAmount - order.deliveryFee).coerceAtLeast(0L))
     }
+
+    /** حصة استرداد بند له لقطة ضريبة: صافٍ + ضريبة بنسبة اللقطة المحفوظة وقت البيع. */
+    fun snapshotRefund(
+        item: OrderItem,
+        quantity: Long,
+        alreadyReturned: Map<Long, Long>,
+    ): TaxRefundShare =
+        TaxRefundCalculator.lineRefund(item.taxNetAmount, item.taxAmount, item.quantity, alreadyReturned[item.id] ?: 0L, quantity)
+
+    /** الضريبة داخل استرداد [refundAmount] لبند: من لقطته إن وُجدت، وإلا بنسبة ضريبة فاتورته القديمة. */
+    fun refundTax(
+        order: Order,
+        item: OrderItem,
+        quantity: Long,
+        refundAmount: Long,
+        alreadyReturned: Map<Long, Long>,
+    ): Long =
+        if (item.hasTaxSnapshot) {
+            snapshotRefund(item, quantity, alreadyReturned).taxAmount
+        } else {
+            (refundAmount - calculateRefundAmountExcludingTax(order, refundAmount)).coerceAtLeast(0L)
+        }
 
     private fun calculateItemRefundAmount(
         order: Order,

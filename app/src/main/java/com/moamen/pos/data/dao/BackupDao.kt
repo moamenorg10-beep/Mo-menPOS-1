@@ -35,6 +35,7 @@ import com.moamen.pos.data.model.ShiftStatus
 import com.moamen.pos.data.model.StockBatch
 import com.moamen.pos.data.model.StockMovement
 import com.moamen.pos.data.model.Supplier
+import com.moamen.pos.data.model.TaxRate
 import com.moamen.pos.data.model.UnitConversion
 import com.moamen.pos.data.model.User
 import com.moamen.pos.data.model.VariantAttributeValue
@@ -46,6 +47,7 @@ interface BackupDao :
     HeldInvoiceDao,
     PurchaseDao,
     ReturnsDao,
+    TaxRateDao,
     UnitConversionDao,
     UserDao {
     @androidx.room.Query("SELECT id FROM shifts")
@@ -85,6 +87,7 @@ interface BackupDao :
         stockBatches: List<StockBatch> = emptyList(),
         categories: List<Category> = emptyList(),
         unitConversions: List<UnitConversion> = emptyList(),
+        taxRates: List<TaxRate> = emptyList(),
         restoreExtendedData: Boolean = false,
         customerPayments: List<CustomerPayment> = emptyList(),
         customerPhones: List<CustomerPhone> = emptyList(),
@@ -105,6 +108,7 @@ interface BackupDao :
         val customerIds = customers.map { it.id }.toSet()
         val categoryIds = categories.map { it.id }.toSet()
         val stockItemIds = ingredients.map { it.id }.toSet()
+        val taxRateIds = taxRates.map { it.id }.toSet()
 
         // الباركود فريد عبر المنتجات والمتغيرات والوحدات (المرحلة 3-ب). نسخ ما قبل القيد قد تحمل باركوداً مكرراً
         // (كان مسموحاً)، وإدراجها كما هي يُفشل الاستعادة كلها. القاعدة الصريحة: يحتفظ الأول بباركوده
@@ -120,6 +124,7 @@ interface BackupDao :
                 p.copy(
                     categoryId = p.categoryId?.takeIf { it in categoryIds },
                     stockItemId = p.stockItemId?.takeIf { it in stockItemIds },
+                    taxRateId = p.taxRateId?.takeIf { it in taxRateIds },
                     barcode = firstUseBarcode(p.barcode),
                 )
             }
@@ -214,6 +219,7 @@ interface BackupDao :
             suppliers = suppliers,
             ingredients = ingredients,
             cleanUnitConversions = cleanUnitConversions,
+            taxRates = taxRates,
             categories = categories,
             stockMovements = stockMovements,
             stockBatches = stockBatches,
@@ -286,6 +292,7 @@ private suspend fun BackupDao.clearTablesForRestore(restoreExtendedData: Boolean
     deleteAllProductAttributeValues()
     deleteAllProductAttributes()
     deleteAllProducts()
+    deleteAllTaxRates()
     deleteAllStockMovements()
     deleteAllStockBatches()
     deleteAllCategories()
@@ -311,6 +318,7 @@ private suspend fun BackupDao.insertRestoredParentTables(
     suppliers: List<Supplier>,
     ingredients: List<Ingredient>,
     cleanUnitConversions: List<UnitConversion>,
+    taxRates: List<TaxRate>,
     categories: List<Category>,
     stockMovements: List<StockMovement>,
     stockBatches: List<StockBatch>,
@@ -332,6 +340,7 @@ private suspend fun BackupDao.insertRestoredParentTables(
     if (suppliers.isNotEmpty()) insertSuppliers(suppliers)
     if (ingredients.isNotEmpty()) restoreStockItemRows(ingredients)
     if (cleanUnitConversions.isNotEmpty()) insertUnitConversions(cleanUnitConversions)
+    if (taxRates.isNotEmpty()) insertTaxRates(taxRates)
     if (categories.isNotEmpty()) restoreCategoryRows(categories)
     if (stockMovements.isNotEmpty()) restoreStockMovementRows(stockMovements)
     if (stockBatches.isNotEmpty()) restoreStockBatchRows(stockBatches)

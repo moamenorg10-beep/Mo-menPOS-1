@@ -117,7 +117,19 @@ fun ReportsScreen(
     val inventoryValuation = InventoryReports.stockValuation(ingredients)
     val totalSupplierDebt = suppliers.sumOf { it.balance }
 
-    val reportFormats = remember { ReportFormats() }
+    val reportContext = LocalContext.current
+    val reportFormats =
+        remember {
+            ReportFormats(
+                taxLabels =
+                    TaxReturnLabels(
+                        noTax = reportContext.getString(R.string.tax_report_zero_rate),
+                        tax = reportContext.getString(R.string.tax_report_tax_word),
+                        legacy = reportContext.getString(R.string.tax_report_legacy_row),
+                        delivery = reportContext.getString(R.string.tax_report_delivery_row),
+                    ),
+            )
+        }
     val dateTimeFormatter = remember { AppDateFormatter(DATE_TIME_PATTERN, Locale.forLanguageTag("ar")) }
     val dateFormatter = remember { AppDateFormatter("yyyy/MM/dd", Locale.forLanguageTag("ar")) }
 

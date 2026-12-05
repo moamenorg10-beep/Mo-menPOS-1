@@ -79,7 +79,9 @@ object EscPosHelper {
         if (order.deliveryFee > 0L) {
             sb.appendLine(formatColumns("رسوم التوصيل:", "+${Money.format(order.deliveryFee)} $currencySymbol", RECEIPT_TEXT_WIDTH))
         }
-        sb.appendLine(formatColumns("الضريبة:", "${Money.format(order.taxAmount)} $currencySymbol", RECEIPT_TEXT_WIDTH))
+        for (line in receiptTaxLines(order, items, "الضريبة:")) {
+            sb.appendLine(formatColumns(line.label, "${Money.format(line.amount)} $currencySymbol", RECEIPT_TEXT_WIDTH))
+        }
         sb.appendLine("--------------------------------")
         sb.appendLine(formatColumns("الإجمالي المطلوب:", "${Money.format(order.totalAmount)} $currencySymbol", RECEIPT_TEXT_WIDTH))
         sb.appendLine("================================")

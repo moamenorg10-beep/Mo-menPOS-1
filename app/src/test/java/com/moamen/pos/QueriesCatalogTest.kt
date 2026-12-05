@@ -43,10 +43,10 @@ class QueriesCatalogTest {
     }
 
     @Test
-    fun readinessMatchesPlan42Ready11Limited() {
-        assertEquals(42, ReportCatalog.all.count { it.readiness == ReportReadiness.READY })
+    fun readinessMatchesPlan43Ready10Limited() {
+        assertEquals(43, ReportCatalog.all.count { it.readiness == ReportReadiness.READY })
         val limited = ReportCatalog.all.filter { it.readiness == ReportReadiness.LIMITED }
-        assertEquals(11, limited.size)
+        assertEquals(10, limited.size)
         assertTrue(limited.all { !it.limitationAr.isNullOrBlank() })
     }
 

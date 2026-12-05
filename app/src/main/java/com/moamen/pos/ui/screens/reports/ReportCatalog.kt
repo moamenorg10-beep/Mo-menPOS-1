@@ -136,7 +136,6 @@ object ReportCatalog {
             ReportOption("hide_balance_column", "إخفاء عمود الرصيد"),
         )
 
-    private const val NO_ITEM_TAX = "لا ضريبة على مستوى البند: تُوزَّع ضريبة الفاتورة بنسبة قيمة البنود."
     private const val NO_OPENING_BALANCE = "لا رصيد افتتاحي مخزَّن: يُحسب «الرصيد قبل الفترة» من الحركات."
     private const val NO_VOUCHER_ENTITY = "لا كيان سندات: تُشتق من الدفعات وحركات الصندوق بلا أرقام سندات."
     private const val NO_PAYMENT_METHOD = "طريقة الدفع غير مخزَّنة: الكل نقدي."
@@ -178,8 +177,6 @@ object ReportCatalog {
                 ReportSection.SALES,
                 "إجمالي الضرائب حسب الصنف",
                 phase = 2,
-                readiness = ReportReadiness.LIMITED,
-                limitationAr = NO_ITEM_TAX,
             ),
             ReportDef("tax_by_customer", ReportSection.SALES, "إجمالي الضرائب حسب العميل", phase = 2),
             // ---------- العملاء (المرحلة 3) ----------

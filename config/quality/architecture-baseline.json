@@ -133,7 +133,7 @@
     "app/src/main/java/com/moamen/pos/ui/screens/reports/InventoryMovementReports.kt": 44,
     "app/src/main/java/com/moamen/pos/ui/screens/reports/InventoryReports.kt": 58,
     "app/src/main/java/com/moamen/pos/ui/screens/reports/ReportBlocks.kt": 4,
-    "app/src/main/java/com/moamen/pos/ui/screens/reports/ReportCatalog.kt": 80,
+    "app/src/main/java/com/moamen/pos/ui/screens/reports/ReportCatalog.kt": 79,
     "app/src/main/java/com/moamen/pos/ui/screens/reports/ReportExportDialog.kt": 2,
     "app/src/main/java/com/moamen/pos/ui/screens/reports/ReportExportHost.kt": 3,
     "app/src/main/java/com/moamen/pos/ui/screens/reports/ReportExporter.kt": 12,
