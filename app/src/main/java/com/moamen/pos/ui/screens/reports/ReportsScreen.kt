@@ -117,16 +117,19 @@ fun ReportsScreen(
     val inventoryValuation = InventoryReports.stockValuation(ingredients)
     val totalSupplierDebt = suppliers.sumOf { it.balance }
 
-    val reportContext = LocalContext.current
+    val noTaxLabel = stringResource(R.string.tax_report_zero_rate)
+    val taxWordLabel = stringResource(R.string.tax_report_tax_word)
+    val legacyTaxLabel = stringResource(R.string.tax_report_legacy_row)
+    val deliveryRowLabel = stringResource(R.string.tax_report_delivery_row)
     val reportFormats =
-        remember {
+        remember(noTaxLabel, taxWordLabel, legacyTaxLabel, deliveryRowLabel) {
             ReportFormats(
                 taxLabels =
                     TaxReturnLabels(
-                        noTax = reportContext.getString(R.string.tax_report_zero_rate),
-                        tax = reportContext.getString(R.string.tax_report_tax_word),
-                        legacy = reportContext.getString(R.string.tax_report_legacy_row),
-                        delivery = reportContext.getString(R.string.tax_report_delivery_row),
+                        noTax = noTaxLabel,
+                        tax = taxWordLabel,
+                        legacy = legacyTaxLabel,
+                        delivery = deliveryRowLabel,
                     ),
             )
         }

@@ -52,6 +52,7 @@ fun TaxSettingsDialog(
 ) {
     val settingsViewModel: SettingsViewModel = koinViewModel()
     val context = LocalContext.current
+    val settingsSavedMessage = stringResource(R.string.tax_settings_saved)
     val appSettings by viewModel.appSettings.collectAsStateWithLifecycle()
 
     var enableTax by remember { mutableStateOf(appSettings.enableVatTax) }
@@ -146,7 +147,7 @@ fun TaxSettingsDialog(
                                 ),
                             )
                         if (saved) {
-                            Toast.makeText(context, "تم حفظ إعدادات الضرائب بنجاح", Toast.LENGTH_SHORT).show()
+                            Toast.makeText(context, settingsSavedMessage, Toast.LENGTH_SHORT).show()
                             onDismiss()
                         } else {
                             Toast.makeText(context, "ليست لديك صلاحية تعديل الإعدادات", Toast.LENGTH_SHORT).show()

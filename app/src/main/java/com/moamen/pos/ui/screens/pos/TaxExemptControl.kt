@@ -14,6 +14,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.moamen.pos.R
@@ -30,6 +31,7 @@ internal fun TaxExemptControl(viewModel: PosViewModel) {
     val cart by viewModel.cart.collectAsStateWithLifecycle()
     val settings by viewModel.appSettings.collectAsStateWithLifecycle()
     val context = LocalContext.current
+    val resources = LocalResources.current
     var showDialog by remember { mutableStateOf(false) }
     var reason by remember { mutableStateOf("") }
     if (!settings.enableTaxExemption || !settings.enableVatTax || cart.isEmpty()) return
@@ -66,7 +68,7 @@ internal fun TaxExemptControl(viewModel: PosViewModel) {
                         showDialog = false
                         reason = ""
                     } else {
-                        Toast.makeText(context, context.getString(messageRes), Toast.LENGTH_SHORT).show()
+                        Toast.makeText(context, resources.getString(messageRes), Toast.LENGTH_SHORT).show()
                     }
                 }) { Text(stringResource(R.string.tax_exempt_confirm)) }
             },

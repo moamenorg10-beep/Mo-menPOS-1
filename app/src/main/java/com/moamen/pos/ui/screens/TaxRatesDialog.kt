@@ -23,6 +23,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -56,12 +57,13 @@ fun TaxRatesDialog(onDismiss: () -> Unit) {
     val viewModel: TaxRatesViewModel = koinViewModel()
     val rates by viewModel.rates.collectAsStateWithLifecycle()
     val context = LocalContext.current
+    val resources = LocalResources.current
     var editing by remember { mutableStateOf<TaxRate?>(null) }
     var adding by remember { mutableStateOf(false) }
 
     val report: (TaxRateOutcome) -> Boolean = { outcome ->
         val message = outcomeMessage(outcome)
-        if (message != null) Toast.makeText(context, context.getString(message), Toast.LENGTH_SHORT).show()
+        if (message != null) Toast.makeText(context, resources.getString(message), Toast.LENGTH_SHORT).show()
         message == null
     }
 

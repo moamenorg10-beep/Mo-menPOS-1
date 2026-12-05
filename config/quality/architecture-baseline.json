@@ -61,7 +61,7 @@
     "app/src/main/java/com/moamen/pos/ui/screens/ProductVariantsDialog.kt": 8,
     "app/src/main/java/com/moamen/pos/ui/screens/ReceiptDialog.kt": 1,
     "app/src/main/java/com/moamen/pos/ui/screens/RecipeEngineScreen.kt": 6,
-    "app/src/main/java/com/moamen/pos/ui/screens/TaxSettingsDialog.kt": 3,
+    "app/src/main/java/com/moamen/pos/ui/screens/TaxSettingsDialog.kt": 2,
     "app/src/main/java/com/moamen/pos/ui/screens/UserCardComponents.kt": 2,
     "app/src/main/java/com/moamen/pos/ui/screens/UserPermissionsScreen.kt": 8,
     "app/src/main/java/com/moamen/pos/ui/screens/appsettings/AppSettingsFactoryResetSection.kt": 2,
