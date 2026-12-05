@@ -15,6 +15,15 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
+/** مدخلات نموذج النسبة: [id] = null لنسبة جديدة، و[valueText] النص كما كتبه المستخدم قبل التحويل. */
+data class TaxRateForm(
+    val id: Long?,
+    val name: String,
+    val kind: String,
+    val valueText: String,
+    val isActive: Boolean,
+)
+
 /**
  * إدارة نسب الضريبة: عرض النسب وإضافتها وتعديلها وجعل إحداها افتراضية وحذفها (حذف ناعم يمنعه استعمال منتج لها).
  * المدير فقط (صلاحية الإعدادات). التحققات كلها في [TaxRepository]. تعديل النسبة الافتراضية يحدّث أيضاً حقل
@@ -55,22 +64,21 @@ class TaxRatesViewModel(
     }
 
     fun save(
-        id: Long?,
-        name: String,
-        kind: String,
-        valueText: String,
-        isActive: Boolean,
+        form: TaxRateForm,
         onResult: (TaxRateOutcome) -> Unit,
     ) {
-        if (!allowed()) return onResult(TaxRateOutcome.NOT_ALLOWED)
-        val value = parseValue(kind, valueText) ?: return onResult(TaxRateOutcome.INVALID)
+        val value = parseValue(form.kind, form.valueText)
+        if (!allowed() || value == null) {
+            onResult(if (!allowed()) TaxRateOutcome.NOT_ALLOWED else TaxRateOutcome.INVALID)
+            return
+        }
         viewModelScope.launch {
             val outcome =
-                if (id == null) {
-                    taxRepository.create(name, kind, value)
+                if (form.id == null) {
+                    taxRepository.create(form.name, form.kind, value)
                 } else {
-                    taxRepository.update(id, name, kind, value, isActive).also {
-                        if (it == TaxRateOutcome.OK && isCurrentDefault(id)) mirrorDefaultPercent(kind, value)
+                    taxRepository.update(form.id, form.name, form.kind, value, form.isActive).also {
+                        if (it == TaxRateOutcome.OK && isCurrentDefault(form.id)) mirrorDefaultPercent(form.kind, value)
                     }
                 }
             onResult(outcome)

@@ -67,7 +67,8 @@ class CartPricingTest {
 
     @Test
     fun disabledTaxGivesZeroTax() {
-        val totals = CartPricing.price(listOf(item(10000L)), DiscountType.NONE, 0.0, 0L, TaxContext(catalog, enabled = false, multiRate = true))
+        val disabled = TaxContext(catalog, enabled = false, multiRate = true)
+        val totals = CartPricing.price(listOf(item(10000L)), DiscountType.NONE, 0.0, 0L, disabled)
         assertEquals(0L, totals.taxAmount)
         assertEquals(10000L, totals.total)
     }

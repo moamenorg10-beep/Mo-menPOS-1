@@ -25,14 +25,17 @@ internal fun receiptTaxLines(
 ): List<ReceiptTaxLine> {
     val single = listOf(ReceiptTaxLine(defaultLabel, order.taxAmount))
     val snapshots = items.filter { it.hasTaxSnapshot }
-    if (snapshots.isEmpty()) return single
     val rows =
         TaxCalculator
             .breakdown(snapshots.map { TaxSnapshotLine(it.taxName, it.taxKind, it.taxValue, it.taxNetAmount, it.taxAmount) })
             .filter { it.taxAmount > 0L }
-    if (rows.size < 2 || rows.sumOf { it.taxAmount } != order.taxAmount) return single
-    return rows.map { row ->
-        val rate = if (row.kind == TaxKinds.FIXED) Money.format(row.value) else "${TaxRateSpec.formatPercent(row.value)}%"
-        ReceiptTaxLine("${row.name} ($rate):", row.taxAmount)
+    val detailed = snapshots.isNotEmpty() && rows.size >= 2 && rows.sumOf { it.taxAmount } == order.taxAmount
+    return if (!detailed) {
+        single
+    } else {
+        rows.map { row ->
+            val rate = if (row.kind == TaxKinds.FIXED) Money.format(row.value) else "${TaxRateSpec.formatPercent(row.value)}%"
+            ReceiptTaxLine("${row.name} ($rate):", row.taxAmount)
+        }
     }
 }

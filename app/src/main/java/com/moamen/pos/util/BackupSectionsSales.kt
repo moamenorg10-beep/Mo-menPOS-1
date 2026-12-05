@@ -28,15 +28,6 @@ internal fun readOrders(root: JSONObject): MutableList<Order> {
     if (ordArr != null) {
         for (i in 0 until ordArr.length()) {
             val obj = ordArr.getJSONObject(i)
-            val legacyEarnedPoints =
-                if (obj.has("customerId") && !obj.isNull("customerId") && obj.optLong("customerId") > 0L) {
-                    (
-                        (obj.optLong("totalAmount", 0L) - obj.optLong("taxAmount", 0L) - obj.optLong("deliveryFee", 0L))
-                            .coerceAtLeast(0L) / 1000L
-                    ).coerceAtMost(Int.MAX_VALUE.toLong()).toInt()
-                } else {
-                    0
-                }
             orders.add(
                 Order(
                     id = obj.optLong("id", 0),
@@ -58,7 +49,7 @@ internal fun readOrders(root: JSONObject): MutableList<Order> {
                     discountValue = obj.optDouble("discountValue", 0.0),
                     createdAt = obj.optLong("createdAt", System.currentTimeMillis()),
                     userId = if (obj.isNull("userId")) null else obj.optLong("userId"),
-                    pointsEarned = if (obj.has("pointsEarned")) obj.optInt("pointsEarned", 0) else legacyEarnedPoints,
+                    pointsEarned = if (obj.has("pointsEarned")) obj.optInt("pointsEarned", 0) else legacyEarnedPoints(obj),
                     pointsRedeemed = obj.optInt("pointsRedeemed", 0),
                     cashPaid = optMoney(obj, "cashPaid"),
                     cardPaid = optMoney(obj, "cardPaid"),

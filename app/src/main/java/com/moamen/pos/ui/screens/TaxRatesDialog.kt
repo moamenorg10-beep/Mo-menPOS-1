@@ -1,6 +1,7 @@
 package com.moamen.pos.ui.screens
 
 import android.widget.Toast
+import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -32,6 +33,7 @@ import com.moamen.pos.data.model.TaxRate
 import com.moamen.pos.data.repository.TaxRateOutcome
 import com.moamen.pos.domain.pricing.TaxKinds
 import com.moamen.pos.domain.pricing.TaxRateSpec
+import com.moamen.pos.ui.viewmodel.TaxRateForm
 import com.moamen.pos.ui.viewmodel.TaxRatesViewModel
 import com.moamen.pos.util.Money
 import org.koin.androidx.compose.koinViewModel
@@ -161,46 +163,62 @@ private fun TaxRateFormDialog(
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth(),
                 )
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    FilterChip(
-                        selected = kind == TaxKinds.PERCENT,
-                        onClick = { kind = TaxKinds.PERCENT },
-                        label = { Text(stringResource(R.string.tax_rates_kind_percent)) },
-                    )
-                    FilterChip(
-                        selected = kind == TaxKinds.FIXED,
-                        // النسبة الافتراضية تبقى نسبة مئوية؛ تحميها طبقة التحقق أيضاً
-                        enabled = rate?.isDefault != true,
-                        onClick = { kind = TaxKinds.FIXED },
-                        label = { Text(stringResource(R.string.tax_rates_kind_fixed)) },
-                    )
-                }
+                KindChips(kind = kind, percentOnly = rate?.isDefault == true, onKind = { kind = it })
                 OutlinedTextField(
                     value = value,
                     onValueChange = { value = it },
-                    label = {
-                        Text(stringResource(if (kind == TaxKinds.FIXED) R.string.tax_rates_value_fixed else R.string.tax_rates_value_percent))
-                    },
+                    label = { Text(stringResource(valueLabel(kind))) },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth(),
                 )
-                if (rate != null && !rate.isDefault) {
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Text(stringResource(R.string.tax_rates_active))
-                        Switch(checked = active, onCheckedChange = { active = it })
-                    }
-                }
+                if (rate != null && !rate.isDefault) ActiveRow(active) { active = it }
             }
         },
         confirmButton = {
-            TextButton(onClick = { viewModel.save(rate?.id, name, kind, value, active, onResult) }) {
+            TextButton(onClick = { viewModel.save(TaxRateForm(rate?.id, name, kind, value, active), onResult) }) {
                 Text(stringResource(R.string.common_save))
             }
         },
         dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.common_cancel)) } },
     )
+}
+
+@StringRes
+private fun valueLabel(kind: String): Int = if (kind == TaxKinds.FIXED) R.string.tax_rates_value_fixed else R.string.tax_rates_value_percent
+
+@Composable
+private fun KindChips(
+    kind: String,
+    percentOnly: Boolean,
+    onKind: (String) -> Unit,
+) {
+    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        FilterChip(
+            selected = kind == TaxKinds.PERCENT,
+            onClick = { onKind(TaxKinds.PERCENT) },
+            label = { Text(stringResource(R.string.tax_rates_kind_percent)) },
+        )
+        FilterChip(
+            selected = kind == TaxKinds.FIXED,
+            // النسبة الافتراضية تبقى نسبة مئوية؛ تحميها طبقة التحقق أيضاً
+            enabled = !percentOnly,
+            onClick = { onKind(TaxKinds.FIXED) },
+            label = { Text(stringResource(R.string.tax_rates_kind_fixed)) },
+        )
+    }
+}
+
+@Composable
+private fun ActiveRow(
+    active: Boolean,
+    onChange: (Boolean) -> Unit,
+) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(stringResource(R.string.tax_rates_active))
+        Switch(checked = active, onCheckedChange = onChange)
+    }
 }

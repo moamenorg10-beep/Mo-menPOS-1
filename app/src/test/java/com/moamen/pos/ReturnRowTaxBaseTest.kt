@@ -8,7 +8,8 @@ import org.junit.Test
 class ReturnRowTaxBaseTest {
     @Test
     fun returnRowBaseUsesSnapshotTaxWhenPresentElseProportional() {
-        val withSnapshot = SalesReturnRow(refund = 11400L, orderTotal = 11900L, orderDeliveryFee = 500L, orderTax = 1400L, refundTax = 1400L)
+        val withSnapshot =
+            SalesReturnRow(refund = 11400L, orderTotal = 11900L, orderDeliveryFee = 500L, orderTax = 1400L, refundTax = 1400L)
         assertEquals(10000L, withSnapshot.baseExcludingTax)
         val legacy = SalesReturnRow(refund = 11400L, orderTotal = 11400L, orderDeliveryFee = 0L, orderTax = 1400L)
         assertEquals(10000L, legacy.baseExcludingTax)

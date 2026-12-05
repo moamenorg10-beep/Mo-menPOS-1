@@ -28,17 +28,22 @@ internal fun TaxSummaryRows(
     currency: String,
 ) {
     if (!taxContext.enabled) return
-    if (taxContext.exempt) {
-        TaxRow(stringResource(R.string.tax_exempt_summary_row), "${Money.format(0L)} $currency")
-        return
-    }
     val rows = totals.invoice.breakdown.filter { it.value > 0L }
-    if (rows.isEmpty()) {
-        val rate = taxContext.catalog.defaultRate
-        TaxRow(stringResource(R.string.pos_cart_totals_and_actions_9, TaxRateSpec.formatPercent(rate.value)), "${Money.format(0L)} $currency")
-        return
+    val zero = "${Money.format(0L)} $currency"
+    when {
+        taxContext.exempt -> {
+            TaxRow(stringResource(R.string.tax_exempt_summary_row), zero)
+        }
+
+        rows.isEmpty() -> {
+            val percent = TaxRateSpec.formatPercent(taxContext.catalog.defaultRate.value)
+            TaxRow(stringResource(R.string.pos_cart_totals_and_actions_9, percent), zero)
+        }
+
+        else -> {
+            rows.forEach { row -> TaxRow(rowLabel(row), "${Money.format(row.taxAmount)} $currency") }
+        }
     }
-    rows.forEach { row -> TaxRow(rowLabel(row), "${Money.format(row.taxAmount)} $currency") }
 }
 
 @Composable

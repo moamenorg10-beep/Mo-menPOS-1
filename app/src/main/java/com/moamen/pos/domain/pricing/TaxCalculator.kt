@@ -114,21 +114,35 @@ object TaxCalculator {
         total: Long,
         weights: List<Long>,
     ): List<Long> {
-        if (weights.isEmpty()) return emptyList()
-        if (total <= 0L) return weights.map { 0L }
-        val sum = weights.fold(BigInteger.ZERO) { acc, w -> acc + BigInteger.valueOf(w.coerceAtLeast(0L)) }
-        val bigTotal = BigInteger.valueOf(total)
-        if (sum.signum() == 0) {
-            val base = total / weights.size
-            val extra = (total % weights.size).toInt()
-            return weights.indices.map { base + if (it < extra) 1L else 0L }
+        val clean = weights.map { it.coerceAtLeast(0L) }
+        return when {
+            clean.isEmpty() -> emptyList()
+            total <= 0L -> clean.map { 0L }
+            clean.all { it == 0L } -> evenSplit(total, clean.size)
+            else -> proportionalSplit(total, clean)
         }
+    }
+
+    private fun evenSplit(
+        total: Long,
+        count: Int,
+    ): List<Long> {
+        val base = total / count
+        val extra = (total % count).toInt()
+        return (0 until count).map { base + if (it < extra) 1L else 0L }
+    }
+
+    private fun proportionalSplit(
+        total: Long,
+        weights: List<Long>,
+    ): List<Long> {
+        val sum = weights.fold(BigInteger.ZERO) { acc, w -> acc + BigInteger.valueOf(w) }
+        val bigTotal = BigInteger.valueOf(total)
         val floors = LongArray(weights.size)
         val remainders = Array<BigInteger>(weights.size) { BigInteger.ZERO }
         var allocated = 0L
         weights.forEachIndexed { i, w ->
-            val numerator = bigTotal * BigInteger.valueOf(w.coerceAtLeast(0L))
-            val parts = numerator.divideAndRemainder(sum)
+            val parts = (bigTotal * BigInteger.valueOf(w)).divideAndRemainder(sum)
             floors[i] = parts[0].toLong()
             remainders[i] = parts[1]
             allocated += floors[i]

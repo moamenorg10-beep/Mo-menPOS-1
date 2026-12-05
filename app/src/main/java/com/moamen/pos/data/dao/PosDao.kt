@@ -26,6 +26,6 @@ interface PosDao :
     StockDao,
     SupplierDao,
     SyncDao,
-    TaxRateDao,
+    TaxRateTransactions,
     UnitConversionDao,
     UserDao

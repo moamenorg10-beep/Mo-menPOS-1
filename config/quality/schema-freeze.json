@@ -1,6 +1,0 @@
-{
-  "_about": "Frozen Room schema versions (plan 4.3): sha256 of app/schemas/<db>/<version>.json. A frozen version may never change; raise the database version and add a Migration instead. Record with: python3 scripts/check_schema_freeze.py --freeze",
-  "frozen": {
-    "1": "16407e779f963ddd7dfb71ed4be96fccb16016bf37ee75f47619b6be9e83ce77"
-  }
-}

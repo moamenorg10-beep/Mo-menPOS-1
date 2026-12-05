@@ -51,6 +51,8 @@ data class TaxRateSpec(
     val isZero: Boolean get() = value == 0L
 
     companion object {
+        private const val BASIS_POINTS_PER_PERCENT = 100.0
+
         /** بلا ضريبة (الضريبة معطّلة أو الفاتورة معفاة). */
         val NONE = TaxRateSpec(0L, "", TaxKinds.PERCENT, 0L)
 
@@ -65,7 +67,7 @@ data class TaxRateSpec(
                 .coerceIn(0L, TaxKinds.MAX_PERCENT_BP)
         }
 
-        fun basisPointsToPercent(basisPoints: Long): Double = basisPoints / 100.0
+        fun basisPointsToPercent(basisPoints: Long): Double = basisPoints / BASIS_POINTS_PER_PERCENT
 
         /** نسبة للعرض بلا كسر زائد: 1400 ← "14"، و1450 ← "14.5". */
         fun formatPercent(basisPoints: Long): String =

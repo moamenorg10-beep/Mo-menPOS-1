@@ -69,7 +69,10 @@ object RefundCalculator {
         item: OrderItem,
         quantity: Long,
         alreadyReturned: Map<Long, Long>,
-    ): TaxRefundShare = TaxRefundCalculator.lineRefund(item.taxNetAmount, item.taxAmount, item.quantity, alreadyReturned[item.id] ?: 0L, quantity)
+    ): TaxRefundShare {
+        val before = alreadyReturned[item.id] ?: 0L
+        return TaxRefundCalculator.lineRefund(item.taxNetAmount, item.taxAmount, item.quantity, before, quantity)
+    }
 
     /** الضريبة داخل استرداد [refundAmount] لبند: من لقطته إن وُجدت، وإلا بنسبة ضريبة فاتورته القديمة. */
     fun refundTax(

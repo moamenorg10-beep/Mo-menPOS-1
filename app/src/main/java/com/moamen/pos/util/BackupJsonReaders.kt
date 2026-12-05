@@ -67,3 +67,16 @@ internal fun optUnitCost(
     if (!obj.has(key)) return default
     return obj.optLong(key, default)
 }
+
+private const val LEGACY_POINT_UNIT = 1000L
+
+/** نقاط الولاء لفاتورة نسخة قديمة بلا حقل النقاط: نقطة لكل 10 جنيه من صافي الفاتورة، ولعميل مسجل فقط. */
+internal fun legacyEarnedPoints(obj: JSONObject): Int =
+    if (obj.has("customerId") && !obj.isNull("customerId") && obj.optLong("customerId") > 0L) {
+        (
+            (obj.optLong("totalAmount", 0L) - obj.optLong("taxAmount", 0L) - obj.optLong("deliveryFee", 0L))
+                .coerceAtLeast(0L) / LEGACY_POINT_UNIT
+        ).coerceAtMost(Int.MAX_VALUE.toLong()).toInt()
+    } else {
+        0
+    }

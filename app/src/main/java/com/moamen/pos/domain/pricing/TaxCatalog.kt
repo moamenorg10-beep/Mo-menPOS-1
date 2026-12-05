@@ -23,7 +23,10 @@ class TaxCatalog(
 
     companion object {
         /** فهرس بنسبة عامة واحدة (قبل أن يُنشأ جدول النسب أو في الاختبارات): الاسم فارغ والمعرّف صفر. */
-        fun singleRate(percent: Double): TaxCatalog = TaxCatalog(emptyList(), TaxRateSpec(0L, "", TaxKinds.PERCENT, TaxRateSpec.percentToBasisPoints(percent)))
+        fun singleRate(percent: Double): TaxCatalog {
+            val rate = TaxRateSpec(0L, "", TaxKinds.PERCENT, TaxRateSpec.percentToBasisPoints(percent))
+            return TaxCatalog(emptyList(), rate)
+        }
     }
 }
 

@@ -116,6 +116,7 @@ internal class TaxCartOperations(
     private fun basisPoints(percent: Double): Long = TaxRateSpec.percentToBasisPoints(percent)
 
     companion object {
+        @Suppress("LongParameterList") // وصلة حقن تبعيات واحدة تُستدعى من PosViewModel فقط
         fun create(
             scope: CoroutineScope,
             taxRepository: TaxRepository,

@@ -129,6 +129,8 @@ fun TaxSettingsDialog(
             Button(
                 onClick = {
                     val rate = taxRate.trim().toDoubleOrNull()
+                    // لا نكتب النسبة إلا إن عدّلها المستخدم هنا؛ وإلا قد تُرجع نسبة افتراضية غُيّرت من شاشة النسب أثناء فتح النافذة
+                    val editedRate = if (taxRate != initialTaxRate) rate else null
                     if (enableTax && (rate == null || !rate.isFinite() || rate < 0.0 || rate > 100.0)) {
                         // نسبة فارغة أو غير صالحة: لا نحفظ ولا نفترض 14%
                         Toast.makeText(context, "أدخل نسبة ضريبة صحيحة بين 0 و100", Toast.LENGTH_SHORT).show()
@@ -137,8 +139,7 @@ fun TaxSettingsDialog(
                             settingsViewModel.updateAppSettings(
                                 appSettings.copy(
                                     enableVatTax = enableTax,
-                                    // لا نكتب النسبة إلا إن عدّلها المستخدم هنا؛ وإلا قد تُرجع نسبة افتراضية غُيّرت من شاشة النسب أثناء فتح النافذة
-                                    vatRatePercent = if (taxRate != initialTaxRate) rate ?: appSettings.vatRatePercent else appSettings.vatRatePercent,
+                                    vatRatePercent = editedRate ?: appSettings.vatRatePercent,
                                     enableMultiTaxRates = multiRates,
                                     taxRoundingMode = if (perLineRounding) TaxRoundingModes.PER_LINE else TaxRoundingModes.PER_INVOICE,
                                     enableTaxExemption = allowExemption,

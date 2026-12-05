@@ -41,10 +41,20 @@ class TaxRepository(
         value: Long,
     ): TaxRateOutcome {
         val clean = name.trim()
-        if (clean.isEmpty() || !TaxKinds.isValid(kind) || !TaxKinds.isValidValue(kind, value)) return TaxRateOutcome.INVALID
-        if (isDuplicateName(clean, exceptId = 0L)) return TaxRateOutcome.DUPLICATE_NAME
-        dao.insertTaxRate(TaxRate(name = clean, kind = kind, rateValue = value))
-        return TaxRateOutcome.OK
+        return when {
+            !isValidInput(clean, kind, value) -> {
+                TaxRateOutcome.INVALID
+            }
+
+            isDuplicateName(clean, exceptId = 0L) -> {
+                TaxRateOutcome.DUPLICATE_NAME
+            }
+
+            else -> {
+                dao.insertTaxRate(TaxRate(name = clean, kind = kind, rateValue = value))
+                TaxRateOutcome.OK
+            }
+        }
     }
 
     suspend fun update(
@@ -54,15 +64,31 @@ class TaxRepository(
         value: Long,
         isActive: Boolean,
     ): TaxRateOutcome {
-        val current = dao.getTaxRateById(id)?.takeIf { it.deletedAt == null } ?: return TaxRateOutcome.NOT_FOUND
+        val current = dao.getTaxRateById(id)?.takeIf { it.deletedAt == null }
         val clean = name.trim()
-        if (clean.isEmpty() || !TaxKinds.isValid(kind) || !TaxKinds.isValidValue(kind, value)) return TaxRateOutcome.INVALID
-        if (current.isDefault && (kind != TaxKinds.PERCENT || !isActive)) return TaxRateOutcome.DEFAULT_PROTECTED
-        if (isDuplicateName(clean, exceptId = id)) return TaxRateOutcome.DUPLICATE_NAME
-        dao.updateTaxRate(
-            current.copy(name = clean, kind = kind, rateValue = value, isActive = isActive, updatedAt = System.currentTimeMillis()),
-        )
-        return TaxRateOutcome.OK
+        return when {
+            current == null -> {
+                TaxRateOutcome.NOT_FOUND
+            }
+
+            !isValidInput(clean, kind, value) -> {
+                TaxRateOutcome.INVALID
+            }
+
+            current.isDefault && (kind != TaxKinds.PERCENT || !isActive) -> {
+                TaxRateOutcome.DEFAULT_PROTECTED
+            }
+
+            isDuplicateName(clean, exceptId = id) -> {
+                TaxRateOutcome.DUPLICATE_NAME
+            }
+
+            else -> {
+                val now = System.currentTimeMillis()
+                dao.updateTaxRate(current.copy(name = clean, kind = kind, rateValue = value, isActive = isActive, updatedAt = now))
+                TaxRateOutcome.OK
+            }
+        }
     }
 
     suspend fun setDefault(id: Long): TaxRateOutcome = if (dao.setDefaultTaxRate(id)) TaxRateOutcome.OK else TaxRateOutcome.INVALID
@@ -73,19 +99,28 @@ class TaxRepository(
         basisPoints: Long,
     ): TaxRateOutcome {
         if (!TaxKinds.isValidValue(TaxKinds.PERCENT, basisPoints)) return TaxRateOutcome.INVALID
-        val id = dao.ensureDefaultTaxRate(name, basisPoints)
-        val current = dao.getTaxRateById(id) ?: return TaxRateOutcome.NOT_FOUND
-        if (current.rateValue != basisPoints) {
+        val current = dao.getTaxRateById(dao.ensureDefaultTaxRate(name, basisPoints))
+        if (current != null && current.rateValue != basisPoints) {
             dao.updateTaxRate(current.copy(rateValue = basisPoints, updatedAt = System.currentTimeMillis()))
         }
-        return TaxRateOutcome.OK
+        return if (current == null) TaxRateOutcome.NOT_FOUND else TaxRateOutcome.OK
     }
 
     suspend fun delete(id: Long): TaxRateOutcome {
-        val rate = dao.getTaxRateById(id)?.takeIf { it.deletedAt == null } ?: return TaxRateOutcome.NOT_FOUND
-        if (rate.isDefault) return TaxRateOutcome.DEFAULT_PROTECTED
-        return if (dao.softDeleteTaxRate(id)) TaxRateOutcome.OK else TaxRateOutcome.IN_USE
+        val rate = dao.getTaxRateById(id)?.takeIf { it.deletedAt == null }
+        return when {
+            rate == null -> TaxRateOutcome.NOT_FOUND
+            rate.isDefault -> TaxRateOutcome.DEFAULT_PROTECTED
+            dao.softDeleteTaxRate(id) -> TaxRateOutcome.OK
+            else -> TaxRateOutcome.IN_USE
+        }
     }
+
+    private fun isValidInput(
+        cleanName: String,
+        kind: String,
+        value: Long,
+    ): Boolean = cleanName.isNotEmpty() && TaxKinds.isValid(kind) && TaxKinds.isValidValue(kind, value)
 
     private suspend fun isDuplicateName(
         name: String,
