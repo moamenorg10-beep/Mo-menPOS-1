@@ -204,8 +204,8 @@ internal suspend fun runProcessReturn(
         } else {
             dao
                 .getReturnItemsForReturnIdsSync(previousReturnIds)
-                .filter { it.orderItemId != null }
-                .groupBy({ it.orderItemId!! }, { it.quantityReturned })
+                .mapNotNull { row -> row.orderItemId?.let { it to row.quantityReturned } }
+                .groupBy({ it.first }, { it.second })
                 .mapValues { (_, quantities) -> quantities.sum() }
         }
     val returnItems =

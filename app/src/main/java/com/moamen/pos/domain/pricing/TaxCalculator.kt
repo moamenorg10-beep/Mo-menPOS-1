@@ -124,7 +124,7 @@ object TaxCalculator {
             return weights.indices.map { base + if (it < extra) 1L else 0L }
         }
         val floors = LongArray(weights.size)
-        val remainders = arrayOfNulls<BigInteger>(weights.size)
+        val remainders = Array<BigInteger>(weights.size) { BigInteger.ZERO }
         var allocated = 0L
         weights.forEachIndexed { i, w ->
             val numerator = bigTotal * BigInteger.valueOf(w.coerceAtLeast(0L))
@@ -136,7 +136,7 @@ object TaxCalculator {
         val order =
             weights.indices.sortedWith(
                 Comparator { a, b ->
-                    val byRemainder = remainders[b]!!.compareTo(remainders[a]!!)
+                    val byRemainder = remainders[b].compareTo(remainders[a])
                     if (byRemainder != 0) byRemainder else b.compareTo(a)
                 },
             )
