@@ -1,5 +1,7 @@
 package com.moamen.pos.domain.pricing
 
+import com.moamen.pos.data.model.TaxKindValues
+
 /**
  * نماذج الضريبة الخالصة (بلا Android ولا Room) — المرحلة 1 من خطة سد فجوات Aronium.
  * القواعد والأمثلة الرقمية في `docs/TAX_MODEL.md`. كل المبالغ `Long` بالقرش والكميات بالميلي-وحدة.
@@ -7,8 +9,8 @@ package com.moamen.pos.domain.pricing
 
 /** نوع الضريبة: نسبة (النسبة بالأجزاء من عشرة آلاف: 14% = 1400) أو مبلغ ثابت للوحدة بالقرش. */
 object TaxKinds {
-    const val PERCENT = "PERCENT"
-    const val FIXED = "FIXED"
+    const val PERCENT = TaxKindValues.PERCENT
+    const val FIXED = TaxKindValues.FIXED
 
     /** كل الأنواع الصالحة (لقواعد القاعدة). */
     val ALL: Set<String> = setOf(PERCENT, FIXED)

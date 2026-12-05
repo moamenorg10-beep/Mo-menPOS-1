@@ -24,7 +24,7 @@ class TaxReturnLabels(
     val noTax: String = "NO_TAX",
     val tax: String = "TAX",
     val legacy: String = "LEGACY",
-    val delivery: String = "DELIVERY",
+    val delivery: String = "DELIVERY_ROW",
 )
 
 object TaxReturnReports {

@@ -104,6 +104,12 @@ object DiscountType {
     ): String = DbValues.matchOrFallback(raw, ALL, fallback)
 }
 
+/** `tax_rates.kind` (القيم الخام هنا فقط؛ [TaxKinds] يعيد تصديرها للحساب الضريبي الخالص). */
+object TaxKindValues {
+    const val PERCENT = "PERCENT"
+    const val FIXED = "FIXED"
+}
+
 /** `purchase_invoices.paymentType`. */
 object PurchasePaymentType {
     const val CASH = "CASH"
