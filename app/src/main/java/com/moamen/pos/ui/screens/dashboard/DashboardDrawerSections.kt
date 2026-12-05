@@ -22,6 +22,7 @@ import com.moamen.pos.domain.feature.FeatureGate
 import com.moamen.pos.domain.feature.FeatureId
 import com.moamen.pos.ui.icons.AccessTime
 import com.moamen.pos.ui.icons.Build
+import com.moamen.pos.ui.icons.Calculate
 import com.moamen.pos.ui.icons.Close
 import com.moamen.pos.ui.icons.Edit
 import com.moamen.pos.ui.icons.HelpOutline
@@ -207,6 +208,16 @@ fun LazyListScope.DashboardDrawerSystemSection(
             onClick = {
                 scope.launch { drawerState.close() }
                 navigateWithPermission("app_settings")
+            },
+        )
+
+        MposDrawerRow(
+            title = stringResource(R.string.tax_settings_dialog_2),
+            icon = Icons.Default.Calculate,
+            testTag = "drawer_tax_settings",
+            onClick = {
+                scope.launch { drawerState.close() }
+                uiState.showTaxSettingsDialog = true
             },
         )
 
