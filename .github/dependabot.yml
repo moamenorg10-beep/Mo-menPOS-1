@@ -1,0 +1,21 @@
+version: 2
+updates:
+  # Gradle (version catalog libs/plugins, Compose BOM, Kotlin, AGP...). Dependabot opens one PR per
+  # dependency, which keeps every upgrade isolated as the plan requires (phase 2, "dependencies").
+  - package-ecosystem: gradle
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 10
+    commit-message:
+      prefix: "chore(deps)"
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 10
+    commit-message:
+      prefix: "ci(deps)"

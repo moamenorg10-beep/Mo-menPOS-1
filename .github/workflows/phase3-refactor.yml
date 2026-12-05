@@ -1,0 +1,180 @@
+name: Phase 3 Refactor (agent)
+
+# يُشغَّل يدوياً فقط. ينفّذ خطوات المرحلة 3 المتبقية بالتتابع (scripts/phase3/steps) على فرع phase3/auto:
+# كل خطوة: وكيل Claude Code يعدّل الكود ويبني، ثم يتحقق scripts/phase3/verify.sh (نفس بوابات الـ CI)،
+# وإن فشل يُعاد تشغيل الوكيل بسجل الخطأ حتى تخضر أو تنتهي المحاولات. عند الأخضر: commit + push ثم الخطوة التالية.
+# في النهاية يُفتح PR ويُشغَّل Android Build CI عليه. المطلوب أحد سرّين: ANTHROPIC_API_KEY أو CLAUDE_CODE_OAUTH_TOKEN (اشتراك Pro/Max).
+on:
+  workflow_dispatch:
+    inputs:
+      from_step:
+        description: "أول خطوة (رقم 1 إلى 9)"
+        default: "1"
+      to_step:
+        description: "آخر خطوة (رقم 1 إلى 9)"
+        default: "9"
+      max_attempts:
+        description: "أقصى عدد محاولات للخطوة الواحدة"
+        default: "6"
+      budget_usd:
+        description: "سقف تكلفة المحاولة الواحدة بالدولار (--max-budget-usd)"
+        default: "25"
+      model:
+        description: "نموذج Claude Code (opus أو sonnet أو اسم كامل). مع اشتراك Pro يفضّل sonnet لاستهلاك أقل"
+        default: "opus"
+      claude_code_version:
+        description: "إصدار @anthropic-ai/claude-code (يفضّل تثبيت رقم محدد بدل latest)"
+        default: "latest"
+
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write
+
+concurrency:
+  group: phase3-refactor
+  cancel-in-progress: false
+
+env:
+  WORK_BRANCH: phase3/auto
+  GRADLE_OPTS: "-Dorg.gradle.jvmargs=-Xmx4096m -XX:MaxMetaspaceSize=1024m -Dfile.encoding=UTF-8"
+
+jobs:
+  plan:
+    name: Plan steps
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      steps: ${{ steps.list.outputs.steps }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Check that a Claude credential secret exists
+        env:
+          API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+        run: |
+          if [ -z "$API_KEY" ] && [ -z "$OAUTH_TOKEN" ]; then
+            echo "::error::أضف أحد السرّين في Settings > Secrets and variables > Actions: ANTHROPIC_API_KEY (مفتاح API) أو CLAUDE_CODE_OAUTH_TOKEN (توكن اشتراك Pro/Max من الأمر claude setup-token)."
+            exit 1
+          fi
+
+      - name: Build the step list
+        id: list
+        env:
+          FROM: ${{ inputs.from_step }}
+          TO: ${{ inputs.to_step }}
+        run: |
+          steps='[]'
+          for f in $(ls scripts/phase3/steps/*.md | sort); do
+            n=$((10#$(basename "$f" | cut -c1-2)))
+            if [ "$n" -ge "$((10#$FROM))" ] && [ "$n" -le "$((10#$TO))" ]; then
+              steps=$(echo "$steps" | jq -c --arg f "$f" '. + [$f]')
+            fi
+          done
+          echo "steps=$steps" >> "$GITHUB_OUTPUT"
+          echo "$steps"
+
+  refactor:
+    name: ${{ matrix.step }}
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    strategy:
+      fail-fast: true
+      max-parallel: 1
+      matrix:
+        step: ${{ fromJson(needs.plan.outputs.steps) }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+
+      - name: Switch to the working branch (created from the dispatch branch on the first step)
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git ls-remote --exit-code --heads origin "$WORK_BRANCH" >/dev/null 2>&1; then
+            git fetch origin "$WORK_BRANCH"
+            git checkout -B "$WORK_BRANCH" "origin/$WORK_BRANCH"
+          else
+            git checkout -B "$WORK_BRANCH"
+          fi
+          git log --oneline -3
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+          cache: 'gradle'
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6
+
+      - name: Install Claude Code
+        env:
+          CLAUDE_CODE_VERSION: ${{ inputs.claude_code_version }}
+        run: |
+          node --version
+          npm install -g --prefix "$HOME/.local" "@anthropic-ai/claude-code@${CLAUDE_CODE_VERSION}"
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          "$HOME/.local/bin/claude" --version
+
+      - name: Run the step (agent + verification loop)
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
+          STEP_FILE: ${{ matrix.step }}
+          MAX_ATTEMPTS: ${{ inputs.max_attempts }}
+          BUDGET_USD: ${{ inputs.budget_usd }}
+          MODEL: ${{ inputs.model }}
+        run: bash scripts/phase3/run_step.sh "$STEP_FILE" "$MAX_ATTEMPTS" "$BUDGET_USD" "$MODEL"
+
+      - name: Save partial work for diagnosis (only when the step failed)
+        if: failure()
+        env:
+          STEP_FILE: ${{ matrix.step }}
+        run: |
+          name="$(basename "$STEP_FILE" .md)"
+          git add -A -- . ':!build' || true
+          git commit -q -m "wip(phase3): $name (did not reach green)" || true
+          git push origin "HEAD:refs/heads/phase3/wip-$name" --force || true
+
+      - name: Upload agent and verification logs
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: phase3-logs-${{ strategy.job-index }}
+          path: build/phase3/**
+          if-no-files-found: ignore
+          retention-days: 14
+
+  pull-request:
+    name: Open pull request and run CI
+    needs: refactor
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+
+      - name: Create the pull request (if it does not exist) and dispatch Android Build CI on the branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE: ${{ github.event.repository.default_branch }}
+        run: |
+          git fetch origin "$WORK_BRANCH"
+          log="$(git log --format='- %s' "origin/$BASE..origin/$WORK_BRANCH")"
+          if [ -z "$(gh pr list --head "$WORK_BRANCH" --state open --json number --jq '.[0].number')" ]; then
+            gh pr create --base "$BASE" --head "$WORK_BRANCH" \
+              --title "refactor: complete Phase 3 (architecture)" \
+              --body "$(printf 'Automated by `.github/workflows/phase3-refactor.yml`. Each commit was verified with `scripts/phase3/verify.sh` (the same gates as Android Build CI).\n\n%s\n\nReview `docs/ROADMAP.md` for what was done and what was deliberately left.' "$log")"
+          fi
+          gh workflow run android.yml --ref "$WORK_BRANCH"
