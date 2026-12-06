@@ -37,6 +37,7 @@ internal fun appendCatalogPeopleBackupSections(
         obj.put("deletedAt", item.deletedAt ?: JSONObject.NULL)
         obj.put("updatedAt", item.updatedAt)
         obj.put("hlc", item.hlc)
+        obj.put("actionPermissions", item.actionPermissions ?: JSONObject.NULL)
         usersArr.put(obj)
     }
     root.put("users", usersArr)

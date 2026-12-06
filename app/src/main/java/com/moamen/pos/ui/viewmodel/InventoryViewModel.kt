@@ -29,8 +29,9 @@ private const val DEFAULT_TRACKING_MODE = "SIMPLE"
 class InventoryViewModel(
     posRepository: PosRepository,
     sessionState: SessionState = SessionState(),
+    settingsState: SettingsState? = null,
 ) : ViewModel() {
-    private val permissions = PermissionGate { sessionState.currentUser.value }
+    private val permissions = sessionState.gate { settingsState?.appSettings?.value?.enableActionPermissions == true }
 
     val stockItems: StateFlow<List<StockItem>> =
         posRepository.allStockItems.stateIn(

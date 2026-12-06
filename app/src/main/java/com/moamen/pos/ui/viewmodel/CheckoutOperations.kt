@@ -12,6 +12,7 @@ import com.moamen.pos.data.repository.PosRepository
 import com.moamen.pos.domain.feature.FeatureGate
 import com.moamen.pos.domain.feature.FeatureId
 import com.moamen.pos.domain.kitchen.KitchenBatches
+import com.moamen.pos.domain.permission.ActionPermission
 import com.moamen.pos.util.AppDispatchers
 import com.moamen.pos.util.AppSettings
 import com.moamen.pos.util.PrintDispatcher
@@ -61,6 +62,10 @@ internal class CheckoutOperations(
     private val currentUserId: () -> Long?,
 ) {
     private val draftState = cartState
+
+    /** الإعفاء الضريبي مأذون: أُذن به وقت تفعيله (صلاحية أو إذن مدير) أو يملك المستخدم الحالي صلاحيته الآن. */
+    private fun taxExemptAllowed(): Boolean = draftState.taxExemptApproved.value || permissions.can(ActionPermission.TAX_EXEMPT)
+
     private val _cart = cartState.cart
     private val _editingOrderId = cartState.editingOrderId
     private val _orderType = cartState.orderType
@@ -124,7 +129,7 @@ internal class CheckoutOperations(
                     failureMessage = "نقاط الولاء معطّلة من الإعدادات. ألغِ استبدال النقاط."
                 } else if (draftState.taxExempt.value && !gateSettings.enableTaxExemption) {
                     failureMessage = context.getString(R.string.tax_exempt_disabled_at_checkout)
-                } else if (draftState.taxExempt.value && !permissions.isAdmin()) {
+                } else if (draftState.taxExempt.value && !taxExemptAllowed()) {
                     failureMessage = context.getString(R.string.tax_exempt_admin_only_at_checkout)
                 } else if (creditAmount > 0 && customerId == null) {
                     failureMessage = "لا يمكن تسجيل بيع آجل لعميل نقدي عام. يرجى اختيار عميل مسجل."
@@ -160,6 +165,12 @@ internal class CheckoutOperations(
                                 currentCart
                             }
 
+                        // نظام صلاحيات العمليات المفعّل يحل محل المفتاح العام: بيع الرصيد غير الكافي لمن يملك الصلاحية أو بإذن مدير حيّ
+                        val sellOutAction = ActionPermission.SELL_OUT_OF_STOCK
+                        val allowNegativeStock =
+                            if (permissions.actionsEnforced()) permissions.isAuthorized(setOf(sellOutAction)) else appSet.allowNegativeStock
+                        val usedSellOutGrant = permissions.actionsEnforced() && !permissions.can(sellOutAction)
+
                         val orderId =
                             repository.checkout(
                                 cartItems = checkoutCart,
@@ -179,7 +190,7 @@ internal class CheckoutOperations(
                                 cardPaid = cardPaid,
                                 qrPaid = qrPaid,
                                 creditAmount = creditAmount,
-                                allowNegativeStock = appSet.allowNegativeStock,
+                                allowNegativeStock = allowNegativeStock,
                                 enableAutoBomDeduction = appSet.enableAutoBomDeduction,
                                 blockExpiredSales = appSet.blockExpiredSales,
                                 userId = currentUserId(),
@@ -192,10 +203,13 @@ internal class CheckoutOperations(
                             )
 
                         if (orderId <= 0) {
-                            failureMessage = "تعذر إتمام البيع. تحقق من توفر المخزون والأسعار والخصومات."
+                            failureMessage =
+                                "تعذر إتمام البيع. تحقق من توفر المخزون والأسعار والخصومات." +
+                                if (usedSellOutGrant) context.getString(R.string.checkout_sell_out_hint) else ""
                         } else {
                             // الرصيد الآجل يُحدَّث الآن داخل معاملة البيع نفسها (PosDao.executeCheckoutTransaction)
                             transactionCommitted = true
+                            if (usedSellOutGrant) permissions.authorize(sellOutAction) // استهلاك إذن المدير بعد نجاح البيع فقط
                             _editingOrderId.value = null
                             _cart.value = emptyList()
                             _orderDiscountType.value = DiscountType.NONE

@@ -52,6 +52,10 @@ data class AppSettings(
     // إعفاء فاتورة من الضريبة بسبب مكتوب؛ مطفأ افتراضياً ويحتاج صلاحية المدير
     val enableTaxExemption: Boolean = false,
     val enableManualDiscount: Boolean = true,
+    // صلاحيات العمليات والتجاوز بكلمة مرور مدير (المرحلة 2): مطفأة افتراضياً فيبقى سلوك المتاجر القائمة كما كان
+    val enableActionPermissions: Boolean = false,
+    // أقصى خصم يدوي بالنسبة المئوية الصحيحة دون موافقة مدير؛ صفر = بلا حد. يعمل مع enableActionPermissions فقط
+    val discountLimitPercent: Int = 0,
     val enableCustomerTableInput: Boolean = true,
     val enableQuickCashCheckout: Boolean = true,
     val enableBarcodeScanner: Boolean = true,
@@ -191,6 +195,8 @@ object AppSettingsManager {
             enableVatTax = prefs.getBoolean("enableVatTax", true),
             vatRatePercent = readVatRate(prefs),
             enableManualDiscount = prefs.getBoolean("enableManualDiscount", true),
+            enableActionPermissions = prefs.getBoolean("enableActionPermissions", false),
+            discountLimitPercent = prefs.getInt("discountLimitPercent", 0).coerceIn(0, 100),
             enableCustomerTableInput = prefs.getBoolean("enableCustomerTableInput", true),
             enableQuickCashCheckout = prefs.getBoolean("enableQuickCashCheckout", true),
             enableBarcodeScanner = prefs.getBoolean("enableBarcodeScanner", true),
@@ -281,6 +287,8 @@ object AppSettingsManager {
             putFloat("vatRatePercent", settings.vatRatePercent.toFloat())
             putString("vatRatePercentExact", settings.vatRatePercent.toString())
             putBoolean("enableManualDiscount", settings.enableManualDiscount)
+            putBoolean("enableActionPermissions", settings.enableActionPermissions)
+            putInt("discountLimitPercent", settings.discountLimitPercent.coerceIn(0, 100))
             putBoolean("enableCustomerTableInput", settings.enableCustomerTableInput)
             putBoolean("enableQuickCashCheckout", settings.enableQuickCashCheckout)
             putBoolean("enableBarcodeScanner", settings.enableBarcodeScanner)

@@ -46,6 +46,7 @@ import androidx.compose.ui.window.Dialog
 import com.moamen.pos.R
 import com.moamen.pos.data.model.User
 import com.moamen.pos.data.model.UserRole
+import com.moamen.pos.domain.permission.ActionPermissions
 import com.moamen.pos.ui.theme.PosPrimary
 
 @Composable
@@ -74,8 +75,13 @@ fun AddOrEditUserDialog(
     var canManageUsers by remember { mutableStateOf(user?.canManageUsers ?: (role == UserRole.ADMIN)) }
     var canSellOnCredit by remember { mutableStateOf(user?.canSellOnCredit ?: (role == UserRole.ADMIN || role == UserRole.SUPERVISOR)) }
 
+    // صلاحيات العمليات: بلا تخصيص يتبع المستخدم قالب دوره (القيمة المخزّنة null)، وأول تعديل يجعلها صريحة
+    var actionSet by remember { mutableStateOf(ActionPermissions.effective(user?.role ?: role, user?.actionPermissions)) }
+    var actionTouched by remember { mutableStateOf(false) }
+
     fun applyPreset(presetRole: String) {
         role = presetRole
+        if (!actionTouched) actionSet = ActionPermissions.template(presetRole)
         when (presetRole) {
             "ADMIN" -> {
                 canAccessPos = true
@@ -303,6 +309,12 @@ fun AddOrEditUserDialog(
                     PermissionSwitchRow(stringResource(R.string.add_or_edit_user_dialog_11), canSellOnCredit) { canSellOnCredit = it }
                     PermissionSwitchRow(stringResource(R.string.add_or_edit_user_dialog_5), canManageUsers) { canManageUsers = it }
 
+                    Spacer(modifier = Modifier.height(10.dp))
+                    ActionPermissionsSection(role, actionSet) {
+                        actionSet = it
+                        actionTouched = true
+                    }
+
                     Spacer(modifier = Modifier.height(18.dp))
 
                     Row(
@@ -322,6 +334,7 @@ fun AddOrEditUserDialog(
                         Button(
                             onClick = {
                                 if (displayName.isNotBlank() && username.isNotBlank()) {
+                                    val serializedActions = ActionPermissions.serialize(actionSet)
                                     val finalUser =
                                         user?.copy(
                                             displayName = displayName,
@@ -339,6 +352,7 @@ fun AddOrEditUserDialog(
                                             canAccessSettings = canAccessSettings,
                                             canManageUsers = canManageUsers,
                                             canSellOnCredit = canSellOnCredit,
+                                            actionPermissions = if (actionTouched) serializedActions else user?.actionPermissions,
                                         ) ?: User(
                                             displayName = displayName,
                                             username = username,
@@ -356,6 +370,7 @@ fun AddOrEditUserDialog(
                                             canAccessSettings = canAccessSettings,
                                             canManageUsers = canManageUsers,
                                             canSellOnCredit = canSellOnCredit,
+                                            actionPermissions = if (actionTouched) serializedActions else null,
                                         )
                                     onSave(finalUser)
                                 }

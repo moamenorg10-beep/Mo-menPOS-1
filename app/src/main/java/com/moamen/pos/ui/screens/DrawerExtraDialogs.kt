@@ -59,6 +59,7 @@ import com.moamen.pos.data.DocumentNumbers
 import com.moamen.pos.data.model.OrderStatus
 import com.moamen.pos.data.model.PurchasePaymentStatus
 import com.moamen.pos.data.model.PurchasePaymentType
+import com.moamen.pos.domain.permission.ActionPermission
 import com.moamen.pos.ui.components.LazyKeys
 import com.moamen.pos.ui.components.rememberOrdersWindow
 import com.moamen.pos.ui.icons.Close
@@ -85,6 +86,8 @@ fun EditInvoiceDialog(
     onNavigateToPurchases: () -> Unit = {},
     onDismiss: () -> Unit,
 ) {
+    val overrideGate = rememberOverrideGate()
+    overrideGate.Host()
     val suppliersViewModel: SuppliersViewModel = koinViewModel()
     val purchaseInvoices by suppliersViewModel.purchaseInvoices.collectAsStateWithLifecycle()
     val appSettings by viewModel.appSettings.collectAsStateWithLifecycle()
@@ -300,9 +303,11 @@ fun EditInvoiceDialog(
 
                                             Button(
                                                 onClick = {
-                                                    viewModel.loadOrderForEdit(order) {
-                                                        onDismiss()
-                                                        onNavigateToPos()
+                                                    overrideGate.run(setOf(ActionPermission.INVOICE_EDIT), order.id) {
+                                                        viewModel.loadOrderForEdit(order) {
+                                                            onDismiss()
+                                                            onNavigateToPos()
+                                                        }
                                                     }
                                                 },
                                                 colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary),

@@ -5,6 +5,7 @@ import android.content.Context
 import androidx.core.content.edit
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import com.moamen.pos.R
 import com.moamen.pos.data.model.User
 import com.moamen.pos.data.repository.PosRepository
 import com.moamen.pos.util.AppSettingsManager
@@ -66,7 +67,7 @@ class SessionViewModel(
             emptyList(),
         )
 
-    private val permissions = PermissionGate { sessionState.currentUser.value }
+    private val permissions = sessionState.gate { settingsState.appSettings.value.enableActionPermissions }
 
     private val settingsStore =
         AppSettingsStore(viewModelScope, application, settingsState, permissions) { sessionState.currentUser.value }
@@ -79,6 +80,8 @@ class SessionViewModel(
             currentUser = sessionState.currentUser,
             loginAttempts = sessionState.loginAttempts,
             onCashierChanged = { name -> settingsStore.setCurrentCashierName(name) },
+            grants = sessionState.overrideGrants,
+            grantDeniedMessage = { application.getString(R.string.user_action_grant_denied) },
         )
 
     /** الثواني المتبقية لقفل الدخول لهذا المستخدم (0 = غير مقفل). */
@@ -118,6 +121,7 @@ class SessionViewModel(
         canAccessSettings: Boolean = true,
         canManageUsers: Boolean = true,
         canSellOnCredit: Boolean = true,
+        actionPermissions: String? = null,
         onComplete: (Boolean, String) -> Unit = { _, _ -> },
     ) = auth.addUser(
         username,
@@ -136,6 +140,7 @@ class SessionViewModel(
         canAccessSettings,
         canManageUsers,
         canSellOnCredit,
+        actionPermissions,
         onComplete,
     )
 

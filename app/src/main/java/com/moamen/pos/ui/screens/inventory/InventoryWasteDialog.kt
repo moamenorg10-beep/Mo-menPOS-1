@@ -40,6 +40,9 @@ import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import com.moamen.pos.R
 import com.moamen.pos.data.model.Ingredient
+import com.moamen.pos.domain.permission.ActionPermission
+import com.moamen.pos.ui.screens.Host
+import com.moamen.pos.ui.screens.rememberOverrideGate
 import com.moamen.pos.ui.theme.PosDanger
 import com.moamen.pos.ui.viewmodel.InventoryViewModel
 import com.moamen.pos.util.Qty
@@ -51,6 +54,8 @@ fun InventoryWasteDialog(
     uiState: InventoryScreenState,
     viewModel: InventoryViewModel,
 ) {
+    val overrideGate = rememberOverrideGate()
+    overrideGate.Host()
     val context = LocalContext.current
 
     Dialog(
@@ -127,14 +132,16 @@ fun InventoryWasteDialog(
                                     }
 
                                     else -> {
-                                        viewModel.recordWaste(ing.id, qty, uiState.wasteReasonText) { success ->
-                                            Toast
-                                                .makeText(
-                                                    context,
-                                                    if (success) "تم تسجيل الهالك وخصمه من المخزون." else "تعذر تسجيل الهالك؛ راجع الكمية والصلاحية.",
-                                                    Toast.LENGTH_LONG,
-                                                ).show()
-                                            if (success) uiState.wasteIngredient = null
+                                        overrideGate.run(setOf(ActionPermission.STOCK_ADJUST)) {
+                                            viewModel.recordWaste(ing.id, qty, uiState.wasteReasonText) { success ->
+                                                Toast
+                                                    .makeText(
+                                                        context,
+                                                        if (success) "تم تسجيل الهالك وخصمه من المخزون." else "تعذر تسجيل الهالك؛ راجع الكمية والصلاحية.",
+                                                        Toast.LENGTH_LONG,
+                                                    ).show()
+                                                if (success) uiState.wasteIngredient = null
+                                            }
                                         }
                                     }
                                 }

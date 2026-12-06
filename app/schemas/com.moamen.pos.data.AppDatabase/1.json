@@ -3514,7 +3514,7 @@
       },
       {
         "tableName": "users",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `username` TEXT NOT NULL COLLATE NOCASE, `displayName` TEXT NOT NULL, `password` TEXT NOT NULL, `role` TEXT NOT NULL, `canAccessPos` INTEGER NOT NULL, `canAccessInventory` INTEGER NOT NULL, `canAccessReports` INTEGER NOT NULL, `canAccessPurchases` INTEGER NOT NULL, `canAccessExpenses` INTEGER NOT NULL, `canAccessCashSafe` INTEGER NOT NULL, `canAccessReturns` INTEGER NOT NULL, `canAccessRecipes` INTEGER NOT NULL, `canAccessShifts` INTEGER NOT NULL, `canAccessSettings` INTEGER NOT NULL, `canManageUsers` INTEGER NOT NULL, `isActive` INTEGER NOT NULL, `createdAt` INTEGER NOT NULL, `canSellOnCredit` INTEGER NOT NULL, `uuid` TEXT NOT NULL, `deletedAt` INTEGER, `updatedAt` INTEGER NOT NULL, `hlc` INTEGER NOT NULL)",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `username` TEXT NOT NULL COLLATE NOCASE, `displayName` TEXT NOT NULL, `password` TEXT NOT NULL, `role` TEXT NOT NULL, `canAccessPos` INTEGER NOT NULL, `canAccessInventory` INTEGER NOT NULL, `canAccessReports` INTEGER NOT NULL, `canAccessPurchases` INTEGER NOT NULL, `canAccessExpenses` INTEGER NOT NULL, `canAccessCashSafe` INTEGER NOT NULL, `canAccessReturns` INTEGER NOT NULL, `canAccessRecipes` INTEGER NOT NULL, `canAccessShifts` INTEGER NOT NULL, `canAccessSettings` INTEGER NOT NULL, `canManageUsers` INTEGER NOT NULL, `isActive` INTEGER NOT NULL, `createdAt` INTEGER NOT NULL, `canSellOnCredit` INTEGER NOT NULL, `uuid` TEXT NOT NULL, `deletedAt` INTEGER, `updatedAt` INTEGER NOT NULL, `hlc` INTEGER NOT NULL, `actionPermissions` TEXT)",
         "fields": [
           {
             "fieldPath": "id",
@@ -3652,6 +3652,11 @@
             "columnName": "hlc",
             "affinity": "INTEGER",
             "notNull": true
+          },
+          {
+            "fieldPath": "actionPermissions",
+            "columnName": "actionPermissions",
+            "affinity": "TEXT"
           }
         ],
         "primaryKey": {

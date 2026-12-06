@@ -59,7 +59,7 @@ class PosViewModel(
     val currentUser: StateFlow<User?> = _currentUser.asStateFlow()
 
     // الصلاحيات في PermissionGate.
-    private val permissions = PermissionGate { _currentUser.value }
+    private val permissions = sessionState.gate { settingsState.appSettings.value.enableActionPermissions }
 
     // --- Product Add-ons & Modifiers Management (Moved up to prevent uninitialized property Flow combine NPE) ---
     private val _allProductAddons = MutableStateFlow<List<ProductAddon>>(emptyList())

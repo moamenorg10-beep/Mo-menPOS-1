@@ -31,9 +31,13 @@ class CartState {
     val taxExempt = MutableStateFlow(false)
     val taxExemptReason = MutableStateFlow("")
 
+    /** الإعفاء مأذون (صلاحية أو تجاوز مدير) وقت تفعيله؛ يبقى مأذوناً حتى الدفع ولو استُهلك إذن التجاوز. */
+    val taxExemptApproved = MutableStateFlow(false)
+
     fun clearTaxExempt() {
         taxExempt.value = false
         taxExemptReason.value = ""
+        taxExemptApproved.value = false
     }
 
     /** رقم الطاولة على السلة (صالة بس). null = من غير طاولة. */

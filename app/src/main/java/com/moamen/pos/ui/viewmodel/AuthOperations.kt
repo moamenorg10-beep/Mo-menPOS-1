@@ -3,6 +3,8 @@ package com.moamen.pos.ui.viewmodel
 import com.moamen.pos.data.model.User
 import com.moamen.pos.data.model.UserRole
 import com.moamen.pos.data.repository.PosRepository
+import com.moamen.pos.domain.permission.ActionPermissions
+import com.moamen.pos.domain.permission.OverrideGrants
 import com.moamen.pos.util.AppDispatchers
 import com.moamen.pos.util.PasswordHasher
 import kotlinx.coroutines.CoroutineScope
@@ -18,20 +20,6 @@ enum class LoginResult {
     /** قُفل الدخول مؤقتاً بعد محاولات فاشلة متكررة؛ استخدم loginLockSecondsLeft لمعرفة المتبقي. */
     TOO_MANY_ATTEMPTS,
 }
-
-// حماية الدخول من التخمين: بعد 5 محاولات فاشلة لنفس المستخدم يُقفل 30 ثانية، ويتضاعف القفل حتى 5 دقائق.
-private const val LOGIN_MAX_FAILURES = 5
-private const val LOGIN_BASE_LOCK_MS = 30_000L
-private const val LOGIN_MAX_LOCK_MS = 300_000L
-
-/**
- * عدّاد محاولات الدخول الفاشلة لمستخدم واحد. في الذاكرة فقط: يُصفَّر عند إعادة تشغيل العملية. يعتمد على
- * SystemClock.elapsedRealtime فلا يتأثر بتغيير ساعة الجهاز. تملكه [SessionState] كي يبقى واحداً مهما تعددت الـViewModels.
- */
-internal class LoginAttemptState(
-    val failures: Int,
-    val lockedUntilElapsedMs: Long,
-)
 
 /**
  * منطق الدخول والخروج وقفل المحاولات وإدارة المستخدمين وكلمات المرور.
@@ -50,25 +38,31 @@ internal class AuthOperations(
     private val currentUser: MutableStateFlow<User?>,
     private val loginAttempts: ConcurrentHashMap<String, LoginAttemptState>,
     private val onCashierChanged: (String) -> Unit,
+    private val grants: OverrideGrants? = null,
+    private val grantDeniedMessage: () -> String = { "" },
 ) {
-    /** الثواني المتبقية لقفل الدخول لهذا المستخدم (0 = غير مقفل). */
-    fun loginLockSecondsLeft(username: String): Int {
-        val state = loginAttempts[username.trim().lowercase()] ?: return 0
-        val leftMs = state.lockedUntilElapsedMs - android.os.SystemClock.elapsedRealtime()
-        return if (leftMs > 0L) ((leftMs + 999L) / 1000L).toInt() else 0
+    /** لا يمنح أحد ما لا يملكه: غير المدير لا يعطي مستخدماً (نفسه أو غيره) صلاحية عملية فوق صلاحياته. */
+    private fun grantAllowed(
+        existing: User?,
+        role: String,
+        proposedRaw: String?,
+    ): Boolean {
+        val actor = currentUser.value ?: return false
+        if (actor.role == UserRole.ADMIN) return true
+        val existingSet = existing?.let { ActionPermissions.effective(it.role, it.actionPermissions) } ?: emptySet()
+        return ActionPermissions.isGrantAllowed(
+            ActionPermissions.effective(actor.role, actor.actionPermissions),
+            existingSet,
+            ActionPermissions.effective(role, proposedRaw),
+        )
     }
 
-    private fun registerLoginFailure(key: String) {
-        val failures = (loginAttempts[key]?.failures ?: 0) + 1
-        val lockMs =
-            if (failures >= LOGIN_MAX_FAILURES) {
-                minOf(LOGIN_BASE_LOCK_MS shl minOf(failures - LOGIN_MAX_FAILURES, 4), LOGIN_MAX_LOCK_MS)
-            } else {
-                0L
-            }
-        val lockedUntil = if (lockMs > 0L) android.os.SystemClock.elapsedRealtime() + lockMs else 0L
-        loginAttempts[key] = LoginAttemptState(failures, lockedUntil)
-    }
+    /** الثواني المتبقية لقفل الدخول لهذا المستخدم (0 = غير مقفل). */
+    fun loginLockSecondsLeft(username: String): Int =
+        LoginLockout.secondsLeft(loginAttempts, username.trim().lowercase(), android.os.SystemClock.elapsedRealtime())
+
+    private fun registerLoginFailure(key: String) =
+        LoginLockout.registerFailure(loginAttempts, key, android.os.SystemClock.elapsedRealtime())
 
     fun login(
         username: String,
@@ -144,6 +138,7 @@ internal class AuthOperations(
     }
 
     fun logout() {
+        currentUser.value?.let { grants?.clearFor(it.id) }
         currentUser.value = null
     }
 
@@ -151,6 +146,7 @@ internal class AuthOperations(
         if (currentUser.value == null || !permissions.isAdmin()) {
             return
         }
+        currentUser.value?.let { grants?.clearFor(it.id) }
         currentUser.value = user
         onCashierChanged(user.displayName)
     }
@@ -172,6 +168,7 @@ internal class AuthOperations(
         canAccessSettings: Boolean,
         canManageUsers: Boolean,
         canSellOnCredit: Boolean,
+        actionPermissions: String? = null,
         onComplete: (Boolean, String) -> Unit,
     ) {
         if (!permissions.has(Permission.MANAGE_USERS)) {
@@ -181,6 +178,10 @@ internal class AuthOperations(
         scope.launch {
             if (role == UserRole.ADMIN && !permissions.isAdmin()) {
                 onComplete(false, "إنشاء حساب مدير يتطلب أن تكون مديراً.")
+                return@launch
+            }
+            if (!grantAllowed(null, role, actionPermissions)) {
+                onComplete(false, grantDeniedMessage())
                 return@launch
             }
             if (username.isBlank() || displayName.isBlank() || password.trim().length < 8) {
@@ -210,6 +211,7 @@ internal class AuthOperations(
                     canAccessSettings = canAccessSettings,
                     canManageUsers = canManageUsers,
                     canSellOnCredit = canSellOnCredit,
+                    actionPermissions = actionPermissions,
                     isActive = true,
                 )
             try {
@@ -247,6 +249,10 @@ internal class AuthOperations(
                 onComplete(false, "لا يمكن تعطيل أو خفض صلاحية آخر مدير نشط.")
                 return@launch
             }
+            if (user.actionPermissions != existing.actionPermissions && !grantAllowed(existing, user.role, user.actionPermissions)) {
+                onComplete(false, grantDeniedMessage())
+                return@launch
+            }
             val passwordChanged = user.passwordHash != existing.passwordHash
             if (passwordChanged && !PasswordHasher.isHashed(user.passwordHash) && user.passwordHash.trim().length < 8) {
                 onComplete(false, "يجب أن تتكون كلمة المرور من 8 أحرف على الأقل.")
@@ -268,6 +274,10 @@ internal class AuthOperations(
             } catch (e: android.database.sqlite.SQLiteConstraintException) {
                 onComplete(false, "اسم المستخدم مستخدم بالفعل، اختر اسماً آخر!")
                 return@launch
+            }
+            if (savedUser.actionPermissions != existing.actionPermissions) {
+                val actorId = currentUser.value?.id
+                repository.logUserPermissionsChange(actorId, savedUser.id, existing.actionPermissions, savedUser.actionPermissions)
             }
             if (currentUser.value?.id == savedUser.id) {
                 if (savedUser.isActive) {

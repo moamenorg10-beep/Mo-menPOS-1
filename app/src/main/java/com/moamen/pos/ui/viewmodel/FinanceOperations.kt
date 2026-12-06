@@ -4,6 +4,7 @@ import com.moamen.pos.data.model.CashTransaction
 import com.moamen.pos.data.model.CashTxType
 import com.moamen.pos.data.model.Expense
 import com.moamen.pos.data.repository.PosRepository
+import com.moamen.pos.domain.permission.ActionPermission
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 
@@ -63,7 +64,7 @@ internal class FinanceOperations(
         reason: String,
         onComplete: (Boolean, String) -> Unit = { _, _ -> },
     ) {
-        if (!permissions.has(Permission.CASH_SAFE)) {
+        if (!permissions.has(Permission.CASH_SAFE) || !permissions.authorize(ActionPermission.CASH_MOVEMENT)) {
             onComplete(false, PERMISSION_DENIED_MESSAGE)
             return
         }

@@ -3,6 +3,7 @@ package com.moamen.pos.di
 import com.moamen.pos.data.repository.KitchenDisplayRepository
 import com.moamen.pos.domain.feature.FeatureId
 import com.moamen.pos.sync.SyncManager
+import com.moamen.pos.ui.viewmodel.ActionPermissionsViewModel
 import com.moamen.pos.ui.viewmodel.CartState
 import com.moamen.pos.ui.viewmodel.CheckoutState
 import com.moamen.pos.ui.viewmodel.CustomersViewModel
@@ -56,8 +57,9 @@ val appModule =
         viewModel { ReturnsViewModel(androidApplication(), get(), get<AppContainer>().lookupRepository, get(), get()) }
         viewModel { SessionViewModel(androidApplication(), get(), get(), get()) }
         viewModel { OrdersViewModel(get()) }
+        viewModel { ActionPermissionsViewModel(androidApplication(), get(), get(), get()) }
         viewModel { KitchenDisplayViewModel(get(), get(), get(), get(), get()) }
-        viewModel { InventoryViewModel(get(), get()) }
+        viewModel { InventoryViewModel(get(), get(), get()) }
         viewModel { ProductsViewModel(androidApplication(), get(), get(), get()) }
         viewModel { ShiftsViewModel(androidApplication(), get(), get(), get()) }
         viewModel { CustomersViewModel(get(), get<AppContainer>().customerContactsRepository) }
@@ -75,7 +77,7 @@ val appModule =
             SyncBackupViewModel(androidApplication(), get(), get<AppContainer>().databaseMaintenance, get(), get())
         }
         viewModel {
-            DataTransferViewModel(androidApplication(), get(), get<AppContainer>().exportRepository, get())
+            DataTransferViewModel(androidApplication(), get(), get<AppContainer>().exportRepository, get(), get())
         }
         viewModel { SettingsViewModel(androidApplication(), get(), get<AppContainer>().lookupRepository, get(), get(), get()) }
         viewModel { TaxRatesViewModel(androidApplication(), get<AppContainer>().taxRepository, get(), get()) }

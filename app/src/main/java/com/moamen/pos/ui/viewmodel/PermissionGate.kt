@@ -2,6 +2,9 @@ package com.moamen.pos.ui.viewmodel
 
 import com.moamen.pos.data.model.User
 import com.moamen.pos.data.model.UserRole
+import com.moamen.pos.domain.permission.ActionPermission
+import com.moamen.pos.domain.permission.ActionPermissions
+import com.moamen.pos.domain.permission.OverrideGrants
 
 /** صلاحيات المستخدم الحالي المعروفة للنظام. */
 internal enum class Permission {
@@ -24,11 +27,61 @@ private const val ROLE_ADMIN = UserRole.ADMIN
 /**
  * بوابة الصلاحيات: تقرأ المستخدم الحالي وقت كل استدعاء ولا تحتفظ بنتيجة سابقة.
  *
- * @param currentUser تُستدعى عند كل فحص لقراءة المستخدم الحالي.
+ * @param grants أذونات تجاوز المدير المعلّقة (مشتركة عبر [SessionState])؛ null = لا تجاوز.
+ * @param actionsEnforced هل نظام صلاحيات العمليات مفعّل (`AppSettings.enableActionPermissions`)؛ مطفأ = السلوك القديم.
+ * @param currentUser تُستدعى عند كل فحص لقراءة المستخدم الحالي. **آخر معامل عمداً**: كل `PermissionGate { user }` القائمة
+ * (lambda لاحقة) تربط به، فلا تلتقطها المعاملات الجديدة.
  */
 internal class PermissionGate(
+    private val grants: OverrideGrants? = null,
+    private val actionsEnforced: () -> Boolean = { false },
     private val currentUser: () -> User?,
 ) {
+    /** هل نظام صلاحيات العمليات مفعّل الآن. */
+    fun actionsEnforced(): Boolean = actionsEnforced.invoke()
+
+    /** true إذا كان المستخدم نشطاً ويملك صلاحية العملية [action] (وفق النظام الجديد إن فُعّل وإلا السلوك القديم). */
+    fun can(action: ActionPermission): Boolean = missing(setOf(action)).isEmpty()
+
+    /** ما ينقص المستخدم من [required] (فارغة = مسموح). بلا مستخدم نشط يُعدّ كل شيء ناقصاً. */
+    fun missing(required: Set<ActionPermission>): Set<ActionPermission> {
+        val user = currentUser()
+        if (user == null || !user.isActive) return required
+        return ActionPermissions.missing(user.role, user.actionPermissions, required, actionsEnforced())
+    }
+
+    /**
+     * يأذن بالعملية إن كان المستخدم يملك كل [required]، أو استُهلك له إذن تجاوز مدير يغطي الناقص ([scope] نطاق الإذن).
+     * الإذن يُستهلك مرة واحدة، فاستدعاء ثانٍ بلا موافقة جديدة يُرفض.
+     */
+    fun authorize(
+        required: Set<ActionPermission>,
+        scope: Long? = null,
+    ): Boolean {
+        val needed = missing(required)
+        if (needed.isEmpty()) return true
+        val user = currentUser()
+        if (user == null || !user.isActive) return false
+        return grants?.consume(needed, user.id, scope) == true
+    }
+
+    /** كـ[authorize] لكن بلا استهلاك: هل العملية مأذونة الآن (صلاحية أو إذن حيّ)؟ للقرار قبل أن تنجح العملية فعلاً. */
+    fun isAuthorized(
+        required: Set<ActionPermission>,
+        scope: Long? = null,
+    ): Boolean {
+        val needed = missing(required)
+        if (needed.isEmpty()) return true
+        val user = currentUser()
+        if (user == null || !user.isActive) return false
+        return grants?.has(needed, user.id, scope) == true
+    }
+
+    fun authorize(
+        action: ActionPermission,
+        scope: Long? = null,
+    ): Boolean = authorize(setOf(action), scope)
+
     /** true إذا كان المستخدم نشطاً ويملك أي صلاحية من [anyOf]. */
     fun has(vararg anyOf: Permission): Boolean {
         val user = currentUser() ?: return false

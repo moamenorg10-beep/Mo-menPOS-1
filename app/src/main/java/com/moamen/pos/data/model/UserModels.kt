@@ -42,4 +42,9 @@ data class User(
     val deletedAt: Long? = null,
     val updatedAt: Long = System.currentTimeMillis(),
     val hlc: Long = 0L,
+    /**
+     * صلاحيات العمليات (المرحلة 2 من خطة Aronium): مفاتيح `ActionPermission` مفصولة بفاصلة. null = اتبع قالب الدور
+     * (المستخدمون القدامى ونسخ احتياطية بلا الحقل)، والنص الفارغ = لا صلاحية عملية. تُقرأ عبر `ActionPermissions.effective`.
+     */
+    val actionPermissions: String? = null,
 )

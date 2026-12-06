@@ -63,6 +63,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.moamen.pos.R
 import com.moamen.pos.data.model.CashTransaction
 import com.moamen.pos.data.model.CashTxType
+import com.moamen.pos.domain.permission.ActionPermission
 import com.moamen.pos.ui.components.LazyKeys
 import com.moamen.pos.ui.icons.Add
 import com.moamen.pos.ui.icons.ArrowBack
@@ -87,6 +88,8 @@ fun CashDrawerScreen(
     viewModel: PosViewModel,
     onBack: () -> Unit,
 ) {
+    val overrideGate = rememberOverrideGate()
+    overrideGate.Host()
     val context = LocalContext.current
     val shiftsViewModel: ShiftsViewModel = koinViewModel()
     val transactions by shiftsViewModel.cashTransactions.collectAsStateWithLifecycle()
@@ -373,16 +376,18 @@ fun CashDrawerScreen(
                                 onClick = {
                                     val amt = amountInput.toDoubleOrNull() ?: 0.0
                                     if (amt.isFinite() && amt > 0) {
-                                        shiftsViewModel.addCashAdjustment(
-                                            type = adjustmentType,
-                                            amount = amt,
-                                            reason = reasonInput.ifBlank { if (adjustmentType == "IN") "توريد نقد" else "صرف نقد" },
-                                        ) { success, message ->
-                                            Toast.makeText(context, message, Toast.LENGTH_LONG).show()
-                                            if (success) {
-                                                showAdjustmentDialog = false
-                                                amountInput = ""
-                                                reasonInput = ""
+                                        overrideGate.run(setOf(ActionPermission.CASH_MOVEMENT)) {
+                                            shiftsViewModel.addCashAdjustment(
+                                                type = adjustmentType,
+                                                amount = amt,
+                                                reason = reasonInput.ifBlank { if (adjustmentType == "IN") "توريد نقد" else "صرف نقد" },
+                                            ) { success, message ->
+                                                Toast.makeText(context, message, Toast.LENGTH_LONG).show()
+                                                if (success) {
+                                                    showAdjustmentDialog = false
+                                                    amountInput = ""
+                                                    reasonInput = ""
+                                                }
                                             }
                                         }
                                     }

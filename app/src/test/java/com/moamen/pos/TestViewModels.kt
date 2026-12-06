@@ -3,6 +3,7 @@ package com.moamen.pos
 import android.app.Application
 import android.content.Context
 import com.moamen.pos.di.AppContainer
+import com.moamen.pos.ui.viewmodel.ActionPermissionsViewModel
 import com.moamen.pos.ui.viewmodel.CartState
 import com.moamen.pos.ui.viewmodel.CheckoutState
 import com.moamen.pos.ui.viewmodel.DataTransferViewModel
@@ -46,7 +47,7 @@ class TestViewModels(
 
     fun syncBackup() = SyncBackupViewModel(app, container.posRepository, container.databaseMaintenance, session, settings)
 
-    fun dataTransfer() = DataTransferViewModel(app, container.posRepository, container.exportRepository, session)
+    fun dataTransfer() = DataTransferViewModel(app, container.posRepository, container.exportRepository, session, settings)
 
     fun settingsVm() = SettingsViewModel(app, container.posRepository, container.lookupRepository, session, settings, checkoutState)
 
@@ -54,11 +55,13 @@ class TestViewModels(
 
     fun pos() = PosViewModel(app, container, session, settings, cartState, checkoutState)
 
-    fun inventory() = InventoryViewModel(container.posRepository, session)
+    fun inventory() = InventoryViewModel(container.posRepository, session, settings)
 
     fun products() = ProductsViewModel(app, container.posRepository, session, settings)
 
     fun suppliers() = SuppliersViewModel(app, container.posRepository, container.lookupRepository, session, settings)
 
     fun returns() = ReturnsViewModel(app, container.posRepository, container.lookupRepository, session, settings)
+
+    fun actionPermissions() = ActionPermissionsViewModel(app, container.posRepository, session, settings)
 }

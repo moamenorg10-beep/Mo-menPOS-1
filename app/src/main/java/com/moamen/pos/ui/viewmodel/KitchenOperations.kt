@@ -11,6 +11,7 @@ import com.moamen.pos.data.repository.PosRepository
 import com.moamen.pos.domain.feature.FeatureGate
 import com.moamen.pos.domain.feature.FeatureId
 import com.moamen.pos.domain.kitchen.KitchenBatches
+import com.moamen.pos.domain.permission.ActionPermission
 import com.moamen.pos.util.PrintDispatcher
 import com.moamen.pos.util.PrintOutcome
 import com.moamen.pos.util.PrinterConfigManager
@@ -196,7 +197,8 @@ internal class KitchenOperations(
     private fun cancelBlockedMessage(reason: String): String? =
         when {
             !features.isOn(FeatureId.KITCHEN_BATCHES) -> context.getString(R.string.kitchen_error_disabled)
-            !permissions.has(Permission.RETURNS) -> context.getString(R.string.kitchen_error_cancel_permission)
+            !permissions.has(Permission.RETURNS) || !permissions.authorize(ActionPermission.INVOICE_CANCEL) ->
+                context.getString(R.string.kitchen_error_cancel_permission)
             reason.isBlank() -> context.getString(R.string.kitchen_error_reason_required)
             else -> null
         }

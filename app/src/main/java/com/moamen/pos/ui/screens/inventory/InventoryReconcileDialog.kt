@@ -40,6 +40,9 @@ import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import com.moamen.pos.R
 import com.moamen.pos.data.model.Ingredient
+import com.moamen.pos.domain.permission.ActionPermission
+import com.moamen.pos.ui.screens.Host
+import com.moamen.pos.ui.screens.rememberOverrideGate
 import com.moamen.pos.ui.theme.PosPrimary
 import com.moamen.pos.ui.viewmodel.InventoryViewModel
 import com.moamen.pos.util.Qty
@@ -51,6 +54,8 @@ fun InventoryReconcileDialog(
     uiState: InventoryScreenState,
     viewModel: InventoryViewModel,
 ) {
+    val overrideGate = rememberOverrideGate()
+    overrideGate.Host()
     val context = LocalContext.current
 
     Dialog(
@@ -119,14 +124,16 @@ fun InventoryReconcileDialog(
                                     }
 
                                     else -> {
-                                        viewModel.reconcileStock(ing.id, actualQty, uiState.reconcileReasonText) { success ->
-                                            Toast
-                                                .makeText(
-                                                    context,
-                                                    if (success) "تمت تسوية رصيد المخزون بنجاح!" else "تعذر تسوية المخزون؛ راجع الصلاحيات.",
-                                                    Toast.LENGTH_LONG,
-                                                ).show()
-                                            if (success) uiState.reconcileIngredient = null
+                                        overrideGate.run(setOf(ActionPermission.STOCK_ADJUST)) {
+                                            viewModel.reconcileStock(ing.id, actualQty, uiState.reconcileReasonText) { success ->
+                                                Toast
+                                                    .makeText(
+                                                        context,
+                                                        if (success) "تمت تسوية رصيد المخزون بنجاح!" else "تعذر تسوية المخزون؛ راجع الصلاحيات.",
+                                                        Toast.LENGTH_LONG,
+                                                    ).show()
+                                                if (success) uiState.reconcileIngredient = null
+                                            }
                                         }
                                     }
                                 }

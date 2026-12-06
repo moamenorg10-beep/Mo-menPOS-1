@@ -8,6 +8,7 @@ import com.moamen.pos.data.model.Order
 import com.moamen.pos.data.model.OrderType
 import com.moamen.pos.data.model.Product
 import com.moamen.pos.data.model.TableNumbers
+import com.moamen.pos.domain.permission.ActionPermission
 import com.moamen.pos.util.SoundHelper
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
@@ -159,6 +160,8 @@ internal fun CartOperations.loadOrderForEdit(
     order: Order,
     onSuccess: () -> Unit,
 ) {
+    // تعديل فاتورة مدفوعة عملية حساسة: صلاحية «تعديل فاتورة» أو إذن مدير لهذه الفاتورة (يُفحص هنا لا في الواجهة فقط)
+    if (!permissions.authorize(ActionPermission.INVOICE_EDIT, order.id)) return
     scope.launch {
         val items = lookups.getOrderItemsForOrderSync(order.id)
         val allProds = repository.getAllProductsSync()

@@ -39,8 +39,11 @@ import com.moamen.pos.R
 import com.moamen.pos.data.model.CartItem
 import com.moamen.pos.domain.feature.FeatureId
 import com.moamen.pos.domain.kitchen.KitchenBatches
+import com.moamen.pos.domain.permission.ActionPermission
 import com.moamen.pos.ui.icons.Close
 import com.moamen.pos.ui.icons.Restaurant
+import com.moamen.pos.ui.screens.Host
+import com.moamen.pos.ui.screens.rememberOverrideGate
 import com.moamen.pos.ui.theme.Amber100
 import com.moamen.pos.ui.theme.Amber800
 import com.moamen.pos.ui.theme.PosPrimary
@@ -93,6 +96,9 @@ fun KitchenAwareCartItem(
 ) {
     if (item.isSent && editingOrderId == null) {
         var cancelling by remember { mutableStateOf(false) }
+        // إلغاء صنف بعد إرساله للمطبخ يحتاج صلاحية «إلغاء فاتورة» أو موافقة مدير (الفرض في KitchenOperations)
+        val overrideGate = rememberOverrideGate()
+        overrideGate.Host()
         KitchenSentItemRow(item, appSettings.currencySymbol) { cancelling = true }
         if (cancelling) {
             val context = LocalContext.current
@@ -101,8 +107,10 @@ fun KitchenAwareCartItem(
                 onDismiss = { cancelling = false },
                 onConfirm = { reason ->
                     cancelling = false
-                    viewModel.kitchen.cancelSentItem(item.product.id, item.variant?.id, item.kitchenBatch, reason) { _, message ->
-                        Toast.makeText(context, message, Toast.LENGTH_LONG).show()
+                    overrideGate.run(setOf(ActionPermission.INVOICE_CANCEL)) {
+                        viewModel.kitchen.cancelSentItem(item.product.id, item.variant?.id, item.kitchenBatch, reason) { _, message ->
+                            Toast.makeText(context, message, Toast.LENGTH_LONG).show()
+                        }
                     }
                 },
             )

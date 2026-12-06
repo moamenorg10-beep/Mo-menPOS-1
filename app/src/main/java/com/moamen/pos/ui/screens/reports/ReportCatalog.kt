@@ -436,6 +436,9 @@ object ReportCatalog {
 
     fun byId(id: String): ReportDef? = idIndex[id]
 
+    /** استعلامات تُظهر التكلفة أو الربح: لا تُفتح إلا بصلاحية «عرض التكلفة والربح» (`ActionPermission.COST_VIEW`). */
+    val costRestrictedIds: Set<String> = setOf("sales_profit", "inventory_stocktake", "inventory_by_category", "inventory_for_category")
+
     /** تعريف تقرير الأرباح (تفتحه أيقونة العرض أعلى الصفحة). */
     val profitSummary: ReportDef get() = idIndex.getValue("sales_profit")
 }

@@ -45,7 +45,9 @@ import com.moamen.pos.data.model.CartItem
 import com.moamen.pos.data.model.Customer
 import com.moamen.pos.data.model.ProductAddon
 import com.moamen.pos.ui.icons.Discount
+import com.moamen.pos.ui.screens.Host
 import com.moamen.pos.ui.screens.barcode.BarcodeScannerModal
+import com.moamen.pos.ui.screens.rememberOverrideGate
 import com.moamen.pos.ui.theme.PosPrimary
 import com.moamen.pos.ui.theme.PosSuccess
 import com.moamen.pos.ui.viewmodel.PosViewModel
@@ -171,6 +173,9 @@ fun PosProductDialogs(
     orderDiscountType: String,
     orderDiscountValue: Double,
 ) {
+    // خصم يتجاوز صلاحية الكاشير أو الحد المسموح يمر بموافقة مدير قبل أن يُطبَّق (الفرض الفعلي في CartDiscountOperations)
+    val overrideGate = rememberOverrideGate()
+    overrideGate.Host()
     productVariantSelection?.let { selection ->
         AlertDialog(
             onDismissRequest = viewModel::dismissProductVariantSelection,
@@ -241,7 +246,9 @@ fun PosProductDialogs(
             item = targetItem,
             currencySymbol = appSettings.currencySymbol,
             onApplyDiscount = { type, value ->
-                viewModel.setItemDiscount(targetItem.product.id, type, value, targetItem.variant?.id)
+                overrideGate.run(overrideGate.viewModel.missingForItemDiscount(targetItem, type, value)) {
+                    viewModel.setItemDiscount(targetItem.product.id, type, value, targetItem.variant?.id)
+                }
             },
             onRemoveDiscount = {
                 viewModel.removeItemDiscount(targetItem.product.id, targetItem.variant?.id)
@@ -275,7 +282,9 @@ fun PosProductDialogs(
             currentType = orderDiscountType,
             currentValue = orderDiscountValue,
             onApplyDiscount = { type, value ->
-                viewModel.setOrderDiscount(type, value)
+                overrideGate.run(overrideGate.viewModel.missingForOrderDiscount(cart, type, value)) {
+                    viewModel.setOrderDiscount(type, value)
+                }
             },
             onClearDiscount = {
                 viewModel.clearOrderDiscount()

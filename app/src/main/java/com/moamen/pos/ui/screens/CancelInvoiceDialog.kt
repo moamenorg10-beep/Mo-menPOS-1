@@ -460,6 +460,8 @@ fun CancelInvoiceDialog(
     }
 
     // Confirmation Alert
+    val overrideGate = rememberOverrideGate()
+    overrideGate.Host()
     orderToCancel?.let { targetOrder ->
         var previewLines by remember(targetOrder.id) { mutableStateOf<List<CancelPreviewLine>?>(null) }
         LaunchedEffect(targetOrder.id) {
@@ -525,9 +527,7 @@ fun CancelInvoiceDialog(
                     onClick = {
                         val toCancel = targetOrder
                         orderToCancel = null
-                        returnsViewModel.cancelOrder(toCancel.id, cancelReason) { success, msg ->
-                            Toast.makeText(context, msg, Toast.LENGTH_LONG).show()
-                        }
+                        overrideGate.cancelOrder(returnsViewModel, toCancel.id, cancelReason, context)
                     },
                     colors = ButtonDefaults.buttonColors(containerColor = PosDanger),
                     shape = RoundedCornerShape(8.dp),

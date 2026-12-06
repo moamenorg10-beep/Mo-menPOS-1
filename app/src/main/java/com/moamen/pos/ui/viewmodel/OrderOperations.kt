@@ -9,6 +9,7 @@ import com.moamen.pos.data.model.ReturnItem
 import com.moamen.pos.data.model.ReturnTransaction
 import com.moamen.pos.data.repository.LookupRepository
 import com.moamen.pos.data.repository.PosRepository
+import com.moamen.pos.domain.permission.ActionPermission
 import com.moamen.pos.util.AppLog
 import com.moamen.pos.util.AppSettings
 import com.moamen.pos.util.EscPosHelper
@@ -79,7 +80,8 @@ internal class OrderOperations(
         reason: String,
         onResult: (Boolean, String) -> Unit,
     ) {
-        if (!permissions.has(Permission.RETURNS)) {
+        // صلاحية الوحدة (المرتجعات) ثم صلاحية العملية (إلغاء فاتورة، منفصلة عن الاسترجاع) أو إذن مدير لهذه الفاتورة
+        if (!permissions.has(Permission.RETURNS) || !permissions.authorize(ActionPermission.INVOICE_CANCEL, orderId)) {
             onResult(false, PERMISSION_DENIED_MESSAGE)
             return
         }
@@ -108,7 +110,7 @@ internal class OrderOperations(
         shouldRestockBOM: Boolean,
         onResult: (Boolean, String, ReturnTransaction?, List<ReturnItem>?) -> Unit,
     ) {
-        if (!permissions.has(Permission.RETURNS)) {
+        if (!permissions.has(Permission.RETURNS) || !permissions.authorize(ActionPermission.SALE_RETURN, order.id)) {
             onResult(false, PERMISSION_DENIED_MESSAGE, null, null)
             return
         }

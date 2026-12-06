@@ -25,7 +25,10 @@ import androidx.compose.ui.unit.sp
 import com.moamen.pos.R
 import com.moamen.pos.data.model.Order
 import com.moamen.pos.data.model.OrderItem
+import com.moamen.pos.domain.permission.ActionPermission
 import com.moamen.pos.ui.icons.Warning
+import com.moamen.pos.ui.screens.Host
+import com.moamen.pos.ui.screens.rememberOverrideGate
 import com.moamen.pos.ui.theme.PosSuccess
 import com.moamen.pos.ui.theme.Rose600
 import com.moamen.pos.ui.theme.Slate700
@@ -45,6 +48,8 @@ fun ReturnConfirmDialog(
     onDismiss: () -> Unit,
     onReturnProcessed: (String) -> Unit,
 ) {
+    val overrideGate = rememberOverrideGate()
+    overrideGate.Host()
     val context = LocalContext.current
 
     AlertDialog(
@@ -110,27 +115,29 @@ fun ReturnConfirmDialog(
         confirmButton = {
             Button(
                 onClick = {
-                    onDismiss()
-                    val effectiveReason = if (selectedReason == "أخرى" && customReason.isNotBlank()) customReason else selectedReason
+                    overrideGate.run(setOf(ActionPermission.SALE_RETURN), order.id) {
+                        onDismiss()
+                        val effectiveReason = if (selectedReason == "أخرى" && customReason.isNotBlank()) customReason else selectedReason
 
-                    val itemsToReturn =
-                        orderItems.mapNotNull { item ->
-                            returnedQuantities[item.id]
-                                ?.takeIf { it > 0L }
-                                ?.let { quantity -> item to quantity }
-                        }
+                        val itemsToReturn =
+                            orderItems.mapNotNull { item ->
+                                returnedQuantities[item.id]
+                                    ?.takeIf { it > 0L }
+                                    ?.let { quantity -> item to quantity }
+                            }
 
-                    viewModel.processReturn(
-                        order = order,
-                        itemsToReturn = itemsToReturn,
-                        reason = effectiveReason,
-                        refundMethod = refundMethod,
-                        shouldRestockBOM = shouldRestockBOM,
-                    ) { success, msg, returnTx, returnItems ->
-                        Toast.makeText(context, msg, Toast.LENGTH_LONG).show()
-                        if (success && returnTx != null) {
-                            viewModel.reprintReturnReceipt(returnTx) { receiptText ->
-                                onReturnProcessed(receiptText)
+                        viewModel.processReturn(
+                            order = order,
+                            itemsToReturn = itemsToReturn,
+                            reason = effectiveReason,
+                            refundMethod = refundMethod,
+                            shouldRestockBOM = shouldRestockBOM,
+                        ) { success, msg, returnTx, returnItems ->
+                            Toast.makeText(context, msg, Toast.LENGTH_LONG).show()
+                            if (success && returnTx != null) {
+                                viewModel.reprintReturnReceipt(returnTx) { receiptText ->
+                                    onReturnProcessed(receiptText)
+                                }
                             }
                         }
                     }

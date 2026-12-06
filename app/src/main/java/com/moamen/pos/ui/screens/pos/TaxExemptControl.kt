@@ -18,12 +18,15 @@ import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.moamen.pos.R
+import com.moamen.pos.domain.permission.ActionPermission
+import com.moamen.pos.ui.screens.Host
+import com.moamen.pos.ui.screens.rememberOverrideGate
 import com.moamen.pos.ui.viewmodel.PosViewModel
 import com.moamen.pos.ui.viewmodel.TaxExemptOutcome
 
 /**
  * زر إعفاء الفاتورة من الضريبة (يظهر فقط عند تفعيل `enableTaxExemption` وبسلة غير فارغة). التفعيل يحتاج سبباً مكتوباً
- * وصلاحية المدير (يتحقق منهما `TaxCartOperations`)، والسبب يُحفظ في سجل التدقيق مع الفاتورة.
+ * وصلاحية «إعفاء من الضريبة» أو موافقة مدير (يتحقق منهما `TaxCartOperations`)، والسبب يُحفظ في سجل التدقيق مع الفاتورة.
  */
 @Composable
 internal fun TaxExemptControl(viewModel: PosViewModel) {
@@ -33,6 +36,8 @@ internal fun TaxExemptControl(viewModel: PosViewModel) {
     val context = LocalContext.current
     val resources = LocalResources.current
     var showDialog by remember { mutableStateOf(false) }
+    val overrideGate = rememberOverrideGate()
+    overrideGate.Host()
     var reason by remember { mutableStateOf("") }
     if (!settings.enableTaxExemption || !settings.enableVatTax || cart.isEmpty()) return
 
@@ -56,19 +61,22 @@ internal fun TaxExemptControl(viewModel: PosViewModel) {
             },
             confirmButton = {
                 TextButton(onClick = {
-                    val messageRes =
-                        when (viewModel.tax.setExempt(reason)) {
-                            TaxExemptOutcome.OK -> null
-                            TaxExemptOutcome.DISABLED -> R.string.tax_exempt_disabled_at_checkout
-                            TaxExemptOutcome.NOT_ALLOWED -> R.string.tax_exempt_admin_only
-                            TaxExemptOutcome.REASON_REQUIRED -> R.string.tax_exempt_reason_required
-                            TaxExemptOutcome.EMPTY_CART -> R.string.tax_exempt_empty_cart
+                    // بلا سبب تُعرض رسالة السبب أولاً (لا نطلب موافقة مدير على طلب سيُرفض)؛ ومن ينقصه الإعفاء يطلب موافقة مدير
+                    overrideGate.run(if (reason.isBlank()) emptySet() else setOf(ActionPermission.TAX_EXEMPT)) {
+                        val messageRes =
+                            when (viewModel.tax.setExempt(reason)) {
+                                TaxExemptOutcome.OK -> null
+                                TaxExemptOutcome.DISABLED -> R.string.tax_exempt_disabled_at_checkout
+                                TaxExemptOutcome.NOT_ALLOWED -> R.string.tax_exempt_admin_only
+                                TaxExemptOutcome.REASON_REQUIRED -> R.string.tax_exempt_reason_required
+                                TaxExemptOutcome.EMPTY_CART -> R.string.tax_exempt_empty_cart
+                            }
+                        if (messageRes == null) {
+                            showDialog = false
+                            reason = ""
+                        } else {
+                            Toast.makeText(context, resources.getString(messageRes), Toast.LENGTH_SHORT).show()
                         }
-                    if (messageRes == null) {
-                        showDialog = false
-                        reason = ""
-                    } else {
-                        Toast.makeText(context, resources.getString(messageRes), Toast.LENGTH_SHORT).show()
                     }
                 }) { Text(stringResource(R.string.tax_exempt_confirm)) }
             },

@@ -241,6 +241,8 @@ internal fun readUsers(root: JSONObject): MutableList<User> {
                     deletedAt = optLongOrNull(obj, "deletedAt"),
                     updatedAt = obj.optLong("updatedAt", System.currentTimeMillis()),
                     hlc = obj.optLong("hlc", 0L),
+                    // مفتاح غائب أو null = اتبع قالب الدور (نسخ ما قبل المرحلة 2)
+                    actionPermissions = if (obj.isNull("actionPermissions")) null else obj.optString("actionPermissions", ""),
                 ),
             )
         }

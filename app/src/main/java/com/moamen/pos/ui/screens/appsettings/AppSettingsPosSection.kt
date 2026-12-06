@@ -159,6 +159,8 @@ fun LazyListScope.AppSettingsPosSection(
                     testTag = "toggle_discounts",
                 )
                 HorizontalDivider(color = Slate100)
+                ActionPermissionsSettingsItems(settings) { applyAndSave(it) }
+                HorizontalDivider(color = Slate100)
 
                 // حقل اسم العميل / رقم الطاولة
                 FeatureToggleItem(

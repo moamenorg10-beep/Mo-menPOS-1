@@ -28,7 +28,7 @@ class ReturnsViewModel(
     sessionState: SessionState,
     settingsState: SettingsState,
 ) : AndroidViewModel(application) {
-    private val permissions = PermissionGate { sessionState.currentUser.value }
+    private val permissions = sessionState.gate { settingsState.appSettings.value.enableActionPermissions }
     private val receipt =
         ReceiptContext(settingsState, repository, { sessionState.currentUser.value }, application.getString(R.string.receipt_table_label))
 

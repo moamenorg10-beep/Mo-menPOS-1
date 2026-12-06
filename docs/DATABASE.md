@@ -50,6 +50,12 @@ Design and numeric examples: `docs/TAX_MODEL.md`. All columns were added directl
 - `return_items`: `refundTaxAmount`, `taxKind`, `taxValue`, `taxName`, copied from the original line, so a later rate change never changes what a return refunds. Partial returns use cumulative differences (`RefundCalculator.refundTax` with `alreadyReturned`) so the pieces add up to the original sale exactly.
 - Legacy invoices (no snapshot) keep the proportional logic with the rate recorded on the invoice.
 
+## Action permissions (Aronium gap plan, phase 2)
+Design: `docs/ACTION_PERMISSIONS.md`. Added directly to schema v1 (no Migration); the freeze was re-recorded and `1.json` edited by hand.
+- `users.actionPermissions TEXT NULL`: comma-separated `ActionPermission` keys. NULL = follow the role template, empty = no action permission, unknown keys ignored on read. **Sync:** travels with the user row (column-driven converter). **Backup:** `actionPermissions` in the users section; old files without it restore as NULL.
+- `audit_log` actions `MANAGER_OVERRIDE`, `MANAGER_OVERRIDE_DENIED` (entity `override`, `userId` = requester, `details` = `OverrideAuditRecord`) and `USER_PERMISSIONS_CHANGE` (entity `users`).
+- Settings outside the database: `enableActionPermissions` (default off) and `discountLimitPercent` (0 = no limit) in `AppSettings`.
+
 ## Per-device settings outside the database
 These are not part of the backup file and do not travel with a restore on another device.
 - `momen_pos_app_feature_settings` (`AppSettings`): the feature switches `enableMultiPrintStations`, `enableTableNumbers`, `enableKitchenBatches`, `enableKitchenDisplay`, `enableCartDraft`, `enableA4Printing`, `enableWarehousePrinting`, `enableAutoDiscovery`. All default to off; turning one off hides the feature and restores the old behaviour, the database columns stay.

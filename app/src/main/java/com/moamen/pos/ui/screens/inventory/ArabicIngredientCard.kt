@@ -45,6 +45,7 @@ import com.moamen.pos.ui.icons.Straighten
 import com.moamen.pos.ui.icons.Tune
 import com.moamen.pos.ui.icons.Upgrade
 import com.moamen.pos.ui.icons.Warning
+import com.moamen.pos.ui.screens.rememberCanViewCost
 import com.moamen.pos.ui.theme.PosDanger
 import com.moamen.pos.ui.theme.PosPrimary
 import com.moamen.pos.ui.theme.PosSuccess
@@ -66,6 +67,7 @@ fun ArabicIngredientCard(
     onEditCategory: (() -> Unit)? = null,
     onEditBarcode: (() -> Unit)? = null,
 ) {
+    val canViewCost = rememberCanViewCost()
     // حساب النسبة المئوية للمخزون مقارنة بضعف حد الأمان لعرض مؤشر التقدم
     val maxReference = maxOf(ingredient.minStockAlert.toDouble() * 2.5, 1.0)
     val progressFraction = (ingredient.stockQuantity.toDouble() / maxReference).coerceIn(0.0, 1.0).toFloat()
@@ -222,17 +224,22 @@ fun ArabicIngredientCard(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Text(
-                    text =
-                        stringResource(
-                            R.string.inventory_arabic_ingredient_5,
-                            (Money.formatCost(ingredient.costPerUnitMilli, false, currencySymbol)).toString(),
-                            currencySymbol.toString(),
-                            ingredient.unit.toString(),
-                        ),
-                    fontSize = 12.sp,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
+                // تكلفة الوحدة لمن يملك «عرض التكلفة والربح»؛ لغيره يبقى مكانها فارغاً (لا قيمة مضلّلة)
+                if (canViewCost) {
+                    Text(
+                        text =
+                            stringResource(
+                                R.string.inventory_arabic_ingredient_5,
+                                (Money.formatCost(ingredient.costPerUnitMilli, false, currencySymbol)).toString(),
+                                currencySymbol.toString(),
+                                ingredient.unit.toString(),
+                            ),
+                        fontSize = 12.sp,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                } else {
+                    Spacer(modifier = Modifier.width(1.dp))
+                }
                 Text(
                     text =
                         stringResource(

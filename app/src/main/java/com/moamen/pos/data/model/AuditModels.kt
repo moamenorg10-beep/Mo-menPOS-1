@@ -61,6 +61,15 @@ object AuditAction {
 
     /** فاتورة أُعفيت من الضريبة (السبب في details). */
     const val TAX_EXEMPT = "TAX_EXEMPT"
+
+    /** موافقة مدير على عملية لا يملكها المستخدم الحالي (`userId` الطالب، والموافق والسبب في details بصيغة `OverrideAuditRecord`). */
+    const val MANAGER_OVERRIDE = "MANAGER_OVERRIDE"
+
+    /** محاولة تجاوز رُفضت (كلمة مرور خاطئة أو مدير بلا الصلاحية)؛ سبب الرفض في details. */
+    const val MANAGER_OVERRIDE_DENIED = "MANAGER_OVERRIDE_DENIED"
+
+    /** تغيير صلاحيات العمليات لمستخدم (before/after = النصان المخزّنان، `userId` من غيّر). */
+    const val USER_PERMISSIONS_CHANGE = "USER_PERMISSIONS_CHANGE"
     const val SHIFT_OPEN = "SHIFT_OPEN"
     const val SHIFT_CLOSE = "SHIFT_CLOSE"
     const val SHIFT_DELETE = "SHIFT_DELETE"
@@ -106,4 +115,8 @@ object AuditEntity {
     const val CUSTOMER_PAYMENT = "customer_payments"
     const val DATABASE = "database"
     const val SYNC = "sync"
+
+    /** تجاوزات المدير: لا كيان بعينه، و`entityId` رقم العملية المقصودة (فاتورة مثلاً) إن وُجد. */
+    const val OVERRIDE = "override"
+    const val USER = "users"
 }

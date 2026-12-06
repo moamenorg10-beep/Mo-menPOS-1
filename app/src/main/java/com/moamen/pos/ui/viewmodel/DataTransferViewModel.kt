@@ -13,8 +13,9 @@ class DataTransferViewModel(
     private val repository: PosRepository,
     private val exports: ExportRepository,
     sessionState: SessionState,
+    settingsState: SettingsState? = null,
 ) : AndroidViewModel(application) {
-    private val permissions = PermissionGate { sessionState.currentUser.value }
+    private val permissions = sessionState.gate { settingsState?.appSettings?.value?.enableActionPermissions == true }
 
     fun exportProductsCsv(onReady: (String) -> Unit) = dataTransfer.exportProductsCsv(onReady)
 

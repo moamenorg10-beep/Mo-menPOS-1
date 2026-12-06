@@ -218,6 +218,7 @@ fun UserPermissionsScreen(onBack: () -> Unit) {
                     canAccessSettings = newUser.canAccessSettings,
                     canManageUsers = newUser.canManageUsers,
                     canSellOnCredit = newUser.canSellOnCredit,
+                    actionPermissions = newUser.actionPermissions,
                     onComplete = { success, msg ->
                         Toast.makeText(context, msg, Toast.LENGTH_SHORT).show()
                         if (success) showAddUserDialog = false

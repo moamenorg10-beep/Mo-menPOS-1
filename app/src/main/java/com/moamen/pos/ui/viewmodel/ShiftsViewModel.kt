@@ -66,7 +66,7 @@ class ShiftsViewModel(
             emptyList(),
         )
 
-    private val permissions = PermissionGate { sessionState.currentUser.value }
+    private val permissions = sessionState.gate { settingsState.appSettings.value.enableActionPermissions }
 
     private val settingsStore =
         AppSettingsStore(viewModelScope, application, settingsState, permissions) { sessionState.currentUser.value }

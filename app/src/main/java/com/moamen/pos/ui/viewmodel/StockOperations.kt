@@ -9,6 +9,7 @@ import com.moamen.pos.data.model.StockMovement
 import com.moamen.pos.data.model.UnitConversion
 import com.moamen.pos.data.model.WasteRow
 import com.moamen.pos.data.repository.PosRepository
+import com.moamen.pos.domain.permission.ActionPermission
 import com.moamen.pos.util.AppDispatchers
 import com.moamen.pos.util.AppLog
 import kotlinx.coroutines.CoroutineScope
@@ -161,7 +162,7 @@ internal class StockOperations(
         totalCost: Long,
         onComplete: (Boolean) -> Unit,
     ) {
-        if (!permissions.has(Permission.INVENTORY)) {
+        if (!permissions.has(Permission.INVENTORY) || !permissions.authorize(ActionPermission.STOCK_ADJUST)) {
             onComplete(false)
             return
         }
@@ -272,7 +273,7 @@ internal class StockOperations(
         productId: Long,
         newStock: Long,
     ) {
-        if (!permissions.has(Permission.INVENTORY)) return
+        if (!permissions.has(Permission.INVENTORY) || !permissions.authorize(ActionPermission.STOCK_ADJUST)) return
         scope.launch {
             repository.reconcileProductStock(productId, newStock)
         }
@@ -282,7 +283,7 @@ internal class StockOperations(
         productId: Long,
         delta: Long,
     ) {
-        if (!permissions.has(Permission.INVENTORY)) return
+        if (!permissions.has(Permission.INVENTORY) || !permissions.authorize(ActionPermission.STOCK_ADJUST)) return
         scope.launch {
             repository.adjustProductStock(productId, delta)
         }
@@ -294,7 +295,8 @@ internal class StockOperations(
         reason: String,
         onComplete: (Boolean) -> Unit,
     ) {
-        if (!permissions.has(Permission.INVENTORY) || qty <= 0L || reason.isBlank()) {
+        val invalid = qty <= 0L || reason.isBlank()
+        if (!permissions.has(Permission.INVENTORY) || invalid || !permissions.authorize(ActionPermission.STOCK_ADJUST)) {
             onComplete(false)
             return
         }
@@ -337,7 +339,7 @@ internal class StockOperations(
         reason: String,
         onComplete: (Boolean) -> Unit,
     ) {
-        if (!permissions.has(Permission.INVENTORY) || actualQty < 0L) {
+        if (!permissions.has(Permission.INVENTORY) || actualQty < 0L || !permissions.authorize(ActionPermission.STOCK_ADJUST)) {
             onComplete(false)
             return
         }

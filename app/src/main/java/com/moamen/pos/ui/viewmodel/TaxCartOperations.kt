@@ -4,6 +4,7 @@ import android.content.Context
 import com.moamen.pos.R
 import com.moamen.pos.data.model.TaxRate
 import com.moamen.pos.data.repository.TaxRepository
+import com.moamen.pos.domain.permission.ActionPermission
 import com.moamen.pos.domain.pricing.TaxCatalog
 import com.moamen.pos.domain.pricing.TaxContext
 import com.moamen.pos.domain.pricing.TaxRateSpec
@@ -92,10 +93,6 @@ internal class TaxCartOperations(
                 TaxExemptOutcome.DISABLED
             }
 
-            !permissions.isAdmin() -> {
-                TaxExemptOutcome.NOT_ALLOWED
-            }
-
             reason.isBlank() -> {
                 TaxExemptOutcome.REASON_REQUIRED
             }
@@ -104,7 +101,13 @@ internal class TaxCartOperations(
                 TaxExemptOutcome.EMPTY_CART
             }
 
+            // الصلاحية تُفحص آخراً كي لا يُستهلك إذن تجاوز المدير على محاولة سترفضها فحوص أخرى
+            !permissions.authorize(ActionPermission.TAX_EXEMPT) -> {
+                TaxExemptOutcome.NOT_ALLOWED
+            }
+
             else -> {
+                state.taxExemptApproved.value = true
                 state.taxExemptReason.value = reason.trim()
                 state.taxExempt.value = true
                 TaxExemptOutcome.OK

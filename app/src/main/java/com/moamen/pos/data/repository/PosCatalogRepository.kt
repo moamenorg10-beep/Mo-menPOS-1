@@ -1,6 +1,8 @@
 package com.moamen.pos.data.repository
 
 import com.moamen.pos.data.dao.PosDao
+import com.moamen.pos.data.model.AuditAction
+import com.moamen.pos.data.model.AuditEntity
 import com.moamen.pos.data.model.Category
 import com.moamen.pos.data.model.Product
 import com.moamen.pos.data.model.ProductAddon
@@ -286,4 +288,37 @@ open class PosCatalogRepository(
     suspend fun deleteRecipe(id: Long) = dao.deleteRecipe(id)
 
     suspend fun deleteRecipesForProduct(productId: Long) = dao.deleteRecipesForProduct(productId)
+
+    /** يسجّل في سجل التدقيق موافقة مدير (أو رفضها) على عملية. يُستدعى قبل منح الإذن، فلا إذن بلا أثر. */
+    suspend fun logManagerOverride(
+        requesterId: Long?,
+        scope: Long?,
+        approved: Boolean,
+        details: String,
+        afterText: String,
+    ): Long =
+        dao.logAudit(
+            if (approved) AuditAction.MANAGER_OVERRIDE else AuditAction.MANAGER_OVERRIDE_DENIED,
+            AuditEntity.OVERRIDE,
+            scope,
+            requesterId,
+            after = afterText,
+            details = details,
+        )
+
+    /** يسجّل تغيير صلاحيات العمليات لمستخدم: القيمتان المخزّنتان قبل وبعد (null = قالب الدور). */
+    suspend fun logUserPermissionsChange(
+        actorId: Long?,
+        targetUserId: Long,
+        before: String?,
+        after: String?,
+    ): Long =
+        dao.logAudit(
+            AuditAction.USER_PERMISSIONS_CHANGE,
+            AuditEntity.USER,
+            targetUserId,
+            actorId,
+            before = before.orEmpty(),
+            after = after.orEmpty(),
+        )
 }

@@ -10,6 +10,7 @@ import com.moamen.pos.data.model.Supplier
 import com.moamen.pos.data.repository.ExportRepository
 import com.moamen.pos.data.repository.PosRepository
 import com.moamen.pos.domain.kitchen.PrepTimeInput
+import com.moamen.pos.domain.permission.ActionPermission
 import com.moamen.pos.util.AppDispatchers
 import com.moamen.pos.util.AppLog
 import com.moamen.pos.util.BackupHelper
@@ -394,7 +395,7 @@ internal class DataTransferOperations(
     }
 
     fun exportOrdersExcel(onReady: (String) -> Unit) {
-        if (!permissions.has(Permission.REPORTS)) return
+        if (!permissions.has(Permission.REPORTS) || !permissions.authorize(ActionPermission.REPORTS_EXPORT)) return
         scope.launch(AppDispatchers.io) {
             val orders = exports.getAllOrdersSync()
             val csv = BackupHelper.exportOrdersToCsv(orders)
@@ -405,7 +406,7 @@ internal class DataTransferOperations(
     }
 
     fun exportExpensesExcel(onReady: (String) -> Unit) {
-        if (!permissions.has(Permission.EXPENSES)) return
+        if (!permissions.has(Permission.EXPENSES) || !permissions.authorize(ActionPermission.REPORTS_EXPORT)) return
         scope.launch(AppDispatchers.io) {
             val expenses = allExpenses().ifEmpty { exports.getAllExpensesSync() }
             val csv = BackupHelper.exportExpensesToCsv(expenses)

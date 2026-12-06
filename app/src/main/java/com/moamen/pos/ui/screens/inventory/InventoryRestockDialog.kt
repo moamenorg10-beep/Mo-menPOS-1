@@ -41,6 +41,9 @@ import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import com.moamen.pos.R
 import com.moamen.pos.data.model.Ingredient
+import com.moamen.pos.domain.permission.ActionPermission
+import com.moamen.pos.ui.screens.Host
+import com.moamen.pos.ui.screens.rememberOverrideGate
 import com.moamen.pos.ui.theme.PosPrimary
 import com.moamen.pos.ui.theme.PosSuccess
 import com.moamen.pos.ui.viewmodel.InventoryViewModel
@@ -55,6 +58,8 @@ fun InventoryRestockDialog(
     viewModel: InventoryViewModel,
     appSettings: AppSettings,
 ) {
+    val overrideGate = rememberOverrideGate()
+    overrideGate.Host()
     val context = LocalContext.current
 
     Dialog(
@@ -144,14 +149,16 @@ fun InventoryRestockDialog(
                                 val amount = uiState.restockAmountText.toDoubleOrNull() ?: 0.0
                                 val cost = uiState.restockCostText.toDoubleOrNull() ?: 0.0
                                 if (amount.isFinite() && amount > 0.0 && cost.isFinite() && cost >= 0.0) {
-                                    viewModel.restockIngredient(ing.id, amount, cost) { success ->
-                                        Toast
-                                            .makeText(
-                                                context,
-                                                if (success) "تم تحديث المخزون والتكلفة وحركة الصندوق." else "تعذر تسجيل التوريد؛ تحقق من الكمية والتكلفة.",
-                                                Toast.LENGTH_LONG,
-                                            ).show()
-                                        if (success) uiState.restockIngredient = null
+                                    overrideGate.run(setOf(ActionPermission.STOCK_ADJUST)) {
+                                        viewModel.restockIngredient(ing.id, amount, cost) { success ->
+                                            Toast
+                                                .makeText(
+                                                    context,
+                                                    if (success) "تم تحديث المخزون والتكلفة وحركة الصندوق." else "تعذر تسجيل التوريد؛ تحقق من الكمية والتكلفة.",
+                                                    Toast.LENGTH_LONG,
+                                                ).show()
+                                            if (success) uiState.restockIngredient = null
+                                        }
                                     }
                                 }
                             },

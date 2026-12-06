@@ -547,6 +547,8 @@ fun OrdersScreen(
     }
 
     // Confirmation Alert for Canceling Order
+    val overrideGate = rememberOverrideGate()
+    overrideGate.Host()
     orderToCancel?.let { targetOrder ->
         AlertDialog(
             onDismissRequest = { orderToCancel = null },
@@ -607,9 +609,7 @@ fun OrdersScreen(
                     onClick = {
                         val toCancel = targetOrder
                         orderToCancel = null
-                        returnsViewModel.cancelOrder(toCancel.id, cancelReason) { success, msg ->
-                            Toast.makeText(context, msg, Toast.LENGTH_LONG).show()
-                        }
+                        overrideGate.cancelOrder(returnsViewModel, toCancel.id, cancelReason, context)
                     },
                     colors = ButtonDefaults.buttonColors(containerColor = PosDanger),
                 ) {

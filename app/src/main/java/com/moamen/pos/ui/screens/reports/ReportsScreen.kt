@@ -24,6 +24,9 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.moamen.pos.R
 import com.moamen.pos.data.ReportData
 import com.moamen.pos.domain.feature.FeatureId
+import com.moamen.pos.domain.permission.ActionPermission
+import com.moamen.pos.ui.screens.Host
+import com.moamen.pos.ui.screens.rememberOverrideGate
 import com.moamen.pos.ui.viewmodel.PosViewModel
 import com.moamen.pos.ui.viewmodel.ReportsViewModel
 import com.moamen.pos.util.AppDateFormatter
@@ -51,6 +54,9 @@ fun ReportsScreen(
 ) {
     val reportsViewModel: ReportsViewModel = koinViewModel()
     val context = LocalContext.current
+    // التكلفة والربح والتصدير من صلاحيات العمليات؛ من ينقصه التصدير يطلب موافقة مدير (الفرض الفعلي في الـViewModels)
+    val overrideGate = rememberOverrideGate()
+    overrideGate.Host()
     val ingredients by reportsViewModel.ingredients.collectAsStateWithLifecycle()
     val customers by reportsViewModel.customers.collectAsStateWithLifecycle()
     val suppliers by reportsViewModel.suppliers.collectAsStateWithLifecycle()
@@ -193,6 +199,10 @@ fun ReportsScreen(
     }
 
     fun openReport(def: ReportDef) {
+        if (def.id in ReportCatalog.costRestrictedIds && !overrideGate.viewModel.can(ActionPermission.COST_VIEW)) {
+            Toast.makeText(context, context.getString(R.string.cost_view_denied), Toast.LENGTH_SHORT).show()
+            return
+        }
         if (def.params.isEmpty()) {
             openParams = emptyMap()
             openDef = def
@@ -213,8 +223,10 @@ fun ReportsScreen(
         )
 
     fun openExport(table: ReportTable) {
-        val warehousePrinting = viewModel.features.isOn(FeatureId.WAREHOUSE_PRINTING, appSettings)
-        exportJob = ReportExportJob(table, exportMeta(), WarehouseReports.docTypeFor(openDef?.id, warehousePrinting))
+        overrideGate.run(setOf(ActionPermission.REPORTS_EXPORT)) {
+            val warehousePrinting = viewModel.features.isOn(FeatureId.WAREHOUSE_PRINTING, appSettings)
+            exportJob = ReportExportJob(table, exportMeta(), WarehouseReports.docTypeFor(openDef?.id, warehousePrinting))
+        }
     }
 
     // جداول الصفوف القديمة المنقولة (عرضها التفاعلي يبقى، والتصدير من القوائم نفسها)

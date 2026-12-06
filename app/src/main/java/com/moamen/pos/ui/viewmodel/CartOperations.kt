@@ -63,6 +63,12 @@ internal class CartOperations(
     internal val kitchen =
         KitchenOperations(scope, repository, lookups, permissions, context, state, features, receiptSettings, currentUserId)
 
+    /** الخصم اليدوي على الصنف والفاتورة: مع صلاحياته وحد الخصم. */
+    internal val discounts =
+        CartDiscountOperations(state, permissions, appSettings) { productId, variantId ->
+            state.cart.value.indexOfLine(productId, variantId)
+        }
+
     internal val _cart = state.cart
     internal val _productVariantSelection = state.productVariantSelection
     internal val _editingOrderId = state.editingOrderId
@@ -171,59 +177,25 @@ internal class CartOperations(
         _deliveryFee.value = fee.coerceAtLeast(0L)
     }
 
+    /** الخصم اليدوي مع فحص صلاحياته (انظر [CartDiscountOperations]). يعيد false إن رُفض. */
     fun setOrderDiscount(
         type: String,
         value: Double,
-    ) {
-        // الخصم اليدوي معطّل من الإعدادات: لا يُقبل أي خصم جديد ويُمسح الموجود
-        if (!appSettings().enableManualDiscount && type != DiscountType.NONE) {
-            clearOrderDiscount()
-            return
-        }
-        _redeemedPoints.value = 0
-        _orderDiscountType.value = type
-        _orderDiscountValue.value = if (type == DiscountType.PERCENTAGE) value.coerceIn(0.0, 100.0) else value.coerceAtLeast(0.0)
-    }
+    ): Boolean = discounts.setOrderDiscount(type, value)
 
-    fun clearOrderDiscount() {
-        _orderDiscountType.value = DiscountType.NONE
-        _orderDiscountValue.value = 0.0
-        _redeemedPoints.value = 0
-    }
+    fun clearOrderDiscount() = discounts.clearOrderDiscount()
 
     fun setItemDiscount(
         productId: Long,
         type: String,
         value: Double,
         variantId: Long?,
-    ) {
-        val current = _cart.value.toMutableList()
-        val index = current.indexOfLine(productId, variantId)
-        if (index >= 0) {
-            current[index] =
-                current[index].copy(
-                    itemDiscountType = type,
-                    itemDiscountValue = if (type == DiscountType.PERCENTAGE) value.coerceIn(0.0, 100.0) else value.coerceAtLeast(0.0),
-                )
-            _cart.value = current
-        }
-    }
+    ): Boolean = discounts.setItemDiscount(productId, type, value, variantId)
 
     fun removeItemDiscount(
         productId: Long,
         variantId: Long?,
-    ) {
-        val current = _cart.value.toMutableList()
-        val index = current.indexOfLine(productId, variantId)
-        if (index >= 0) {
-            current[index] =
-                current[index].copy(
-                    itemDiscountType = DiscountType.NONE,
-                    itemDiscountValue = 0.0,
-                )
-            _cart.value = current
-        }
-    }
+    ) = discounts.removeItemDiscount(productId, variantId)
 
     fun setCustomerDetails(
         phone: String,
