@@ -281,8 +281,10 @@ class ActionPermissionEnforcementTest {
             advanceUntilIdle()
             assertTrue("الفاتورة 6 غير مغطاة بالموافقة", message.contains("صلاحية"))
 
+            // الفاتورة 6 رُفضت بشكل متزامن؛ المأذون بها تمرّ لـRoom فيصل ردّها لاحقاً، فنصفّر الرسالة وننتظرها
+            message = ""
             returns.cancelOrder(5L, "x") { _, m -> message = m }
-            advanceUntilIdle()
+            settleUntil { message.isNotEmpty() }
             assertFalse("الفاتورة 5 مغطاة فلا يُرفض بسبب الصلاحية", message.contains("صلاحية تنفيذ"))
         }
 
