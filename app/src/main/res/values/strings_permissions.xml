@@ -39,16 +39,13 @@
     <string name="sell_out_override_button">موافقة مدير للبيع بلا رصيد</string>
     <string name="sell_out_override_done">تمت موافقة المدير. يمكنك إتمام الدفع الآن</string>
     <string name="cost_view_denied">ليست لديك صلاحية عرض التكلفة والربح</string>
-    <string name="discount_limit_hint">هذا الخصم يتجاوز الحد المسموح (%1$d%%) ويحتاج موافقة مدير</string>
 
     <string name="action_perms_section_title">صلاحيات العمليات</string>
     <string name="action_perms_disabled_note">صلاحيات العمليات غير مفعّلة في الإعدادات: لا يطبَّق منها الآن إلا ما كان قائماً قبلها. تُحفظ اختياراتك وتسري عند التفعيل.</string>
-    <string name="action_perms_follow_template">اتباع قالب الدور</string>
     <string name="action_perms_apply_template">تطبيق قالب %1$s</string>
     <string name="action_perms_settings_switch">تفعيل صلاحيات العمليات وتجاوز المدير</string>
     <string name="action_perms_settings_switch_hint">عند التفعيل تُفحص صلاحية كل عملية حساسة (خصم، إلغاء، إعفاء ضريبي...) ويطلب النظام موافقة مدير عند النقص. بيع الرصيد غير الكافي يتبع صلاحية المستخدم بدل مفتاح «السماح بالمخزون السالب».</string>
     <string name="action_perms_discount_limit_label">أقصى خصم دون موافقة (٪، صفر = بلا حد)</string>
-    <string name="action_perms_role_admin">المدير</string>
     <string name="action_perms_role_supervisor">المشرف</string>
     <string name="action_perms_role_cashier">الكاشير</string>
     <string name="action_perms_role_inventory">مدير المخزون</string>
