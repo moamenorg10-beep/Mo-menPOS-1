@@ -148,7 +148,12 @@ class ActionPermissionEnforcementTest {
             assertFalse(pos.setOrderDiscount(DiscountType.PERCENTAGE, 10.0))
             assertEquals(DiscountType.NONE, pos.orderDiscountType.value)
             assertFalse(pos.setItemDiscount(product.id, DiscountType.PERCENTAGE, 10.0))
-            assertEquals(DiscountType.NONE, pos.cart.value.single().itemDiscountType)
+            assertEquals(
+                DiscountType.NONE,
+                pos.cart.value
+                    .single()
+                    .itemDiscountType,
+            )
         }
 
     @Test
@@ -264,7 +269,9 @@ class ActionPermissionEnforcementTest {
     fun taxExemptIsAnIndependentPermissionWithOverride() =
         runTest {
             enforce()
-            viewModels.settings.appSettings.value = viewModels.settings.appSettings.value.copy(enableTaxExemption = true)
+            viewModels.settings.appSettings.value =
+                viewModels.settings.appSettings.value
+                    .copy(enableTaxExemption = true)
             addUser(1, "boss", UserRole.ADMIN)
             addUser(10, "cash", UserRole.CASHIER)
             loginAs("cash")

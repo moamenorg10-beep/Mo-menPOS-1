@@ -58,11 +58,9 @@ internal class AuthOperations(
     }
 
     /** الثواني المتبقية لقفل الدخول لهذا المستخدم (0 = غير مقفل). */
-    fun loginLockSecondsLeft(username: String): Int =
-        LoginLockout.secondsLeft(loginAttempts, username.trim().lowercase(), android.os.SystemClock.elapsedRealtime())
+    fun loginLockSecondsLeft(username: String): Int = LoginLockout.secondsLeft(loginAttempts, username.trim().lowercase(), android.os.SystemClock.elapsedRealtime())
 
-    private fun registerLoginFailure(key: String) =
-        LoginLockout.registerFailure(loginAttempts, key, android.os.SystemClock.elapsedRealtime())
+    private fun registerLoginFailure(key: String) = LoginLockout.registerFailure(loginAttempts, key, android.os.SystemClock.elapsedRealtime())
 
     fun login(
         username: String,

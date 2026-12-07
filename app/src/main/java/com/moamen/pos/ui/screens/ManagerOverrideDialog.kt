@@ -141,16 +141,34 @@ internal fun ManagerOverrideDialog(
                     viewModel.requestOverride(actions, scope, username, password, reason) { outcome ->
                         busy = false
                         when (outcome) {
-                            OverrideOutcome.APPROVED -> onApproved()
-                            OverrideOutcome.REASON_REQUIRED -> errorRes = R.string.override_err_reason
-                            OverrideOutcome.INVALID_CREDENTIALS -> errorRes = R.string.override_err_credentials
-                            OverrideOutcome.NOT_AUTHORIZED -> errorRes = R.string.override_err_not_authorized
+                            OverrideOutcome.APPROVED -> {
+                                onApproved()
+                            }
+
+                            OverrideOutcome.REASON_REQUIRED -> {
+                                errorRes = R.string.override_err_reason
+                            }
+
+                            OverrideOutcome.INVALID_CREDENTIALS -> {
+                                errorRes = R.string.override_err_credentials
+                            }
+
+                            OverrideOutcome.NOT_AUTHORIZED -> {
+                                errorRes = R.string.override_err_not_authorized
+                            }
+
                             OverrideOutcome.TOO_MANY_ATTEMPTS -> {
                                 lockedSeconds = viewModel.lockSecondsLeft(username)
                                 errorRes = R.string.override_err_locked
                             }
-                            OverrideOutcome.NOT_SIGNED_IN -> errorRes = R.string.override_err_not_signed_in
-                            OverrideOutcome.ERROR -> errorRes = R.string.override_err_generic
+
+                            OverrideOutcome.NOT_SIGNED_IN -> {
+                                errorRes = R.string.override_err_not_signed_in
+                            }
+
+                            OverrideOutcome.ERROR -> {
+                                errorRes = R.string.override_err_generic
+                            }
                         }
                     }
                 },

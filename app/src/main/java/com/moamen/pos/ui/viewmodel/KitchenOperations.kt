@@ -196,11 +196,21 @@ internal class KitchenOperations(
 
     private fun cancelBlockedMessage(reason: String): String? =
         when {
-            !features.isOn(FeatureId.KITCHEN_BATCHES) -> context.getString(R.string.kitchen_error_disabled)
-            !permissions.has(Permission.RETURNS) || !permissions.authorize(ActionPermission.INVOICE_CANCEL) ->
+            !features.isOn(FeatureId.KITCHEN_BATCHES) -> {
+                context.getString(R.string.kitchen_error_disabled)
+            }
+
+            !permissions.has(Permission.RETURNS) || !permissions.authorize(ActionPermission.INVOICE_CANCEL) -> {
                 context.getString(R.string.kitchen_error_cancel_permission)
-            reason.isBlank() -> context.getString(R.string.kitchen_error_reason_required)
-            else -> null
+            }
+
+            reason.isBlank() -> {
+                context.getString(R.string.kitchen_error_reason_required)
+            }
+
+            else -> {
+                null
+            }
         }
 
     private fun describe(line: CartItem): String = listOfNotNull(line.product.name, line.variant?.name).joinToString(" / ") + " × " + line.quantity.formatQty()
