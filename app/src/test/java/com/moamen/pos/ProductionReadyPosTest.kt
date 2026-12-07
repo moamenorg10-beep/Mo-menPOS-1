@@ -46,6 +46,7 @@ class ProductionReadyPosTest {
             .allowMainThreadQueries()
             .build()
     }
+    private lateinit var viewModels: TestViewModels
     private lateinit var viewModel: PosViewModel
     private lateinit var sessionViewModel: SessionViewModel
     private lateinit var settingsViewModel: SettingsViewModel
@@ -81,11 +82,17 @@ class ProductionReadyPosTest {
             .apply()
 
         Dispatchers.setMain(testDispatcher)
-        val viewModels = TestViewModels(context)
+        viewModels = TestViewModels(context)
         viewModel = viewModels.pos()
         sessionViewModel = viewModels.sessionVm()
         settingsViewModel = viewModels.settingsVm()
         syncBackupViewModel = viewModels.syncBackup()
+    }
+
+    // الخصم اليدوي يتطلب مستخدماً نشطاً في الجلسة (حتى والنظام الجديد مطفأ)، فنسجّل مديراً مباشرة بلا login غير متزامن.
+    private fun signInForDiscounts() {
+        viewModels.session.currentUser.value =
+            User(id = 1, username = "admin", displayName = "Admin", passwordHash = "unused", role = "ADMIN", isActive = true)
     }
 
     private fun q(v: Double): Long = Qty.fromDouble(v)
@@ -96,6 +103,7 @@ class ProductionReadyPosTest {
 
     @Test
     fun `customer change and manual discount clear loyalty redemption`() {
+        signInForDiscounts()
         val firstCustomer = Customer(id = 1, name = "First", points = 100)
         val secondCustomer = Customer(id = 2, name = "Second", points = 5)
 
@@ -291,6 +299,8 @@ class ProductionReadyPosTest {
     @Test
     fun `checkout calculation - correct VAT and discounts`() =
         runTest {
+            signInForDiscounts()
+
             // 1. Setup Test Data
             val product = Product(id = 1, name = "Test Burger", price = m(100.0))
 

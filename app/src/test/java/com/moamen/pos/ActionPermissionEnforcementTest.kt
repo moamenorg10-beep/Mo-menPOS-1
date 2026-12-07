@@ -17,11 +17,7 @@ import com.moamen.pos.ui.viewmodel.OverrideOutcome
 import com.moamen.pos.ui.viewmodel.PosViewModel
 import com.moamen.pos.ui.viewmodel.ReturnsViewModel
 import com.moamen.pos.ui.viewmodel.SessionViewModel
-import com.moamen.pos.util.AppDispatchers
-import com.moamen.pos.util.DispatcherProvider
 import com.moamen.pos.util.PasswordHasher
-import com.moamen.pos.util.StandardDispatcherProvider
-import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.StandardTestDispatcher
@@ -69,13 +65,6 @@ class ActionPermissionEnforcementTest {
         val context = ApplicationProvider.getApplicationContext<Context>()
         db = Room.inMemoryDatabaseBuilder(context, AppDatabase::class.java).allowMainThreadQueries().build()
         Dispatchers.setMain(dispatcher)
-        // تسجيل الدخول يمرّ على AppDispatchers.io؛ بدون تبديله يكتمل خارج advanceUntilIdle فيبقى المستخدم غير مسجّل
-        AppDispatchers.provider =
-            object : DispatcherProvider {
-                override val io: CoroutineDispatcher = dispatcher
-                override val default: CoroutineDispatcher = dispatcher
-                override val main: CoroutineDispatcher = dispatcher
-            }
         viewModels = TestViewModels(context)
         pos = viewModels.pos()
         session = viewModels.sessionVm()
@@ -85,7 +74,6 @@ class ActionPermissionEnforcementTest {
 
     @After
     fun tearDown() {
-        AppDispatchers.provider = StandardDispatcherProvider
         Dispatchers.resetMain()
         db.close()
         clearAppDatabaseSingleton()
@@ -117,9 +105,29 @@ class ActionPermissionEnforcementTest {
         )
     }
 
+    // Room والتجزئة يعملان على خيوط حقيقية: advanceUntilIdle وحدها لا تنتظرهما، فنكرّر مع مهلة حتى يتحقق الشرط.
+    private fun kotlinx.coroutines.test.TestScope.settleUntil(
+        timeoutMillis: Long = 5000,
+        condition: () -> Boolean,
+    ): Boolean {
+        val end = System.currentTimeMillis() + timeoutMillis
+        while (System.currentTimeMillis() < end) {
+            advanceUntilIdle()
+            if (condition()) return true
+            Thread.sleep(25)
+        }
+        advanceUntilIdle()
+        return condition()
+    }
+
     private fun kotlinx.coroutines.test.TestScope.loginAs(username: String) {
         session.login(username, PASSWORD) {}
-        advanceUntilIdle()
+        check(
+            settleUntil {
+                viewModels.session.currentUser.value
+                    ?.username == username
+            },
+        ) { "login did not finish" }
     }
 
     private fun kotlinx.coroutines.test.TestScope.approve(
@@ -131,13 +139,13 @@ class ActionPermissionEnforcementTest {
     ): OverrideOutcome {
         var outcome: OverrideOutcome? = null
         actions.requestOverride(required, scope, manager, password, reason) { outcome = it }
-        advanceUntilIdle()
+        settleUntil { outcome != null }
         return requireNotNull(outcome) { "override did not finish" }
     }
 
     private fun kotlinx.coroutines.test.TestScope.cartWithItem() {
         pos.addToCart(product, playSound = false)
-        advanceUntilIdle()
+        settleUntil { pos.cart.value.isNotEmpty() }
     }
 
     @Test

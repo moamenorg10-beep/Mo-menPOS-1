@@ -243,6 +243,7 @@ class SettingsTogglesFixesTest {
     @Test
     fun manualDiscountWorksWhenEnabled() {
         startViewModel()
+        loginCashier()
 
         viewModel!!.setOrderDiscount(DiscountType.PERCENTAGE, 10.0)
 
