@@ -63,9 +63,10 @@ class ActionPermissionEnforcementTest {
     fun setup() {
         clearAppDatabaseSingleton()
         val context = ApplicationProvider.getApplicationContext<Context>()
-        db = Room.inMemoryDatabaseBuilder(context, AppDatabase::class.java).allowMainThreadQueries().build()
         Dispatchers.setMain(dispatcher)
         viewModels = TestViewModels(context)
+        // قاعدة التطبيق نفسها التي يقرأ منها تسجيل الدخول والـViewModels (وليس قاعدة منفصلة لا يراها أحد)
+        db = AppDatabase.getDatabaseSync(context)
         pos = viewModels.pos()
         session = viewModels.sessionVm()
         returns = viewModels.returns()
