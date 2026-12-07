@@ -78,6 +78,7 @@ class ActionPermissionsViewModel(
     fun lockSecondsLeft(managerUsername: String): Int = override.lockSecondsLeft(managerUsername)
 
     /** يطلب موافقة مدير على [actions] (للنطاق [scope] إن وُجد). عند النجاح يُمنح إذن تستهلكه أول عملية مطابقة. */
+    @Suppress("LongParameterList") // وسائط طلب الموافقة كما هي في ManagerOverrideOperations.request؛ دمجها في حامل لا يضيف معنى
     fun requestOverride(
         actions: Set<ActionPermission>,
         scope: Long?,

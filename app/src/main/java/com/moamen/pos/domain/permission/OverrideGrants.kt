@@ -51,15 +51,14 @@ class OverrideGrants(
         scope: Long? = null,
     ): Boolean {
         if (actions.isEmpty()) return true
-        synchronized(grants) {
+        return synchronized(grants) {
             purgeExpired()
             val index =
                 grants.indexOfFirst {
                     it.requesterId == requesterId && it.actions.containsAll(actions) && (it.scope == null || it.scope == scope)
                 }
-            if (index < 0) return false
-            grants.removeAt(index)
-            return true
+            if (index >= 0) grants.removeAt(index)
+            index >= 0
         }
     }
 

@@ -48,8 +48,19 @@ internal class DiscountGuard(
     private fun sanitize(
         type: String,
         value: Double,
-    ): Double = if (type == DiscountType.PERCENTAGE) value.coerceIn(0.0, 100.0) else value.coerceAtLeast(0.0)
+    ): Double = sanitizeDiscountValue(type, value)
 }
+
+/** قيمة الخصم المقبولة: النسبة بين 0 و100%، والمبلغ لا يقل عن صفر. */
+private fun sanitizeDiscountValue(
+    type: String,
+    value: Double,
+): Double =
+    if (type == DiscountType.PERCENTAGE) {
+        value.coerceIn(0.0, DiscountPolicy.MAX_PERCENT.toDouble())
+    } else {
+        value.coerceAtLeast(0.0)
+    }
 
 /**
  * الخصم اليدوي على الصنف والفاتورة. الفحص هنا (وليس في الواجهة): بلا صلاحية الخصم أو فوق الحد بلا إذن تجاوز مدير
@@ -64,6 +75,7 @@ internal class CartDiscountOperations(
 ) {
     private val guard = DiscountGuard(permissions, appSettings)
 
+    @Suppress("ReturnCount") // فحوص مبكرة: كل فحص يخرج بنتيجته
     fun setOrderDiscount(
         type: String,
         value: Double,
@@ -76,7 +88,7 @@ internal class CartDiscountOperations(
         if (!permissions.authorize(guard.requiredForOrder(state.cart.value, type, value))) return false
         state.redeemedPoints.value = 0
         state.orderDiscountType.value = type
-        state.orderDiscountValue.value = if (type == DiscountType.PERCENTAGE) value.coerceIn(0.0, 100.0) else value.coerceAtLeast(0.0)
+        state.orderDiscountValue.value = sanitizeDiscountValue(type, value)
         return true
     }
 
@@ -86,6 +98,7 @@ internal class CartDiscountOperations(
         state.redeemedPoints.value = 0
     }
 
+    @Suppress("ReturnCount") // فحوص مبكرة: كل فحص يخرج بنتيجته
     fun setItemDiscount(
         productId: Long,
         type: String,
@@ -99,7 +112,7 @@ internal class CartDiscountOperations(
         current[index] =
             current[index].copy(
                 itemDiscountType = type,
-                itemDiscountValue = if (type == DiscountType.PERCENTAGE) value.coerceIn(0.0, 100.0) else value.coerceAtLeast(0.0),
+                itemDiscountValue = sanitizeDiscountValue(type, value),
             )
         state.cart.value = current
         return true

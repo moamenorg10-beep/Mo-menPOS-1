@@ -7,8 +7,11 @@ package com.moamen.pos.domain.permission
 object DiscountPolicy {
     const val BASIS_POINTS = 10_000L
 
+    /** النسبة المئوية الكاملة (100%). */
+    const val MAX_PERCENT = 100
+
     /** النسبة المئوية الصحيحة للحد (مثل 20 = 20%) إلى أجزاء من عشرة آلاف. الحد صفر أو سالب = بلا حد. */
-    fun limitBasisPoints(limitPercent: Int): Long = if (limitPercent <= 0) Long.MAX_VALUE else limitPercent * (BASIS_POINTS / 100)
+    fun limitBasisPoints(limitPercent: Int): Long = if (limitPercent <= 0) Long.MAX_VALUE else limitPercent * (BASIS_POINTS / MAX_PERCENT)
 
     /**
      * نسبة الخصم من الأساس بالأجزاء من عشرة آلاف، مقرَّبة للأعلى حتى لا يفلت خصم زائد بفارق كسر.

@@ -28,6 +28,7 @@ import com.moamen.pos.ui.viewmodel.TaxExemptOutcome
  * زر إعفاء الفاتورة من الضريبة (يظهر فقط عند تفعيل `enableTaxExemption` وبسلة غير فارغة). التفعيل يحتاج سبباً مكتوباً
  * وصلاحية «إعفاء من الضريبة» أو موافقة مدير (يتحقق منهما `TaxCartOperations`)، والسبب يُحفظ في سجل التدقيق مع الفاتورة.
  */
+@Suppress("CyclomaticComplexMethod") // تفرعات حالة زر الإعفاء (مفعّل/معطّل/سبب/موافقة) في مكوّن واحد
 @Composable
 internal fun TaxExemptControl(viewModel: PosViewModel) {
     val taxContext by viewModel.tax.context.collectAsStateWithLifecycle()

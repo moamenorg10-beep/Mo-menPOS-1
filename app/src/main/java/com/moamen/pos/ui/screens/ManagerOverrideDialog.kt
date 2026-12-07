@@ -76,6 +76,7 @@ internal fun OverrideGate.Host() {
     )
 }
 
+@Suppress("LongMethod") // حوار واحد متماسك (حقول + حالة + أزرار)؛ تفتيته يبعثر حالته المحلية
 @Composable
 internal fun ManagerOverrideDialog(
     viewModel: ActionPermissionsViewModel,

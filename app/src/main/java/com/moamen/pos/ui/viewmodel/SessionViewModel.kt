@@ -104,6 +104,7 @@ class SessionViewModel(
 
     fun switchUser(user: User) = auth.switchUser(user)
 
+    @Suppress("LongParameterList") // حقول نموذج المستخدم نفسها؛ الجديدة لها قيمة افتراضية
     fun addUser(
         username: String,
         displayName: String,

@@ -8,6 +8,7 @@ import com.moamen.pos.domain.feature.FeatureGate
 import com.moamen.pos.domain.feature.FeatureId
 import com.moamen.pos.domain.feature.SectorModules
 import com.moamen.pos.domain.feature.withSectorModules
+import com.moamen.pos.domain.permission.DiscountPolicy
 import com.moamen.pos.domain.pricing.TaxRoundingModes
 import com.moamen.pos.domain.pricing.sanitizeStoredVatRate
 
@@ -196,7 +197,7 @@ object AppSettingsManager {
             vatRatePercent = readVatRate(prefs),
             enableManualDiscount = prefs.getBoolean("enableManualDiscount", true),
             enableActionPermissions = prefs.getBoolean("enableActionPermissions", false),
-            discountLimitPercent = prefs.getInt("discountLimitPercent", 0).coerceIn(0, 100),
+            discountLimitPercent = prefs.getInt("discountLimitPercent", 0).coerceIn(0, DiscountPolicy.MAX_PERCENT),
             enableCustomerTableInput = prefs.getBoolean("enableCustomerTableInput", true),
             enableQuickCashCheckout = prefs.getBoolean("enableQuickCashCheckout", true),
             enableBarcodeScanner = prefs.getBoolean("enableBarcodeScanner", true),
@@ -288,7 +289,7 @@ object AppSettingsManager {
             putString("vatRatePercentExact", settings.vatRatePercent.toString())
             putBoolean("enableManualDiscount", settings.enableManualDiscount)
             putBoolean("enableActionPermissions", settings.enableActionPermissions)
-            putInt("discountLimitPercent", settings.discountLimitPercent.coerceIn(0, 100))
+            putInt("discountLimitPercent", settings.discountLimitPercent.coerceIn(0, DiscountPolicy.MAX_PERCENT))
             putBoolean("enableCustomerTableInput", settings.enableCustomerTableInput)
             putBoolean("enableQuickCashCheckout", settings.enableQuickCashCheckout)
             putBoolean("enableBarcodeScanner", settings.enableBarcodeScanner)

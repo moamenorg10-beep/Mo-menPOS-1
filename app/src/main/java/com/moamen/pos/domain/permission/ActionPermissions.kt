@@ -14,10 +14,16 @@ object ActionPermissions {
     val ALL: Set<ActionPermission> = ActionPermission.entries.toSet()
 
     /** تحليل النص المخزّن: null يبقى null (اتبع القالب)، وما عداه مجموعة مفاتيحه المعروفة. */
-    fun parse(raw: String?): Set<ActionPermission>? = raw?.split(SEPARATOR)?.mapNotNull { if (it.isBlank()) null else ActionPermission.fromKey(it) }?.toSet()
+    fun parse(raw: String?): Set<ActionPermission>? {
+        val parts = raw?.split(SEPARATOR) ?: return null
+        return parts.mapNotNull { if (it.isBlank()) null else ActionPermission.fromKey(it) }.toSet()
+    }
 
     /** النص المخزّن لمجموعة: بترتيب الكتالوج دائماً، فتتساوى المجموعتان المتساويتان نصاً (مهم للمزامنة والمقارنة). */
-    fun serialize(permissions: Set<ActionPermission>): String = ActionPermission.entries.filter { it in permissions }.joinToString(SEPARATOR) { it.key }
+    fun serialize(permissions: Set<ActionPermission>): String {
+        val ordered = ActionPermission.entries.filter { it in permissions }
+        return ordered.joinToString(SEPARATOR) { it.key }
+    }
 
     /**
      * قالب الدور: ما يملكه دور بلا تخصيص. يعكس ما كان كل دور يفعله قبل هذه المرحلة (انظر القوالب في شاشة المستخدمين):

@@ -40,7 +40,12 @@ internal class ManagerOverrideOperations(
     private val elapsedNowMs: () -> Long = { android.os.SystemClock.elapsedRealtime() },
 ) {
     /** الثواني المتبقية لقفل التجاوز لهذا الاسم (0 = غير مقفل). */
-    fun lockSecondsLeft(managerUsername: String): Int = LoginLockout.secondsLeft(sessionState.loginAttempts, lockKey(managerUsername), elapsedNowMs())
+    fun lockSecondsLeft(managerUsername: String): Int =
+        LoginLockout.secondsLeft(
+            sessionState.loginAttempts,
+            lockKey(managerUsername),
+            elapsedNowMs(),
+        )
 
     @Suppress("ReturnCount", "LongParameterList") // تسلسل فحوص مبكرة: كل فحص يخرج بنتيجته
     suspend fun request(
