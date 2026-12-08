@@ -89,12 +89,6 @@ class ProductionReadyPosTest {
         syncBackupViewModel = viewModels.syncBackup()
     }
 
-    // الخصم اليدوي يتطلب مستخدماً نشطاً في الجلسة (حتى والنظام الجديد مطفأ)، فنسجّل مديراً مباشرة بلا login غير متزامن.
-    private fun signInForDiscounts() {
-        viewModels.session.currentUser.value =
-            User(id = 1, username = "admin", displayName = "Admin", passwordHash = "unused", role = "ADMIN", isActive = true)
-    }
-
     private fun q(v: Double): Long = Qty.fromDouble(v)
 
     private fun m(v: Double): Long = Money.fromPounds(v)
@@ -103,7 +97,7 @@ class ProductionReadyPosTest {
 
     @Test
     fun `customer change and manual discount clear loyalty redemption`() {
-        signInForDiscounts()
+        viewModels.signInAdmin()
         val firstCustomer = Customer(id = 1, name = "First", points = 100)
         val secondCustomer = Customer(id = 2, name = "Second", points = 5)
 
@@ -299,7 +293,7 @@ class ProductionReadyPosTest {
     @Test
     fun `checkout calculation - correct VAT and discounts`() =
         runTest {
-            signInForDiscounts()
+            viewModels.signInAdmin()
 
             // 1. Setup Test Data
             val product = Product(id = 1, name = "Test Burger", price = m(100.0))
@@ -329,10 +323,6 @@ class ProductionReadyPosTest {
             val grandTotal = taxable + tax
 
             println("DEBUG: cart size = ${cart.size}")
-            if (cart.isNotEmpty()) {
-                println("DEBUG: product id = ${cart[0].product.id}")
-                println("DEBUG: item subtotal = ${cart[0].subtotal}")
-            }
             println("DEBUG: itemsSubtotal = $itemsSubtotal, orderDiscountAmt = $orderDiscountAmt, taxable = $taxable, tax = $tax, grandTotal = $grandTotal")
 
             assertEquals(m(90.0), itemsSubtotal)

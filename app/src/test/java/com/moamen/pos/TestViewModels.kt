@@ -2,6 +2,7 @@ package com.moamen.pos
 
 import android.app.Application
 import android.content.Context
+import com.moamen.pos.data.model.User
 import com.moamen.pos.di.AppContainer
 import com.moamen.pos.ui.viewmodel.ActionPermissionsViewModel
 import com.moamen.pos.ui.viewmodel.CartState
@@ -40,6 +41,12 @@ class TestViewModels(
             AppSettingsManager.getSettings(app),
             PrinterConfigManager.getSettings(app),
         )
+
+    /** مدير نشط في الجلسة مباشرة بلا login غير متزامن: الخصم والإجراءات الحساسة تتطلب مستخدماً نشطاً. */
+    fun signInAdmin() {
+        session.currentUser.value =
+            User(id = 1, username = "admin", displayName = "Admin", passwordHash = "unused", role = "ADMIN", isActive = true)
+    }
 
     fun sessionVm() = SessionViewModel(app, container.posRepository, session, settings)
 
