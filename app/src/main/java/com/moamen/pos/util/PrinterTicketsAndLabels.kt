@@ -138,17 +138,7 @@ open class PrinterTicketsAndLabels : PrinterEscPosCommands() {
         fun writeBytes(bytes: ByteArray) = stream.write(bytes)
 
         fun writeLine(text: String = "") {
-            val processed = ArabicEscPosHelper.processForThermalPrinter(text)
-            val bytes =
-                try {
-                    processed.toByteArray(
-                        java.nio.charset.Charset
-                            .forName("windows-1256"),
-                    )
-                } catch (_: java.nio.charset.UnsupportedCharsetException) {
-                    processed.toByteArray(Charsets.UTF_8)
-                }
-            stream.write(bytes)
+            stream.write(PrinterTextEncoding.encode(text, settings.textEncoding, ArabicEscPosHelper::processForThermalPrinter))
             stream.write(LF.toInt())
         }
 
@@ -157,7 +147,7 @@ open class PrinterTicketsAndLabels : PrinterEscPosCommands() {
         val doubleSepLine = "=".repeat(totalChars)
 
         writeBytes(CMD_INIT)
-        writeBytes(CMD_SELECT_CODEPAGE_W1256)
+        writeBytes(PrinterTextEncoding.selectCommand(settings.textEncoding))
         writeBytes(CMD_ALIGN_CENTER)
 
         writeLine(doubleSepLine)
@@ -360,22 +350,12 @@ open class PrinterTicketsAndLabels : PrinterEscPosCommands() {
         fun writeBytes(b: ByteArray) = out.write(b)
 
         fun writeLine(text: String) {
-            val processed = ArabicEscPosHelper.processForWindows1256(text)
-            val bytes =
-                try {
-                    processed.toByteArray(
-                        java.nio.charset.Charset
-                            .forName("windows-1256"),
-                    )
-                } catch (_: java.nio.charset.UnsupportedCharsetException) {
-                    processed.toByteArray(Charsets.UTF_8)
-                }
-            out.write(bytes)
+            out.write(PrinterTextEncoding.encode(text, settings.textEncoding, ArabicEscPosHelper::processForWindows1256))
             out.write(LF.toInt())
         }
 
         writeBytes(CMD_INIT)
-        writeBytes(CMD_SELECT_CODEPAGE_W1256)
+        writeBytes(PrinterTextEncoding.selectCommand(settings.textEncoding))
         for (l in buildKitchenLines(order, items, settings, sectionTitle)) {
             writeBytes(if (l.center) CMD_ALIGN_CENTER else CMD_ALIGN_RIGHT)
             if (l.bold) writeBytes(CMD_BOLD_ON)

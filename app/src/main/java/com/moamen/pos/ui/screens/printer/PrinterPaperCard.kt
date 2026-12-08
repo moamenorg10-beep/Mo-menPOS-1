@@ -33,6 +33,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.moamen.pos.R
 import com.moamen.pos.ui.theme.PosPrimary
+import com.moamen.pos.util.PrinterTextEncoding
 
 // مواصفات الورق (58 / 80 مم) والطباعة الحرارية.
 @OptIn(ExperimentalMaterial3Api::class)
@@ -142,6 +143,7 @@ fun PrinterReceiptStyleOptions(
 ) {
     val paperWidth by uiState.paperWidth
     var receiptStyle by uiState.receiptStyle
+    var textEncoding by uiState.textEncoding
     var rasterWidthDots by uiState.rasterWidthDots
     var rasterMode by uiState.rasterMode
     var rasterThreshold by uiState.rasterThreshold
@@ -165,6 +167,26 @@ fun PrinterReceiptStyleOptions(
                 FilterChip(
                     selected = receiptStyle == value,
                     onClick = { receiptStyle = value },
+                    label = { Text(label, fontSize = 12.sp) },
+                    colors =
+                        FilterChipDefaults.filterChipColors(
+                            selectedContainerColor = PosPrimary,
+                            selectedLabelColor = Color.White,
+                        ),
+                )
+            }
+        }
+
+        Spacer(modifier = Modifier.height(8.dp))
+        Text(stringResource(R.string.printer_text_encoding_title), fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            listOf(
+                PrinterTextEncoding.W1256 to stringResource(R.string.printer_text_encoding_w1256),
+                PrinterTextEncoding.UTF8 to stringResource(R.string.printer_text_encoding_utf8),
+            ).forEach { (value, label) ->
+                FilterChip(
+                    selected = textEncoding == value,
+                    onClick = { textEncoding = value },
                     label = { Text(label, fontSize = 12.sp) },
                     colors =
                         FilterChipDefaults.filterChipColors(

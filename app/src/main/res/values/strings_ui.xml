@@ -1033,6 +1033,9 @@
     <string name="printer_paper_card_20">مواصفات الورق والطباعة الحرارية:</string>
     <string name="printer_paper_card_21">نسخة العميل / نسخة المطبخ والكاشير</string>
     <string name="printer_paper_card_22">نص عادي</string>
+    <string name="printer_text_encoding_title">ترميز الطباعة النصية</string>
+    <string name="printer_text_encoding_w1256">طابعة خارجية (1256)</string>
+    <string name="printer_text_encoding_utf8">طابعة مدمجة (UTF-8)</string>
     <string name="printer_paper_card_23">ورق صغير 58 مم</string>
     <string name="printer_paper_card_24">ورق عريض 80 مم</string>
     <!-- ui/screens/printer/PrinterReceiptTab.kt -->

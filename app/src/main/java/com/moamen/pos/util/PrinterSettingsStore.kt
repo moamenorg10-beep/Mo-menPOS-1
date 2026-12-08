@@ -62,6 +62,12 @@ object PrinterSettingsStore {
             printFoodCostMerchantCopy = prefs.getBoolean("printFoodCostMerchantCopy", false),
             copiesCount = prefs.getInt("copiesCount", 1).coerceIn(1, 5),
             receiptStyle = if (prefs.getString("receiptStyle", "BOXED") == "TEXT") "TEXT" else "BOXED",
+            textEncoding =
+                if (prefs.getString("textEncoding", PrinterTextEncoding.W1256) == PrinterTextEncoding.UTF8) {
+                    PrinterTextEncoding.UTF8
+                } else {
+                    PrinterTextEncoding.W1256
+                },
             rasterWidthDots = prefs.getInt("rasterWidthDots", 576).let { if (it == 512) 512 else 576 },
             rasterMode = if (prefs.getString("rasterMode", "GSV0") == "ESC_STAR") "ESC_STAR" else "GSV0",
             rasterThreshold = prefs.getInt("rasterThreshold", 160).coerceIn(100, 220),
@@ -120,6 +126,7 @@ object PrinterSettingsStore {
             putBoolean("printFoodCostMerchantCopy", settings.printFoodCostMerchantCopy)
             putInt("copiesCount", settings.copiesCount)
             putString("receiptStyle", settings.receiptStyle)
+            putString("textEncoding", settings.textEncoding)
             putInt("rasterWidthDots", settings.rasterWidthDots)
             putString("rasterMode", settings.rasterMode)
             putInt("rasterThreshold", settings.rasterThreshold)

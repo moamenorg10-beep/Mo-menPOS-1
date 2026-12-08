@@ -41,17 +41,7 @@ object PrinterConfigManager : PrinterTicketsAndLabels() {
         fun writeBytes(b: ByteArray) = out.write(b)
 
         fun writeLine(text: String = "") {
-            val processed = ArabicEscPosHelper.processForWindows1256(text)
-            val bytes =
-                try {
-                    processed.toByteArray(
-                        java.nio.charset.Charset
-                            .forName("windows-1256"),
-                    )
-                } catch (_: java.nio.charset.UnsupportedCharsetException) {
-                    processed.toByteArray(Charsets.UTF_8)
-                }
-            out.write(bytes)
+            out.write(PrinterTextEncoding.encode(text, settings.textEncoding, ArabicEscPosHelper::processForWindows1256))
             out.write(LF.toInt())
         }
 
@@ -83,7 +73,7 @@ object PrinterConfigManager : PrinterTicketsAndLabels() {
 
         for (copyIndex in 1..settings.copiesCount.coerceAtLeast(1)) {
             writeBytes(CMD_INIT)
-            writeBytes(CMD_SELECT_CODEPAGE_W1256)
+            writeBytes(PrinterTextEncoding.selectCommand(settings.textEncoding))
 
             // Open cash drawer if enabled
             if (settings.openCashDrawer &&
