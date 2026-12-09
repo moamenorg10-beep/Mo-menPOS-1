@@ -418,6 +418,21 @@ class PosViewModel(
     /** نفس الدالة السابقة لكن بتجيب أصناف الفاتورة من قاعدة البيانات (لإعادة الطباعة من شاشة الطلبات). */
     suspend fun renderReceiptBitmap(order: Order): android.graphics.Bitmap? = settingsPrinting.renderReceiptBitmap(order)
 
+    /** صورة بون المطبخ للمعاينة (نفس اللي بتتطبع). */
+    suspend fun renderKitchenBitmap(
+        order: Order,
+        items: List<OrderItem>,
+    ): android.graphics.Bitmap? = settingsPrinting.renderKitchenBitmap(order, items)
+
+    /** نفس الدالة السابقة بأصناف الطلب من قاعدة البيانات. */
+    suspend fun renderKitchenBitmap(order: Order): android.graphics.Bitmap? = settingsPrinting.renderKitchenBitmap(order)
+
+    /** يطبع إشعار مرتجع مبيعات محفوظ كصورة. */
+    fun printReturnVoucher(
+        returnId: Long,
+        onResult: (Boolean, String) -> Unit,
+    ) = settingsPrinting.printReturnVoucher(returnId, onResult)
+
     fun dismissReceipt() = settingsPrinting.dismissReceipt()
 
     fun retryLastPrint(onResult: (Boolean, String) -> Unit = { _, _ -> }) = settingsPrinting.retryLastPrint(onResult)

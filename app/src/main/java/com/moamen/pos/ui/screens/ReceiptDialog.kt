@@ -72,6 +72,7 @@ import com.moamen.pos.ui.theme.PosPrimary
 import com.moamen.pos.util.PrinterConfigManager
 import com.moamen.pos.util.WhatsAppInvoiceSender
 
+@Suppress("LongParameterList", "LongMethod", "CyclomaticComplexMethod") // خيارات/تبعيات بقيم افتراضية، واجهة أو كتلة واحدة متسلسلة
 @Composable
 fun ReceiptDialog(
     receiptText: String,
@@ -82,8 +83,10 @@ fun ReceiptDialog(
     onPrintReceipt: (() -> Unit)? = null,
     /** طباعة بون المطبخ فعلياً على الطابعة. */
     onPrintKitchen: (() -> Unit)? = null,
-    /** يرسم صورة الفاتورة (شكل المربعات) للمعاينة؛ لو null أو رجّع null يظهر النص العادي. */
+    /** يرسم صورة الفاتورة (نفس اللي بتتطبع) للمعاينة؛ لو null أو رجّع null يظهر النص العادي. */
     receiptImage: (suspend () -> android.graphics.Bitmap?)? = null,
+    /** يرسم صورة بون المطبخ (نفس اللي بتتطبع) للمعاينة؛ لو null أو رجّع null يظهر النص العادي. */
+    kitchenImage: (suspend () -> android.graphics.Bitmap?)? = null,
     /** رقم العميل المسجل على الفاتورة؛ null يخفي زر واتساب (مشتريات/مرتجعات)، وفارغ يُظهره مع تنبيه عند الضغط. */
     whatsappPhone: String? = null,
 ) {
@@ -94,7 +97,11 @@ fun ReceiptDialog(
     val receiptBitmap by produceState<android.graphics.Bitmap?>(null, receiptText, logoEnabled) {
         value = receiptImage?.let { provider -> runCatching { provider() }.getOrNull() }
     }
-    val showImage = !showKitchen && receiptBitmap != null
+    val kitchenBitmap by produceState<android.graphics.Bitmap?>(null, kitchenText) {
+        value = kitchenImage?.let { provider -> runCatching { provider() }.getOrNull() }
+    }
+    val shownBitmap = if (showKitchen && kitchenText != null) kitchenBitmap else receiptBitmap
+    val showImage = shownBitmap != null
     val activePrint = if (showKitchen && kitchenText != null) onPrintKitchen else onPrintReceipt
 
     // نافذة بملء الشاشة: الخلفية تغطي الشاشة كلها (حتى خلف أشرطة النظام)، والمحتوى يبتعد عنها (انظر FullScreenDialogSupport)
@@ -232,9 +239,9 @@ fun ReceiptDialog(
 
                     Spacer(modifier = Modifier.height(8.dp))
 
-                    // معاينة الورق الحراري: صورة الفاتورة لو متاحة، وإلا النص
+                    // معاينة الورق الحراري: صورة المستند لو متاحة، وإلا النص
                     if (showImage) {
-                        val bmp = receiptBitmap
+                        val bmp = shownBitmap
                         if (bmp != null) {
                             Box(
                                 modifier =

@@ -44,6 +44,9 @@ class InvoicePreviewState {
     /** فاتورة المبيعات المعروضة (لتفعيل طباعة الفاتورة وبون المطبخ وصورة الفاتورة)؛ null للمشتريات والمرتجعات. */
     var order by mutableStateOf<Order?>(null)
 
+    /** معرّف إشعار المرتجع المعروض (لزر طباعته كصورة)؛ null لغير إشعارات المرتجع. */
+    var returnId by mutableStateOf<Long?>(null)
+
     /** فاتورة الشراء المعروضة وبنودها (لزر طباعتها كمستند مخزن، المرحلة 8)؛ null لغير فواتير الشراء. */
     var purchase by mutableStateOf<PurchaseInvoice?>(null)
     var purchaseItems by mutableStateOf<List<PurchaseItem>>(emptyList())
@@ -52,6 +55,7 @@ class InvoicePreviewState {
         receiptText = null
         kitchenText = null
         order = null
+        returnId = null
         purchase = null
         purchaseItems = emptyList()
     }
@@ -100,6 +104,7 @@ fun InvoicePreviewState.showReturn(
     viewModel.reprintReturnReceipt(target) { receipt ->
         order = null
         kitchenText = null
+        returnId = target.id
         receiptText = receipt
     }
 }
@@ -115,6 +120,7 @@ fun InvoicePreviewHost(
     val receipt = state.receiptText ?: return
     val previewOrder = state.order
     val previewPurchase = state.purchase
+    val previewReturnId = state.returnId
     val purchaseDocument = previewPurchase?.takeIf { AppSettingsManager.isWarehousePrintingEnabled(context) }
     ReceiptDialog(
         receiptText = receipt,
@@ -134,6 +140,9 @@ fun InvoicePreviewHost(
                         )
                     ReportPrinting.launch(context, scope, ReportPrinting.warehouseJob(context, table))
                 }
+            } ?: previewReturnId?.let { id ->
+                // إشعار مرتجع: بيتطبع كصورة زي فاتورة العميل
+                { viewModel.printReturnVoucher(id) { _, msg -> Toast.makeText(context, msg, Toast.LENGTH_SHORT).show() } }
             },
         onPrintKitchen =
             previewOrder?.let { o ->
@@ -142,6 +151,10 @@ fun InvoicePreviewHost(
         receiptImage =
             previewOrder?.let { o ->
                 suspend { viewModel.renderReceiptBitmap(o) }
+            },
+        kitchenImage =
+            previewOrder?.let { o ->
+                suspend { viewModel.renderKitchenBitmap(o) }
             },
         whatsappPhone = previewOrder?.customerPhone,
         onDismiss = { state.dismiss() },

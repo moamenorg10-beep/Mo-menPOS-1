@@ -36,7 +36,6 @@
     <ID>CyclomaticComplexMethod:AddOrEditUserDialog.kt$@Composable fun AddOrEditUserDialog( user: User?, onDismiss: () -&gt; Unit, onSave: (User) -&gt; Unit, )</ID>
     <ID>CyclomaticComplexMethod:AppSettingsScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun AppSettingsScreen( viewModel: PosViewModel, onBack: () -&gt; Unit, onOpenSyncSettings: () -&gt; Unit = {}, )</ID>
     <ID>CyclomaticComplexMethod:AppSettingsSyncSection.kt$fun LazyListScope.AppSettingsSyncSection( uiState: AppSettingsScreenState, context: Context, syncBackupViewModel: SyncBackupViewModel, sessionViewModel: SessionViewModel, onOpenSyncSettings: () -&gt; Unit, )</ID>
-    <ID>CyclomaticComplexMethod:ArabicEscPosHelper.kt$ArabicEscPosHelper$fun shapeArabic(text: String): String</ID>
     <ID>CyclomaticComplexMethod:ArabicIngredientCard.kt$@Composable fun ArabicIngredientCard( ingredient: Ingredient, isLowStock: Boolean, currencySymbol: String = "ج.م", onRestock: () -&gt; Unit, onWaste: () -&gt; Unit, onReconcile: () -&gt; Unit, onViewHistory: () -&gt; Unit, onEditThreshold: () -&gt; Unit, onDelete: () -&gt; Unit, onManageUnits: (() -&gt; Unit)? = null, onEditCategory: (() -&gt; Unit)? = null, )</ID>
     <ID>CyclomaticComplexMethod:ArabicIngredientCard.kt$@Composable fun ArabicIngredientCard( ingredient: Ingredient, isLowStock: Boolean, currencySymbol: String = "ج.م", onRestock: () -&gt; Unit, onWaste: () -&gt; Unit, onReconcile: () -&gt; Unit, onViewHistory: () -&gt; Unit, onEditThreshold: () -&gt; Unit, onDelete: () -&gt; Unit, onManageUnits: (() -&gt; Unit)? = null, onEditCategory: (() -&gt; Unit)? = null, onEditBarcode: (() -&gt; Unit)? = null, )</ID>
     <ID>CyclomaticComplexMethod:AuthOperations.kt$AuthOperations$fun updateUser( user: User, onComplete: (Boolean, String) -&gt; Unit, )</ID>
@@ -78,7 +77,6 @@
     <ID>CyclomaticComplexMethod:PermissionGate.kt$PermissionGate$fun has(vararg anyOf: Permission): Boolean</ID>
     <ID>CyclomaticComplexMethod:PosRepositoryOperations.kt$internal suspend fun runCheckout( dao: PosDao, cartItems: List&lt;CartItem&gt;, taxRate: Double, paymentMethod: String, customerId: Long?, shiftId: Long?, customerName: String, customerPhone: String, customerAddress: String, orderType: String, deliveryFee: Long, orderDiscountType: String, orderDiscountValue: Double, pointsRedeemed: Int, cashPaid: Long, cardPaid: Long, qrPaid: Long, creditAmount: Long, requireShift: Boolean, allowNegativeStock: Boolean, enableAutoBomDeduction: Boolean, blockExpiredSales: Boolean, userId: Long?, replaceOrderId: Long?, enableLoyaltyPoints: Boolean, tableNumber: String?, prepSecondsOverride: Int?, taxContext: TaxContext? = null, taxExemptReason: String = "", ): Long</ID>
     <ID>CyclomaticComplexMethod:PosScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun PosScreen( viewModel: PosViewModel, onBack: () -&gt; Unit, onNavigateToShifts: (() -&gt; Unit)? = null, )</ID>
-    <ID>CyclomaticComplexMethod:PrinterConfig.kt$PrinterConfigManager$fun generateCustomizedEscPosBytes( order: Order, items: List&lt;OrderItem&gt;, settings: PrinterSettings, currencySymbol: String = "ج.م", cashierName: String = "", ): ByteArray</ID>
     <ID>CyclomaticComplexMethod:PrinterSettingsScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun PrinterSettingsScreen( viewModel: PosViewModel, onBack: () -&gt; Unit, )</ID>
     <ID>CyclomaticComplexMethod:PrinterSettingsStore.kt$PrinterSettingsStore$fun getSettings(context: Context): PrinterSettings</ID>
     <ID>CyclomaticComplexMethod:PrinterStationDialog.kt$@Suppress("LongParameterList") @Composable fun PrinterStationDialog( initial: PrintStation?, others: List&lt;PrintStation&gt;, a4Enabled: Boolean, btPermissionLauncher: ManagedActivityResultLauncher&lt;String, Boolean&gt;, bluetoothPrintersState: MutableState&lt;List&lt;Pair&lt;String, String&gt;&gt;&gt;, onDismiss: () -&gt; Unit, onSave: (PrintStation) -&gt; Unit, suggested: PrintStation? = null, )</ID>
@@ -623,7 +621,6 @@
     <ID>LongMethod:PosTopBar.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun PosTopBar( onBack: () -&gt; Unit, heldCount: Int, cartCount: Int, onOpenHeldInvoices: () -&gt; Unit, onOpenCart: () -&gt; Unit, showTableMap: Boolean = false, onOpenTableMap: () -&gt; Unit = {}, )</ID>
     <ID>LongMethod:PrinterBluetoothCard.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun PrinterBluetoothCard( uiState: PrinterSettingsScreenState, btPermissionLauncher: ManagedActivityResultLauncher&lt;String, Boolean&gt;, bluetoothPrintersState: MutableState&lt;List&lt;Pair&lt;String, String&gt;&gt;&gt;, )</ID>
     <ID>LongMethod:PrinterBluetoothCard.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun PrinterBluetoothPrinterList( bluetoothPrintersList: List&lt;Pair&lt;String, String&gt;&gt;, uiState: PrinterSettingsScreenState, )</ID>
-    <ID>LongMethod:PrinterConfig.kt$PrinterConfigManager$fun generateCustomizedEscPosBytes( order: Order, items: List&lt;OrderItem&gt;, settings: PrinterSettings, currencySymbol: String = "ج.م", cashierName: String = "", ): ByteArray</ID>
     <ID>LongMethod:PrinterConnectionTab.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun PrinterNetworkCard( uiState: PrinterSettingsScreenState, activeSettings: PrinterSettings, isTestingState: MutableState&lt;Boolean&gt;, )</ID>
     <ID>LongMethod:PrinterDiscoveryConfirm.kt$@Composable internal fun DiscoveryConfirmStep( entry: DiscoveryEntry, printerSettings: PrinterSettings, a4Enabled: Boolean, onUse: (PrintStation) -&gt; Unit, onBack: () -&gt; Unit, )</ID>
     <ID>LongMethod:PrinterKitchenTab.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun PrinterKitchenTab( uiState: PrinterSettingsScreenState, activeSettings: PrinterSettings, kitchenPreviewText: String, )</ID>
@@ -1232,20 +1229,6 @@
     <ID>MagicNumber:PrinterConfig.kt$PrinterConfigManager$42</ID>
     <ID>MagicNumber:PrinterConfig.kt$PrinterConfigManager$58</ID>
     <ID>MagicNumber:PrinterDiscoveryDialog.kt$0.95f</ID>
-    <ID>MagicNumber:PrinterEscPosCommands.kt$PrinterEscPosCommands$0x0A</ID>
-    <ID>MagicNumber:PrinterEscPosCommands.kt$PrinterEscPosCommands$0x11</ID>
-    <ID>MagicNumber:PrinterEscPosCommands.kt$PrinterEscPosCommands$0x19</ID>
-    <ID>MagicNumber:PrinterEscPosCommands.kt$PrinterEscPosCommands$0x1B</ID>
-    <ID>MagicNumber:PrinterEscPosCommands.kt$PrinterEscPosCommands$0x21</ID>
-    <ID>MagicNumber:PrinterEscPosCommands.kt$PrinterEscPosCommands$0x40</ID>
-    <ID>MagicNumber:PrinterEscPosCommands.kt$PrinterEscPosCommands$0x42</ID>
-    <ID>MagicNumber:PrinterEscPosCommands.kt$PrinterEscPosCommands$0x45</ID>
-    <ID>MagicNumber:PrinterEscPosCommands.kt$PrinterEscPosCommands$0x56</ID>
-    <ID>MagicNumber:PrinterEscPosCommands.kt$PrinterEscPosCommands$0x61</ID>
-    <ID>MagicNumber:PrinterEscPosCommands.kt$PrinterEscPosCommands$0x70</ID>
-    <ID>MagicNumber:PrinterEscPosCommands.kt$PrinterEscPosCommands$0x74</ID>
-    <ID>MagicNumber:PrinterEscPosCommands.kt$PrinterEscPosCommands$0xFA</ID>
-    <ID>MagicNumber:PrinterEscPosCommands.kt$PrinterEscPosCommands$70</ID>
     <ID>MagicNumber:PrinterGuesser.kt$PrinterGuesser$0x0100</ID>
     <ID>MagicNumber:PrinterGuesser.kt$PrinterGuesser$0x0200</ID>
     <ID>MagicNumber:PrinterGuesser.kt$PrinterGuesser$0x0300</ID>
@@ -1920,7 +1903,6 @@
     <ID>MaxLineLength:WarehouseDocumentsTest.kt$WarehouseDocumentsTest$val items = listOf(stock("x", 1000L, min = 3000L), stock("y", 0L, min = 5000L), stock("z", 4000L, min = 4000L), stock("w", 1000L, min = 3000L))</ID>
     <ID>MaxLineLength:WarehousePrintingTest.kt$WarehousePrintingTest$val table = ReportTable("t", columns = listOf(ReportColumn("a"), ReportColumn("b")), rows = listOf(ReportTableRow(listOf("1", "2"))))</ID>
     <ID>NestedBlockDepth:AppSettingsSearch.kt$internal fun sanitizeDecimalInput( raw: String, maxIntegerDigits: Int = 3, maxDecimals: Int = 2, ): String</ID>
-    <ID>NestedBlockDepth:ArabicEscPosHelper.kt$ArabicEscPosHelper$fun shapeArabic(text: String): String</ID>
     <ID>NestedBlockDepth:CallReceiver.kt$CallReceiver$private fun getRecentIncomingCallNumber(context: Context): String?</ID>
     <ID>NestedBlockDepth:PrintRoutingStore.kt$PrintRoutingStore$internal fun decode(json: String?): PrintRoutingTable</ID>
     <ID>NestedBlockDepth:RasterEncoder.kt$RasterEncoder$fun toRasterBytes( bitmap: Bitmap, mode: String = "GSV0", threshold: Int = 160, bandHeight: Int = 64, ): ByteArray</ID>
@@ -2134,20 +2116,6 @@
     <ID>VariableNaming:CartOperations.kt$CartOperations$internal val _productVariantSelection = state.productVariantSelection</ID>
     <ID>VariableNaming:CartOperations.kt$CartOperations$internal val _redeemedPoints = state.redeemedPoints</ID>
     <ID>VariableNaming:CartOperations.kt$CartOperations$internal val _selectedCustomer = state.selectedCustomer</ID>
-    <ID>VariableNaming:PrinterEscPosCommands.kt$PrinterEscPosCommands$internal val CMD_ALIGN_CENTER = byteArrayOf(ESC, 0x61, 0x01)</ID>
-    <ID>VariableNaming:PrinterEscPosCommands.kt$PrinterEscPosCommands$internal val CMD_ALIGN_RIGHT = byteArrayOf(ESC, 0x61, 0x02)</ID>
-    <ID>VariableNaming:PrinterEscPosCommands.kt$PrinterEscPosCommands$internal val CMD_BOLD_OFF = byteArrayOf(ESC, 0x45, 0x00)</ID>
-    <ID>VariableNaming:PrinterEscPosCommands.kt$PrinterEscPosCommands$internal val CMD_BOLD_ON = byteArrayOf(ESC, 0x45, 0x01)</ID>
-    <ID>VariableNaming:PrinterEscPosCommands.kt$PrinterEscPosCommands$internal val CMD_CUT_PAPER = byteArrayOf(GS, 0x56, 0x42, 0x00)</ID>
-    <ID>VariableNaming:PrinterEscPosCommands.kt$PrinterEscPosCommands$internal val CMD_DOUBLE_SIZE_OFF = byteArrayOf(GS, 0x21, 0x00)</ID>
-    <ID>VariableNaming:PrinterEscPosCommands.kt$PrinterEscPosCommands$internal val CMD_DOUBLE_SIZE_ON = byteArrayOf(GS, 0x21, 0x11)</ID>
-    <ID>VariableNaming:PrinterEscPosCommands.kt$PrinterEscPosCommands$internal val CMD_INIT = byteArrayOf(ESC, 0x40)</ID>
-    <ID>VariableNaming:PrinterEscPosCommands.kt$PrinterEscPosCommands$internal val CMD_KICK_DRAWER = byteArrayOf(ESC, 0x70, 0x00, 0x19, (0xFA).toByte())</ID>
-    <ID>VariableNaming:PrinterEscPosCommands.kt$PrinterEscPosCommands$internal val CMD_SELECT_CODEPAGE_W1256 = byteArrayOf(ESC, 0x74, 70) // Windows-1256 (Arabic)</ID>
-    <ID>VariableNaming:PrinterEscPosCommands.kt$PrinterEscPosCommands$internal val ESC: Byte = 0x1B</ID>
-    <ID>VariableNaming:PrinterEscPosCommands.kt$PrinterEscPosCommands$internal val GS: Byte = 0x1D</ID>
-    <ID>VariableNaming:PrinterEscPosCommands.kt$PrinterEscPosCommands$internal val LF: Byte = 0x0A</ID>
-    <ID>VariableNaming:PrinterEscPosCommands.kt$PrinterEscPosCommands$internal val SPACE = " "</ID>
     <ID>VariableNaming:SyncMergeEngine.kt$SyncMergeEngine$/** * ترتيب التبعية للأمان عند تطبيق الصفوف (الآباء قبل الأبناء). */ internal val TABLE_DEPENDENCY_ORDER: List&lt;String&gt; = listOf( // المستوى 0: جداول مرجعية بلا مفاتيح أجنبية لغيرها "categories", "suppliers", "stock_items", "users", "shifts", "product_attributes", "tax_rates", // المستوى 1: تتبع المستوى 0 "product_attribute_values", "products", "stock_batches", // المستوى 2: تتبع المنتجات والسمات "product_variants", "product_addons", "recipes", "unit_conversions", "customers", // المستوى 3: تتبع المتغيرات والعملاء "variant_attribute_values", "variant_recipes", "customer_phones", "customer_addresses", // المستوى 4: مستندات رئيسية "purchase_invoices", "orders", // المستوى 5: بنود المستندات وحركات الإرجاع "purchase_items", "order_items", "return_transactions", "purchase_return_transactions", "expenses", "customer_payments", // المستوى 6: بنود الإرجاع ومكونات الطلب "order_item_ingredients", "return_items", "purchase_return_items", // المستوى 7: حركات المخزون والصندوق (تتبع كل ما سبق) "stock_movements", "cash_transactions", )</ID>
     <ID>WildcardImport:BackupRoundTripTest.kt$import com.moamen.pos.data.model.*</ID>
     <ID>WildcardImport:BackupRoundTripTest.kt$import org.junit.Assert.*</ID>

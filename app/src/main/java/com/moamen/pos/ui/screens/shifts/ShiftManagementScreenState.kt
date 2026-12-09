@@ -16,7 +16,27 @@ class ShiftManagementScreenState {
     var showCloseShiftDialog by mutableStateOf(false)
     var showSwitchCashierDialog by mutableStateOf(false)
     var viewingZReportText by mutableStateOf<String?>(null)
+
+    /** الوردية ونوع التقرير المعروض (X أو Z)، عشان زر الطباعة يرسم نفس التقرير كصورة. */
+    var viewingReportShift by mutableStateOf<Shift?>(null)
+    var viewingReportIsX by mutableStateOf(false)
     var shiftToDelete by mutableStateOf<Shift?>(null)
+
+    fun showReport(
+        text: String,
+        shift: Shift,
+        isX: Boolean,
+    ) {
+        viewingZReportText = text
+        viewingReportShift = shift
+        viewingReportIsX = isX
+    }
+
+    fun dismissReport() {
+        viewingZReportText = null
+        viewingReportShift = null
+        viewingReportIsX = false
+    }
 
     /** إغلاق وردية مستني تأكيد المستخدم بسبب طلبات مفتوحة: (النقدية الفعلية، ملاحظات الإغلاق). */
     var pendingClose by mutableStateOf<Pair<Double, String>?>(null)

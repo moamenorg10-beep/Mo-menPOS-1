@@ -10,13 +10,18 @@ import com.moamen.pos.data.model.Shift
 import com.moamen.pos.data.model.ShiftLiveStats
 import com.moamen.pos.data.repository.PosRepository
 import com.moamen.pos.sync.SyncManager
+import com.moamen.pos.util.AppDispatchers
 import com.moamen.pos.util.AppSettingsManager
+import com.moamen.pos.util.ImagePrint
 import com.moamen.pos.util.Money
+import com.moamen.pos.util.PrintDispatcher
+import com.moamen.pos.util.PrintDocType
 import com.moamen.pos.util.PrinterConfigManager
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 private const val WHILE_SUBSCRIBED_TIMEOUT_MILLIS = 5_000L
 
@@ -146,6 +151,28 @@ class ShiftsViewModel(
     ): String = shiftOps.generateZReportText(shift, stats)
 
     fun generateXReportText(shift: Shift): String = shiftOps.generateXReportText(shift)
+
+    /** يطبع تقرير الوردية (X أو Z) كصورة على الطابعة: نفس التقرير المعروض، بمسار الطباعة الموحد (محطة التقارير). */
+    fun printShiftReport(
+        shift: Shift,
+        isXReport: Boolean,
+        onResult: (Boolean, String) -> Unit,
+    ) {
+        viewModelScope.launch {
+            val app = getApplication<Application>()
+            val document = withContext(AppDispatchers.io) { shiftOps.shiftReportDocument(shift, isXReport) }
+            val settings = PrinterConfigManager.getSettings(app)
+            val outcome = PrintDispatcher.print(app, PrintDocType.REPORT, settings) { s -> ImagePrint.bytes(document, s) }
+            val notice = outcome.notice(app)
+            val result = outcome.result
+            if (result.isSuccess) {
+                onResult(true, "تم إرسال التقرير إلى الطابعة" + (notice?.let { "\n$it" } ?: ""))
+            } else {
+                val err = result.exceptionOrNull()?.localizedMessage ?: "فشل الاتصال بالطابعة"
+                onResult(false, "فشل طباعة التقرير: $err" + (notice?.let { "\n$it" } ?: ""))
+            }
+        }
+    }
 
     fun addExpense(
         title: String,

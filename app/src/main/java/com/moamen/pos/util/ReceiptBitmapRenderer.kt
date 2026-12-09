@@ -18,7 +18,6 @@ import androidx.core.graphics.withSave
 import androidx.core.graphics.withTranslation
 import com.moamen.pos.data.model.Order
 import com.moamen.pos.data.model.OrderItem
-import java.io.ByteArrayOutputStream
 import java.io.File
 import java.text.DecimalFormat
 import java.text.DecimalFormatSymbols
@@ -34,8 +33,8 @@ import java.util.Locale
  *
  * كل صف اختياري (الخصم، الضريبة، الهاتف، العنوان، طريقة الدفع...) بيظهر فقط لو مفعّل في الإعدادات.
  *
- * نفس الصورة بتتعرض في المعاينة وبتتطبع على الطابعة (Raster) فالشكل متطابق، وكمان مش محتاجين
- * ArabicEscPosHelper (تشكيل/عكس الحروف) لأن Android بيشكّل العربي لوحده.
+ * نفس الصورة بتتعرض في المعاينة وبتتطبع على الطابعة (Raster) فالشكل متطابق، وكمان مفيش تشكيل أو عكس حروف يدوي
+ * لأن Android بيشكّل العربي لوحده.
  *
  * عرض الصورة: ورق 58mm = 384 نقطة، وورق 80mm من إعداد الطابعة (rasterWidthDots): 576 افتراضي أو 512.
  * طريقة الإرسال (rasterMode): GSV0 الأشهر والمدعوم في أغلب الطابعات، أو ESC_STAR للطابعات القديمة.
@@ -73,7 +72,7 @@ object ReceiptBitmapRenderer {
 
     private fun qty(milli: Long): String = String.format(Locale.US, "%.2f", Qty.toDouble(milli))
 
-    private fun loadLogo(path: String): Bitmap? {
+    internal fun loadLogo(path: String): Bitmap? {
         if (path.isBlank()) return null
         return try {
             val file = File(path)
@@ -620,7 +619,7 @@ object ReceiptBitmapRenderer {
         return (y + ReceiptBarcode.draw(settings.receiptShowBarcode, canvas, order.orderNumber, barcodeArea) + margin * 2).toInt()
     }
 
-    /** أوامر الطباعة الكاملة للفاتورة المرسومة: تهيئة + درج النقدية + الصورة + تغذية + قص. */
+    /** أوامر الطباعة الكاملة للفاتورة المرسومة: تهيئة + درج النقدية + الصورة + تغذية + قص (إطار [ImagePrint] مرة لكل نسخة). */
     fun buildPrintBytes(
         order: Order,
         items: List<OrderItem>,
@@ -630,23 +629,14 @@ object ReceiptBitmapRenderer {
         val bmp = render(order, items, settings, cashierName)
         val raster =
             try {
-                RasterEncoder.toRasterBytes(bmp, settings.rasterMode, settings.rasterThreshold)
+                ImagePrint.raster(bmp, settings)
             } finally {
                 bmp.recycle()
             }
-        val out = ByteArrayOutputStream()
-        for (copy in 1..settings.copiesCount.coerceAtLeast(1)) {
-            out.write(byteArrayOf(0x1B, 0x40)) // ESC @
-            out.write(byteArrayOf(0x1B, 0x61, 0x01)) // وسط
-            if (settings.openCashDrawer &&
-                (order.cashPaid > 0L || order.paymentMethod.contains("نقد", true) || order.paymentMethod.contains("CASH", true))
-            ) {
-                out.write(byteArrayOf(0x1B, 0x70, 0x00, 0x19, 0xFA.toByte()))
-            }
-            out.write(raster)
-            out.write(byteArrayOf(0x1B, 0x64, 0x04)) // تغذية 4 أسطر
-            if (settings.autoCutPaper) out.write(byteArrayOf(0x1D, 0x56, 0x42, 0x00))
-        }
-        return out.toByteArray()
+        return ImagePrint.frame(
+            raster,
+            settings,
+            ImagePrint.Job(openDrawer = ImagePrint.shouldOpenDrawer(order, settings), copies = settings.copiesCount),
+        )
     }
 }

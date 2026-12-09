@@ -32,7 +32,6 @@ class PrinterSettingsScreenState(
     val autoCutPaper = mutableStateOf(saved.autoCutPaper)
     val copiesCount = mutableIntStateOf(saved.copiesCount)
     val receiptStyle = mutableStateOf(saved.receiptStyle)
-    val textEncoding = mutableStateOf(saved.textEncoding)
     val rasterWidthDots = mutableIntStateOf(saved.rasterWidthDots)
     val rasterMode = mutableStateOf(saved.rasterMode)
     val rasterThreshold = mutableIntStateOf(saved.rasterThreshold)
@@ -84,7 +83,6 @@ fun PrinterSettingsScreenState.toPrinterSettings(
         autoCutPaper = autoCutPaper.value,
         copiesCount = copiesCount.intValue,
         receiptStyle = receiptStyle.value,
-        textEncoding = textEncoding.value,
         rasterWidthDots = rasterWidthDots.intValue,
         rasterMode = rasterMode.value,
         rasterThreshold = rasterThreshold.intValue,

@@ -33,7 +33,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.moamen.pos.R
 import com.moamen.pos.ui.theme.PosPrimary
-import com.moamen.pos.util.PrinterTextEncoding
 
 // مواصفات الورق (58 / 80 مم) والطباعة الحرارية.
 @OptIn(ExperimentalMaterial3Api::class)
@@ -143,7 +142,6 @@ fun PrinterReceiptStyleOptions(
 ) {
     val paperWidth by uiState.paperWidth
     var receiptStyle by uiState.receiptStyle
-    var textEncoding by uiState.textEncoding
     var rasterWidthDots by uiState.rasterWidthDots
     var rasterMode by uiState.rasterMode
     var rasterThreshold by uiState.rasterThreshold
@@ -177,27 +175,8 @@ fun PrinterReceiptStyleOptions(
             }
         }
 
-        Spacer(modifier = Modifier.height(8.dp))
-        Text(stringResource(R.string.printer_text_encoding_title), fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            listOf(
-                PrinterTextEncoding.W1256 to stringResource(R.string.printer_text_encoding_w1256),
-                PrinterTextEncoding.UTF8 to stringResource(R.string.printer_text_encoding_utf8),
-            ).forEach { (value, label) ->
-                FilterChip(
-                    selected = textEncoding == value,
-                    onClick = { textEncoding = value },
-                    label = { Text(label, fontSize = 12.sp) },
-                    colors =
-                        FilterChipDefaults.filterChipColors(
-                            selectedContainerColor = PosPrimary,
-                            selectedLabelColor = Color.White,
-                        ),
-                )
-            }
-        }
-
-        if (receiptStyle == "BOXED") {
+        // ورق 58 عرضه ثابت 384 نقطة، فخيار عرض الطباعة بيخص ورق 80 بس
+        if (paperWidth != 58) {
             Spacer(modifier = Modifier.height(8.dp))
             Text(stringResource(R.string.printer_paper_card_16), fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
             Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -214,46 +193,46 @@ fun PrinterReceiptStyleOptions(
                     )
                 }
             }
+        }
 
-            Spacer(modifier = Modifier.height(8.dp))
-            Text(stringResource(R.string.printer_paper_card_12), fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                listOf(
-                    "GSV0" to stringResource(R.string.printer_paper_card_14),
-                    "ESC_STAR" to stringResource(R.string.printer_paper_card_19),
-                ).forEach { (value, label) ->
-                    FilterChip(
-                        selected = rasterMode == value,
-                        onClick = { rasterMode = value },
-                        label = { Text(label, fontSize = 12.sp) },
-                        colors =
-                            FilterChipDefaults.filterChipColors(
-                                selectedContainerColor = PosPrimary,
-                                selectedLabelColor = Color.White,
-                            ),
-                    )
-                }
+        Spacer(modifier = Modifier.height(8.dp))
+        Text(stringResource(R.string.printer_paper_card_12), fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            listOf(
+                "GSV0" to stringResource(R.string.printer_paper_card_14),
+                "ESC_STAR" to stringResource(R.string.printer_paper_card_19),
+            ).forEach { (value, label) ->
+                FilterChip(
+                    selected = rasterMode == value,
+                    onClick = { rasterMode = value },
+                    label = { Text(label, fontSize = 12.sp) },
+                    colors =
+                        FilterChipDefaults.filterChipColors(
+                            selectedContainerColor = PosPrimary,
+                            selectedLabelColor = Color.White,
+                        ),
+                )
             }
+        }
 
-            Spacer(modifier = Modifier.height(8.dp))
-            Text(stringResource(R.string.printer_paper_card_9), fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                listOf(
-                    130 to stringResource(R.string.dashboard_drawer_header_1),
-                    160 to stringResource(R.string.printer_paper_card_13),
-                    190 to stringResource(R.string.printer_paper_card_17),
-                ).forEach { (value, label) ->
-                    FilterChip(
-                        selected = rasterThreshold == value,
-                        onClick = { rasterThreshold = value },
-                        label = { Text(label, fontSize = 12.sp) },
-                        colors =
-                            FilterChipDefaults.filterChipColors(
-                                selectedContainerColor = PosPrimary,
-                                selectedLabelColor = Color.White,
-                            ),
-                    )
-                }
+        Spacer(modifier = Modifier.height(8.dp))
+        Text(stringResource(R.string.printer_paper_card_9), fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            listOf(
+                130 to stringResource(R.string.dashboard_drawer_header_1),
+                160 to stringResource(R.string.printer_paper_card_13),
+                190 to stringResource(R.string.printer_paper_card_17),
+            ).forEach { (value, label) ->
+                FilterChip(
+                    selected = rasterThreshold == value,
+                    onClick = { rasterThreshold = value },
+                    label = { Text(label, fontSize = 12.sp) },
+                    colors =
+                        FilterChipDefaults.filterChipColors(
+                            selectedContainerColor = PosPrimary,
+                            selectedLabelColor = Color.White,
+                        ),
+                )
             }
         }
     }

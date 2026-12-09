@@ -28,8 +28,6 @@ data class PrinterSettings(
     val copiesCount: Int = 1,
     /** "BOXED" = فاتورة بتصميم الجدول المتصل (صورة) لورق 58mm و80mm، "TEXT" = الفاتورة النصية القديمة. */
     val receiptStyle: String = "BOXED",
-    /** ترميز الطباعة النصية: [PrinterTextEncoding.W1256] أو [PrinterTextEncoding.UTF8]. */
-    val textEncoding: String = PrinterTextEncoding.W1256,
     /** عرض الصورة بالنقاط لورق 80mm: 576 (الأشهر) أو 512 لبعض الطابعات. */
     val rasterWidthDots: Int = 576,
     /** "GSV0" (GS v 0، الأشهر) أو "ESC_STAR" (ESC *، للطابعات القديمة). */

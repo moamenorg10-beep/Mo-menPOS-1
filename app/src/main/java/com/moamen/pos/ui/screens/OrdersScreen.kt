@@ -529,6 +529,10 @@ fun OrdersScreen(
                 reprintOrder?.let { o ->
                     suspend { viewModel.renderReceiptBitmap(o) }
                 },
+            kitchenImage =
+                reprintOrder?.let { o ->
+                    suspend { viewModel.renderKitchenBitmap(o) }
+                },
             whatsappPhone = reprintOrder?.customerPhone,
             onDismiss = {
                 receiptToView = null

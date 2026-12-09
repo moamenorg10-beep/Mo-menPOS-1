@@ -7,8 +7,8 @@ import android.graphics.pdf.PdfDocument
 import android.text.Layout
 import androidx.core.graphics.createBitmap
 import androidx.core.graphics.withTranslation
+import com.moamen.pos.util.ImagePrint
 import com.moamen.pos.util.PrinterSettings
-import com.moamen.pos.util.RasterEncoder
 import com.moamen.pos.util.ReceiptBitmapRenderer
 import java.io.ByteArrayOutputStream
 import java.io.OutputStream
@@ -153,14 +153,9 @@ object ReportRenderer {
         meta: ReportExportMeta,
         settings: PrinterSettings,
     ): ByteArray {
-        val out = ByteArrayOutputStream()
-        out.write(byteArrayOf(0x1B, 0x40, 0x1B, 0x61, 0x01)) // ESC @ ثم توسيط
-        forEachThermalChunk(table, meta, settings) { bitmap ->
-            out.write(RasterEncoder.toRasterBytes(bitmap, settings.rasterMode, settings.rasterThreshold))
-        }
-        out.write(byteArrayOf(0x1B, 0x64, 0x04)) // تغذية 4 أسطر
-        if (settings.autoCutPaper) out.write(byteArrayOf(0x1D, 0x56, 0x42, 0x00))
-        return out.toByteArray()
+        val raster = ByteArrayOutputStream()
+        forEachThermalChunk(table, meta, settings) { bitmap -> raster.write(ImagePrint.raster(bitmap, settings)) }
+        return ImagePrint.frame(raster.toByteArray(), settings)
     }
 
     /** يوزّع الكتل على صفحات ارتفاعها المتاح [usable]؛ ترويسة الجدول تتكرر أعلى كل صفحة تبدأ بصفوف منه. */

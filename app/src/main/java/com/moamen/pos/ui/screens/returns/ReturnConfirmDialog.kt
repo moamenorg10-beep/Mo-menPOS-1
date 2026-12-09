@@ -35,6 +35,7 @@ import com.moamen.pos.ui.theme.Slate700
 import com.moamen.pos.ui.viewmodel.ReturnsViewModel
 import com.moamen.pos.util.invoiceNumberLtr
 
+@Suppress("LongParameterList", "LongMethod") // خيارات/تبعيات بقيم افتراضية، واجهة أو كتلة واحدة متسلسلة
 @Composable
 fun ReturnConfirmDialog(
     order: Order,
@@ -46,7 +47,7 @@ fun ReturnConfirmDialog(
     shouldRestockBOM: Boolean,
     viewModel: ReturnsViewModel,
     onDismiss: () -> Unit,
-    onReturnProcessed: (String) -> Unit,
+    onReturnProcessed: (String, Long) -> Unit,
 ) {
     val overrideGate = rememberOverrideGate()
     overrideGate.Host()
@@ -136,7 +137,7 @@ fun ReturnConfirmDialog(
                             Toast.makeText(context, msg, Toast.LENGTH_LONG).show()
                             if (success && returnTx != null) {
                                 viewModel.reprintReturnReceipt(returnTx) { receiptText ->
-                                    onReturnProcessed(receiptText)
+                                    onReturnProcessed(receiptText, returnTx.id)
                                 }
                             }
                         }

@@ -38,13 +38,14 @@ private const val RETURN_WINDOW_DAYS = 365L
 /**
  * Tab 1: Create New Return (تبويب مرتجع المبيعات)
  */
+@Suppress("LongMethod", "CyclomaticComplexMethod") // واجهة أو كتلة واحدة متسلسلة، تفرعات عرض الحالات
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun CreateReturnTab(
     viewModel: PosViewModel,
     orders: List<Order>,
     currency: String,
-    onReturnProcessed: (String) -> Unit,
+    onReturnProcessed: (String, Long) -> Unit,
 ) {
     val ordersViewModel: OrdersViewModel = koinViewModel()
     val returnsViewModel: ReturnsViewModel = koinViewModel()
@@ -233,7 +234,7 @@ fun CreateReturnTab(
             shouldRestockBOM = shouldRestockBOM,
             viewModel = returnsViewModel,
             onDismiss = { showConfirmDialog = false },
-            onReturnProcessed = { receiptText ->
+            onReturnProcessed = { receiptText, returnId ->
                 // لا يوجد تبويب سجل بعد الآن: نفرّغ الاختيار حتى لا يُعاد إرسال نفس الكميات بالخطأ، ثم نعرض الإشعار
                 selectedOrder = null
                 orderItems = emptyList()
@@ -241,7 +242,7 @@ fun CreateReturnTab(
                 maxQuantities.clear()
                 decimalItemIds = emptySet()
                 customReason = ""
-                onReturnProcessed(receiptText)
+                onReturnProcessed(receiptText, returnId)
             },
         )
     }

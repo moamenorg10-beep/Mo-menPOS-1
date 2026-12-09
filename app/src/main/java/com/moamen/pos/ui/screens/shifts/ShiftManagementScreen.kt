@@ -60,7 +60,6 @@ fun ShiftManagementScreen(
     val activeShift by shiftsViewModel.activeShift.collectAsStateWithLifecycle()
     val allShifts by shiftsViewModel.shifts.collectAsStateWithLifecycle()
     val appSettings by viewModel.appSettings.collectAsStateWithLifecycle()
-    val printerSettings by viewModel.printerSettings.collectAsStateWithLifecycle()
     val activeUsers by sessionViewModel.activeUsers.collectAsStateWithLifecycle()
     val allUsers by sessionViewModel.users.collectAsStateWithLifecycle()
 
@@ -200,8 +199,7 @@ fun ShiftManagementScreen(
                         onCloseShiftClick = { uiState.showCloseShiftDialog = true },
                         onPrintXReport = {
                             activeShift?.let { shift ->
-                                val xReport = shiftsViewModel.generateXReportText(shift)
-                                uiState.viewingZReportText = xReport
+                                uiState.showReport(shiftsViewModel.generateXReportText(shift), shift, isX = true)
                             }
                         },
                     )
@@ -213,7 +211,7 @@ fun ShiftManagementScreen(
                         shifts = allShifts,
                         currencySymbol = appSettings.currencySymbol,
                         onViewZReport = { shift ->
-                            uiState.viewingZReportText = shiftsViewModel.generateZReportText(shift)
+                            uiState.showReport(shiftsViewModel.generateZReportText(shift), shift, isX = false)
                         },
                         onDeleteShift = { shift ->
                             uiState.shiftToDelete = shift
@@ -232,6 +230,5 @@ fun ShiftManagementScreen(
         liveStats = liveStats,
         activeUsers = activeUsers,
         allUsers = allUsers,
-        printerSettings = printerSettings,
     )
 }

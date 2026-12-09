@@ -1,15 +1,15 @@
 package com.moamen.pos.util
 
+import android.graphics.Bitmap
 import com.moamen.pos.data.model.Order
 import com.moamen.pos.data.model.OrderItem
 import com.moamen.pos.data.model.OrderType
 import com.moamen.pos.data.model.Product
-import java.io.ByteArrayOutputStream
 import java.util.Date
 import java.util.Locale
 
 /** معاينة الإيصال وملصقات الباركود وتذاكر المطبخ (مقتطعة من PrinterConfigManager دون تغيير سلوك). */
-open class PrinterTicketsAndLabels : PrinterEscPosCommands() {
+open class PrinterTicketsAndLabels {
     internal fun generatePreviewText(
         order: Order,
         items: List<OrderItem>,
@@ -122,9 +122,7 @@ open class PrinterTicketsAndLabels : PrinterEscPosCommands() {
         return sb.toString()
     }
 
-    /**
-     * Generate thermal ESC/POS bytes for product barcode price label
-     */
+    /** أوامر طباعة ملصق باركود المنتج: صورة (الاسم والسعر والباركود Code128 مرسوم). */
     internal fun generateProductBarcodeLabelBytes(
         product: Product,
         settings: PrinterSettings,
@@ -132,60 +130,7 @@ open class PrinterTicketsAndLabels : PrinterEscPosCommands() {
         currencySymbol: String = "ج.م",
         /** اسم فئة المنتج للعرض (المنتج يحمل معرّف الفئة فقط)؛ فارغ = لا يُطبع القسم. */
         categoryName: String = "",
-    ): ByteArray {
-        val stream = ByteArrayOutputStream()
-
-        fun writeBytes(bytes: ByteArray) = stream.write(bytes)
-
-        fun writeLine(text: String = "") {
-            stream.write(PrinterTextEncoding.encode(text, settings.textEncoding, ArabicEscPosHelper::processForThermalPrinter))
-            stream.write(LF.toInt())
-        }
-
-        val totalChars = if (settings.paperWidth == 58) 32 else 42
-        val sepLine = "-".repeat(totalChars)
-        val doubleSepLine = "=".repeat(totalChars)
-
-        writeBytes(CMD_INIT)
-        writeBytes(PrinterTextEncoding.selectCommand(settings.textEncoding))
-        writeBytes(CMD_ALIGN_CENTER)
-
-        writeLine(doubleSepLine)
-        writeLine(storeName)
-        writeBytes(CMD_BOLD_ON)
-        writeBytes(CMD_DOUBLE_SIZE_ON)
-        writeLine(product.name)
-        writeBytes(CMD_DOUBLE_SIZE_OFF)
-        writeBytes(CMD_BOLD_OFF)
-
-        val categoryPart = if (categoryName.isNotBlank()) "القسم: $categoryName | " else ""
-        writeLine("${categoryPart}الوحدة: ${product.unit}")
-        writeLine(sepLine)
-
-        writeBytes(CMD_BOLD_ON)
-        writeBytes(CMD_DOUBLE_SIZE_ON)
-        writeLine("السعر: ${Money.format(product.price)} $currencySymbol")
-        writeBytes(CMD_DOUBLE_SIZE_OFF)
-        writeBytes(CMD_BOLD_OFF)
-
-        if (product.wholesalePrice > 0L) {
-            writeLine("سعر الجملة: ${Money.format(product.wholesalePrice)} $currencySymbol")
-        }
-
-        writeLine(sepLine)
-        if (!product.barcode.isNullOrBlank()) {
-            writeLine("رقم الباركود: ${product.barcode}")
-        }
-
-        writeLine(doubleSepLine)
-        writeBytes(byteArrayOf(LF, LF, LF))
-
-        if (settings.autoCutPaper) {
-            writeBytes(CMD_CUT_PAPER)
-        }
-
-        return stream.toByteArray()
-    }
+    ): ByteArray = ImagePrint.bytes(BarcodeLabelDocument.build(product, storeName, currencySymbol, categoryName), settings)
 
     /** أسطر الإضافات / التعليقات / الخصم تحت كل صنف في فاتورة العميل حسب الإعدادات. */
     internal fun receiptItemExtraLines(
@@ -338,37 +283,21 @@ open class PrinterTicketsAndLabels : PrinterEscPosCommands() {
         return sb.toString()
     }
 
-    /** بايتات ESC/POS لطباعة بون المطبخ. */
+    /** أوامر طباعة بون المطبخ: صورة (الكمية كبيرة والصنف جنبها). نص المعاينة والمشاركة هو [generateKitchenTicketText]. */
     internal fun generateKitchenEscPosBytes(
         order: Order,
         items: List<OrderItem>,
         settings: PrinterSettings,
         sectionTitle: String = "",
-    ): ByteArray {
-        val out = ByteArrayOutputStream()
+    ): ByteArray = ImagePrint.bytes(KitchenTicketDocument.build(order, items, settings, sectionTitle), settings)
 
-        fun writeBytes(b: ByteArray) = out.write(b)
-
-        fun writeLine(text: String) {
-            out.write(PrinterTextEncoding.encode(text, settings.textEncoding, ArabicEscPosHelper::processForWindows1256))
-            out.write(LF.toInt())
-        }
-
-        writeBytes(CMD_INIT)
-        writeBytes(PrinterTextEncoding.selectCommand(settings.textEncoding))
-        for (l in buildKitchenLines(order, items, settings, sectionTitle)) {
-            writeBytes(if (l.center) CMD_ALIGN_CENTER else CMD_ALIGN_RIGHT)
-            if (l.bold) writeBytes(CMD_BOLD_ON)
-            if (l.big) writeBytes(CMD_DOUBLE_SIZE_ON)
-            writeLine(l.text)
-            if (l.big) writeBytes(CMD_DOUBLE_SIZE_OFF)
-            if (l.bold) writeBytes(CMD_BOLD_OFF)
-        }
-        writeLine("")
-        writeLine("")
-        if (settings.autoCutPaper) writeBytes(CMD_CUT_PAPER)
-        return out.toByteArray()
-    }
+    /** صورة بون المطبخ للمعاينة، نفس اللي بتتطبع. الصورة بتتحرر على المستدعي. */
+    internal fun renderKitchenTicket(
+        order: Order,
+        items: List<OrderItem>,
+        settings: PrinterSettings,
+        sectionTitle: String = "",
+    ): Bitmap = ImagePrint.preview(KitchenTicketDocument.build(order, items, settings, sectionTitle), settings)
 
     internal fun getPaymentName(method: String): String =
         when (method.uppercase()) {

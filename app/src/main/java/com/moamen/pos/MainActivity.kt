@@ -272,6 +272,7 @@ class MainActivity : ComponentActivity() {
                                         }
                                     },
                                 receiptImage = order?.let { o -> suspend { posViewModel.renderReceiptBitmap(o, lastItems) } },
+                                kitchenImage = order?.let { o -> suspend { posViewModel.renderKitchenBitmap(o, lastItems) } },
                                 whatsappPhone = order?.customerPhone,
                                 onDismiss = { posViewModel.dismissReceipt() },
                             )
