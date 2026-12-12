@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="settings_scale_barcode_title">باركود الميزان</string>
-    <string name="settings_scale_barcode_desc">مسح ملصق الميزان (بادئة 20-29 ثم رمز المنتج ثم الوزن) يضيف المنتج بكميته مباشرة</string>
+    <string name="settings_scale_barcode_desc">مسح ملصق الميزان (بادئة 20–29 ثم رمز المنتج ثم الوزن) يضيف المنتج بكميته مباشرة</string>
     <string name="settings_scale_price_title">باركود الميزان يحمل السعر</string>
     <string name="settings_scale_price_desc">الرقم الأخير في الملصق سعر بالقرش بدل الوزن بالجرام، فتُحسب الكمية من سعر المنتج</string>
     <string name="product_scale_plu_label">رمز الميزان (PLU)</string>
