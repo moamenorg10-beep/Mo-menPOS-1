@@ -110,7 +110,8 @@ object ScaleBarcodeParser {
         stored: String,
     ): Boolean = normalizePlu(scanned) == normalizePlu(stored)
 
-    private fun normalizePlu(plu: String): String = plu.trim().trimStart('0').ifEmpty { "0" }
+    /** رمز المنتج بلا أصفار بادئة (الصورة المخزَّنة في `products.scalePlu`)؛ كله أصفار يصير "0". */
+    fun normalizePlu(plu: String): String = plu.trim().trimStart('0').ifEmpty { "0" }
 
     private fun divideHalfUp(
         numerator: Long,

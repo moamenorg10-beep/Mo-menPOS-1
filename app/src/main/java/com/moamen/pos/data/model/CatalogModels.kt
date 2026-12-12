@@ -35,6 +35,7 @@ import com.moamen.pos.data.CategoryNames
     indices = [
         Index("categoryId"),
         Index("stockItemId"),
+        Index("scalePlu"),
         // المرحلة 3-ب: باركود فريد. NULL (لا "") لمنتج بلا باركود، لأن SQLite يعدّ كل NULL قيمة مختلفة.
         // التفرد عبر المنتجات والمتغيرات والوحدات يُفحص بالكود قبل الحفظ (CatalogDao.isBarcodeTaken).
         Index(value = ["barcode"], unique = true),
@@ -68,6 +69,8 @@ data class Product(
     val taxRateId: Long? = null,
     /** السعر المُدخل شامل الضريبة (تُستخرج منه لا تُضاف عليه). لا يُحترم إلا مع تفعيل النسب المتعددة. */
     @ColumnInfo(defaultValue = "0") val priceIncludesTax: Boolean = false,
+    /** رمز المنتج في باركود الميزان بلا أصفار بادئة (المرحلة 5د). null = لا يُباع بالميزان. لا يُحترم إلا مع تفعيل باركود الميزان. */
+    val scalePlu: String? = null,
 )
 
 /**

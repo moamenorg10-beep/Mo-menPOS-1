@@ -111,6 +111,7 @@ private fun ProductCrudDialogs(
             enableRecipes = viewModel.features.isOn(FeatureId.RECIPES, appSettings),
             enableBatchTracking = viewModel.features.isOn(FeatureId.BATCH_TRACKING, appSettings),
             enableKitchenDisplay = viewModel.features.isOn(FeatureId.KITCHEN_DISPLAY, appSettings),
+            enableScaleBarcode = viewModel.features.isOn(FeatureId.SCALE_BARCODE, appSettings),
             onDismiss = {
                 uiState.showAddProductDialog = false
                 uiState.productToEdit = null
@@ -136,6 +137,7 @@ private fun ProductCrudDialogs(
                 imageUri,
                 prepTime,
                 tax,
+                scalePlu,
                 ->
                 val editedProduct = uiState.productToEdit
                 if (editedProduct != null) {
@@ -153,6 +155,7 @@ private fun ProductCrudDialogs(
                                 prepTimeSeconds = prepTime,
                                 taxRateId = tax.taxRateId,
                                 priceIncludesTax = tax.priceIncludesTax,
+                                scalePlu = scalePlu,
                             ),
                         categoryName = cat,
                         onResult = { ok, msg ->
@@ -174,6 +177,7 @@ private fun ProductCrudDialogs(
                                 prepTimeSeconds = prepTime,
                                 taxRateId = tax.taxRateId,
                                 priceIncludesTax = tax.priceIncludesTax,
+                                scalePlu = scalePlu,
                             ),
                         attributes = attributes,
                         variants = variants,
@@ -200,6 +204,7 @@ private fun ProductCrudDialogs(
                         imageUri = imageUri,
                         prepTimeSeconds = prepTime,
                         tax = tax,
+                        scalePlu = scalePlu,
                         onResult = { ok, msg ->
                             if (!ok && msg != null) Toast.makeText(context, msg, Toast.LENGTH_LONG).show()
                         },

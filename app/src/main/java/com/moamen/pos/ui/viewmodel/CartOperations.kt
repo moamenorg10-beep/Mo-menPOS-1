@@ -63,6 +63,12 @@ internal class CartOperations(
     internal val kitchen =
         KitchenOperations(scope, repository, lookups, permissions, context, state, features, receiptSettings, currentUserId)
 
+    /** مسح ملصق الميزان (المرحلة 5د): وحدة اختيارية تُستدعى بعد فشل الباركود العادي. */
+    private val scale =
+        ScaleBarcodeOperations(repository, context, appSettings, { allowsDecimal(it) }) { product, qty ->
+            addToCart(product, playSound = false, quantityMilli = qty)
+        }
+
     /** الخصم اليدوي على الصنف والفاتورة: مع صلاحياته وحد الخصم. */
     internal val discounts =
         CartDiscountOperations(state, permissions, appSettings) { productId, variantId ->
@@ -388,6 +394,7 @@ internal class CartOperations(
                 onResult(true, "تمت إضافة: ${product.name}")
                 return@launch
             }
+            if (features.isOn(FeatureId.SCALE_BARCODE) && scale.handle(cleanBarcode, onResult)) return@launch
             // باركود وحدة تحويل (كرتونة...): يُضاف المنتج المرتبط بنفس مادة المخزن بكمية = عدد وحدات الأساس في الوحدة
             if (appSettings().enableUnitConversion) {
                 val conversion = repository.getUnitConversionByBarcode(cleanBarcode)

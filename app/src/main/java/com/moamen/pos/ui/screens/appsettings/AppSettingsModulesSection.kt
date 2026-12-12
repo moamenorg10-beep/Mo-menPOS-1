@@ -91,6 +91,14 @@ private fun stockModules(): ModuleGroup =
                     Teal600,
                     "toggle_enable_weight",
                 ),
+                ModuleRow(
+                    FeatureId.SCALE_BARCODE,
+                    R.string.settings_scale_barcode_title,
+                    R.string.settings_scale_barcode_desc,
+                    Icons.Default.Calculate,
+                    Teal600,
+                    "toggle_scale_barcode",
+                ),
             ),
     )
 

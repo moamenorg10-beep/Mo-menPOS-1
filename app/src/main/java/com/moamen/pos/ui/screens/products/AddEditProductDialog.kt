@@ -59,6 +59,7 @@ import com.moamen.pos.data.CategoryNames
 import com.moamen.pos.data.model.ProductVariantDraft
 import com.moamen.pos.data.model.ProductView
 import com.moamen.pos.domain.kitchen.PrepTimeInput
+import com.moamen.pos.domain.stock.ScaleBarcodeParser
 import com.moamen.pos.ui.components.SearchableStringDropdown
 import com.moamen.pos.ui.icons.QrCodeScanner
 import com.moamen.pos.ui.icons.ShoppingBag
@@ -75,7 +76,7 @@ import kotlinx.coroutines.withContext
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-@Suppress("LongParameterList") // حوار نموذج بحقول كتير؛ أي حقل جديد بيزوّد الـ baseline بتوقيع جديد
+@Suppress("LongParameterList", "LongMethod", "CyclomaticComplexMethod") // حوار نموذج بحقول كثيرة؛ كل حقل جديد يغيّر توقيعه
 fun AddEditProductDialog(
     productView: ProductView?,
     existingCategories: List<String>,
@@ -89,6 +90,8 @@ fun AddEditProductDialog(
     enableBatchTracking: Boolean = true,
     /** من الإعدادات: إظهار حقل «وقت التحضير» لما شاشة التحضير تكون مفعّلة. */
     enableKitchenDisplay: Boolean = false,
+    /** من الإعدادات: إظهار حقل «رمز الميزان» لما باركود الميزان يكون مفعّلاً. */
+    enableScaleBarcode: Boolean = false,
     onDismiss: () -> Unit,
     onGenerateBarcode: () -> String,
     onSave: (
@@ -114,6 +117,8 @@ fun AddEditProductDialog(
         prepTimeSeconds: Int?,
         /** نسبة ضريبة المنتج وهل سعره شامل الضريبة. */
         tax: ProductTaxChoice,
+        /** رمز المنتج في ملصق الميزان بلا أصفار بادئة، أو null. */
+        scalePlu: String?,
     ) -> Unit,
 ) {
     val product = productView?.product
@@ -132,6 +137,7 @@ fun AddEditProductDialog(
     var prepTimeInput by remember { mutableStateOf(PrepTimeInput.toMinutesText(product?.prepTimeSeconds)) }
     val prepTime = PrepTimeInput.parse(prepTimeInput)
     var taxChoice by remember { mutableStateOf(ProductTaxChoice(product?.taxRateId, product?.priceIncludesTax ?: false)) }
+    var scalePlu by remember { mutableStateOf(product?.scalePlu.orEmpty()) }
     var trackingMode by remember { mutableStateOf(product?.trackingMode ?: "SIMPLE") }
     var variantsEnabled by rememberSaveable { mutableStateOf(false) }
     var variantAttributesInput by rememberSaveable { mutableStateOf("") }
@@ -394,6 +400,7 @@ fun AddEditProductDialog(
                     item { ProductPrepTimeField(prepTimeInput) { prepTimeInput = it } }
                 }
                 item { ProductTaxSection(taxChoice) { taxChoice = it } }
+                if (enableScaleBarcode) item { ProductScaleSection(scalePlu) { scalePlu = it } }
             }
         },
         confirmButton = {
@@ -441,6 +448,7 @@ fun AddEditProductDialog(
                     imagePath,
                     (prepTime as? PrepTimeInput.Parsed.Value)?.seconds,
                     taxChoice,
+                    scalePlu.takeIf { it.isNotBlank() }?.let(ScaleBarcodeParser::normalizePlu),
                 )
             }, enabled = canSaveVariants && !imageBusy && prepTime !is PrepTimeInput.Parsed.Invalid) {
                 Text(stringResource(R.string.common_save))

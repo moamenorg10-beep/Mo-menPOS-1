@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_scale_barcode_title">باركود الميزان</string>
+    <string name="settings_scale_barcode_desc">مسح ملصق الميزان (بادئة 20-29 ثم رمز المنتج ثم الوزن) يضيف المنتج بكميته مباشرة</string>
+    <string name="settings_scale_price_title">باركود الميزان يحمل السعر</string>
+    <string name="settings_scale_price_desc">الرقم الأخير في الملصق سعر بالقرش بدل الوزن بالجرام، فتُحسب الكمية من سعر المنتج</string>
+    <string name="product_scale_plu_label">رمز الميزان (PLU)</string>
+    <string name="product_scale_plu_hint">الرمز المطبوع في ملصق الميزان لهذا المنتج</string>
+    <string name="cashier_scale_bad_check">باركود الميزان تالف أو مقروء خطأ، أعد المسح</string>
+    <string name="cashier_scale_unknown_plu">لا يوجد منتج برمز الميزان %1$s</string>
+    <string name="cashier_scale_no_decimal">منتج «%1$s» لا يباع بكمية كسرية</string>
+    <string name="cashier_scale_zero_qty">الملصق لا يحمل كمية صالحة لهذا المنتج</string>
+    <string name="cashier_scale_added">تمت إضافة %1$s بكمية %2$s</string>
+</resources>

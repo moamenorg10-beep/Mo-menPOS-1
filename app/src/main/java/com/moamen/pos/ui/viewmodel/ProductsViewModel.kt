@@ -139,6 +139,7 @@ class ProductsViewModel(
         imageUri: String = "",
         prepTimeSeconds: Int? = null,
         tax: ProductTaxChoice = ProductTaxChoice(),
+        scalePlu: String? = null,
         onResult: (Boolean, String?) -> Unit = { _, _ -> },
     ) = catalog.addProduct(
         name,
@@ -158,6 +159,7 @@ class ProductsViewModel(
         imageUri,
         prepTimeSeconds,
         tax,
+        scalePlu,
         onResult,
     )
 

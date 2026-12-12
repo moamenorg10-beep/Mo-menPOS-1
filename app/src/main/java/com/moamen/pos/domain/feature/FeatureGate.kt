@@ -16,6 +16,7 @@ internal fun AppSettings.storeSwitch(
         FeatureId.RECIPES -> enableRecipes
         FeatureId.BATCH_TRACKING -> enableBatchTracking
         FeatureId.WEIGHT_SALES -> enableWeightSales
+        FeatureId.SCALE_BARCODE -> enableScaleBarcode
         FeatureId.CREDIT_SALES -> enableCreditSales
         FeatureId.LOYALTY_POINTS -> enableLoyaltyPoints
         FeatureId.TABLE_NUMBERS -> enableTableNumbers
@@ -43,6 +44,7 @@ internal fun AppSettings.withStoreSwitch(
         FeatureId.RECIPES -> copy(enableRecipes = on)
         FeatureId.BATCH_TRACKING -> copy(enableBatchTracking = on)
         FeatureId.WEIGHT_SALES -> copy(enableWeightSales = on)
+        FeatureId.SCALE_BARCODE -> copy(enableScaleBarcode = on)
         FeatureId.CREDIT_SALES -> copy(enableCreditSales = on)
         FeatureId.LOYALTY_POINTS -> copy(enableLoyaltyPoints = on)
         FeatureId.TABLE_NUMBERS -> copy(enableTableNumbers = on)

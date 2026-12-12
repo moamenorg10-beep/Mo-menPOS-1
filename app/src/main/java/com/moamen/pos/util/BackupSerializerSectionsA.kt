@@ -54,6 +54,7 @@ internal fun appendCoreSalesBackupSections(
         obj.put("prepTimeSeconds", item.prepTimeSeconds ?: JSONObject.NULL)
         obj.put("taxRateId", item.taxRateId ?: JSONObject.NULL)
         obj.put("priceIncludesTax", item.priceIncludesTax)
+        obj.put("scalePlu", item.scalePlu ?: JSONObject.NULL)
         productsArr.put(obj)
     }
     root.put("products", productsArr)

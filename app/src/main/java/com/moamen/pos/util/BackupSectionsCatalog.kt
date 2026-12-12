@@ -412,6 +412,7 @@ internal fun readCategoriesAndProducts(root: JSONObject): CategoriesAndProducts 
                     prepTimeSeconds = optNonNegativeIntOrNull(obj, "prepTimeSeconds"),
                     taxRateId = optLongOrNull(obj, "taxRateId"),
                     priceIncludesTax = obj.optBoolean("priceIncludesTax", false),
+                    scalePlu = if (obj.isNull("scalePlu")) null else obj.optString("scalePlu").ifBlank { null },
                 ),
             )
         }

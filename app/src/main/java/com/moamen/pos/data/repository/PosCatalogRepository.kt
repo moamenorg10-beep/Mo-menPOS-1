@@ -36,6 +36,8 @@ open class PosCatalogRepository(
 
     suspend fun getProductByBarcode(barcode: String): Product? = dao.getProductByBarcode(barcode)
 
+    suspend fun getProductByScalePlu(plu: String): Product? = dao.getProductByScalePlu(plu)
+
     suspend fun getActiveProductsByStockItem(stockItemId: Long): List<Product> = dao.getActiveProductsByStockItem(stockItemId)
 
     // Ingredients / StockItems CRUD

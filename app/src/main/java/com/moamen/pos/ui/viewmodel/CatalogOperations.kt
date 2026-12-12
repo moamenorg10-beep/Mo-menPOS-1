@@ -55,6 +55,7 @@ internal class CatalogOperations(
         imageUri: String = "",
         prepTimeSeconds: Int? = null,
         tax: ProductTaxChoice = ProductTaxChoice(),
+        scalePlu: String? = null,
         onResult: (Boolean, String?) -> Unit = { _, _ -> },
     ) {
         if (!permissions.has(Permission.INVENTORY)) return
@@ -73,6 +74,7 @@ internal class CatalogOperations(
                             prepTimeSeconds = prepTimeSeconds,
                             taxRateId = tax.taxRateId,
                             priceIncludesTax = tax.priceIncludesTax,
+                            scalePlu = scalePlu,
                             description = description.trim(),
                             unit = unit,
                             trackingMode = trackingMode,

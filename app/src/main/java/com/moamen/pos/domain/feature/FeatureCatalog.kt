@@ -13,6 +13,7 @@ internal object FeatureCatalog {
             FeatureModule(FeatureId.RECIPES, FeatureTier.ADVANCED),
             FeatureModule(FeatureId.BATCH_TRACKING, FeatureTier.BASIC),
             FeatureModule(FeatureId.WEIGHT_SALES, FeatureTier.BASIC),
+            FeatureModule(FeatureId.SCALE_BARCODE, FeatureTier.BASIC),
             FeatureModule(FeatureId.CREDIT_SALES, FeatureTier.BASIC),
             FeatureModule(FeatureId.LOYALTY_POINTS, FeatureTier.BASIC),
             FeatureModule(FeatureId.TABLE_NUMBERS, FeatureTier.ADVANCED),
