@@ -98,7 +98,7 @@ import com.moamen.pos.data.model.VariantRecipe
         SyncOutbox::class,
         TaxRate::class,
     ],
-    version = 2,
+    version = 1,
     // يُحفظ مخطط القاعدة في app/schemas (room.schemaLocation في app/build.gradle.kts)
     // ويُثبَّت في Git عند إغلاق المخطط (المرحلة 8 من خطة قاعدة البيانات).
     exportSchema = true,
@@ -125,8 +125,7 @@ abstract class AppDatabase : RoomDatabase() {
                     context.applicationContext,
                     AppDatabase::class.java,
                     DATABASE_NAME,
-                ).addMigrations(MIGRATION_1_2)
-                .addCallback(DatabaseCallback())
+                ).addCallback(DatabaseCallback())
                 .build()
 
         /**
