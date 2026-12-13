@@ -64,14 +64,41 @@ enum class FeatureAccess {
 }
 
 /**
- * وصف وحدة اختيارية.
+ * قسم الوحدة في شاشة «الوحدات» (والإعدادات). المجموعات في الواجهة تُبنى من هذا الحقل،
+ * فلا تُوضع وحدة في قسم غير قسمها.
+ */
+enum class FeatureSection {
+    STOCK,
+    CUSTOMERS,
+    TABLES,
+    PRINTING,
+
+    /** وحدات لها قسمها التفصيلي في تبويب «البيانات» (المزامنة والنسخ التلقائي). */
+    DATA,
+}
+
+/**
+ * وصف وحدة اختيارية: كل ما يخصها في مكان واحد.
  *
  * @param id المعرّف.
  * @param tier أدنى خطة تتيحها.
  * @param dependsOn وحدات يجب أن تعمل أولاً (لا تعمل هذه الوحدة بأقوى من أضعف اعتمادية لها).
+ * @param section قسمها في الإعدادات. إلزامي في السجل الفعلي ([FeatureRegistry.default]).
+ * @param tables الجداول التي تملكها هذه الوحدة وحدها. تصنيفها (متزامن أو محلي) من `SyncPolicy`، فلا يتكرر هنا.
+ *   إيقاف الوحدة لا يحذف بياناتها (قاعدة ثابتة)، فالجدول يبقى في المخطط والنسخ الاحتياطي.
+ * @param permissions مفاتيح الصلاحيات (أسماء `Permission`) التي تخص الوحدة.
+ * @param routes مفاتيح مسارات الشاشات التي تقوم عليها (تُربط بالمسارات الفعلية في `featureRouteKey`).
+ * @param sectors القطاعات التي يُفعِّل قالبها هذه الوحدة (أسماء `businessSector` بحروف كبيرة).
+ * @param sectorManaged true إذا كان القالب يضبط الوحدة عند تطبيقه (تُفعَّل في [sectors] وتُعطَّل في غيرها).
  */
 internal data class FeatureModule(
     val id: FeatureId,
     val tier: FeatureTier,
     val dependsOn: Set<FeatureId> = emptySet(),
+    val section: FeatureSection? = null,
+    val tables: Set<String> = emptySet(),
+    val permissions: Set<String> = emptySet(),
+    val routes: Set<String> = emptySet(),
+    val sectors: Set<String> = emptySet(),
+    val sectorManaged: Boolean = false,
 )

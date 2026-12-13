@@ -112,4 +112,78 @@ class FeatureRegistryTest {
             }
         assertEquals(FeatureId.entries.size, FeatureRegistry(modules).all.size)
     }
+
+    @Test
+    fun rejectsATableOwnedByTwoModules() {
+        val modules =
+            fullCatalog {
+                when (it) {
+                    FeatureId.RECIPES -> FeatureModule(it, FeatureTier.BASIC, tables = setOf("recipes"))
+                    FeatureId.SYNC -> FeatureModule(it, FeatureTier.BASIC, tables = setOf("recipes"))
+                    else -> null
+                }
+            }
+        assertRejected("owned by both", modules)
+    }
+
+    @Test
+    fun rejectsATableThatIsBothCoreAndOwnedByAModule() {
+        val modules = fullCatalog { if (it == FeatureId.RECIPES) FeatureModule(it, FeatureTier.BASIC, tables = setOf("orders")) else null }
+        try {
+            FeatureRegistry(modules, coreTables = setOf("orders"))
+            fail("Registry accepted a table that is both core and module-owned")
+        } catch (e: IllegalArgumentException) {
+            assertTrue("message was: ${e.message}", e.message.orEmpty().contains("both core"))
+        }
+    }
+
+    @Test
+    fun rejectsARouteOwnedByTwoModules() {
+        val modules =
+            fullCatalog {
+                when (it) {
+                    FeatureId.RECIPES, FeatureId.KITCHEN_DISPLAY -> FeatureModule(it, FeatureTier.BASIC, routes = setOf("shared"))
+                    else -> null
+                }
+            }
+        assertRejected("Route 'shared'", modules)
+    }
+
+    @Test
+    fun rejectsUnknownSectorsAndSectorsWithoutManagement() {
+        val unknown =
+            fullCatalog {
+                if (it == FeatureId.RECIPES) FeatureModule(it, FeatureTier.BASIC, sectors = setOf("MOON"), sectorManaged = true) else null
+            }
+        assertRejected("unknown sectors", unknown)
+        val unmanaged =
+            fullCatalog {
+                if (it == FeatureId.RECIPES) FeatureModule(it, FeatureTier.BASIC, sectors = setOf("BAKERY")) else null
+            }
+        assertRejected("not sector-managed", unmanaged)
+    }
+
+    @Test
+    fun metadataRequirementRejectsAModuleWithoutASection() {
+        val modules = fullCatalog { FeatureModule(it, FeatureTier.BASIC, section = FeatureSection.STOCK) }
+        FeatureRegistry(modules, requireMetadata = true)
+        try {
+            FeatureRegistry(fullCatalog { null }, requireMetadata = true)
+            fail("Registry accepted modules without a section")
+        } catch (e: IllegalArgumentException) {
+            assertTrue("message was: ${e.message}", e.message.orEmpty().contains("section"))
+        }
+    }
+
+    @Test
+    fun lookupsFindTheOwnerOfATableARouteAndASection() {
+        val registry = FeatureRegistry.default
+        assertEquals(FeatureId.RECIPES, registry.moduleOfTable("variant_recipes")?.id)
+        assertEquals(FeatureId.SYNC, registry.moduleOfTable("sync_outbox")?.id)
+        assertEquals(null, registry.moduleOfTable("orders"))
+        assertEquals(FeatureId.KITCHEN_DISPLAY, registry.moduleOfRoute("kitchen_display")?.id)
+        assertEquals(null, registry.moduleOfRoute("nowhere"))
+        val printing = registry.inSection(FeatureSection.PRINTING).map { it.id }
+        assertTrue(printing.containsAll(listOf(FeatureId.PRINT_STATIONS, FeatureId.A4_PRINTING)))
+    }
 }

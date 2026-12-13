@@ -426,6 +426,8 @@
     <string name="settings_caller_id_title">معرّف المتصل</string>
     <string name="settings_caller_id_desc">يعرض اسم المتصل وسجل طلباته عند اتصاله على هاتف المتجر، ويتيح فتح طلب توصيل أو تسجيل رقمه كعميل بضغطة. يحتاج إذنَي حالة الهاتف وسجل المكالمات. عند التعطيل لا تظهر نافذة المتصل</string>
     <string name="modules_plan_required">تتطلب الخطة المتقدمة</string>
+    <string name="modules_list_separator">"، "</string>
+    <string name="modules_requires">يتطلب تفعيل «%1$s» أولاً</string>
     <string name="settings_modules_keywords">وحدات وحده ميزات خصائص اضافات تفعيل تعطيل وصفات دفعات صلاحية وزن آجل اجل ولاء نقاط طاولات طاولة مطبخ تحضير طباعة محطات a4 مخزن اكتشاف خطة ترخيص ترقية modules</string>
     <string name="sync_skipped_plan_excluded">خطة الترخيص الحالية لا تشمل المزامنة. بياناتك على الجهاز كما هي</string>
 </resources>

@@ -1,7 +1,7 @@
 # Database Architecture & Migration Notes — Mo'men POS
 
 ## Schema Version & Freeze Status
-- **Current Version:** `1` (exported to `app/schemas/com.moamen.pos.data.AppDatabase/1.json`). **Frozen** (see the last bullet of this section).
+- **Current Version:** `1` (exported to `app/schemas/com.moamen.pos.data.AppDatabase/1.json`). **Not frozen:** trial stage, no migrations; The freeze notes below apply again once the schema is re-frozen before public release.
 - **Freeze point (plan 4.3):** when the owner confirms the last pre-release schema change, run `python3 scripts/check_schema_freeze.py --freeze` and commit `config/quality/schema-freeze.json`. From then on CI (`check_schema_freeze.py`) fails if the frozen JSON changes, if the database version is raised without `Migration(v, v+1)`, or if `fallbackToDestructiveMigration` appears.
 - **Rule after the freeze:** any schema change must increment `version`, provide an explicit `Migration`, and add migration test coverage with `MigrationTestHelper`.
 - **Done:** `User.password` is now `User.passwordHash` with `@ColumnInfo(name = "password")` (column and backup JSON key unchanged). `fieldPath` in `1.json` was edited by hand, so before freezing build once and check that `git diff app/schemas` is empty (Room regenerated the identical file), then run the freeze command above. **Frozen on 2026-11-13:** v1 is recorded in `config/quality/schema-freeze.json`, and the CI tests job fails if the schema Room exports differs from the committed `1.json`.

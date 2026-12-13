@@ -14,6 +14,11 @@ Rules
                          ``FeatureGate.storeSwitch`` itself, so a new module is covered the moment it is
                          registered. ``FeatureGate`` and the preferences storage (``AppSettingsManager``)
                          are exempt. Ratchet.
+  module-tables-registered
+                         every Room table (``@Entity(tableName = ...)`` in production code) must appear exactly once
+                         in ``FeatureCatalog``: in ``coreTables`` or in the ``tables = setOf(...)`` of the one optional
+                         module that owns it, and the catalog may not list a table that has no entity (gap plan,
+                         phase 0, step 7). Skipped when the catalog file is absent. Ratchet.
 
 "Ratchet" means the existing violations are recorded per file in
 ``config/quality/architecture-baseline.json``: a file may reduce its count but never raise it,
@@ -55,11 +60,23 @@ DIRECT_LOG = re.compile(
 )
 
 FEATURE_GATE_FILE = "app/src/main/java/com/moamen/pos/domain/feature/FeatureGate.kt"
+FEATURE_CATALOG_FILE = "app/src/main/java/com/moamen/pos/domain/feature/FeatureCatalog.kt"
+ENTITY_TABLE = re.compile(r"@Entity\s*\((.*?)\)\s*\n\s*(?:data\s+|internal\s+)?class", re.DOTALL)
+ENTITY_TABLE_NAME = re.compile(r'tableName\s*=\s*"(\w+)"')
+CATALOG_TABLE_SETS = re.compile(r"(?:\bcoreTables\s*:\s*Set<String>|\btables)\s*=\s*setOf\(([^)]*)\)")
+STRING_LITERAL = re.compile(r'"([A-Za-z0-9_]+)"')
 # طبقة التخزين تقرأ كل حقل وتكتبه في SharedPreferences بحكم عملها، فليست قراءة لمعرفة هل الوحدة تعمل.
 MODULE_FLAG_STORAGE_FILE = "app/src/main/java/com/moamen/pos/util/AppSettingsManager.kt"
 STORE_SWITCH_ARM = re.compile(r"FeatureId\.\w+\s*->\s*(\w+)\s*$", re.MULTILINE)
 
-RULES = ("ui-no-data-access", "no-arabic-literals", "no-blocking-calls", "no-direct-log", "no-direct-module-flags")
+RULES = (
+    "ui-no-data-access",
+    "no-arabic-literals",
+    "no-blocking-calls",
+    "no-direct-log",
+    "no-direct-module-flags",
+    "module-tables-registered",
+)
 
 HINTS = {
     "ui-no-data-access": "UI code must go through a ViewModel/Repository, not Dao or AppDatabase (plan 3.3).",
@@ -67,6 +84,10 @@ HINTS = {
     "no-blocking-calls": "Use a suspend function or an injected CoroutineScope instead (plan 4.5).",
     "no-direct-log": "Log through com.moamen.pos.util.AppLog (AppLog.w/e/...), never android.util.Log or println (plan 5).",
     "no-direct-module-flags": "Ask FeatureGate (isOn/isVisible/access) instead of reading the module's store switch (gap plan, phase 0).",
+    "module-tables-registered": (
+        "Every Room table must be listed once in FeatureCatalog: in coreTables, or in tables = setOf(...) of the "
+        "optional module that owns it (and no stale or duplicate entries) (gap plan, phase 0)."
+    ),
 }
 
 
@@ -90,11 +111,55 @@ def module_switch_pattern(root: Path):
     return re.compile(r"\.(?:" + "|".join(fields) + r")\b")
 
 
+def catalog_tables(root: Path):
+    """Return the table names listed in ``FeatureCatalog`` (with repeats), or ``None`` when the file is absent."""
+    path = root / FEATURE_CATALOG_FILE
+    if not path.is_file():
+        return None
+    text = q.read_text(path)
+    return [name for body in CATALOG_TABLE_SETS.findall(text) for name in STRING_LITERAL.findall(body)]
+
+
+def entity_tables(text: str) -> List[str]:
+    """Table names of every ``@Entity(tableName = "...")`` declared in ``text``."""
+    names: List[str] = []
+    for match in ENTITY_TABLE.finditer(text):
+        name = ENTITY_TABLE_NAME.search(match.group(1))
+        if name:
+            names.append(name.group(1))
+    return names
+
+
+def check_module_tables(root: Path, entities: Dict[str, str]) -> Dict[str, int]:
+    """Violations of ``module-tables-registered`` per file. ``entities`` maps table name -> declaring file."""
+    registered = catalog_tables(root)
+    if registered is None:
+        return {}
+    violations: Dict[str, int] = {}
+
+    def add(path: str, count: int = 1) -> None:
+        violations[path] = violations.get(path, 0) + count
+
+    for table, path in entities.items():
+        if table not in registered:
+            add(path)
+    seen: Dict[str, int] = {}
+    for table in registered:
+        seen[table] = seen.get(table, 0) + 1
+    for table, times in seen.items():
+        if table not in entities:
+            add(FEATURE_CATALOG_FILE)
+        elif times > 1:
+            add(FEATURE_CATALOG_FILE, times - 1)
+    return violations
+
+
 def collect(root: Path):
     """Return ``(package_errors, counts_per_rule)`` for the repository at ``root``."""
     package_errors: List[str] = []
     counts: Dict[str, Dict[str, int]] = {rule: {} for rule in RULES}
     module_flags = module_switch_pattern(root)
+    entities: Dict[str, str] = {}
 
     for src in q.kotlin_sources(root):
         code, literals = q.scan(q.read_text(src.path))
@@ -118,6 +183,9 @@ def collect(root: Path):
                 counts["ui-no-data-access"][src.rel] = hits
 
         if src.is_production:
+            for table in entity_tables(q.read_text(src.path)):
+                entities.setdefault(table, src.rel)
+
             # --- no-arabic-literals -----------------------------------------------------------
             arabic = sum(1 for lit in literals if q.has_arabic(lit))
             if arabic:
@@ -142,6 +210,7 @@ def collect(root: Path):
                 if flags:
                     counts["no-direct-module-flags"][src.rel] = flags
 
+    counts["module-tables-registered"] = check_module_tables(root, entities)
     return package_errors, counts
 
 

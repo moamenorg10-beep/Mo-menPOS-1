@@ -1021,7 +1021,7 @@
     <string name="printer_paper_card_8">جدول (التصميم الجديد)</string>
     <string name="printer_paper_card_9">درجة غمق الطباعة</string>
     <string name="printer_paper_card_10">شكل الفاتورة</string>
-    <string name="printer_paper_card_11">طباعة تلقائية فور إنهاء الفاتورة</string>
+    <string name="printer_paper_card_11">طباعة فاتورة العميل تلقائياً عند الإنهاء</string>
     <string name="printer_paper_card_12">طريقة الإرسال (لو الطابعة ما طبعتش الصورة جرّب القديمة)</string>
     <string name="printer_paper_card_13">عادي</string>
     <string name="printer_paper_card_14">عادية</string>

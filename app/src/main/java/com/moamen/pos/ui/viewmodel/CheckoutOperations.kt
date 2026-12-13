@@ -151,7 +151,7 @@ internal class CheckoutOperations(
                         val printPlan = receiptSettings()
                         val kitchenBatchesOn = features.isOn(FeatureId.KITCHEN_BATCHES, appSet) && _editingOrderId.value == null
                         val kitchenWillPrint =
-                            printPlan.autoPrintOnCheckout && printPlan.connectionType != "NONE" && printPlan.kitchenAutoPrint
+                            printPlan.connectionType != "NONE" && printPlan.kitchenAutoPrint
                         val finalBatch =
                             if (kitchenBatchesOn && kitchenWillPrint && KitchenBatches.hasPending(currentCart)) {
                                 KitchenBatches.nextBatch(currentCart)
@@ -240,23 +240,33 @@ internal class CheckoutOperations(
                                     _lastCheckoutReceipt.value = receiptText
                                 }
 
-                                if (settings.autoPrintOnCheckout && settings.connectionType != "NONE") {
+                                // فاتورة العميل وبون المطبخ كل واحد بمفتاحه: ينفع يتطبع البون لوحده من غير الفاتورة
+                                val autoReceipt = settings.autoPrintOnCheckout
+                                if ((autoReceipt || settings.kitchenAutoPrint) && settings.connectionType != "NONE") {
                                     launch(AppDispatchers.io) {
-                                        val printOutcome =
-                                            PrintDispatcher.print(context, PrintDocType.CUSTOMER_RECEIPT, settings) { s ->
-                                                PrinterConfigManager.generateReceiptBytes(order, items, s, appSet.currencySymbol, cashier)
-                                            }
-                                        val printRes = printOutcome.result
-                                        if (printRes.isFailure) {
-                                            withContext(Dispatchers.Main) {
-                                                val err = printRes.exceptionOrNull()?.localizedMessage ?: PRINTER_CONNECTION_FAILED
-                                                _printErrorNotification.value =
-                                                    "تنبيه: فشلت الطباعة التلقائية للفاتورة #${order.orderNumber} ($err)" +
-                                                    (printOutcome.notice(context)?.let { "\n$it" } ?: "")
-                                            }
-                                        } else {
-                                            printOutcome.notice(context)?.let { notice ->
-                                                withContext(Dispatchers.Main) { _printErrorNotification.value = notice }
+                                        if (autoReceipt) {
+                                            val printOutcome =
+                                                PrintDispatcher.print(context, PrintDocType.CUSTOMER_RECEIPT, settings) { s ->
+                                                    PrinterConfigManager.generateReceiptBytes(
+                                                        order,
+                                                        items,
+                                                        s,
+                                                        appSet.currencySymbol,
+                                                        cashier,
+                                                    )
+                                                }
+                                            val printRes = printOutcome.result
+                                            if (printRes.isFailure) {
+                                                withContext(Dispatchers.Main) {
+                                                    val err = printRes.exceptionOrNull()?.localizedMessage ?: PRINTER_CONNECTION_FAILED
+                                                    _printErrorNotification.value =
+                                                        "تنبيه: فشلت الطباعة التلقائية للفاتورة #${order.orderNumber} ($err)" +
+                                                        (printOutcome.notice(context)?.let { "\n$it" } ?: "")
+                                                }
+                                            } else {
+                                                printOutcome.notice(context)?.let { notice ->
+                                                    withContext(Dispatchers.Main) { _printErrorNotification.value = notice }
+                                                }
                                             }
                                         }
                                         // بدفعات: بون الدفعة الأخيرة بس (اللي اتبعت قبل كده ما بيتكررش)

@@ -310,6 +310,72 @@ class ArchitectureCheckTest(unittest.TestCase):
         self.assertEqual(run_quiet(arch.run, self.repo.root), 0)
 
 
+class ModuleTablesRuleTest(unittest.TestCase):
+    """Rule ``module-tables-registered``: every Room table is listed once in FeatureCatalog."""
+
+    CATALOG = "app/src/main/java/com/moamen/pos/domain/feature/FeatureCatalog.kt"
+
+    def setUp(self) -> None:
+        self.repo = FakeRepo()
+        self.addCleanup(self.repo.close)
+        self.base = "app/src/main/java/com/moamen/pos"
+
+    def entity(self, table: str, cls: str | None = None) -> None:
+        cls = cls or table.title().replace("_", "")
+        self.repo.write(
+            f"{self.base}/data/model/{cls}.kt",
+            f'package com.moamen.pos.data.model\n\n@Entity(tableName = "{table}")\ndata class {cls}(val id: Long = 0)\n',
+        )
+
+    def catalog(self, core: list[str], module_tables: list[str] | None = None) -> None:
+        core_items = "".join(f'"{t}", ' for t in core)
+        module = ""
+        if module_tables is not None:
+            module = "val modules = listOf(FeatureModule(FeatureId.RECIPES, FeatureTier.ADVANCED, tables = setOf(" + ", ".join(
+                f'"{t}"' for t in module_tables
+            ) + ")))\n"
+        self.repo.write(
+            self.CATALOG,
+            "package com.moamen.pos.domain.feature\n\ninternal object FeatureCatalog {\n"
+            f"    val coreTables: Set<String> =\n        setOf({core_items})\n    {module}}}\n",
+        )
+
+    def test_every_table_registered_passes(self):
+        self.entity("orders")
+        self.entity("recipes")
+        self.catalog(["orders"], ["recipes"])
+        self.assertEqual(run_quiet(arch.run, self.repo.root), 0)
+
+    def test_unregistered_table_fails(self):
+        self.entity("orders")
+        self.entity("promotions")
+        self.catalog(["orders"], [])
+        self.assertEqual(run_quiet(arch.run, self.repo.root), 1)
+
+    def test_stale_catalog_entry_fails(self):
+        self.entity("orders")
+        self.catalog(["orders", "ghost_table"], [])
+        self.assertEqual(run_quiet(arch.run, self.repo.root), 1)
+
+    def test_table_listed_twice_fails(self):
+        self.entity("orders")
+        self.catalog(["orders"], ["orders"])
+        self.assertEqual(run_quiet(arch.run, self.repo.root), 1)
+
+    def test_rule_is_skipped_without_a_catalog(self):
+        self.entity("orders")
+        self.assertEqual(run_quiet(arch.run, self.repo.root), 0)
+
+    def test_test_sources_are_not_entities(self):
+        self.catalog(["orders"], [])
+        self.entity("orders")
+        self.repo.write(
+            "app/src/test/java/com/moamen/pos/Fake.kt",
+            'package com.moamen.pos\n\n@Entity(tableName = "only_in_tests")\ndata class Fake(val id: Long = 0)\n',
+        )
+        self.assertEqual(run_quiet(arch.run, self.repo.root), 0)
+
+
 class FileLengthCheckTest(unittest.TestCase):
     def setUp(self) -> None:
         self.repo = FakeRepo()

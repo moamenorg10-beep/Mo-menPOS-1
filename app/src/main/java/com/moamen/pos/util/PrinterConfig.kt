@@ -107,16 +107,26 @@ object PrinterConfigManager : PrinterTicketsAndLabels() {
     /**
      * Unified print job dispatcher for Network, Bluetooth and USB thermal printers
      */
+    @Suppress("ReturnCount") // رفض مبكر لنوع اتصال غير صالح قبل الإرسال
     suspend fun printReceipt(
         context: Context,
         settings: PrinterSettings,
         bytes: ByteArray,
-    ): Result<String> =
-        when (settings.connectionType) {
-            "NETWORK" -> PrinterTransport.sendNetworkPrintJob(settings.networkIpAddress, settings.networkPort, bytes)
-            "BLUETOOTH" -> PrinterTransport.sendBluetoothPrintJob(context, settings.bluetoothMacAddress, bytes)
-            "USB" -> PrinterTransport.sendUsbPrintJob(context, bytes)
-            "NONE" -> Result.failure(IllegalStateException("لم يتم اختيار طابعة بعد. افتح إعدادات الطابعة واختر نوع الاتصال."))
-            else -> Result.failure(IllegalArgumentException("نوع اتصال الطابعة غير مدعوم: ${settings.connectionType}"))
+    ): Result<String> {
+        val target =
+            when (settings.connectionType) {
+                "NETWORK" -> "NETWORK:${settings.networkIpAddress}:${settings.networkPort}"
+                "BLUETOOTH" -> "BLUETOOTH:${settings.bluetoothMacAddress}"
+                "USB" -> "USB"
+                "NONE" -> return Result.failure(IllegalStateException("لم يتم اختيار طابعة بعد. افتح إعدادات الطابعة واختر نوع الاتصال."))
+                else -> return Result.failure(IllegalArgumentException("نوع اتصال الطابعة غير مدعوم: ${settings.connectionType}"))
+            }
+        return PrinterGate.send(target, bytes.size) {
+            when (settings.connectionType) {
+                "NETWORK" -> PrinterTransport.sendNetworkPrintJob(settings.networkIpAddress, settings.networkPort, bytes)
+                "BLUETOOTH" -> PrinterTransport.sendBluetoothPrintJob(context, settings.bluetoothMacAddress, bytes)
+                else -> PrinterTransport.sendUsbPrintJob(context, bytes)
+            }
         }
+    }
 }
