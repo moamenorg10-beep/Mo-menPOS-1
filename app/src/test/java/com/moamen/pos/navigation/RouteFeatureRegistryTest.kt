@@ -1,6 +1,7 @@
 package com.moamen.pos.navigation
 
 import com.moamen.pos.domain.feature.FeatureRegistry
+import kotlinx.serialization.descriptors.elementDescriptors
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
