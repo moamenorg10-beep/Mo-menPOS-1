@@ -2,7 +2,7 @@
   "formatVersion": 1,
   "database": {
     "version": 1,
-    "identityHash": "9b5ad751af920fcdf1ffb6c37c89840c",
+    "identityHash": "d453fcc4b5393714cc036d5bc130ec0a",
     "entities": [
       {
         "tableName": "stock_items",
@@ -461,7 +461,7 @@
       },
       {
         "tableName": "products",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `name` TEXT NOT NULL, `categoryId` INTEGER, `price` INTEGER NOT NULL, `wholesalePrice` INTEGER NOT NULL, `barcode` TEXT, `imageUri` TEXT NOT NULL, `description` TEXT NOT NULL, `unit` TEXT NOT NULL, `trackingMode` TEXT NOT NULL DEFAULT 'SIMPLE', `stockItemId` INTEGER, `isActive` INTEGER NOT NULL DEFAULT 1, `deletedAt` INTEGER, `updatedAt` INTEGER NOT NULL, `uuid` TEXT NOT NULL, `hlc` INTEGER NOT NULL, `prepTimeSeconds` INTEGER, `taxRateId` INTEGER, `priceIncludesTax` INTEGER NOT NULL DEFAULT 0, FOREIGN KEY(`categoryId`) REFERENCES `categories`(`id`) ON UPDATE NO ACTION ON DELETE RESTRICT , FOREIGN KEY(`stockItemId`) REFERENCES `stock_items`(`id`) ON UPDATE NO ACTION ON DELETE RESTRICT )",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `name` TEXT NOT NULL, `categoryId` INTEGER, `price` INTEGER NOT NULL, `wholesalePrice` INTEGER NOT NULL, `barcode` TEXT, `imageUri` TEXT NOT NULL, `description` TEXT NOT NULL, `unit` TEXT NOT NULL, `trackingMode` TEXT NOT NULL DEFAULT 'SIMPLE', `stockItemId` INTEGER, `isActive` INTEGER NOT NULL DEFAULT 1, `deletedAt` INTEGER, `updatedAt` INTEGER NOT NULL, `uuid` TEXT NOT NULL, `hlc` INTEGER NOT NULL, `prepTimeSeconds` INTEGER, `taxRateId` INTEGER, `priceIncludesTax` INTEGER NOT NULL DEFAULT 0, `scalePlu` TEXT, FOREIGN KEY(`categoryId`) REFERENCES `categories`(`id`) ON UPDATE NO ACTION ON DELETE RESTRICT , FOREIGN KEY(`stockItemId`) REFERENCES `stock_items`(`id`) ON UPDATE NO ACTION ON DELETE RESTRICT )",
         "fields": [
           {
             "fieldPath": "id",
@@ -573,6 +573,11 @@
             "affinity": "INTEGER",
             "notNull": true,
             "defaultValue": "0"
+          },
+          {
+            "fieldPath": "scalePlu",
+            "columnName": "scalePlu",
+            "affinity": "TEXT"
           }
         ],
         "primaryKey": {
@@ -599,6 +604,15 @@
             ],
             "orders": [],
             "createSql": "CREATE INDEX IF NOT EXISTS `index_products_stockItemId` ON `${TABLE_NAME}` (`stockItemId`)"
+          },
+          {
+            "name": "index_products_scalePlu",
+            "unique": false,
+            "columnNames": [
+              "scalePlu"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_products_scalePlu` ON `${TABLE_NAME}` (`scalePlu`)"
           },
           {
             "name": "index_products_barcode",
@@ -5474,7 +5488,7 @@
     ],
     "setupQueries": [
       "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
-      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '9b5ad751af920fcdf1ffb6c37c89840c')"
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, 'd453fcc4b5393714cc036d5bc130ec0a')"
     ]
   }
 }
