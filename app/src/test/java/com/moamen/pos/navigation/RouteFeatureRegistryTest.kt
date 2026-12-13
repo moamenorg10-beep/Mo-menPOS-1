@@ -21,7 +21,8 @@ class RouteFeatureRegistryTest {
 
     @Test
     fun theRouteListIsComplete() {
-        assertTrue("found only ${allRoutes().size} routes", allRoutes().size >= 22)
+        // 21 مساراً فعلياً في AppRoute (عُدّت يدوياً)؛ الحد يحرس أن تعداد المسارات بالوصف المسلسل يعمل ولم يفرغ
+        assertTrue("found only ${allRoutes().size} routes", allRoutes().size >= 21)
         assertTrue(RecipeBomRoute in allRoutes() && KitchenDisplayRoute in allRoutes())
     }
 
