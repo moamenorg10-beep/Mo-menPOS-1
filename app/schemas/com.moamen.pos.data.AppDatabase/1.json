@@ -2,7 +2,7 @@
   "formatVersion": 1,
   "database": {
     "version": 1,
-    "identityHash": "d453fcc4b5393714cc036d5bc130ec0a",
+    "identityHash": "20157e6a15e99d641a32cc0173e7774a",
     "entities": [
       {
         "tableName": "stock_items",
@@ -5484,11 +5484,160 @@
             "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_tax_rates_uuid` ON `${TABLE_NAME}` (`uuid`)"
           }
         ]
+      },
+      {
+        "tableName": "stock_counts",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `countDate` INTEGER NOT NULL, `status` TEXT NOT NULL DEFAULT 'DRAFT', `note` TEXT NOT NULL DEFAULT '', `createdAt` INTEGER NOT NULL, `approvedAt` INTEGER, `userId` INTEGER)",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "countDate",
+            "columnName": "countDate",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "status",
+            "columnName": "status",
+            "affinity": "TEXT",
+            "notNull": true,
+            "defaultValue": "'DRAFT'"
+          },
+          {
+            "fieldPath": "note",
+            "columnName": "note",
+            "affinity": "TEXT",
+            "notNull": true,
+            "defaultValue": "''"
+          },
+          {
+            "fieldPath": "createdAt",
+            "columnName": "createdAt",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "approvedAt",
+            "columnName": "approvedAt",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "userId",
+            "columnName": "userId",
+            "affinity": "INTEGER"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_stock_counts_status",
+            "unique": false,
+            "columnNames": [
+              "status"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_stock_counts_status` ON `${TABLE_NAME}` (`status`)"
+          },
+          {
+            "name": "index_stock_counts_createdAt",
+            "unique": false,
+            "columnNames": [
+              "createdAt"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_stock_counts_createdAt` ON `${TABLE_NAME}` (`createdAt`)"
+          }
+        ]
+      },
+      {
+        "tableName": "stock_count_lines",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `countId` INTEGER NOT NULL, `itemId` INTEGER NOT NULL, `expectedQty` INTEGER NOT NULL, `countedQty` INTEGER, FOREIGN KEY(`countId`) REFERENCES `stock_counts`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "countId",
+            "columnName": "countId",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "itemId",
+            "columnName": "itemId",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "expectedQty",
+            "columnName": "expectedQty",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "countedQty",
+            "columnName": "countedQty",
+            "affinity": "INTEGER"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_stock_count_lines_countId",
+            "unique": false,
+            "columnNames": [
+              "countId"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_stock_count_lines_countId` ON `${TABLE_NAME}` (`countId`)"
+          },
+          {
+            "name": "index_stock_count_lines_countId_itemId",
+            "unique": true,
+            "columnNames": [
+              "countId",
+              "itemId"
+            ],
+            "orders": [],
+            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_stock_count_lines_countId_itemId` ON `${TABLE_NAME}` (`countId`, `itemId`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "stock_counts",
+            "onDelete": "CASCADE",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "countId"
+            ],
+            "referencedColumns": [
+              "id"
+            ]
+          }
+        ]
       }
     ],
     "setupQueries": [
       "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
-      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, 'd453fcc4b5393714cc036d5bc130ec0a')"
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '20157e6a15e99d641a32cc0173e7774a')"
     ]
   }
 }

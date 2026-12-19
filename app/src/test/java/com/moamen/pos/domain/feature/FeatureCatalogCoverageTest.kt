@@ -15,8 +15,8 @@ class FeatureCatalogCoverageTest {
     private val moduleTables = registry.all.flatMap { it.tables }
 
     @Test
-    fun theCatalogHasSeventeenModulesEachWithASection() {
-        assertEquals(17, registry.all.size)
+    fun theCatalogHasEighteenModulesEachWithASection() {
+        assertEquals(18, registry.all.size)
         registry.all.forEach { assertNotNull("${it.id} has no section", it.section) }
     }
 
