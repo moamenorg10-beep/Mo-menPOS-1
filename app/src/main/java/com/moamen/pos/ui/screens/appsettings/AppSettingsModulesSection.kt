@@ -103,6 +103,14 @@ private fun stockModules(): ModuleGroup =
                     Teal600,
                     "toggle_scale_barcode",
                 ),
+                ModuleRow(
+                    FeatureId.STOCK_COUNT,
+                    R.string.settings_stock_count_title,
+                    R.string.settings_stock_count_desc,
+                    Icons.Default.Calculate,
+                    Teal600,
+                    "toggle_stock_count",
+                ),
             ),
     )
 

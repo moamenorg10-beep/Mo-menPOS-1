@@ -37,6 +37,8 @@ import com.moamen.pos.data.model.ReturnItem
 import com.moamen.pos.data.model.ReturnTransaction
 import com.moamen.pos.data.model.Shift
 import com.moamen.pos.data.model.StockBatch
+import com.moamen.pos.data.model.StockCount
+import com.moamen.pos.data.model.StockCountLine
 import com.moamen.pos.data.model.StockItem
 import com.moamen.pos.data.model.StockMovement
 import com.moamen.pos.data.model.Supplier
@@ -97,10 +99,11 @@ import com.moamen.pos.data.model.VariantRecipe
         SyncPending::class,
         SyncOutbox::class,
         TaxRate::class,
+        StockCount::class,
+        StockCountLine::class,
     ],
     version = 1,
-    // يُحفظ مخطط القاعدة في app/schemas (room.schemaLocation في app/build.gradle.kts)
-    // ويُثبَّت في Git عند إغلاق المخطط (المرحلة 8 من خطة قاعدة البيانات).
+    // يُحفظ مخطط القاعدة في app/schemas (room.schemaLocation) ويُثبَّت في Git عند إغلاق المخطط.
     exportSchema = true,
 )
 abstract class AppDatabase : RoomDatabase() {
@@ -114,11 +117,7 @@ abstract class AppDatabase : RoomDatabase() {
 
         private const val DATABASE_NAME = "micropos_database"
 
-        /**
-         * البانٍ الوحيد للقاعدة: كل إعداداتها (الاسم والـ Callback) في مكان واحد.
-         * لا يوجد fallbackToDestructiveMigration عمداً: أي تغيير في المخطط
-         * يتطلب مسح بيانات الجهاز (انظر README) أو Migration بعد إغلاق المخطط.
-         */
+        /** البانٍ الوحيد للقاعدة، بلا fallbackToDestructiveMigration عمداً: تغيير المخطط يتطلب مسح بيانات الجهاز (README). */
         private fun build(context: Context): AppDatabase =
             Room
                 .databaseBuilder(

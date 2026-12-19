@@ -9,6 +9,7 @@ enum class FeatureId {
     BATCH_TRACKING,
     WEIGHT_SALES,
     SCALE_BARCODE,
+    STOCK_COUNT,
     CREDIT_SALES,
     LOYALTY_POINTS,
     TABLE_NUMBERS,

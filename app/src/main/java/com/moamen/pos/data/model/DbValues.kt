@@ -257,6 +257,22 @@ object KitchenItemStatus {
     ): String = DbValues.matchOrFallback(raw, ALL, fallback)
 }
 
+/** `stock_counts.status`: مسودة تُعدّ ثم تُعتمد (تولّد تسويات) أو تُلغى. */
+object StockCountStatus {
+    const val DRAFT = "DRAFT"
+    const val APPROVED = "APPROVED"
+    const val CANCELLED = "CANCELLED"
+
+    val ALL: Set<String> = setOf(DRAFT, APPROVED, CANCELLED)
+
+    fun isValid(value: String?): Boolean = value in ALL
+
+    fun normalize(
+        raw: String?,
+        fallback: String = DRAFT,
+    ): String = DbValues.matchOrFallback(raw, ALL, fallback)
+}
+
 /**
  * قواعد القاعدة المجمَّعة: مصدر واحد تبني منه `AppDatabase.installValueTriggers` المشغّلات
  * ويقرؤها اختبار المرحلة 6 للتأكد أن كل مجموعة في الكود هي نفسها المفروضة في القاعدة.
@@ -290,6 +306,7 @@ object DbValues {
             EnumRule("users", "role", UserRole.ALL),
             // الضريبة (المرحلة 1): نوع النسبة. أعمدة taxKind على البنود خارج القواعد عمداً: الفارغ فيها = فاتورة قديمة بلا لقطة
             EnumRule("tax_rates", "kind", TaxKinds.ALL),
+            EnumRule("stock_counts", "status", StockCountStatus.ALL),
         )
 
     /** (الجدول، العمود) يجب أن يكون **أكبر من صفر** (كميات ومبالغ لا معنى لصفرها). */

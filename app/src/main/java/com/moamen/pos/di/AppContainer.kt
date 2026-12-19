@@ -8,8 +8,10 @@ import com.moamen.pos.data.repository.ExportRepository
 import com.moamen.pos.data.repository.LookupRepository
 import com.moamen.pos.data.repository.PosRepository
 import com.moamen.pos.data.repository.ReportRepository
+import com.moamen.pos.data.repository.StockCountRepository
 import com.moamen.pos.data.repository.TaxRepository
 
+@Suppress("LongParameterList") // حاوية تبعيات: كل مستودع جديد حقل جديد
 class AppContainer private constructor(
     val database: AppDatabase,
     val posRepository: PosRepository,
@@ -17,6 +19,7 @@ class AppContainer private constructor(
     val customerContactsRepository: CustomerContactsRepository,
     val lookupRepository: LookupRepository,
     val taxRepository: TaxRepository,
+    val stockCountRepository: StockCountRepository,
     val exportRepository: ExportRepository,
     val databaseMaintenance: DatabaseMaintenance,
 ) {
@@ -31,6 +34,7 @@ class AppContainer private constructor(
                 customerContactsRepository = CustomerContactsRepository(database.customerContactsDao()),
                 lookupRepository = LookupRepository(dao),
                 taxRepository = TaxRepository(dao),
+                stockCountRepository = StockCountRepository(dao),
                 exportRepository = ExportRepository(dao),
                 databaseMaintenance = DatabaseMaintenance(database),
             )

@@ -48,6 +48,8 @@ internal object FeatureCatalog {
             "return_items",
             "return_transactions",
             "shifts",
+            "stock_count_lines",
+            "stock_counts",
             "stock_items",
             "stock_movements",
             "suppliers",
@@ -85,6 +87,7 @@ internal object FeatureCatalog {
                 sectorManaged = true,
             ),
             FeatureModule(FeatureId.SCALE_BARCODE, FeatureTier.BASIC, section = FeatureSection.STOCK),
+            FeatureModule(FeatureId.STOCK_COUNT, FeatureTier.BASIC, section = FeatureSection.STOCK),
             FeatureModule(
                 FeatureId.CREDIT_SALES,
                 FeatureTier.BASIC,

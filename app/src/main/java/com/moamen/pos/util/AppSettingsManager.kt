@@ -75,6 +75,8 @@ data class AppSettings(
     val enableScaleBarcode: Boolean = false,
     /** رقم باركود الميزان يحمل السعر (قرش) لا الوزن (جرام). */
     val scaleBarcodeCarriesPrice: Boolean = false,
+    /** مستندات الجرد (المرحلة 5أ). مطفأة افتراضياً. */
+    val enableStockCount: Boolean = false,
     val blockExpiredSales: Boolean = false,
     // --- 4.1 Unit Conversion Features (WP-E) ---
     val enableUnitConversion: Boolean = true,
@@ -217,6 +219,7 @@ object AppSettingsManager {
             enableWeightSales = prefs.getBoolean("enableWeightSales", true),
             enableScaleBarcode = prefs.getBoolean("enableScaleBarcode", false),
             scaleBarcodeCarriesPrice = prefs.getBoolean("scaleBarcodeCarriesPrice", false),
+            enableStockCount = prefs.getBoolean("enableStockCount", false),
             blockExpiredSales = prefs.getBoolean("blockExpiredSales", false),
             enableUnitConversion = prefs.getBoolean("enableUnitConversion", true),
             enablePurchaseUnitConversion = prefs.getBoolean("enablePurchaseUnitConversion", true),
@@ -312,6 +315,7 @@ object AppSettingsManager {
             putBoolean("enableWeightSales", settings.enableWeightSales)
             putBoolean("enableScaleBarcode", settings.enableScaleBarcode)
             putBoolean("scaleBarcodeCarriesPrice", settings.scaleBarcodeCarriesPrice)
+            putBoolean("enableStockCount", settings.enableStockCount)
             putBoolean("blockExpiredSales", settings.blockExpiredSales)
 
             putBoolean("enableUnitConversion", settings.enableUnitConversion)

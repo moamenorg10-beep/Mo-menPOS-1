@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_stock_count_title">مستندات الجرد</string>
+    <string name="settings_stock_count_desc">جرد المخزون بمستند: يُسجَّل المعدود لكل صنف ثم يُعتمد فتُولَّد تسويات الفروق (محلي لكل جهاز)</string>
+</resources>

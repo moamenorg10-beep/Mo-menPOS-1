@@ -23,7 +23,7 @@ interface PosDao :
     ReportDao,
     ReturnsDao,
     ShiftDao,
-    StockDao,
+    StockCountTransactions,
     SupplierDao,
     SyncDao,
     TaxRateTransactions,
