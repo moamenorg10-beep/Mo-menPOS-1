@@ -120,13 +120,21 @@ object CategoryTree {
         id: Long,
         newParentId: Long?,
     ): ParentCheck {
-        if (newParentId == null) return ParentCheck.OK
-        if (newParentId == id) return ParentCheck.SELF
-        if (nodes.none { it.id == newParentId }) return ParentCheck.MISSING_PARENT
-        if (newParentId in withDescendants(nodes, id)) return ParentCheck.CYCLE
-        val newLevel = levelOf(nodes, newParentId) + 1
-        val subtree = if (nodes.any { it.id == id }) heightBelow(nodes, id) else 1
-        return if (newLevel + subtree - 1 > MAX_DEPTH) ParentCheck.TOO_DEEP else ParentCheck.OK
+        val result =
+            if (newParentId == null) {
+                ParentCheck.OK
+            } else if (newParentId == id) {
+                ParentCheck.SELF
+            } else if (nodes.none { it.id == newParentId }) {
+                ParentCheck.MISSING_PARENT
+            } else if (newParentId in withDescendants(nodes, id)) {
+                ParentCheck.CYCLE
+            } else {
+                val newLevel = levelOf(nodes, newParentId) + 1
+                val subtree = if (nodes.any { it.id == id }) heightBelow(nodes, id) else 1
+                if (newLevel + subtree - 1 > MAX_DEPTH) ParentCheck.TOO_DEEP else ParentCheck.OK
+            }
+        return result
     }
 
     /** الآباء الممكن اختيارهم لتصنيف (يستثني نفسه وأحفاده وما يتجاوز العمق). */

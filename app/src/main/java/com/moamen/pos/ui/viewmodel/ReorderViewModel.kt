@@ -4,14 +4,14 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.moamen.pos.data.model.Supplier
 import com.moamen.pos.data.repository.ReorderGroup
-import com.moamen.pos.data.repository.StockCountRepository
+import com.moamen.pos.data.repository.StockCountReportingRepository
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
 
 /** تقرير إعادة الطلب (المرحلة 5ب): يُحمَّل عند الفتح. */
 class ReorderViewModel(
-    private val repository: StockCountRepository,
+    private val reportingRepository: StockCountReportingRepository,
     sessionState: SessionState = SessionState(),
     settingsState: SettingsState? = null,
 ) : ViewModel() {
@@ -24,7 +24,7 @@ class ReorderViewModel(
 
     /** قائمة الموردين لاختيار مورد الصنف في نافذة حد التنبيه. */
     fun loadSuppliers() {
-        viewModelScope.launch { _suppliers.value = repository.activeSuppliers() }
+        viewModelScope.launch { _suppliers.value = reportingRepository.activeSuppliers() }
     }
 
     fun load() {
@@ -32,6 +32,6 @@ class ReorderViewModel(
             _groups.value = emptyList()
             return
         }
-        viewModelScope.launch { _groups.value = repository.reorderGroups() }
+        viewModelScope.launch { _groups.value = reportingRepository.reorderGroups() }
     }
 }

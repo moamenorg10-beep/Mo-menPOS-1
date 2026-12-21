@@ -104,12 +104,15 @@ fun CancelInvoiceDialog(
     val appSettings by viewModel.appSettings.collectAsStateWithLifecycle()
 
     var selectedTab by remember { mutableIntStateOf(0) } // 0 = Sales, 1 = Purchases
-    var searchQuery by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf("") }
+    var searchQuery by androidx.compose.runtime.saveable
+        .rememberSaveable { mutableStateOf("") }
     val orders by rememberOrdersWindow("cancel_invoice", if (searchQuery.isBlank()) null else 0L)
-    var selectedFilter by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf("ACTIVE") } // ALL, ACTIVE, CANCELLED
+    var selectedFilter by androidx.compose.runtime.saveable
+        .rememberSaveable { mutableStateOf("ACTIVE") } // ALL, ACTIVE, CANCELLED
     var orderToCancel by remember { mutableStateOf<Order?>(null) }
     var purchaseInvoiceToCancel by remember { mutableStateOf<PurchaseInvoice?>(null) }
-    var cancelReason by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf("طلب العميل") }
+    var cancelReason by androidx.compose.runtime.saveable
+        .rememberSaveable { mutableStateOf("طلب العميل") }
     // معاينة الفاتورة (نفس نافذة الإيصال المستخدمة في الطلبات والمشتريات)
     var receiptToView by remember { mutableStateOf<String?>(null) }
     var orderToPreview by remember { mutableStateOf<Order?>(null) }

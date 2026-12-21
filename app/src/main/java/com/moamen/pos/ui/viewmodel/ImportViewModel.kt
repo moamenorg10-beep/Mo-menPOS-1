@@ -130,38 +130,53 @@ class ImportViewModel(
 
     fun preview() {
         val current = _state.value
-        val table = current.table ?: return
-        if (!canImport()) return block(ImportBlock.DENIED)
-        if (ImportField.NAME !in current.mapping) return block(ImportBlock.NO_NAME_COLUMN)
-        if (current.target == ImportTarget.PRODUCTS && ImportField.PRICE !in current.mapping) {
-            return block(ImportBlock.NO_PRICE_COLUMN)
-        }
-        _state.update { it.copy(busy = true, block = ImportBlock.NONE) }
-        viewModelScope.launch {
-            val plan = repository.preview(request(current, table, defaultUnit = ""))
-            _state.update { it.copy(plan = plan, step = ImportStep.PREVIEW, busy = false) }
+        val table = current.table
+        val block =
+            when {
+                table == null -> ImportBlock.NONE
+                !canImport() -> ImportBlock.DENIED
+                ImportField.NAME !in current.mapping -> ImportBlock.NO_NAME_COLUMN
+                current.target == ImportTarget.PRODUCTS && ImportField.PRICE !in current.mapping ->
+                    ImportBlock.NO_PRICE_COLUMN
+                else -> null
+            }
+        if (block != null) {
+            block(block)
+        } else if (table != null) {
+            _state.update { it.copy(busy = true, block = ImportBlock.NONE) }
+            viewModelScope.launch {
+                val plan = repository.preview(request(current, table, defaultUnit = ""))
+                _state.update { it.copy(plan = plan, step = ImportStep.PREVIEW, busy = false) }
+            }
         }
     }
 
     /** ينفّذ الاستيراد؛ [defaultUnit] وحدة الأصناف الجديدة التي لا وحدة لها في الملف. */
     fun execute(defaultUnit: String) {
         val current = _state.value
-        val table = current.table ?: return
-        val plan = current.plan ?: return
-        if (current.busy) return
-        if (!canImport()) return block(ImportBlock.DENIED)
-        if (plan.touchesStock && !permissions.authorize(ActionPermission.STOCK_ADJUST)) return block(ImportBlock.DENIED)
-        if (plan.count(RowAction.CREATE) + plan.count(RowAction.CHANGE) == 0) {
-            return block(ImportBlock.NOTHING_TO_IMPORT)
-        }
-        _state.update { it.copy(busy = true, block = ImportBlock.NONE) }
-        viewModelScope.launch {
-            val outcome = runCatching { repository.execute(request(current, table, defaultUnit)) }.getOrNull()
-            _state.update {
-                if (outcome == null) {
-                    it.copy(busy = false, block = ImportBlock.FAILED)
-                } else {
-                    it.copy(busy = false, outcome = outcome, step = ImportStep.DONE)
+        val table = current.table
+        val plan = current.plan
+        val block =
+            when {
+                table == null || plan == null -> null
+                current.busy -> null
+                !canImport() -> ImportBlock.DENIED
+                plan.touchesStock && !permissions.authorize(ActionPermission.STOCK_ADJUST) -> ImportBlock.DENIED
+                plan.count(RowAction.CREATE) + plan.count(RowAction.CHANGE) == 0 -> ImportBlock.NOTHING_TO_IMPORT
+                else -> null
+            }
+        if (block != null) {
+            block(block)
+        } else if (table != null && plan != null && !current.busy) {
+            _state.update { it.copy(busy = true, block = ImportBlock.NONE) }
+            viewModelScope.launch {
+                val outcome = runCatching { repository.execute(request(current, table, defaultUnit)) }.getOrNull()
+                _state.update {
+                    if (outcome == null) {
+                        it.copy(busy = false, block = ImportBlock.FAILED)
+                    } else {
+                        it.copy(busy = false, outcome = outcome, step = ImportStep.DONE)
+                    }
                 }
             }
         }

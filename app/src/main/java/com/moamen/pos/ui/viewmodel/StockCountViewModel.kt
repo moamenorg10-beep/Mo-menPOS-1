@@ -8,6 +8,8 @@ import com.moamen.pos.data.model.StockCountLine
 import com.moamen.pos.data.model.StockItem
 import com.moamen.pos.data.repository.CountScan
 import com.moamen.pos.data.repository.StockCountRepository
+import com.moamen.pos.data.repository.StockCountReportingRepository
+import com.moamen.pos.data.repository.StockCountItemsRepository
 import com.moamen.pos.domain.permission.ActionPermission
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableSharedFlow
@@ -55,34 +57,38 @@ sealed class CountEvent {
  */
 @OptIn(ExperimentalCoroutinesApi::class)
 class StockCountViewModel(
-    private val repository: StockCountRepository,
-    private val sessionState: SessionState = SessionState(),
+    internal val repository: StockCountRepository,
+    internal val reportingRepository: StockCountReportingRepository,
+    internal val itemsRepository: StockCountItemsRepository,
+    internal val sessionState: SessionState = SessionState(),
     settingsState: SettingsState? = null,
 ) : ViewModel() {
-    private val permissions = sessionState.gate { settingsState?.appSettings?.value?.enableActionPermissions == true }
+    internal val permissions = sessionState.gate { settingsState?.appSettings?.value?.enableActionPermissions == true }
     private val _events = MutableSharedFlow<CountEvent>(extraBufferCapacity = EVENT_BUFFER)
     val events: SharedFlow<CountEvent> = _events.asSharedFlow()
 
-    private val refresh = MutableStateFlow(0)
-    private val _openCountId = MutableStateFlow<Long?>(null)
-    val openCountId: StateFlow<Long?> = _openCountId
+    internal val refresh = MutableStateFlow(0)
+    internal val openCountIdState = MutableStateFlow<Long?>(null)
+    val openCountId: StateFlow<Long?> = openCountIdState
 
     val counts: StateFlow<List<StockCount>> =
         repository.counts.stateIn(viewModelScope, SharingStarted.WhileSubscribed(WHILE_SUBSCRIBED_TIMEOUT_MILLIS), emptyList())
 
     val openCount: StateFlow<StockCount?> =
-        combine(_openCountId, counts) { id, all -> all.firstOrNull { it.id == id } }
+        combine(openCountIdState, counts) { id, all -> all.firstOrNull { it.id == id } }
             .stateIn(viewModelScope, SharingStarted.WhileSubscribed(WHILE_SUBSCRIBED_TIMEOUT_MILLIS), null)
 
     val lines: StateFlow<List<StockCountLine>> =
-        _openCountId
+        openCountIdState
             .flatMapLatest { id -> if (id == null) flowOf(emptyList()) else repository.lines(id) }
             .stateIn(viewModelScope, SharingStarted.WhileSubscribed(WHILE_SUBSCRIBED_TIMEOUT_MILLIS), emptyList())
 
     /** المتوقع لكل صنف، يُحدَّث عند تغيّر الأسطر أو الحالة. */
     val expected: StateFlow<Map<Long, Long>> =
-        combine(_openCountId, lines, openCount, refresh) { id, _, _, _ -> id }
-            .flatMapLatest { id -> kotlinx.coroutines.flow.flow { emit(if (id == null) emptyMap() else repository.expectedFor(id)) } }
+        combine(openCountIdState, lines, openCount, refresh) { id, _, _, _ -> id }
+            .flatMapLatest {
+                id -> kotlinx.coroutines.flow.flow { emit(if (id == null) emptyMap() else reportingRepository.expectedFor(id)) }
+            }
             .stateIn(viewModelScope, SharingStarted.WhileSubscribed(WHILE_SUBSCRIBED_TIMEOUT_MILLIS), emptyMap())
 
     fun canCount(): Boolean = permissions.has(Permission.INVENTORY)
@@ -91,97 +97,7 @@ class StockCountViewModel(
 
     fun canViewCost(): Boolean = permissions.can(ActionPermission.COST_VIEW)
 
-    fun open(id: Long?) {
-        _openCountId.value = id
-    }
-
-    fun create(
-        countDate: Long,
-        note: String,
-    ) {
-        if (!canCount()) return emit(CountEvent.Denied)
-        viewModelScope.launch {
-            _openCountId.value = repository.create(countDate, note, sessionState.currentUser.value?.id)
-        }
-    }
-
-    /** يعدّ باركوداً؛ [onDone] تُستدعى بنتيجته (للماسح المفتوح الذي يعرض الرسالة بنفسه). */
-    fun scan(
-        code: String,
-        onDone: (CountEvent) -> Unit = {},
-    ) {
-        val id = _openCountId.value ?: return
-        if (!canCount()) {
-            emit(CountEvent.Denied)
-            return onDone(CountEvent.Denied)
-        }
-        viewModelScope.launch {
-            val event =
-                when (val result = repository.scan(id, code)) {
-                    is CountScan.Added -> CountEvent.Scanned(result.item, result.added, result.total)
-                    CountScan.NotFound, CountScan.NotDraft -> CountEvent.NotFound
-                }
-            emit(event)
-            onDone(event)
-        }
-    }
-
-    fun setCounted(
-        itemId: Long,
-        actual: Long?,
-    ) {
-        val id = _openCountId.value ?: return
-        if (!canCount()) return emit(CountEvent.Denied)
-        viewModelScope.launch { repository.setCounted(id, itemId, actual) }
-    }
-
-    fun removeLine(itemId: Long) {
-        val id = _openCountId.value ?: return
-        if (!canCount()) return emit(CountEvent.Denied)
-        viewModelScope.launch { repository.removeLine(id, itemId) }
-    }
-
-    fun addItem(itemId: Long) {
-        val id = _openCountId.value ?: return
-        if (!canCount()) return emit(CountEvent.Denied)
-        viewModelScope.launch { repository.addItem(id, itemId) }
-    }
-
-    fun addAllItems() {
-        val id = _openCountId.value ?: return
-        if (!canCount()) return emit(CountEvent.Denied)
-        viewModelScope.launch { emit(CountEvent.AllAdded(repository.addAllItems(id))) }
-    }
-
-    fun updateNote(note: String) {
-        val id = _openCountId.value ?: return
-        viewModelScope.launch { repository.updateNote(id, note) }
-    }
-
-    suspend fun search(query: String): List<StockItem> = repository.searchItems(query)
-
-    fun approve() {
-        val id = _openCountId.value ?: return
-        if (!permissions.has(Permission.INVENTORY) || !permissions.authorize(ActionPermission.STOCK_ADJUST)) {
-            return emit(CountEvent.Denied)
-        }
-        viewModelScope.launch {
-            when (val result = repository.approve(id, sessionState.currentUser.value?.id)) {
-                is CountApproval.Approved -> emit(CountEvent.Approved(result.adjusted))
-                else -> emit(CountEvent.Blocked(result))
-            }
-            refresh.value++
-        }
-    }
-
-    fun deleteDraft(id: Long) {
-        if (!canCount()) return emit(CountEvent.Denied)
-        viewModelScope.launch {
-            if (repository.deleteDraft(id) && _openCountId.value == id) _openCountId.value = null
-        }
-    }
-
-    private fun emit(event: CountEvent) {
+    internal fun emit(event: CountEvent) {
         _events.tryEmit(event)
     }
 

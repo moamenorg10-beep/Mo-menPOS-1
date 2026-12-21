@@ -94,7 +94,9 @@ class CatalogExtrasTest : StockTestBase() {
         runBlocking {
             val p = product("Cola", barcode = "111")
             val q2 = product("Pepsi")
-            dao.insertUnitConversion(UnitConversion(stockItemId = stockItem(), unitName = "box", conversionFactor = q(6.0), barcode = "U-1"))
+            dao.insertUnitConversion(
+                UnitConversion(stockItemId = stockItem(), unitName = "box", conversionFactor = q(6.0), barcode = "U-1"),
+            )
 
             assertEquals(AddBarcodeResult.TAKEN, dao.addProductBarcode(q2, "111"))
             assertEquals(AddBarcodeResult.TAKEN, dao.addProductBarcode(q2, "U-1"))

@@ -2,6 +2,8 @@ package com.moamen.pos.di
 
 import com.moamen.pos.data.repository.ImportRepository
 import com.moamen.pos.data.repository.KitchenDisplayRepository
+import com.moamen.pos.data.repository.StockCountItemsRepository
+import com.moamen.pos.data.repository.StockCountReportingRepository
 import com.moamen.pos.data.repository.StockCountRepository
 import com.moamen.pos.domain.feature.FeatureId
 import com.moamen.pos.sync.SyncManager
@@ -17,6 +19,7 @@ import com.moamen.pos.ui.viewmodel.KitchenReadyNotifier
 import com.moamen.pos.ui.viewmodel.OrdersViewModel
 import com.moamen.pos.ui.viewmodel.PartiesViewModel
 import com.moamen.pos.ui.viewmodel.PosViewModel
+import com.moamen.pos.ui.viewmodel.PosViewModelDependencies
 import com.moamen.pos.ui.viewmodel.ProductsViewModel
 import com.moamen.pos.ui.viewmodel.ReorderViewModel
 import com.moamen.pos.ui.viewmodel.ReportsViewModel
@@ -42,12 +45,17 @@ val appModule =
     module {
         single { AppContainer.create(androidContext()) }
         single { get<AppContainer>().posRepository }
+        single { get<AppContainer>().lookupRepository }
+        single { get<AppContainer>().customerContactsRepository }
+        single { get<AppContainer>().taxRepository }
         single { get<AppContainer>().reportRepository }
         single { SessionState() }
         single { CartState() }
         single { KitchenReadyNotifier() }
         single { KitchenDisplayRepository(get<AppContainer>().database.posDao()) }
         single { StockCountRepository(get<AppContainer>().database.posDao()) }
+        single { StockCountReportingRepository(get<AppContainer>().database.posDao()) }
+        single { StockCountItemsRepository(get<AppContainer>().database.posDao()) }
         single { ImportRepository(get<AppContainer>().database.posDao()) }
         single { CheckoutState() }
         single {
@@ -60,14 +68,28 @@ val appModule =
                 LicenseManager.check(androidApplication())
             }
         }
-        viewModel { PosViewModel(androidApplication(), get(), get(), get(), get(), get()) }
+        viewModel {
+            PosViewModel(
+                androidApplication(),
+                PosViewModelDependencies(
+                    repository = get(),
+                    lookups = get(),
+                    customerContactsRepository = get(),
+                    taxRepository = get(),
+                ),
+                get(),
+                get(),
+                get(),
+                get(),
+            )
+        }
         viewModel { ReturnsViewModel(androidApplication(), get(), get<AppContainer>().lookupRepository, get(), get()) }
         viewModel { SessionViewModel(androidApplication(), get(), get(), get()) }
         viewModel { OrdersViewModel(get()) }
         viewModel { ActionPermissionsViewModel(androidApplication(), get(), get(), get()) }
         viewModel { KitchenDisplayViewModel(get(), get(), get(), get(), get()) }
         viewModel { InventoryViewModel(get(), get(), get()) }
-        viewModel { StockCountViewModel(get(), get(), get()) }
+        viewModel { StockCountViewModel(get(), get(), get(), get(), get()) }
         viewModel { ReorderViewModel(get(), get(), get()) }
         viewModel { ImportViewModel(get(), get(), get()) }
         viewModel { ProductsViewModel(androidApplication(), get(), get(), get()) }

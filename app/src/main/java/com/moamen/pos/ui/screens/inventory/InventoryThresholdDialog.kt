@@ -54,6 +54,8 @@ import com.moamen.pos.ui.theme.PosPrimary
 import com.moamen.pos.ui.viewmodel.InventoryViewModel
 import com.moamen.pos.util.Qty
 
+private const val PREFERRED_QUANTITY_SCALE = 3
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun InventoryThresholdDialog(
@@ -149,7 +151,8 @@ fun InventoryThresholdDialog(
                             onClick = {
                                 val newThreshold =
                                     uiState.customThresholdText.toDoubleOrNull()?.let { Qty.fromDouble(it) } ?: ing.minStockAlert
-                                val typedPreferred = ImportNumbers.scaled(preferredText.ifBlank { "0" }, 3)
+                                val typedPreferred =
+                                    ImportNumbers.scaled(preferredText.ifBlank { "0" }, PREFERRED_QUANTITY_SCALE)
                                 val preferred = if (showReorder) typedPreferred ?: ing.preferredQty else ing.preferredQty
                                 viewModel.updateIngredient(
                                     ing.copy(

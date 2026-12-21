@@ -33,8 +33,15 @@ internal fun SellOutOverrideControl(
     val context = LocalContext.current
     overrideGate.Host()
     val overrideAllowed =
-        OutOfStockRule.effective(appSettings.outOfStockPolicy, enforced, appSettings.allowNegativeStock) == OutOfStockPolicy.MANAGER_OVERRIDE
-    if (!enforced || !overrideAllowed || cartIsEmpty || ActionPermission.SELL_OUT_OF_STOCK in allowed) return
+        OutOfStockRule.effective(
+            appSettings.outOfStockPolicy,
+            enforced,
+            appSettings.allowNegativeStock,
+        ) == OutOfStockPolicy.MANAGER_OVERRIDE
+    val overridePermissionGranted = ActionPermission.SELL_OUT_OF_STOCK in allowed
+    val cannotOverride = !enforced || !overrideAllowed
+    val unavailableForCart = cartIsEmpty || overridePermissionGranted
+    if (cannotOverride || unavailableForCart) return
     val doneMessage = stringResource(R.string.sell_out_override_done)
     OutlinedButton(
         onClick = {

@@ -16,7 +16,10 @@ import com.moamen.pos.data.model.ProductVariant
 import com.moamen.pos.data.model.ProductVariantView
 import com.moamen.pos.data.model.ProductView
 import com.moamen.pos.data.model.User
-import com.moamen.pos.di.AppContainer
+import com.moamen.pos.data.repository.CustomerContactsRepository
+import com.moamen.pos.data.repository.LookupRepository
+import com.moamen.pos.data.repository.PosRepository
+import com.moamen.pos.data.repository.TaxRepository
 import com.moamen.pos.domain.feature.FeatureGate
 import com.moamen.pos.util.AppSettings
 import com.moamen.pos.util.Money
@@ -30,18 +33,25 @@ import kotlinx.coroutines.flow.stateIn
 
 internal const val PERMISSION_DENIED_MESSAGE = "ليست لديك صلاحية تنفيذ هذه العملية."
 
+data class PosViewModelDependencies(
+    val repository: PosRepository,
+    val lookups: LookupRepository,
+    val customerContactsRepository: CustomerContactsRepository,
+    val taxRepository: TaxRepository,
+)
+
 class PosViewModel(
     application: Application,
-    private val container: AppContainer,
+    dependencies: PosViewModelDependencies,
     private val sessionState: SessionState,
     private val settingsState: SettingsState,
     private val cartState: CartState,
     private val checkoutState: CheckoutState,
 ) : AndroidViewModel(application) {
-    private val lookups = container.lookupRepository
-    private val repository = container.posRepository
-    private val customerContactsRepository = container.customerContactsRepository
-
+    private val repository = dependencies.repository
+    private val lookups = dependencies.lookups
+    private val customerContactsRepository = dependencies.customerContactsRepository
+    private val taxRepository = dependencies.taxRepository
     // --- Users, Authentication & Permissions ---
     private val _currentUser = sessionState.currentUser
     val currentUser: StateFlow<User?> = _currentUser.asStateFlow()
@@ -117,7 +127,7 @@ class PosViewModel(
         ).also { it.startDraftSync() }
 
     // ضريبة السلة: سياق الحساب الحي وإعفاء الفاتورة ومزامنة النسبة الافتراضية (docs/TAX_MODEL.md)
-    internal val tax = TaxCartOperations.create(viewModelScope, container.taxRepository, cartState, permissions, _appSettings, application)
+    internal val tax = TaxCartOperations.create(viewModelScope, taxRepository, cartState, permissions, _appSettings, application)
 
     /** الإرسال للمطبخ بدفعات والإلغاء بعد الإرسال (المرحلة 5). */
     internal val kitchen get() = cartOps.kitchen

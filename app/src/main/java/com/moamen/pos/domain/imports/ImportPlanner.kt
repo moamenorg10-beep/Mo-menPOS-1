@@ -13,7 +13,7 @@ class ImportPlanner(
     private val mapping: Map<ImportField, Int>,
     private val normalizeBarcode: (String) -> String?,
 ) {
-    private class RowFailure(
+    internal class RowFailure(
         val error: ImportError,
         val field: ImportField,
     ) : Exception()
@@ -41,7 +41,7 @@ class ImportPlanner(
         index: Index,
         seen: MutableSet<String>,
     ): PlannedRow {
-        val label = text(cells, ImportField.NAME).orEmpty()
+        val label = importText(cells, ImportField.NAME, target, mapping).orEmpty()
         return try {
             val values = read(cells, index.snapshot)
             val name = values.name ?: throw RowFailure(ImportError.MISSING_NAME, ImportField.NAME)
@@ -138,43 +138,25 @@ class ImportPlanner(
             preferredQty = v.preferredQty.takeIf { e.hasStock && it != e.preferredQty },
         )
 
-    private fun text(
-        cells: List<String>,
-        field: ImportField,
-    ): String? {
-        if (target !in field.targets) return null
-        val column = mapping[field] ?: return null
-        return cells.getOrNull(column)?.trim()?.takeIf { it.isNotEmpty() }
-    }
-
-    private fun number(
-        cells: List<String>,
-        field: ImportField,
-        decimals: Int,
-    ): Long? {
-        val raw = text(cells, field) ?: return null
-        return ImportNumbers.scaled(raw, decimals) ?: throw RowFailure(ImportError.BAD_NUMBER, field)
-    }
-
     private fun read(
         cells: List<String>,
         snapshot: ImportSnapshot,
     ): ImportValues {
-        val tax = text(cells, ImportField.TAX_RATE)?.let { tax(it, snapshot) }
+        val tax = importText(cells, ImportField.TAX_RATE, target, mapping)?.let { tax(it, snapshot) }
         return ImportValues(
-            name = text(cells, ImportField.NAME),
-            barcode = text(cells, ImportField.BARCODE)?.let(normalizeBarcode),
-            category = text(cells, ImportField.CATEGORY),
-            price = number(cells, ImportField.PRICE, MONEY_DECIMALS),
-            wholesalePrice = number(cells, ImportField.WHOLESALE_PRICE, MONEY_DECIMALS),
-            costMilli = number(cells, ImportField.COST, COST_DECIMALS),
-            unit = text(cells, ImportField.UNIT),
-            openingQty = number(cells, ImportField.OPENING_QTY, QTY_DECIMALS),
-            minAlert = number(cells, ImportField.MIN_ALERT, QTY_DECIMALS),
-            preferredQty = number(cells, ImportField.PREFERRED_QTY, QTY_DECIMALS),
+            name = importText(cells, ImportField.NAME, target, mapping),
+            barcode = importText(cells, ImportField.BARCODE, target, mapping)?.let(normalizeBarcode),
+            category = importText(cells, ImportField.CATEGORY, target, mapping),
+            price = importNumber(cells, ImportField.PRICE, MONEY_DECIMALS, target, mapping),
+            wholesalePrice = importNumber(cells, ImportField.WHOLESALE_PRICE, MONEY_DECIMALS, target, mapping),
+            costMilli = importNumber(cells, ImportField.COST, COST_DECIMALS, target, mapping),
+            unit = importText(cells, ImportField.UNIT, target, mapping),
+            openingQty = importNumber(cells, ImportField.OPENING_QTY, QTY_DECIMALS, target, mapping),
+            minAlert = importNumber(cells, ImportField.MIN_ALERT, QTY_DECIMALS, target, mapping),
+            preferredQty = importNumber(cells, ImportField.PREFERRED_QTY, QTY_DECIMALS, target, mapping),
             taxRateId = tax?.first,
             newTaxBasisPoints = tax?.second,
-            description = text(cells, ImportField.DESCRIPTION),
+            description = importText(cells, ImportField.DESCRIPTION, target, mapping),
         )
     }
 
@@ -200,4 +182,27 @@ class ImportPlanner(
 
         fun nameKey(name: String): String = name.trim().replace(Regex("\\s+"), " ").lowercase(java.util.Locale.ROOT)
     }
+}
+
+private fun importText(
+    cells: List<String>,
+    field: ImportField,
+    target: ImportTarget,
+    mapping: Map<ImportField, Int>,
+): String? {
+    val column = if (target in field.targets) mapping[field] else null
+    val text = column?.let { cells.getOrNull(it)?.trim() }
+    return text?.takeIf { it.isNotEmpty() }
+}
+
+private fun importNumber(
+    cells: List<String>,
+    field: ImportField,
+    decimals: Int,
+    target: ImportTarget,
+    mapping: Map<ImportField, Int>,
+): Long? {
+    val raw = importText(cells, field, target, mapping) ?: return null
+    return ImportNumbers.scaled(raw, decimals)
+        ?: throw ImportPlanner.RowFailure(com.moamen.pos.domain.imports.ImportError.BAD_NUMBER, field)
 }

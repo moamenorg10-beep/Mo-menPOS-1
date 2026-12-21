@@ -61,35 +61,36 @@ object CsvReader {
         ): Int {
             val c = text[i]
             if (c == '\n') line++
-            var used = 1
+            consumeSpecialCharacter(text, i, c)?.let { return it }
+            cell.append(c)
+            return 1
+        }
+
+        private fun consumeSpecialCharacter(
+            text: String,
+            i: Int,
+            c: Char,
+        ): Int? =
             when {
                 quoted && c == QUOTE && text.getOrNull(i + 1) == QUOTE -> {
                     cell.append(QUOTE)
-                    used = 2
+                    2
                 }
-
                 c == QUOTE && (quoted || cell.isBlank()) -> {
                     quoted = !quoted
+                    1
                 }
-
                 !quoted && c == delimiter -> {
                     endCell()
+                    1
                 }
-
                 !quoted && c == '\n' -> {
                     endRecord()
+                    1
                 }
-
-                !quoted && c == '\r' -> {
-                    Unit
-                }
-
-                else -> {
-                    cell.append(c)
-                }
+                !quoted && c == '\r' -> 1
+                else -> null
             }
-            return used
-        }
 
         private fun endCell() {
             cells.add(cell.toString().trim())

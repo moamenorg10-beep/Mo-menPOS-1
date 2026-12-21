@@ -19,6 +19,9 @@ import com.moamen.pos.data.model.TableClaim
 import org.json.JSONArray
 import org.json.JSONObject
 
+private const val ALL_WEEK_DAYS_MASK = 127
+private const val DEFAULT_LOYALTY_EARN_MULTIPLIER = 10000L
+
 /** نسخ جداول خطة سد فجوات Aronium (انظر [GapPlanTables]). الأقسام اختيارية في النسخ القديمة فتُقرأ فارغة. */
 internal fun appendGapPlanTablesSections(
     root: JSONObject,
@@ -227,7 +230,7 @@ private fun readPromotions(root: JSONObject): List<PromotionEntity> {
             isActive = obj.optBoolean("isActive", true),
             startAt = optLongOrNull(obj, "startAt"),
             endAt = optLongOrNull(obj, "endAt"),
-            daysMask = obj.optInt("daysMask", 127),
+            daysMask = obj.optInt("daysMask", ALL_WEEK_DAYS_MASK),
             dailyStartMinute = optNonNegativeIntOrNull(obj, "dailyStartMinute"),
             dailyEndMinute = optNonNegativeIntOrNull(obj, "dailyEndMinute"),
             deletedAt = optLongOrNull(obj, "deletedAt"),
@@ -392,7 +395,8 @@ private fun readLoyaltyTiers(root: JSONObject): List<LoyaltyTier> {
             id = obj.optLong("id", 0L),
             name = obj.optString("name", ""),
             minPoints = obj.optInt("minPoints", 0),
-            earnMultiplierBasisPoints = obj.optLong("earnMultiplierBasisPoints", 10000L),
+            earnMultiplierBasisPoints =
+                obj.optLong("earnMultiplierBasisPoints", DEFAULT_LOYALTY_EARN_MULTIPLIER),
             isActive = obj.optBoolean("isActive", true),
             deletedAt = optLongOrNull(obj, "deletedAt"),
             updatedAt = obj.optLong("updatedAt", System.currentTimeMillis()),

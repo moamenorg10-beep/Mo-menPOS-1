@@ -12,12 +12,13 @@ import com.moamen.pos.domain.catalog.CategoryTree
  */
 internal fun filterPosProducts(
     products: List<Product>,
-    query: String,
-    category: String,
-    allSelected: Boolean,
-    categoryRows: List<Category>,
-    nested: Boolean,
+    criteria: PosProductFilterCriteria,
 ): List<Product> {
+    val category = criteria.category
+    val allSelected = criteria.allSelected
+    val categoryRows = criteria.categoryRows
+    val nested = criteria.nested
+    val query = criteria.query
     val selectedCategoryId =
         categoryRows
             .firstOrNull { CategoryNames.key(it.name) == CategoryNames.key(category) }

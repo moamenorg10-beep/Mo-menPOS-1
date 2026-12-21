@@ -11,6 +11,7 @@ import com.moamen.pos.ui.viewmodel.DataTransferViewModel
 import com.moamen.pos.ui.viewmodel.InventoryViewModel
 import com.moamen.pos.ui.viewmodel.PartiesViewModel
 import com.moamen.pos.ui.viewmodel.PosViewModel
+import com.moamen.pos.ui.viewmodel.PosViewModelDependencies
 import com.moamen.pos.ui.viewmodel.ProductsViewModel
 import com.moamen.pos.ui.viewmodel.ReturnsViewModel
 import com.moamen.pos.ui.viewmodel.SessionState
@@ -60,7 +61,20 @@ class TestViewModels(
 
     fun shifts() = ShiftsViewModel(app, container.posRepository, session, settings)
 
-    fun pos() = PosViewModel(app, container, session, settings, cartState, checkoutState)
+    fun pos() =
+        PosViewModel(
+            app,
+            PosViewModelDependencies(
+                repository = container.posRepository,
+                lookups = container.lookupRepository,
+                customerContactsRepository = container.customerContactsRepository,
+                taxRepository = container.taxRepository,
+            ),
+            session,
+            settings,
+            cartState,
+            checkoutState,
+        )
 
     fun inventory() = InventoryViewModel(container.posRepository, session, settings)
 
@@ -75,11 +89,18 @@ class TestViewModels(
 
 /** نسخة مستقلة بحالة جديدة وحاوية Koin الحالية، لاختبارات الشاشات. */
 fun standalonePosViewModel(app: Application) =
-    PosViewModel(
-        app,
-        GlobalContext.get().get(),
-        SessionState(),
-        SettingsState(AppSettingsManager.getSettings(app), PrinterConfigManager.getSettings(app)),
-        CartState(),
-        CheckoutState(),
-    )
+    GlobalContext.get().get<AppContainer>().let { container ->
+        PosViewModel(
+            app,
+            PosViewModelDependencies(
+                repository = container.posRepository,
+                lookups = container.lookupRepository,
+                customerContactsRepository = container.customerContactsRepository,
+                taxRepository = container.taxRepository,
+            ),
+            SessionState(),
+            SettingsState(AppSettingsManager.getSettings(app), PrinterConfigManager.getSettings(app)),
+            CartState(),
+            CheckoutState(),
+        )
+    }

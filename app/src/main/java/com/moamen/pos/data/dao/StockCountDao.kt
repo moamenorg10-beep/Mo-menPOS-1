@@ -145,11 +145,13 @@ interface StockCountDao :
         itemId: Long,
         delta: Long,
     ): Boolean {
-        val line = ensureCountLine(countId, itemId) ?: return false
-        val total = (line.actualQty ?: 0L) + delta
-        if (total < 0L) return false
-        updateStockCountLine(line.copy(actualQty = total))
-        return true
+        val line = ensureCountLine(countId, itemId)
+        val total = line?.let { (it.actualQty ?: 0L) + delta }
+        val success = line != null && total != null && total >= 0L
+        if (success) {
+            line?.let { current -> total?.let { updateStockCountLine(current.copy(actualQty = it)) } }
+        }
+        return success
     }
 
     /** يضبط الكمية المعدودة؛ null = لم تُعدّ. */
@@ -159,10 +161,10 @@ interface StockCountDao :
         itemId: Long,
         actual: Long?,
     ): Boolean {
-        if (actual != null && actual < 0L) return false
-        val line = ensureCountLine(countId, itemId) ?: return false
-        updateStockCountLine(line.copy(actualQty = actual))
-        return true
+        val valid = actual == null || actual >= 0L
+        val line = if (valid) ensureCountLine(countId, itemId) else null
+        if (line != null) updateStockCountLine(line.copy(actualQty = actual))
+        return line != null
     }
 
     /** سطر الصنف في مسودة، يُنشأ بلا كمية معدودة إن غاب. */
@@ -171,20 +173,21 @@ interface StockCountDao :
         countId: Long,
         itemId: Long,
     ): StockCountLine? {
-        val count = getStockCount(countId)?.takeIf { it.status == StockCountStatus.DRAFT } ?: return null
-        val existing = getStockCountLine(count.id, itemId)
-        if (existing != null) return existing
-        val item = getStockItemById(itemId)?.takeIf { it.deletedAt == null } ?: return null
-        insertStockCountLine(
-            StockCountLine(
-                countId = count.id,
-                itemId = item.id,
-                itemName = item.name,
-                unit = item.unit,
-                unitCostMilli = item.costPerUnitMilli,
-            ),
-        )
-        return getStockCountLine(count.id, itemId)
+        val count = getStockCount(countId)?.takeIf { it.status == StockCountStatus.DRAFT }
+        val existing = count?.let { getStockCountLine(it.id, itemId) }
+        val item = if (existing == null) getStockItemById(itemId)?.takeIf { it.deletedAt == null } else null
+        if (count != null && existing == null && item != null) {
+            insertStockCountLine(
+                StockCountLine(
+                    countId = count.id,
+                    itemId = item.id,
+                    itemName = item.name,
+                    unit = item.unit,
+                    unitCostMilli = item.costPerUnitMilli,
+                ),
+            )
+        }
+        return if (count == null) null else existing ?: getStockCountLine(count.id, itemId)
     }
 
     /**

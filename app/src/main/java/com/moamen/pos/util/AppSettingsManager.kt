@@ -147,6 +147,13 @@ data class AppSettings(
 }
 
 object AppSettingsManager {
+    private const val SCALE_BARCODE_PREFIX_MIN = 20
+    private const val SCALE_BARCODE_PREFIX_MAX = 29
+    private const val SCALE_BARCODE_DIGITS_MIN = 4
+    private const val SCALE_BARCODE_DIGITS_MAX = 6
+    private const val SCALE_BARCODE_DIGITS_DEFAULT = 5
+    private const val SCALE_BARCODE_CODE_MAX = 99
+
     const val PREFS_NAME = "momen_pos_app_feature_settings"
     const val LEGACY_PREFS_NAME = "momen_pos_app_settings"
 
@@ -240,9 +247,15 @@ object AppSettingsManager {
             enableWeightSales = prefs.getBoolean("enableWeightSales", true),
             enableScaleBarcode = prefs.getBoolean("enableScaleBarcode", false),
             scaleBarcodeCarriesPrice = prefs.getBoolean("scaleBarcodeCarriesPrice", false),
-            scaleBarcodePrefixFrom = prefs.getInt("scaleBarcodePrefixFrom", 20).coerceIn(0, 99),
-            scaleBarcodePrefixTo = prefs.getInt("scaleBarcodePrefixTo", 29).coerceIn(0, 99),
-            scaleBarcodePluDigits = prefs.getInt("scaleBarcodePluDigits", 5).coerceIn(4, 6),
+            scaleBarcodePrefixFrom =
+                prefs.getInt("scaleBarcodePrefixFrom", SCALE_BARCODE_PREFIX_MIN).coerceIn(0, SCALE_BARCODE_CODE_MAX),
+            scaleBarcodePrefixTo =
+                prefs.getInt("scaleBarcodePrefixTo", SCALE_BARCODE_PREFIX_MAX).coerceIn(0, SCALE_BARCODE_CODE_MAX),
+            scaleBarcodePluDigits =
+                prefs.getInt("scaleBarcodePluDigits", SCALE_BARCODE_DIGITS_DEFAULT).coerceIn(
+                    SCALE_BARCODE_DIGITS_MIN,
+                    SCALE_BARCODE_DIGITS_MAX,
+                ),
             blockExpiredSales = prefs.getBoolean("blockExpiredSales", false),
             enableUnitConversion = prefs.getBoolean("enableUnitConversion", true),
             enablePurchaseUnitConversion = prefs.getBoolean("enablePurchaseUnitConversion", true),
@@ -343,9 +356,12 @@ object AppSettingsManager {
             putBoolean("enableWeightSales", settings.enableWeightSales)
             putBoolean("enableScaleBarcode", settings.enableScaleBarcode)
             putBoolean("scaleBarcodeCarriesPrice", settings.scaleBarcodeCarriesPrice)
-            putInt("scaleBarcodePrefixFrom", settings.scaleBarcodePrefixFrom.coerceIn(0, 99))
-            putInt("scaleBarcodePrefixTo", settings.scaleBarcodePrefixTo.coerceIn(0, 99))
-            putInt("scaleBarcodePluDigits", settings.scaleBarcodePluDigits.coerceIn(4, 6))
+            putInt("scaleBarcodePrefixFrom", settings.scaleBarcodePrefixFrom.coerceIn(0, SCALE_BARCODE_CODE_MAX))
+            putInt("scaleBarcodePrefixTo", settings.scaleBarcodePrefixTo.coerceIn(0, SCALE_BARCODE_CODE_MAX))
+            putInt(
+                "scaleBarcodePluDigits",
+                settings.scaleBarcodePluDigits.coerceIn(SCALE_BARCODE_DIGITS_MIN, SCALE_BARCODE_DIGITS_MAX),
+            )
             putBoolean("blockExpiredSales", settings.blockExpiredSales)
 
             putBoolean("enableUnitConversion", settings.enableUnitConversion)

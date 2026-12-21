@@ -47,10 +47,18 @@ interface ProductBarcodeDao : BarcodeDao {
         productId: Long,
         rawBarcode: String?,
     ): AddBarcodeResult {
-        val barcode = Barcodes.normalize(rawBarcode) ?: return AddBarcodeResult.EMPTY
-        if (countProductById(productId) == 0) return AddBarcodeResult.PRODUCT_MISSING
-        if (isBarcodeTaken(barcode)) return AddBarcodeResult.TAKEN
-        insertProductBarcode(ProductBarcode(productId = productId, barcode = barcode))
-        return AddBarcodeResult.ADDED
+        val barcode = Barcodes.normalize(rawBarcode)
+        val result =
+            if (barcode == null) {
+                AddBarcodeResult.EMPTY
+            } else if (countProductById(productId) == 0) {
+                AddBarcodeResult.PRODUCT_MISSING
+            } else if (isBarcodeTaken(barcode)) {
+                AddBarcodeResult.TAKEN
+            } else {
+                insertProductBarcode(ProductBarcode(productId = productId, barcode = barcode))
+                AddBarcodeResult.ADDED
+            }
+        return result
     }
 }

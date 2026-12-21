@@ -67,4 +67,5 @@ private fun synonymArray(field: ImportField): Int =
         ImportField.DESCRIPTION -> R.array.import_syn_description
     }
 
-internal fun importSynonyms(resources: Resources): Map<ImportField, List<String>> = ImportField.entries.associateWith { resources.getStringArray(synonymArray(it)).toList() }
+internal fun importSynonyms(resources: Resources): Map<ImportField, List<String>> =
+    ImportField.entries.associateWith { resources.getStringArray(synonymArray(it)).toList() }

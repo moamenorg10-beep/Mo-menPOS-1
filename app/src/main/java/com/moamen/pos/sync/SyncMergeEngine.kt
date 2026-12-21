@@ -49,7 +49,7 @@ class SyncMergeEngine(
     /**
      * ترتيب التبعية للأمان عند تطبيق الصفوف (الآباء قبل الأبناء).
      */
-    internal val TABLE_DEPENDENCY_ORDER: List<String> =
+    internal val tableDependencyOrder: List<String> =
         listOf(
             // المستوى 0: جداول مرجعية بلا مفاتيح أجنبية لغيرها
             "categories",
@@ -274,7 +274,7 @@ class SyncMergeEngine(
         val sortedItems =
             itemsList.sortedBy { item ->
                 val table = item.optString("tableName", "")
-                val index = TABLE_DEPENDENCY_ORDER.indexOf(table)
+                val index = tableDependencyOrder.indexOf(table)
                 if (index >= 0) index else 999
             }
 

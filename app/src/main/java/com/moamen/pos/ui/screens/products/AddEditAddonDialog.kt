@@ -62,7 +62,9 @@ fun AddEditAddonDialog(
     val context = LocalContext.current
     var name by rememberSaveable { mutableStateOf(addon?.name ?: "") }
     var category by rememberSaveable { mutableStateOf(addon?.categoryName ?: "") }
-    var priceInput by rememberSaveable { mutableStateOf(addon?.let { if (it.price > 0L) Money.toPounds(it.price).toString() else "" } ?: "") }
+    var priceInput by rememberSaveable {
+        mutableStateOf(addon?.let { if (it.price > 0L) Money.toPounds(it.price).toString() else "" } ?: "")
+    }
     var costInput by remember {
         mutableStateOf(
             addon?.let {

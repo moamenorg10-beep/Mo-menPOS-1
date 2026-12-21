@@ -26,6 +26,8 @@ import com.moamen.pos.domain.imports.ImportTarget
 import com.moamen.pos.ui.viewmodel.ImportUiState
 import com.moamen.pos.ui.viewmodel.ImportViewModel
 
+private const val COLUMN_SELECTOR_WEIGHT = 1.4f
+
 /** ربط الأعمدة: لكل حقل قائمة بأعمدة الملف (التخمين التلقائي مختار مسبقاً). */
 @Composable
 internal fun ImportWizardMapStep(
@@ -60,7 +62,7 @@ private fun FieldRow(
     var expanded by rememberSaveable { mutableStateOf(false) }
     Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         Text(label, modifier = Modifier.weight(1f), fontSize = 14.sp)
-        OutlinedButton(onClick = { expanded = true }, modifier = Modifier.weight(1.4f).testTag(tag)) {
+        OutlinedButton(onClick = { expanded = true }, modifier = Modifier.weight(COLUMN_SELECTOR_WEIGHT).testTag(tag)) {
             Text(
                 text = selected?.let { header.getOrNull(it) } ?: stringResource(R.string.import_column_none),
                 color = MaterialTheme.colorScheme.onSurface,

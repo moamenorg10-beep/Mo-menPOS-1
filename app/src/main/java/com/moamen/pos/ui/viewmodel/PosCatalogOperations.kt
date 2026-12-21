@@ -34,15 +34,22 @@ internal class PosCatalogOperations(
     val selectedCategoryState: StateFlow<String> = selectedCategory.asStateFlow()
 
     val filteredProducts: StateFlow<List<Product>> =
-        combine(allProducts, searchQuery, selectedCategory, repository.allCategories, appSettings) {
-                products, query, category, categoryRows, settings ->
+        combine(
+            allProducts,
+            searchQuery,
+            selectedCategory,
+            repository.allCategories,
+            appSettings,
+        ) { products, query, category, categoryRows, settings ->
             filterPosProducts(
                 products,
-                query,
-                category,
-                allSelected = category == "All" || category == CategoryNames.ALL,
-                categoryRows = categoryRows,
-                nested = features.isOn(FeatureId.NESTED_CATEGORIES, settings),
+                PosProductFilterCriteria(
+                    query = query,
+                    category = category,
+                    allSelected = category == "All" || category == CategoryNames.ALL,
+                    categoryRows = categoryRows,
+                    nested = features.isOn(FeatureId.NESTED_CATEGORIES, settings),
+                ),
             )
         }.stateIn(scope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS), emptyList())
 
@@ -50,11 +57,15 @@ internal class PosCatalogOperations(
         repository.allCategories.stateIn(scope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS), emptyList())
 
     val allCategoryNames: StateFlow<List<String>> =
-        repository.allCategories.combine(repository.allProducts) { categories, _ ->
-            val fromDb = categories.map { it.name.trim() }.filter { it.isNotEmpty() }
-            val fromCustom = appSettings.value.customCategories.map { it.trim() }.filter { it.isNotEmpty() }
-            (listOf(CategoryNames.ALL) + fromDb + fromCustom).distinct()
-        }.stateIn(scope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS), listOf(CategoryNames.ALL))
+        repository.allCategories
+            .combine(repository.allProducts) { categories, _ ->
+                val fromDb = categories.map { it.name.trim() }.filter { it.isNotEmpty() }
+                val fromCustom =
+                    appSettings.value.customCategories
+                        .map { it.trim() }
+                        .filter { it.isNotEmpty() }
+                (listOf(CategoryNames.ALL) + fromDb + fromCustom).distinct()
+            }.stateIn(scope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS), listOf(CategoryNames.ALL))
 
     fun setSearchQuery(query: String) {
         searchQuery.value = query

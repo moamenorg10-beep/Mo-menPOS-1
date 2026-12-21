@@ -41,6 +41,7 @@ import com.moamen.pos.ui.icons.ArrowBack
 import com.moamen.pos.ui.theme.PosPrimary
 import com.moamen.pos.ui.viewmodel.CountEvent
 import com.moamen.pos.ui.viewmodel.StockCountViewModel
+import com.moamen.pos.ui.viewmodel.open
 
 /**
  * شاشة الجرد بملء الشاشة (المرحلة 5أ): قائمة المستندات، وفتح مستند يعرض المحرر.

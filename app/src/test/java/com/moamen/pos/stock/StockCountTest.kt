@@ -16,7 +16,14 @@ class StockCountTest : StockTestBase() {
         qty: Double,
     ): Long =
         dao.createStockItemWithOpening(
-            StockItem(name = name, unit = "pcs", costPerUnitMilli = c(2.0), stockQuantity = 0L, minStockAlert = 0L, trackingMode = "SIMPLE"),
+            StockItem(
+                name = name,
+                unit = "pcs",
+                costPerUnitMilli = c(2.0),
+                stockQuantity = 0L,
+                minStockAlert = 0L,
+                trackingMode = "SIMPLE",
+            ),
             openingQty = q(qty),
         )
 
