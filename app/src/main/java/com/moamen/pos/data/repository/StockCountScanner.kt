@@ -7,8 +7,13 @@ private const val ONE_UNIT = 1000L
 
 internal sealed interface StockCountScanState {
     data object NotDraft : StockCountScanState
+
     data object NotFound : StockCountScanState
-    data class Found(val item: StockItem, val step: Long) : StockCountScanState
+
+    data class Found(
+        val item: StockItem,
+        val step: Long,
+    ) : StockCountScanState
 }
 
 internal suspend fun resolvedStockCountScanTarget(

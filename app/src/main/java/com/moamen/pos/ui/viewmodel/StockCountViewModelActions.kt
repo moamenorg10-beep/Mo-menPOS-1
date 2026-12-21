@@ -11,14 +11,20 @@ fun StockCountViewModel.open(id: Long?) {
     openCountIdState.value = id
 }
 
-fun StockCountViewModel.create(countDate: Long, note: String) {
+fun StockCountViewModel.create(
+    countDate: Long,
+    note: String,
+) {
     if (!canCount()) return emit(CountEvent.Denied)
     viewModelScope.launch {
         openCountIdState.value = repository.create(countDate, note, sessionState.currentUser.value?.id)
     }
 }
 
-fun StockCountViewModel.scan(code: String, onDone: (CountEvent) -> Unit = {}) {
+fun StockCountViewModel.scan(
+    code: String,
+    onDone: (CountEvent) -> Unit = {},
+) {
     val id = openCountIdState.value ?: return
     if (!canCount()) {
         emit(CountEvent.Denied)
@@ -36,7 +42,10 @@ fun StockCountViewModel.scan(code: String, onDone: (CountEvent) -> Unit = {}) {
     }
 }
 
-fun StockCountViewModel.setCounted(itemId: Long, actual: Long?) {
+fun StockCountViewModel.setCounted(
+    itemId: Long,
+    actual: Long?,
+) {
     val id = openCountIdState.value ?: return
     if (!canCount()) return emit(CountEvent.Denied)
     viewModelScope.launch { repository.setCounted(id, itemId, actual) }
@@ -75,4 +84,3 @@ fun StockCountViewModel.approve() {
         refresh.value++
     }
 }
-

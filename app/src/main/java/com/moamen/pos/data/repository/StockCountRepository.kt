@@ -93,8 +93,14 @@ class StockCountRepository(
                 resolvedStockCountScanTarget(dao, code)
             }
         return when (scanState) {
-            StockCountScanState.NotDraft -> CountScan.NotDraft
-            StockCountScanState.NotFound -> CountScan.NotFound
+            StockCountScanState.NotDraft -> {
+                CountScan.NotDraft
+            }
+
+            StockCountScanState.NotFound -> {
+                CountScan.NotFound
+            }
+
             is StockCountScanState.Found -> {
                 val found = scanState.item
                 if (dao.addCountedQty(countId, found.id, scanState.step)) {

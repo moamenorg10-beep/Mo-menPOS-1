@@ -119,39 +119,8 @@ fun CancelInvoiceDialog(
 
     val sdf = remember { AppDateFormatter("yyyy/MM/dd HH:mm", Locale.forLanguageTag("ar")) }
 
-    val filteredOrders =
-        orders.filter { order ->
-            val matchesQuery =
-                DocumentNumbers.matches(order.orderNumber, searchQuery.trim()) ||
-                    order.customerName.contains(searchQuery.trim(), ignoreCase = true)
-
-            val matchesFilter =
-                when (selectedFilter) {
-                    "ACTIVE" -> order.status == OrderStatus.COMPLETED
-                    "CANCELLED" -> order.status == OrderStatus.CANCELLED
-                    else -> true
-                }
-
-            matchesQuery && matchesFilter
-        }
-
-    val filteredPurchases =
-        purchaseInvoices.filter { inv ->
-            val matchesQuery =
-                searchQuery.isBlank() ||
-                    DocumentNumbers.matches(inv.invoiceNumber, searchQuery.trim()) ||
-                    inv.supplierName.contains(searchQuery.trim(), ignoreCase = true) ||
-                    inv.notes.contains(searchQuery.trim(), ignoreCase = true)
-
-            val matchesFilter =
-                when (selectedFilter) {
-                    "ACTIVE" -> inv.paymentStatus != PurchasePaymentStatus.CANCELLED
-                    "CANCELLED" -> inv.paymentStatus == PurchasePaymentStatus.CANCELLED
-                    else -> true
-                }
-
-            matchesQuery && matchesFilter
-        }
+    val filteredOrders = filterCancelableOrders(orders, searchQuery, selectedFilter)
+    val filteredPurchases = filterCancelablePurchases(purchaseInvoices, searchQuery, selectedFilter)
 
     Dialog(
         onDismissRequest = onDismiss,
@@ -169,59 +138,7 @@ fun CancelInvoiceDialog(
                         .testTag("cancel_invoice_dialog"),
             ) {
                 Column(modifier = Modifier.fillMaxSize()) {
-                    // Header: decorative icon | title + subtitle (takes the remaining width) | close button
-                    Row(
-                        modifier =
-                            Modifier
-                                .fillMaxWidth()
-                                .background(PosDanger)
-                                .padding(horizontal = 16.dp, vertical = 14.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Surface(
-                            shape = RoundedCornerShape(10.dp),
-                            color = Color.White.copy(alpha = 0.2f),
-                            modifier = Modifier.size(40.dp),
-                        ) {
-                            Box(contentAlignment = Alignment.Center) {
-                                Icon(
-                                    Icons.Default.DeleteForever,
-                                    contentDescription = null,
-                                    tint = Color.White,
-                                    modifier = Modifier.size(24.dp),
-                                )
-                            }
-                        }
-                        Spacer(modifier = Modifier.width(12.dp))
-                        Column(modifier = Modifier.weight(1f)) {
-                            Text(
-                                text = if (selectedTab == 0) "إلغاء فاتورة مبيعات" else "إلغاء فاتورة مشتريات",
-                                fontWeight = FontWeight.Bold,
-                                fontSize = 17.sp,
-                                color = Color.White,
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
-                            )
-                            Text(
-                                text = if (selectedTab == 0) "إلغاء الفاتورة واسترجاع المواد للمخزون وتسوية الصندوق" else "إلغاء فاتورة التوريد وخصم المواد من المخزون واسترداد المبالغ",
-                                fontSize = 11.sp,
-                                lineHeight = 16.sp,
-                                color = Color.White.copy(alpha = 0.85f),
-                                maxLines = 2,
-                                overflow = TextOverflow.Ellipsis,
-                            )
-                        }
-                        Spacer(modifier = Modifier.width(8.dp))
-                        IconButton(
-                            onClick = onDismiss,
-                            modifier =
-                                Modifier
-                                    .size(36.dp)
-                                    .background(Color.White.copy(alpha = 0.2f), CircleShape),
-                        ) {
-                            Icon(Icons.Default.Close, contentDescription = stringResource(R.string.common_close), tint = Color.White)
-                        }
-                    }
+                    CancelInvoiceHeader(selectedTab = selectedTab, onDismiss = onDismiss)
 
                     // Invoice Type Tab Navigation
                     TabRow(

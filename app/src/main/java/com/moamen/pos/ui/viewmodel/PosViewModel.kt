@@ -52,6 +52,7 @@ class PosViewModel(
     private val lookups = dependencies.lookups
     private val customerContactsRepository = dependencies.customerContactsRepository
     private val taxRepository = dependencies.taxRepository
+
     // --- Users, Authentication & Permissions ---
     private val _currentUser = sessionState.currentUser
     val currentUser: StateFlow<User?> = _currentUser.asStateFlow()

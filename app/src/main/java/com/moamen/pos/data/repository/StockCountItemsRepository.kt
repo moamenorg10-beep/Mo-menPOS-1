@@ -20,7 +20,8 @@ class StockCountItemsRepository(
     suspend fun searchItems(query: String): List<StockItem> {
         val normalized = query.trim().lowercase()
         if (normalized.isEmpty()) return emptyList()
-        return dao.getAllIngredientsSync()
+        return dao
+            .getAllIngredientsSync()
             .filter { it.deletedAt == null && it.name.lowercase().contains(normalized) }
             .take(SEARCH_LIMIT)
     }

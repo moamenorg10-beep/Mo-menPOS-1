@@ -74,7 +74,6 @@ import com.moamen.pos.util.AppDateFormatter
 import com.moamen.pos.util.Money
 import com.moamen.pos.util.invoiceNumberLtr
 import org.koin.androidx.compose.koinViewModel
-import java.util.Calendar
 import java.util.Date
 import java.util.Locale
 
@@ -101,7 +100,6 @@ fun OrdersScreen(
         .rememberSaveable { mutableStateOf("طلب العميل") }
     var showFullCancelDialog by androidx.compose.runtime.saveable
         .rememberSaveable { mutableStateOf(false) }
-
     var searchQuery by androidx.compose.runtime.saveable
         .rememberSaveable { mutableStateOf("") }
     var statusFilter by androidx.compose.runtime.saveable
@@ -112,6 +110,7 @@ fun OrdersScreen(
     var datePreset by remember { mutableStateOf(currentShiftPreset) } // الشفت الحالي, اليوم, الأمس, آخر 7 أيام, هذا الشهر, الكل, تاريخ مخصص
     val dateFormater = remember { AppDateFormatter("yyyy/MM/dd", Locale.US) }
     val todayStr = remember { dateFormater.format(Date()) }
+    val filterLabels = ordersFilterLabels()
 
     var fromDateStr by androidx.compose.runtime.saveable
         .rememberSaveable { mutableStateOf("") }
@@ -123,133 +122,49 @@ fun OrdersScreen(
         .rememberSaveable { mutableStateOf("23:59") }
 
     val sdf = remember { AppDateFormatter("yyyy/MM/dd HH:mm", Locale.forLanguageTag("ar")) }
-
-    fun applyPreset(preset: String) {
-        datePreset = preset
-        val cal = Calendar.getInstance()
-        when (preset) {
-            currentShiftPreset -> {
-                fromDateStr = ""
-                toDateStr = ""
-            }
-
-            "اليوم" -> {
-                fromDateStr = todayStr
-                toDateStr = todayStr
-            }
-
-            "الأمس" -> {
-                cal.add(Calendar.DAY_OF_YEAR, -1)
-                val yest = dateFormater.format(cal.time)
-                fromDateStr = yest
-                toDateStr = yest
-            }
-
-            "آخر 7 أيام" -> {
-                cal.add(Calendar.DAY_OF_YEAR, -6)
-                fromDateStr = dateFormater.format(cal.time)
-                toDateStr = todayStr
-            }
-
-            "هذا الشهر" -> {
-                cal.set(Calendar.DAY_OF_MONTH, 1)
-                fromDateStr = dateFormater.format(cal.time)
-                toDateStr = todayStr
-            }
-
-            "الكل" -> {
-                fromDateStr = ""
-                toDateStr = ""
-            }
-        }
-    }
-
     val orders by rememberOrdersFilterWindow(datePreset == currentShiftPreset, fromDateStr, dateFormater)
     val filteredOrders =
-        remember(orders, searchQuery, statusFilter, typeFilter, datePreset, activeShift, allShifts, fromDateStr, toDateStr, fromTimeStr, toTimeStr) {
-            orders.filter { order ->
-                val matchesQuery =
-                    searchQuery.isBlank() ||
-                        DocumentNumbers.matches(order.orderNumber, searchQuery) ||
-                        order.customerName.contains(searchQuery, ignoreCase = true) ||
-                        order.customerPhone.contains(searchQuery, ignoreCase = true)
-
-                val matchesStatus =
-                    when (statusFilter) {
-                        "مكتملة" -> order.status == OrderStatus.COMPLETED
-                        "ملغاة" -> order.status == OrderStatus.CANCELLED
-                        "مرتجعة" -> order.status == OrderStatus.REFUNDED || order.status == OrderStatus.PARTIALLY_REFUNDED
-                        else -> true
-                    }
-
-                val matchesType =
-                    when (typeFilter) {
-                        "صالة" -> order.orderType == OrderType.DINE_IN
-                        "سفري" -> order.orderType == OrderType.TAKEAWAY
-                        "دليفري" -> order.orderType == OrderType.DELIVERY
-                        else -> true
-                    }
-
-                val orderDateStr = dateFormater.format(Date(order.createdAt))
-                val orderTimeStr = AppDateFormatter("HH:mm", Locale.US).format(Date(order.createdAt))
-
-                val matchesPreset =
-                    when (datePreset) {
-                        currentShiftPreset -> {
-                            val currentShift = activeShift
-                            if (currentShift != null) {
-                                order.shiftId == currentShift.id || order.createdAt >= currentShift.startTime
-                            } else {
-                                val latestShift = allShifts.maxByOrNull { it.id }
-                                if (latestShift != null) {
-                                    val latestShiftEndTime = latestShift.endTime
-                                    order.shiftId == latestShift.id || (latestShiftEndTime != null && order.createdAt >= latestShift.startTime && order.createdAt <= latestShiftEndTime) || (latestShiftEndTime == null && order.createdAt >= latestShift.startTime)
-                                } else {
-                                    orderDateStr == todayStr
-                                }
-                            }
-                        }
-
-                        else -> {
-                            true
-                        }
-                    }
-
-                val matchesFromDate = fromDateStr.isBlank() || orderDateStr >= fromDateStr
-                val matchesToDate = toDateStr.isBlank() || orderDateStr <= toDateStr
-                val matchesFromTime = fromTimeStr.isBlank() || orderTimeStr >= fromTimeStr
-                val matchesToTime = toTimeStr.isBlank() || orderTimeStr <= toTimeStr
-
-                matchesQuery && matchesStatus && matchesType && matchesPreset && matchesFromDate && matchesToDate && matchesFromTime && matchesToTime
-            }
+        remember(
+            orders,
+            searchQuery,
+            statusFilter,
+            typeFilter,
+            datePreset,
+            activeShift,
+            allShifts,
+            fromDateStr,
+            toDateStr,
+            fromTimeStr,
+            toTimeStr,
+        ) {
+            filterOrders(
+                orders = orders,
+                context =
+                    OrdersFilterContext(
+                        searchQuery = searchQuery,
+                        statusFilter = statusFilter,
+                        typeFilter = typeFilter,
+                        datePreset = datePreset,
+                        currentShiftPreset = currentShiftPreset,
+                        activeShift = activeShift,
+                        allShifts = allShifts,
+                        fromDate = fromDateStr,
+                        toDate = toDateStr,
+                        fromTime = fromTimeStr,
+                        toTime = toTimeStr,
+                        today = todayStr,
+                        dateFormatter = dateFormater,
+                        labels = filterLabels,
+                    ),
+            )
         }
 
-    // Filtered Totals
     val validOrders = filteredOrders.filter { it.status != OrderStatus.CANCELLED }
     val totalSalesSum = validOrders.sumOf { it.totalAmount }
     val totalDeliverySum = validOrders.sumOf { it.deliveryFee }
-
     Scaffold(
         topBar = {
-            TopAppBar(
-                title = {
-                    Text(
-                        text = stringResource(R.string.orders_screen_3),
-                        fontWeight = FontWeight.Bold,
-                        color = Color.White,
-                        fontSize = 18.sp,
-                    )
-                },
-                navigationIcon = {
-                    IconButton(onClick = onBack, modifier = Modifier.testTag("orders_back_button")) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "رجوع", tint = Color.White)
-                    }
-                },
-                actions = {
-                    // The print button has been removed from the header per user request.
-                },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = PosPrimary),
-            )
+            OrdersTopBar(onBack)
         },
     ) { innerPadding ->
         Column(
@@ -259,7 +174,6 @@ fun OrdersScreen(
                     .padding(innerPadding)
                     .background(MaterialTheme.colorScheme.background),
         ) {
-            // --- Search & Filter Header ---
             Card(
                 modifier =
                     Modifier
@@ -277,7 +191,6 @@ fun OrdersScreen(
                             .padding(12.dp),
                     verticalArrangement = Arrangement.spacedBy(10.dp),
                 ) {
-                    // Row 1: Search Field + Reset Button
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         verticalAlignment = Alignment.CenterVertically,
@@ -308,7 +221,18 @@ fun OrdersScreen(
                                     searchQuery = ""
                                     statusFilter = "الكل"
                                     typeFilter = "الكل"
-                                    applyPreset(currentShiftPreset)
+                                    applyOrdersDatePreset(
+                                        OrdersDatePresetActions(
+                                            preset = currentShiftPreset,
+                                            currentShiftPreset = currentShiftPreset,
+                                            today = todayStr,
+                                            dateFormatter = dateFormater,
+                                            onPreset = { datePreset = it },
+                                            onFromDate = { fromDateStr = it },
+                                            onToDate = { toDateStr = it },
+                                            labels = filterLabels,
+                                        ),
+                                    )
                                 },
                                 modifier =
                                     Modifier
@@ -324,155 +248,74 @@ fun OrdersScreen(
                         }
                     }
 
-                    // Row 2: Filter Dropdowns (Period & Status)
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    ) {
-                        // 1. Date Period Dropdown
-                        FilterDropdownMenu(
-                            label = stringResource(R.string.orders_screen_11),
-                            selectedValue = datePreset,
-                            options = listOf(currentShiftPreset, "اليوم", "الأمس", "آخر 7 أيام", "هذا الشهر", "الكل", "تاريخ مخصص"),
-                            onOptionSelected = { selected ->
-                                if (selected == "تاريخ مخصص") {
-                                    datePreset = "تاريخ مخصص"
-                                } else {
-                                    applyPreset(selected)
-                                }
-                            },
-                            modifier = Modifier.weight(1f),
-                        )
+                    OrdersFilterDropdownRows(
+                        values =
+                            OrdersDropdownValues(
+                                currentShiftPreset = currentShiftPreset,
+                                datePreset = datePreset,
+                                statusFilter = statusFilter,
+                                typeFilter = typeFilter,
+                                labels = filterLabels,
+                            ),
+                        actions =
+                            OrdersDropdownActions(
+                                onDatePreset = { selected ->
+                                    if (selected == filterLabels.custom) {
+                                        datePreset = filterLabels.custom
+                                    } else {
+                                        applyOrdersDatePreset(
+                                            OrdersDatePresetActions(
+                                                preset = selected,
+                                                currentShiftPreset = currentShiftPreset,
+                                                today = todayStr,
+                                                dateFormatter = dateFormater,
+                                                onPreset = { datePreset = it },
+                                                onFromDate = { fromDateStr = it },
+                                                onToDate = { toDateStr = it },
+                                                labels = filterLabels,
+                                            ),
+                                        )
+                                    }
+                                },
+                                onStatusFilter = { statusFilter = it },
+                                onTypeFilter = { typeFilter = it },
+                            ),
+                    )
 
-                        // 2. Status Dropdown
-                        FilterDropdownMenu(
-                            label = stringResource(R.string.orders_screen_17),
-                            selectedValue = statusFilter,
-                            options = listOf("الكل", "مكتملة", "ملغاة", "مرتجعة"),
-                            onOptionSelected = { statusFilter = it },
-                            modifier = Modifier.weight(1f),
-                        )
-                    }
-
-                    // Row 3: Order Type Dropdown
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    ) {
-                        FilterDropdownMenu(
-                            label = stringResource(R.string.orders_screen_5),
-                            selectedValue = typeFilter,
-                            options = listOf("الكل", "صالة", "سفري", "دليفري"),
-                            onOptionSelected = { typeFilter = it },
-                            modifier = Modifier.fillMaxWidth(),
-                        )
-                    }
-
-                    // Row 3: Custom Date Range Inputs (visible if "تاريخ مخصص" or if date fields are non-empty)
-                    if (datePreset == "تاريخ مخصص" || fromDateStr.isNotEmpty() || toDateStr.isNotEmpty()) {
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.spacedBy(8.dp),
-                        ) {
-                            OutlinedTextField(
-                                value = fromDateStr,
-                                onValueChange = {
+                    OrdersCustomDateRange(
+                        values =
+                            OrdersCustomRangeValues(
+                                visible =
+                                    datePreset == filterLabels.custom ||
+                                        fromDateStr.isNotEmpty() ||
+                                        toDateStr.isNotEmpty(),
+                                fromDate = fromDateStr,
+                                toDate = toDateStr,
+                                labels = filterLabels,
+                            ),
+                        actions =
+                            OrdersCustomRangeActions(
+                                onFromDate = {
                                     fromDateStr = it
-                                    datePreset = "تاريخ مخصص"
+                                    datePreset = filterLabels.custom
                                 },
-                                label = { Text("من", fontSize = 11.sp, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false) },
-                                singleLine = true,
-                                maxLines = 1,
-                                shape = RoundedCornerShape(10.dp),
-                                modifier = Modifier.weight(1f),
-                                colors =
-                                    OutlinedTextFieldDefaults.colors(
-                                        focusedBorderColor = PosPrimary,
-                                        unfocusedBorderColor = MaterialTheme.colorScheme.outlineVariant,
-                                        focusedTextColor = MaterialTheme.colorScheme.onSurface,
-                                        unfocusedTextColor = MaterialTheme.colorScheme.onSurface,
-                                    ),
-                            )
-                            OutlinedTextField(
-                                value = toDateStr,
-                                onValueChange = {
+                                onToDate = {
                                     toDateStr = it
-                                    datePreset = "تاريخ مخصص"
+                                    datePreset = filterLabels.custom
                                 },
-                                label = { Text("إلى", fontSize = 11.sp, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false) },
-                                singleLine = true,
-                                maxLines = 1,
-                                shape = RoundedCornerShape(10.dp),
-                                modifier = Modifier.weight(1f),
-                                colors =
-                                    OutlinedTextFieldDefaults.colors(
-                                        focusedBorderColor = PosPrimary,
-                                        unfocusedBorderColor = MaterialTheme.colorScheme.outlineVariant,
-                                        focusedTextColor = MaterialTheme.colorScheme.onSurface,
-                                        unfocusedTextColor = MaterialTheme.colorScheme.onSurface,
-                                    ),
-                            )
-                        }
-                    }
+                            ),
+                    )
                 }
             }
 
-            // --- Summary Bar (Responsive Mobile Layout) ---
-            Surface(
-                modifier =
-                    Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 12.dp, vertical = 2.dp),
-                shape = RoundedCornerShape(12.dp),
-                color = MaterialTheme.colorScheme.surfaceVariant,
-                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
-            ) {
-                Row(
-                    modifier =
-                        Modifier
-                            .fillMaxWidth()
-                            .padding(horizontal = 12.dp, vertical = 10.dp),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Column(modifier = Modifier.weight(1f)) {
-                        Text(
-                            text = stringResource(R.string.orders_screen_12, filteredOrders.size),
-                            fontWeight = FontWeight.Bold,
-                            fontSize = 12.sp,
-                            color = MaterialTheme.colorScheme.onSurface,
-                        )
-                        Text(
-                            text =
-                                stringResource(
-                                    R.string.orders_screen_16,
-                                    Money.format(totalDeliverySum).toString(),
-                                    appSettings.currencySymbol.toString(),
-                                ),
-                            fontSize = 11.sp,
-                            color = MaterialTheme.colorScheme.primary,
-                        )
-                    }
-
-                    Column(horizontalAlignment = Alignment.End) {
-                        Text(
-                            text = stringResource(R.string.orders_screen_1),
-                            fontSize = 11.sp,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                        Text(
-                            text = "${Money.format(totalSalesSum)} ${appSettings.currencySymbol}",
-                            fontWeight = FontWeight.ExtraBold,
-                            fontSize = 15.sp,
-                            color = PosSuccess,
-                        )
-                    }
-                }
-            }
+            OrdersSummaryBar(
+                filteredCount = filteredOrders.size,
+                deliverySum = totalDeliverySum,
+                salesSum = totalSalesSum,
+                currencySymbol = appSettings.currencySymbol,
+            )
 
             Spacer(modifier = Modifier.height(4.dp))
-
-            // --- Orders List ---
             if (filteredOrders.isEmpty()) {
                 Box(
                     modifier = Modifier.fillMaxSize(),
@@ -519,8 +362,6 @@ fun OrdersScreen(
             }
         }
     }
-
-    // Modal to view receipt / print report preview
     receiptToView?.let { receipt ->
         val reprintOrder = orderToReprint
         ReceiptDialog(
@@ -551,15 +392,12 @@ fun OrdersScreen(
         )
     }
 
-    // Modal for full cancel invoice list & search
     if (showFullCancelDialog) {
         CancelInvoiceDialog(
             viewModel = viewModel,
             onDismiss = { showFullCancelDialog = false },
         )
     }
-
-    // Confirmation Alert for Canceling Order
     val overrideGate = rememberOverrideGate()
     overrideGate.Host()
     orderToCancel?.let { targetOrder ->

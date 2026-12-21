@@ -76,20 +76,29 @@ object CsvReader {
                     cell.append(QUOTE)
                     2
                 }
+
                 c == QUOTE && (quoted || cell.isBlank()) -> {
                     quoted = !quoted
                     1
                 }
+
                 !quoted && c == delimiter -> {
                     endCell()
                     1
                 }
+
                 !quoted && c == '\n' -> {
                     endRecord()
                     1
                 }
-                !quoted && c == '\r' -> 1
-                else -> null
+
+                !quoted && c == '\r' -> {
+                    1
+                }
+
+                else -> {
+                    null
+                }
             }
 
         private fun endCell() {

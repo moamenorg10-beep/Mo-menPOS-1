@@ -21,8 +21,7 @@ class StockCountReportingRepository(
         }
     }
 
-    suspend fun activeSuppliers(): List<Supplier> =
-        dao.getAllSuppliersSync().filter { it.deletedAt == null }.sortedBy { it.name }
+    suspend fun activeSuppliers(): List<Supplier> = dao.getAllSuppliersSync().filter { it.deletedAt == null }.sortedBy { it.name }
 
     suspend fun reorderGroups(): List<ReorderGroup> {
         val items = dao.getAllIngredientsSync().filter { it.deletedAt == null }.associateBy { it.id }

@@ -7,9 +7,9 @@ import com.moamen.pos.data.model.StockCount
 import com.moamen.pos.data.model.StockCountLine
 import com.moamen.pos.data.model.StockItem
 import com.moamen.pos.data.repository.CountScan
-import com.moamen.pos.data.repository.StockCountRepository
-import com.moamen.pos.data.repository.StockCountReportingRepository
 import com.moamen.pos.data.repository.StockCountItemsRepository
+import com.moamen.pos.data.repository.StockCountReportingRepository
+import com.moamen.pos.data.repository.StockCountRepository
 import com.moamen.pos.domain.permission.ActionPermission
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableSharedFlow
@@ -86,10 +86,9 @@ class StockCountViewModel(
     /** المتوقع لكل صنف، يُحدَّث عند تغيّر الأسطر أو الحالة. */
     val expected: StateFlow<Map<Long, Long>> =
         combine(openCountIdState, lines, openCount, refresh) { id, _, _, _ -> id }
-            .flatMapLatest {
-                id -> kotlinx.coroutines.flow.flow { emit(if (id == null) emptyMap() else reportingRepository.expectedFor(id)) }
-            }
-            .stateIn(viewModelScope, SharingStarted.WhileSubscribed(WHILE_SUBSCRIBED_TIMEOUT_MILLIS), emptyMap())
+            .flatMapLatest { id ->
+                kotlinx.coroutines.flow.flow { emit(if (id == null) emptyMap() else reportingRepository.expectedFor(id)) }
+            }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(WHILE_SUBSCRIBED_TIMEOUT_MILLIS), emptyMap())
 
     fun canCount(): Boolean = permissions.has(Permission.INVENTORY)
 

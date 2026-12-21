@@ -2,9 +2,6 @@
   "_about": "Ratchet baseline for scripts/check_file_length.py: Kotlin files longer than 500 lines and their current length. A listed file may shrink but not grow. Regenerate with: python3 scripts/check_file_length.py --update-baseline",
   "max-file-lines": {
     "app/src/main/java/com/moamen/pos/ui/screens/ActivationScreen.kt": 538,
-    "app/src/main/java/com/moamen/pos/ui/screens/BackupRestoreScreen.kt": 574,
-    "app/src/main/java/com/moamen/pos/ui/screens/CancelInvoiceDialog.kt": 559,
-    "app/src/main/java/com/moamen/pos/ui/screens/OrdersScreen.kt": 630,
     "app/src/main/java/com/moamen/pos/ui/screens/dashboard/DashboardAlertsDialog.kt": 578,
     "app/src/main/java/com/moamen/pos/ui/screens/shifts/ActiveShiftTabContent.kt": 502,
     "app/src/main/java/com/moamen/pos/util/ReceiptBitmapRenderer.kt": 642,

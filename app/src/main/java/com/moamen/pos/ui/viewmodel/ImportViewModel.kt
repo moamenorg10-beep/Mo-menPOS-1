@@ -133,12 +133,25 @@ class ImportViewModel(
         val table = current.table
         val block =
             when {
-                table == null -> ImportBlock.NONE
-                !canImport() -> ImportBlock.DENIED
-                ImportField.NAME !in current.mapping -> ImportBlock.NO_NAME_COLUMN
-                current.target == ImportTarget.PRODUCTS && ImportField.PRICE !in current.mapping ->
+                table == null -> {
+                    ImportBlock.NONE
+                }
+
+                !canImport() -> {
+                    ImportBlock.DENIED
+                }
+
+                ImportField.NAME !in current.mapping -> {
+                    ImportBlock.NO_NAME_COLUMN
+                }
+
+                current.target == ImportTarget.PRODUCTS && ImportField.PRICE !in current.mapping -> {
                     ImportBlock.NO_PRICE_COLUMN
-                else -> null
+                }
+
+                else -> {
+                    null
+                }
             }
         if (block != null) {
             block(block)

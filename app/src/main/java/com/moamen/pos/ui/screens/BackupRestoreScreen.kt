@@ -154,26 +154,7 @@ fun BackupRestoreScreen(
 
     Scaffold(
         topBar = {
-            TopAppBar(
-                title = {
-                    Text(
-                        text = stringResource(R.string.backup_restore_screen_13),
-                        fontWeight = FontWeight.Bold,
-                        color = Color.White,
-                        fontSize = 18.sp,
-                    )
-                },
-                navigationIcon = {
-                    IconButton(onClick = onBack, modifier = Modifier.testTag("backup_back_button")) {
-                        Icon(
-                            imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = stringResource(R.string.common_back),
-                            tint = Color.White,
-                        )
-                    }
-                },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = PosPrimary),
-            )
+            BackupRestoreTopBar(onBack)
         },
     ) { innerPadding ->
         LazyColumn(
@@ -184,56 +165,14 @@ fun BackupRestoreScreen(
                     .padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
-            // كارت إحصائية البيانات الحالية
             item {
-                Card(
-                    modifier = Modifier.fillMaxWidth(),
-                    shape = RoundedCornerShape(12.dp),
-                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
-                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
-                ) {
-                    Column(modifier = Modifier.padding(14.dp)) {
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically,
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.SpaceBetween,
-                        ) {
-                            Text(
-                                text = stringResource(R.string.backup_restore_screen_22),
-                                fontWeight = FontWeight.Bold,
-                                fontSize = 14.sp,
-                                color = MaterialTheme.colorScheme.onSurface,
-                            )
-                            Surface(
-                                shape = RoundedCornerShape(6.dp),
-                                color = PosSuccess.copy(alpha = 0.12f),
-                            ) {
-                                Text(
-                                    text = stringResource(R.string.backup_restore_screen_29),
-                                    color = PosSuccess,
-                                    fontWeight = FontWeight.Bold,
-                                    fontSize = 11.sp,
-                                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp),
-                                    maxLines = 1,
-                                    softWrap = false,
-                                )
-                            }
-                        }
-
-                        Spacer(modifier = Modifier.height(10.dp))
-
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.SpaceBetween,
-                        ) {
-                            DataStatItem(title = stringResource(R.string.backup_restore_screen_11), count = "${products.size}")
-                            DataStatItem(title = stringResource(R.string.backup_restore_screen_1), count = "${ingredients.size}")
-                            DataStatItem(title = stringResource(R.string.backup_restore_screen_8), count = "${customers.size}")
-                            DataStatItem(title = stringResource(R.string.backup_restore_screen_12), count = "${suppliers.size}")
-                            DataStatItem(title = stringResource(R.string.backup_restore_screen_9), count = "$ordersCount")
-                        }
-                    }
-                }
+                BackupRestoreStatsCard(
+                    productsCount = products.size,
+                    ingredientsCount = ingredients.size,
+                    customersCount = customers.size,
+                    suppliersCount = suppliers.size,
+                    ordersCount = ordersCount,
+                )
             }
 
             // كارت حفظ نسخة احتياطية على الهاتف أو جوجل درايف
@@ -451,70 +390,48 @@ fun BackupRestoreScreen(
         }
     }
 
-    if (showEncryptPasswordDialog) {
-        AlertDialog(
-            onDismissRequest = {
-                showEncryptPasswordDialog = false
-                passwordInput = ""
-            },
-            title = { Text(stringResource(R.string.backup_restore_screen_16), fontWeight = FontWeight.Bold) },
-            text = {
-                Column {
-                    Text(stringResource(R.string.backup_restore_screen_3))
-                    Spacer(modifier = Modifier.height(8.dp))
-                    OutlinedTextField(
-                        value = passwordInput,
-                        onValueChange = { passwordInput = it },
-                        label = { Text(stringResource(R.string.common_14)) },
-                        singleLine = true,
-                    )
+    BackupEncryptPasswordDialog(
+        visible = showEncryptPasswordDialog,
+        password = passwordInput,
+        onPasswordChange = { passwordInput = it },
+        onDismiss = {
+            showEncryptPasswordDialog = false
+            passwordInput = ""
+        },
+        onConfirm = {
+            syncBackupViewModel.exportEncryptedBackup(passwordInput) { envelope, msg ->
+                Toast.makeText(context, msg, Toast.LENGTH_LONG).show()
+                if (envelope != null) {
+                    pendingExportContent = envelope
+                    pendingExportMimeType = "application/json"
+                    val timestamp = AppDateFormatter("yyyyMMdd_HHmmss", Locale.US).format(Date())
+                    createDocumentLauncher.launch("momen_pos_backup_enc_$timestamp.json")
                 }
-            },
-            confirmButton = {
-                Button(onClick = {
-                    syncBackupViewModel.exportEncryptedBackup(passwordInput) { envelope, msg ->
-                        Toast.makeText(context, msg, Toast.LENGTH_LONG).show()
-                        if (envelope != null) {
-                            pendingExportContent = envelope
-                            pendingExportMimeType = "application/json"
-                            val timestamp = AppDateFormatter("yyyyMMdd_HHmmss", Locale.US).format(Date())
-                            createDocumentLauncher.launch("momen_pos_backup_enc_$timestamp.json")
-                        }
-                    }
-                    showEncryptPasswordDialog = false
-                    passwordInput = ""
-                }) { Text(stringResource(R.string.backup_restore_screen_15)) }
-            },
-        )
-    }
+            }
+            showEncryptPasswordDialog = false
+            passwordInput = ""
+        },
+    )
 
-    if (showDecryptPasswordDialog) {
-        AlertDialog(
-            onDismissRequest = {
-                showDecryptPasswordDialog = false
-                passwordInput = ""
-                pendingEnvelope = null
-            },
-            title = { Text(stringResource(R.string.backup_restore_screen_28)) },
-            text = {
-                Column {
-                    Text(stringResource(R.string.backup_restore_screen_2))
-                    OutlinedTextField(value = passwordInput, onValueChange = { passwordInput = it })
+    BackupDecryptPasswordDialog(
+        visible = showDecryptPasswordDialog,
+        password = passwordInput,
+        onPasswordChange = { passwordInput = it },
+        onDismiss = {
+            showDecryptPasswordDialog = false
+            passwordInput = ""
+            pendingEnvelope = null
+        },
+        onConfirm = {
+            pendingEnvelope?.let { envelope ->
+                syncBackupViewModel.restoreEncryptedBackup(envelope, passwordInput) { _, msg ->
+                    Toast.makeText(context, msg, Toast.LENGTH_LONG).show()
                 }
-            },
-            confirmButton = {
-                Button(onClick = {
-                    pendingEnvelope?.let { env ->
-                        syncBackupViewModel.restoreEncryptedBackup(env, passwordInput) { success, msg ->
-                            Toast.makeText(context, msg, Toast.LENGTH_LONG).show()
-                        }
-                    }
-                    showDecryptPasswordDialog = false
-                    passwordInput = ""
-                }) { Text(stringResource(R.string.backup_restore_screen_27)) }
-            },
-        )
-    }
+            }
+            showDecryptPasswordDialog = false
+            passwordInput = ""
+        },
+    )
 
     if (showRestoreConfirmDialog) {
         AlertDialog(

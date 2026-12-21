@@ -430,4 +430,22 @@
     <string name="modules_requires">يتطلب تفعيل «%1$s» أولاً</string>
     <string name="settings_modules_keywords">وحدات وحده ميزات خصائص اضافات تفعيل تعطيل وصفات دفعات صلاحية وزن آجل اجل ولاء نقاط طاولات طاولة مطبخ تحضير طباعة محطات a4 مخزن اكتشاف خطة ترخيص ترقية modules</string>
     <string name="sync_skipped_plan_excluded">خطة الترخيص الحالية لا تشمل المزامنة. بياناتك على الجهاز كما هي</string>
+    <string name="cancel_sales_invoice_title">إلغاء فاتورة مبيعات</string>
+    <string name="cancel_sales_invoice_subtitle">إلغاء الفاتورة واسترجاع المواد للمخزون وتسوية الصندوق</string>
+    <string name="cancel_purchase_invoice_title">إلغاء فاتورة مشتريات</string>
+    <string name="cancel_purchase_invoice_subtitle">إلغاء فاتورة التوريد وخصم المواد من المخزون واسترداد المبالغ</string>
+    <string name="orders_filter_all">الكل</string>
+    <string name="orders_filter_completed">مكتملة</string>
+    <string name="orders_filter_cancelled">ملغاة</string>
+    <string name="orders_filter_refunded">مرتجعة</string>
+    <string name="orders_filter_dine_in">صالة</string>
+    <string name="orders_filter_takeaway">سفري</string>
+    <string name="orders_filter_delivery">دليفري</string>
+    <string name="orders_filter_today">اليوم</string>
+    <string name="orders_filter_yesterday">الأمس</string>
+    <string name="orders_filter_last_7_days">آخر 7 أيام</string>
+    <string name="orders_filter_this_month">هذا الشهر</string>
+    <string name="orders_filter_custom">تاريخ مخصص</string>
+    <string name="orders_filter_from">من</string>
+    <string name="orders_filter_to">إلى</string>
 </resources>

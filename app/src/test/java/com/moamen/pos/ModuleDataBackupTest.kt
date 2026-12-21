@@ -109,6 +109,10 @@ class ModuleDataBackupTest : StockTestBase() {
                 .flatMap { it.tables }
                 .filter { SyncPolicy.tables.getValue(it).scope == SyncPolicy.Scope.LOCAL_ONLY }
                 .toSet()
-        assertEquals(FeatureRegistry.default[FeatureId.SYNC].tables, local)
+        val localModuleData =
+            setOf(FeatureId.SYNC, FeatureId.STOCK_COUNT)
+                .flatMap { FeatureRegistry.default[it].tables }
+                .toSet()
+        assertEquals(localModuleData, local)
     }
 }
