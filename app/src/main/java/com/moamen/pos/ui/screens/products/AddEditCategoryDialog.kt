@@ -29,6 +29,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -56,6 +57,7 @@ fun AddEditCategoryDialog(
     nestedEnabled: Boolean = false,
 ) {
     val context = LocalContext.current
+    val resources = LocalResources.current
     val isEditMode = categoryToEdit != null
     var parentId by remember(categoryToEdit) { mutableStateOf(categoryToEdit?.parentId) }
     val parentOptions = remember(allCategories, categoryToEdit) { parentCandidates(allCategories, categoryToEdit) }
@@ -80,7 +82,7 @@ fun AddEditCategoryDialog(
             done()
             return
         }
-        viewModel.saveCategoryParent(name, parentId, done) { errorMessage = context.getString(parentCheckMessage(it)) }
+        viewModel.saveCategoryParent(name, parentId, done) { errorMessage = resources.getString(parentCheckMessage(it)) }
     }
 
     AlertDialog(

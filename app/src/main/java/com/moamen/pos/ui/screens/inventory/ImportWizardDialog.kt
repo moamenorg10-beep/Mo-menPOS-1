@@ -33,6 +33,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
@@ -65,10 +66,11 @@ fun ImportWizardDialog(
     onDismiss: () -> Unit,
 ) {
     val context = LocalContext.current
+    val resources = LocalResources.current
     val scope = rememberCoroutineScope()
     val state by viewModel.state.collectAsStateWithLifecycle()
     val defaultUnit = stringResource(R.string.import_default_unit)
-    val synonyms = importSynonyms(context.resources)
+    val synonyms = importSynonyms(resources)
 
     LaunchedEffect(viewModel) { viewModel.setSynonyms(synonyms) }
     DisposableEffect(viewModel) { onDispose { viewModel.reset() } }
