@@ -177,7 +177,7 @@ private fun PickStep(
     Text(stringResource(R.string.import_pick_hint), fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
     Button(
         onClick = onPick,
-        enabled = viewModel.canImport(),
+        enabled = viewModel.canImport,
         colors = ButtonDefaults.buttonColors(containerColor = PosPrimary),
         modifier = Modifier.fillMaxWidth().testTag("import_pick_file"),
     ) { Text(stringResource(R.string.import_pick_file), color = Color.White) }

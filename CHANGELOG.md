@@ -12,6 +12,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Quality gate fixes (21 December 2026)
+- Fixed import order, re-keyed stale detekt baseline entries, and split long or complex code (gap plan backup and DAO, import, orders filters, stock count document, category dialog) with no intended behaviour change. Gradle compilation and tests not run locally.
+
 ### Phase 3: build repair and first safe steps (21 December 2026)
 - Fixed build breakers left by the previous pass: two undefined references in `PosViewModel`, three missing `rememberSaveable` imports, and the unused imports it introduced; moved magic numbers into named constants.
 - Removed unused public members from `PosViewModel`; removed its constructor defaults and `GlobalContext` lookup (tests use `standalonePosViewModel`).

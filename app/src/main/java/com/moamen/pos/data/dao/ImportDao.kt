@@ -16,6 +16,7 @@ import com.moamen.pos.domain.imports.ImportPlanner
 import com.moamen.pos.domain.imports.ImportRequest
 import com.moamen.pos.domain.imports.ImportSnapshot
 import com.moamen.pos.domain.imports.ImportTarget
+import com.moamen.pos.domain.imports.ImportValues
 import com.moamen.pos.domain.imports.PlannedRow
 import com.moamen.pos.domain.imports.RowAction
 import com.moamen.pos.domain.pricing.TaxKinds
@@ -196,27 +197,12 @@ interface ImportDao :
             v.barcode?.takeIf { !isBarcodeTaken(it, exceptProductId = id, exceptProductsOfStockItemId = product.stockItemId ?: 0L) }
         val categoryId = v.category?.let { ensureCategoryId(it, product.trackingMode) } ?: product.categoryId
         updateProductAudited(
-            product.copy(
-                name = v.name ?: product.name,
-                barcode = barcode ?: product.barcode,
-                price = v.price ?: product.price,
-                wholesalePrice = v.wholesalePrice ?: product.wholesalePrice,
-                categoryId = categoryId,
-                description = v.description ?: product.description,
-                taxRateId = v.taxRateId ?: v.newTaxBasisPoints?.let { newRates[it] } ?: product.taxRateId,
-                updatedAt = System.currentTimeMillis(),
-            ),
+            product.mergedWith(v, barcode, categoryId, newRates),
             userId,
         )
         val linked = product.stockItemId?.let { getStockItemById(it) } ?: return
         if (v.costMilli != null || v.minAlert != null || v.preferredQty != null) {
-            writeStockItemFromGateway(
-                linked.copy(
-                    costPerUnitMilli = v.costMilli ?: linked.costPerUnitMilli,
-                    minStockAlert = v.minAlert ?: linked.minStockAlert,
-                    preferredQty = v.preferredQty ?: linked.preferredQty,
-                ),
-            )
+            writeStockItemFromGateway(linked.mergedWithCosts(v))
         }
     }
 }
@@ -230,4 +216,27 @@ private fun StockItem.toExisting() =
         minAlert = minStockAlert,
         preferredQty = preferredQty,
         hasCategory = category.isNotBlank(),
+    )
+
+private fun Product.mergedWith(
+    v: ImportValues,
+    barcode: String?,
+    categoryId: Long?,
+    newRates: Map<Long, Long>,
+) = copy(
+    name = v.name ?: name,
+    barcode = barcode ?: this.barcode,
+    price = v.price ?: price,
+    wholesalePrice = v.wholesalePrice ?: wholesalePrice,
+    categoryId = categoryId,
+    description = v.description ?: description,
+    taxRateId = v.taxRateId ?: v.newTaxBasisPoints?.let { newRates[it] } ?: taxRateId,
+    updatedAt = System.currentTimeMillis(),
+)
+
+private fun StockItem.mergedWithCosts(v: ImportValues) =
+    copy(
+        costPerUnitMilli = v.costMilli ?: costPerUnitMilli,
+        minStockAlert = v.minAlert ?: minStockAlert,
+        preferredQty = v.preferredQty ?: preferredQty,
     )

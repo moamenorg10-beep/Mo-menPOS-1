@@ -15,12 +15,7 @@ import com.moamen.pos.data.model.PromotionEntity
 import com.moamen.pos.data.model.PromotionItemEntity
 import com.moamen.pos.data.model.TableClaim
 
-/**
- * جداول خطة سد فجوات Aronium التي أُضيفت مخططاً (المراحل 3 و4 و7 و9). هنا ما يلزم النسخ الاحتياطي والاستعادة فقط:
- * قراءة كل الصفوف (بما فيها المحذوفة منطقياً) وإدراجها ومسحها. استعلامات كل مرحلة تُضاف مع شاشاتها في DAO خاص بها.
- * جزء من PosDao وBackupDao.
- */
-interface GapPlanTablesDao {
+interface GapPlanPromotionsDao {
     @Query("SELECT * FROM promotions ORDER BY id ASC")
     suspend fun getAllPromotionsSync(): List<PromotionEntity>
 
@@ -47,7 +42,9 @@ interface GapPlanTablesDao {
 
     @Query("DELETE FROM customer_discounts")
     suspend fun deleteAllCustomerDiscounts()
+}
 
+interface GapPlanPriceListsDao {
     @Query("SELECT * FROM price_lists ORDER BY id ASC")
     suspend fun getAllPriceListsSync(): List<PriceListEntity>
 
@@ -65,7 +62,9 @@ interface GapPlanTablesDao {
 
     @Query("DELETE FROM price_list_items")
     suspend fun deleteAllPriceListItems()
+}
 
+interface GapPlanPaymentsDao {
     @Query("SELECT * FROM payment_types ORDER BY id ASC")
     suspend fun getAllPaymentTypesSync(): List<PaymentType>
 
@@ -92,7 +91,9 @@ interface GapPlanTablesDao {
 
     @Query("DELETE FROM customer_payment_allocations")
     suspend fun deleteAllCustomerPaymentAllocations()
+}
 
+interface GapPlanAccountsDao {
     @Query("SELECT * FROM customer_groups ORDER BY id ASC")
     suspend fun getAllCustomerGroupsSync(): List<CustomerGroup>
 
@@ -120,3 +121,14 @@ interface GapPlanTablesDao {
     @Query("DELETE FROM table_claims")
     suspend fun deleteAllTableClaims()
 }
+
+/**
+ * جداول خطة سد فجوات Aronium التي أُضيفت مخططاً (المراحل 3 و4 و7 و9). هنا ما يلزم النسخ الاحتياطي والاستعادة فقط:
+ * قراءة كل الصفوف (بما فيها المحذوفة منطقياً) وإدراجها ومسحها. استعلامات كل مرحلة تُضاف مع شاشاتها في DAO خاص بها.
+ * جزء من PosDao وBackupDao.
+ */
+interface GapPlanTablesDao :
+    GapPlanPromotionsDao,
+    GapPlanPriceListsDao,
+    GapPlanPaymentsDao,
+    GapPlanAccountsDao

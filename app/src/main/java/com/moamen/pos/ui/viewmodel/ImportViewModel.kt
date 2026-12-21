@@ -69,7 +69,7 @@ class ImportViewModel(
     /** هل نسب الضريبة المتعددة مفعّلة؟ العمود يُهمل بدونها. */
     val multiTaxEnabled: Boolean get() = settingsState?.appSettings?.value?.enableMultiTaxRates == true
 
-    fun canImport(): Boolean = permissions.has(Permission.INVENTORY)
+    val canImport: Boolean get() = permissions.has(Permission.INVENTORY)
 
     fun reset() {
         _state.value = ImportUiState()
@@ -77,7 +77,7 @@ class ImportViewModel(
 
     fun setTarget(target: ImportTarget) {
         _state.update { it.copy(target = target, mapping = emptyMap(), plan = null, block = ImportBlock.NONE) }
-        remap()
+        _state.remap(synonyms)
     }
 
     fun setPolicy(policy: DuplicatePolicy) {
@@ -90,16 +90,16 @@ class ImportViewModel(
 
     fun setSynonyms(value: Map<ImportField, List<String>>) {
         synonyms = value
-        remap()
+        _state.remap(synonyms)
     }
 
     /** يقرأ نص الملف؛ null = تعذرت القراءة. */
     fun load(text: String?) {
-        if (!canImport()) return block(ImportBlock.DENIED)
+        if (!canImport) return _state.block(ImportBlock.DENIED)
         val table = text?.let { CsvReader.parse(it) }
-        if (table == null || table.header.isEmpty() || table.rows.isEmpty()) return block(ImportBlock.EMPTY_FILE)
+        if (table == null || table.header.isEmpty() || table.rows.isEmpty()) return _state.block(ImportBlock.EMPTY_FILE)
         _state.update { it.copy(table = table, step = ImportStep.MAP, plan = null, block = ImportBlock.NONE) }
-        remap()
+        _state.remap(synonyms)
     }
 
     fun setColumn(
@@ -137,7 +137,7 @@ class ImportViewModel(
                     ImportBlock.NONE
                 }
 
-                !canImport() -> {
+                !canImport -> {
                     ImportBlock.DENIED
                 }
 
@@ -154,11 +154,12 @@ class ImportViewModel(
                 }
             }
         if (block != null) {
-            block(block)
+            _state.block(block)
         } else if (table != null) {
             _state.update { it.copy(busy = true, block = ImportBlock.NONE) }
             viewModelScope.launch {
-                val plan = repository.preview(request(current, table, defaultUnit = ""))
+                val request = request(current, table, defaultUnit = "", multiTaxEnabled, sessionState)
+                val plan = repository.preview(request)
                 _state.update { it.copy(plan = plan, step = ImportStep.PREVIEW, busy = false) }
             }
         }
@@ -173,17 +174,18 @@ class ImportViewModel(
             when {
                 table == null || plan == null -> null
                 current.busy -> null
-                !canImport() -> ImportBlock.DENIED
+                !canImport -> ImportBlock.DENIED
                 plan.touchesStock && !permissions.authorize(ActionPermission.STOCK_ADJUST) -> ImportBlock.DENIED
                 plan.count(RowAction.CREATE) + plan.count(RowAction.CHANGE) == 0 -> ImportBlock.NOTHING_TO_IMPORT
                 else -> null
             }
         if (block != null) {
-            block(block)
+            _state.block(block)
         } else if (table != null && plan != null && !current.busy) {
             _state.update { it.copy(busy = true, block = ImportBlock.NONE) }
             viewModelScope.launch {
-                val outcome = runCatching { repository.execute(request(current, table, defaultUnit)) }.getOrNull()
+                val importRequest = request(current, table, defaultUnit, multiTaxEnabled, sessionState)
+                val outcome = runCatching { repository.execute(importRequest) }.getOrNull()
                 _state.update {
                     if (outcome == null) {
                         it.copy(busy = false, block = ImportBlock.FAILED)
@@ -194,29 +196,31 @@ class ImportViewModel(
             }
         }
     }
+}
 
-    private fun request(
-        current: ImportUiState,
-        table: CsvTable,
-        defaultUnit: String,
-    ) = ImportRequest(
-        target = current.target,
-        policy = current.policy,
-        mapping = if (multiTaxEnabled) current.mapping else current.mapping - ImportField.TAX_RATE,
-        table = table,
-        createMissingTaxRates = current.createMissingTaxRates && multiTaxEnabled,
-        defaultUnit = defaultUnit,
-        userId = sessionState.currentUser.value?.id,
-    )
+private fun request(
+    current: ImportUiState,
+    table: CsvTable,
+    defaultUnit: String,
+    multiTaxEnabled: Boolean,
+    sessionState: SessionState,
+) = ImportRequest(
+    target = current.target,
+    policy = current.policy,
+    mapping = if (multiTaxEnabled) current.mapping else current.mapping - ImportField.TAX_RATE,
+    table = table,
+    createMissingTaxRates = current.createMissingTaxRates && multiTaxEnabled,
+    defaultUnit = defaultUnit,
+    userId = sessionState.currentUser.value?.id,
+)
 
-    private fun remap() {
-        _state.update { current ->
-            val table = current.table ?: return@update current
-            current.copy(mapping = ColumnMapper.guess(table.header, synonyms, current.target))
-        }
+private fun MutableStateFlow<ImportUiState>.remap(synonyms: Map<ImportField, List<String>>) {
+    update { current ->
+        val table = current.table ?: return@update current
+        current.copy(mapping = ColumnMapper.guess(table.header, synonyms, current.target))
     }
+}
 
-    private fun block(reason: ImportBlock) {
-        _state.update { it.copy(block = reason, busy = false) }
-    }
+private fun MutableStateFlow<ImportUiState>.block(reason: ImportBlock) {
+    update { it.copy(block = reason, busy = false) }
 }
