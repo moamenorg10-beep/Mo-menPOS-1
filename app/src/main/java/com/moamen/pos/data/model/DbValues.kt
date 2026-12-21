@@ -290,6 +290,11 @@ object DbValues {
             EnumRule("users", "role", UserRole.ALL),
             // الضريبة (المرحلة 1): نوع النسبة. أعمدة taxKind على البنود خارج القواعد عمداً: الفارغ فيها = فاتورة قديمة بلا لقطة
             EnumRule("tax_rates", "kind", TaxKinds.ALL),
+            // خطة Aronium: التسعير والدفع (القيم الثابتة في PricingTableModels وPaymentTableModels)
+            EnumRule("promotion_items", "effectKind", PromotionEffectKinds.ALL),
+            EnumRule("promotion_items", "quantityMode", PromotionQuantityModes.ALL),
+            EnumRule("payment_types", "accountingKind", PaymentAccountingKinds.ALL),
+            EnumRule("order_payments", "accountingKind", PaymentAccountingKinds.ALL),
         )
 
     /** (الجدول، العمود) يجب أن يكون **أكبر من صفر** (كميات ومبالغ لا معنى لصفرها). */
@@ -328,6 +333,7 @@ object DbValues {
             NumericRule("held_invoices", "prepSecondsOverride"),
             NumericRule("purchase_invoices", "totalAmount"),
             NumericRule("purchase_invoices", "paidAmount"),
+            NumericRule("stock_items", "preferredQty"),
             NumericRule("purchase_items", "unitCostMilli"),
             NumericRule("purchase_items", "totalCost"),
             NumericRule("cash_transactions", "amount"),
@@ -338,6 +344,20 @@ object DbValues {
             NumericRule("order_items", "taxAmount"),
             NumericRule("return_items", "taxValue"),
             NumericRule("return_items", "refundTaxAmount"),
+            // خطة Aronium: لا مبلغ ولا نسبة ولا كمية سالبة في التسعير والدفع والولاء
+            NumericRule("promotion_items", "effectValue"),
+            NumericRule("promotion_items", "minQtyMilli"),
+            NumericRule("promotion_items", "buyQtyMilli"),
+            NumericRule("promotion_items", "getQtyMilli"),
+            NumericRule("customer_discounts", "percentBasisPoints"),
+            NumericRule("price_list_items", "unitPrice"),
+            NumericRule("order_payments", "amount"),
+            NumericRule("customer_payment_allocations", "amount"),
+            NumericRule("loyalty_tiers", "minPoints"),
+            NumericRule("loyalty_tiers", "earnMultiplierBasisPoints"),
+            NumericRule("order_items", "originalUnitPrice"),
+            NumericRule("order_items", "promotionDiscountAmount"),
+            NumericRule("order_items", "customerDiscountAmount"),
         )
 
     internal fun matchOrFallback(

@@ -13,12 +13,13 @@ import com.moamen.pos.data.repository.LookupRepository
 import com.moamen.pos.data.repository.PosRepository
 import com.moamen.pos.util.AppDispatchers
 import com.moamen.pos.util.AppSettings
+import com.moamen.pos.util.ImagePrint
 import com.moamen.pos.util.PrintDispatcher
 import com.moamen.pos.util.PrintDocType
 import com.moamen.pos.util.PrintRouter
 import com.moamen.pos.util.PrinterConfigManager
 import com.moamen.pos.util.PrinterSettings
-import com.moamen.pos.util.ReceiptBitmapRenderer
+import com.moamen.pos.util.ReturnVoucherDocument
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -196,18 +197,17 @@ internal class SettingsPrintingOperations(
         _printErrorNotification.value = null
     }
 
-    /** يرسم صورة فاتورة العميل (نفس اللي بتتطبع) للمعاينة. بيشتغل على خيط خلفي. */
+    /** يرسم صورة فاتورة العميل (نفس اللي بتتطبع، بالشكل المختار: جدول أو نص) للمعاينة. بيشتغل على خيط خلفي. */
     suspend fun renderReceiptBitmap(
         order: Order,
         items: List<OrderItem>,
     ): android.graphics.Bitmap? {
         val settings = PrinterConfigManager.getSettings(context).also { _printerSettings.value = it }
-        // الصورة (الجدول) لكل المقاسات؛ النص فقط لو المستخدم اختار "نص عادي".
-        if (settings.receiptStyle == "TEXT") return null
         val cashier = cashierNameFor(order)
+        val currency = _appSettings.value.currencySymbol
         return withContext(Dispatchers.Default) {
             runCatching {
-                ReceiptBitmapRenderer.render(order, items, settings, cashier)
+                PrinterConfigManager.renderReceipt(order, items, settings, currency, cashier)
             }.getOrNull()
         }
     }
@@ -216,6 +216,61 @@ internal class SettingsPrintingOperations(
     suspend fun renderReceiptBitmap(order: Order): android.graphics.Bitmap? {
         val items = withContext(AppDispatchers.io) { lookups.getOrderItemsForOrderSync(order.id) }
         return renderReceiptBitmap(order, items)
+    }
+
+    /** يرسم صورة بون المطبخ (نفس اللي بتتطبع) للمعاينة. بيشتغل على خيط خلفي. */
+    suspend fun renderKitchenBitmap(
+        order: Order,
+        items: List<OrderItem>,
+    ): android.graphics.Bitmap? {
+        val settings = receiptSettings()
+        return withContext(Dispatchers.Default) {
+            runCatching { PrinterConfigManager.renderKitchenTicket(order, items, settings) }.getOrNull()
+        }
+    }
+
+    /** نفس الدالة السابقة لكن بتجيب أصناف الطلب من قاعدة البيانات. */
+    suspend fun renderKitchenBitmap(order: Order): android.graphics.Bitmap? {
+        val items = withContext(AppDispatchers.io) { lookups.getOrderItemsForOrderSync(order.id) }
+        return renderKitchenBitmap(order, items)
+    }
+
+    /** يطبع إشعار مرتجع مبيعات محفوظ كصورة (نفس مسار فاتورة العميل: المحطة والاحتياطي والطابور). */
+    fun printReturnVoucher(
+        returnId: Long,
+        onResult: (Boolean, String) -> Unit,
+    ) {
+        scope.launch(AppDispatchers.io) {
+            try {
+                val returnTx = lookups.getReturnTransactionById(returnId)
+                if (returnTx == null) {
+                    withContext(Dispatchers.Main) { onResult(false, "تعذر العثور على إشعار المرتجع") }
+                    return@launch
+                }
+                val items = repository.getReturnItemsSync(returnId)
+                val settings = PrinterConfigManager.getSettings(context).also { _printerSettings.value = it }
+                val appSet = _appSettings.value
+                val storeName = appSet.storeName.ifBlank { "Mo'men POS" }
+                val outcome =
+                    PrintDispatcher.print(context, PrintDocType.CUSTOMER_RECEIPT, settings) { s ->
+                        ImagePrint.bytes(ReturnVoucherDocument.build(returnTx, items, storeName, appSet.currencySymbol), s)
+                    }
+                val printRes = outcome.result
+                val notice = outcome.notice(context)
+                withContext(Dispatchers.Main) {
+                    if (printRes.isSuccess) {
+                        onResult(true, "تم إرسال إشعار المرتجع #${returnTx.returnNumber} إلى الطابعة" + (notice?.let { "\n$it" } ?: ""))
+                    } else {
+                        val err = printRes.exceptionOrNull()?.localizedMessage ?: "فشل الاتصال بالطابعة"
+                        onResult(false, "فشل طباعة إشعار المرتجع: $err" + (notice?.let { "\n$it" } ?: ""))
+                    }
+                }
+            } catch (e: kotlinx.coroutines.CancellationException) {
+                throw e
+            } catch (e: android.database.sqlite.SQLiteException) {
+                withContext(Dispatchers.Main) { onResult(false, "خطأ: ${e.localizedMessage}") }
+            }
+        }
     }
 
     fun dismissReceipt() {

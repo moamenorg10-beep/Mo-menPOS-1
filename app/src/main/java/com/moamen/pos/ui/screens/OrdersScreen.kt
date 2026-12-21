@@ -97,21 +97,21 @@ fun OrdersScreen(
     var kitchenToView by remember { mutableStateOf<String?>(null) }
     var orderToReprint by remember { mutableStateOf<Order?>(null) }
     var orderToCancel by remember { mutableStateOf<Order?>(null) }
-    var cancelReason by remember { mutableStateOf("طلب العميل") }
-    var showFullCancelDialog by remember { mutableStateOf(false) }
+    var cancelReason by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf("طلب العميل") }
+    var showFullCancelDialog by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
 
-    var searchQuery by remember { mutableStateOf("") }
-    var statusFilter by remember { mutableStateOf("الكل") } // الكل, مكتملة, ملغاة, مرتجعة
-    var typeFilter by remember { mutableStateOf("الكل") } // الكل, صالة, سفري, دليفري
+    var searchQuery by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf("") }
+    var statusFilter by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf("الكل") } // الكل, مكتملة, ملغاة, مرتجعة
+    var typeFilter by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf("الكل") } // الكل, صالة, سفري, دليفري
     val currentShiftPreset = stringResource(R.string.orders_screen_10)
     var datePreset by remember { mutableStateOf(currentShiftPreset) } // الشفت الحالي, اليوم, الأمس, آخر 7 أيام, هذا الشهر, الكل, تاريخ مخصص
     val dateFormater = remember { AppDateFormatter("yyyy/MM/dd", Locale.US) }
     val todayStr = remember { dateFormater.format(Date()) }
 
-    var fromDateStr by remember { mutableStateOf("") }
-    var toDateStr by remember { mutableStateOf("") }
-    var fromTimeStr by remember { mutableStateOf("00:00") }
-    var toTimeStr by remember { mutableStateOf("23:59") }
+    var fromDateStr by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf("") }
+    var toDateStr by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf("") }
+    var fromTimeStr by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf("00:00") }
+    var toTimeStr by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf("23:59") }
 
     val sdf = remember { AppDateFormatter("yyyy/MM/dd HH:mm", Locale.forLanguageTag("ar")) }
 
@@ -528,6 +528,10 @@ fun OrdersScreen(
             receiptImage =
                 reprintOrder?.let { o ->
                     suspend { viewModel.renderReceiptBitmap(o) }
+                },
+            kitchenImage =
+                reprintOrder?.let { o ->
+                    suspend { viewModel.renderKitchenBitmap(o) }
                 },
             whatsappPhone = reprintOrder?.customerPhone,
             onDismiss = {

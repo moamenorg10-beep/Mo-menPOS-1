@@ -30,9 +30,9 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.moamen.pos.R
 import com.moamen.pos.data.CategoryNames
 import com.moamen.pos.data.StockCategories
+import com.moamen.pos.domain.feature.FeatureId
 import com.moamen.pos.ui.icons.Add
 import com.moamen.pos.ui.theme.PosPrimary
-import com.moamen.pos.ui.viewmodel.DataTransferViewModel
 import com.moamen.pos.ui.viewmodel.InventoryViewModel
 import com.moamen.pos.ui.viewmodel.PosViewModel
 import com.moamen.pos.util.BackupHelper
@@ -44,7 +44,6 @@ fun InventoryScreen(
     viewModel: PosViewModel,
     onBack: () -> Unit,
 ) {
-    val dataTransferViewModel: DataTransferViewModel = koinViewModel()
     val context = LocalContext.current
     val inventoryViewModel: InventoryViewModel = koinViewModel()
     val ingredients by inventoryViewModel.stockItems.collectAsStateWithLifecycle()
@@ -65,20 +64,6 @@ fun InventoryScreen(
                 }
             }
             uiState.pendingCsvContent = null
-        }
-
-    val importCsvLauncher =
-        rememberLauncherForActivityResult(
-            contract = ActivityResultContracts.OpenDocument(),
-        ) { uri: Uri? ->
-            if (uri != null) {
-                val content = BackupHelper.readTextFromUri(context, uri)
-                if (!content.isNullOrBlank()) {
-                    dataTransferViewModel.importInventoryExcel(content) { success, msg ->
-                        Toast.makeText(context, msg, Toast.LENGTH_LONG).show()
-                    }
-                }
-            }
         }
 
     // التصنيفات القائمة (بلا تكرار لاختلاف الحالة) لقوائم الاختيار وفلتر التصنيف
@@ -123,7 +108,6 @@ fun InventoryScreen(
                 features = viewModel.features,
                 onBack = onBack,
                 createCsvLauncher = createCsvLauncher,
-                importCsvLauncher = importCsvLauncher,
             )
         },
         floatingActionButton = {
@@ -204,6 +188,7 @@ fun InventoryScreen(
             ing = ing,
             uiState = uiState,
             viewModel = inventoryViewModel,
+            showReorder = viewModel.features.isOn(FeatureId.REORDER, appSettings),
         )
     }
 
@@ -271,6 +256,20 @@ fun InventoryScreen(
             appSettings = appSettings,
             existingCategories = categories,
         )
+    }
+
+    if (uiState.showStockCount) {
+        StockCountDialog(
+            viewModel = koinViewModel(),
+            currencySymbol = appSettings.currencySymbol,
+            onDismiss = { uiState.showStockCount = false },
+        )
+    }
+    if (uiState.showReorder) {
+        ReorderDialog(viewModel = koinViewModel(), onDismiss = { uiState.showReorder = false })
+    }
+    if (uiState.showImportWizard) {
+        ImportWizardDialog(viewModel = koinViewModel(), onDismiss = { uiState.showImportWizard = false })
     }
 
     // حوار فحص سلامة المخزون (D3.4 - إجراء للقراءة فقط)

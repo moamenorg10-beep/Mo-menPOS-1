@@ -8,6 +8,7 @@ import com.moamen.pos.data.model.Product
 import com.moamen.pos.data.model.ProductAddon
 import com.moamen.pos.data.model.ProductAttribute
 import com.moamen.pos.data.model.ProductAttributeValue
+import com.moamen.pos.data.model.ProductBarcode
 import com.moamen.pos.data.model.ProductVariant
 import com.moamen.pos.data.model.ProductVariantDraft
 import com.moamen.pos.data.model.ProductVariantView
@@ -20,6 +21,8 @@ import com.moamen.pos.data.model.StockItem
 import com.moamen.pos.data.model.StockMovement
 import com.moamen.pos.data.model.VariantRecipeDetail
 import com.moamen.pos.data.model.WasteRow
+import com.moamen.pos.domain.catalog.AddBarcodeResult
+import com.moamen.pos.domain.catalog.ParentCheck
 import kotlinx.coroutines.flow.Flow
 
 /**
@@ -35,6 +38,14 @@ open class PosCatalogRepository(
     suspend fun getReturnItemsSync(returnId: Long): List<ReturnItem> = dao.getReturnItemsForReturnSync(returnId)
 
     suspend fun getProductByBarcode(barcode: String): Product? = dao.getProductByBarcode(barcode)
+
+    suspend fun getProductByScalePlu(plu: String): Product? = dao.getProductByScalePlu(plu)
+
+    /** هل رمز الميزان المطبَّع [plu] مستعمل في منتج نشط غير [exceptProductId]؟ */
+    suspend fun isScalePluTaken(
+        plu: String,
+        exceptProductId: Long = 0L,
+    ): Boolean = dao.countOtherProductsWithScalePlu(plu, exceptProductId) > 0
 
     suspend fun getActiveProductsByStockItem(stockItemId: Long): List<Product> = dao.getActiveProductsByStockItem(stockItemId)
 
@@ -101,6 +112,22 @@ open class PosCatalogRepository(
         categoryId: Long,
         newName: String,
     ): Int = dao.renameCategoryTransaction(categoryId, newName)
+
+    fun observeProductBarcodes(productId: Long): Flow<List<ProductBarcode>> = dao.observeProductBarcodes(productId)
+
+    /** يضيف باركوداً إضافياً للمنتج بعد الفحص المركزي لتفرده؛ لا يُكتب شيء إن لم تكن النتيجة ADDED. */
+    suspend fun addProductBarcode(
+        productId: Long,
+        barcode: String?,
+    ): AddBarcodeResult = dao.addProductBarcode(productId, barcode)
+
+    suspend fun deleteProductBarcode(id: Long) = dao.deleteProductBarcode(id)
+
+    /** يضبط أب الفئة (null = جذر) بعد فحص الدورات والعمق؛ لا يكتب شيئاً إن لم تكن النتيجة OK. */
+    suspend fun setCategoryParent(
+        categoryId: Long,
+        parentId: Long?,
+    ): ParentCheck = dao.setCategoryParent(categoryId, parentId)
 
     /** يفصل منتجات الفئة ثم يحذفها. يرجع عدد المنتجات التي فُصلت. */
     suspend fun deleteCategoryDetachingProducts(categoryId: Long): Int = dao.deleteCategoryDetachingProducts(categoryId)

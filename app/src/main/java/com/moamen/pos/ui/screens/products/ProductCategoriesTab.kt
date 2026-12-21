@@ -38,7 +38,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -73,8 +72,8 @@ fun ProductCategoriesTab(
     onAddCategory: () -> Unit,
     onEditCategory: (Category) -> Unit,
     onDeleteCategory: (Category) -> Unit,
+    nested: Boolean = false,
 ) {
-    // استبعاد الفئة الافتراضية "الكل" من قائمة الإدارة
     val actualCategories =
         remember(categoriesList) {
             categoriesList.filter { it.name.trim() != "الكل" }
@@ -102,8 +101,12 @@ fun ProductCategoriesTab(
             }
         }
 
+    val displayed =
+        remember(categoriesList, filteredCategories, nested) {
+            categoriesForDisplay(categoriesList, filteredCategories, nested)
+        }
+
     Column(modifier = Modifier.fillMaxSize()) {
-        // بطاقة المعلومات والإحصائيات العلوية
         Card(
             modifier =
                 Modifier
@@ -294,10 +297,12 @@ fun ProductCategoriesTab(
                 contentPadding = PaddingValues(16.dp),
                 verticalArrangement = Arrangement.spacedBy(10.dp),
             ) {
-                items(filteredCategories, key = { it.id }) { cat ->
+                items(displayed, key = { it.category.id }) { row ->
+                    val cat = row.category
                     val productCount = productCountByCategoryId[cat.id] ?: 0
                     CategoryItemCard(
                         category = cat,
+                        depth = row.depth,
                         productCount = productCount,
                         onEdit = { onEditCategory(cat) },
                         onDelete = { onDeleteCategory(cat) },
@@ -308,44 +313,11 @@ fun ProductCategoriesTab(
     }
 }
 
-/** بطاقة عرض إحصائية سريعة داخل الرأس. */
-@Composable
-private fun CategoryStatPill(
-    label: String,
-    count: Int,
-    color: Color,
-    modifier: Modifier = Modifier,
-) {
-    Surface(
-        modifier = modifier,
-        shape = RoundedCornerShape(8.dp),
-        color = color.copy(alpha = 0.1f),
-        border = BorderStroke(1.dp, color.copy(alpha = 0.25f)),
-    ) {
-        Column(
-            modifier = Modifier.padding(vertical = 6.dp, horizontal = 8.dp),
-            horizontalAlignment = Alignment.CenterHorizontally,
-        ) {
-            Text(
-                text = count.toString(),
-                fontWeight = FontWeight.Bold,
-                fontSize = 15.sp,
-                color = color,
-            )
-            Text(
-                text = label,
-                fontSize = 10.sp,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                maxLines = 1,
-            )
-        }
-    }
-}
-
 /** بطاقة الفئة المنظمة. */
 @Composable
 private fun CategoryItemCard(
     category: Category,
+    depth: Int,
     productCount: Int,
     onEdit: () -> Unit,
     onDelete: () -> Unit,
@@ -354,6 +326,7 @@ private fun CategoryItemCard(
         modifier =
             Modifier
                 .fillMaxWidth()
+                .padding(start = (depth * 18).dp)
                 .clickable { onEdit() },
         shape = RoundedCornerShape(12.dp),
         elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),

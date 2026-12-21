@@ -47,6 +47,8 @@ internal fun readStockItems(root: JSONObject): MutableList<StockItem> {
                     category = if (obj.isNull("category")) "" else StockCategories.clean(obj.optString("category", "")),
                     // نسخ قديمة بلا الحقل → بلا باركود
                     barcode = optBarcode(obj),
+                    preferredQty = optQty(obj, "preferredQty"),
+                    supplierId = optLongOrNull(obj, "supplierId"),
                 ),
             )
         }
@@ -352,6 +354,7 @@ internal fun readCategoriesAndProducts(root: JSONObject): CategoriesAndProducts 
                     allowDecimalQty = obj.optBoolean("allowDecimalQty", false),
                     hasAddons = obj.optBoolean("hasAddons", false),
                     sortOrder = obj.optInt("sortOrder", 0),
+                    parentId = optLongOrNull(obj, "parentId"),
                     deletedAt = optLongOrNull(obj, "deletedAt"),
                     updatedAt = obj.optLong("updatedAt", System.currentTimeMillis()),
                     hlc = obj.optLong("hlc", 0L),
@@ -365,6 +368,13 @@ internal fun readCategoriesAndProducts(root: JSONObject): CategoriesAndProducts 
     for (c in parsedCategories.sortedBy { it.id }) {
         val existing = categories.firstOrNull { CategoryNames.key(it.name) == CategoryNames.key(c.name) }
         if (existing == null) categories.add(c) else categoryRemap[c.id] = existing.id
+    }
+    // الأب المحذوف/المدمج يُعاد توجيهه، والأب المجهول أو الذاتي يصير جذراً (الدورات تتسامح معها شجرة العرض)
+    val keptIds = categories.map { it.id }.toSet()
+    for (i in categories.indices) {
+        val c = categories[i]
+        val parent = c.parentId?.let { categoryRemap[it] ?: it }?.takeIf { it != c.id && it in keptIds }
+        if (parent != c.parentId) categories[i] = c.copy(parentId = parent)
     }
     var nextCategoryId = (categories.maxOfOrNull { it.id } ?: 0L) + 1L
 
@@ -412,6 +422,8 @@ internal fun readCategoriesAndProducts(root: JSONObject): CategoriesAndProducts 
                     prepTimeSeconds = optNonNegativeIntOrNull(obj, "prepTimeSeconds"),
                     taxRateId = optLongOrNull(obj, "taxRateId"),
                     priceIncludesTax = obj.optBoolean("priceIncludesTax", false),
+                    scalePlu = if (obj.isNull("scalePlu")) null else obj.optString("scalePlu").ifBlank { null },
+                    priceChangeAllowed = obj.optBoolean("priceChangeAllowed", false),
                 ),
             )
         }

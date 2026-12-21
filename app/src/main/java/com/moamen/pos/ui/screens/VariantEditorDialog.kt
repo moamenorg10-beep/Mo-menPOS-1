@@ -68,18 +68,18 @@ internal fun VariantEditorDialog(
     val context = LocalContext.current
     val old = existing?.variant
 
-    var name by remember { mutableStateOf(old?.name ?: "") }
+    var name by rememberSaveable { mutableStateOf(old?.name ?: "") }
     var priceText by remember {
         mutableStateOf(old?.price?.let { Money.toPounds(it).toString() } ?: "")
     }
-    var barcode by remember { mutableStateOf(old?.barcode ?: "") }
+    var barcode by rememberSaveable { mutableStateOf(old?.barcode ?: "") }
     var mode by remember { mutableStateOf(old?.stockMode ?: VariantStockMode.PRODUCT_RECIPE) }
 
     val lines = remember { mutableStateListOf<VariantRecipeLineUi>() }
     var pickItemId by remember { mutableStateOf<Long?>(null) }
     var pickQty by rememberSaveable { mutableStateOf("") }
 
-    var linkToStock by remember { mutableStateOf(old?.linkedStockItemId != null) }
+    var linkToStock by rememberSaveable { mutableStateOf(old?.linkedStockItemId != null) }
     var linkedItemId by remember { mutableStateOf(old?.linkedStockItemId) }
     var linkedQtyText by remember {
         mutableStateOf(old?.let { Qty.toDouble(it.linkedStockItemQty).toString() } ?: "1.0")

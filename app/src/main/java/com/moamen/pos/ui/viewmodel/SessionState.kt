@@ -16,5 +16,8 @@ class SessionState {
 
     /** بوابة صلاحيات تقرأ المستخدم الحالي وأذونات التجاوز المشتركة، ومفتاح النظام الجديد من [actionsEnforced]. */
     internal fun gate(actionsEnforced: () -> Boolean = { false }): PermissionGate =
-        PermissionGate(overrideGrants, actionsEnforced) { currentUser.value }
+        PermissionGate(
+            overrideGrants,
+            actionsEnforced,
+        ) { currentUser.value }
 }

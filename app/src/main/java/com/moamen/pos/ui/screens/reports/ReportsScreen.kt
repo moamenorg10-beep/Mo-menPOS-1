@@ -57,6 +57,7 @@ fun ReportsScreen(
     // التكلفة والربح والتصدير من صلاحيات العمليات؛ من ينقصه التصدير يطلب موافقة مدير (الفرض الفعلي في الـViewModels)
     val overrideGate = rememberOverrideGate()
     overrideGate.Host()
+    val costViewDeniedText = stringResource(R.string.cost_view_denied)
     val ingredients by reportsViewModel.ingredients.collectAsStateWithLifecycle()
     val customers by reportsViewModel.customers.collectAsStateWithLifecycle()
     val suppliers by reportsViewModel.suppliers.collectAsStateWithLifecycle()
@@ -200,7 +201,7 @@ fun ReportsScreen(
 
     fun openReport(def: ReportDef) {
         if (def.id in ReportCatalog.costRestrictedIds && !overrideGate.viewModel.can(ActionPermission.COST_VIEW)) {
-            Toast.makeText(context, context.getString(R.string.cost_view_denied), Toast.LENGTH_SHORT).show()
+            Toast.makeText(context, costViewDeniedText, Toast.LENGTH_SHORT).show()
             return
         }
         if (def.params.isEmpty()) {

@@ -37,8 +37,9 @@ data class OverrideAuditRecord(
                 if (at <= 0) continue
                 values.putIfAbsent(line.substring(0, at), line.substring(at + 1))
             }
-            val approver = values[KEY_APPROVER]?.toLongOrNull() ?: return null
-            val actions = ActionPermissions.parse(values[KEY_ACTIONS]) ?: return null
+            val approver = values[KEY_APPROVER]?.toLongOrNull()
+            val actions = ActionPermissions.parse(values[KEY_ACTIONS])
+            if (approver == null || actions == null) return null
             return OverrideAuditRecord(
                 actions = actions,
                 approverId = approver,

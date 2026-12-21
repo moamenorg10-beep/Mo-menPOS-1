@@ -56,7 +56,7 @@ object PrinterSettingsStore {
             footerMessage =
                 prefs.getString("footerMessage", defaultFooterMessage) ?: defaultFooterMessage,
             footerNote = prefs.getString("footerNote", "")?.takeUnless { it == legacySampleFooterNote }.orEmpty(),
-            autoPrintOnCheckout = prefs.getBoolean("autoPrintOnCheckout", true),
+            autoPrintOnCheckout = prefs.getBoolean("autoPrintReceipt", false),
             openCashDrawer = prefs.getBoolean("openCashDrawer", true),
             autoCutPaper = prefs.getBoolean("autoCutPaper", true),
             printFoodCostMerchantCopy = prefs.getBoolean("printFoodCostMerchantCopy", false),
@@ -114,7 +114,7 @@ object PrinterSettingsStore {
             putString("welcomeMessage", settings.welcomeMessage)
             putString("footerMessage", settings.footerMessage)
             putString("footerNote", settings.footerNote)
-            putBoolean("autoPrintOnCheckout", settings.autoPrintOnCheckout)
+            putBoolean("autoPrintReceipt", settings.autoPrintOnCheckout)
             putBoolean("openCashDrawer", settings.openCashDrawer)
             putBoolean("autoCutPaper", settings.autoCutPaper)
             putBoolean("printFoodCostMerchantCopy", settings.printFoodCostMerchantCopy)

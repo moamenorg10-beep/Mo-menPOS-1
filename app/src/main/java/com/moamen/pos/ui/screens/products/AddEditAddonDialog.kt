@@ -27,6 +27,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -59,9 +60,9 @@ fun AddEditAddonDialog(
     onSave: (name: String, category: String, price: Double, cost: Double, linkedStockItemId: Long?, linkedQty: Double) -> Unit,
 ) {
     val context = LocalContext.current
-    var name by remember { mutableStateOf(addon?.name ?: "") }
-    var category by remember { mutableStateOf(addon?.categoryName ?: "") }
-    var priceInput by remember { mutableStateOf(addon?.let { if (it.price > 0L) Money.toPounds(it.price).toString() else "" } ?: "") }
+    var name by rememberSaveable { mutableStateOf(addon?.name ?: "") }
+    var category by rememberSaveable { mutableStateOf(addon?.categoryName ?: "") }
+    var priceInput by rememberSaveable { mutableStateOf(addon?.let { if (it.price > 0L) Money.toPounds(it.price).toString() else "" } ?: "") }
     var costInput by remember {
         mutableStateOf(
             addon?.let {
@@ -76,9 +77,9 @@ fun AddEditAddonDialog(
         )
     }
 
-    var linkToStock by remember { mutableStateOf(addon?.linkedStockItemId != null) }
+    var linkToStock by rememberSaveable { mutableStateOf(addon?.linkedStockItemId != null) }
     var selectedStockItemId by remember { mutableStateOf<Long?>(addon?.linkedStockItemId) }
-    var stockQtyInput by remember { mutableStateOf(addon?.let { Qty.toDouble(it.linkedStockItemQty).toString() } ?: "1.0") }
+    var stockQtyInput by rememberSaveable { mutableStateOf(addon?.let { Qty.toDouble(it.linkedStockItemQty).toString() } ?: "1.0") }
 
     val categoryNames =
         remember(categoriesList) {

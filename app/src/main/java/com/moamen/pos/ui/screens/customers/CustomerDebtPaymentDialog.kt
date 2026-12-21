@@ -61,7 +61,7 @@ fun CustomerDebtPaymentDialog(
     onDismiss: () -> Unit,
     onConfirm: (Long, String) -> Unit,
 ) {
-    var amountText by remember { mutableStateOf(Money.format(customer.creditBalance).replace(",", "")) }
+    var amountText by rememberSaveable { mutableStateOf(Money.format(customer.creditBalance).replace(",", "")) }
     var method by rememberSaveable { mutableStateOf("نقدي") }
     val amount: Long? =
         remember(amountText) {

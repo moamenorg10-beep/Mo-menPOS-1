@@ -25,7 +25,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -95,7 +95,7 @@ fun KitchenAwareCartItem(
     editingOrderId: Long?,
 ) {
     if (item.isSent && editingOrderId == null) {
-        var cancelling by remember { mutableStateOf(false) }
+        var cancelling by rememberSaveable { mutableStateOf(false) }
         // إلغاء صنف بعد إرساله للمطبخ يحتاج صلاحية «إلغاء فاتورة» أو موافقة مدير (الفرض في KitchenOperations)
         val overrideGate = rememberOverrideGate()
         overrideGate.Host()
@@ -229,7 +229,7 @@ private fun KitchenCancelDialog(
     onDismiss: () -> Unit,
     onConfirm: (String) -> Unit,
 ) {
-    var reason by remember { mutableStateOf("") }
+    var reason by rememberSaveable { mutableStateOf("") }
     AlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.cart_kitchen_cancel_title)) },

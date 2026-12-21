@@ -129,7 +129,11 @@ fun InventoryReconcileDialog(
                                                 Toast
                                                     .makeText(
                                                         context,
-                                                        if (success) "تمت تسوية رصيد المخزون بنجاح!" else "تعذر تسوية المخزون؛ راجع الصلاحيات.",
+                                                        if (success) {
+                                                            "تمت تسوية رصيد المخزون بنجاح!"
+                                                        } else {
+                                                            "تعذر تسوية المخزون؛ راجع الصلاحيات."
+                                                        },
                                                         Toast.LENGTH_LONG,
                                                     ).show()
                                                 if (success) uiState.reconcileIngredient = null

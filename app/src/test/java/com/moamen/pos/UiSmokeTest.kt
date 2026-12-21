@@ -44,7 +44,7 @@ class UiSmokeTest {
         clearAppDatabaseSingleton()
         val context = ApplicationProvider.getApplicationContext<Context>()
         Dispatchers.setMain(testDispatcher)
-        viewModel = PosViewModel(context as Application)
+        viewModel = standalonePosViewModel(context as Application)
     }
 
     @After

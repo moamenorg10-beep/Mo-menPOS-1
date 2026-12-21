@@ -13,6 +13,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalResources
@@ -76,6 +77,7 @@ internal fun OverrideGate.Host() {
     )
 }
 
+@Suppress("LongMethod") // حوار واحد متماسك (حقول + حالة + أزرار)؛ تفتيته يبعثر حالته المحلية
 @Composable
 internal fun ManagerOverrideDialog(
     viewModel: ActionPermissionsViewModel,
@@ -84,12 +86,12 @@ internal fun ManagerOverrideDialog(
     onApproved: () -> Unit,
     onDismiss: () -> Unit,
 ) {
-    var username by remember { mutableStateOf("") }
+    var username by rememberSaveable { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
-    var reason by remember { mutableStateOf("") }
+    var reason by rememberSaveable { mutableStateOf("") }
     var errorRes by remember { mutableStateOf<Int?>(null) }
-    var lockedSeconds by remember { mutableStateOf(0) }
-    var busy by remember { mutableStateOf(false) }
+    var lockedSeconds by rememberSaveable { mutableStateOf(0) }
+    var busy by rememberSaveable { mutableStateOf(false) }
     val resources = LocalResources.current
     val names = actions.joinToString(" + ") { resources.getString(it.labelRes()) }
     AlertDialog(
@@ -141,16 +143,34 @@ internal fun ManagerOverrideDialog(
                     viewModel.requestOverride(actions, scope, username, password, reason) { outcome ->
                         busy = false
                         when (outcome) {
-                            OverrideOutcome.APPROVED -> onApproved()
-                            OverrideOutcome.REASON_REQUIRED -> errorRes = R.string.override_err_reason
-                            OverrideOutcome.INVALID_CREDENTIALS -> errorRes = R.string.override_err_credentials
-                            OverrideOutcome.NOT_AUTHORIZED -> errorRes = R.string.override_err_not_authorized
+                            OverrideOutcome.APPROVED -> {
+                                onApproved()
+                            }
+
+                            OverrideOutcome.REASON_REQUIRED -> {
+                                errorRes = R.string.override_err_reason
+                            }
+
+                            OverrideOutcome.INVALID_CREDENTIALS -> {
+                                errorRes = R.string.override_err_credentials
+                            }
+
+                            OverrideOutcome.NOT_AUTHORIZED -> {
+                                errorRes = R.string.override_err_not_authorized
+                            }
+
                             OverrideOutcome.TOO_MANY_ATTEMPTS -> {
                                 lockedSeconds = viewModel.lockSecondsLeft(username)
                                 errorRes = R.string.override_err_locked
                             }
-                            OverrideOutcome.NOT_SIGNED_IN -> errorRes = R.string.override_err_not_signed_in
-                            OverrideOutcome.ERROR -> errorRes = R.string.override_err_generic
+
+                            OverrideOutcome.NOT_SIGNED_IN -> {
+                                errorRes = R.string.override_err_not_signed_in
+                            }
+
+                            OverrideOutcome.ERROR -> {
+                                errorRes = R.string.override_err_generic
+                            }
                         }
                     }
                 },

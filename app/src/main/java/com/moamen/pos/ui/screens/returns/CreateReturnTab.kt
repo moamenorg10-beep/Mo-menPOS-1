@@ -38,13 +38,14 @@ private const val RETURN_WINDOW_DAYS = 365L
 /**
  * Tab 1: Create New Return (تبويب مرتجع المبيعات)
  */
+@Suppress("LongMethod", "CyclomaticComplexMethod") // واجهة أو كتلة واحدة متسلسلة، تفرعات عرض الحالات
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun CreateReturnTab(
     viewModel: PosViewModel,
     orders: List<Order>,
     currency: String,
-    onReturnProcessed: (String) -> Unit,
+    onReturnProcessed: (String, Long) -> Unit,
 ) {
     val ordersViewModel: OrdersViewModel = koinViewModel()
     val returnsViewModel: ReturnsViewModel = koinViewModel()
@@ -53,7 +54,7 @@ fun CreateReturnTab(
     val oneYearAgo = remember { System.currentTimeMillis() - TimeUnit.DAYS.toMillis(RETURN_WINDOW_DAYS) }
     OrdersWindowEffect(ordersViewModel, "sales_return", if (searchQuery.isBlank()) oneYearAgo else 0L)
     // نفس فلاتر صفحة الإلغاء: قابلة للإرجاع (الافتراضي) / الكل / مرتجعة
-    var selectedFilter by remember { mutableStateOf(INVOICE_FILTER_ACTIVE) }
+    var selectedFilter by rememberSaveable { mutableStateOf(INVOICE_FILTER_ACTIVE) }
     val invoicePreview = rememberInvoicePreviewState()
     var showBarcodeScanner by rememberSaveable { mutableStateOf(false) }
     var selectedOrder by remember { mutableStateOf<Order?>(null) }
@@ -233,7 +234,7 @@ fun CreateReturnTab(
             shouldRestockBOM = shouldRestockBOM,
             viewModel = returnsViewModel,
             onDismiss = { showConfirmDialog = false },
-            onReturnProcessed = { receiptText ->
+            onReturnProcessed = { receiptText, returnId ->
                 // لا يوجد تبويب سجل بعد الآن: نفرّغ الاختيار حتى لا يُعاد إرسال نفس الكميات بالخطأ، ثم نعرض الإشعار
                 selectedOrder = null
                 orderItems = emptyList()
@@ -241,7 +242,7 @@ fun CreateReturnTab(
                 maxQuantities.clear()
                 decimalItemIds = emptySet()
                 customReason = ""
-                onReturnProcessed(receiptText)
+                onReturnProcessed(receiptText, returnId)
             },
         )
     }

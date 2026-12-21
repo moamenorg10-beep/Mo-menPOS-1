@@ -12,6 +12,7 @@ import com.moamen.pos.data.model.CustomerAddress
 import com.moamen.pos.data.model.CustomerPayment
 import com.moamen.pos.data.model.CustomerPhone
 import com.moamen.pos.data.model.Expense
+import com.moamen.pos.data.model.GapPlanTables
 import com.moamen.pos.data.model.HeldInvoice
 import com.moamen.pos.data.model.HeldInvoiceItem
 import com.moamen.pos.data.model.Ingredient
@@ -22,6 +23,7 @@ import com.moamen.pos.data.model.Product
 import com.moamen.pos.data.model.ProductAddon
 import com.moamen.pos.data.model.ProductAttribute
 import com.moamen.pos.data.model.ProductAttributeValue
+import com.moamen.pos.data.model.ProductBarcode
 import com.moamen.pos.data.model.ProductVariant
 import com.moamen.pos.data.model.PurchaseInvoice
 import com.moamen.pos.data.model.PurchaseItem
@@ -33,6 +35,8 @@ import com.moamen.pos.data.model.ReturnTransaction
 import com.moamen.pos.data.model.Shift
 import com.moamen.pos.data.model.ShiftStatus
 import com.moamen.pos.data.model.StockBatch
+import com.moamen.pos.data.model.StockCount
+import com.moamen.pos.data.model.StockCountLine
 import com.moamen.pos.data.model.StockMovement
 import com.moamen.pos.data.model.Supplier
 import com.moamen.pos.data.model.TaxRate
@@ -44,9 +48,12 @@ import com.moamen.pos.data.model.VariantRecipe
 /** الاستعادة الكاملة لقاعدة البيانات. جزء من PosDao (خطة التقسيم، المرحلة 3.1). */
 interface BackupDao :
     CartDraftDao,
+    GapPlanTablesDao,
     HeldInvoiceDao,
+    ProductBarcodeDao,
     PurchaseDao,
     ReturnsDao,
+    StockCountDao,
     TaxRateDao,
     UnitConversionDao,
     UserDao {
@@ -95,6 +102,10 @@ interface BackupDao :
         purchaseReturnTransactions: List<PurchaseReturnTransaction> = emptyList(),
         purchaseReturnItems: List<PurchaseReturnItem> = emptyList(),
         auditLogs: List<AuditLog> = emptyList(),
+        stockCounts: List<StockCount> = emptyList(),
+        stockCountLines: List<StockCountLine> = emptyList(),
+        gapPlan: GapPlanTables = GapPlanTables(),
+        productBarcodes: List<ProductBarcode> = emptyList(),
     ) {
         // Clear children before parents for foreign keys
         clearTablesForRestore(restoreExtendedData)
@@ -130,6 +141,12 @@ interface BackupDao :
             }
         val cleanVariants = productVariants.map { it.copy(barcode = firstUseBarcode(it.barcode)) }
         val cleanUnitConversions = unitConversions.map { it.copy(barcode = firstUseBarcode(it.barcode)) }
+        // الباركودات الإضافية بعد الأساسية: من يتعارض مع باركود سبقه (أو تكرر، أو منتجه غير موجود) يُهمل
+        val productIds = cleanProducts.map { it.id }.toSet()
+        val cleanProductBarcodes =
+            productBarcodes
+                .filter { it.productId in productIds }
+                .mapNotNull { row -> firstUseBarcode(row.barcode)?.let { row.copy(barcode = it) } }
 
         // وردية OPEN واحدة فقط (مشغّلات trg_shifts_single_open_*): نسخة قديمة قد تحوي أكثر من واحدة.
         // تبقى الأحدث مفتوحة وتُغلق البقية تلقائياً كي لا تفشل الاستعادة.
@@ -217,13 +234,14 @@ interface BackupDao :
             customerAddresses = customerAddresses,
             cleanPayments = cleanPayments,
             suppliers = suppliers,
-            ingredients = ingredients,
+            ingredients = ingredients.map { it.copy(supplierId = it.supplierId?.takeIf { id -> id in supplierIds }) },
             cleanUnitConversions = cleanUnitConversions,
             taxRates = taxRates,
             categories = categories,
             stockMovements = stockMovements,
             stockBatches = stockBatches,
             cleanProducts = cleanProducts,
+            cleanProductBarcodes = cleanProductBarcodes,
             productAddons = productAddons,
             recipes = recipes,
             productAttributes = productAttributes,
@@ -232,6 +250,12 @@ interface BackupDao :
             variantAttributeValues = variantAttributeValues,
             variantRecipes = variantRecipes,
         )
+
+        // مستندات الجرد: البنود تتبع رأسها (لا مفتاح أجنبي للصنف عمداً، اللقطة تكفي)
+        val countIds = stockCounts.map { it.id }.toSet()
+        if (stockCounts.isNotEmpty()) insertStockCounts(stockCounts)
+        stockCountLines.filter { it.countId in countIds }.takeIf { it.isNotEmpty() }?.let { insertStockCountLines(it) }
+        restoreGapPlanBeforeOrders(gapPlan, cleanProducts.map { it.id }.toSet(), categoryIds, customerIds)
 
         // 2. Orders & Order Items (depend on shifts, customers, products, ingredients)
         // 3. Financial & operational records
@@ -242,6 +266,7 @@ interface BackupDao :
             cleanExpenses = cleanExpenses,
             cleanCashTransactions = cleanCashTransactions,
         )
+        restoreGapPlanAfterOrders(gapPlan, orderIds, cleanPayments.map { it.id }.toSet())
 
         // 4. Extended tables (purchases, returns, held invoices)
         if (restoreExtendedData) {
@@ -270,14 +295,29 @@ interface BackupDao :
 
 private suspend fun BackupDao.clearTablesForRestore(restoreExtendedData: Boolean) {
     clearCartDraftRow() // المسودة خاصة بالجهاز وبمعرّفات القاعدة القديمة: ما ترجعش بعد الاستعادة أو التهيئة
+    // جداول خطة Aronium: الأبناء أولاً (تتبع الطلبات والعملاء والمنتجات) ثم الآباء.
+    deleteAllCustomerPaymentAllocations()
+    deleteAllOrderPayments()
+    deleteAllCustomerDiscounts()
+    deleteAllPromotionItems()
+    deleteAllPriceListItems()
+    deleteAllTableClaims()
+    deleteAllPromotions()
+    deleteAllPriceLists()
+    deleteAllPaymentTypes()
+    deleteAllCustomerGroups()
+    deleteAllLoyaltyTiers()
     deleteAllCustomerPhones()
     deleteAllCustomerAddresses()
     deleteAllCustomerPayments()
     deleteAllUnitConversions()
+    deleteAllProductBarcodes()
     deleteAllHeldInvoiceItems()
     deleteAllHeldInvoices()
     deleteAllReturnItems()
     deleteAllReturnTransactions()
+    deleteAllStockCountLines()
+    deleteAllStockCounts()
     deleteAllPurchaseReturnItems()
     deleteAllPurchaseReturnTransactions()
     deleteAllPurchaseItems()
@@ -323,6 +363,7 @@ private suspend fun BackupDao.insertRestoredParentTables(
     stockMovements: List<StockMovement>,
     stockBatches: List<StockBatch>,
     cleanProducts: List<Product>,
+    cleanProductBarcodes: List<ProductBarcode>,
     productAddons: List<ProductAddon>,
     recipes: List<Recipe>,
     productAttributes: List<ProductAttribute>,
@@ -345,6 +386,7 @@ private suspend fun BackupDao.insertRestoredParentTables(
     if (stockMovements.isNotEmpty()) restoreStockMovementRows(stockMovements)
     if (stockBatches.isNotEmpty()) restoreStockBatchRows(stockBatches)
     if (cleanProducts.isNotEmpty()) restoreProductRows(cleanProducts)
+    if (cleanProductBarcodes.isNotEmpty()) insertProductBarcodes(cleanProductBarcodes)
     if (productAddons.isNotEmpty()) insertProductAddons(productAddons)
     if (recipes.isNotEmpty()) insertRecipes(recipes)
     if (productAttributes.isNotEmpty()) restoreProductAttributeRows(productAttributes)
@@ -386,4 +428,61 @@ private suspend fun BackupDao.insertRestoredExtendedData(
     if (cleanReturnItems.isNotEmpty()) insertReturnItems(cleanReturnItems)
     heldInvoices.forEach { insertHeldInvoice(it) }
     if (heldInvoiceItems.isNotEmpty()) insertHeldInvoiceItems(heldInvoiceItems)
+}
+
+/**
+ * جداول خطة Aronium التي لا تتبع الطلبات: آباؤها ثم أبناؤها التي تتبع المنتجات والتصنيفات والعملاء (أُدرجوا قبلها).
+ * ما أبوه أو هدفه الإلزامي مفقود يُهمل، فلا يتسع خصم بفقدان هدفه ولا تبقى مراجع يتيمة.
+ */
+private suspend fun BackupDao.restoreGapPlanBeforeOrders(
+    g: GapPlanTables,
+    productIds: Set<Long>,
+    categoryIds: Set<Long>,
+    customerIds: Set<Long>,
+) {
+    if (g.customerGroups.isNotEmpty()) insertCustomerGroups(g.customerGroups)
+    if (g.loyaltyTiers.isNotEmpty()) insertLoyaltyTiers(g.loyaltyTiers)
+    if (g.priceLists.isNotEmpty()) insertPriceLists(g.priceLists)
+    if (g.promotions.isNotEmpty()) insertPromotions(g.promotions)
+    if (g.paymentTypes.isNotEmpty()) insertPaymentTypes(g.paymentTypes)
+    if (g.tableClaims.isNotEmpty()) insertTableClaims(g.tableClaims)
+
+    val promotionIds = g.promotions.map { it.id }.toSet()
+    val priceListIds = g.priceLists.map { it.id }.toSet()
+    val groupIds = g.customerGroups.map { it.id }.toSet()
+    val promotionItems =
+        g.promotionItems
+            .filter { it.promotionId in promotionIds }
+            .mapNotNull { item ->
+                val productId = item.productId?.takeIf { it in productIds }
+                val categoryId = item.categoryId?.takeIf { it in categoryIds }
+                if (productId == null && categoryId == null) null else item.copy(productId = productId, categoryId = categoryId)
+            }
+    if (promotionItems.isNotEmpty()) insertPromotionItems(promotionItems)
+    val priceListItems = g.priceListItems.filter { it.priceListId in priceListIds && it.productId in productIds }
+    if (priceListItems.isNotEmpty()) insertPriceListItems(priceListItems)
+    val discounts =
+        g.customerDiscounts.mapNotNull { d ->
+            val customerId = d.customerId?.takeIf { it in customerIds }
+            val groupId = d.groupId?.takeIf { it in groupIds }
+            val targetKept = (d.productId?.let { it in productIds } ?: true) && (d.categoryId?.let { it in categoryIds } ?: true)
+            if (!targetKept || (customerId == null && groupId == null)) null else d.copy(customerId = customerId, groupId = groupId)
+        }
+    if (discounts.isNotEmpty()) insertCustomerDiscounts(discounts)
+}
+
+/** دفعات الفواتير وتوزيعات السداد: تتبع الطلبات (ودفعات العملاء) وأنواع الدفع، فتُدرج بعد الطلبات. */
+private suspend fun BackupDao.restoreGapPlanAfterOrders(
+    g: GapPlanTables,
+    orderIds: Set<Long>,
+    customerPaymentIds: Set<Long>,
+) {
+    val typeIds = g.paymentTypes.map { it.id }.toSet()
+    val orderPayments =
+        g.orderPayments
+            .filter { it.orderId in orderIds }
+            .map { it.copy(paymentTypeId = it.paymentTypeId?.takeIf { id -> id in typeIds }) }
+    if (orderPayments.isNotEmpty()) insertOrderPayments(orderPayments)
+    val allocations = g.customerPaymentAllocations.filter { it.orderId in orderIds && it.customerPaymentId in customerPaymentIds }
+    if (allocations.isNotEmpty()) insertCustomerPaymentAllocations(allocations)
 }

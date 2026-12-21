@@ -40,9 +40,7 @@ import com.moamen.pos.ui.icons.QrCodeScanner
 import com.moamen.pos.ui.icons.Restaurant
 import com.moamen.pos.ui.icons.ShoppingCart
 import com.moamen.pos.ui.icons.VolumeUp
-import com.moamen.pos.ui.icons.Warning
 import com.moamen.pos.ui.theme.Amber500
-import com.moamen.pos.ui.theme.Amber600
 import com.moamen.pos.ui.theme.Emerald500
 import com.moamen.pos.ui.theme.Emerald600
 import com.moamen.pos.ui.theme.Indigo500
@@ -330,16 +328,8 @@ fun LazyListScope.AppSettingsPosSection(
                 }
                 HorizontalDivider(color = Slate100)
 
-                // السماح بالبيع بالسالب
-                FeatureToggleItem(
-                    title = stringResource(R.string.appsettings_app_settings_pos_10),
-                    description = stringResource(R.string.appsettings_app_settings_pos_33),
-                    icon = Icons.Default.Warning,
-                    iconColor = Amber600,
-                    checked = settings.allowNegativeStock,
-                    onCheckedChange = { applyAndSave(settings.copy(allowNegativeStock = it)) },
-                    testTag = "toggle_negative_stock",
-                )
+                // البيع عند نفاد الرصيد: مسموح / ممنوع / بإذن مدير
+                OutOfStockPolicyItem(settings, applyAndSave)
             }
         }
     }

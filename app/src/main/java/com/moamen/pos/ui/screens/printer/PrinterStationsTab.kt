@@ -32,6 +32,7 @@ import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -80,9 +81,9 @@ fun PrinterStationsTab(
 ) {
     val context = LocalContext.current
     var extras by remember { mutableStateOf(PrintStationStore.loadExtras(context)) }
-    var showEditor by remember { mutableStateOf(false) }
+    var showEditor by rememberSaveable { mutableStateOf(false) }
     var editing by remember { mutableStateOf<PrintStation?>(null) }
-    var showDiscovery by remember { mutableStateOf(false) }
+    var showDiscovery by rememberSaveable { mutableStateOf(false) }
     var suggested by remember { mutableStateOf<PrintStation?>(null) }
     var pendingDelete by remember { mutableStateOf<PrintStation?>(null) }
     var table by remember { mutableStateOf(PrintRoutingStore.load(context).pruned(extras.map { it.id }.toSet())) }

@@ -22,7 +22,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -50,8 +50,8 @@ fun ItemDiscountDialog(
     onRemoveDiscount: () -> Unit,
     onDismiss: () -> Unit,
 ) {
-    var discountType by remember { mutableStateOf(if (item.itemDiscountType != DiscountType.NONE) item.itemDiscountType else DiscountType.PERCENTAGE) }
-    var discountValueInput by remember { mutableStateOf(if (item.itemDiscountValue > 0) item.itemDiscountValue.toString() else "10") }
+    var discountType by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(if (item.itemDiscountType != DiscountType.NONE) item.itemDiscountType else DiscountType.PERCENTAGE) }
+    var discountValueInput by rememberSaveable { mutableStateOf(if (item.itemDiscountValue > 0) item.itemDiscountValue.toString() else "10") }
 
     ResponsiveDialog(onDismissRequest = onDismiss) {
         Card(
@@ -152,8 +152,8 @@ fun OrderDiscountDialog(
     onClearDiscount: () -> Unit,
     onDismiss: () -> Unit,
 ) {
-    var discountType by remember { mutableStateOf(if (currentType != DiscountType.NONE) currentType else DiscountType.PERCENTAGE) }
-    var discountValueInput by remember { mutableStateOf(if (currentValue > 0) currentValue.toString() else "10") }
+    var discountType by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(if (currentType != DiscountType.NONE) currentType else DiscountType.PERCENTAGE) }
+    var discountValueInput by rememberSaveable { mutableStateOf(if (currentValue > 0) currentValue.toString() else "10") }
 
     ResponsiveDialog(onDismissRequest = onDismiss) {
         Card(

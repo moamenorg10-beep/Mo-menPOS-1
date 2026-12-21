@@ -16,6 +16,9 @@ import com.moamen.pos.data.model.Recipe
 import com.moamen.pos.data.model.RecipeDetail
 import com.moamen.pos.data.model.RemovalOutcome
 import com.moamen.pos.data.model.StockItem
+import com.moamen.pos.domain.catalog.CategoryNode
+import com.moamen.pos.domain.catalog.CategoryTree
+import com.moamen.pos.domain.catalog.ParentCheck
 import kotlinx.coroutines.flow.Flow
 
 /** المنتجات والفئات والإضافات. جزء من PosDao (خطة التقسيم، المرحلة 3.1). */
@@ -224,17 +227,48 @@ interface CatalogDao :
         val keep = if (clash.id < current.id) clash else current
         val drop = if (clash.id < current.id) current else clash
         moveProductsToCategory(drop.id, keep.id)
+        // فروع المكررة تنتقل إلى الباقية؛ وأب الباقية إن كان هو المكررة يصير أب المكررة (أو جذراً)
+        moveChildCategories(drop.id, keep.id)
+        val keepParent =
+            (if (keep.parentId == drop.id) drop.parentId else keep.parentId)?.takeIf { it != keep.id && it != drop.id }
         updateCategory(drop.copy(name = "${drop.name}~محذوفة-${drop.uuid.take(8)}", deletedAt = System.currentTimeMillis()))
-        updateCategory(keep.copy(name = name))
+        updateCategory(keep.copy(name = name, parentId = keepParent))
         return countProductsInCategory(keep.id)
     }
 
     /** يفصل منتجات الفئة (categoryId = NULL) ثم يحذفها. يرجع عدد المنتجات التي فُصلت. */
     @Transaction
     suspend fun deleteCategoryDetachingProducts(categoryId: Long): Int {
+        // أبناؤها الفرعيون يصعدون إلى أبيها (أو يصيرون جذوراً) بدل أن يبقوا مشيرين إلى صف محذوف
+        val parent = getCategoryById(categoryId)?.parentId?.takeIf { it != categoryId }
+        moveChildCategories(categoryId, parent)
         val moved = moveProductsToCategory(categoryId, null)
         deleteCategory(categoryId)
         return moved
+    }
+
+    /** ينقل الفئات الفرعية لـ[fromId] إلى أب جديد ([toId] = null: جذور). */
+    @Query("UPDATE categories SET parentId = :toId WHERE parentId = :fromId")
+    suspend fun moveChildCategories(
+        fromId: Long,
+        toId: Long?,
+    )
+
+    /**
+     * يجعل [parentId] أباً للفئة [categoryId] (null = جذر) بعد التحقق من الدورات والعمق
+     * ([CategoryTree.checkParent]). يرجع [ParentCheck.OK] وقد حُفظ التغيير، وإلا لا يُكتب شيء.
+     */
+    @Transaction
+    suspend fun setCategoryParent(
+        categoryId: Long,
+        parentId: Long?,
+    ): ParentCheck {
+        val live = getAllCategoriesSync()
+        val current = live.firstOrNull { it.id == categoryId } ?: return ParentCheck.MISSING_PARENT
+        val nodes = live.map { CategoryNode(it.id, it.parentId, it.name) }
+        val verdict = CategoryTree.checkParent(nodes, categoryId, parentId)
+        if (verdict == ParentCheck.OK && current.parentId != parentId) updateCategory(current.copy(parentId = parentId))
+        return verdict
     }
 
     @Query("SELECT * FROM products WHERE categoryId = :categoryId AND isActive = 1 AND deletedAt IS NULL ORDER BY name ASC")
@@ -243,8 +277,24 @@ interface CatalogDao :
     @Query("SELECT * FROM products WHERE id = :id")
     suspend fun getProductById(id: Long): Product?
 
-    @Query("SELECT * FROM products WHERE barcode = :barcode AND isActive = 1 AND deletedAt IS NULL LIMIT 1")
+    /** المنتج بباركوده الأساسي أو بأحد باركوداته الإضافية (`product_barcodes`)؛ الأساسي يتقدم عند الالتباس. */
+    @Query(
+        "SELECT * FROM products WHERE isActive = 1 AND deletedAt IS NULL AND (barcode = :barcode OR id IN " +
+            "(SELECT productId FROM product_barcodes WHERE barcode = :barcode AND deletedAt IS NULL)) " +
+            "ORDER BY (barcode = :barcode) DESC LIMIT 1",
+    )
     suspend fun getProductByBarcode(barcode: String): Product?
+
+    /** منتج بالميزان برمز PLU مطبَّع (بلا أصفار بادئة). */
+    @Query("SELECT * FROM products WHERE scalePlu = :plu AND isActive = 1 AND deletedAt IS NULL ORDER BY id ASC LIMIT 1")
+    suspend fun getProductByScalePlu(plu: String): Product?
+
+    /** عدد المنتجات النشطة الأخرى التي تحمل رمز الميزان المطبَّع نفسه؛ أكبر من صفر = الرمز مستعمل. */
+    @Query("SELECT COUNT(*) FROM products WHERE scalePlu = :plu AND id != :exceptProductId AND isActive = 1 AND deletedAt IS NULL")
+    suspend fun countOtherProductsWithScalePlu(
+        plu: String,
+        exceptProductId: Long,
+    ): Int
 
     /** المنتجات النشطة المرتبطة بمادة مخزن (حدّ 2 يكفي لمعرفة هل الربط وحيد أم ملتبس). للكاشير عند مسح باركود وحدة تحويل. */
     @Query("SELECT * FROM products WHERE stockItemId = :stockItemId AND isActive = 1 AND deletedAt IS NULL ORDER BY id ASC LIMIT 2")

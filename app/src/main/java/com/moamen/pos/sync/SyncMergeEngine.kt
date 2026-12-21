@@ -59,6 +59,13 @@ class SyncMergeEngine(
             "shifts",
             "product_attributes",
             "tax_rates",
+            // جداول خطة Aronium التي يشير إليها غيرها بمفتاح أجنبي (العملاء والبنود) فتسبقه
+            "price_lists",
+            "customer_groups",
+            "promotions",
+            "payment_types",
+            "loyalty_tiers",
+            "table_claims",
             // المستوى 1: تتبع المستوى 0
             "product_attribute_values",
             "products",
@@ -68,12 +75,17 @@ class SyncMergeEngine(
             "product_addons",
             "recipes",
             "unit_conversions",
+            "product_barcodes",
             "customers",
             // المستوى 3: تتبع المتغيرات والعملاء
             "variant_attribute_values",
             "variant_recipes",
             "customer_phones",
             "customer_addresses",
+            // تتبع المنتجات والتصنيفات والعملاء والعروض وقوائم الأسعار
+            "promotion_items",
+            "price_list_items",
+            "customer_discounts",
             // المستوى 4: مستندات رئيسية
             "purchase_invoices",
             "orders",
@@ -84,10 +96,12 @@ class SyncMergeEngine(
             "purchase_return_transactions",
             "expenses",
             "customer_payments",
+            "order_payments",
             // المستوى 6: بنود الإرجاع ومكونات الطلب
             "order_item_ingredients",
             "return_items",
             "purchase_return_items",
+            "customer_payment_allocations",
             // المستوى 7: حركات المخزون والصندوق (تتبع كل ما سبق)
             "stock_movements",
             "cash_transactions",

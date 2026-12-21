@@ -36,6 +36,7 @@ import androidx.compose.ui.unit.sp
 import com.moamen.pos.R
 import com.moamen.pos.data.CategoryNames
 import com.moamen.pos.data.model.Category
+import com.moamen.pos.domain.catalog.ParentCheck
 import com.moamen.pos.ui.icons.Warning
 import com.moamen.pos.ui.theme.PosDanger
 import com.moamen.pos.ui.theme.PosPrimary
@@ -51,9 +52,13 @@ fun AddEditCategoryDialog(
     viewModel: ProductsViewModel,
     categoryToEdit: Category? = null,
     onDismiss: () -> Unit,
+    allCategories: List<Category> = emptyList(),
+    nestedEnabled: Boolean = false,
 ) {
     val context = LocalContext.current
     val isEditMode = categoryToEdit != null
+    var parentId by remember(categoryToEdit) { mutableStateOf(categoryToEdit?.parentId) }
+    val parentOptions = remember(allCategories, categoryToEdit) { parentCandidates(allCategories, categoryToEdit) }
 
     var categoryName by remember(categoryToEdit) {
         mutableStateOf(categoryToEdit?.name.orEmpty())
@@ -65,6 +70,20 @@ fun AddEditCategoryDialog(
         mutableStateOf(categoryToEdit?.hasAddons ?: false)
     }
     var errorMessage by remember { mutableStateOf<String?>(null) }
+
+    // بعد حفظ الفئة: يُضبط أبوها (إن تغيّر والوحدة مفعّلة) ثم يُنفَّذ [done]؛ الرفض يُظهر سببه ويبقي الحوار
+    fun applyParent(
+        name: String,
+        done: () -> Unit,
+    ) {
+        if (!nestedEnabled || parentId == categoryToEdit?.parentId) {
+            done()
+            return
+        }
+        viewModel.setCategoryParent(name, parentId) { check ->
+            if (check == null || check == ParentCheck.OK) done() else errorMessage = context.getString(parentCheckMessage(check))
+        }
+    }
 
     AlertDialog(
         onDismissRequest = onDismiss,
@@ -101,6 +120,8 @@ fun AddEditCategoryDialog(
                     supportingText = errorMessage?.let { { Text(it, color = MaterialTheme.colorScheme.error) } },
                     shape = RoundedCornerShape(8.dp),
                 )
+
+                if (nestedEnabled) CategoryParentPicker(parentOptions, parentId) { parentId = it }
 
                 // خيار دعم الوزن / الكميات العشرية
                 Row(
@@ -179,20 +200,20 @@ fun AddEditCategoryDialog(
                                             "تم تحديث الفئة وتحديث $updatedProducts منتج",
                                             Toast.LENGTH_SHORT,
                                         ).show()
-                                    onDismiss()
+                                    applyParent(trimmedName, onDismiss)
                                 }
                             }
                         } else {
                             viewModel.addCategoryWithFlags(trimmedName, allowDecimals, hasAddons) {
                                 Toast.makeText(context, "تم حفظ تعديلات الفئة", Toast.LENGTH_SHORT).show()
-                                onDismiss()
+                                applyParent(trimmedName, onDismiss)
                             }
                         }
                     } else {
                         viewModel.addCategoryWithFlags(trimmedName, allowDecimals, hasAddons) { success ->
                             if (success) {
                                 Toast.makeText(context, "تمت إضافة الفئة بنجاح", Toast.LENGTH_SHORT).show()
-                                onDismiss()
+                                applyParent(trimmedName, onDismiss)
                             } else {
                                 errorMessage = "اسم غير مسموح أو مسجل مسبقاً"
                             }

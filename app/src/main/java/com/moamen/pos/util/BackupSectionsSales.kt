@@ -67,6 +67,9 @@ internal fun readOrders(root: JSONObject): MutableList<Order> {
                     tableNumber = TableNumbers.normalize(optStringOrNull(obj, "tableNumber")),
                     prepSecondsOverride = optNonNegativeIntOrNull(obj, "prepSecondsOverride"),
                     taxExempt = obj.optBoolean("taxExempt", false),
+                    roundingAdjustment = obj.optLong("roundingAdjustment", 0L),
+                    publicNote = obj.optString("publicNote", ""),
+                    internalNote = obj.optString("internalNote", ""),
                 ),
             )
         }
@@ -109,6 +112,11 @@ internal fun readOrderItems(root: JSONObject): MutableList<OrderItem> {
                     taxNetAmount = optMoney(obj, "taxNetAmount"),
                     taxAmount = optMoney(obj, "taxAmount"),
                     priceIncludesTax = obj.optBoolean("priceIncludesTax", false),
+                    originalUnitPrice = optMoney(obj, "originalUnitPrice"),
+                    promotionId = optLongOrNull(obj, "promotionId"),
+                    promotionName = obj.optString("promotionName", ""),
+                    promotionDiscountAmount = optMoney(obj, "promotionDiscountAmount"),
+                    customerDiscountAmount = optMoney(obj, "customerDiscountAmount"),
                 ),
             )
         }

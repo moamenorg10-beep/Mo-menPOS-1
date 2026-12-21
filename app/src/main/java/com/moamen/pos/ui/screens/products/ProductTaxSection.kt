@@ -15,7 +15,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -42,7 +42,7 @@ fun ProductTaxSection(
     val enabled by viewModel.multiRateEnabled.collectAsStateWithLifecycle()
     val rates by viewModel.rates.collectAsStateWithLifecycle()
     if (!enabled) return
-    var expanded by remember { mutableStateOf(false) }
+    var expanded by rememberSaveable { mutableStateOf(false) }
     val usable = rates.filter { it.isActive || it.id == choice.taxRateId }
     val selected: TaxRate? = usable.firstOrNull { it.id == choice.taxRateId }
     val defaultLabel = stringResource(R.string.product_tax_rate_default)

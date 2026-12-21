@@ -170,6 +170,10 @@ internal class VariantRecipeOperations(
         }
         scope.launch {
             try {
+                if (repository.scalePluInUse(product.scalePlu)) {
+                    withContext(Dispatchers.Main) { onResult(false, SCALE_PLU_TAKEN_ERROR) }
+                    return@launch
+                }
                 val productId = repository.createProductWithVariants(product, attributes, variants, categoryName)
                 withContext(Dispatchers.Main) {
                     onResult(

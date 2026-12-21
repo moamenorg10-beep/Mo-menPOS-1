@@ -1,5 +1,6 @@
 package com.moamen.pos.ui.screens.returns
 
+import android.widget.Toast
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -33,6 +34,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -59,6 +61,7 @@ fun ReturnsScreen(
     viewModel: PosViewModel,
     onBack: () -> Unit,
 ) {
+    val context = LocalContext.current
     val ordersViewModel: OrdersViewModel = koinViewModel()
     val suppliersViewModel: SuppliersViewModel = koinViewModel()
     var selectedTab by remember { mutableIntStateOf(0) }
@@ -67,6 +70,7 @@ fun ReturnsScreen(
     val purchaseInvoices by suppliersViewModel.purchaseInvoices.collectAsStateWithLifecycle()
 
     var receiptToView by remember { mutableStateOf<String?>(null) }
+    var returnIdToView by remember { mutableStateOf<Long?>(null) }
 
     Scaffold(
         topBar = {
@@ -191,8 +195,9 @@ fun ReturnsScreen(
                         viewModel = viewModel,
                         orders = orders,
                         currency = appSettings.currencySymbol,
-                        onReturnProcessed = { receiptText ->
+                        onReturnProcessed = { receiptText, returnId ->
                             // يُعرض إشعار المرتجع فوراً؛ وتبقى الإشعارات السابقة متاحة من الاستعلامات والتقارير
+                            returnIdToView = returnId
                             receiptToView = receiptText
                         },
                     )
@@ -211,9 +216,17 @@ fun ReturnsScreen(
 
     // Receipt View / Thermal Print Dialog
     receiptToView?.let { receipt ->
+        val returnId = returnIdToView
         ReceiptDialog(
             receiptText = receipt,
-            onDismiss = { receiptToView = null },
+            onPrintReceipt =
+                returnId?.let { id ->
+                    { viewModel.printReturnVoucher(id) { _, msg -> Toast.makeText(context, msg, Toast.LENGTH_SHORT).show() } }
+                },
+            onDismiss = {
+                receiptToView = null
+                returnIdToView = null
+            },
         )
     }
 }

@@ -235,6 +235,7 @@ internal fun appendStockAuditBackupSections(
         obj.put("allowDecimalQty", item.allowDecimalQty)
         obj.put("hasAddons", item.hasAddons)
         obj.put("sortOrder", item.sortOrder)
+        obj.put("parentId", item.parentId ?: JSONObject.NULL)
         obj.put("deletedAt", item.deletedAt ?: JSONObject.NULL)
         obj.put("updatedAt", item.updatedAt)
         obj.put("hlc", item.hlc)

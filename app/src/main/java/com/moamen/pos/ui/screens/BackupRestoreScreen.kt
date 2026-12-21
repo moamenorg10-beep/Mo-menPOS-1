@@ -102,12 +102,12 @@ fun BackupRestoreScreen(
 
     // State for temporary content to save
     var pendingExportContent by remember { mutableStateOf<String?>(null) }
-    var pendingExportMimeType by remember { mutableStateOf("application/json") }
+    var pendingExportMimeType by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf("application/json") }
     // State for restore confirmation
     var pendingRestoreJson by remember { mutableStateOf<String?>(null) }
-    var showRestoreConfirmDialog by remember { mutableStateOf(false) }
-    var showEncryptPasswordDialog by remember { mutableStateOf(false) }
-    var showDecryptPasswordDialog by remember { mutableStateOf(false) }
+    var showRestoreConfirmDialog by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
+    var showEncryptPasswordDialog by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
+    var showDecryptPasswordDialog by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
     var passwordInput by remember { mutableStateOf("") }
     var pendingEnvelope by remember { mutableStateOf<String?>(null) }
 

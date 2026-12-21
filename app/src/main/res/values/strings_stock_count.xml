@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- وحدات الإعدادات -->
+    <string name="settings_stock_count_title">جرد المخزون بمستند</string>
+    <string name="settings_stock_count_desc">مستند جرد بتاريخ محدد: امسح الباركود لتعدّ الكميات، وعند الاعتماد تُسجَّل الفروق كتسويات في سجل المخزون</string>
+    <string name="settings_reorder_title">تقرير إعادة الطلب</string>
+    <string name="settings_reorder_desc">الأصناف التي رصيدها أقل من الكمية المفضّلة، مجمّعة حسب المورد بالكمية المطلوبة للوصول إليها</string>
+
+    <!-- سياسة البيع عند نفاد الرصيد -->
+    <string name="out_of_stock_policy_title">البيع عند نفاد الرصيد</string>
+    <string name="out_of_stock_policy_allow">مسموح</string>
+    <string name="out_of_stock_policy_block">ممنوع</string>
+    <string name="out_of_stock_policy_override">يحتاج إذن مدير</string>
+    <!-- مستند الجرد: الطباعة -->
+    <string name="sc_doc_title">جرد مخزون رقم %1$s</string>
+    <string name="sc_col_expected">المتوقع</string>
+    <string name="sc_col_counted">المعدود</string>
+    <string name="sc_col_diff">الفرق</string>
+    <string name="sc_col_diff_value">قيمة الفرق</string>
+    <string name="sc_lbl_date">تاريخ الجرد</string>
+    <string name="sc_lbl_status">الحالة</string>
+    <string name="sc_lbl_lines">أصناف في المستند</string>
+    <string name="sc_lbl_counted">أصناف معدودة</string>
+    <string name="sc_lbl_uncounted">أصناف لم تُعدّ</string>
+    <string name="sc_lbl_net_value">صافي قيمة الفروق</string>
+    <string name="sc_status_draft">مسودة</string>
+    <string name="sc_status_approved">معتمد</string>
+    <string name="sc_note_draft">المتوقع في المسودة يتغير حتى الاعتماد. الأصناف التي لم تُعدّ لا تُسوّى.</string>
+    <string name="sc_period_date">الجرد بتاريخ %1$s</string>
+
+    <!-- إعادة الطلب: الطباعة -->
+    <string name="ro_doc_title">طلب شراء مقترح</string>
+    <string name="ro_doc_title_supplier">طلب شراء مقترح: %1$s</string>
+    <string name="ro_no_supplier">بلا مورد محدد</string>
+    <string name="ro_col_balance">الرصيد</string>
+    <string name="ro_col_preferred">المفضّلة</string>
+    <string name="ro_col_required">المطلوب</string>
+    <string name="ro_empty">لا أصناف تحتاج إعادة طلب. حدّد «الكمية المفضّلة» لكل صنف من شاشة حد التنبيه.</string>
+    <!-- مستند الجرد: الشاشات -->
+    <string name="sc_title">جرد المخزون</string>
+    <string name="sc_back">رجوع</string>
+    <string name="sc_new">جرد جديد</string>
+    <string name="sc_empty">لا توجد مستندات جرد بعد</string>
+    <string name="sc_list_row">%1$s · %2$s</string>
+    <string name="sc_list_by">بواسطة %1$s</string>
+    <string name="sc_new_title">مستند جرد جديد</string>
+    <string name="sc_date_now">الآن</string>
+    <string name="sc_date_yesterday">نهاية أمس</string>
+    <string name="sc_date_custom">تاريخ آخر</string>
+    <string name="sc_date_field">التاريخ (yyyy/MM/dd)</string>
+    <string name="sc_date_hint">المتوقع يُحسب بمبيعات ومشتريات حتى نهاية هذا اليوم فقط</string>
+    <string name="sc_date_invalid">اكتب التاريخ بالصيغة 2026/12/31</string>
+    <string name="sc_note_field">ملاحظة (اختياري)</string>
+    <string name="sc_create">إنشاء</string>
+    <string name="sc_cancel">إلغاء</string>
+    <string name="sc_scan_field">باركود أو اسم الصنف</string>
+    <string name="sc_scan_camera">مسح بالكاميرا</string>
+    <string name="sc_add_all">إضافة كل الأصناف</string>
+    <string name="sc_print">طباعة</string>
+    <string name="sc_approve">اعتماد الجرد</string>
+    <string name="sc_delete">حذف المسودة</string>
+    <string name="sc_no_lines">امسح باركود صنف أو ابحث باسمه لبدء العد</string>
+    <string name="sc_line_expected">المتوقع: %1$s</string>
+    <string name="sc_line_counted">المعدود: %1$s</string>
+    <string name="sc_line_not_counted">لم يُعدّ</string>
+    <string name="sc_line_diff">الفرق: %1$s</string>
+    <string name="sc_edit_title">الكمية المعدودة: %1$s</string>
+    <string name="sc_edit_field">الكمية (%1$s)</string>
+    <string name="sc_edit_invalid">كمية غير صالحة</string>
+    <string name="sc_edit_save">حفظ</string>
+    <string name="sc_edit_clear">إلغاء العد</string>
+    <string name="sc_edit_remove">إزالة من المستند</string>
+    <string name="sc_approve_title">اعتماد الجرد؟</string>
+    <string name="sc_approve_body">تُسجَّل فروق %1$d صنف معدود كتسويات في سجل المخزون، ولا يمكن التراجع عنها. الأصناف التي لم تُعدّ (%2$d) لا تتغير.</string>
+    <string name="sc_delete_title">حذف المسودة؟</string>
+    <string name="sc_delete_body">يُحذف المستند %1$s بكل ما عُدّ فيه.</string>
+    <string name="sc_confirm">تأكيد</string>
+    <string name="sc_msg_scanned">%1$s: %2$s</string>
+    <string name="sc_msg_not_found">باركود غير معروف</string>
+    <string name="sc_msg_denied">ليست لديك صلاحية لهذه العملية</string>
+    <string name="sc_msg_approved">اعتُمد الجرد وسُجلت %1$d تسوية</string>
+    <string name="sc_msg_not_draft">المستند معتمد سابقاً</string>
+    <string name="sc_msg_nothing_counted">لم يُعدّ أي صنف بعد</string>
+    <string name="sc_msg_items_missing">أصناف لم تعد موجودة: %1$s</string>
+    <string name="sc_msg_newer">جُرد بتاريخ أحدث أو مساوٍ: %1$s</string>
+    <string name="sc_msg_all_added">أُضيف %1$d صنف</string>
+    <string name="sc_names_separator">، </string>
+
+    <!-- إعادة الطلب: الشاشات -->
+    <string name="ro_title">إعادة الطلب</string>
+    <string name="ro_group_title">%1$s (%2$d)</string>
+    <string name="ro_line">%1$s: الرصيد %2$s، المطلوب %3$s</string>
+    <string name="ro_print_supplier">طباعة طلب هذا المورد</string>
+    <string name="ro_close">إغلاق</string>
+    <string name="ro_threshold_preferred">الكمية المفضّلة (%1$s)</string>
+    <string name="ro_threshold_preferred_hint">عند نزول الرصيد عنها يظهر الصنف في تقرير إعادة الطلب</string>
+    <string name="ro_threshold_supplier">المورد</string>
+    <string name="ro_threshold_no_supplier">بلا مورد</string>
+    <!-- معالج الاستيراد -->
+    <string name="import_title">استيراد من ملف</string>
+    <string name="import_step">الخطوة %1$d من 4: %2$s</string>
+    <string name="import_step_pick">اختيار الملف</string>
+    <string name="import_step_map">ربط الأعمدة</string>
+    <string name="import_step_preview">المعاينة</string>
+    <string name="import_step_done">النتيجة</string>
+    <string name="import_target_label">ما الذي تستورده؟</string>
+    <string name="import_target_products">منتجات للبيع</string>
+    <string name="import_target_stock">مواد المخزن</string>
+    <string name="import_policy_label">إذا كان الصنف موجوداً (بنفس الباركود أو الاسم)</string>
+    <string name="import_policy_skip">تخطّيه</string>
+    <string name="import_policy_merge">املأ الحقول الفارغة فقط</string>
+    <string name="import_policy_update">حدّثه بقيم الملف</string>
+    <string name="import_pick_file">اختيار ملف CSV</string>
+    <string name="import_pick_hint">ملف CSV بصف عناوين في أوله (يقبل الفاصلة والفاصلة المنقوطة، ويفتحه Excel كـCSV). أعمدة الملف تُربط بالحقول في الخطوة التالية.</string>
+    <string name="import_map_hint">اختر العمود الذي يقابل كل حقل. الحقول المتروكة بلا عمود لا تُستورد.</string>
+    <string name="import_column_none">بدون</string>
+    <string name="import_required_mark">%1$s *</string>
+    <string name="import_back">السابق</string>
+    <string name="import_preview_btn">معاينة</string>
+    <string name="import_run">استيراد</string>
+    <string name="import_close">إغلاق</string>
+    <string name="import_count_create">جديد: %1$d</string>
+    <string name="import_count_change">تعديل: %1$d</string>
+    <string name="import_count_skip">تخطّي: %1$d</string>
+    <string name="import_count_error">أخطاء: %1$d</string>
+    <string name="import_errors_title">صفوف بها أخطاء (لن تُستورد)</string>
+    <string name="import_errors_more">و%1$d صف آخر</string>
+    <string name="import_error_row">سطر %1$d (%2$s): %3$s</string>
+    <string name="import_opening_ignored">الرصيد الافتتاحي في الملف لـ%1$d صنف قائم أُهمل. عدّل أرصدة الأصناف القائمة بالجرد أو المشتريات.</string>
+    <string name="import_tax_off">عمود الضريبة مربوط لكن «نسب الضريبة المتعددة» غير مفعّلة، فلن يُستورد.</string>
+    <string name="import_tax_create">إنشاء نسب الضريبة الجديدة: %1$s</string>
+    <string name="import_tax_create_hint">إن لم تنشئها يُهمل عمود الضريبة لصفوفها.</string>
+    <string name="import_done_title">اكتمل الاستيراد</string>
+    <string name="import_done_body">جديد %1$d، معدَّل %2$d، متخطّى %3$d، أخطاء %4$d.</string>
+    <string name="import_done_tax">أُنشئت %1$d نسبة ضريبة.</string>
+    <string name="import_default_unit">قطعة</string>
+    <string name="import_block_denied">ليست لديك صلاحية الاستيراد</string>
+    <string name="import_block_empty">الملف فارغ أو لا يمكن قراءته</string>
+    <string name="import_block_no_name">اربط عموداً بحقل «الاسم»</string>
+    <string name="import_block_no_price">اربط عموداً بحقل «سعر البيع»</string>
+    <string name="import_block_nothing">لا صفوف صالحة للاستيراد</string>
+    <string name="import_block_failed">تعذّر الاستيراد ولم يُغيَّر شيء. تحقق من الملف.</string>
+
+    <!-- حقول الاستيراد -->
+    <string name="import_field_name">الاسم</string>
+    <string name="import_field_barcode">الباركود</string>
+    <string name="import_field_category">التصنيف</string>
+    <string name="import_field_price">سعر البيع</string>
+    <string name="import_field_wholesale">سعر الجملة</string>
+    <string name="import_field_cost">التكلفة</string>
+    <string name="import_field_unit">الوحدة</string>
+    <string name="import_field_opening">الرصيد الافتتاحي</string>
+    <string name="import_field_min_alert">حد التنبيه</string>
+    <string name="import_field_preferred">الكمية المفضّلة</string>
+    <string name="import_field_tax">نسبة الضريبة</string>
+    <string name="import_field_description">الوصف</string>
+
+    <!-- أخطاء الصفوف -->
+    <string name="import_err_missing_name">الاسم فارغ</string>
+    <string name="import_err_missing_price">سعر البيع غير مكتوب</string>
+    <string name="import_err_bad_number">رقم غير مفهوم في «%1$s»</string>
+    <string name="import_err_barcode_taken">الباركود مستعمل في صنف آخر</string>
+    <string name="import_err_duplicate_in_file">مكرر في الملف نفسه</string>
+    <string name="import_err_ambiguous_name">الاسم يطابق أكثر من صنف قائم</string>
+
+    <!-- أسماء الأعمدة المعروفة للربط التلقائي (بحروف عربية وإنجليزية) -->
+    <string-array name="import_syn_name"><item>الاسم</item><item>اسم الصنف</item><item>اسم المنتج</item><item>name</item><item>product</item><item>item</item></string-array>
+    <string-array name="import_syn_barcode"><item>الباركود</item><item>باركود</item><item>barcode</item><item>sku</item><item>code</item><item>الكود</item></string-array>
+    <string-array name="import_syn_category"><item>التصنيف</item><item>الفئة</item><item>القسم</item><item>category</item></string-array>
+    <string-array name="import_syn_price"><item>سعر البيع</item><item>السعر</item><item>price</item><item>sale price</item></string-array>
+    <string-array name="import_syn_wholesale"><item>سعر الجملة</item><item>الجملة</item><item>wholesale</item></string-array>
+    <string-array name="import_syn_cost"><item>التكلفة</item><item>سعر الشراء</item><item>سعر التكلفة</item><item>cost</item><item>costprice</item></string-array>
+    <string-array name="import_syn_unit"><item>الوحدة</item><item>unit</item></string-array>
+    <string-array name="import_syn_opening"><item>الرصيد</item><item>الكمية</item><item>رصيد افتتاحي</item><item>stock</item><item>stockquantity</item><item>qty</item><item>quantity</item></string-array>
+    <string-array name="import_syn_min_alert"><item>حد التنبيه</item><item>حد الأمان</item><item>الحد الأدنى</item><item>minstockalert</item><item>min</item></string-array>
+    <string-array name="import_syn_preferred"><item>الكمية المفضلة</item><item>المفضلة</item><item>preferred</item><item>par</item></string-array>
+    <string-array name="import_syn_tax"><item>الضريبة</item><item>نسبة الضريبة</item><item>tax</item><item>vat</item></string-array>
+    <string-array name="import_syn_description"><item>الوصف</item><item>description</item></string-array>
+</resources>

@@ -106,6 +106,12 @@ data class Order(
     val prepSecondsOverride: Int? = null,
     /** الفاتورة معفاة من الضريبة بالكامل (سببها في audit_log). */
     @ColumnInfo(defaultValue = "0") val taxExempt: Boolean = false,
+    /** فرق التقريب النقدي بالقرش (المرحلة 4ج): موجب = زيادة على المستحق، سالب = نقص. سطر مستقل في الإيصال والتقارير. */
+    @ColumnInfo(defaultValue = "0") val roundingAdjustment: Long = 0L,
+    /** ملاحظة تُطبع على الإيصال (المرحلة 8). */
+    @ColumnInfo(defaultValue = "") val publicNote: String = "",
+    /** ملاحظة داخلية لا تُطبع. */
+    @ColumnInfo(defaultValue = "") val internalNote: String = "",
 ) {
     companion object {
         private const val EMPTY_STRING = ""
@@ -185,6 +191,15 @@ data class OrderItem(
     @ColumnInfo(defaultValue = "0") val taxNetAmount: Long = 0L,
     @ColumnInfo(defaultValue = "0") val taxAmount: Long = 0L,
     @ColumnInfo(defaultValue = "0") val priceIncludesTax: Boolean = false,
+    /** سعر الوحدة قبل تعديله يدوياً وقت البيع (المرحلة 3). 0 = لا لقطة (لم يُعدَّل السعر أو فاتورة قديمة). */
+    @ColumnInfo(defaultValue = "0") val originalUnitPrice: Long = 0L,
+    /** العرض الذي أثّر في البند (لقطة). بلا مفتاح أجنبي في Room؛ المزامنة تحوّله إلى uuid. null = بلا عرض. */
+    val promotionId: Long? = null,
+    @ColumnInfo(defaultValue = "") val promotionName: String = "",
+    /** خصم العروض الآلي بالقرش، منفصل عن الخصم اليدوي [discountAmount]. */
+    @ColumnInfo(defaultValue = "0") val promotionDiscountAmount: Long = 0L,
+    /** خصم العميل أو مجموعته الآلي بالقرش، منفصل عن الخصم اليدوي. */
+    @ColumnInfo(defaultValue = "0") val customerDiscountAmount: Long = 0L,
 ) {
     /** للبند لقطة ضريبة (فاتورة أُنشئت بعد نموذج الضريبة المتعدد). */
     val hasTaxSnapshot: Boolean get() = taxKind.isNotEmpty()

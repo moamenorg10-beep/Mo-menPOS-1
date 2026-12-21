@@ -10,6 +10,7 @@ import com.moamen.pos.data.model.CustomerAddress
 import com.moamen.pos.data.model.CustomerPayment
 import com.moamen.pos.data.model.CustomerPhone
 import com.moamen.pos.data.model.Expense
+import com.moamen.pos.data.model.GapPlanTables
 import com.moamen.pos.data.model.HeldInvoice
 import com.moamen.pos.data.model.HeldInvoiceItem
 import com.moamen.pos.data.model.Order
@@ -19,6 +20,7 @@ import com.moamen.pos.data.model.Product
 import com.moamen.pos.data.model.ProductAddon
 import com.moamen.pos.data.model.ProductAttribute
 import com.moamen.pos.data.model.ProductAttributeValue
+import com.moamen.pos.data.model.ProductBarcode
 import com.moamen.pos.data.model.ProductVariant
 import com.moamen.pos.data.model.PurchaseInvoice
 import com.moamen.pos.data.model.PurchaseItem
@@ -29,6 +31,8 @@ import com.moamen.pos.data.model.ReturnItem
 import com.moamen.pos.data.model.ReturnTransaction
 import com.moamen.pos.data.model.Shift
 import com.moamen.pos.data.model.StockBatch
+import com.moamen.pos.data.model.StockCount
+import com.moamen.pos.data.model.StockCountLine
 import com.moamen.pos.data.model.StockItem
 import com.moamen.pos.data.model.StockMovement
 import com.moamen.pos.data.model.Supplier
@@ -110,6 +114,10 @@ object BackupHelper {
         val purchaseReturnTransactions: List<PurchaseReturnTransaction> = emptyList(),
         val purchaseReturnItems: List<PurchaseReturnItem> = emptyList(),
         val auditLogs: List<AuditLog> = emptyList(),
+        val stockCounts: List<StockCount> = emptyList(),
+        val stockCountLines: List<StockCountLine> = emptyList(),
+        val gapPlan: GapPlanTables = GapPlanTables(),
+        val productBarcodes: List<ProductBarcode> = emptyList(),
     ) {
         val ingredients: List<StockItem> get() = stockItems
     }

@@ -35,6 +35,10 @@ data class StockItem(
     @ColumnInfo(defaultValue = "") val category: String = "",
     /** باركود المادة (يُمسح من شاشة المخزن). null = بلا باركود؛ فريد عبر المنتجات والمتغيرات والوحدات (BarcodeDao). */
     val barcode: String? = null,
+    /** الكمية المفضّلة بعد إعادة الطلب (ملّي وحدة). 0 = لم تُحدَّد فلا يدخل تقرير إعادة الطلب. (الخطة 5ب) */
+    @ColumnInfo(defaultValue = "0") val preferredQty: Long = 0L,
+    /** المورد المعتاد (اختياري). بلا مفتاح أجنبي: حذف المورد لا يمنع ولا يحذف شيئاً، والمزامنة تحوّله بـ uuid. */
+    val supplierId: Long? = null,
 )
 
 typealias Ingredient = StockItem

@@ -16,6 +16,7 @@ import com.moamen.pos.domain.shift.ShiftCashCalculator
 import com.moamen.pos.domain.shift.ShiftCashEntry
 import com.moamen.pos.util.AppDispatchers
 import com.moamen.pos.util.AppSettings
+import com.moamen.pos.util.PrintDocument
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -308,6 +309,20 @@ internal class ShiftOperations(
     ): String {
         val settings = appSettings()
         return ShiftReportFormatter.zReport(shift, stats, settings.storeName.ifBlank { DEFAULT_STORE_NAME }, settings.currencySymbol)
+    }
+
+    /** تقرير الوردية كمستند طباعة بالصورة: X (لحظي) أو Z (إغلاق). نفس محتوى النص المعروض. */
+    fun shiftReportDocument(
+        shift: Shift,
+        isXReport: Boolean,
+    ): PrintDocument {
+        val settings = appSettings()
+        val store = settings.storeName.ifBlank { DEFAULT_STORE_NAME }
+        return if (isXReport) {
+            ShiftReportFormatter.xDocument(shift, calculateShiftLiveStats(shift), store, settings.currencySymbol)
+        } else {
+            ShiftReportFormatter.zDocument(shift, null, store, settings.currencySymbol)
+        }
     }
 
     fun generateXReportText(shift: Shift): String {

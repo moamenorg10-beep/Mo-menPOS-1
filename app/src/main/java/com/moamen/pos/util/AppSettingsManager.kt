@@ -8,6 +8,7 @@ import com.moamen.pos.domain.feature.FeatureGate
 import com.moamen.pos.domain.feature.FeatureId
 import com.moamen.pos.domain.feature.SectorModules
 import com.moamen.pos.domain.feature.withSectorModules
+import com.moamen.pos.domain.permission.DiscountPolicy
 import com.moamen.pos.domain.pricing.TaxRoundingModes
 import com.moamen.pos.domain.pricing.sanitizeStoredVatRate
 
@@ -60,6 +61,19 @@ data class AppSettings(
     val enableQuickCashCheckout: Boolean = true,
     val enableBarcodeScanner: Boolean = true,
     val allowNegativeStock: Boolean = false,
+    /**
+     * سياسة البيع عند نفاد الرصيد: `allow` أو `block` أو `override` (يحتاج إذن مدير). الفارغ = لم يُختر بعد:
+     * تُشتق من [allowNegativeStock] والصلاحيات (انظر OutOfStockRule). (الخطة 5ب)
+     */
+    val outOfStockPolicy: String = "",
+    /** جرد المخزون بمستند ومسح باركود (الخطة 5أ). مطفأ افتراضياً. */
+    val enableStockCount: Boolean = false,
+    /** تقرير إعادة الطلب حسب المورد (الخطة 5ب). مطفأ افتراضياً. */
+    val enableReorder: Boolean = false,
+    /** تصنيفات متداخلة (فرعية) عبر `categories.parentId` (بند اختياري، الخطة 5). مطفأ افتراضياً. */
+    val enableNestedCategories: Boolean = false,
+    /** أكثر من باركود للمنتج عبر `product_barcodes` (بند اختياري، الخطة 5). مطفأ افتراضياً. */
+    val enableMultiBarcodes: Boolean = false,
     val enableSoundEffects: Boolean = true,
     val enableBarcodeBeep: Boolean = true,
     val enableAddToCartBeep: Boolean = true,
@@ -70,6 +84,15 @@ data class AppSettings(
     val enableBatchTracking: Boolean = true,
     val enableRecipes: Boolean = true,
     val enableWeightSales: Boolean = true,
+    /** باركود الميزان (المرحلة 5د): بادئة 20-29 ثم رمز المنتج ثم الوزن أو السعر. مطفأ افتراضياً. */
+    val enableScaleBarcode: Boolean = false,
+    /** رقم باركود الميزان يحمل السعر (قرش) لا الوزن (جرام). */
+    val scaleBarcodeCarriesPrice: Boolean = false,
+    /** بادئتا ملصق الميزان (الخانتان الأوليان): من 20 إلى 29 افتراضياً. */
+    val scaleBarcodePrefixFrom: Int = 20,
+    val scaleBarcodePrefixTo: Int = 29,
+    /** عدد خانات رمز المنتج في الملصق (4 إلى 6)؛ الباقي للقيمة فيبقى مجموع الخانات 13. */
+    val scaleBarcodePluDigits: Int = 5,
     val blockExpiredSales: Boolean = false,
     // --- 4.1 Unit Conversion Features (WP-E) ---
     val enableUnitConversion: Boolean = true,
@@ -196,11 +219,16 @@ object AppSettingsManager {
             vatRatePercent = readVatRate(prefs),
             enableManualDiscount = prefs.getBoolean("enableManualDiscount", true),
             enableActionPermissions = prefs.getBoolean("enableActionPermissions", false),
-            discountLimitPercent = prefs.getInt("discountLimitPercent", 0).coerceIn(0, 100),
+            discountLimitPercent = prefs.getInt("discountLimitPercent", 0).coerceIn(0, DiscountPolicy.MAX_PERCENT),
             enableCustomerTableInput = prefs.getBoolean("enableCustomerTableInput", true),
             enableQuickCashCheckout = prefs.getBoolean("enableQuickCashCheckout", true),
             enableBarcodeScanner = prefs.getBoolean("enableBarcodeScanner", true),
             allowNegativeStock = prefs.getBoolean("allowNegativeStock", false),
+            outOfStockPolicy = prefs.getString("outOfStockPolicy", "").orEmpty(),
+            enableStockCount = prefs.getBoolean("enableStockCount", false),
+            enableReorder = prefs.getBoolean("enableReorder", false),
+            enableNestedCategories = prefs.getBoolean("enableNestedCategories", false),
+            enableMultiBarcodes = prefs.getBoolean("enableMultiBarcodes", false),
             enableSoundEffects = prefs.getBoolean("enableSoundEffects", true),
             enableBarcodeBeep = prefs.getBoolean("enableBarcodeBeep", true),
             enableAddToCartBeep = prefs.getBoolean("enableAddToCartBeep", true),
@@ -210,6 +238,11 @@ object AppSettingsManager {
             enableBatchTracking = prefs.getBoolean("enableBatchTracking", true),
             enableRecipes = prefs.getBoolean("enableRecipes", true),
             enableWeightSales = prefs.getBoolean("enableWeightSales", true),
+            enableScaleBarcode = prefs.getBoolean("enableScaleBarcode", false),
+            scaleBarcodeCarriesPrice = prefs.getBoolean("scaleBarcodeCarriesPrice", false),
+            scaleBarcodePrefixFrom = prefs.getInt("scaleBarcodePrefixFrom", 20).coerceIn(0, 99),
+            scaleBarcodePrefixTo = prefs.getInt("scaleBarcodePrefixTo", 29).coerceIn(0, 99),
+            scaleBarcodePluDigits = prefs.getInt("scaleBarcodePluDigits", 5).coerceIn(4, 6),
             blockExpiredSales = prefs.getBoolean("blockExpiredSales", false),
             enableUnitConversion = prefs.getBoolean("enableUnitConversion", true),
             enablePurchaseUnitConversion = prefs.getBoolean("enablePurchaseUnitConversion", true),
@@ -288,11 +321,16 @@ object AppSettingsManager {
             putString("vatRatePercentExact", settings.vatRatePercent.toString())
             putBoolean("enableManualDiscount", settings.enableManualDiscount)
             putBoolean("enableActionPermissions", settings.enableActionPermissions)
-            putInt("discountLimitPercent", settings.discountLimitPercent.coerceIn(0, 100))
+            putInt("discountLimitPercent", settings.discountLimitPercent.coerceIn(0, DiscountPolicy.MAX_PERCENT))
             putBoolean("enableCustomerTableInput", settings.enableCustomerTableInput)
             putBoolean("enableQuickCashCheckout", settings.enableQuickCashCheckout)
             putBoolean("enableBarcodeScanner", settings.enableBarcodeScanner)
             putBoolean("allowNegativeStock", settings.allowNegativeStock)
+            putString("outOfStockPolicy", settings.outOfStockPolicy)
+            putBoolean("enableStockCount", settings.enableStockCount)
+            putBoolean("enableReorder", settings.enableReorder)
+            putBoolean("enableNestedCategories", settings.enableNestedCategories)
+            putBoolean("enableMultiBarcodes", settings.enableMultiBarcodes)
             putBoolean("enableSoundEffects", settings.enableSoundEffects)
             putBoolean("enableBarcodeBeep", settings.enableBarcodeBeep)
             putBoolean("enableAddToCartBeep", settings.enableAddToCartBeep)
@@ -303,6 +341,11 @@ object AppSettingsManager {
             putBoolean("enableBatchTracking", settings.enableBatchTracking)
             putBoolean("enableRecipes", settings.enableRecipes)
             putBoolean("enableWeightSales", settings.enableWeightSales)
+            putBoolean("enableScaleBarcode", settings.enableScaleBarcode)
+            putBoolean("scaleBarcodeCarriesPrice", settings.scaleBarcodeCarriesPrice)
+            putInt("scaleBarcodePrefixFrom", settings.scaleBarcodePrefixFrom.coerceIn(0, 99))
+            putInt("scaleBarcodePrefixTo", settings.scaleBarcodePrefixTo.coerceIn(0, 99))
+            putInt("scaleBarcodePluDigits", settings.scaleBarcodePluDigits.coerceIn(4, 6))
             putBoolean("blockExpiredSales", settings.blockExpiredSales)
 
             putBoolean("enableUnitConversion", settings.enableUnitConversion)

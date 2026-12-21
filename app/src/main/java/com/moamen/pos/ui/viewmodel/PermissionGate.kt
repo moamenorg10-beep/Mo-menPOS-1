@@ -54,6 +54,7 @@ internal class PermissionGate(
      * يأذن بالعملية إن كان المستخدم يملك كل [required]، أو استُهلك له إذن تجاوز مدير يغطي الناقص ([scope] نطاق الإذن).
      * الإذن يُستهلك مرة واحدة، فاستدعاء ثانٍ بلا موافقة جديدة يُرفض.
      */
+    @Suppress("ReturnCount") // فحوص مبكرة: كل فحص يخرج بنتيجته
     fun authorize(
         required: Set<ActionPermission>,
         scope: Long? = null,
@@ -66,6 +67,7 @@ internal class PermissionGate(
     }
 
     /** كـ[authorize] لكن بلا استهلاك: هل العملية مأذونة الآن (صلاحية أو إذن حيّ)؟ للقرار قبل أن تنجح العملية فعلاً. */
+    @Suppress("ReturnCount") // فحوص مبكرة: كل فحص يخرج بنتيجته
     fun isAuthorized(
         required: Set<ActionPermission>,
         scope: Long? = null,

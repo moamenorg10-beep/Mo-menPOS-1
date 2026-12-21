@@ -29,6 +29,10 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -44,6 +48,7 @@ import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import com.moamen.pos.R
 import com.moamen.pos.data.model.Ingredient
+import com.moamen.pos.domain.imports.ImportNumbers
 import com.moamen.pos.ui.icons.EditNotifications
 import com.moamen.pos.ui.theme.PosPrimary
 import com.moamen.pos.ui.viewmodel.InventoryViewModel
@@ -55,8 +60,11 @@ fun InventoryThresholdDialog(
     ing: Ingredient,
     uiState: InventoryScreenState,
     viewModel: InventoryViewModel,
+    showReorder: Boolean = false,
 ) {
     val context = LocalContext.current
+    var preferredText by remember(ing.id) { mutableStateOf(if (ing.preferredQty > 0L) Qty.format(ing.preferredQty) else "") }
+    var supplierId by remember(ing.id) { mutableStateOf(ing.supplierId) }
 
     Dialog(
         onDismissRequest = { uiState.thresholdEditIngredient = null },
@@ -117,6 +125,16 @@ fun InventoryThresholdDialog(
                             ),
                     )
 
+                    if (showReorder) {
+                        ReorderSettingsFields(
+                            unit = ing.unit,
+                            preferredText = preferredText,
+                            onPreferredChange = { preferredText = it },
+                            supplierId = supplierId,
+                            onSupplierChange = { supplierId = it },
+                        )
+                    }
+
                     Spacer(modifier = Modifier.height(16.dp))
 
                     Row(
@@ -131,7 +149,15 @@ fun InventoryThresholdDialog(
                             onClick = {
                                 val newThreshold =
                                     uiState.customThresholdText.toDoubleOrNull()?.let { Qty.fromDouble(it) } ?: ing.minStockAlert
-                                viewModel.updateIngredient(ing.copy(minStockAlert = newThreshold))
+                                val typedPreferred = ImportNumbers.scaled(preferredText.ifBlank { "0" }, 3)
+                                val preferred = if (showReorder) typedPreferred ?: ing.preferredQty else ing.preferredQty
+                                viewModel.updateIngredient(
+                                    ing.copy(
+                                        minStockAlert = newThreshold,
+                                        preferredQty = preferred,
+                                        supplierId = if (showReorder) supplierId else ing.supplierId,
+                                    ),
+                                )
                                 uiState.thresholdEditIngredient = null
                                 Toast
                                     .makeText(

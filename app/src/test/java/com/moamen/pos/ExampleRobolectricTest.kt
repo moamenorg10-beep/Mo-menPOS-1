@@ -35,6 +35,7 @@ import com.moamen.pos.util.PasswordHasher
 import com.moamen.pos.util.PrinterConfigManager
 import com.moamen.pos.util.PrinterSettings
 import com.moamen.pos.util.Qty
+import com.moamen.pos.util.ReceiptTextDocument
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -44,7 +45,6 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
-import java.nio.charset.Charset
 
 private const val CORRECT_PASSWORD = "correct horse battery staple"
 private const val LEGACY_PASSWORD = "legacy-pass"
@@ -72,8 +72,8 @@ class ExampleRobolectricTest {
     fun `receipt does not claim to contain an ungenerated QR code`() {
         val order = Order(orderNumber = "ORD-QR", totalAmount = m(10.0), taxAmount = 0L)
         val settings = PrinterSettings(showLogo = false, openCashDrawer = false)
-        val receiptBytes = PrinterConfigManager.generateCustomizedEscPosBytes(order, emptyList(), settings)
-        val receiptText = String(receiptBytes, Charset.forName("windows-1256"))
+        // الطباعة صورة (مفيش نص في البايتات)، فبنفحص المستند اللي بيترسم منه
+        val receiptText = ReceiptTextDocument.build(order, emptyList(), settings, "ج.م", "").plainText()
         val previewText = PrinterConfigManager.generatePreviewText(order, emptyList(), settings)
 
         assertFalse(receiptText.contains("QR CODE VERIFIED"))

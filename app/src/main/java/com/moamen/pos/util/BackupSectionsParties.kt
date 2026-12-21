@@ -40,6 +40,11 @@ internal fun readCustomers(root: JSONObject): MutableList<Customer> {
                     updatedAt = obj.optLong("updatedAt", System.currentTimeMillis()),
                     uuid = optUuid(obj),
                     hlc = obj.optLong("hlc", 0L),
+                    priceListId = optLongOrNull(obj, "priceListId"),
+                    groupId = optLongOrNull(obj, "groupId"),
+                    cardNumber = optStringOrNull(obj, "cardNumber"),
+                    email = obj.optString("email", ""),
+                    birthDate = optLongOrNull(obj, "birthDate"),
                 ),
             )
         }

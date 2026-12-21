@@ -122,9 +122,21 @@ class Phase5AuditAndSyncReadinessTest : StockTestBase() {
                 "recipes",
                 "order_item_ingredients",
                 "unit_conversions",
+                "product_barcodes",
                 "customer_phones",
                 "customer_addresses",
                 "tax_rates",
+                "promotions",
+                "promotion_items",
+                "customer_discounts",
+                "price_lists",
+                "price_list_items",
+                "payment_types",
+                "order_payments",
+                "customer_payment_allocations",
+                "customer_groups",
+                "loyalty_tiers",
+                "table_claims",
             )
         assertEquals(planned, SyncPolicy.syncedTables.toSet())
         // المحلي فقط بقرار الخطة
@@ -171,9 +183,19 @@ class Phase5AuditAndSyncReadinessTest : StockTestBase() {
                 "product_addons",
                 "recipes",
                 "unit_conversions",
+                "product_barcodes",
                 "customer_phones",
                 "customer_addresses",
                 "tax_rates",
+                "promotions",
+                "promotion_items",
+                "customer_discounts",
+                "price_lists",
+                "price_list_items",
+                "payment_types",
+                "customer_groups",
+                "loyalty_tiers",
+                "table_claims",
             )
         assertEquals(expected, SyncPolicy.updatedAtTables.toSet())
         for (table in SyncPolicy.updatedAtTables) assertTrue("$table بلا updatedAt", "updatedAt" in columns(table))

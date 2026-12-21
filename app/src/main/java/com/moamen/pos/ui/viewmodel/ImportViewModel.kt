@@ -1,0 +1,194 @@
+package com.moamen.pos.ui.viewmodel
+
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.moamen.pos.data.repository.ImportRepository
+import com.moamen.pos.domain.imports.ColumnMapper
+import com.moamen.pos.domain.imports.CsvReader
+import com.moamen.pos.domain.imports.CsvTable
+import com.moamen.pos.domain.imports.DuplicatePolicy
+import com.moamen.pos.domain.imports.ImportField
+import com.moamen.pos.domain.imports.ImportOutcome
+import com.moamen.pos.domain.imports.ImportPlan
+import com.moamen.pos.domain.imports.ImportRequest
+import com.moamen.pos.domain.imports.ImportTarget
+import com.moamen.pos.domain.imports.RowAction
+import com.moamen.pos.domain.permission.ActionPermission
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
+
+enum class ImportStep {
+    PICK,
+    MAP,
+    PREVIEW,
+    DONE,
+}
+
+/** سبب رفض الخطوة التالية (تُترجم الرسالة في الشاشة). */
+enum class ImportBlock {
+    NONE,
+    DENIED,
+    EMPTY_FILE,
+    NO_NAME_COLUMN,
+    NO_PRICE_COLUMN,
+    NOTHING_TO_IMPORT,
+    FAILED,
+}
+
+data class ImportUiState(
+    val step: ImportStep = ImportStep.PICK,
+    val target: ImportTarget = ImportTarget.PRODUCTS,
+    val policy: DuplicatePolicy = DuplicatePolicy.SKIP,
+    val table: CsvTable? = null,
+    val mapping: Map<ImportField, Int> = emptyMap(),
+    val plan: ImportPlan? = null,
+    val createMissingTaxRates: Boolean = false,
+    val outcome: ImportOutcome? = null,
+    val block: ImportBlock = ImportBlock.NONE,
+    val busy: Boolean = false,
+)
+
+/**
+ * معالج الاستيراد بأربع خطوات: اختيار الملف، ربط الأعمدة، معاينة بالأخطاء، تنفيذ.
+ * `INVENTORY` مطلوبة دائماً، و`STOCK_ADJUST` إذا مست الخطة التكلفة أو الرصيد الافتتاحي (يُفحص عند التنفيذ).
+ */
+class ImportViewModel(
+    private val repository: ImportRepository,
+    private val sessionState: SessionState = SessionState(),
+    private val settingsState: SettingsState? = null,
+) : ViewModel() {
+    private val permissions = sessionState.gate { settingsState?.appSettings?.value?.enableActionPermissions == true }
+    private val _state = MutableStateFlow(ImportUiState())
+    val state: StateFlow<ImportUiState> = _state
+
+    /** المرادفات تُمرَّر من الشاشة (مبنية من strings.xml). */
+    private var synonyms: Map<ImportField, List<String>> = emptyMap()
+
+    /** هل نسب الضريبة المتعددة مفعّلة؟ العمود يُهمل بدونها. */
+    val multiTaxEnabled: Boolean get() = settingsState?.appSettings?.value?.enableMultiTaxRates == true
+
+    fun canImport(): Boolean = permissions.has(Permission.INVENTORY)
+
+    fun reset() {
+        _state.value = ImportUiState()
+    }
+
+    fun setTarget(target: ImportTarget) {
+        _state.update { it.copy(target = target, mapping = emptyMap(), plan = null, block = ImportBlock.NONE) }
+        remap()
+    }
+
+    fun setPolicy(policy: DuplicatePolicy) {
+        _state.update { it.copy(policy = policy, plan = null) }
+    }
+
+    fun setCreateTaxRates(allow: Boolean) {
+        _state.update { it.copy(createMissingTaxRates = allow) }
+    }
+
+    fun setSynonyms(value: Map<ImportField, List<String>>) {
+        synonyms = value
+        remap()
+    }
+
+    /** يقرأ نص الملف؛ null = تعذرت القراءة. */
+    fun load(text: String?) {
+        if (!canImport()) return block(ImportBlock.DENIED)
+        val table = text?.let { CsvReader.parse(it) }
+        if (table == null || table.header.isEmpty() || table.rows.isEmpty()) return block(ImportBlock.EMPTY_FILE)
+        _state.update { it.copy(table = table, step = ImportStep.MAP, plan = null, block = ImportBlock.NONE) }
+        remap()
+    }
+
+    fun setColumn(
+        field: ImportField,
+        column: Int?,
+    ) {
+        _state.update { current ->
+            val next = current.mapping.toMutableMap()
+            next.remove(field)
+            if (column != null) {
+                // العمود الواحد لا يخدم حقلين
+                next.entries.removeAll { it.value == column }
+                next[field] = column
+            }
+            current.copy(mapping = next, plan = null)
+        }
+    }
+
+    fun back() {
+        _state.update {
+            when (it.step) {
+                ImportStep.PREVIEW -> it.copy(step = ImportStep.MAP, plan = null, block = ImportBlock.NONE)
+                ImportStep.MAP -> it.copy(step = ImportStep.PICK, table = null, mapping = emptyMap(), block = ImportBlock.NONE)
+                else -> it
+            }
+        }
+    }
+
+    fun preview() {
+        val current = _state.value
+        val table = current.table ?: return
+        if (!canImport()) return block(ImportBlock.DENIED)
+        if (ImportField.NAME !in current.mapping) return block(ImportBlock.NO_NAME_COLUMN)
+        if (current.target == ImportTarget.PRODUCTS && ImportField.PRICE !in current.mapping) {
+            return block(ImportBlock.NO_PRICE_COLUMN)
+        }
+        _state.update { it.copy(busy = true, block = ImportBlock.NONE) }
+        viewModelScope.launch {
+            val plan = repository.preview(request(current, table, defaultUnit = ""))
+            _state.update { it.copy(plan = plan, step = ImportStep.PREVIEW, busy = false) }
+        }
+    }
+
+    /** ينفّذ الاستيراد؛ [defaultUnit] وحدة الأصناف الجديدة التي لا وحدة لها في الملف. */
+    fun execute(defaultUnit: String) {
+        val current = _state.value
+        val table = current.table ?: return
+        val plan = current.plan ?: return
+        if (current.busy) return
+        if (!canImport()) return block(ImportBlock.DENIED)
+        if (plan.touchesStock && !permissions.authorize(ActionPermission.STOCK_ADJUST)) return block(ImportBlock.DENIED)
+        if (plan.count(RowAction.CREATE) + plan.count(RowAction.CHANGE) == 0) {
+            return block(ImportBlock.NOTHING_TO_IMPORT)
+        }
+        _state.update { it.copy(busy = true, block = ImportBlock.NONE) }
+        viewModelScope.launch {
+            val outcome = runCatching { repository.execute(request(current, table, defaultUnit)) }.getOrNull()
+            _state.update {
+                if (outcome == null) {
+                    it.copy(busy = false, block = ImportBlock.FAILED)
+                } else {
+                    it.copy(busy = false, outcome = outcome, step = ImportStep.DONE)
+                }
+            }
+        }
+    }
+
+    private fun request(
+        current: ImportUiState,
+        table: CsvTable,
+        defaultUnit: String,
+    ) = ImportRequest(
+        target = current.target,
+        policy = current.policy,
+        mapping = if (multiTaxEnabled) current.mapping else current.mapping - ImportField.TAX_RATE,
+        table = table,
+        createMissingTaxRates = current.createMissingTaxRates && multiTaxEnabled,
+        defaultUnit = defaultUnit,
+        userId = sessionState.currentUser.value?.id,
+    )
+
+    private fun remap() {
+        _state.update { current ->
+            val table = current.table ?: return@update current
+            current.copy(mapping = ColumnMapper.guess(table.header, synonyms, current.target))
+        }
+    }
+
+    private fun block(reason: ImportBlock) {
+        _state.update { it.copy(block = reason, busy = false) }
+    }
+}

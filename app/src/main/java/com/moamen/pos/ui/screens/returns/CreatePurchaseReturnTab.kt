@@ -92,7 +92,7 @@ fun CreatePurchaseReturnTab(
     val context = LocalContext.current
     var searchQuery by rememberSaveable { mutableStateOf("") }
     // نفس فلاتر صفحة الإلغاء: قابلة للإرجاع (الافتراضي) / الكل / مرتجعة
-    var selectedFilter by remember { mutableStateOf(INVOICE_FILTER_ACTIVE) }
+    var selectedFilter by rememberSaveable { mutableStateOf(INVOICE_FILTER_ACTIVE) }
     val invoicePreview = rememberInvoicePreviewState()
     val sdf = remember { AppDateFormatter("yyyy/MM/dd HH:mm", Locale.forLanguageTag("ar")) }
     var selectedInvoice by remember { mutableStateOf<PurchaseInvoice?>(null) }

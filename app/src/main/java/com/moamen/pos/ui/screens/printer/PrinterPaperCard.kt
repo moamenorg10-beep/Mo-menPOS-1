@@ -175,7 +175,8 @@ fun PrinterReceiptStyleOptions(
             }
         }
 
-        if (receiptStyle == "BOXED") {
+        // ورق 58 عرضه ثابت 384 نقطة، فخيار عرض الطباعة بيخص ورق 80 بس
+        if (paperWidth != 58) {
             Spacer(modifier = Modifier.height(8.dp))
             Text(stringResource(R.string.printer_paper_card_16), fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
             Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -192,46 +193,46 @@ fun PrinterReceiptStyleOptions(
                     )
                 }
             }
+        }
 
-            Spacer(modifier = Modifier.height(8.dp))
-            Text(stringResource(R.string.printer_paper_card_12), fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                listOf(
-                    "GSV0" to stringResource(R.string.printer_paper_card_14),
-                    "ESC_STAR" to stringResource(R.string.printer_paper_card_19),
-                ).forEach { (value, label) ->
-                    FilterChip(
-                        selected = rasterMode == value,
-                        onClick = { rasterMode = value },
-                        label = { Text(label, fontSize = 12.sp) },
-                        colors =
-                            FilterChipDefaults.filterChipColors(
-                                selectedContainerColor = PosPrimary,
-                                selectedLabelColor = Color.White,
-                            ),
-                    )
-                }
+        Spacer(modifier = Modifier.height(8.dp))
+        Text(stringResource(R.string.printer_paper_card_12), fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            listOf(
+                "GSV0" to stringResource(R.string.printer_paper_card_14),
+                "ESC_STAR" to stringResource(R.string.printer_paper_card_19),
+            ).forEach { (value, label) ->
+                FilterChip(
+                    selected = rasterMode == value,
+                    onClick = { rasterMode = value },
+                    label = { Text(label, fontSize = 12.sp) },
+                    colors =
+                        FilterChipDefaults.filterChipColors(
+                            selectedContainerColor = PosPrimary,
+                            selectedLabelColor = Color.White,
+                        ),
+                )
             }
+        }
 
-            Spacer(modifier = Modifier.height(8.dp))
-            Text(stringResource(R.string.printer_paper_card_9), fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                listOf(
-                    130 to stringResource(R.string.dashboard_drawer_header_1),
-                    160 to stringResource(R.string.printer_paper_card_13),
-                    190 to stringResource(R.string.printer_paper_card_17),
-                ).forEach { (value, label) ->
-                    FilterChip(
-                        selected = rasterThreshold == value,
-                        onClick = { rasterThreshold = value },
-                        label = { Text(label, fontSize = 12.sp) },
-                        colors =
-                            FilterChipDefaults.filterChipColors(
-                                selectedContainerColor = PosPrimary,
-                                selectedLabelColor = Color.White,
-                            ),
-                    )
-                }
+        Spacer(modifier = Modifier.height(8.dp))
+        Text(stringResource(R.string.printer_paper_card_9), fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            listOf(
+                130 to stringResource(R.string.dashboard_drawer_header_1),
+                160 to stringResource(R.string.printer_paper_card_13),
+                190 to stringResource(R.string.printer_paper_card_17),
+            ).forEach { (value, label) ->
+                FilterChip(
+                    selected = rasterThreshold == value,
+                    onClick = { rasterThreshold = value },
+                    label = { Text(label, fontSize = 12.sp) },
+                    colors =
+                        FilterChipDefaults.filterChipColors(
+                            selectedContainerColor = PosPrimary,
+                            selectedLabelColor = Color.White,
+                        ),
+                )
             }
         }
     }

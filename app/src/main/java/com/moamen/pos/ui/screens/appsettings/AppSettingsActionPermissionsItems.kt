@@ -27,6 +27,7 @@ import com.moamen.pos.util.AppSettings
 
 /** حدّ أقصى للنسبة المئوية الصحيحة لحد الخصم. */
 private const val MAX_DISCOUNT_LIMIT_PERCENT = 100
+private const val MAX_LIMIT_DIGITS = 3
 
 /**
  * مفتاح صلاحيات العمليات وتجاوز المدير مع حد الخصم الأقصى (المرحلة 2). الحفظ من المدير فقط (يفرضه `AppSettingsStore`).
@@ -52,7 +53,7 @@ internal fun ActionPermissionsSettingsItems(
             OutlinedTextField(
                 value = limitText,
                 onValueChange = { raw ->
-                    val digits = raw.filter { it.isDigit() }.take(3)
+                    val digits = raw.filter { it.isDigit() }.take(MAX_LIMIT_DIGITS)
                     val value = digits.toIntOrNull()
                     limitText = if (value != null && value > MAX_DISCOUNT_LIMIT_PERCENT) MAX_DISCOUNT_LIMIT_PERCENT.toString() else digits
                     val parsed = limitText.toIntOrNull()

@@ -525,7 +525,6 @@
     <string name="appsettings_app_settings_pos_7">إظهار نوع الطلب دليفري ورسوم التوصيل في نقطة البيع</string>
     <string name="appsettings_app_settings_pos_8">إظهار نوع الطلب سفري في نقطة البيع</string>
     <string name="appsettings_app_settings_pos_9">اكتساب النقاط للعملاء المسجلين واستبدالها بخصم. عند التعطيل لا تُكتسب ولا تُستبدل نقاط</string>
-    <string name="appsettings_app_settings_pos_10">السماح بالبيع في حال نقص المخزون</string>
     <string name="appsettings_app_settings_pos_11">القيمة: %1$s%%</string>
     <string name="appsettings_app_settings_pos_12">تسجيل جزء من الفاتورة (أو كلها) آجلاً على عميل مسجل، مع صلاحية مستقلة للمستخدمين</string>
     <string name="appsettings_app_settings_pos_13">تشغيل صوت تنبيه عند قراءة الباركود وإضافة منتج لصفحة المبيعات</string>
@@ -548,7 +547,6 @@
     <string name="appsettings_app_settings_pos_30">صوت الباركود 🔔</string>
     <string name="appsettings_app_settings_pos_31">صوت السلة 🛒</string>
     <string name="appsettings_app_settings_pos_32">صوت قراءة الباركود</string>
-    <string name="appsettings_app_settings_pos_33">عدم منع الكاشير من إتمام البيع إذا نفدت كمية المواد الخام مؤقتاً</string>
     <string name="appsettings_app_settings_pos_34">ميزات نقطة البيع والكاشير (POS)</string>
     <string name="appsettings_app_settings_pos_35">نغمة عند إضافة منتج إلى فاتورة البيع</string>
     <string name="appsettings_app_settings_pos_36">نغمة عند قراءة باركود بالكاميرا أو القارئ</string>
@@ -1021,7 +1019,7 @@
     <string name="printer_paper_card_8">جدول (التصميم الجديد)</string>
     <string name="printer_paper_card_9">درجة غمق الطباعة</string>
     <string name="printer_paper_card_10">شكل الفاتورة</string>
-    <string name="printer_paper_card_11">طباعة تلقائية فور إنهاء الفاتورة</string>
+    <string name="printer_paper_card_11">طباعة فاتورة العميل تلقائياً عند الإنهاء</string>
     <string name="printer_paper_card_12">طريقة الإرسال (لو الطابعة ما طبعتش الصورة جرّب القديمة)</string>
     <string name="printer_paper_card_13">عادي</string>
     <string name="printer_paper_card_14">عادية</string>
@@ -1032,7 +1030,7 @@
     <string name="printer_paper_card_19">للطابعات القديمة</string>
     <string name="printer_paper_card_20">مواصفات الورق والطباعة الحرارية:</string>
     <string name="printer_paper_card_21">نسخة العميل / نسخة المطبخ والكاشير</string>
-    <string name="printer_paper_card_22">نص عادي</string>
+    <string name="printer_paper_card_22">نص (يُطبع كصورة)</string>
     <string name="printer_paper_card_23">ورق صغير 58 مم</string>
     <string name="printer_paper_card_24">ورق عريض 80 مم</string>
     <!-- ui/screens/printer/PrinterReceiptTab.kt -->

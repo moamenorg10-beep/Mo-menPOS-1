@@ -46,6 +46,7 @@ class ProductionReadyPosTest {
             .allowMainThreadQueries()
             .build()
     }
+    private lateinit var viewModels: TestViewModels
     private lateinit var viewModel: PosViewModel
     private lateinit var sessionViewModel: SessionViewModel
     private lateinit var settingsViewModel: SettingsViewModel
@@ -81,7 +82,7 @@ class ProductionReadyPosTest {
             .apply()
 
         Dispatchers.setMain(testDispatcher)
-        val viewModels = TestViewModels(context)
+        viewModels = TestViewModels(context)
         viewModel = viewModels.pos()
         sessionViewModel = viewModels.sessionVm()
         settingsViewModel = viewModels.settingsVm()
@@ -96,6 +97,7 @@ class ProductionReadyPosTest {
 
     @Test
     fun `customer change and manual discount clear loyalty redemption`() {
+        viewModels.signInAdmin()
         val firstCustomer = Customer(id = 1, name = "First", points = 100)
         val secondCustomer = Customer(id = 2, name = "Second", points = 5)
 
@@ -291,6 +293,8 @@ class ProductionReadyPosTest {
     @Test
     fun `checkout calculation - correct VAT and discounts`() =
         runTest {
+            viewModels.signInAdmin()
+
             // 1. Setup Test Data
             val product = Product(id = 1, name = "Test Burger", price = m(100.0))
 
@@ -319,10 +323,6 @@ class ProductionReadyPosTest {
             val grandTotal = taxable + tax
 
             println("DEBUG: cart size = ${cart.size}")
-            if (cart.isNotEmpty()) {
-                println("DEBUG: product id = ${cart[0].product.id}")
-                println("DEBUG: item subtotal = ${cart[0].subtotal}")
-            }
             println("DEBUG: itemsSubtotal = $itemsSubtotal, orderDiscountAmt = $orderDiscountAmt, taxable = $taxable, tax = $tax, grandTotal = $grandTotal")
 
             assertEquals(m(90.0), itemsSubtotal)

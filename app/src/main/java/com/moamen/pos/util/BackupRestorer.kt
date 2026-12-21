@@ -52,6 +52,10 @@ object BackupRestorer {
         val purchaseReturnTransactions = readPurchaseReturnTransactions(root)
         val purchaseReturnItems = readPurchaseReturnItems(root)
         val auditLogs = readAuditLogs(root)
+        val stockCounts = readStockCounts(root)
+        val stockCountLines = readStockCountLines(root)
+        val gapPlan = readGapPlanTables(root)
+        val productBarcodes = readProductBarcodes(root)
 
         return FullBackupData(
             version = version,
@@ -93,6 +97,10 @@ object BackupRestorer {
             purchaseReturnTransactions = purchaseReturnTransactions,
             purchaseReturnItems = purchaseReturnItems,
             auditLogs = auditLogs,
+            stockCounts = stockCounts,
+            stockCountLines = stockCountLines,
+            gapPlan = gapPlan,
+            productBarcodes = productBarcodes,
         )
     }
 }

@@ -41,9 +41,9 @@ data class NumberSequence(
 
 /**
  * أنواع المستندات المرقَّمة. يُخزَّن [name] في `number_sequences.docType`.
- * PURCHASE_RETURN لجدول `purchase_return_transactions` (المرحلة 5-ب).
+ * PURCHASE_RETURN لجدول `purchase_return_transactions` (المرحلة 5-ب). STOCK_COUNT لجدول `stock_counts` (خطة Aronium 5أ).
  */
-enum class DocType { ORDER, PURCHASE, RETURN, PURCHASE_RETURN, SHIFT }
+enum class DocType { ORDER, PURCHASE, RETURN, PURCHASE_RETURN, SHIFT, STOCK_COUNT }
 
 /** نتيجة إصدار رقم: ما يُكتب في أعمدة المستند الثلاثة. */
 data class IssuedNumber(

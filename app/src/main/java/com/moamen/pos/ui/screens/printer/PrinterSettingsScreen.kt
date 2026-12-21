@@ -55,7 +55,6 @@ import com.moamen.pos.ui.viewmodel.SettingsViewModel
 import com.moamen.pos.util.ImageStorage
 import com.moamen.pos.util.PrintStation
 import com.moamen.pos.util.PrinterConfigManager
-import com.moamen.pos.util.ReceiptBitmapRenderer
 import org.koin.androidx.compose.koinViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -94,7 +93,7 @@ fun PrinterSettingsScreen(
         }
 
     var isScanningBluetooth by rememberSaveable { mutableStateOf(false) }
-    val isTestingState = remember { mutableStateOf(false) }
+    val isTestingState = rememberSaveable { mutableStateOf(false) }
 
     // Real paired Bluetooth printers from BluetoothAdapter
     val bluetoothPrintersState =
@@ -166,7 +165,7 @@ fun PrinterSettingsScreen(
             R.string.printer_settings_screen_3,
         )
     val livePreviewText = PrinterConfigManager.generatePreviewText(previewOrder, previewItems, activeSettings, appSettings.currencySymbol, previewCashier)
-    // نفس صورة الفاتورة اللي بتتطبع (تصميم الجدول) تظهر في المعاينة الحية؛ النص فقط لو اختار "نص عادي".
+    // نفس صورة الفاتورة اللي بتتطبع (جدول أو نص، الاتنين صورة) تظهر في المعاينة الحية.
     val livePreviewBitmap by produceState<android.graphics.Bitmap?>(
         initialValue = null,
         activeSettings,
@@ -174,19 +173,25 @@ fun PrinterSettingsScreen(
         previewCashier,
     ) {
         value =
-            if (activeSettings.receiptStyle == "TEXT") {
-                null
-            } else {
-                kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) {
-                    runCatching {
-                        ReceiptBitmapRenderer.render(
-                            previewOrder,
-                            previewItems,
-                            activeSettings,
-                            previewCashier,
-                        )
-                    }.getOrNull()
-                }
+            kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) {
+                runCatching {
+                    PrinterConfigManager.renderReceipt(
+                        previewOrder,
+                        previewItems,
+                        activeSettings,
+                        appSettings.currencySymbol,
+                        previewCashier,
+                    )
+                }.getOrNull()
+            }
+    }
+    val kitchenPreviewBitmap by produceState<android.graphics.Bitmap?>(
+        initialValue = null,
+        activeSettings,
+    ) {
+        value =
+            kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) {
+                runCatching { PrinterConfigManager.renderKitchenTicket(previewOrder, previewItems, activeSettings) }.getOrNull()
             }
     }
     val kitchenPreviewText = PrinterConfigManager.generateKitchenTicketText(previewOrder, previewItems, activeSettings)
@@ -353,6 +358,7 @@ fun PrinterSettingsScreen(
                         uiState = uiState,
                         activeSettings = activeSettings,
                         kitchenPreviewText = kitchenPreviewText,
+                        kitchenPreviewBitmap = kitchenPreviewBitmap,
                     )
                 }
 

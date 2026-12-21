@@ -81,6 +81,8 @@ object AuditAction {
     const val DEACTIVATE = "DEACTIVATE"
     const val REACTIVATE = "REACTIVATE"
     const val RESTORE_BACKUP = "RESTORE_BACKUP"
+    const val STOCK_COUNT_APPROVE = "STOCK_COUNT_APPROVE"
+    const val DATA_IMPORT = "DATA_IMPORT"
 
     // المزامنة بين أجهزة المتجر (المرحلة 8). محلية لكل جهاز ولا تُزامَن (سجل التدقيق محلي، قرار 5-د).
     const val SYNC_ENABLE = "SYNC_ENABLE"
@@ -114,6 +116,8 @@ object AuditEntity {
     const val SUPPLIER = "suppliers"
     const val CUSTOMER_PAYMENT = "customer_payments"
     const val DATABASE = "database"
+    const val STOCK_COUNT = "stock_counts"
+    const val STOCK_ITEM = "stock_items"
     const val SYNC = "sync"
 
     /** تجاوزات المدير: لا كيان بعينه، و`entityId` رقم العملية المقصودة (فاتورة مثلاً) إن وُجد. */

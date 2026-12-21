@@ -1,5 +1,6 @@
 package com.moamen.pos.ui.screens.products
 
+import android.content.Context
 import android.widget.Toast
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
@@ -18,9 +19,11 @@ import com.moamen.pos.data.model.Category
 import com.moamen.pos.data.model.Product
 import com.moamen.pos.data.model.StockItem
 import com.moamen.pos.domain.feature.FeatureId
+import com.moamen.pos.domain.stock.scaleBarcodeConfig
 import com.moamen.pos.ui.screens.ProductVariantsDialog
 import com.moamen.pos.ui.screens.barcode.BarcodeScannerModal
 import com.moamen.pos.ui.viewmodel.ProductsViewModel
+import com.moamen.pos.ui.viewmodel.SCALE_PLU_TAKEN_ERROR
 import com.moamen.pos.util.AppSettings
 import com.moamen.pos.util.Money
 import com.moamen.pos.util.Qty
@@ -111,6 +114,12 @@ private fun ProductCrudDialogs(
             enableRecipes = viewModel.features.isOn(FeatureId.RECIPES, appSettings),
             enableBatchTracking = viewModel.features.isOn(FeatureId.BATCH_TRACKING, appSettings),
             enableKitchenDisplay = viewModel.features.isOn(FeatureId.KITCHEN_DISPLAY, appSettings),
+            enableScaleBarcode = viewModel.features.isOn(FeatureId.SCALE_BARCODE, appSettings),
+            scalePluDigits = appSettings.scaleBarcodeConfig().pluDigits,
+            extraBarcodesSection =
+                uiState.productToEdit?.product?.id?.takeIf { viewModel.features.isOn(FeatureId.MULTI_BARCODES, appSettings) }?.let { id ->
+                    { ProductExtraBarcodesSection(viewModel, id) }
+                },
             onDismiss = {
                 uiState.showAddProductDialog = false
                 uiState.productToEdit = null
@@ -136,6 +145,7 @@ private fun ProductCrudDialogs(
                 imageUri,
                 prepTime,
                 tax,
+                scalePlu,
                 ->
                 val editedProduct = uiState.productToEdit
                 if (editedProduct != null) {
@@ -153,10 +163,11 @@ private fun ProductCrudDialogs(
                                 prepTimeSeconds = prepTime,
                                 taxRateId = tax.taxRateId,
                                 priceIncludesTax = tax.priceIncludesTax,
+                                scalePlu = scalePlu,
                             ),
                         categoryName = cat,
                         onResult = { ok, msg ->
-                            if (!ok && msg != null) Toast.makeText(context, msg, Toast.LENGTH_LONG).show()
+                            if (!ok && msg != null) Toast.makeText(context, saveErrorText(context, msg), Toast.LENGTH_LONG).show()
                         },
                     )
                 } else if (variants.isNotEmpty()) {
@@ -174,12 +185,13 @@ private fun ProductCrudDialogs(
                                 prepTimeSeconds = prepTime,
                                 taxRateId = tax.taxRateId,
                                 priceIncludesTax = tax.priceIncludesTax,
+                                scalePlu = scalePlu,
                             ),
                         attributes = attributes,
                         variants = variants,
                         categoryName = cat,
                     ) { success, message ->
-                        Toast.makeText(context, message, Toast.LENGTH_SHORT).show()
+                        Toast.makeText(context, saveErrorText(context, message), Toast.LENGTH_SHORT).show()
                     }
                 } else {
                     viewModel.addProduct(
@@ -200,8 +212,9 @@ private fun ProductCrudDialogs(
                         imageUri = imageUri,
                         prepTimeSeconds = prepTime,
                         tax = tax,
+                        scalePlu = scalePlu,
                         onResult = { ok, msg ->
-                            if (!ok && msg != null) Toast.makeText(context, msg, Toast.LENGTH_LONG).show()
+                            if (!ok && msg != null) Toast.makeText(context, saveErrorText(context, msg), Toast.LENGTH_LONG).show()
                         },
                     )
                 }
@@ -233,6 +246,8 @@ private fun ProductAuxDialogs(
                 uiState.showAddCategoryDialog = false
                 uiState.categoryToEdit = null
             },
+            allCategories = allCategoriesList,
+            nestedEnabled = viewModel.features.isOn(FeatureId.NESTED_CATEGORIES, appSettings),
         )
     }
 
@@ -311,3 +326,9 @@ private fun ProductAuxDialogs(
         )
     }
 }
+
+/** رمز خطأ الحفظ كما يصل من الـViewModel إلى نص يقرؤه المستخدم؛ غيره يمر كما هو. */
+private fun saveErrorText(
+    context: Context,
+    message: String?,
+): String? = if (message == SCALE_PLU_TAKEN_ERROR) context.getString(R.string.product_scale_plu_taken) else message

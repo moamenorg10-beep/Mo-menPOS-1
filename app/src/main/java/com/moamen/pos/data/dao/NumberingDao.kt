@@ -75,6 +75,12 @@ interface NumberingDao {
     @Query("SELECT COUNT(*) FROM purchase_return_transactions WHERE returnNumber = :number")
     suspend fun countPurchaseReturnsByNumber(number: String): Int
 
+    @Query("SELECT COALESCE(MAX(seq), 0) FROM stock_counts WHERE deviceId = :deviceId")
+    suspend fun maxSeqOfStockCounts(deviceId: String): Long
+
+    @Query("SELECT COUNT(*) FROM stock_counts WHERE countNumber = :number")
+    suspend fun countStockCountsByNumber(number: String): Int
+
     /** يرجع هوية الجهاز، وينشئها (رمز `A` افتراضياً) عند أول استدعاء. */
     @Transaction
     suspend fun ensureDeviceInfo(): DeviceInfo {
@@ -122,6 +128,7 @@ interface NumberingDao {
             DocType.RETURN -> maxSeqOfReturns(deviceId)
             DocType.SHIFT -> maxSeqOfShifts(deviceId)
             DocType.PURCHASE_RETURN -> maxSeqOfPurchaseReturns(deviceId)
+            DocType.STOCK_COUNT -> maxSeqOfStockCounts(deviceId)
         }
 
     @Transaction
@@ -135,6 +142,7 @@ interface NumberingDao {
             DocType.RETURN -> countReturnsByNumber(number) > 0
             DocType.SHIFT -> countShiftsByNumber(number) > 0
             DocType.PURCHASE_RETURN -> countPurchaseReturnsByNumber(number) > 0
+            DocType.STOCK_COUNT -> countStockCountsByNumber(number) > 0
         }
 
     /**

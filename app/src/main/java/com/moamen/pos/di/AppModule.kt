@@ -1,6 +1,8 @@
 package com.moamen.pos.di
 
+import com.moamen.pos.data.repository.ImportRepository
 import com.moamen.pos.data.repository.KitchenDisplayRepository
+import com.moamen.pos.data.repository.StockCountRepository
 import com.moamen.pos.domain.feature.FeatureId
 import com.moamen.pos.sync.SyncManager
 import com.moamen.pos.ui.viewmodel.ActionPermissionsViewModel
@@ -8,6 +10,7 @@ import com.moamen.pos.ui.viewmodel.CartState
 import com.moamen.pos.ui.viewmodel.CheckoutState
 import com.moamen.pos.ui.viewmodel.CustomersViewModel
 import com.moamen.pos.ui.viewmodel.DataTransferViewModel
+import com.moamen.pos.ui.viewmodel.ImportViewModel
 import com.moamen.pos.ui.viewmodel.InventoryViewModel
 import com.moamen.pos.ui.viewmodel.KitchenDisplayViewModel
 import com.moamen.pos.ui.viewmodel.KitchenReadyNotifier
@@ -15,6 +18,7 @@ import com.moamen.pos.ui.viewmodel.OrdersViewModel
 import com.moamen.pos.ui.viewmodel.PartiesViewModel
 import com.moamen.pos.ui.viewmodel.PosViewModel
 import com.moamen.pos.ui.viewmodel.ProductsViewModel
+import com.moamen.pos.ui.viewmodel.ReorderViewModel
 import com.moamen.pos.ui.viewmodel.ReportsViewModel
 import com.moamen.pos.ui.viewmodel.ReturnsViewModel
 import com.moamen.pos.ui.viewmodel.SessionState
@@ -22,6 +26,7 @@ import com.moamen.pos.ui.viewmodel.SessionViewModel
 import com.moamen.pos.ui.viewmodel.SettingsState
 import com.moamen.pos.ui.viewmodel.SettingsViewModel
 import com.moamen.pos.ui.viewmodel.ShiftsViewModel
+import com.moamen.pos.ui.viewmodel.StockCountViewModel
 import com.moamen.pos.ui.viewmodel.SuppliersViewModel
 import com.moamen.pos.ui.viewmodel.SyncBackupViewModel
 import com.moamen.pos.ui.viewmodel.TaxRatesViewModel
@@ -42,6 +47,8 @@ val appModule =
         single { CartState() }
         single { KitchenReadyNotifier() }
         single { KitchenDisplayRepository(get<AppContainer>().database.posDao()) }
+        single { StockCountRepository(get<AppContainer>().database.posDao()) }
+        single { ImportRepository(get<AppContainer>().database.posDao()) }
         single { CheckoutState() }
         single {
             SettingsState(
@@ -60,6 +67,9 @@ val appModule =
         viewModel { ActionPermissionsViewModel(androidApplication(), get(), get(), get()) }
         viewModel { KitchenDisplayViewModel(get(), get(), get(), get(), get()) }
         viewModel { InventoryViewModel(get(), get(), get()) }
+        viewModel { StockCountViewModel(get(), get(), get()) }
+        viewModel { ReorderViewModel(get(), get(), get()) }
+        viewModel { ImportViewModel(get(), get(), get()) }
         viewModel { ProductsViewModel(androidApplication(), get(), get(), get()) }
         viewModel { ShiftsViewModel(androidApplication(), get(), get(), get()) }
         viewModel { CustomersViewModel(get(), get<AppContainer>().customerContactsRepository) }

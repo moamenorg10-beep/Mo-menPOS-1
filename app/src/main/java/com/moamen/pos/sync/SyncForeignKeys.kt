@@ -5,6 +5,15 @@ package com.moamen.pos.sync
  */
 internal val SYNC_FOREIGN_KEYS: Map<String, List<ForeignKeyDef>> =
     mapOf(
+        // التصنيفات المتداخلة: الأب مرجع ذاتي اختياري؛ إن وصل الابن قبل أبيه ينتظر في sync_pending
+        "categories" to
+            listOf(
+                ForeignKeyDef("parentId", "categories", "parentUuid", nullable = true),
+            ),
+        "stock_items" to
+            listOf(
+                ForeignKeyDef("supplierId", "suppliers", "supplierUuid", nullable = true),
+            ),
         "products" to
             listOf(
                 ForeignKeyDef("categoryId", "categories", "categoryUuid", nullable = true),
@@ -44,6 +53,43 @@ internal val SYNC_FOREIGN_KEYS: Map<String, List<ForeignKeyDef>> =
             listOf(
                 ForeignKeyDef("stockItemId", "stock_items", "stockItemUuid", nullable = false),
             ),
+        "customers" to
+            listOf(
+                ForeignKeyDef("priceListId", "price_lists", "priceListUuid", nullable = true),
+                ForeignKeyDef("groupId", "customer_groups", "groupUuid", nullable = true),
+            ),
+        "promotion_items" to
+            listOf(
+                ForeignKeyDef("promotionId", "promotions", "promotionUuid", nullable = false),
+                ForeignKeyDef("productId", "products", "productUuid", nullable = true),
+                ForeignKeyDef("categoryId", "categories", "categoryUuid", nullable = true),
+            ),
+        "customer_discounts" to
+            listOf(
+                ForeignKeyDef("customerId", "customers", "customerUuid", nullable = true),
+                ForeignKeyDef("groupId", "customer_groups", "groupUuid", nullable = true),
+                ForeignKeyDef("productId", "products", "productUuid", nullable = true),
+                ForeignKeyDef("categoryId", "categories", "categoryUuid", nullable = true),
+            ),
+        "price_list_items" to
+            listOf(
+                ForeignKeyDef("priceListId", "price_lists", "priceListUuid", nullable = false),
+                ForeignKeyDef("productId", "products", "productUuid", nullable = false),
+            ),
+        "order_payments" to
+            listOf(
+                ForeignKeyDef("orderId", "orders", "orderUuid", nullable = false),
+                ForeignKeyDef("paymentTypeId", "payment_types", "paymentTypeUuid", nullable = true),
+            ),
+        "customer_payment_allocations" to
+            listOf(
+                ForeignKeyDef("customerPaymentId", "customer_payments", "customerPaymentUuid", nullable = false),
+                ForeignKeyDef("orderId", "orders", "orderUuid", nullable = false),
+            ),
+        "product_barcodes" to
+            listOf(
+                ForeignKeyDef("productId", "products", "productUuid", nullable = false),
+            ),
         "customer_phones" to
             listOf(
                 ForeignKeyDef("customerId", "customers", "customerUuid", nullable = false),
@@ -73,6 +119,7 @@ internal val SYNC_FOREIGN_KEYS: Map<String, List<ForeignKeyDef>> =
                 ForeignKeyDef("orderId", "orders", "orderUuid", nullable = false),
                 ForeignKeyDef("productId", "products", "productUuid", nullable = false),
                 ForeignKeyDef("variantId", "product_variants", "variantUuid", nullable = true),
+                ForeignKeyDef("promotionId", "promotions", "promotionUuid", nullable = true),
             ),
         "order_item_ingredients" to
             listOf(

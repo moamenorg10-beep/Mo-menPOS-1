@@ -13,6 +13,7 @@ import com.moamen.pos.domain.feature.FeatureGate
 import com.moamen.pos.domain.feature.FeatureId
 import com.moamen.pos.domain.kitchen.KitchenBatches
 import com.moamen.pos.domain.permission.ActionPermission
+import com.moamen.pos.domain.stock.OutOfStockRule
 import com.moamen.pos.util.AppDispatchers
 import com.moamen.pos.util.AppSettings
 import com.moamen.pos.util.PrintDispatcher
@@ -151,7 +152,7 @@ internal class CheckoutOperations(
                         val printPlan = receiptSettings()
                         val kitchenBatchesOn = features.isOn(FeatureId.KITCHEN_BATCHES, appSet) && _editingOrderId.value == null
                         val kitchenWillPrint =
-                            printPlan.autoPrintOnCheckout && printPlan.connectionType != "NONE" && printPlan.kitchenAutoPrint
+                            printPlan.connectionType != "NONE" && printPlan.kitchenAutoPrint
                         val finalBatch =
                             if (kitchenBatchesOn && kitchenWillPrint && KitchenBatches.hasPending(currentCart)) {
                                 KitchenBatches.nextBatch(currentCart)
@@ -166,10 +167,14 @@ internal class CheckoutOperations(
                             }
 
                         // نظام صلاحيات العمليات المفعّل يحل محل المفتاح العام: بيع الرصيد غير الكافي لمن يملك الصلاحية أو بإذن مدير حيّ
+                        // وسياسة المتجر الثلاثية (مسموح / ممنوع / بإذن مدير) تحدد متى تُستعمل الصلاحية أصلاً (OutOfStockRule)
                         val sellOutAction = ActionPermission.SELL_OUT_OF_STOCK
-                        val allowNegativeStock =
-                            if (permissions.actionsEnforced()) permissions.isAuthorized(setOf(sellOutAction)) else appSet.allowNegativeStock
-                        val usedSellOutGrant = permissions.actionsEnforced() && !permissions.can(sellOutAction)
+                        val outOfStock =
+                            OutOfStockRule.decide(appSet.outOfStockPolicy, permissions.actionsEnforced(), appSet.allowNegativeStock) {
+                                permissions.isAuthorized(setOf(sellOutAction))
+                            }
+                        val allowNegativeStock = outOfStock.allowed
+                        val usedSellOutGrant = outOfStock.usesPermission && !permissions.can(sellOutAction)
 
                         val orderId =
                             repository.checkout(
@@ -240,23 +245,33 @@ internal class CheckoutOperations(
                                     _lastCheckoutReceipt.value = receiptText
                                 }
 
-                                if (settings.autoPrintOnCheckout && settings.connectionType != "NONE") {
+                                // فاتورة العميل وبون المطبخ كل واحد بمفتاحه: ينفع يتطبع البون لوحده من غير الفاتورة
+                                val autoReceipt = settings.autoPrintOnCheckout
+                                if ((autoReceipt || settings.kitchenAutoPrint) && settings.connectionType != "NONE") {
                                     launch(AppDispatchers.io) {
-                                        val printOutcome =
-                                            PrintDispatcher.print(context, PrintDocType.CUSTOMER_RECEIPT, settings) { s ->
-                                                PrinterConfigManager.generateReceiptBytes(order, items, s, appSet.currencySymbol, cashier)
-                                            }
-                                        val printRes = printOutcome.result
-                                        if (printRes.isFailure) {
-                                            withContext(Dispatchers.Main) {
-                                                val err = printRes.exceptionOrNull()?.localizedMessage ?: PRINTER_CONNECTION_FAILED
-                                                _printErrorNotification.value =
-                                                    "تنبيه: فشلت الطباعة التلقائية للفاتورة #${order.orderNumber} ($err)" +
-                                                    (printOutcome.notice(context)?.let { "\n$it" } ?: "")
-                                            }
-                                        } else {
-                                            printOutcome.notice(context)?.let { notice ->
-                                                withContext(Dispatchers.Main) { _printErrorNotification.value = notice }
+                                        if (autoReceipt) {
+                                            val printOutcome =
+                                                PrintDispatcher.print(context, PrintDocType.CUSTOMER_RECEIPT, settings) { s ->
+                                                    PrinterConfigManager.generateReceiptBytes(
+                                                        order,
+                                                        items,
+                                                        s,
+                                                        appSet.currencySymbol,
+                                                        cashier,
+                                                    )
+                                                }
+                                            val printRes = printOutcome.result
+                                            if (printRes.isFailure) {
+                                                withContext(Dispatchers.Main) {
+                                                    val err = printRes.exceptionOrNull()?.localizedMessage ?: PRINTER_CONNECTION_FAILED
+                                                    _printErrorNotification.value =
+                                                        "تنبيه: فشلت الطباعة التلقائية للفاتورة #${order.orderNumber} ($err)" +
+                                                        (printOutcome.notice(context)?.let { "\n$it" } ?: "")
+                                                }
+                                            } else {
+                                                printOutcome.notice(context)?.let { notice ->
+                                                    withContext(Dispatchers.Main) { _printErrorNotification.value = notice }
+                                                }
                                             }
                                         }
                                         // بدفعات: بون الدفعة الأخيرة بس (اللي اتبعت قبل كده ما بيتكررش)

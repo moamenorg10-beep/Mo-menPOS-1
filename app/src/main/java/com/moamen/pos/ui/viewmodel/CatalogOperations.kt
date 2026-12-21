@@ -8,11 +8,16 @@ import com.moamen.pos.data.model.Product
 import com.moamen.pos.data.model.ProductAddon
 import com.moamen.pos.data.model.StockItem
 import com.moamen.pos.data.repository.PosRepository
+import com.moamen.pos.domain.catalog.AddBarcodeResult
+import com.moamen.pos.domain.catalog.ParentCheck
 import com.moamen.pos.util.AppDispatchers
 import com.moamen.pos.util.AppSettings
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+
+/** رمز خطأ ثابت يعود من الحفظ حين يتكرر رمز الميزان؛ الواجهة تحوّله لنص مترجم (`product_scale_plu_taken`). */
+internal const val SCALE_PLU_TAKEN_ERROR = "scale_plu_taken"
 
 /**
  * منطق الكتالوج: المنتجات (إضافة وتعديل وحذف)، الفئات (إضافة وإعادة تسمية وحذف)،
@@ -55,10 +60,15 @@ internal class CatalogOperations(
         imageUri: String = "",
         prepTimeSeconds: Int? = null,
         tax: ProductTaxChoice = ProductTaxChoice(),
+        scalePlu: String? = null,
         onResult: (Boolean, String?) -> Unit = { _, _ -> },
     ) {
         if (!permissions.has(Permission.INVENTORY)) return
         scope.launch {
+            if (repository.scalePluInUse(scalePlu)) {
+                onResult(false, SCALE_PLU_TAKEN_ERROR)
+                return@launch
+            }
             val generatedBarcode = barcode.trim().ifBlank { repository.generateUniqueBarcode() }
 
             val newId =
@@ -73,6 +83,7 @@ internal class CatalogOperations(
                             prepTimeSeconds = prepTimeSeconds,
                             taxRateId = tax.taxRateId,
                             priceIncludesTax = tax.priceIncludesTax,
+                            scalePlu = scalePlu,
                             description = description.trim(),
                             unit = unit,
                             trackingMode = trackingMode,
@@ -128,6 +139,10 @@ internal class CatalogOperations(
             if (violations.isNotEmpty()) {
                 val errorMsg = violations.joinToString("، ") { it.messageArabic }
                 onResult(false, errorMsg)
+                return@launch
+            }
+            if (repository.scalePluInUse(toSave.scalePlu, exceptProductId = toSave.id)) {
+                onResult(false, SCALE_PLU_TAKEN_ERROR)
                 return@launch
             }
             val cleanBarcode = Barcodes.normalize(toSave.barcode)
@@ -200,6 +215,48 @@ internal class CatalogOperations(
             )
             onComplete(true)
         }
+    }
+
+    /**
+     * يضبط أب الفئة المسماة [categoryName] (null = جذر). النتيجة null عند غياب الصلاحية أو الفئة،
+     * وإلا [ParentCheck] (غير OK = لم يُكتب شيء). الفحص النهائي للدورات والعمق داخل المعاملة في DAO.
+     */
+    fun setCategoryParent(
+        categoryName: String,
+        parentId: Long?,
+        onComplete: (ParentCheck?) -> Unit,
+    ) {
+        if (!permissions.has(Permission.INVENTORY)) {
+            onComplete(null)
+            return
+        }
+        val key = CategoryNames.key(CategoryNames.clean(categoryName))
+        scope.launch {
+            val target = repository.getAllCategoriesSync().firstOrNull { CategoryNames.key(it.name) == key }
+            val result = if (target == null) null else repository.setCategoryParent(target.id, parentId)
+            withContext(AppDispatchers.main) { onComplete(result) }
+        }
+    }
+
+    /** يضيف باركوداً إضافياً لمنتج. النتيجة null عند غياب الصلاحية؛ الفحص المركزي لتفرده داخل DAO. */
+    fun addProductBarcode(
+        productId: Long,
+        barcode: String,
+        onComplete: (AddBarcodeResult?) -> Unit,
+    ) {
+        if (!permissions.has(Permission.INVENTORY)) {
+            onComplete(null)
+            return
+        }
+        scope.launch {
+            val result = repository.addProductBarcode(productId, barcode)
+            withContext(AppDispatchers.main) { onComplete(result) }
+        }
+    }
+
+    fun deleteProductBarcode(id: Long) {
+        if (!permissions.has(Permission.INVENTORY)) return
+        scope.launch { repository.deleteProductBarcode(id) }
     }
 
     fun renameCategory(

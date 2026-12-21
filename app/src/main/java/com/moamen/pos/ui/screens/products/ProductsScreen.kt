@@ -10,6 +10,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.moamen.pos.domain.feature.FeatureId
 import com.moamen.pos.ui.viewmodel.PosViewModel
 import com.moamen.pos.ui.viewmodel.ProductsViewModel
 import org.koin.androidx.compose.koinViewModel
@@ -37,13 +38,22 @@ fun ProductsScreen(
     // المنتج يحمل معرّف الفئة؛ الواجهة تعرض وتفلتر بالاسم
     val categoryNameById = remember(allCategoriesList) { allCategoriesList.associate { it.id to it.name } }
 
+    val nestedCategories = productsViewModel.features.isOn(FeatureId.NESTED_CATEGORIES, appSettings)
+
+    // null = «الكل»؛ وإلا الفئة المختارة (ومعها أحفادها إن كانت التصنيفات المتداخلة مفعّلة)
+    val filterCategoryIds =
+        remember(uiState.selectedCategoryFilter, allCategoriesList, nestedCategories) {
+            if (uiState.selectedCategoryFilter == "الكل") {
+                null
+            } else {
+                categoryIdsForFilter(allCategoriesList, uiState.selectedCategoryFilter, nestedCategories).orEmpty()
+            }
+        }
+
     val filteredProducts =
-        remember(allProductViews, uiState.searchQuery, uiState.selectedCategoryFilter, categoryNameById, extraBarcodes) {
+        remember(allProductViews, uiState.searchQuery, filterCategoryIds, extraBarcodes) {
             allProductViews.filter { pv ->
-                (
-                    uiState.selectedCategoryFilter == "الكل" ||
-                        pv.product.categoryId?.let { categoryNameById[it] } == uiState.selectedCategoryFilter
-                ) &&
+                (filterCategoryIds == null || pv.product.categoryId in filterCategoryIds) &&
                     (
                         pv.product.name.contains(uiState.searchQuery, ignoreCase = true) ||
                             pv.product.barcode
@@ -124,6 +134,7 @@ fun ProductsScreen(
                         onAddCategory = { uiState.showAddCategoryDialog = true },
                         onEditCategory = { category -> uiState.categoryToEdit = category },
                         onDeleteCategory = { category -> uiState.categoryToDelete = category },
+                        nested = nestedCategories,
                     )
                 }
 

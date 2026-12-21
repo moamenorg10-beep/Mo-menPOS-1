@@ -87,6 +87,9 @@ object SyncPolicy {
             "sync_peers" to TablePolicy(Scope.LOCAL_ONLY, Conflict.NONE),
             "sync_pending" to TablePolicy(Scope.LOCAL_ONLY, Conflict.NONE),
             "sync_outbox" to TablePolicy(Scope.LOCAL_ONLY, Conflict.NONE),
+            // مستندات الجرد محلية: اعتمادها يُنتج حركات ADJUSTMENT تُزامَن، ومنع تعارض الاعتماد على جهازين (خطة Aronium 5أ)
+            "stock_counts" to TablePolicy(Scope.LOCAL_ONLY, Conflict.NONE),
+            "stock_count_lines" to TablePolicy(Scope.LOCAL_ONLY, Conflict.NONE),
             // جداول فرعية أصبحت متزامنة (المرحلة 1 من خطة المزامنة)
             "product_attributes" to TablePolicy(synced, Conflict.LAST_WRITE_WINS),
             "product_attribute_values" to TablePolicy(synced, Conflict.LAST_WRITE_WINS),
@@ -96,9 +99,25 @@ object SyncPolicy {
             "recipes" to TablePolicy(synced, Conflict.LAST_WRITE_WINS),
             "order_item_ingredients" to TablePolicy(synced, Conflict.IMMUTABLE_AFTER_CREATE),
             "unit_conversions" to TablePolicy(synced, Conflict.LAST_WRITE_WINS),
+            "product_barcodes" to TablePolicy(synced, Conflict.LAST_WRITE_WINS),
             "tax_rates" to TablePolicy(synced, Conflict.LAST_WRITE_WINS),
             "customer_phones" to TablePolicy(synced, Conflict.LAST_WRITE_WINS),
             "customer_addresses" to TablePolicy(synced, Conflict.LAST_WRITE_WINS),
+            // خطة Aronium، المرحلة 3: التسعير. مرجعية فآخر تعديل يفوز.
+            "promotions" to TablePolicy(synced, Conflict.LAST_WRITE_WINS),
+            "promotion_items" to TablePolicy(synced, Conflict.LAST_WRITE_WINS),
+            "customer_discounts" to TablePolicy(synced, Conflict.LAST_WRITE_WINS),
+            "price_lists" to TablePolicy(synced, Conflict.LAST_WRITE_WINS),
+            "price_list_items" to TablePolicy(synced, Conflict.LAST_WRITE_WINS),
+            // المرحلة 4: أنواع الدفع مرجعية، ودفعات الفاتورة وتوزيع السداد حركات مالية لا تُعدَّل بعد إنشائها
+            "payment_types" to TablePolicy(synced, Conflict.LAST_WRITE_WINS),
+            "order_payments" to TablePolicy(synced, Conflict.IMMUTABLE_AFTER_CREATE),
+            "customer_payment_allocations" to TablePolicy(synced, Conflict.IMMUTABLE_AFTER_CREATE),
+            // المرحلة 7: المجموعات ومستويات الولاء
+            "customer_groups" to TablePolicy(synced, Conflict.LAST_WRITE_WINS),
+            "loyalty_tiers" to TablePolicy(synced, Conflict.LAST_WRITE_WINS),
+            // المرحلة 9: حجز الطاولة (الخيار أ). آخر تعديل يفوز مؤقتاً؛ الحسم الفعلي بين جهازين يُصمَّم في المرحلة 9.
+            "table_claims" to TablePolicy(synced, Conflict.LAST_WRITE_WINS),
         )
 
     /** الجداول المتزامنة (كلها تحمل `uuid` فريداً و`deletedAt`). */
@@ -124,9 +143,19 @@ object SyncPolicy {
             "product_addons",
             "recipes",
             "unit_conversions",
+            "product_barcodes",
             "tax_rates",
             "customer_phones",
             "customer_addresses",
+            "promotions",
+            "promotion_items",
+            "customer_discounts",
+            "price_lists",
+            "price_list_items",
+            "payment_types",
+            "customer_groups",
+            "loyalty_tiers",
+            "table_claims",
         )
 
     /**

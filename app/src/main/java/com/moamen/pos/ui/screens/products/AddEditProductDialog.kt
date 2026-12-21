@@ -59,6 +59,8 @@ import com.moamen.pos.data.CategoryNames
 import com.moamen.pos.data.model.ProductVariantDraft
 import com.moamen.pos.data.model.ProductView
 import com.moamen.pos.domain.kitchen.PrepTimeInput
+import com.moamen.pos.domain.stock.ScaleBarcodeConfig
+import com.moamen.pos.domain.stock.ScaleBarcodeParser
 import com.moamen.pos.ui.components.SearchableStringDropdown
 import com.moamen.pos.ui.icons.QrCodeScanner
 import com.moamen.pos.ui.icons.ShoppingBag
@@ -75,7 +77,7 @@ import kotlinx.coroutines.withContext
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-@Suppress("LongParameterList") // حوار نموذج بحقول كتير؛ أي حقل جديد بيزوّد الـ baseline بتوقيع جديد
+@Suppress("LongParameterList", "LongMethod", "CyclomaticComplexMethod") // حوار نموذج بحقول كثيرة؛ كل حقل جديد يغيّر توقيعه
 fun AddEditProductDialog(
     productView: ProductView?,
     existingCategories: List<String>,
@@ -89,6 +91,11 @@ fun AddEditProductDialog(
     enableBatchTracking: Boolean = true,
     /** من الإعدادات: إظهار حقل «وقت التحضير» لما شاشة التحضير تكون مفعّلة. */
     enableKitchenDisplay: Boolean = false,
+    /** من الإعدادات: إظهار حقل «رمز الميزان» لما باركود الميزان يكون مفعّلاً. */
+    enableScaleBarcode: Boolean = false,
+    scalePluDigits: Int = ScaleBarcodeConfig.DEFAULT_PLU_DIGITS,
+    /** قسم الباركودات الإضافية (وحدة MULTI_BARCODES) لمنتج محفوظ؛ null = لا يظهر. */
+    extraBarcodesSection: (@Composable () -> Unit)? = null,
     onDismiss: () -> Unit,
     onGenerateBarcode: () -> String,
     onSave: (
@@ -114,25 +121,28 @@ fun AddEditProductDialog(
         prepTimeSeconds: Int?,
         /** نسبة ضريبة المنتج وهل سعره شامل الضريبة. */
         tax: ProductTaxChoice,
+        /** رمز المنتج في ملصق الميزان بلا أصفار بادئة، أو null. */
+        scalePlu: String?,
     ) -> Unit,
 ) {
     val product = productView?.product
-    var name by remember { mutableStateOf(product?.name ?: "") }
-    var category by remember { mutableStateOf(initialCategoryName) }
-    var priceInput by remember { mutableStateOf(product?.let { Money.toPounds(it.price).toString() } ?: "") }
-    var costInput by remember { mutableStateOf(productView?.let { Money.costToPounds(it.costPrice).toString() } ?: "") }
-    var wholesaleInput by remember { mutableStateOf(product?.let { Money.toPounds(it.wholesalePrice).toString() } ?: "") }
-    var stockInput by remember { mutableStateOf(productView?.let { Qty.toDouble(it.stockQuantity).toString() } ?: "0") }
-    var minStockInput by remember { mutableStateOf(productView?.let { Qty.toDouble(it.minStockAlert).toString() } ?: "5") }
-    var unit by remember { mutableStateOf(product?.unit ?: "قطعة") }
-    var barcode by remember { mutableStateOf(product?.barcode ?: "") }
+    var name by rememberSaveable { mutableStateOf(product?.name ?: "") }
+    var category by rememberSaveable { mutableStateOf(initialCategoryName) }
+    var priceInput by rememberSaveable { mutableStateOf(product?.let { Money.toPounds(it.price).toString() } ?: "") }
+    var costInput by rememberSaveable { mutableStateOf(productView?.let { Money.costToPounds(it.costPrice).toString() } ?: "") }
+    var wholesaleInput by rememberSaveable { mutableStateOf(product?.let { Money.toPounds(it.wholesalePrice).toString() } ?: "") }
+    var stockInput by rememberSaveable { mutableStateOf(productView?.let { Qty.toDouble(it.stockQuantity).toString() } ?: "0") }
+    var minStockInput by rememberSaveable { mutableStateOf(productView?.let { Qty.toDouble(it.minStockAlert).toString() } ?: "5") }
+    var unit by rememberSaveable { mutableStateOf(product?.unit ?: "قطعة") }
+    var barcode by rememberSaveable { mutableStateOf(product?.barcode ?: "") }
     var expiryDate by rememberSaveable { mutableStateOf("") }
     var batchNumber by rememberSaveable { mutableStateOf("") }
-    var description by remember { mutableStateOf(product?.description ?: "") }
-    var prepTimeInput by remember { mutableStateOf(PrepTimeInput.toMinutesText(product?.prepTimeSeconds)) }
+    var description by rememberSaveable { mutableStateOf(product?.description ?: "") }
+    var prepTimeInput by rememberSaveable { mutableStateOf(PrepTimeInput.toMinutesText(product?.prepTimeSeconds)) }
     val prepTime = PrepTimeInput.parse(prepTimeInput)
     var taxChoice by remember { mutableStateOf(ProductTaxChoice(product?.taxRateId, product?.priceIncludesTax ?: false)) }
-    var trackingMode by remember { mutableStateOf(product?.trackingMode ?: "SIMPLE") }
+    var scalePlu by rememberSaveable { mutableStateOf(product?.scalePlu.orEmpty()) }
+    var trackingMode by rememberSaveable { mutableStateOf(product?.trackingMode ?: "SIMPLE") }
     var variantsEnabled by rememberSaveable { mutableStateOf(false) }
     var variantAttributesInput by rememberSaveable { mutableStateOf("") }
     val variantEditorValues = remember { mutableStateMapOf<String, VariantEditorValues>() }
@@ -150,7 +160,7 @@ fun AddEditProductDialog(
 
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
-    var imagePath by remember { mutableStateOf(product?.imageUri ?: "") }
+    var imagePath by rememberSaveable { mutableStateOf(product?.imageUri ?: "") }
     // ملف أُنشئ في هذه الجلسة ولم يُحفظ المنتج به بعد: يُحذف عند الاستبدال أو الإلغاء فلا يبقى يتيماً
     var newImagePath by remember { mutableStateOf<String?>(null) }
     var imageBusy by rememberSaveable { mutableStateOf(false) }
@@ -390,10 +400,12 @@ fun AddEditProductDialog(
                         },
                     )
                 }
+                extraBarcodesSection?.let { section -> item { section() } }
                 if (enableKitchenDisplay) {
                     item { ProductPrepTimeField(prepTimeInput) { prepTimeInput = it } }
                 }
                 item { ProductTaxSection(taxChoice) { taxChoice = it } }
+                if (enableScaleBarcode) item { ProductScaleSection(scalePlu, scalePluDigits) { scalePlu = it } }
             }
         },
         confirmButton = {
@@ -441,6 +453,7 @@ fun AddEditProductDialog(
                     imagePath,
                     (prepTime as? PrepTimeInput.Parsed.Value)?.seconds,
                     taxChoice,
+                    scalePlu.takeIf { it.isNotBlank() }?.let(ScaleBarcodeParser::normalizePlu),
                 )
             }, enabled = canSaveVariants && !imageBusy && prepTime !is PrepTimeInput.Parsed.Invalid) {
                 Text(stringResource(R.string.common_save))

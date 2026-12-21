@@ -22,10 +22,8 @@ import com.moamen.pos.domain.feature.FeatureId
 import com.moamen.pos.domain.shift.OpenOrdersSummary
 import com.moamen.pos.ui.theme.PosDanger
 import com.moamen.pos.ui.viewmodel.PosViewModel
-import com.moamen.pos.ui.viewmodel.SettingsViewModel
 import com.moamen.pos.ui.viewmodel.ShiftsViewModel
 import com.moamen.pos.util.AppSettings
-import com.moamen.pos.util.PrinterSettings
 import com.moamen.pos.util.invoiceNumberLtr
 import org.koin.androidx.compose.koinViewModel
 
@@ -33,6 +31,7 @@ import org.koin.androidx.compose.koinViewModel
  * حوارات شاشة الورديات: بدء وردية، وتقفيل الوردية، وتبديل الكاشير، ومعاينة Z، وتأكيد الحذف.
  * تُعرض حسب حالة ShiftManagementScreenState، وترتيب ظهورها كما كان داخل الشاشة الأصلية.
  */
+@Suppress("LongParameterList", "LongMethod", "CyclomaticComplexMethod") // خيارات/تبعيات بقيم افتراضية، واجهة أو كتلة واحدة متسلسلة
 @Composable
 fun ShiftManagementDialogsHost(
     viewModel: PosViewModel,
@@ -42,9 +41,7 @@ fun ShiftManagementDialogsHost(
     liveStats: ShiftLiveStats?,
     activeUsers: List<User>,
     allUsers: List<User>,
-    printerSettings: PrinterSettings,
 ) {
-    val settingsViewModel: SettingsViewModel = koinViewModel()
     val context = LocalContext.current
     val shiftsViewModel: ShiftsViewModel = koinViewModel()
 
@@ -82,7 +79,7 @@ fun ShiftManagementDialogsHost(
             shiftsViewModel.closeShift(shift, actualCash, closingNotes) { closed, zReportReceipt, error ->
                 if (closed != null) {
                     uiState.showCloseShiftDialog = false
-                    uiState.viewingZReportText = zReportReceipt
+                    uiState.showReport(zReportReceipt.orEmpty(), closed, isX = false)
                     Toast.makeText(context, "تم إغلاق وتقفيل الوردية واعتماد تقرير Z بنجاح!", Toast.LENGTH_LONG).show()
                 } else if (error != null) {
                     Toast.makeText(context, error, Toast.LENGTH_LONG).show()
@@ -141,10 +138,13 @@ fun ShiftManagementDialogsHost(
     uiState.viewingZReportText?.let { reportText ->
         ZReportPreviewDialog(
             reportText = reportText,
-            onDismiss = { uiState.viewingZReportText = null },
+            onDismiss = { uiState.dismissReport() },
             onPrint = {
-                settingsViewModel.testPrint(printerSettings) { success, msg ->
-                    Toast.makeText(context, msg, Toast.LENGTH_LONG).show()
+                // بيطبع التقرير المعروض نفسه كصورة (X أو Z)، مش فاتورة تجريبية
+                uiState.viewingReportShift?.let { shift ->
+                    shiftsViewModel.printShiftReport(shift, uiState.viewingReportIsX) { _, msg ->
+                        Toast.makeText(context, msg, Toast.LENGTH_LONG).show()
+                    }
                 }
             },
             onShare = {

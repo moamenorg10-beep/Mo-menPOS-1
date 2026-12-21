@@ -17,6 +17,8 @@ internal object LoginLockout {
     const val MAX_FAILURES = 5
     const val BASE_LOCK_MS = 30_000L
     const val MAX_LOCK_MS = 300_000L
+    private const val MS_PER_SECOND = 1000L
+    private const val MAX_LOCK_DOUBLINGS = 4
 
     /** الثواني المتبقية للقفل (0 = غير مقفل). */
     fun secondsLeft(
@@ -26,7 +28,7 @@ internal object LoginLockout {
     ): Int {
         val state = attempts[key] ?: return 0
         val leftMs = state.lockedUntilElapsedMs - nowElapsedMs
-        return if (leftMs > 0L) ((leftMs + 999L) / 1000L).toInt() else 0
+        return if (leftMs > 0L) ((leftMs + MS_PER_SECOND - 1L) / MS_PER_SECOND).toInt() else 0
     }
 
     fun registerFailure(
@@ -37,7 +39,7 @@ internal object LoginLockout {
         val failures = (attempts[key]?.failures ?: 0) + 1
         val lockMs =
             if (failures >= MAX_FAILURES) {
-                minOf(BASE_LOCK_MS shl minOf(failures - MAX_FAILURES, 4), MAX_LOCK_MS)
+                minOf(BASE_LOCK_MS shl minOf(failures - MAX_FAILURES, MAX_LOCK_DOUBLINGS), MAX_LOCK_MS)
             } else {
                 0L
             }

@@ -12,22 +12,33 @@ import com.moamen.pos.data.model.CashTransaction
 import com.moamen.pos.data.model.Category
 import com.moamen.pos.data.model.Customer
 import com.moamen.pos.data.model.CustomerAddress
+import com.moamen.pos.data.model.CustomerDiscountEntity
+import com.moamen.pos.data.model.CustomerGroup
 import com.moamen.pos.data.model.CustomerPayment
+import com.moamen.pos.data.model.CustomerPaymentAllocation
 import com.moamen.pos.data.model.CustomerPhone
 import com.moamen.pos.data.model.DbValues
 import com.moamen.pos.data.model.DeviceInfo
 import com.moamen.pos.data.model.Expense
 import com.moamen.pos.data.model.HeldInvoice
 import com.moamen.pos.data.model.HeldInvoiceItem
+import com.moamen.pos.data.model.LoyaltyTier
 import com.moamen.pos.data.model.NumberSequence
 import com.moamen.pos.data.model.Order
 import com.moamen.pos.data.model.OrderItem
 import com.moamen.pos.data.model.OrderItemIngredient
+import com.moamen.pos.data.model.OrderPayment
+import com.moamen.pos.data.model.PaymentType
+import com.moamen.pos.data.model.PriceListEntity
+import com.moamen.pos.data.model.PriceListItemEntity
 import com.moamen.pos.data.model.Product
 import com.moamen.pos.data.model.ProductAddon
 import com.moamen.pos.data.model.ProductAttribute
 import com.moamen.pos.data.model.ProductAttributeValue
+import com.moamen.pos.data.model.ProductBarcode
 import com.moamen.pos.data.model.ProductVariant
+import com.moamen.pos.data.model.PromotionEntity
+import com.moamen.pos.data.model.PromotionItemEntity
 import com.moamen.pos.data.model.PurchaseInvoice
 import com.moamen.pos.data.model.PurchaseItem
 import com.moamen.pos.data.model.PurchaseReturnItem
@@ -37,6 +48,8 @@ import com.moamen.pos.data.model.ReturnItem
 import com.moamen.pos.data.model.ReturnTransaction
 import com.moamen.pos.data.model.Shift
 import com.moamen.pos.data.model.StockBatch
+import com.moamen.pos.data.model.StockCount
+import com.moamen.pos.data.model.StockCountLine
 import com.moamen.pos.data.model.StockItem
 import com.moamen.pos.data.model.StockMovement
 import com.moamen.pos.data.model.Supplier
@@ -45,6 +58,7 @@ import com.moamen.pos.data.model.SyncOutbox
 import com.moamen.pos.data.model.SyncPeer
 import com.moamen.pos.data.model.SyncPending
 import com.moamen.pos.data.model.SyncState
+import com.moamen.pos.data.model.TableClaim
 import com.moamen.pos.data.model.TaxRate
 import com.moamen.pos.data.model.UnitConversion
 import com.moamen.pos.data.model.User
@@ -82,6 +96,7 @@ import com.moamen.pos.data.model.VariantRecipe
         CartDraftRow::class,
         OrderItemIngredient::class,
         UnitConversion::class,
+        ProductBarcode::class,
         CustomerPayment::class,
         CustomerPhone::class,
         CustomerAddress::class,
@@ -97,6 +112,19 @@ import com.moamen.pos.data.model.VariantRecipe
         SyncPending::class,
         SyncOutbox::class,
         TaxRate::class,
+        StockCount::class,
+        StockCountLine::class,
+        PromotionEntity::class,
+        PromotionItemEntity::class,
+        CustomerDiscountEntity::class,
+        PriceListEntity::class,
+        PriceListItemEntity::class,
+        PaymentType::class,
+        OrderPayment::class,
+        CustomerPaymentAllocation::class,
+        CustomerGroup::class,
+        LoyaltyTier::class,
+        TableClaim::class,
     ],
     version = 1,
     // يُحفظ مخطط القاعدة في app/schemas (room.schemaLocation في app/build.gradle.kts)
@@ -252,82 +280,23 @@ abstract class AppDatabase : RoomDatabase() {
                 )
             }
 
-            // أبناء يلمسون آباءهم لتحديث HLC الأب
-            db.execSQL(
-                """
-                CREATE TRIGGER IF NOT EXISTS trg_recipes_touch_parent_insert AFTER INSERT ON recipes
-                BEGIN UPDATE products SET updatedAt = CAST((julianday('now') - 2440587.5) * 86400000 AS INTEGER) WHERE id = NEW.productId; END
-                """.trimIndent(),
-            )
-            db.execSQL(
-                """
-                CREATE TRIGGER IF NOT EXISTS trg_recipes_touch_parent_update AFTER UPDATE ON recipes
-                BEGIN UPDATE products SET updatedAt = CAST((julianday('now') - 2440587.5) * 86400000 AS INTEGER) WHERE id = NEW.productId; END
-                """.trimIndent(),
-            )
-            db.execSQL(
-                """
-                CREATE TRIGGER IF NOT EXISTS trg_recipes_touch_parent_delete AFTER DELETE ON recipes
-                BEGIN UPDATE products SET updatedAt = CAST((julianday('now') - 2440587.5) * 86400000 AS INTEGER) WHERE id = OLD.productId; END
-                """.trimIndent(),
-            )
-
-            db.execSQL(
-                """
-                CREATE TRIGGER IF NOT EXISTS trg_variant_recipes_touch_parent_insert AFTER INSERT ON variant_recipes
-                BEGIN UPDATE product_variants SET updatedAt = CAST((julianday('now') - 2440587.5) * 86400000 AS INTEGER) WHERE id = NEW.variantId; END
-                """.trimIndent(),
-            )
-            db.execSQL(
-                """
-                CREATE TRIGGER IF NOT EXISTS trg_variant_recipes_touch_parent_update AFTER UPDATE ON variant_recipes
-                BEGIN UPDATE product_variants SET updatedAt = CAST((julianday('now') - 2440587.5) * 86400000 AS INTEGER) WHERE id = NEW.variantId; END
-                """.trimIndent(),
-            )
-            db.execSQL(
-                """
-                CREATE TRIGGER IF NOT EXISTS trg_variant_recipes_touch_parent_delete AFTER DELETE ON variant_recipes
-                BEGIN UPDATE product_variants SET updatedAt = CAST((julianday('now') - 2440587.5) * 86400000 AS INTEGER) WHERE id = OLD.variantId; END
-                """.trimIndent(),
-            )
-
-            db.execSQL(
-                """
-                CREATE TRIGGER IF NOT EXISTS trg_customer_phones_touch_parent_insert AFTER INSERT ON customer_phones
-                BEGIN UPDATE customers SET updatedAt = CAST((julianday('now') - 2440587.5) * 86400000 AS INTEGER) WHERE id = NEW.customerId; END
-                """.trimIndent(),
-            )
-            db.execSQL(
-                """
-                CREATE TRIGGER IF NOT EXISTS trg_customer_phones_touch_parent_update AFTER UPDATE ON customer_phones
-                BEGIN UPDATE customers SET updatedAt = CAST((julianday('now') - 2440587.5) * 86400000 AS INTEGER) WHERE id = NEW.customerId; END
-                """.trimIndent(),
-            )
-            db.execSQL(
-                """
-                CREATE TRIGGER IF NOT EXISTS trg_customer_phones_touch_parent_delete AFTER DELETE ON customer_phones
-                BEGIN UPDATE customers SET updatedAt = CAST((julianday('now') - 2440587.5) * 86400000 AS INTEGER) WHERE id = OLD.customerId; END
-                """.trimIndent(),
-            )
-
-            db.execSQL(
-                """
-                CREATE TRIGGER IF NOT EXISTS trg_customer_addresses_touch_parent_insert AFTER INSERT ON customer_addresses
-                BEGIN UPDATE customers SET updatedAt = CAST((julianday('now') - 2440587.5) * 86400000 AS INTEGER) WHERE id = NEW.customerId; END
-                """.trimIndent(),
-            )
-            db.execSQL(
-                """
-                CREATE TRIGGER IF NOT EXISTS trg_customer_addresses_touch_parent_update AFTER UPDATE ON customer_addresses
-                BEGIN UPDATE customers SET updatedAt = CAST((julianday('now') - 2440587.5) * 86400000 AS INTEGER) WHERE id = NEW.customerId; END
-                """.trimIndent(),
-            )
-            db.execSQL(
-                """
-                CREATE TRIGGER IF NOT EXISTS trg_customer_addresses_touch_parent_delete AFTER DELETE ON customer_addresses
-                BEGIN UPDATE customers SET updatedAt = CAST((julianday('now') - 2440587.5) * 86400000 AS INTEGER) WHERE id = OLD.customerId; END
-                """.trimIndent(),
-            )
+            // أبناء يلمسون آباءهم لتحديث HLC الأب: (الابن، الأب، عمود الربط)
+            val touchParents =
+                listOf(
+                    Triple("recipes", "products", "productId"),
+                    Triple("variant_recipes", "product_variants", "variantId"),
+                    Triple("customer_phones", "customers", "customerId"),
+                    Triple("customer_addresses", "customers", "customerId"),
+                )
+            for ((child, parent, link) in touchParents) {
+                for ((event, row) in listOf("INSERT" to "NEW", "UPDATE" to "NEW", "DELETE" to "OLD")) {
+                    db.execSQL(
+                        "CREATE TRIGGER IF NOT EXISTS trg_${child}_touch_parent_${event.lowercase()} AFTER $event ON $child\n" +
+                            "BEGIN UPDATE $parent SET updatedAt = CAST((julianday('now') - 2440587.5) * 86400000 AS INTEGER) " +
+                            "WHERE id = $row.$link; END",
+                    )
+                }
+            }
         }
 
         /**
@@ -438,31 +407,6 @@ abstract class AppDatabase : RoomDatabase() {
                     """.trimIndent(),
                 )
             }
-        }
-
-        private fun installShiftTriggers(db: androidx.sqlite.db.SupportSQLiteDatabase) {
-            db.execSQL(
-                """
-                CREATE TRIGGER IF NOT EXISTS trg_shifts_single_open_insert
-                BEFORE INSERT ON shifts
-                WHEN NEW.status = 'OPEN'
-                    AND EXISTS (SELECT 1 FROM shifts WHERE status = 'OPEN' AND id IS NOT NEW.id)
-                BEGIN
-                    SELECT RAISE(ABORT, 'only_one_open_shift');
-                END
-                """.trimIndent(),
-            )
-            db.execSQL(
-                """
-                CREATE TRIGGER IF NOT EXISTS trg_shifts_single_open_update
-                BEFORE UPDATE OF status ON shifts
-                WHEN NEW.status = 'OPEN'
-                    AND EXISTS (SELECT 1 FROM shifts WHERE status = 'OPEN' AND id IS NOT NEW.id)
-                BEGIN
-                    SELECT RAISE(ABORT, 'only_one_open_shift');
-                END
-                """.trimIndent(),
-            )
         }
 
         fun getDatabase(context: Context): AppDatabase =

@@ -10,7 +10,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -28,6 +28,7 @@ import com.moamen.pos.ui.viewmodel.TaxExemptOutcome
  * زر إعفاء الفاتورة من الضريبة (يظهر فقط عند تفعيل `enableTaxExemption` وبسلة غير فارغة). التفعيل يحتاج سبباً مكتوباً
  * وصلاحية «إعفاء من الضريبة» أو موافقة مدير (يتحقق منهما `TaxCartOperations`)، والسبب يُحفظ في سجل التدقيق مع الفاتورة.
  */
+@Suppress("CyclomaticComplexMethod") // تفرعات حالة زر الإعفاء (مفعّل/معطّل/سبب/موافقة) في مكوّن واحد
 @Composable
 internal fun TaxExemptControl(viewModel: PosViewModel) {
     val taxContext by viewModel.tax.context.collectAsStateWithLifecycle()
@@ -35,10 +36,10 @@ internal fun TaxExemptControl(viewModel: PosViewModel) {
     val settings by viewModel.appSettings.collectAsStateWithLifecycle()
     val context = LocalContext.current
     val resources = LocalResources.current
-    var showDialog by remember { mutableStateOf(false) }
+    var showDialog by rememberSaveable { mutableStateOf(false) }
     val overrideGate = rememberOverrideGate()
     overrideGate.Host()
-    var reason by remember { mutableStateOf("") }
+    var reason by rememberSaveable { mutableStateOf("") }
     if (!settings.enableTaxExemption || !settings.enableVatTax || cart.isEmpty()) return
 
     OutlinedButton(

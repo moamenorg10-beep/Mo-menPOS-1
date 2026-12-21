@@ -21,7 +21,7 @@ data class PrinterSettings(
     val welcomeMessage: String = "أهلاً وسهلاً بكم في مطعمنا! نتشرف بخدمتكم دائماً",
     val footerMessage: String = "شكراً لزيارتكم! نتشرف بخدمتكم دائماً",
     val footerNote: String = DEFAULT_EMPTY_STRING,
-    val autoPrintOnCheckout: Boolean = true,
+    val autoPrintOnCheckout: Boolean = false, // فاتورة العميل بس، ومقفولة لحد ما المستخدم يفعّلها
     val openCashDrawer: Boolean = true,
     val autoCutPaper: Boolean = true,
     val printFoodCostMerchantCopy: Boolean = false,

@@ -16,6 +16,9 @@ import java.util.UUID
 
 /** إرسال بايتات ESC/POS إلى الطابعة عبر الشبكة أو البلوتوث أو USB (يُستدعى من [PrinterConfigManager.printReceipt]). */
 internal object PrinterTransport {
+    private const val CONNECT_SETTLE_MILLIS = 150L
+    private const val CHUNK_DELAY_MILLIS = 40L
+
     /**
      * Sends ESC/POS print job over TCP Network Socket
      */
@@ -153,6 +156,8 @@ internal object PrinterTransport {
                     try {
                         val os = socket.outputStream
                         // إرسال على دفعات صغيرة: صور الـ Raster كبيرة وبتفيض ذاكرة طابعات البلوتوث لو اتبعتت مرة واحدة
+                        // مهلة صغيرة بعد الاتصال: بعض الطابعات بتضيّع أول البايتات
+                        kotlinx.coroutines.delay(CONNECT_SETTLE_MILLIS)
                         var offset = 0
                         while (offset < bytes.size) {
                             val n = minOf(1024, bytes.size - offset)
@@ -160,7 +165,8 @@ internal object PrinterTransport {
                             os.flush()
                             offset += n
                             if (bytes.size > 4096) {
-                                kotlinx.coroutines.delay(15)
+                                // حوالي 25KB في الثانية، علشان ذاكرة الطابعة ما تفيضش
+                                kotlinx.coroutines.delay(CHUNK_DELAY_MILLIS)
                             }
                         }
                         // مهلة أطول قليلاً لتفريغ الإيصالات الطويلة قبل إغلاق المقبس (وبدون حجب الخيط)
@@ -255,11 +261,11 @@ internal object PrinterTransport {
                         val n = minOf(16384, bytes.size - sent)
                         val chunk = if (sent == 0 && n == bytes.size) bytes else bytes.copyOfRange(sent, sent + n)
                         val r = connection.bulkTransfer(targetEndpoint, chunk, chunk.size, 5000)
-                        if (r < 0) {
-                            transferred = r
+                        if (r <= 0) { // صفر كمان فشل، وإلا الحلقة ما تخلصش
+                            transferred = -1
                             break
                         }
-                        sent += n
+                        sent += r // المنقول فعلاً (ممكن يبقى أقل من الدفعة)
                         transferred = sent
                     }
                     connection.releaseInterface(targetInterface)

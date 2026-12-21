@@ -35,6 +35,7 @@ import com.moamen.pos.data.CategoryNames
     indices = [
         Index("categoryId"),
         Index("stockItemId"),
+        Index("scalePlu"),
         // المرحلة 3-ب: باركود فريد. NULL (لا "") لمنتج بلا باركود، لأن SQLite يعدّ كل NULL قيمة مختلفة.
         // التفرد عبر المنتجات والمتغيرات والوحدات يُفحص بالكود قبل الحفظ (CatalogDao.isBarcodeTaken).
         Index(value = ["barcode"], unique = true),
@@ -68,6 +69,10 @@ data class Product(
     val taxRateId: Long? = null,
     /** السعر المُدخل شامل الضريبة (تُستخرج منه لا تُضاف عليه). لا يُحترم إلا مع تفعيل النسب المتعددة. */
     @ColumnInfo(defaultValue = "0") val priceIncludesTax: Boolean = false,
+    /** رمز المنتج في باركود الميزان بلا أصفار بادئة (المرحلة 5د). null = لا يُباع بالميزان. لا يُحترم إلا مع تفعيل باركود الميزان. */
+    val scalePlu: String? = null,
+    /** يُسمح بتعديل سعر المنتج وقت البيع (المرحلة 3)، ويلزم مع ذلك صلاحية `price.override`. */
+    @ColumnInfo(defaultValue = "0") val priceChangeAllowed: Boolean = false,
 )
 
 /**
@@ -115,6 +120,11 @@ data class Category(
     @ColumnInfo(defaultValue = "0") val allowDecimalQty: Boolean = false,
     @ColumnInfo(defaultValue = "0") val hasAddons: Boolean = false,
     @ColumnInfo(defaultValue = "0") val sortOrder: Int = 0,
+    /**
+     * التصنيف الأب (null = جذر) للتصنيفات المتداخلة. بلا مفتاح أجنبي مقصود: يُتحقق من الدورات والعمق في
+     * `domain.catalog.CategoryTree`، وحذف الأب ينقل أبناءه إلى جدّهم، والمزامنة تحوّله إلى `parentUuid`.
+     */
+    val parentId: Long? = null,
     /**
      * حذف منطقي للمزامنة. تُستعمل حالياً عند دمج فئتين بنفس الاسم (القديمة تبقى والمكررة تُوسَم هنا
      * ويُعاد تسمية صفها بلاحقة كي لا تصطدم بفهرس الاسم الفريد). كل قوائم الفئات تتجاهل المحذوف.

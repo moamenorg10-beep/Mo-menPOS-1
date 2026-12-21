@@ -158,7 +158,7 @@ fun CartPanel(
                     appSettings = appSettings,
                 )
                 TaxExemptControl(viewModel)
-                SellOutOverrideControl(cart.isEmpty())
+                SellOutOverrideControl(cart.isEmpty(), appSettings)
 
                 Spacer(modifier = Modifier.height(16.dp))
 

@@ -1,0 +1,203 @@
+package com.moamen.pos.domain.imports
+
+/**
+ * يقرر مصير كل صف دون أن يكتب شيئاً، فالمعاينة والتنفيذ يمران بالمنطق نفسه. المطابقة: بالباركود، وإلا
+ * بالاسم (بين الأصناف التي لا باركود لها إن كان للصف باركود). رصيد صنف موجود لا يتغير بالاستيراد أبداً
+ * حتى لا يتضاعف المخزون بإعادة استيراد الملف.
+ *
+ * @param normalizeBarcode توحيد الباركود كما يُخزَّن (null = فارغ).
+ */
+class ImportPlanner(
+    private val target: ImportTarget,
+    private val policy: DuplicatePolicy,
+    private val mapping: Map<ImportField, Int>,
+    private val normalizeBarcode: (String) -> String?,
+) {
+    private class RowFailure(
+        val error: ImportError,
+        val field: ImportField,
+    ) : Exception()
+
+    fun plan(
+        table: CsvTable,
+        snapshot: ImportSnapshot,
+    ): ImportPlan {
+        val index = Index(snapshot)
+        val seen = HashSet<String>()
+        return ImportPlan(table.rows.mapIndexed { i, cells -> planRow(table.rowNumbers[i], cells, index, seen) })
+    }
+
+    private class Index(
+        val snapshot: ImportSnapshot,
+    ) {
+        val byBarcode: Map<String, ExistingItem> =
+            snapshot.items.mapNotNull { item -> item.barcode?.let { it to item } }.toMap()
+        val byName: Map<String, List<ExistingItem>> = snapshot.items.groupBy { nameKey(it.name) }
+    }
+
+    private fun planRow(
+        rowNumber: Int,
+        cells: List<String>,
+        index: Index,
+        seen: MutableSet<String>,
+    ): PlannedRow {
+        val label = text(cells, ImportField.NAME).orEmpty()
+        return try {
+            val values = read(cells, index.snapshot)
+            val name = values.name ?: throw RowFailure(ImportError.MISSING_NAME, ImportField.NAME)
+            val match = match(values, index)
+            val fileKey = values.barcode?.let { "b:$it" } ?: "n:${nameKey(name)}"
+            if (!seen.add(fileKey)) throw RowFailure(ImportError.DUPLICATE_IN_FILE, ImportField.NAME)
+            if (match == null) create(rowNumber, values) else change(rowNumber, values, match)
+        } catch (failure: RowFailure) {
+            PlannedRow(rowNumber, RowAction.ERROR, label, error = failure.error, errorField = failure.field)
+        }
+    }
+
+    private fun match(
+        values: ImportValues,
+        index: Index,
+    ): ExistingItem? {
+        val barcode = values.barcode
+        val byBarcode = barcode?.let { index.byBarcode[it] }
+        if (byBarcode != null) return byBarcode
+        if (barcode != null && barcode in index.snapshot.usedBarcodes) {
+            throw RowFailure(ImportError.BARCODE_TAKEN, ImportField.BARCODE)
+        }
+        val named =
+            index.byName[nameKey(values.name.orEmpty())]
+                .orEmpty()
+                .filter { barcode == null || it.barcode == null }
+        if (named.size > 1) throw RowFailure(ImportError.AMBIGUOUS_NAME, ImportField.NAME)
+        return named.firstOrNull()
+    }
+
+    private fun create(
+        rowNumber: Int,
+        values: ImportValues,
+    ): PlannedRow {
+        if (target == ImportTarget.PRODUCTS && values.price == null) {
+            throw RowFailure(ImportError.MISSING_PRICE, ImportField.PRICE)
+        }
+        return PlannedRow(rowNumber, RowAction.CREATE, values.name.orEmpty(), values)
+    }
+
+    private fun change(
+        rowNumber: Int,
+        values: ImportValues,
+        match: ExistingItem,
+    ): PlannedRow {
+        val changes =
+            when (policy) {
+                DuplicatePolicy.SKIP -> ImportValues()
+                DuplicatePolicy.MERGE -> merge(values, match)
+                DuplicatePolicy.UPDATE -> update(values, match)
+            }
+        val action = if (changes.changesSomething) RowAction.CHANGE else RowAction.SKIP
+        return PlannedRow(
+            rowNumber = rowNumber,
+            action = action,
+            label = match.name,
+            values = changes,
+            existingId = match.id,
+            openingIgnored = values.openingQty != null,
+        )
+    }
+
+    private fun merge(
+        v: ImportValues,
+        e: ExistingItem,
+    ): ImportValues =
+        ImportValues(
+            barcode = v.barcode.takeIf { e.barcode == null },
+            category = v.category.takeIf { !e.hasCategory },
+            price = v.price.takeIf { e.price == 0L },
+            wholesalePrice = v.wholesalePrice.takeIf { e.wholesalePrice == 0L },
+            costMilli = v.costMilli.takeIf { e.hasStock && e.costMilli == 0L },
+            minAlert = v.minAlert.takeIf { e.hasStock && e.minAlert == 0L },
+            preferredQty = v.preferredQty.takeIf { e.hasStock && e.preferredQty == 0L },
+            taxRateId = v.taxRateId.takeIf { !e.hasTaxRate },
+            newTaxBasisPoints = v.newTaxBasisPoints.takeIf { !e.hasTaxRate },
+            description = v.description.takeIf { !e.hasDescription },
+        )
+
+    /** تُحذف القيم المطابقة للموجود حتى لا يُعدّ الصف تعديلاً. الوحدة لا تتغير: تغييرها يغيّر معنى الرصيد. */
+    private fun update(
+        v: ImportValues,
+        e: ExistingItem,
+    ): ImportValues =
+        v.copy(
+            name = v.name.takeIf { it != e.name },
+            barcode = v.barcode.takeIf { it != e.barcode },
+            price = v.price.takeIf { it != e.price },
+            wholesalePrice = v.wholesalePrice.takeIf { it != e.wholesalePrice },
+            costMilli = v.costMilli.takeIf { e.hasStock && it != e.costMilli },
+            unit = null,
+            openingQty = null,
+            minAlert = v.minAlert.takeIf { e.hasStock && it != e.minAlert },
+            preferredQty = v.preferredQty.takeIf { e.hasStock && it != e.preferredQty },
+        )
+
+    private fun text(
+        cells: List<String>,
+        field: ImportField,
+    ): String? {
+        if (target !in field.targets) return null
+        val column = mapping[field] ?: return null
+        return cells.getOrNull(column)?.trim()?.takeIf { it.isNotEmpty() }
+    }
+
+    private fun number(
+        cells: List<String>,
+        field: ImportField,
+        decimals: Int,
+    ): Long? {
+        val raw = text(cells, field) ?: return null
+        return ImportNumbers.scaled(raw, decimals) ?: throw RowFailure(ImportError.BAD_NUMBER, field)
+    }
+
+    private fun read(
+        cells: List<String>,
+        snapshot: ImportSnapshot,
+    ): ImportValues {
+        val tax = text(cells, ImportField.TAX_RATE)?.let { tax(it, snapshot) }
+        return ImportValues(
+            name = text(cells, ImportField.NAME),
+            barcode = text(cells, ImportField.BARCODE)?.let(normalizeBarcode),
+            category = text(cells, ImportField.CATEGORY),
+            price = number(cells, ImportField.PRICE, MONEY_DECIMALS),
+            wholesalePrice = number(cells, ImportField.WHOLESALE_PRICE, MONEY_DECIMALS),
+            costMilli = number(cells, ImportField.COST, COST_DECIMALS),
+            unit = text(cells, ImportField.UNIT),
+            openingQty = number(cells, ImportField.OPENING_QTY, QTY_DECIMALS),
+            minAlert = number(cells, ImportField.MIN_ALERT, QTY_DECIMALS),
+            preferredQty = number(cells, ImportField.PREFERRED_QTY, QTY_DECIMALS),
+            taxRateId = tax?.first,
+            newTaxBasisPoints = tax?.second,
+            description = text(cells, ImportField.DESCRIPTION),
+        )
+    }
+
+    /** نسبة قائمة باسمها أو بقيمتها، وإلا قيمة جديدة. المعرّف أولاً ثم القيمة الجديدة. */
+    private fun tax(
+        raw: String,
+        snapshot: ImportSnapshot,
+    ): Pair<Long?, Long?> {
+        snapshot.taxRateByName[nameKey(raw)]?.let { return it to null }
+        val basisPoints =
+            ImportNumbers.scaled(raw, PERCENT_DECIMALS)?.takeIf { it <= MAX_BASIS_POINTS }
+                ?: throw RowFailure(ImportError.BAD_NUMBER, ImportField.TAX_RATE)
+        val existing = snapshot.taxRateByBasisPoints[basisPoints]
+        return if (existing != null) existing to null else null to basisPoints
+    }
+
+    companion object {
+        const val MONEY_DECIMALS = 2
+        const val QTY_DECIMALS = 3
+        const val COST_DECIMALS = 5
+        private const val PERCENT_DECIMALS = 2
+        private const val MAX_BASIS_POINTS = 10_000L
+
+        fun nameKey(name: String): String = name.trim().replace(Regex("\\s+"), " ").lowercase(java.util.Locale.ROOT)
+    }
+}

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- وحدتان اختياريتان في الكتالوج (بنود اختيارية من المرحلة 5 في خطة Aronium) -->
+    <string name="settings_nested_categories_title">تصنيفات متداخلة</string>
+    <string name="settings_nested_categories_desc">تصنيف رئيسي تتفرع منه تصنيفات فرعية (حتى ثلاثة مستويات)، ويشمل فلتر الأب منتجات فروعه</string>
+    <string name="settings_multi_barcodes_title">أكثر من باركود للمنتج</string>
+    <string name="settings_multi_barcodes_desc">إضافة باركودات إضافية للمنتج نفسه (عبوات وموردون مختلفون)، والمسح بأي منها يجد المنتج</string>
+
+    <string name="category_parent_label">التصنيف الأب</string>
+    <string name="category_parent_none">بدون (تصنيف رئيسي)</string>
+    <string name="category_parent_hint">اختياري: يجعل هذا التصنيف فرعاً داخل تصنيف آخر</string>
+    <string name="category_parent_err_self">لا يمكن جعل التصنيف أباً لنفسه</string>
+    <string name="category_parent_err_cycle">لا يمكن اختيار أحد فروع التصنيف أباً له</string>
+    <string name="category_parent_err_too_deep">تجاوز الحد الأقصى لمستويات التصنيفات (ثلاثة)</string>
+    <string name="category_parent_err_missing">التصنيف الأب أو التصنيف نفسه لم يعد موجوداً</string>
+
+    <string name="product_extra_barcodes_title">باركودات إضافية</string>
+    <string name="product_extra_barcodes_hint">المسح بأي منها يجد هذا المنتج نفسه (باركوده الأساسي أعلاه)</string>
+    <string name="product_extra_barcode_label">باركود إضافي جديد</string>
+    <string name="product_extra_barcode_add">إضافة</string>
+    <string name="product_extra_barcode_delete">حذف الباركود الإضافي</string>
+    <string name="product_extra_barcode_err_empty">أدخل الباركود أولاً</string>
+    <string name="product_extra_barcode_err_taken">هذا الباركود مستعمل في منتج أو صنف آخر</string>
+    <string name="product_extra_barcode_err_missing">المنتج لم يعد موجوداً</string>
+    <string name="product_extra_barcode_err_denied">لا تملك صلاحية تعديل الباركودات</string>
+</resources>

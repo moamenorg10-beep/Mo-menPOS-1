@@ -23,6 +23,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -61,7 +62,7 @@ fun TaxSettingsDialog(
     var multiRates by remember { mutableStateOf(appSettings.enableMultiTaxRates) }
     var perLineRounding by remember { mutableStateOf(appSettings.taxRoundingMode == TaxRoundingModes.PER_LINE) }
     var allowExemption by remember { mutableStateOf(appSettings.enableTaxExemption) }
-    var showRates by remember { mutableStateOf(false) }
+    var showRates by rememberSaveable { mutableStateOf(false) }
     if (showRates) TaxRatesDialog(onDismiss = { showRates = false })
 
     AlertDialog(

@@ -3,7 +3,6 @@ package com.moamen.pos.ui.viewmodel
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
-import com.moamen.pos.data.model.Customer
 import com.moamen.pos.data.repository.ExportRepository
 import com.moamen.pos.data.repository.PosRepository
 
@@ -18,11 +17,6 @@ class DataTransferViewModel(
     private val permissions = sessionState.gate { settingsState?.appSettings?.value?.enableActionPermissions == true }
 
     fun exportProductsCsv(onReady: (String) -> Unit) = dataTransfer.exportProductsCsv(onReady)
-
-    fun importProductsCsv(
-        csvContent: String,
-        onResult: (Boolean, String) -> Unit,
-    ) = dataTransfer.importProductsCsv(csvContent, onResult)
 
     private val dataTransfer =
         DataTransferOperations(
@@ -48,18 +42,8 @@ class DataTransferViewModel(
     // --- Products Excel Export / Import ---
     fun exportProductsExcel(onReady: (String) -> Unit) = dataTransfer.exportProductsExcel(onReady)
 
-    fun importProductsExcel(
-        csvText: String,
-        onResult: (Boolean, String) -> Unit,
-    ) = dataTransfer.importProductsExcel(csvText, onResult)
-
     // --- Inventory Excel Export / Import ---
     fun exportInventoryExcel(onReady: (String) -> Unit) = dataTransfer.exportInventoryExcel(onReady)
-
-    fun importInventoryExcel(
-        csvText: String,
-        onResult: (Boolean, String) -> Unit,
-    ) = dataTransfer.importInventoryExcel(csvText, onResult)
 
     // --- Suppliers Excel Export / Import ---
     fun exportSuppliersExcel(onReady: (String) -> Unit) = dataTransfer.exportSuppliersExcel(onReady)

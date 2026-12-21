@@ -3,7 +3,6 @@ package com.moamen.pos.ui.viewmodel
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
-import com.moamen.pos.data.CategoryNames
 import com.moamen.pos.data.model.CartItem
 import com.moamen.pos.data.model.Category
 import com.moamen.pos.data.model.Customer
@@ -16,39 +15,28 @@ import com.moamen.pos.data.model.ProductAddon
 import com.moamen.pos.data.model.ProductVariant
 import com.moamen.pos.data.model.ProductVariantView
 import com.moamen.pos.data.model.ProductView
-import com.moamen.pos.data.model.StockBatch
 import com.moamen.pos.data.model.User
 import com.moamen.pos.di.AppContainer
 import com.moamen.pos.domain.feature.FeatureGate
-import com.moamen.pos.util.AppDateFormatter
 import com.moamen.pos.util.AppSettings
-import com.moamen.pos.util.AppSettingsManager
 import com.moamen.pos.util.Money
-import com.moamen.pos.util.PrinterConfigManager
 import com.moamen.pos.util.PrinterSettings
 import com.moamen.pos.util.Qty
-import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
-import kotlinx.coroutines.launch
-import org.koin.core.context.GlobalContext
 
 internal const val PERMISSION_DENIED_MESSAGE = "ليست لديك صلاحية تنفيذ هذه العملية."
 
 class PosViewModel(
     application: Application,
-    private val container: AppContainer = GlobalContext.get().get(),
-    private val sessionState: SessionState = SessionState(),
-    private val settingsState: SettingsState =
-        SettingsState(
-            AppSettingsManager.getSettings(application),
-            PrinterConfigManager.getSettings(application),
-        ),
-    private val cartState: CartState = CartState(),
-    private val checkoutState: CheckoutState = CheckoutState(),
+    private val container: AppContainer,
+    private val sessionState: SessionState,
+    private val settingsState: SettingsState,
+    private val cartState: CartState,
+    private val checkoutState: CheckoutState,
 ) : AndroidViewModel(application) {
     private val lookups = container.lookupRepository
     private val repository = container.posRepository
@@ -61,49 +49,14 @@ class PosViewModel(
     // الصلاحيات في PermissionGate.
     private val permissions = sessionState.gate { settingsState.appSettings.value.enableActionPermissions }
 
-    // --- Product Add-ons & Modifiers Management (Moved up to prevent uninitialized property Flow combine NPE) ---
-    private val _allProductAddons = MutableStateFlow<List<ProductAddon>>(emptyList())
-    val allProductAddons: StateFlow<List<ProductAddon>> = _allProductAddons.asStateFlow()
+    // Held-invoice and expiry streams are owned by focused operations, not this façade.
+    private val heldInvoiceOps = HeldInvoiceOperations(viewModelScope, repository)
+    val heldInvoicesWithDetails: StateFlow<List<HeldInvoiceWithDetails>> = heldInvoiceOps.heldInvoicesWithDetails
 
-    // --- Held Invoices State (Moved up to prevent uninitialized property Flow combine NPE) ---
-    private val _heldInvoicesWithDetails = MutableStateFlow<List<HeldInvoiceWithDetails>>(emptyList())
-    val heldInvoicesWithDetails: StateFlow<List<HeldInvoiceWithDetails>> = _heldInvoicesWithDetails.asStateFlow()
+    private val expiryOps = PosExpiryOperations(viewModelScope, repository)
+    val nearExpiryProducts: StateFlow<List<ProductView>> = expiryOps.nearExpiryProducts
 
-    init {
-        viewModelScope.launch {
-            repository.allProductAddons.collect { addons ->
-                _allProductAddons.value = addons
-            }
-        }
-
-        viewModelScope.launch {
-            combine(repository.allHeldInvoices, repository.allProducts, allProductAddons) { heldList, productsList, addonsList ->
-                buildHeldInvoicesWithDetails(repository, heldList, productsList, addonsList)
-            }.collect { list ->
-                _heldInvoicesWithDetails.value = list
-            }
-        }
-    }
-
-    private val expiringBatches =
-        run {
-            val thirtyDaysAhead =
-                AppDateFormatter("yyyy-MM-dd", java.util.Locale.US).format(
-                    java.util.Date(System.currentTimeMillis() + 30L * 86400000L),
-                )
-            repository.getBatchesExpiringBefore(thirtyDaysAhead)
-        }
-
-    val nearExpiryProducts: StateFlow<List<ProductView>> =
-        expiringBatches
-            .combine(repository.allProductViews) { batches: List<StockBatch>, pvs: List<ProductView> ->
-                val expiringItemIds = batches.map { it.itemId }.toSet()
-                pvs.filter { pv -> pv.product.stockItemId?.let { it in expiringItemIds } == true }
-            }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
-
-    val allProducts: StateFlow<List<Product>> =
-        repository.allProducts
-            .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
+    private val catalogOps = PosCatalogOperations(viewModelScope, repository, settingsState.appSettings, settingsState.features)
 
     // --- App Features & General Settings ---
     // الحالة (إعدادات التطبيق والطابعة) في SettingsState (كائنات StateFlow نفسها، فتبقى مشتركة مع بقية الدوال هنا)،
@@ -135,44 +88,14 @@ class PosViewModel(
         onResult: (Boolean, String) -> Unit = { _, _ -> },
     ) = settingsPrinting.printKitchenTicket(order, onResult)
 
-    // --- POS Search & Category Filter ---
-    private val _searchQuery = MutableStateFlow("")
-    val searchQuery: StateFlow<String> = _searchQuery.asStateFlow()
+    // Catalog search/filter state and stream transformations are owned by PosCatalogOperations.
+    val searchQuery: StateFlow<String> = catalogOps.searchQueryState
+    val selectedCategory: StateFlow<String> = catalogOps.selectedCategoryState
+    val filteredProducts: StateFlow<List<Product>> = catalogOps.filteredProducts
 
-    private val _selectedCategory = MutableStateFlow("الكل")
-    val selectedCategory: StateFlow<String> = _selectedCategory.asStateFlow()
+    fun setSearchQuery(query: String) = catalogOps.setSearchQuery(query)
 
-    val filteredProducts: StateFlow<List<Product>> =
-        combine(
-            allProducts,
-            _searchQuery,
-            _selectedCategory,
-            repository.allCategories,
-        ) { products, query, category, categoryRows ->
-            val selectedCategoryId =
-                categoryRows
-                    .firstOrNull { CategoryNames.key(it.name) == CategoryNames.key(category) }
-                    ?.id
-            products.filter { product ->
-                val matchesCategory = (
-                    category == "All" || category == "الكل" ||
-                        (selectedCategoryId != null && product.categoryId == selectedCategoryId)
-                )
-                val matchesQuery =
-                    query.isBlank() ||
-                        product.name.contains(query, ignoreCase = true) ||
-                        product.barcode.orEmpty().contains(query, ignoreCase = true)
-                matchesCategory && matchesQuery
-            }
-        }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
-
-    fun setSearchQuery(query: String) {
-        _searchQuery.value = query
-    }
-
-    fun setSelectedCategory(category: String) {
-        _selectedCategory.value = category
-    }
+    fun setSelectedCategory(category: String) = catalogOps.setSelectedCategory(category)
 
     // --- Cart State ---
     // الحالة كلها في CartState (كائنات StateFlow نفسها، فتبقى مشتركة مع الدفع وبقية الدوال هنا)،
@@ -187,8 +110,8 @@ class PosViewModel(
             state = cartState,
             appSettings = { _appSettings.value },
             features = features,
-            heldInvoices = { _heldInvoicesWithDetails.value },
-            allProductAddons = { _allProductAddons.value },
+            heldInvoices = { heldInvoiceOps.heldInvoicesWithDetails.value },
+            allProductAddons = { heldInvoiceOps.allProductAddons.value },
             receiptSettings = { receiptSettings() },
             currentUserId = { _currentUser.value?.id },
         ).also { it.startDraftSync() }
@@ -384,9 +307,6 @@ class PosViewModel(
     private val _lastCheckoutItems = checkoutState.lastCheckoutItems
     val lastCheckoutItems: StateFlow<List<OrderItem>> = _lastCheckoutItems.asStateFlow()
 
-    private val _printErrorNotification = checkoutState.printErrorNotification
-    val printErrorNotification: StateFlow<String?> = _printErrorNotification.asStateFlow()
-
     private val settingsStore = AppSettingsStore(viewModelScope, application, settingsState, permissions) { _currentUser.value }
 
     // المنطق كله في SettingsPrintingOperations؛ هنا واجهة عامة ثابتة تفوّض إليه.
@@ -402,8 +322,6 @@ class PosViewModel(
             store = settingsStore,
         )
 
-    fun clearPrintErrorNotification() = settingsPrinting.clearPrintErrorNotification()
-
     /**
      * استبدال نقاط العميل برصيد خصم مالي مباشر (كل 10 نقاط = 1 وحدة نقدية)
      */
@@ -418,11 +336,24 @@ class PosViewModel(
     /** نفس الدالة السابقة لكن بتجيب أصناف الفاتورة من قاعدة البيانات (لإعادة الطباعة من شاشة الطلبات). */
     suspend fun renderReceiptBitmap(order: Order): android.graphics.Bitmap? = settingsPrinting.renderReceiptBitmap(order)
 
+    /** صورة بون المطبخ للمعاينة (نفس اللي بتتطبع). */
+    suspend fun renderKitchenBitmap(
+        order: Order,
+        items: List<OrderItem>,
+    ): android.graphics.Bitmap? = settingsPrinting.renderKitchenBitmap(order, items)
+
+    /** نفس الدالة السابقة بأصناف الطلب من قاعدة البيانات. */
+    suspend fun renderKitchenBitmap(order: Order): android.graphics.Bitmap? = settingsPrinting.renderKitchenBitmap(order)
+
+    /** يطبع إشعار مرتجع مبيعات محفوظ كصورة. */
+    fun printReturnVoucher(
+        returnId: Long,
+        onResult: (Boolean, String) -> Unit,
+    ) = settingsPrinting.printReturnVoucher(returnId, onResult)
+
     fun dismissReceipt() = settingsPrinting.dismissReceipt()
 
     fun retryLastPrint(onResult: (Boolean, String) -> Unit = { _, _ -> }) = settingsPrinting.retryLastPrint(onResult)
-
-    fun printLastOrderReceipt(onResult: (Boolean, String) -> Unit = { _, _ -> }) = settingsPrinting.printLastOrderReceipt(onResult)
 
     fun printOrderDirectly(
         order: Order,
@@ -471,21 +402,9 @@ class PosViewModel(
         onSuccess,
     )
 
-    // --- Category Management ---
-    val allCategories: StateFlow<List<Category>> =
-        repository.allCategories
-            .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
-
-    val allCategoryNames: StateFlow<List<String>> =
-        repository.allCategories
-            .combine(repository.allProducts) { categories, _ ->
-                val fromDb = categories.map { it.name.trim() }.filter { it.isNotEmpty() }
-                val fromCustom =
-                    _appSettings.value.customCategories
-                        .map { it.trim() }
-                        .filter { it.isNotEmpty() }
-                (listOf("الكل") + fromDb + fromCustom).distinct()
-            }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), listOf("الكل"))
+    // Category streams are exposed for existing UI consumers; catalog operations own their derivation.
+    val allCategories: StateFlow<List<Category>> = catalogOps.allCategories
+    val allCategoryNames: StateFlow<List<String>> = catalogOps.allCategoryNames
 
     // --- الطلبات والمرتجعات ---
     // إعادة الطباعة والإلغاء والمرتجعات في ReturnsViewModel؛ تحميل الطلب للتعديل هنا لأنه يكتب حالة السلة.

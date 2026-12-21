@@ -227,10 +227,16 @@ class Phase8SchemaFreezeTest : StockTestBase() {
      */
     @Test
     fun runtimeSchema_matchesTheCommittedSchemaFile() {
+        // ملف النسخة الحالية = أعلى رقم بين ملفات المخطط (1.json مجمَّد، و2.json وما بعده للنسخ اللاحقة)
+        val schemaDir =
+            File("schemas/com.moamen.pos.data.AppDatabase").takeIf { it.exists() }
+                ?: File("app/schemas/com.moamen.pos.data.AppDatabase")
         val schemaFile =
-            File("schemas/com.moamen.pos.data.AppDatabase/1.json").takeIf { it.exists() }
-                ?: File("app/schemas/com.moamen.pos.data.AppDatabase/1.json")
-        assertTrue("ملف المخطط 1.json غير موجود", schemaFile.exists())
+            schemaDir
+                .listFiles { file -> file.name.matches(Regex("\\d+\\.json")) }
+                ?.maxByOrNull { it.nameWithoutExtension.toInt() }
+                ?: File(schemaDir, "0.json")
+        assertTrue("ملف مخطط النسخة الحالية غير موجود في $schemaDir", schemaFile.exists())
 
         val entities = JSONObject(schemaFile.readText()).getJSONObject("database").getJSONArray("entities")
         val sqlite = db.openHelper.readableDatabase

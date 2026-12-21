@@ -293,6 +293,8 @@ object SyncPayloadConverter {
 
             "stock_items" -> {
                 if (!values.containsKey("stockQuantity")) values.put("stockQuantity", 0L)
+                // حمولة قديمة بلا الكمية المفضّلة: صفر (الإدراج). في التحديث يضعها الدمج على الصف نفسه فتبقى المحلية إن غابت.
+                if (values.containsKey("preferredQty") && values.get("preferredQty") == null) values.put("preferredQty", 0L)
                 // category: عمود NOT NULL؛ null صريح في حمولة يصير «بدون تصنيف».
                 // غيابه (حمولة قديمة) لا يُملأ: الإدراج يأخذ DEFAULT '' والتحديث يُبقي القيمة المحلية.
                 if (values.containsKey("category") && values.get("category") == null) values.put("category", "")

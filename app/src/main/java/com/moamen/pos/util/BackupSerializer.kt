@@ -15,6 +15,9 @@ object BackupSerializer {
         appendPartiesPurchasesBackupSections(root, data)
         appendCatalogPeopleBackupSections(root, data)
         appendStockAuditBackupSections(root, data)
+        appendStockCountBackupSections(root, data)
+        appendGapPlanTablesSections(root, data.gapPlan)
+        appendProductBarcodeBackupSection(root, data)
 
         return root.toString(2)
     }

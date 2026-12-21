@@ -210,6 +210,11 @@ internal fun SyncMergeEngine.resolveUniqueConstraintsBeforeInsert(
         if (!barcode.isNullOrEmpty() && isExists(sqlite, "stock_items", "barcode", barcode)) {
             values.putNull("barcode")
         }
+    } else if (tableName == "product_barcodes" && values.containsKey("barcode")) {
+        // الباركود إلزامي هنا فلا يُمحى كما في المنتج؛ يُعدَّل بلاحقة حتى لا يُسقط الفهرس الفريد الدمج كله (يراه المستخدم ويحذفه)
+        var barcode = values.getAsString("barcode")
+        while (isExists(sqlite, "product_barcodes", "barcode", barcode)) barcode += "~2"
+        values.put("barcode", barcode)
     } else if (tableName == "categories" && values.containsKey("name")) {
         val name = values.getAsString("name")
         if (isExists(sqlite, "categories", "name", name)) {

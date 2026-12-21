@@ -63,9 +63,10 @@ class ActionPermissionEnforcementTest {
     fun setup() {
         clearAppDatabaseSingleton()
         val context = ApplicationProvider.getApplicationContext<Context>()
-        db = Room.inMemoryDatabaseBuilder(context, AppDatabase::class.java).allowMainThreadQueries().build()
         Dispatchers.setMain(dispatcher)
         viewModels = TestViewModels(context)
+        // قاعدة التطبيق نفسها التي يقرأ منها تسجيل الدخول والـViewModels (وليس قاعدة منفصلة لا يراها أحد)
+        db = AppDatabase.getDatabaseSync(context)
         pos = viewModels.pos()
         session = viewModels.sessionVm()
         returns = viewModels.returns()
@@ -105,9 +106,29 @@ class ActionPermissionEnforcementTest {
         )
     }
 
+    // Room والتجزئة يعملان على خيوط حقيقية: advanceUntilIdle وحدها لا تنتظرهما، فنكرّر مع مهلة حتى يتحقق الشرط.
+    private fun kotlinx.coroutines.test.TestScope.settleUntil(
+        timeoutMillis: Long = 5000,
+        condition: () -> Boolean,
+    ): Boolean {
+        val end = System.currentTimeMillis() + timeoutMillis
+        while (System.currentTimeMillis() < end) {
+            advanceUntilIdle()
+            if (condition()) return true
+            Thread.sleep(25)
+        }
+        advanceUntilIdle()
+        return condition()
+    }
+
     private fun kotlinx.coroutines.test.TestScope.loginAs(username: String) {
         session.login(username, PASSWORD) {}
-        advanceUntilIdle()
+        check(
+            settleUntil {
+                viewModels.session.currentUser.value
+                    ?.username == username
+            },
+        ) { "login did not finish" }
     }
 
     private fun kotlinx.coroutines.test.TestScope.approve(
@@ -119,13 +140,13 @@ class ActionPermissionEnforcementTest {
     ): OverrideOutcome {
         var outcome: OverrideOutcome? = null
         actions.requestOverride(required, scope, manager, password, reason) { outcome = it }
-        advanceUntilIdle()
+        settleUntil { outcome != null }
         return requireNotNull(outcome) { "override did not finish" }
     }
 
     private fun kotlinx.coroutines.test.TestScope.cartWithItem() {
         pos.addToCart(product, playSound = false)
-        advanceUntilIdle()
+        settleUntil { pos.cart.value.isNotEmpty() }
     }
 
     @Test
@@ -148,7 +169,12 @@ class ActionPermissionEnforcementTest {
             assertFalse(pos.setOrderDiscount(DiscountType.PERCENTAGE, 10.0))
             assertEquals(DiscountType.NONE, pos.orderDiscountType.value)
             assertFalse(pos.setItemDiscount(product.id, DiscountType.PERCENTAGE, 10.0))
-            assertEquals(DiscountType.NONE, pos.cart.value.single().itemDiscountType)
+            assertEquals(
+                DiscountType.NONE,
+                pos.cart.value
+                    .single()
+                    .itemDiscountType,
+            )
         }
 
     @Test
@@ -255,8 +281,10 @@ class ActionPermissionEnforcementTest {
             advanceUntilIdle()
             assertTrue("الفاتورة 6 غير مغطاة بالموافقة", message.contains("صلاحية"))
 
+            // الفاتورة 6 رُفضت بشكل متزامن؛ المأذون بها تمرّ لـRoom فيصل ردّها لاحقاً، فنصفّر الرسالة وننتظرها
+            message = ""
             returns.cancelOrder(5L, "x") { _, m -> message = m }
-            advanceUntilIdle()
+            settleUntil { message.isNotEmpty() }
             assertFalse("الفاتورة 5 مغطاة فلا يُرفض بسبب الصلاحية", message.contains("صلاحية تنفيذ"))
         }
 
@@ -264,7 +292,9 @@ class ActionPermissionEnforcementTest {
     fun taxExemptIsAnIndependentPermissionWithOverride() =
         runTest {
             enforce()
-            viewModels.settings.appSettings.value = viewModels.settings.appSettings.value.copy(enableTaxExemption = true)
+            viewModels.settings.appSettings.value =
+                viewModels.settings.appSettings.value
+                    .copy(enableTaxExemption = true)
             addUser(1, "boss", UserRole.ADMIN)
             addUser(10, "cash", UserRole.CASHIER)
             loginAs("cash")

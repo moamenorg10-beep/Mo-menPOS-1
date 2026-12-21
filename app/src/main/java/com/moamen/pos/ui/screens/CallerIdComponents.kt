@@ -36,6 +36,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -74,8 +75,8 @@ fun CallerIdOverlay(
     // إزاحة النافذة لأسفل الهيدر تماماً (ارتفاع شريط الحالة + ارتفاع الهيدر 64dp + مسافة 12dp)
     val safeTopPadding = statusBarTop + 76.dp
 
-    var showRegisterDialog by remember { mutableStateOf(false) }
-    var showEditDialog by remember { mutableStateOf(false) }
+    var showRegisterDialog by rememberSaveable { mutableStateOf(false) }
+    var showEditDialog by rememberSaveable { mutableStateOf(false) }
 
     // Handle closing dialogs when callState is dismissed
     LaunchedEffect(callState) {

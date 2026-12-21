@@ -21,6 +21,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -79,7 +80,7 @@ internal fun TableEditorDialog(
     var seats by remember { mutableIntStateOf(initial.seats) }
     var shape by remember { mutableStateOf(initial.shape) }
     var problem by remember { mutableStateOf<TableMapProblem?>(null) }
-    var confirmDelete by remember { mutableStateOf(false) }
+    var confirmDelete by rememberSaveable { mutableStateOf(false) }
     val canDelete = replacing != null && !locked
 
     AlertDialog(

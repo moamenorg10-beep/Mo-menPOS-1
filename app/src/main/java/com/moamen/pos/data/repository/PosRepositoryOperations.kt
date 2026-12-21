@@ -5,6 +5,7 @@ import com.moamen.pos.data.RefundCalculator
 import com.moamen.pos.data.dao.PosDao
 import com.moamen.pos.data.model.CartItem
 import com.moamen.pos.data.model.DiscountType
+import com.moamen.pos.data.model.GapPlanTables
 import com.moamen.pos.data.model.Order
 import com.moamen.pos.data.model.OrderItem
 import com.moamen.pos.data.model.OrderStatus
@@ -302,6 +303,23 @@ internal suspend fun buildFullBackupData(dao: PosDao): BackupHelper.FullBackupDa
         purchaseReturnTransactions = dao.getAllPurchaseReturnsSync(),
         purchaseReturnItems = dao.getAllPurchaseReturnItemsSync(),
         auditLogs = dao.getAllAuditLogSync(),
+        stockCounts = dao.getAllStockCountsSync(),
+        stockCountLines = dao.getAllStockCountLinesSync(),
+        gapPlan =
+            GapPlanTables(
+                promotions = dao.getAllPromotionsSync(),
+                promotionItems = dao.getAllPromotionItemsSync(),
+                customerDiscounts = dao.getAllCustomerDiscountsSync(),
+                priceLists = dao.getAllPriceListsSync(),
+                priceListItems = dao.getAllPriceListItemsSync(),
+                paymentTypes = dao.getAllPaymentTypesSync(),
+                orderPayments = dao.getAllOrderPaymentsSync(),
+                customerPaymentAllocations = dao.getAllCustomerPaymentAllocationsSync(),
+                customerGroups = dao.getAllCustomerGroupsSync(),
+                loyaltyTiers = dao.getAllLoyaltyTiersSync(),
+                tableClaims = dao.getAllTableClaimsSync(),
+            ),
+        productBarcodes = dao.getAllProductBarcodesSync(),
     )
 
 internal suspend fun applyFullRestore(
@@ -344,6 +362,10 @@ internal suspend fun applyFullRestore(
         purchaseReturnTransactions = backupData.purchaseReturnTransactions,
         purchaseReturnItems = backupData.purchaseReturnItems,
         auditLogs = backupData.auditLogs,
+        stockCounts = backupData.stockCounts,
+        stockCountLines = backupData.stockCountLines,
+        gapPlan = backupData.gapPlan,
+        productBarcodes = backupData.productBarcodes,
         restoreExtendedData = true,
     )
 }

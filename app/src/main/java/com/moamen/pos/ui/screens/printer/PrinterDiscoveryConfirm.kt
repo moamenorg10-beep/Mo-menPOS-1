@@ -18,6 +18,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
@@ -65,7 +66,7 @@ internal fun DiscoveryConfirmStep(
     var paper by remember(candidate.key) {
         mutableIntStateOf(guess.paperWidth.takeIf { it in PrintStationRules.SUPPORTED_PAPER_WIDTHS } ?: PrinterGuesser.PAPER_80)
     }
-    var testing by remember { mutableStateOf(false) }
+    var testing by rememberSaveable { mutableStateOf(false) }
     var outcome by remember(candidate.key) { mutableStateOf<TestPrintOutcome?>(null) }
     val regular = kind == PrinterKind.REGULAR
     val blocked = regular && !a4Enabled

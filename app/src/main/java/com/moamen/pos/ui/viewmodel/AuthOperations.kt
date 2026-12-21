@@ -31,6 +31,7 @@ enum class LoginResult {
  * @param loginAttempts عدّاد محاولات الدخول؛ تملكه [SessionState] وتشاركه كل نسخ هذا الكلاس.
  * @param onCashierChanged تُستدعى باسم الكاشير الجديد ليُحفظ في إعدادات التطبيق.
  */
+@Suppress("LongParameterList", "TooManyFunctions") // تبعيات التفويض وعمليات المستخدم في كلاس واحد
 internal class AuthOperations(
     private val scope: CoroutineScope,
     private val repository: PosRepository,
@@ -42,6 +43,7 @@ internal class AuthOperations(
     private val grantDeniedMessage: () -> String = { "" },
 ) {
     /** لا يمنح أحد ما لا يملكه: غير المدير لا يعطي مستخدماً (نفسه أو غيره) صلاحية عملية فوق صلاحياته. */
+    @Suppress("ReturnCount") // فحوص مبكرة: كل فحص يخرج بنتيجته
     private fun grantAllowed(
         existing: User?,
         role: String,
@@ -59,10 +61,15 @@ internal class AuthOperations(
 
     /** الثواني المتبقية لقفل الدخول لهذا المستخدم (0 = غير مقفل). */
     fun loginLockSecondsLeft(username: String): Int =
-        LoginLockout.secondsLeft(loginAttempts, username.trim().lowercase(), android.os.SystemClock.elapsedRealtime())
+        LoginLockout.secondsLeft(
+            loginAttempts,
+            username.trim().lowercase(),
+            android.os.SystemClock.elapsedRealtime(),
+        )
 
-    private fun registerLoginFailure(key: String) =
+    private fun registerLoginFailure(key: String) {
         LoginLockout.registerFailure(loginAttempts, key, android.os.SystemClock.elapsedRealtime())
+    }
 
     fun login(
         username: String,
@@ -225,6 +232,7 @@ internal class AuthOperations(
         }
     }
 
+    @Suppress("LongMethod", "CyclomaticComplexMethod") // سلسلة فحوص الصلاحية ثم التحديث؛ تفكيكها يبعثر ترتيب الفحوص
     fun updateUser(
         user: User,
         onComplete: (Boolean, String) -> Unit,

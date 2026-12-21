@@ -24,6 +24,8 @@ import com.moamen.pos.ui.icons.CheckCircle
 import com.moamen.pos.ui.icons.FileDownload
 import com.moamen.pos.ui.icons.FileUpload
 import com.moamen.pos.ui.icons.History
+import com.moamen.pos.ui.icons.Inventory
+import com.moamen.pos.ui.icons.ShoppingCart
 import com.moamen.pos.ui.theme.PosPrimary
 import com.moamen.pos.ui.viewmodel.DataTransferViewModel
 import com.moamen.pos.ui.viewmodel.InventoryViewModel
@@ -42,7 +44,6 @@ fun InventoryTopBar(
     features: FeatureGate,
     onBack: () -> Unit,
     createCsvLauncher: ManagedActivityResultLauncher<String, Uri?>,
-    importCsvLauncher: ManagedActivityResultLauncher<Array<String>, Uri?>,
 ) {
     val dataTransferViewModel: DataTransferViewModel = koinViewModel()
     TopAppBar(
@@ -87,12 +88,19 @@ fun InventoryTopBar(
             ) {
                 Icon(Icons.Default.FileUpload, contentDescription = stringResource(R.string.common_26), tint = Color.White)
             }
-            IconButton(
-                onClick = {
-                    importCsvLauncher.launch(arrayOf("text/csv", "text/comma-separated-values", "text/plain", "*/*"))
-                },
-            ) {
+            IconButton(onClick = { uiState.showImportWizard = true }, modifier = Modifier.testTag("inventory_import_button")) {
                 Icon(Icons.Default.FileDownload, contentDescription = stringResource(R.string.common_19), tint = Color.White)
+            }
+            // الجرد وإعادة الطلب (المرحلة 5): خلف مفتاحي «الجرد» و«إعادة الطلب» في إعدادات الوحدات
+            if (features.isOn(FeatureId.STOCK_COUNT, appSettings)) {
+                IconButton(onClick = { uiState.showStockCount = true }, modifier = Modifier.testTag("inventory_stock_count_button")) {
+                    Icon(Icons.Default.Inventory, contentDescription = stringResource(R.string.sc_title), tint = Color.White)
+                }
+            }
+            if (features.isOn(FeatureId.REORDER, appSettings)) {
+                IconButton(onClick = { uiState.showReorder = true }, modifier = Modifier.testTag("inventory_reorder_button")) {
+                    Icon(Icons.Default.ShoppingCart, contentDescription = stringResource(R.string.ro_title), tint = Color.White)
+                }
             }
             IconButton(
                 onClick = {

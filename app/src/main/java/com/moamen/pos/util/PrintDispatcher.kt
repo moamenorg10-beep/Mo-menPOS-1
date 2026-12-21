@@ -47,6 +47,7 @@ data class PrintOutcome(
  * زر «محطات الطباعة المتعددة» مقفول = إرسال واحد على الطابعة الحالية، من غير جدول ولا احتياطي ولا طابور (السلوك القديم بالظبط).
  * ولو الطابعة نفسها لسه ما اتحددتش ("NONE") ده خطأ إعداد مش عطل، فما بيتسجّلش في الطابور.
  */
+@Suppress("TooManyFunctions") // مساعدات رسم وطباعة مترابطة
 object PrintDispatcher {
     /** يطبع مستند واحد من النوع [docType]. [generate] بتولّد البايتات بإعدادات المحطة اللي اتوجّه لها. */
     suspend fun print(
@@ -77,7 +78,7 @@ object PrintDispatcher {
     ): PrintOutcome =
         withContext(AppDispatchers.io) {
             if (!AppSettingsManager.isMultiPrintStationsEnabled(context)) {
-                return@withContext PrintOutcome(PrinterConfigManager.printReceipt(context, settings, generate(settings)))
+                return@withContext sendOnce(context, settings) { generate(settings) }
             }
             val route = routeFor(context, settings)
             val station = PrintRouter.stationFor(docType, route.stations, route.table)
@@ -102,7 +103,7 @@ object PrintDispatcher {
     ): PrintOutcome =
         withContext(AppDispatchers.io) {
             if (!AppSettingsManager.isMultiPrintStationsEnabled(context)) {
-                return@withContext PrintOutcome(PrinterConfigManager.printReceipt(context, settings, generate(settings, items, "")))
+                return@withContext sendOnce(context, settings) { generate(settings, items, "") }
             }
             val route = routeFor(context, settings)
             val parts = PrintRouter.splitByStation(items, categoryOf, route.stations, route.table)
@@ -165,7 +166,9 @@ object PrintDispatcher {
         generate: (PrinterSettings) -> ByteArray,
     ): PrintOutcome {
         val stationSettings = station.applyTo(settings)
-        val bytes = withContext(AppDispatchers.default) { generate(stationSettings) }
+        val bytes =
+            withContext(AppDispatchers.default) { renderSafely { generate(stationSettings) } }
+                .getOrElse { return PrintOutcome(Result.failure(it)) }
         val first = PrinterConfigManager.printReceipt(context, stationSettings, bytes)
         if (first.isSuccess) {
             PrintQueueStore.addDone(context, record(docType, station, PrintJobStatus.DONE))
@@ -174,9 +177,9 @@ object PrintDispatcher {
         if (stationSettings.connectionType == "NONE") return PrintOutcome(first)
         PrintFallback.fallbackFor(station, route.stations, route.table)?.let { fallback ->
             val fallbackSettings = fallback.applyTo(settings)
-            val fallbackBytes = withContext(AppDispatchers.default) { generate(fallbackSettings) }
-            val second = PrinterConfigManager.printReceipt(context, fallbackSettings, fallbackBytes)
-            if (second.isSuccess) {
+            val fallbackBytes = withContext(AppDispatchers.default) { renderSafely { generate(fallbackSettings) } }.getOrNull()
+            val second = fallbackBytes?.let { PrinterConfigManager.printReceipt(context, fallbackSettings, it) }
+            if (second != null && second.isSuccess) {
                 PrintQueueStore.addDone(context, record(docType, station, PrintJobStatus.DONE, viaFallback = true))
                 return PrintOutcome(second, fallbackStations = listOf(station.name))
             }
@@ -185,6 +188,32 @@ object PrintDispatcher {
         PrintQueueStore.addFailed(context, record(docType, station, PrintJobStatus.FAILED, error), bytes)
         return PrintOutcome(first, queuedStations = listOf(station.name))
     }
+
+    /** إرسال واحد على الطابعة الحالية من غير توجيه ولا طابور (السلوك القديم لما محطات الطباعة المتعددة مقفولة). */
+    private suspend fun sendOnce(
+        context: Context,
+        settings: PrinterSettings,
+        generate: () -> ByteArray,
+    ): PrintOutcome =
+        renderSafely(generate).fold(
+            onSuccess = { PrintOutcome(PrinterConfigManager.printReceipt(context, settings, it)) },
+            onFailure = { PrintOutcome(Result.failure(it)) },
+        )
+
+    /**
+     * رسم المستند للصورة ممكن يفشل (ذاكرة أو حجم صورة غير صالح). الفشل بيرجع كنتيجة طباعة فاشلة بتظهر للمستخدم، مش
+     * استثناء يوقع التطبيق. مفيش رجوع لنص خام: الصورة هي المسار الوحيد، فمفيش اختلاف ترميز بين الطابعات.
+     */
+    private fun renderSafely(generate: () -> ByteArray): Result<ByteArray> =
+        try {
+            Result.success(generate())
+        } catch (e: IllegalArgumentException) {
+            Result.failure(e)
+        } catch (e: IllegalStateException) {
+            Result.failure(e)
+        } catch (e: OutOfMemoryError) {
+            Result.failure(IllegalStateException(e.message ?: "OutOfMemory", e))
+        }
 
     private fun record(
         docType: PrintDocType,

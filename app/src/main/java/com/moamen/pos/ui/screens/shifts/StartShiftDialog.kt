@@ -24,7 +24,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -54,7 +53,7 @@ fun StartShiftDialog(
     /** من الإعدادات: عند التفعيل لا تُقبل عهدة افتتاحية بقيمة صفر. */
     requireOpeningCash: Boolean = false,
 ) {
-    var cashierName by remember { mutableStateOf(defaultCashier) }
+    var cashierName by rememberSaveable { mutableStateOf(defaultCashier) }
     var openingCashText by rememberSaveable { mutableStateOf("500") }
     var notes by rememberSaveable { mutableStateOf("") }
     val openingCash = Money.parseDouble(openingCashText)

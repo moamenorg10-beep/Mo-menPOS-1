@@ -27,6 +27,8 @@ internal fun appendCoreSalesBackupSections(
         obj.put("hlc", item.hlc)
         obj.put("category", item.category)
         obj.put("barcode", item.barcode ?: JSONObject.NULL)
+        obj.put("preferredQty", item.preferredQty)
+        obj.put("supplierId", item.supplierId ?: JSONObject.NULL)
         stockItemsArr.put(obj)
     }
     root.put(JSON_STOCK_ITEMS, stockItemsArr)
@@ -54,6 +56,8 @@ internal fun appendCoreSalesBackupSections(
         obj.put("prepTimeSeconds", item.prepTimeSeconds ?: JSONObject.NULL)
         obj.put("taxRateId", item.taxRateId ?: JSONObject.NULL)
         obj.put("priceIncludesTax", item.priceIncludesTax)
+        obj.put("scalePlu", item.scalePlu ?: JSONObject.NULL)
+        obj.put("priceChangeAllowed", item.priceChangeAllowed)
         productsArr.put(obj)
     }
     root.put("products", productsArr)
@@ -114,6 +118,9 @@ internal fun appendCoreSalesBackupSections(
         obj.put("tableNumber", item.tableNumber ?: JSONObject.NULL)
         obj.put("prepSecondsOverride", item.prepSecondsOverride ?: JSONObject.NULL)
         obj.put("taxExempt", item.taxExempt)
+        obj.put("roundingAdjustment", item.roundingAdjustment)
+        obj.put("publicNote", item.publicNote)
+        obj.put("internalNote", item.internalNote)
         ordersArr.put(obj)
     }
     root.put("orders", ordersArr)
@@ -149,6 +156,11 @@ internal fun appendCoreSalesBackupSections(
         obj.put("taxNetAmount", item.taxNetAmount)
         obj.put("taxAmount", item.taxAmount)
         obj.put("priceIncludesTax", item.priceIncludesTax)
+        obj.put("originalUnitPrice", item.originalUnitPrice)
+        obj.put("promotionId", item.promotionId ?: JSONObject.NULL)
+        obj.put("promotionName", item.promotionName)
+        obj.put("promotionDiscountAmount", item.promotionDiscountAmount)
+        obj.put("customerDiscountAmount", item.customerDiscountAmount)
         orderItemsArr.put(obj)
     }
     root.put("orderItems", orderItemsArr)
@@ -226,6 +238,11 @@ internal fun appendCoreSalesBackupSections(
         obj.put("updatedAt", item.updatedAt)
         obj.put("uuid", item.uuid)
         obj.put("hlc", item.hlc)
+        obj.put("priceListId", item.priceListId ?: JSONObject.NULL)
+        obj.put("groupId", item.groupId ?: JSONObject.NULL)
+        obj.put("cardNumber", item.cardNumber ?: JSONObject.NULL)
+        obj.put("email", item.email)
+        obj.put("birthDate", item.birthDate ?: JSONObject.NULL)
         customersArr.put(obj)
     }
     root.put("customers", customersArr)

@@ -13,7 +13,10 @@ import androidx.room.PrimaryKey
 @Entity(
     tableName = "customers",
     // المرحلة 4: بحث العميل بالهاتف (CustomerContactsDao.findCustomerByPrimaryPhone). ليس فريداً عمداً: القرار غير وارد في الخطة.
-    indices = [Index("phone"), Index(value = ["uuid"], unique = true)],
+    indices = [
+        Index("phone"), Index("priceListId"), Index("groupId"), Index("cardNumber"),
+        Index(value = ["uuid"], unique = true),
+    ],
 )
 data class Customer(
     @PrimaryKey(autoGenerate = true)
@@ -32,6 +35,18 @@ data class Customer(
     val updatedAt: Long = System.currentTimeMillis(),
     val uuid: String = newRowUuid(),
     val hlc: Long = 0L,
+    /**
+     * قائمة أسعار العميل (المرحلة 3). null = السعر العادي. بلا مفتاح أجنبي في Room (كما `products.taxRateId`):
+     * المزامنة تحوّله إلى uuid، وقائمة محذوفة منطقياً تُعامل كأنها غير موجودة.
+     */
+    val priceListId: Long? = null,
+    /** مجموعة العميل (المرحلة 7). null = بلا مجموعة. نفس قاعدة [priceListId]. */
+    val groupId: Long? = null,
+    /** رقم بطاقة العميل (المرحلة 7). التفرد يُفحص بالكود (فهرس عادي، لأن فريداً يُفشل الدمج بين جهازين). */
+    val cardNumber: String? = null,
+    @ColumnInfo(defaultValue = "") val email: String = "",
+    /** تاريخ الميلاد بالمللي ثانية (UTC). null = غير معروف. */
+    val birthDate: Long? = null,
 )
 
 /** رقم هاتف إضافي للعميل (الرقم الرئيسي يبقى في customers.phone). */

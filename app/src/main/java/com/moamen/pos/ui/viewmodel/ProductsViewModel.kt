@@ -6,6 +6,7 @@ import androidx.lifecycle.viewModelScope
 import com.moamen.pos.data.model.Category
 import com.moamen.pos.data.model.Product
 import com.moamen.pos.data.model.ProductAddon
+import com.moamen.pos.data.model.ProductBarcode
 import com.moamen.pos.data.model.ProductCostAnalysis
 import com.moamen.pos.data.model.ProductVariantDraft
 import com.moamen.pos.data.model.ProductVariantView
@@ -13,12 +14,15 @@ import com.moamen.pos.data.model.ProductView
 import com.moamen.pos.data.model.StockItem
 import com.moamen.pos.data.model.VariantRecipeDetail
 import com.moamen.pos.data.repository.PosRepository
+import com.moamen.pos.domain.catalog.AddBarcodeResult
+import com.moamen.pos.domain.catalog.ParentCheck
 import com.moamen.pos.domain.feature.FeatureGate
 import com.moamen.pos.domain.feature.FeatureId
 import com.moamen.pos.util.AppSettingsManager
 import com.moamen.pos.util.Money
 import com.moamen.pos.util.PrinterConfigManager
 import com.moamen.pos.util.Qty
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -139,6 +143,7 @@ class ProductsViewModel(
         imageUri: String = "",
         prepTimeSeconds: Int? = null,
         tax: ProductTaxChoice = ProductTaxChoice(),
+        scalePlu: String? = null,
         onResult: (Boolean, String?) -> Unit = { _, _ -> },
     ) = catalog.addProduct(
         name,
@@ -158,6 +163,7 @@ class ProductsViewModel(
         imageUri,
         prepTimeSeconds,
         tax,
+        scalePlu,
         onResult,
     )
 
@@ -293,6 +299,39 @@ class ProductsViewModel(
         hasAddons: Boolean,
         onComplete: (Boolean) -> Unit = {},
     ) = catalog.addCategoryWithFlags(name, allowDecimals, hasAddons, onComplete)
+
+    /** يضبط أب فئة (التصنيفات المتداخلة). الوحدة مطفأة: لا يحدث شيء ويرجع null. */
+    fun setCategoryParent(
+        categoryName: String,
+        parentId: Long?,
+        onComplete: (ParentCheck?) -> Unit = {},
+    ) {
+        if (!features.isOn(FeatureId.NESTED_CATEGORIES)) {
+            onComplete(null)
+            return
+        }
+        catalog.setCategoryParent(categoryName, parentId, onComplete)
+    }
+
+    /** الباركودات الإضافية لمنتج (للعرض في حوار تعديله). */
+    fun productBarcodes(productId: Long): Flow<List<ProductBarcode>> = posRepository.observeProductBarcodes(productId)
+
+    /** يضيف باركوداً إضافياً لمنتج. الوحدة مطفأة: لا يحدث شيء ويرجع null. */
+    fun addProductBarcode(
+        productId: Long,
+        barcode: String,
+        onComplete: (AddBarcodeResult?) -> Unit,
+    ) {
+        if (!features.isOn(FeatureId.MULTI_BARCODES)) {
+            onComplete(null)
+            return
+        }
+        catalog.addProductBarcode(productId, barcode, onComplete)
+    }
+
+    fun deleteProductBarcode(id: Long) {
+        if (features.isOn(FeatureId.MULTI_BARCODES)) catalog.deleteProductBarcode(id)
+    }
 
     fun renameCategory(
         oldCategory: String,

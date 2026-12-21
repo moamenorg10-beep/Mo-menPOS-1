@@ -32,6 +32,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -57,8 +58,8 @@ fun AddOrEditUserDialog(
 ) {
     val isEdit = user != null
 
-    var username by remember { mutableStateOf(user?.username ?: "") }
-    var displayName by remember { mutableStateOf(user?.displayName ?: "") }
+    var username by rememberSaveable { mutableStateOf(user?.username ?: "") }
+    var displayName by rememberSaveable { mutableStateOf(user?.displayName ?: "") }
     var password by remember { mutableStateOf(user?.passwordHash ?: "") }
     var role by remember { mutableStateOf(user?.role ?: UserRole.CASHIER) }
 
@@ -77,7 +78,7 @@ fun AddOrEditUserDialog(
 
     // صلاحيات العمليات: بلا تخصيص يتبع المستخدم قالب دوره (القيمة المخزّنة null)، وأول تعديل يجعلها صريحة
     var actionSet by remember { mutableStateOf(ActionPermissions.effective(user?.role ?: role, user?.actionPermissions)) }
-    var actionTouched by remember { mutableStateOf(false) }
+    var actionTouched by rememberSaveable { mutableStateOf(false) }
 
     fun applyPreset(presetRole: String) {
         role = presetRole

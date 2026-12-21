@@ -32,6 +32,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -82,8 +83,8 @@ internal fun TableMapDialog(
     val context = LocalContext.current
     val currentTable by viewModel.tableNumber.collectAsStateWithLifecycle()
     var defs by remember { mutableStateOf(TableMapStore.load(context)) }
-    var editMode by remember { mutableStateOf(false) }
-    var adding by remember { mutableStateOf(false) }
+    var editMode by rememberSaveable { mutableStateOf(false) }
+    var adding by rememberSaveable { mutableStateOf(false) }
     var editorSlot by remember { mutableStateOf<TableSlot?>(null) }
     var reservedSlot by remember { mutableStateOf<TableSlot?>(null) }
     var failure by remember { mutableStateOf<Pair<TableNumberOutcome, String>?>(null) }

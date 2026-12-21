@@ -124,11 +124,15 @@ interface ProductVariantQueriesDao : CatalogDao {
     @Query("SELECT productId, barcode FROM product_variants WHERE barcode IS NOT NULL AND barcode <> '' AND isActive = 1")
     fun observeVariantBarcodes(): Flow<List<ProductBarcodeRow>>
 
-    /** باركودات وحدات التحويل النشطة مع معرّف كل منتج مرتبط بنفس صنف المخزون. */
+    /**
+     * باركودات وحدات التحويل النشطة مع معرّف كل منتج مرتبط بنفس صنف المخزون، ومعها الباركودات الإضافية
+     * للمنتج (`product_barcodes`) كي يجد بحث شاشة المنتجات المنتج بأي منها.
+     */
     @Query(
         "SELECT p.id AS productId, uc.barcode AS barcode FROM unit_conversions uc " +
             "JOIN products p ON p.stockItemId = uc.stockItemId " +
-            "WHERE uc.barcode IS NOT NULL AND uc.barcode <> '' AND uc.isActive = 1",
+            "WHERE uc.barcode IS NOT NULL AND uc.barcode <> '' AND uc.isActive = 1 " +
+            "UNION ALL SELECT productId, barcode FROM product_barcodes WHERE deletedAt IS NULL",
     )
     fun observeUnitConversionBarcodesByProduct(): Flow<List<ProductBarcodeRow>>
 

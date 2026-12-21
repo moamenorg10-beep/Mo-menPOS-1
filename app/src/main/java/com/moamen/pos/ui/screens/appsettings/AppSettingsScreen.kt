@@ -15,6 +15,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -43,7 +44,7 @@ fun AppSettingsScreen(
 
     // حالة الشاشة: الإعدادات المعروضة وحقول الإدخال والبحث، بنفس مفاتيح الإعادة الأصلية
     val settingsState = remember(currentSettings) { mutableStateOf(currentSettings) }
-    val searchQueryState = remember { mutableStateOf("") }
+    val searchQueryState = rememberSaveable { mutableStateOf("") }
     // حقول الإدخال مستقلة عن القيمة المحفوظة؛ تُزامَن فقط عند تغيّر القيمة من خارج الحقل (استعادة الافتراضي مثلاً).
     // كانت حقول الاسم والعملة مربوطة بـ remember(القيمة المحفوظة) فتُعاد كتابتها أثناء الكتابة، ولا يصح أن تُحفظ فارغة.
     val taxRateInputState = remember { mutableStateOf(currentSettings.vatRatePercent.toString()) }
@@ -65,7 +66,7 @@ fun AppSettingsScreen(
             currencyInputState.value = currentSettings.currencySymbol
         }
     }
-    val resetConfirmState = remember { mutableStateOf(false) }
+    val resetConfirmState = rememberSaveable { mutableStateOf(false) }
     val uiState =
         remember(settingsState, searchQueryState, taxRateInputState, storeNameInputState, currencyInputState, resetConfirmState) {
             AppSettingsScreenState(

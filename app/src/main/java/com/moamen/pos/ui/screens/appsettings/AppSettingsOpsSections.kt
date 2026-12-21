@@ -74,6 +74,20 @@ fun LazyListScope.AppSettingsRecipesSection(
                 HorizontalDivider(color = Slate100)
 
                 FeatureToggleItem(
+                    title = stringResource(R.string.settings_scale_price_title),
+                    description = stringResource(R.string.settings_scale_price_desc),
+                    icon = Icons.Default.Calculate,
+                    iconColor = Teal600,
+                    checked = settings.scaleBarcodeCarriesPrice,
+                    onCheckedChange = { applyAndSave(settings.copy(scaleBarcodeCarriesPrice = it)) },
+                    testTag = "toggle_scale_barcode_price",
+                )
+                HorizontalDivider(color = Slate100)
+
+                ScaleBarcodeFormatItems(settings) { applyAndSave(it) }
+                HorizontalDivider(color = Slate100)
+
+                FeatureToggleItem(
                     title = stringResource(R.string.appsettings_app_settings_ops_12),
                     description = stringResource(R.string.appsettings_app_settings_ops_4),
                     icon = Icons.Default.Calculate,

@@ -5,7 +5,8 @@ import androidx.room.Transaction
 import com.moamen.pos.data.Barcodes
 
 /**
- * فحص تفرد الباركود **عبر** الجداول الأربعة (منتج، متغير، وحدة، مادة مخزن). جزء من PosDao.
+ * فحص تفرد الباركود **عبر** الجداول الخمسة (منتج، متغير، وحدة، مادة مخزن، باركود إضافي للمنتج). جزء من PosDao.
+ * هذا هو المكان الوحيد لقاعدة التفرد: كل كاتب (حفظ منتج، استيراد، مادة، باركود إضافي) يمرّ به.
  *
  * كل جدول فيه فهرس فريد على باركوده، لكن SQLite لا يستطيع فرض التفرد بين جدولين،
  * فيُفحص هنا بالكود قبل الحفظ (المرحلة 3-ب). الفحص يشمل المعطَّل أيضاً لأن الفهرس الفريد يشمله.
@@ -46,15 +47,21 @@ interface BarcodeDao {
         exceptId: Long,
     ): Int
 
+    @Query("SELECT COUNT(*) FROM product_barcodes WHERE barcode = :barcode AND id != :exceptId")
+    suspend fun countProductBarcodesWithBarcodeExcept(
+        barcode: String,
+        exceptId: Long,
+    ): Int
+
     /**
-     * true إن كان الباركود مستعملاً في أي من الجداول الأربعة. استثنِ السجل الجاري تعديله
+     * true إن كان الباركود مستعملاً في أي من الجداول الخمسة. استثنِ السجل الجاري تعديله
      * بمعرّفه (0 = لا استثناء). الباركود الفارغ أو null لا يُعدّ مستعملاً أبداً.
      *
      * - حفظ **منتج** مرتبط بمادة: مرّر `exceptStockItemId = product.stockItemId` ليجوز أن تحمل مادته باركوده.
      * - حفظ **مادة مخزن**: مرّر `exceptStockItemId = id` و`exceptProductsOfStockItemId = id`
      *   ليجوز أن تحمل منتجاتها المرتبطة باركودها.
      */
-    @Suppress("LongParameterList") // معرّف استثناء لكل جدول من الأربعة + الاستثناء المشترك للمنتج ومادته
+    @Suppress("LongParameterList") // معرّف استثناء لكل جدول من الخمسة + الاستثناء المشترك للمنتج ومادته
     @Transaction
     suspend fun isBarcodeTaken(
         rawBarcode: String?,
@@ -63,12 +70,14 @@ interface BarcodeDao {
         exceptUnitConversionId: Long = 0L,
         exceptStockItemId: Long = 0L,
         exceptProductsOfStockItemId: Long = 0L,
+        exceptProductBarcodeId: Long = 0L,
     ): Boolean {
         val barcode = Barcodes.normalize(rawBarcode) ?: return false
         return countProductsWithBarcodeExcept(barcode, exceptProductId, exceptProductsOfStockItemId) > 0 ||
             countVariantsWithBarcodeExcept(barcode, exceptVariantId) > 0 ||
             countUnitConversionsWithBarcodeExcept(barcode, exceptUnitConversionId) > 0 ||
-            countStockItemsWithBarcodeExcept(barcode, exceptStockItemId) > 0
+            countStockItemsWithBarcodeExcept(barcode, exceptStockItemId) > 0 ||
+            countProductBarcodesWithBarcodeExcept(barcode, exceptProductBarcodeId) > 0
     }
 
     /**
