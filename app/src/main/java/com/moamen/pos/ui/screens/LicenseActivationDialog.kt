@@ -14,7 +14,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
@@ -39,6 +38,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import com.moamen.pos.R
+import com.moamen.pos.ui.components.FullScreenAlert
 import com.moamen.pos.ui.icons.Info
 import com.moamen.pos.ui.icons.Verified
 import com.moamen.pos.ui.theme.Amber100
@@ -72,7 +72,7 @@ fun LicenseActivationDialog(onDismiss: () -> Unit) {
     var key by rememberSaveable { mutableStateOf("") }
     var keyError by remember { mutableStateOf<String?>(null) }
 
-    AlertDialog(
+    FullScreenAlert(
         onDismissRequest = onDismiss,
         icon = {
             val iconTint = if (isTrial) Amber600 else Emerald500

@@ -15,6 +15,7 @@ import com.moamen.pos.data.model.DocType
 import com.moamen.pos.data.model.OrderStatus
 import com.moamen.pos.data.model.ReturnItem
 import com.moamen.pos.data.model.ReturnTransaction
+import com.moamen.pos.data.refundableTotal
 import kotlinx.coroutines.flow.Flow
 
 /** المرتجعات. جزء من PosDao (خطة التقسيم، المرحلة 3.1). */
@@ -153,7 +154,7 @@ interface ReturnsDao : OrderDao {
             if (creditCustomerId != null) {
                 ReturnSettlement.creditReversal(
                     creditAmount = order.creditAmount,
-                    totalAmount = order.totalAmount,
+                    totalAmount = order.refundableTotal,
                     previouslyRefunded = previousRefundAmount,
                     refundNow = returnTx.totalRefundAmount,
                 )
@@ -227,7 +228,7 @@ interface ReturnsDao : OrderDao {
         if (order.customerId != null && order.customerId > 0 && order.pointsEarned > 0) {
             val customer = getCustomerById(order.customerId)
             if (customer != null) {
-                val earnedBasis = (order.totalAmount - order.taxAmount - order.deliveryFee).coerceAtLeast(0L)
+                val earnedBasis = (order.totalAmount - order.roundingAdjustment - order.taxAmount - order.deliveryFee).coerceAtLeast(0L)
                 if (earnedBasis > 0L) {
                     val reversedBefore =
                         (

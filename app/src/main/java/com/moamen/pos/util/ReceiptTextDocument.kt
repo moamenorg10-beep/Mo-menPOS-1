@@ -121,6 +121,7 @@ internal object ReceiptTextDocument {
                 pair(line.label.trimEnd(':', ' '), PrintDocuments.money(line.amount, currencySymbol))
             }
         }
+        roundingReceiptRow(order, settings.discountLabels.rounding)?.let { (label, value) -> pair(label, value) }
         gap(GAP_SMALL)
         pair("الإجمالي", PrintDocuments.money(order.totalAmount, currencySymbol), DocSize.LARGE)
     }

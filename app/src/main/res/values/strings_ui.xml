@@ -51,7 +51,6 @@
     <string name="common_search">بحث</string>
     <string name="common_share">مشاركة</string>
     <!-- ui/components/ResponsiveDialog.kt -->
-    <string name="components_responsive_dialog_1">عنوان النافذة</string>
     <!-- ui/components/SearchableDropdown.kt -->
     <string name="components_searchable_dropdown_1">الخيار المحدد</string>
     <string name="components_searchable_dropdown_2">حلويات</string>
@@ -516,7 +515,6 @@
     <string name="appsettings_app_settings_ops_29">منع تسجيل أي حركة صرف بدون إيضاح البيان والملاحظات لزيادة التدقيق</string>
     <string name="appsettings_app_settings_ops_30">منع فتح وردية بعهدة صفر؛ يجب إدخال مبلغ أكبر من صفر</string>
     <!-- ui/screens/appsettings/AppSettingsPosSection.kt -->
-    <string name="appsettings_app_settings_pos_1">أدخل نسبة بين 0 و100</string>
     <string name="appsettings_app_settings_pos_2">إتاحة تحديد عميل مسجل أو كتابة رقم الطاولة للفاتورة</string>
     <string name="appsettings_app_settings_pos_3">إتاحة تطبيق خصم خاص على الفاتورة عند الدفع</string>
     <string name="appsettings_app_settings_pos_4">إتاحة تعليق الفاتورة الحالية واسترجاعها لاحقاً</string>
@@ -525,7 +523,6 @@
     <string name="appsettings_app_settings_pos_7">إظهار نوع الطلب دليفري ورسوم التوصيل في نقطة البيع</string>
     <string name="appsettings_app_settings_pos_8">إظهار نوع الطلب سفري في نقطة البيع</string>
     <string name="appsettings_app_settings_pos_9">اكتساب النقاط للعملاء المسجلين واستبدالها بخصم. عند التعطيل لا تُكتسب ولا تُستبدل نقاط</string>
-    <string name="appsettings_app_settings_pos_11">القيمة: %1$s%%</string>
     <string name="appsettings_app_settings_pos_12">تسجيل جزء من الفاتورة (أو كلها) آجلاً على عميل مسجل، مع صلاحية مستقلة للمستخدمين</string>
     <string name="appsettings_app_settings_pos_13">تشغيل صوت تنبيه عند قراءة الباركود وإضافة منتج لصفحة المبيعات</string>
     <string name="appsettings_app_settings_pos_14">تفعيل البيع الآجل</string>
@@ -536,13 +533,11 @@
     <string name="appsettings_app_settings_pos_19">تفعيل المؤثرات الصوتية (صوت الباركود والسلة)</string>
     <string name="appsettings_app_settings_pos_20">تفعيل تعليق الفواتير</string>
     <string name="appsettings_app_settings_pos_21">تفعيل حقل اسم العميل / رقم الطاولة</string>
-    <string name="appsettings_app_settings_pos_22">تفعيل ضريبة القيمة المضافة (VAT)</string>
     <string name="appsettings_app_settings_pos_23">تفعيل طلبات الدليفري (التوصيل)</string>
     <string name="appsettings_app_settings_pos_24">تفعيل ماسح الباركود السريع</string>
     <string name="appsettings_app_settings_pos_25">تفعيل نقاط الولاء والاستبدال</string>
     <string name="appsettings_app_settings_pos_26">تقسيم مبلغ الفاتورة على أكثر من طريقة دفع (نقدي/بطاقة/QR). عند التعطيل تُقبل طريقة دفع واحدة</string>
-    <string name="appsettings_app_settings_pos_27">حساب وإضافة الضريبة تلقائياً على إجمالي الفاتورة وعرضها بالإيصال</string>
-    <string name="appsettings_app_settings_pos_28">خيارات احتساب المبيعات والضرائب والخصومات وسرعة إدخال الطلب</string>
+    <string name="appsettings_app_settings_pos_28">خيارات احتساب المبيعات والخصومات وسرعة إدخال الطلب</string>
     <string name="appsettings_app_settings_pos_29">صوت إضافة منتج للسلة</string>
     <string name="appsettings_app_settings_pos_30">صوت الباركود 🔔</string>
     <string name="appsettings_app_settings_pos_31">صوت السلة 🛒</string>

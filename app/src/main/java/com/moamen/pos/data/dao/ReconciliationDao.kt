@@ -48,7 +48,8 @@ interface ReconciliationDao {
     suspend fun getCreditRefundsByCustomer(): List<CustomerAmount>
 
     @Query(
-        "SELECT o.customerId AS customerId, o.creditAmount AS creditAmount, o.totalAmount AS totalAmount, " +
+        "SELECT o.customerId AS customerId, o.creditAmount AS creditAmount, " +
+            "o.totalAmount - MAX(o.roundingAdjustment, 0) AS totalAmount, " +
             "COALESCE(SUM(rt.totalRefundAmount), 0) AS refunded " +
             "FROM orders o JOIN return_transactions rt ON rt.orderId = o.id " +
             "WHERE o.customerId IS NOT NULL AND o.creditAmount > 0 AND o.status != 'CANCELLED' " +

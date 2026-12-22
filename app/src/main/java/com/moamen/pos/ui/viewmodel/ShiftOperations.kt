@@ -47,6 +47,7 @@ internal class ShiftOperations(
     private val onCashierChanged: (String) -> Unit,
     private val currentUserId: () -> Long? = { null },
     private val onShiftClosed: () -> Unit = {},
+    private val roundingLabel: () -> String = { "" },
 ) {
     private val _actionInProgress = MutableStateFlow(false)
 
@@ -109,6 +110,8 @@ internal class ShiftOperations(
             currentCardSales = cardSales,
             currentQrSales = qrSales,
             currentCreditSales = creditSales,
+            currentRounding = shiftOrders.sumOf { it.roundingAdjustment },
+            roundingLabel = roundingLabel(),
             currentTotalSales = totalSales,
             currentReturns = totalReturns,
             currentExpenses = totalExpenses,

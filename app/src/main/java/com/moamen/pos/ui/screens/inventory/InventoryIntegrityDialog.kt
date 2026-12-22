@@ -1,6 +1,5 @@
 package com.moamen.pos.ui.screens.inventory
 
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -32,9 +31,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.compose.ui.window.Dialog
-import androidx.compose.ui.window.DialogProperties
 import com.moamen.pos.R
+import com.moamen.pos.ui.components.FullScreenWindow
 import com.moamen.pos.ui.icons.CheckCircle
 import com.moamen.pos.ui.icons.Warning
 import com.moamen.pos.ui.theme.PosDanger
@@ -44,15 +42,13 @@ import com.moamen.pos.ui.theme.PosSuccess
 @Composable
 fun InventoryIntegrityDialog(uiState: InventoryScreenState) {
     val violations = uiState.integrityViolations.orEmpty()
-    Dialog(
+    FullScreenWindow(
         onDismissRequest = { uiState.showIntegrityAuditDialog = false },
-        properties = DialogProperties(usePlatformDefaultWidth = false),
     ) {
         CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
             Card(
                 shape = RoundedCornerShape(16.dp),
                 colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
                 modifier =
                     Modifier
                         .fillMaxWidth(0.95f)
@@ -93,7 +89,7 @@ fun InventoryIntegrityDialog(uiState: InventoryScreenState) {
                             color = PosDanger,
                         )
                         Spacer(modifier = Modifier.height(8.dp))
-                        LazyColumn(modifier = Modifier.heightIn(max = 240.dp)) {
+                        LazyColumn(modifier = Modifier.weight(1f, fill = false)) {
                             items(violations) { v ->
                                 Card(
                                     shape = RoundedCornerShape(8.dp),

@@ -44,6 +44,7 @@ import com.moamen.pos.data.model.Product
 import com.moamen.pos.data.model.ProductVariantView
 import com.moamen.pos.data.model.StockItem
 import com.moamen.pos.data.model.VariantStockMode
+import com.moamen.pos.ui.components.FullScreenAlert
 import com.moamen.pos.ui.icons.Delete
 import com.moamen.pos.ui.icons.Edit
 import com.moamen.pos.ui.icons.Info
@@ -93,7 +94,7 @@ fun ProductVariantsDialog(
         }
     }
 
-    AlertDialog(
+    FullScreenAlert(
         onDismissRequest = onDismiss,
         title = {
             Text(

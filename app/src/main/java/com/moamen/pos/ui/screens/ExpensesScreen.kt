@@ -59,11 +59,10 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.compose.ui.window.Dialog
-import androidx.compose.ui.window.DialogProperties
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.moamen.pos.R
 import com.moamen.pos.data.model.Expense
+import com.moamen.pos.ui.components.FullScreenWindow
 import com.moamen.pos.ui.components.LazyKeys
 import com.moamen.pos.ui.icons.Add
 import com.moamen.pos.ui.icons.ArrowBack
@@ -256,15 +255,13 @@ fun ExpensesScreen(
     }
 
     if (showAddDialog) {
-        Dialog(
+        FullScreenWindow(
             onDismissRequest = { showAddDialog = false },
-            properties = DialogProperties(usePlatformDefaultWidth = false),
         ) {
             CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
                 Card(
                     shape = RoundedCornerShape(16.dp),
                     colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
                     modifier =
                         Modifier
                             .fillMaxWidth()

@@ -8,11 +8,17 @@ import com.moamen.pos.util.Money
 import java.math.BigDecimal
 import java.math.RoundingMode
 
+/** أقصى ما يُسترد من الفاتورة: التقريب لأعلى لا يُرد (المرحلة 4ج). */
+val Order.refundableTotal: Long get() = totalAmount - roundingAdjustment.coerceAtLeast(0L)
+
 object RefundCalculator {
     fun calculateRefundAmountExcludingTax(
         order: Order,
         refundAmount: Long,
-    ): Long = calculateRefundAmountExcludingTax(order.totalAmount, order.deliveryFee, order.taxAmount, refundAmount)
+    ): Long {
+        val goodsTotal = order.totalAmount - order.roundingAdjustment
+        return calculateRefundAmountExcludingTax(goodsTotal, order.deliveryFee, order.taxAmount, refundAmount)
+    }
 
     /** نفس الحساب من أرقام الطلب مباشرة (تقارير SQL لا تحمّل الطلب كاملاً). */
     fun calculateRefundAmountExcludingTax(
@@ -61,7 +67,7 @@ object RefundCalculator {
                     else -> calculateItemRefundAmount(order, orderItems, item, quantity)
                 }
             }
-        return refundAmount.coerceIn(0L, (order.totalAmount - order.deliveryFee).coerceAtLeast(0L))
+        return refundAmount.coerceIn(0L, (order.refundableTotal - order.deliveryFee).coerceAtLeast(0L))
     }
 
     /** حصة استرداد بند له لقطة ضريبة: صافٍ + ضريبة بنسبة اللقطة المحفوظة وقت البيع. */

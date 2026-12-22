@@ -3,6 +3,7 @@ package com.moamen.pos.ui.screens.pos
 import android.content.Context
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.imePadding
@@ -64,6 +65,7 @@ fun CartPanel(
                 modifier =
                     Modifier
                         .fillMaxWidth()
+                        .fillMaxHeight()
                         .navigationBarsPadding()
                         .imePadding()
                         .padding(horizontal = 16.dp)

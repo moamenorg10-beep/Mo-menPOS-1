@@ -20,6 +20,7 @@ import com.moamen.pos.data.model.OrderItemIngredient
 import com.moamen.pos.data.model.OrderStatus
 import com.moamen.pos.data.model.VariantStockMode
 import com.moamen.pos.data.paymentSplit
+import com.moamen.pos.domain.payments.CustomPayment
 import com.moamen.pos.domain.pricing.TaxLineResult
 import com.moamen.pos.util.AppDateFormatter
 import com.moamen.pos.util.Money
@@ -27,6 +28,7 @@ import kotlinx.coroutines.flow.Flow
 
 /** الطلبات وبنودها وإتمام البيع والإلغاء. جزء من PosDao (خطة التقسيم، المرحلة 3.1). */
 interface OrderDao :
+    SaleMoneyDao,
     CustomerDao,
     ProductVariantDao {
     // --- Orders & Order Items ---
@@ -134,6 +136,7 @@ interface OrderDao :
         enableLoyaltyPoints: Boolean = true,
         taxLines: List<TaxLineResult>? = null,
         taxExemptReason: String = "",
+        customPayments: List<CustomPayment> = emptyList(),
     ): Long {
         if (cartItems.isEmpty() || order.totalAmount < 0L ||
             order.taxAmount < 0L ||
@@ -151,7 +154,6 @@ interface OrderDao :
             return -1L
         }
 
-        // لقطة الضريبة تطابق الفاتورة بالقرش، والإعفاء يحتاج سبباً مكتوباً يُحفظ في سجل التدقيق
         if (!taxLinesConsistent(taxLines, cartItems.size, order)) return -1L
         if (order.taxExempt && taxExemptReason.isBlank()) return -1L
 
@@ -238,7 +240,6 @@ interface OrderDao :
             unitCosts += c
         }
 
-        // 3) إجمالي المطلوب خصمه فعلياً
         val required = LinkedHashMap<Long, Long>()
         cartItems.forEachIndexed { i, ci ->
             for ((id, q) in deductReq[i]) {
@@ -249,7 +250,6 @@ interface OrderDao :
         if (required.values.any { it < 0L }) return -1L
         required.entries.removeAll { it.value <= 0L }
 
-        // 4) الإتاحة (كل الفحوص قبل أي كتابة)
         val current = HashMap<Long, Long>()
         for (id in required.keys) current[id] = (getStockItemById(id) ?: return -1L).stockQuantity
         if (!allowNegativeStock && !StockAvailability.canFulfill(current, required)) return -1L
@@ -267,11 +267,10 @@ interface OrderDao :
                 Money.multiplyPriceByQty(unitCosts[i] + cartItems[i].unlinkedAddonsCost, cartItems[i].quantity)
             }
 
-        // 5) الكتابة
         // لقطة نقاط الولاء على الفاتورة نفسها (تُستخدم لاحقاً لعكسها بدقة عند الإلغاء/المرتجع)
         val earnedPoints =
             if (loyaltyCustomer != null && enableLoyaltyPoints) {
-                ((order.totalAmount - order.taxAmount - order.deliveryFee).coerceAtLeast(0L) / 1000L)
+                ((order.totalAmount - order.roundingAdjustment - order.taxAmount - order.deliveryFee).coerceAtLeast(0L) / 1000L)
                     .coerceAtMost(Int.MAX_VALUE.toLong())
                     .toInt()
             } else {
@@ -336,6 +335,7 @@ interface OrderDao :
                 }
             }
         if (snapshots.isNotEmpty()) insertOrderItemIngredients(snapshots)
+        recordOrderPayments(numberedOrder, orderId, customPayments)
 
         // 6) الخصم عبر البوابة، وأي فشل = rollback
         for ((id, q) in required) {
@@ -397,6 +397,7 @@ interface OrderDao :
         userId: Long? = null,
         taxLines: List<TaxLineResult>? = null,
         taxExemptReason: String = "",
+        customPayments: List<CustomPayment> = emptyList(),
     ): Long {
         if (!executeCancelOrderTransaction(oldOrderId, "تم استبدالها بعد تعديل الفاتورة", userId)) return -1L
         val newOrderId =
@@ -410,6 +411,7 @@ interface OrderDao :
                 enableLoyaltyPoints = enableLoyaltyPoints,
                 taxLines = taxLines,
                 taxExemptReason = taxExemptReason,
+                customPayments = customPayments,
             )
         check(newOrderId > 0L) { "order_edit_checkout_failed" }
         return newOrderId

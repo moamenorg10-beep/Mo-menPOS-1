@@ -12,7 +12,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -40,6 +39,7 @@ import com.moamen.pos.data.model.CartItem
 import com.moamen.pos.domain.feature.FeatureId
 import com.moamen.pos.domain.kitchen.KitchenBatches
 import com.moamen.pos.domain.permission.ActionPermission
+import com.moamen.pos.ui.components.FullScreenAlert
 import com.moamen.pos.ui.icons.Close
 import com.moamen.pos.ui.icons.Restaurant
 import com.moamen.pos.ui.screens.Host
@@ -236,7 +236,7 @@ private fun KitchenCancelDialog(
     onConfirm: (String) -> Unit,
 ) {
     var reason by rememberSaveable { mutableStateOf("") }
-    AlertDialog(
+    FullScreenAlert(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.cart_kitchen_cancel_title)) },
         text = {

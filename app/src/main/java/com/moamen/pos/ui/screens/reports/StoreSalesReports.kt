@@ -24,6 +24,8 @@ class ReportFormats(
     val taxLabels: TaxReturnLabels = TaxReturnLabels(),
     /** اسما (خصم العروض، خصم العملاء) في ملخص تقرير الخصومات؛ null = بلا تفصيل. */
     val discountSourceLabels: Pair<String, String>? = null,
+    /** عنوان عمود المتبقي في تقرير الآجل؛ null = بلا العمود. */
+    val remainingLabel: String? = null,
 ) {
     internal val dayFormat = AppDateFormatter("yyyy/MM/dd", Locale.US, zone)
     internal val shortDayFormat = AppDateFormatter("MM/dd", Locale.US, zone)
@@ -117,15 +119,47 @@ object SalesStoreReports {
         val from = request.fromMillis
         val to = request.toMillis
         return when (def.id) {
-            "store_movement" -> storeMovement(def, repository.loadStoreMovement(from, to), formats)
-            "store_movement_chart" -> storeMovementChart(def, repository.loadStoreMovement(from, to), formats)
-            "sales_report" -> salesReport(def, repository.getSalesBuckets(from, to), formats)
-            "sales_discounts" -> salesDiscounts(def, repository.getDiscountOrders(from, to), formats)
-            "sales_credit_invoices" -> salesCreditInvoices(def, repository.getCreditOrders(from, to), formats)
-            "sales_cancelled" -> salesCancelled(def, repository.getCancelledOrders(from, to), formats)
-            "tax_by_item" -> repository.loadTaxByItem(from, to).let { taxByItem(def, it.rows, it.salesTax) }
-            "tax_by_customer" -> taxByCustomer(def, repository.getTaxByCustomer(from, to))
-            else -> ReportTables.pending(def)
+            "store_movement" -> {
+                storeMovement(def, repository.loadStoreMovement(from, to), formats)
+            }
+
+            "store_movement_chart" -> {
+                storeMovementChart(def, repository.loadStoreMovement(from, to), formats)
+            }
+
+            "sales_report" -> {
+                salesReport(def, repository.getSalesBuckets(from, to), formats)
+            }
+
+            "sales_discounts" -> {
+                salesDiscounts(def, repository.getDiscountOrders(from, to), formats)
+            }
+
+            "sales_credit_invoices" -> {
+                val remaining =
+                    repository
+                        .loadLedgers(null)
+                        .values
+                        .flatMap { it.state.remaining.entries }
+                        .associate { it.key to it.value }
+                salesCreditInvoices(def, repository.getCreditOrders(from, to), formats, remaining)
+            }
+
+            "sales_cancelled" -> {
+                salesCancelled(def, repository.getCancelledOrders(from, to), formats)
+            }
+
+            "tax_by_item" -> {
+                repository.loadTaxByItem(from, to).let { taxByItem(def, it.rows, it.salesTax) }
+            }
+
+            "tax_by_customer" -> {
+                taxByCustomer(def, repository.getTaxByCustomer(from, to))
+            }
+
+            else -> {
+                ReportTables.pending(def)
+            }
         }
     }
 

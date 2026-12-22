@@ -26,6 +26,7 @@ import com.moamen.pos.R
 import com.moamen.pos.data.model.ProductView
 import com.moamen.pos.data.model.RecipeDetail
 import com.moamen.pos.data.model.StockItem
+import com.moamen.pos.ui.components.FullScreenAlert
 import com.moamen.pos.ui.components.LazyKeys
 import com.moamen.pos.ui.components.SearchableDropdown
 import com.moamen.pos.ui.icons.Add
@@ -449,7 +450,7 @@ fun AddIngredientToRecipeDialog(
     var selectedId by remember { mutableStateOf<Long?>(null) }
     var qtyInput by rememberSaveable { mutableStateOf("") }
 
-    AlertDialog(
+    FullScreenAlert(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.recipe_engine_screen_6)) },
         text = {

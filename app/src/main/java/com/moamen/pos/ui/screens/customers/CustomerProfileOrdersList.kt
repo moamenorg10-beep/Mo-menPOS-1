@@ -3,6 +3,8 @@ package com.moamen.pos.ui.screens.customers
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.Text
 import androidx.compose.ui.res.stringResource
 import com.moamen.pos.R
 import com.moamen.pos.data.model.Order
@@ -20,6 +22,8 @@ fun LazyListScope.customerProfileOrderItems(
     customerOrders: List<Order>,
     currencySymbol: String,
     onOrderClick: (Order) -> Unit = {},
+    remaining: Map<Long, Long> = emptyMap(),
+    uiState: CustomerProfileState? = null,
 ) {
     item(key = "customer_orders_header") {
         ProfileSectionHeader(stringResource(R.string.customers_customer_profile_26), customerOrders.size)
@@ -30,7 +34,23 @@ fun LazyListScope.customerProfileOrderItems(
         }
         return
     }
-    items(customerOrders, key = { LazyKeys.order(it.id) }) { order ->
+    if (uiState != null && customerOrders.any { (remaining[it.id] ?: 0L) > 0L }) {
+        item(key = "customer_orders_unpaid_filter") {
+            FilterChip(
+                selected = uiState.unpaidOnly,
+                onClick = { uiState.unpaidOnly = !uiState.unpaidOnly },
+                label = { Text(stringResource(R.string.invoices_unpaid_only)) },
+            )
+        }
+    }
+    val shown =
+        if (uiState?.unpaidOnly == true) customerOrders.filter { (remaining[it.id] ?: 0L) > 0L } else customerOrders
+    items(shown, key = { LazyKeys.order(it.id) }) { order ->
+        val remainingText =
+            remaining[order.id]
+                ?.takeIf { it > 0L }
+                ?.let { " • " + stringResource(R.string.invoice_remaining, Money.format(it)) }
+                .orEmpty()
         ProfileRecordRow(
             icon = Icons.AutoMirrored.Filled.ReceiptLong,
             tone = PosPrimary,
@@ -47,7 +67,8 @@ fun LazyListScope.customerProfileOrderItems(
                             else -> stringResource(R.string.orders_screen_22)
                         }
                     ).toString(),
-                ),
+                ) +
+                    remainingText,
             amount = "${Money.format(order.totalAmount)} $currencySymbol",
             amountColor = PosSuccess,
             onClick = { onOrderClick(order) },

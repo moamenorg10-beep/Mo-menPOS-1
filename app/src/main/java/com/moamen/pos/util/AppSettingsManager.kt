@@ -55,6 +55,9 @@ data class AppSettings(
     val enableManualDiscount: Boolean = true,
     // بيع الجملة من الكاشير بأسعار الجملة المسجلة على المنتجات
     val enableWholesale: Boolean = false,
+    /** خطوة تقريب المبلغ بالقرش (0 معطّل) واتجاهه: NEAREST أو UP أو DOWN. */
+    val cashRoundingStep: Long = 0L,
+    val cashRoundingDirection: String = "NEAREST",
     // صلاحيات العمليات والتجاوز بكلمة مرور مدير (المرحلة 2): مطفأة افتراضياً فيبقى سلوك المتاجر القائمة كما كان
     val enableActionPermissions: Boolean = false,
     // أقصى خصم يدوي بالنسبة المئوية الصحيحة دون موافقة مدير؛ صفر = بلا حد. يعمل مع enableActionPermissions فقط
@@ -267,6 +270,8 @@ object AppSettingsManager {
             enableLoyaltyPoints = prefs.getBoolean("enableLoyaltyPoints", true),
             enableHoldOrders = prefs.getBoolean("enableHoldOrders", true),
             enableWholesale = prefs.getBoolean("enableWholesale", false),
+            cashRoundingStep = prefs.getLong("cashRoundingStep", 0L),
+            cashRoundingDirection = prefs.getString("cashRoundingDirection", "NEAREST") ?: "NEAREST",
             enableDeliveryOrder = prefs.getBoolean("enableDeliveryOrder", true),
             enableTakeawayOrder = prefs.getBoolean("enableTakeawayOrder", true),
             enableTableNumbers = prefs.getBoolean("enableTableNumbers", false),
@@ -377,6 +382,8 @@ object AppSettingsManager {
             putBoolean("enableLoyaltyPoints", settings.enableLoyaltyPoints)
             putBoolean("enableHoldOrders", settings.enableHoldOrders)
             putBoolean("enableWholesale", settings.enableWholesale)
+            putLong("cashRoundingStep", settings.cashRoundingStep)
+            putString("cashRoundingDirection", settings.cashRoundingDirection)
             putBoolean("enableDeliveryOrder", settings.enableDeliveryOrder)
             putBoolean("enableTakeawayOrder", settings.enableTakeawayOrder)
             putBoolean("enableTableNumbers", settings.enableTableNumbers)

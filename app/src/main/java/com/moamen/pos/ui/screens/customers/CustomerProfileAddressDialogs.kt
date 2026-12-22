@@ -21,6 +21,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import com.moamen.pos.R
 import com.moamen.pos.data.model.Customer
+import com.moamen.pos.ui.components.FullScreenAlert
 import com.moamen.pos.ui.viewmodel.PartiesViewModel
 import org.koin.androidx.compose.koinViewModel
 
@@ -35,7 +36,7 @@ fun CustomerProfileAddressDialogs(
 
     if (uiState.showEditPrimaryAddressDialog) {
         var text by remember(liveCustomer.address) { mutableStateOf(liveCustomer.address) }
-        AlertDialog(
+        FullScreenAlert(
             onDismissRequest = { uiState.showEditPrimaryAddressDialog = false },
             title = { Text(stringResource(R.string.customers_customer_profile_2)) },
             text = {
@@ -63,7 +64,7 @@ fun CustomerProfileAddressDialogs(
 
     if (uiState.showAddAddressDialog) {
         var text by rememberSaveable { mutableStateOf("") }
-        AlertDialog(
+        FullScreenAlert(
             onDismissRequest = { uiState.showAddAddressDialog = false },
             title = { Text(stringResource(R.string.common_18)) },
             text = {
@@ -91,7 +92,7 @@ fun CustomerProfileAddressDialogs(
 
     uiState.addressToEdit?.let { addressToEdit ->
         var text by remember(addressToEdit) { mutableStateOf(addressToEdit.address) }
-        AlertDialog(
+        FullScreenAlert(
             onDismissRequest = { uiState.addressToEdit = null },
             title = { Text(stringResource(R.string.customers_customer_profile_16)) },
             text = {

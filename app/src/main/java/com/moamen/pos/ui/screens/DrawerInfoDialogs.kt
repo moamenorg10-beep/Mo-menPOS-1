@@ -11,7 +11,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
@@ -29,6 +28,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import com.moamen.pos.R
+import com.moamen.pos.ui.components.FullScreenAlert
 import com.moamen.pos.ui.icons.HelpOutline
 import com.moamen.pos.ui.icons.Receipt
 import com.moamen.pos.ui.icons.Share
@@ -40,7 +40,7 @@ import com.moamen.pos.util.AppLog
 
 @Composable
 fun HelpSupportDialog(onDismiss: () -> Unit) {
-    AlertDialog(
+    FullScreenAlert(
         onDismissRequest = onDismiss,
         icon = {
             Icon(Icons.AutoMirrored.Filled.HelpOutline, contentDescription = null, tint = PosPrimary, modifier = Modifier.size(38.dp))
@@ -88,7 +88,7 @@ fun HelpSupportDialog(onDismiss: () -> Unit) {
  */
 @Composable
 fun AboutAppDialog(onDismiss: () -> Unit) {
-    AlertDialog(
+    FullScreenAlert(
         onDismissRequest = onDismiss,
         icon = {
             Surface(shape = RoundedCornerShape(12.dp), color = Blue900, modifier = Modifier.size(48.dp)) {

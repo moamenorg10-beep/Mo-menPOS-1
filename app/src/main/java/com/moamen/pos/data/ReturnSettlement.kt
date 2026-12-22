@@ -19,7 +19,7 @@ import com.moamen.pos.data.model.ReturnTransaction
  */
 object ReturnSettlement {
     private val CASH_METHODS = listOf("CASH", "نقدي", "نقد")
-    private val CUSTOMER_CREDIT_METHODS = listOf("رصيد عميل", "CUSTOMER_CREDIT")
+    val CUSTOMER_CREDIT_METHODS = listOf("رصيد عميل", "CUSTOMER_CREDIT")
 
     /**
      * الدين الملغي بهذا المرتجع.

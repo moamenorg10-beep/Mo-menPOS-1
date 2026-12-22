@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="payment_types_title">طرق دفع إضافية</string>
+    <string name="payment_types_hint">تظهر في نافذة «الدفع المجزأ» (فعّل الدفع المجزأ من الإعدادات). طرق الدفع الأساسية ثابتة.</string>
+    <string name="payment_types_admin_only">للمدير فقط</string>
+    <string name="payment_types_name">اسم طريقة الدفع</string>
+    <string name="payment_types_add">إضافة</string>
+    <string name="payment_types_close">إغلاق</string>
+    <string name="payment_types_duplicate">الاسم فارغ أو مستعمل</string>
+    <string name="payment_kind_cash">نقدي</string>
+    <string name="payment_kind_card">بطاقة</string>
+    <string name="payment_kind_wallet">محفظة / تحويل</string>
+    <string name="payment_custom_all">الكل %1$s</string>
+    <string name="rounding_title">تقريب المبلغ النهائي</string>
+    <string name="rounding_off">بدون</string>
+    <string name="rounding_nearest">للأقرب</string>
+    <string name="rounding_up">لأعلى</string>
+    <string name="rounding_down">لأسفل</string>
+    <string name="rounding_row">تقريب</string>
+    <string name="debt_choose_invoices">اختر فواتير بعينها (وإلا الأقدم أولاً)</string>
+    <string name="debt_invoice_line">فاتورة %1$s — متبقي %2$s</string>
+    <string name="debt_selected_too_small">الفواتير المختارة أقل من المبلغ</string>
+    <string name="invoice_remaining">متبقي %1$s</string>
+    <string name="invoices_unpaid_only">غير المسددة فقط</string>
+    <string name="report_remaining_column">المتبقي</string>
+</resources>

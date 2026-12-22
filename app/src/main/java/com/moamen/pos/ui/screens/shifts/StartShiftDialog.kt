@@ -35,8 +35,8 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.compose.ui.window.Dialog
 import com.moamen.pos.R
+import com.moamen.pos.ui.components.FullScreenWindow
 import com.moamen.pos.ui.icons.Close
 import com.moamen.pos.ui.theme.PosPrimary
 import com.moamen.pos.util.Money
@@ -59,7 +59,7 @@ fun StartShiftDialog(
     val openingCash = Money.parseDouble(openingCashText)
     val isOpeningCashValid = openingCash?.let { it.isFinite() && it >= 0.0 && (!requireOpeningCash || it > 0.0) } == true
 
-    Dialog(onDismissRequest = onDismiss) {
+    FullScreenWindow(onDismissRequest = onDismiss) {
         Card(
             shape = RoundedCornerShape(20.dp),
             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),

@@ -39,6 +39,7 @@ import com.moamen.pos.data.model.TableMapRules
 import com.moamen.pos.data.model.TableNumbers
 import com.moamen.pos.data.model.TableShape
 import com.moamen.pos.data.model.TableStatus
+import com.moamen.pos.ui.components.FullScreenAlert
 import com.moamen.pos.ui.theme.Red600
 
 /** رسالة (من `strings.xml`) لسبب رفض طاولة. */
@@ -83,7 +84,7 @@ internal fun TableEditorDialog(
     var confirmDelete by rememberSaveable { mutableStateOf(false) }
     val canDelete = replacing != null && !locked
 
-    AlertDialog(
+    FullScreenAlert(
         onDismissRequest = onDismiss,
         title = {
             Text(

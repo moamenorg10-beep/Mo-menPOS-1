@@ -11,6 +11,7 @@ import com.moamen.pos.data.model.CustomerPhone
  */
 class CustomerProfileState {
     var showDebtPaymentDialog by mutableStateOf(false)
+    var unpaidOnly by mutableStateOf(false)
     var phoneToEdit by mutableStateOf<CustomerPhone?>(null)
     var phoneToDelete by mutableStateOf<CustomerPhone?>(null)
     var showAddPhoneDialog by mutableStateOf(false)

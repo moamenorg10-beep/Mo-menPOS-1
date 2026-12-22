@@ -63,7 +63,7 @@ interface CustomerReportQueries {
         "SELECT rt.id AS returnId, rt.returnNumber AS returnNumber, rt.orderId AS orderId, rt.orderNumber AS orderNumber, " +
             "rt.createdAt AS createdAt, rt.totalRefundAmount AS refundAmount, rt.settledAmount AS settledAmount, " +
             "rt.refundMethod AS refundMethod, rt.reason AS reason, o.creditAmount AS orderCredit, " +
-            "o.totalAmount AS orderTotal, " +
+            "o.totalAmount - MAX(o.roundingAdjustment, 0) AS orderTotal, " +
             "CASE WHEN o.status = 'CANCELLED' OR o.deletedAt IS NOT NULL THEN 1 ELSE 0 END AS orderVoided " +
             "FROM return_transactions rt JOIN orders o ON o.id = rt.orderId " +
             "WHERE o.customerId = :customerId AND rt.deletedAt IS NULL AND rt.createdAt <= :to " +

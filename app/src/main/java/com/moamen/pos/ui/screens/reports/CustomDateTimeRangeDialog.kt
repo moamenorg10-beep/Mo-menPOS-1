@@ -43,6 +43,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import com.moamen.pos.R
+import com.moamen.pos.ui.components.FullScreenWindow
 import com.moamen.pos.ui.icons.AccessTime
 import com.moamen.pos.ui.icons.CalendarMonth
 import com.moamen.pos.ui.icons.Close
@@ -138,7 +139,7 @@ fun CustomDateTimeRangeDialog(
         ).show()
     }
 
-    Dialog(onDismissRequest = onDismiss) {
+    FullScreenWindow(onDismissRequest = onDismiss) {
         CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
             Card(
                 modifier =

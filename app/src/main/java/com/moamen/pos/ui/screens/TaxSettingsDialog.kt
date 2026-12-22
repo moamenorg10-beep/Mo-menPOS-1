@@ -11,7 +11,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.AlertDialog
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.OutlinedTextField
@@ -30,6 +30,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -37,6 +38,8 @@ import androidx.compose.ui.window.Dialog
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.moamen.pos.R
 import com.moamen.pos.domain.pricing.TaxRoundingModes
+import com.moamen.pos.ui.components.FullScreenAlert
+import com.moamen.pos.ui.screens.appsettings.sanitizeDecimalInput
 import com.moamen.pos.ui.theme.Blue600
 import com.moamen.pos.ui.theme.PosPrimary
 import com.moamen.pos.ui.viewmodel.PosViewModel
@@ -65,7 +68,7 @@ fun TaxSettingsDialog(
     var showRates by rememberSaveable { mutableStateOf(false) }
     if (showRates) TaxRatesDialog(onDismiss = { showRates = false })
 
-    AlertDialog(
+    FullScreenAlert(
         onDismissRequest = onDismiss,
         title = {
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -112,7 +115,8 @@ fun TaxSettingsDialog(
 
                 OutlinedTextField(
                     value = taxRate,
-                    onValueChange = { taxRate = it },
+                    onValueChange = { taxRate = sanitizeDecimalInput(it) },
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                     label = { Text(stringResource(R.string.tax_settings_dialog_1), maxLines = 1, overflow = TextOverflow.Ellipsis) },
                     singleLine = true,
                     enabled = enableTax,
@@ -130,7 +134,7 @@ fun TaxSettingsDialog(
         confirmButton = {
             Button(
                 onClick = {
-                    val rate = taxRate.trim().toDoubleOrNull()
+                    val rate = sanitizeDecimalInput(taxRate).toDoubleOrNull()
                     // لا نكتب النسبة إلا إن عدّلها المستخدم هنا؛ وإلا قد تُرجع نسبة افتراضية غُيّرت من شاشة النسب أثناء فتح النافذة
                     val editedRate = if (taxRate != initialTaxRate) rate else null
                     if (enableTax && (rate == null || !rate.isFinite() || rate < 0.0 || rate > 100.0)) {

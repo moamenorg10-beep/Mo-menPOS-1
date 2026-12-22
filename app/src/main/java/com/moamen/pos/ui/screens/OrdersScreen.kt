@@ -17,7 +17,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
@@ -55,6 +54,7 @@ import com.moamen.pos.data.DocumentNumbers
 import com.moamen.pos.data.model.Order
 import com.moamen.pos.data.model.OrderStatus
 import com.moamen.pos.data.model.OrderType
+import com.moamen.pos.ui.components.FullScreenAlert
 import com.moamen.pos.ui.components.LazyKeys
 import com.moamen.pos.ui.components.rememberOrdersFilterWindow
 import com.moamen.pos.ui.icons.ArrowBack
@@ -66,6 +66,7 @@ import com.moamen.pos.ui.screens.barcode.InvoiceSearchTrailing
 import com.moamen.pos.ui.theme.PosDanger
 import com.moamen.pos.ui.theme.PosPrimary
 import com.moamen.pos.ui.theme.PosSuccess
+import com.moamen.pos.ui.viewmodel.PaymentsViewModel
 import com.moamen.pos.ui.viewmodel.PosViewModel
 import com.moamen.pos.ui.viewmodel.ReturnsViewModel
 import com.moamen.pos.ui.viewmodel.SessionViewModel
@@ -123,7 +124,11 @@ fun OrdersScreen(
 
     val sdf = remember { AppDateFormatter("yyyy/MM/dd HH:mm", Locale.forLanguageTag("ar")) }
     val orders by rememberOrdersFilterWindow(datePreset == currentShiftPreset, fromDateStr, dateFormater)
-    val filteredOrders =
+    val paymentsViewModel: PaymentsViewModel = koinViewModel()
+    val remaining by paymentsViewModel.remaining.collectAsStateWithLifecycle()
+    var unpaidOnly by androidx.compose.runtime.saveable
+        .rememberSaveable { mutableStateOf(false) }
+    val matchingOrders =
         remember(
             orders,
             searchQuery,
@@ -158,6 +163,8 @@ fun OrdersScreen(
                     ),
             )
         }
+
+    val filteredOrders = if (unpaidOnly) matchingOrders.filter { (remaining[it.id] ?: 0L) > 0L } else matchingOrders
 
     val validOrders = filteredOrders.filter { it.status != OrderStatus.CANCELLED }
     val totalSalesSum = validOrders.sumOf { it.totalAmount }
@@ -315,6 +322,8 @@ fun OrdersScreen(
                 currencySymbol = appSettings.currencySymbol,
             )
 
+            UnpaidInvoicesChip(unpaidOnly) { unpaidOnly = it }
+
             Spacer(modifier = Modifier.height(4.dp))
             if (filteredOrders.isEmpty()) {
                 Box(
@@ -401,7 +410,7 @@ fun OrdersScreen(
     val overrideGate = rememberOverrideGate()
     overrideGate.Host()
     orderToCancel?.let { targetOrder ->
-        AlertDialog(
+        FullScreenAlert(
             onDismissRequest = { orderToCancel = null },
             icon = {
                 Icon(

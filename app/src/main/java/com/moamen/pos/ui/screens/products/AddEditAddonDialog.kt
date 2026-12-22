@@ -12,7 +12,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -42,6 +41,7 @@ import com.moamen.pos.data.CategoryNames
 import com.moamen.pos.data.model.Category
 import com.moamen.pos.data.model.ProductAddon
 import com.moamen.pos.data.model.StockItem
+import com.moamen.pos.ui.components.FullScreenAlert
 import com.moamen.pos.ui.components.SearchableStringDropdown
 import com.moamen.pos.ui.icons.Extension
 import com.moamen.pos.ui.theme.PosPrimary
@@ -90,7 +90,7 @@ fun AddEditAddonDialog(
             names
         }
 
-    AlertDialog(
+    FullScreenAlert(
         onDismissRequest = onDismiss,
         title = {
             Row(verticalAlignment = Alignment.CenterVertically) {

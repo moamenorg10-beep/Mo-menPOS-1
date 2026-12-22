@@ -12,6 +12,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Settings
+- VAT toggle and rate removed from general settings; they live only in the tax settings screen. Not built or tested with Gradle.
+
+### Full screen windows
+- Forms and lists that opened as popups now fill the screen; yes/no confirmations and date/time pickers stay as popups. Not built or tested with Gradle.
+
+### Gap plan phase 4: payments, credit settlement, cash rounding
+- Custom payment types in split payment; one `order_payments` row per payment line.
+- Customer payments can target chosen credit invoices or the oldest first; remaining amount and unpaid filter.
+- Optional cash rounding on the amount due, shown on receipts and shift reports, excluded from refunds.
+- No schema change. Not built or tested with Gradle.
+
 ### Gap plan phase 3: variant and add-on pricing fixes
 - Quantity offers combine sizes/add-on variations of one product, cheapest units discounted first; fixed-price offers no longer remove add-on prices.
 - Cart is repriced at checkout; if prices changed, the sale stops for review.

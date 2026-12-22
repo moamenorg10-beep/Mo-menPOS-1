@@ -12,6 +12,7 @@ import com.moamen.pos.data.repository.PosRepository
 import com.moamen.pos.domain.feature.FeatureGate
 import com.moamen.pos.domain.feature.FeatureId
 import com.moamen.pos.domain.kitchen.KitchenBatches
+import com.moamen.pos.domain.payments.CustomPayment
 import com.moamen.pos.domain.permission.ActionPermission
 import com.moamen.pos.domain.stock.OutOfStockRule
 import com.moamen.pos.util.AppDispatchers
@@ -97,6 +98,7 @@ internal class CheckoutOperations(
         customerName: String,
         customerPhone: String,
         customerAddress: String,
+        customPayments: List<CustomPayment>,
         onFailure: (String) -> Unit,
         onSuccess: (Order, List<OrderItem>) -> Unit,
     ) {
@@ -210,6 +212,7 @@ internal class CheckoutOperations(
                                 prepSecondsOverride = _prepSecondsOverride.value,
                                 taxContext = taxContext,
                                 taxExemptReason = draftState.taxExemptReason.value,
+                                customPayments = customPayments,
                             )
 
                         if (orderId <= 0) {

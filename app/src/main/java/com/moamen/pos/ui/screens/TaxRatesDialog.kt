@@ -8,7 +8,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.OutlinedTextField
@@ -35,6 +34,7 @@ import com.moamen.pos.data.model.TaxRate
 import com.moamen.pos.data.repository.TaxRateOutcome
 import com.moamen.pos.domain.pricing.TaxKinds
 import com.moamen.pos.domain.pricing.TaxRateSpec
+import com.moamen.pos.ui.components.FullScreenAlert
 import com.moamen.pos.ui.viewmodel.TaxRateForm
 import com.moamen.pos.ui.viewmodel.TaxRatesViewModel
 import com.moamen.pos.util.Money
@@ -68,7 +68,7 @@ fun TaxRatesDialog(onDismiss: () -> Unit) {
         message == null
     }
 
-    AlertDialog(
+    FullScreenAlert(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.tax_rates_title), fontWeight = FontWeight.Bold) },
         text = {
@@ -154,7 +154,7 @@ private fun TaxRateFormDialog(
             },
         )
     }
-    AlertDialog(
+    FullScreenAlert(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(if (rate == null) R.string.tax_rates_add else R.string.tax_rates_edit)) },
         text = {

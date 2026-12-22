@@ -19,10 +19,12 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.compose.ui.window.Dialog
-import androidx.compose.ui.window.DialogProperties
 import com.moamen.pos.R
 import com.moamen.pos.data.model.PaymentMethod
+import com.moamen.pos.data.model.PaymentType
+import com.moamen.pos.domain.payments.CustomPayment
+import com.moamen.pos.domain.payments.PaymentLines
+import com.moamen.pos.ui.components.FullScreenWindow
 import com.moamen.pos.ui.icons.AccountBalanceWallet
 import com.moamen.pos.ui.icons.CallSplit
 import com.moamen.pos.ui.icons.CheckCircle
@@ -40,11 +42,12 @@ fun PaymentSplitDialog(
     totalAmount: Long,
     currencySymbol: String,
     onDismiss: () -> Unit,
-    onConfirm: (Long, Long, Long, Long) -> Unit,
+    onConfirm: (Long, Long, Long, Long, List<CustomPayment>) -> Unit,
     allowSplit: Boolean = true,
     allowCredit: Boolean = true,
     creditHint: String? = null,
     defaultMethod: String = PaymentMethod.CASH,
+    customTypes: List<PaymentType> = emptyList(),
 ) {
     var cashStr by rememberSaveable { mutableStateOf(if (allowSplit) Money.format(totalAmount).replace(",", "") else "") }
     var cardStr by rememberSaveable { mutableStateOf("0.00") }
@@ -52,6 +55,9 @@ fun PaymentSplitDialog(
     var creditStr by rememberSaveable { mutableStateOf("0.00") }
     // وضع مبسّط (التجزئة معطّلة والآجل مفعّل): مسدد الآن بطريقة الدفع المختارة + الباقي آجل
     var paidNowStr by rememberSaveable { mutableStateOf(Money.format(totalAmount).replace(",", "")) }
+
+    var customState by rememberSaveable { mutableStateOf("") }
+    val custom = readCustomInput(if (allowSplit) customTypes else emptyList(), customState, totalAmount)
 
     val parts: List<Long?>
     val paidTotal: Long
@@ -67,8 +73,8 @@ fun PaymentSplitDialog(
         qr = parseQirsh(qrStr)
         credit = if (allowCredit) parseQirsh(creditStr) else 0L
         parts = listOf(cash, card, qr, credit)
-        inputsValid = parts.all { it != null && it in 0L..totalAmount }
-        paidTotal = parts.sumOf { it ?: 0L }
+        inputsValid = custom.payments != null && parts.all { it != null && it in 0L..totalAmount }
+        paidTotal = parts.sumOf { it ?: 0L } + custom.total
     } else {
         val paidNow = parseQirsh(paidNowStr)
         inputsValid = paidNow != null && paidNow in 0L..totalAmount
@@ -83,9 +89,8 @@ fun PaymentSplitDialog(
     val isValid = inputsValid && paidTotal == totalAmount
     val remaining = totalAmount - paidTotal
 
-    Dialog(
+    FullScreenWindow(
         onDismissRequest = onDismiss,
-        properties = DialogProperties(usePlatformDefaultWidth = false),
     ) {
         CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
             Card(
@@ -174,6 +179,7 @@ fun PaymentSplitDialog(
                                     cardStr = "0.00"
                                     qrStr = "0.00"
                                     creditStr = "0.00"
+                                    customState = ""
                                 },
                                 label = { Text(stringResource(R.string.payment_split_dialog_17), fontSize = 11.5.sp) },
                                 leadingIcon = { Icon(Icons.Default.LocalAtm, contentDescription = null, modifier = Modifier.size(14.dp)) },
@@ -185,6 +191,7 @@ fun PaymentSplitDialog(
                                     cardStr = Money.format(totalAmount).replace(",", "")
                                     qrStr = "0.00"
                                     creditStr = "0.00"
+                                    customState = ""
                                 },
                                 label = { Text(stringResource(R.string.payment_split_dialog_16), fontSize = 11.5.sp) },
                                 leadingIcon = { Icon(Icons.Default.CreditCard, contentDescription = null, modifier = Modifier.size(14.dp)) },
@@ -197,6 +204,7 @@ fun PaymentSplitDialog(
                                         cardStr = "0.00"
                                         qrStr = "0.00"
                                         creditStr = Money.format(totalAmount).replace(",", "")
+                                        customState = ""
                                     },
                                     label = { Text(stringResource(R.string.payment_split_dialog_15), fontSize = 11.5.sp) },
                                     leadingIcon = { Icon(Icons.Default.AccountBalanceWallet, contentDescription = null, modifier = Modifier.size(14.dp)) },
@@ -250,6 +258,20 @@ fun PaymentSplitDialog(
                                     null
                                 },
                             onValueChange = { qrStr = it },
+                        )
+
+                        CustomPaymentFields(
+                            types = customTypes,
+                            state = customState,
+                            totalAmount = totalAmount,
+                            onChange = { customState = it },
+                            onPayAll = {
+                                customState = it
+                                cashStr = "0.00"
+                                cardStr = "0.00"
+                                qrStr = "0.00"
+                                creditStr = "0.00"
+                            },
                         )
 
                         if (allowCredit) {
@@ -429,7 +451,13 @@ fun PaymentSplitDialog(
 
                         Button(
                             onClick = {
-                                onConfirm(cash ?: 0L, card ?: 0L, qr ?: 0L, credit ?: 0L)
+                                onConfirm(
+                                    (cash ?: 0L) + custom.inBucket(PaymentLines.KEY_CASH),
+                                    (card ?: 0L) + custom.inBucket(PaymentLines.KEY_CARD),
+                                    (qr ?: 0L) + custom.inBucket(PaymentLines.KEY_QR),
+                                    credit ?: 0L,
+                                    custom.payments.orEmpty(),
+                                )
                             },
                             enabled = isValid,
                             shape = RoundedCornerShape(10.dp),

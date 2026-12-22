@@ -205,6 +205,9 @@ internal object ShiftReportFormatter {
                 add(ShiftReportRow.Item("مبيعات نقدية", "${Money.format(cashSales)} $curr"))
                 add(ShiftReportRow.Item("مبيعات شبكة/فيزا", "${Money.format(cardSales)} $curr"))
                 if (qrSales > 0L) add(ShiftReportRow.Item("مبيعات محافظ/إلكتروني", "${Money.format(qrSales)} $curr"))
+                stats?.takeIf { it.currentRounding != 0L }?.let {
+                    add(ShiftReportRow.Item(it.roundingLabel, "${Money.format(it.currentRounding)} $curr"))
+                }
                 add(ShiftReportRow.Item("إجمالي المبيعات", "${Money.format(totalSales)} $curr"))
                 add(ShiftReportRow.Rule(double = false))
                 add(ShiftReportRow.Section("المرتجعات والمصروفات"))
@@ -251,6 +254,9 @@ internal object ShiftReportFormatter {
                 add(ShiftReportRow.Item("مبيعات نقدية", "${Money.format(stats.currentCashSales)} $curr"))
                 add(ShiftReportRow.Item("مبيعات شبكة", "${Money.format(stats.currentCardSales)} $curr"))
                 add(ShiftReportRow.Item("مبيعات آجلة", "${Money.format(stats.currentCreditSales)} $curr"))
+                if (stats.currentRounding != 0L) {
+                    add(ShiftReportRow.Item(stats.roundingLabel, "${Money.format(stats.currentRounding)} $curr"))
+                }
                 add(ShiftReportRow.Item("إجمالي المبيعات", "${Money.format(stats.currentTotalSales)} $curr"))
                 add(ShiftReportRow.Rule(double = false))
                 add(ShiftReportRow.Section("الدرج والمصروفات اللحظية"))

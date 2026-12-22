@@ -52,6 +52,7 @@ import com.moamen.pos.data.model.StockCountLine
 import com.moamen.pos.data.model.StockCountStatus
 import com.moamen.pos.data.model.StockItem
 import com.moamen.pos.domain.imports.ImportNumbers
+import com.moamen.pos.ui.components.FullScreenAlert
 import com.moamen.pos.ui.icons.Print
 import com.moamen.pos.ui.icons.QrCodeScanner
 import com.moamen.pos.ui.screens.barcode.BarcodeScannerModal
@@ -292,7 +293,7 @@ private fun EditCountedDialog(
 ) {
     var text by remember { mutableStateOf(line.actualQty?.let { Qty.format(it) }.orEmpty()) }
     var invalid by rememberSaveable { mutableStateOf(false) }
-    AlertDialog(
+    FullScreenAlert(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.sc_edit_title, line.itemName)) },
         text = {

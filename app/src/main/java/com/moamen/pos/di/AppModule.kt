@@ -2,6 +2,7 @@ package com.moamen.pos.di
 
 import com.moamen.pos.data.repository.ImportRepository
 import com.moamen.pos.data.repository.KitchenDisplayRepository
+import com.moamen.pos.data.repository.PaymentsRepository
 import com.moamen.pos.data.repository.StockCountItemsRepository
 import com.moamen.pos.data.repository.StockCountReportingRepository
 import com.moamen.pos.data.repository.StockCountRepository
@@ -19,6 +20,7 @@ import com.moamen.pos.ui.viewmodel.KitchenDisplayViewModel
 import com.moamen.pos.ui.viewmodel.KitchenReadyNotifier
 import com.moamen.pos.ui.viewmodel.OrdersViewModel
 import com.moamen.pos.ui.viewmodel.PartiesViewModel
+import com.moamen.pos.ui.viewmodel.PaymentsViewModel
 import com.moamen.pos.ui.viewmodel.PosViewModel
 import com.moamen.pos.ui.viewmodel.PosViewModelDependencies
 import com.moamen.pos.ui.viewmodel.ProductsViewModel
@@ -88,6 +90,8 @@ val appModule =
             )
         }
         viewModel { PromotionsViewModel(get(), get(), get(), get()) }
+        single { PaymentsRepository(get()) }
+        viewModel { PaymentsViewModel(get(), get()) }
         viewModel { CustomerPricingViewModel(get(), get(), get(), get()) }
         viewModel { ReturnsViewModel(androidApplication(), get(), get<AppContainer>().lookupRepository, get(), get()) }
         viewModel { SessionViewModel(androidApplication(), get(), get(), get()) }

@@ -38,10 +38,10 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.compose.ui.window.Dialog
 import com.moamen.pos.R
 import com.moamen.pos.data.model.User
 import com.moamen.pos.data.model.UserRole
+import com.moamen.pos.ui.components.FullScreenWindow
 import com.moamen.pos.ui.components.LazyKeys
 import com.moamen.pos.ui.icons.CheckCircle
 import com.moamen.pos.ui.icons.Close
@@ -60,7 +60,7 @@ fun SwitchCashierDialog(
 ) {
     var customName by rememberSaveable { mutableStateOf("") }
 
-    Dialog(onDismissRequest = onDismiss) {
+    FullScreenWindow(onDismissRequest = onDismiss) {
         Card(
             shape = RoundedCornerShape(20.dp),
             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),

@@ -8,6 +8,7 @@ import com.moamen.pos.data.model.OrderStatus
 import com.moamen.pos.data.model.RemovalOutcome
 import com.moamen.pos.data.model.Supplier
 import com.moamen.pos.data.repository.CustomerContactsRepository
+import com.moamen.pos.data.repository.DebtPaymentDetails
 import com.moamen.pos.data.repository.PosRepository
 import com.moamen.pos.util.AppDateFormatter
 import kotlinx.coroutines.CoroutineScope
@@ -142,6 +143,7 @@ internal class PartiesOperations(
         amount: Long,
         method: String,
         note: String = "",
+        invoices: Set<Long> = emptySet(),
         onResult: (Boolean, String) -> Unit = { _, _ -> },
     ) {
         if (!permissions.has(Permission.POS)) {
@@ -151,7 +153,12 @@ internal class PartiesOperations(
         scope.launch {
             val id =
                 try {
-                    repository.payCustomerDebt(customerId, amount, method, note.trim(), currentUserId())
+                    repository.payCustomerDebt(
+                        customerId,
+                        amount,
+                        method,
+                        DebtPaymentDetails(note.trim(), currentUserId(), invoices),
+                    )
                 } catch (e: android.database.sqlite.SQLiteException) {
                     logFailure(e)
                     -1L

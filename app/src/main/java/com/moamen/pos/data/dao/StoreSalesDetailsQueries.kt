@@ -9,7 +9,9 @@ import com.moamen.pos.data.DiscountOrderRow
 import com.moamen.pos.data.TaxByItemRaw
 import com.moamen.pos.data.TaxItemRow
 
-interface StoreSalesDetailsQueries : ReportPeriodQueries {
+interface StoreSalesDetailsQueries :
+    ReportPeriodQueries,
+    CreditLedgerDao {
     /** فواتير غير ملغاة فيها خصم (على الفاتورة أو على بنودها)، من الأحدث. مجموعها = discounts في FinancialSummary. */
     @Query(
         "SELECT * FROM (SELECT o.id AS orderId, o.orderNumber AS orderNumber, o.createdAt AS createdAt, " +

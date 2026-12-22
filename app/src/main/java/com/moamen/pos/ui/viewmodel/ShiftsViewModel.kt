@@ -3,6 +3,7 @@ package com.moamen.pos.ui.viewmodel
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import com.moamen.pos.R
 import com.moamen.pos.data.model.CashTransaction
 import com.moamen.pos.data.model.Expense
 import com.moamen.pos.data.model.ReturnTransaction
@@ -98,6 +99,7 @@ class ShiftsViewModel(
             onCashierChanged = { name -> settingsStore.setCurrentCashierName(name) },
             currentUserId = { sessionState.currentUser.value?.id },
             onShiftClosed = { viewModelScope.launch { syncManager.pullAfterShiftClosed() } },
+            roundingLabel = { application.getString(R.string.rounding_row) },
         )
 
     private val finance =

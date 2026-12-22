@@ -38,6 +38,7 @@ import com.moamen.pos.R
 import com.moamen.pos.data.CategoryNames
 import com.moamen.pos.data.model.Category
 import com.moamen.pos.domain.catalog.ParentCheck
+import com.moamen.pos.ui.components.FullScreenAlert
 import com.moamen.pos.ui.icons.Warning
 import com.moamen.pos.ui.theme.PosDanger
 import com.moamen.pos.ui.theme.PosPrimary
@@ -85,7 +86,7 @@ fun AddEditCategoryDialog(
         viewModel.saveCategoryParent(name, parentId, done) { errorMessage = resources.getString(parentCheckMessage(it)) }
     }
 
-    AlertDialog(
+    FullScreenAlert(
         onDismissRequest = onDismiss,
         title = { CategoryDialogTitle(isEditMode) },
         text = {

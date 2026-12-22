@@ -120,6 +120,7 @@ fun CartTotalsSummary(
             }
 
             TaxSummaryRows(totals, taxContext, appSettings.currencySymbol)
+            RoundingSummaryRow(totals.roundingAdjustment, appSettings.currencySymbol)
 
             HorizontalDivider(modifier = Modifier.padding(vertical = 4.dp))
 

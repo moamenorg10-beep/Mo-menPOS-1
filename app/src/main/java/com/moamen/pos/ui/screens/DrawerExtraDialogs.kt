@@ -1,6 +1,5 @@
 package com.moamen.pos.ui.screens
 
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -52,7 +51,6 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
-import androidx.compose.ui.window.DialogProperties
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.moamen.pos.R
 import com.moamen.pos.data.DocumentNumbers
@@ -60,6 +58,7 @@ import com.moamen.pos.data.model.OrderStatus
 import com.moamen.pos.data.model.PurchasePaymentStatus
 import com.moamen.pos.data.model.PurchasePaymentType
 import com.moamen.pos.domain.permission.ActionPermission
+import com.moamen.pos.ui.components.FullScreenWindow
 import com.moamen.pos.ui.components.LazyKeys
 import com.moamen.pos.ui.components.rememberOrdersWindow
 import com.moamen.pos.ui.icons.Close
@@ -115,9 +114,8 @@ fun EditInvoiceDialog(
             )
         }
 
-    Dialog(
+    FullScreenWindow(
         onDismissRequest = onDismiss,
-        properties = DialogProperties(usePlatformDefaultWidth = false),
     ) {
         CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
             Card(
@@ -270,7 +268,6 @@ fun EditInvoiceDialog(
                                     Card(
                                         shape = RoundedCornerShape(12.dp),
                                         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
-                                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
                                         modifier = Modifier.fillMaxWidth().clickable { invoicePreview.showOrder(returnsViewModel, order) },
                                     ) {
                                         Row(
@@ -352,7 +349,6 @@ fun EditInvoiceDialog(
                                     Card(
                                         shape = RoundedCornerShape(12.dp),
                                         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
-                                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
                                         modifier = Modifier.fillMaxWidth().clickable { invoicePreview.showPurchase(suppliersViewModel, inv) },
                                     ) {
                                         Row(

@@ -2,7 +2,6 @@ package com.moamen.pos.ui.screens.pos
 
 import android.content.Context
 import android.widget.Toast
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -15,7 +14,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
@@ -46,6 +44,8 @@ import com.moamen.pos.data.model.Customer
 import com.moamen.pos.data.model.ProductAddon
 import com.moamen.pos.data.model.ProductVariantView
 import com.moamen.pos.domain.permission.ActionPermission
+import com.moamen.pos.ui.components.FullScreenAlert
+import com.moamen.pos.ui.components.FullScreenWindow
 import com.moamen.pos.ui.icons.Discount
 import com.moamen.pos.ui.screens.Host
 import com.moamen.pos.ui.screens.barcode.BarcodeScannerModal
@@ -83,12 +83,11 @@ fun PosLoyaltyBarcodeDialogs(
     val customerForRewards = selectedCustomer
     if (uiState.showRedeemPointsDialog && customerForRewards != null) {
         val cust = customerForRewards
-        Dialog(onDismissRequest = { uiState.showRedeemPointsDialog = false }) {
+        FullScreenWindow(onDismissRequest = { uiState.showRedeemPointsDialog = false }) {
             CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
                 Card(
                     shape = RoundedCornerShape(16.dp),
                     colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
                     modifier = Modifier.fillMaxWidth().padding(16.dp),
                 ) {
                     Column(modifier = Modifier.padding(16.dp)) {
@@ -286,7 +285,7 @@ private fun ProductVariantDialog(
     viewModel: PosViewModel,
     currencySymbol: String,
 ) {
-    AlertDialog(
+    FullScreenAlert(
         onDismissRequest = viewModel::dismissProductVariantSelection,
         title = { Text(selection.product.name) },
         text = {
