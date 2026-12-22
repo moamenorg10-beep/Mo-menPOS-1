@@ -37,6 +37,7 @@ internal suspend fun buildHeldInvoicesWithDetails(
                         quantity = item.quantity,
                         itemDiscountType = item.itemDiscountType,
                         itemDiscountValue = item.itemDiscountValue,
+                        manualUnitPrice = item.manualUnitPrice,
                         itemNote = item.itemNote,
                         selectedAddons = matchedAddons,
                         variant = item.variantId?.let { repository.getProductVariant(it) },

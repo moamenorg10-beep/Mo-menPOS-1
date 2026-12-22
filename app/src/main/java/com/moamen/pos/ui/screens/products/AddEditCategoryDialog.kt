@@ -29,6 +29,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -56,6 +57,7 @@ fun AddEditCategoryDialog(
     nestedEnabled: Boolean = false,
 ) {
     val context = LocalContext.current
+    val resources = LocalResources.current
     val isEditMode = categoryToEdit != null
     var parentId by remember(categoryToEdit) { mutableStateOf(categoryToEdit?.parentId) }
     val parentOptions = remember(allCategories, categoryToEdit) { parentCandidates(allCategories, categoryToEdit) }
@@ -80,27 +82,12 @@ fun AddEditCategoryDialog(
             done()
             return
         }
-        viewModel.setCategoryParent(name, parentId) { check ->
-            if (check == null || check == ParentCheck.OK) done() else errorMessage = context.getString(parentCheckMessage(check))
-        }
+        viewModel.saveCategoryParent(name, parentId, done) { errorMessage = resources.getString(parentCheckMessage(it)) }
     }
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = {
-            Text(
-                text =
-                    if (isEditMode) {
-                        stringResource(
-                            R.string.products_add_edit_category_2,
-                        )
-                    } else {
-                        stringResource(R.string.products_add_edit_category_1)
-                    },
-                fontWeight = FontWeight.Bold,
-                fontSize = 18.sp,
-            )
-        },
+        title = { CategoryDialogTitle(isEditMode) },
         text = {
             Column(
                 modifier = Modifier.fillMaxWidth(),
@@ -235,6 +222,31 @@ fun AddEditCategoryDialog(
             }
         },
     )
+}
+
+@Composable
+private fun CategoryDialogTitle(isEditMode: Boolean) {
+    Text(
+        text =
+            if (isEditMode) {
+                stringResource(R.string.products_add_edit_category_2)
+            } else {
+                stringResource(R.string.products_add_edit_category_1)
+            },
+        fontWeight = FontWeight.Bold,
+        fontSize = 18.sp,
+    )
+}
+
+private fun ProductsViewModel.saveCategoryParent(
+    name: String,
+    parentId: Long?,
+    done: () -> Unit,
+    onRejected: (ParentCheck) -> Unit,
+) {
+    setCategoryParent(name, parentId) { check ->
+        if (check == null || check == ParentCheck.OK) done() else onRejected(check)
+    }
 }
 
 /**

@@ -140,7 +140,11 @@ fun AddEditProductDialog(
     var description by rememberSaveable { mutableStateOf(product?.description ?: "") }
     var prepTimeInput by rememberSaveable { mutableStateOf(PrepTimeInput.toMinutesText(product?.prepTimeSeconds)) }
     val prepTime = PrepTimeInput.parse(prepTimeInput)
-    var taxChoice by remember { mutableStateOf(ProductTaxChoice(product?.taxRateId, product?.priceIncludesTax ?: false)) }
+    var taxChoice by remember {
+        mutableStateOf(
+            ProductTaxChoice(product?.taxRateId, product?.priceIncludesTax ?: false, product?.priceChangeAllowed ?: false),
+        )
+    }
     var scalePlu by rememberSaveable { mutableStateOf(product?.scalePlu.orEmpty()) }
     var trackingMode by rememberSaveable { mutableStateOf(product?.trackingMode ?: "SIMPLE") }
     var variantsEnabled by rememberSaveable { mutableStateOf(false) }
@@ -405,6 +409,7 @@ fun AddEditProductDialog(
                     item { ProductPrepTimeField(prepTimeInput) { prepTimeInput = it } }
                 }
                 item { ProductTaxSection(taxChoice) { taxChoice = it } }
+                item { ProductPriceChangeSwitch(taxChoice) { taxChoice = it } }
                 if (enableScaleBarcode) item { ProductScaleSection(scalePlu, scalePluDigits) { scalePlu = it } }
             }
         },

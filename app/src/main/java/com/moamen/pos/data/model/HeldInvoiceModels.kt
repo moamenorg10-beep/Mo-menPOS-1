@@ -28,6 +28,8 @@ data class HeldInvoice(
     val tableNumber: String? = null,
     /** وقت تحضير الطلب بالثواني لو الشيف عدّله يدوياً (انظر [Order.prepSecondsOverride]). */
     val prepSecondsOverride: Int? = null,
+    /** عُلِّقت كبيع بالجملة. */
+    @ColumnInfo(defaultValue = "0") val isWholesale: Boolean = false,
 )
 
 @Entity(
@@ -74,6 +76,8 @@ data class HeldInvoiceItem(
     val kitchenSentAt: Long? = null,
     val kitchenReadyAt: Long? = null,
     val kitchenCancelledAt: Long? = null,
+    /** سعر الوحدة المعدّل يدوياً بالقرش. null = بلا تعديل. */
+    val manualUnitPrice: Long? = null,
 )
 
 data class HeldInvoiceWithDetails(

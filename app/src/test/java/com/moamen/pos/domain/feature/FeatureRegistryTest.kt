@@ -48,6 +48,7 @@ class FeatureRegistryTest {
                 FeatureId.TABLE_MAP,
                 FeatureId.AUTO_BACKUP,
                 FeatureId.CALLER_ID,
+                FeatureId.PRICING_RULES,
             )
         advanced.forEach { assertEquals("$it", FeatureTier.ADVANCED, registry[it].tier) }
         assertEquals(FeatureTier.BASIC, registry[FeatureId.CREDIT_SALES].tier)

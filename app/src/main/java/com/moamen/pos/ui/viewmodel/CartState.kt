@@ -26,6 +26,9 @@ class CartState {
     val customerAddress = MutableStateFlow("")
     val selectedCustomer = MutableStateFlow<Customer?>(null)
 
+    /** «بيع بالجملة» على السلة الحالية؛ لا أثر له إلا مع تفعيل `enableWholesale`. */
+    val wholesale = MutableStateFlow(false)
+
     /** نسب الضريبة الحية من جدول `tax_rates` (تغذّيها `TaxCartOperations`)، وحالة إعفاء الفاتورة وسببها. */
     val taxRates = MutableStateFlow<List<TaxRate>>(emptyList())
     val taxExempt = MutableStateFlow(false)

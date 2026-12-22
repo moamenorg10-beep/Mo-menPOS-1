@@ -208,6 +208,18 @@ fun LazyListScope.AppSettingsPosSection(
                 )
                 HorizontalDivider(color = Slate100)
 
+                // بيع الجملة
+                FeatureToggleItem(
+                    title = stringResource(R.string.settings_wholesale_title),
+                    description = stringResource(R.string.settings_wholesale_desc),
+                    icon = Icons.Default.PauseCircle,
+                    iconColor = Indigo500,
+                    checked = settings.enableWholesale,
+                    onCheckedChange = { applyAndSave(settings.copy(enableWholesale = it)) },
+                    testTag = "toggle_wholesale",
+                )
+                HorizontalDivider(color = Slate100)
+
                 // حفظ السلة تلقائياً واسترجاعها بعد قفل التطبيق
                 FeatureToggleItem(
                     title = stringResource(R.string.settings_cart_draft_title),

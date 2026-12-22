@@ -34,6 +34,7 @@ internal fun AppSettings.storeSwitch(
         FeatureId.SYNC -> syncLinked
         FeatureId.AUTO_BACKUP -> autoBackupEnabled
         FeatureId.CALLER_ID -> enableCallerId
+        FeatureId.PRICING_RULES -> enablePricingRules
     }
 
 /**
@@ -66,6 +67,7 @@ internal fun AppSettings.withStoreSwitch(
         FeatureId.SYNC -> this
         FeatureId.AUTO_BACKUP -> copy(autoBackupEnabled = on)
         FeatureId.CALLER_ID -> copy(enableCallerId = on)
+        FeatureId.PRICING_RULES -> copy(enablePricingRules = on)
     }
 
 /**

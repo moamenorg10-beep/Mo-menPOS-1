@@ -124,6 +124,12 @@ fun KitchenAwareCartItem(
             onRemove = { viewModel.removeFromCart(item.product.id, item.variant?.id) },
             onDiscountClick = { uiState.selectedItemForDiscount = item },
             onNoteClick = { uiState.selectedItemForNote = item },
+            onPriceClick =
+                if (item.product.priceChangeAllowed) {
+                    { uiState.selectedItemForPrice = item }
+                } else {
+                    null
+                },
         )
     }
 }

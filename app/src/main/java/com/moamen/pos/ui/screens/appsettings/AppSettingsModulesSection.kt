@@ -108,6 +108,14 @@ private fun customerModules(): ModuleGroup =
                     Teal600,
                     "toggle_caller_id",
                 ),
+                ModuleRow(
+                    FeatureId.PRICING_RULES,
+                    R.string.pricing_module_title,
+                    R.string.pricing_module_desc,
+                    Icons.Default.Star,
+                    Amber500,
+                    "toggle_pricing_rules",
+                ),
             ),
     )
 

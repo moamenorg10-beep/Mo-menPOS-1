@@ -4,4 +4,5 @@ package com.moamen.pos.ui.viewmodel
 data class ProductTaxChoice(
     val taxRateId: Long? = null,
     val priceIncludesTax: Boolean = false,
+    val priceChangeAllowed: Boolean = false,
 )

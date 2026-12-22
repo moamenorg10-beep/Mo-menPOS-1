@@ -56,7 +56,9 @@ import com.moamen.pos.ui.icons.Print
 import com.moamen.pos.ui.icons.QrCodeScanner
 import com.moamen.pos.ui.screens.barcode.BarcodeScannerModal
 import com.moamen.pos.ui.screens.reports.ReportPrinting
+import com.moamen.pos.ui.screens.reports.StockCountDocOptions
 import com.moamen.pos.ui.screens.reports.StockCountDocuments
+import com.moamen.pos.ui.screens.reports.StockCountSheet
 import com.moamen.pos.ui.screens.reports.WarehouseDocText
 import com.moamen.pos.ui.screens.reports.WarehouseDocuments
 import com.moamen.pos.ui.theme.PosDanger
@@ -116,7 +118,12 @@ internal fun StockCountEditor(
             IconButton(
                 onClick = {
                     val text = WarehouseDocText.of(context)
-                    val table = StockCountDocuments.stockCount(count, lines, expected, text, currencySymbol, showCost)
+                    val table =
+                        StockCountDocuments.stockCount(
+                            StockCountSheet(count, lines, expected),
+                            text,
+                            StockCountDocOptions(currencySymbol, showCost),
+                        )
                     val period = text.t(R.string.sc_period_date, WarehouseDocuments.defaultDate(count.countDate))
                     ReportPrinting.launch(context, scope, ReportPrinting.warehouseJob(context, table, period))
                 },

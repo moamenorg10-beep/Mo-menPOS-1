@@ -15,7 +15,11 @@ interface StoreSalesDetailsQueries : ReportPeriodQueries {
         "SELECT * FROM (SELECT o.id AS orderId, o.orderNumber AS orderNumber, o.createdAt AS createdAt, " +
             "o.customerName AS customerName, o.discountAmount AS orderDiscount, " +
             "COALESCE((SELECT SUM(oi.discountAmount) FROM order_items oi " +
-            "WHERE oi.orderId = o.id AND oi.deletedAt IS NULL), 0) AS itemDiscount " +
+            "WHERE oi.orderId = o.id AND oi.deletedAt IS NULL), 0) AS itemDiscount, " +
+            "COALESCE((SELECT SUM(oi.promotionDiscountAmount) FROM order_items oi " +
+            "WHERE oi.orderId = o.id AND oi.deletedAt IS NULL), 0) AS promotionDiscount, " +
+            "COALESCE((SELECT SUM(oi.customerDiscountAmount) FROM order_items oi " +
+            "WHERE oi.orderId = o.id AND oi.deletedAt IS NULL), 0) AS customerDiscount " +
             "FROM orders o WHERE o.createdAt BETWEEN :from AND :to AND o.status != 'CANCELLED' AND o.deletedAt IS NULL) " +
             "WHERE orderDiscount + itemDiscount > 0 ORDER BY createdAt DESC",
     )

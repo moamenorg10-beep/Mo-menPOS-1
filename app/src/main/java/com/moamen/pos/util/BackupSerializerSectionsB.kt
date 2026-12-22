@@ -58,6 +58,7 @@ internal fun appendCatalogPeopleBackupSections(
         obj.put("createdAt", item.createdAt)
         obj.put("tableNumber", item.tableNumber ?: JSONObject.NULL)
         obj.put("prepSecondsOverride", item.prepSecondsOverride ?: JSONObject.NULL)
+        obj.put("isWholesale", item.isWholesale)
         heldInvoicesArr.put(obj)
     }
     root.put("heldInvoices", heldInvoicesArr)

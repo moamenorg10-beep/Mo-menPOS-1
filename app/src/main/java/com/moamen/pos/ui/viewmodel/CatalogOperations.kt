@@ -83,6 +83,7 @@ internal class CatalogOperations(
                             prepTimeSeconds = prepTimeSeconds,
                             taxRateId = tax.taxRateId,
                             priceIncludesTax = tax.priceIncludesTax,
+                            priceChangeAllowed = tax.priceChangeAllowed,
                             scalePlu = scalePlu,
                             description = description.trim(),
                             unit = unit,

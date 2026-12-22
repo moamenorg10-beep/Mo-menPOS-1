@@ -34,6 +34,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -65,10 +66,11 @@ fun ImportWizardDialog(
     onDismiss: () -> Unit,
 ) {
     val context = LocalContext.current
+    val resources = LocalResources.current
     val scope = rememberCoroutineScope()
     val state by viewModel.state.collectAsStateWithLifecycle()
     val defaultUnit = stringResource(R.string.import_default_unit)
-    val synonyms = importSynonyms(context.resources)
+    val synonyms = importSynonyms(resources)
 
     LaunchedEffect(viewModel) { viewModel.setSynonyms(synonyms) }
     DisposableEffect(viewModel) { onDispose { viewModel.reset() } }
@@ -177,7 +179,7 @@ private fun PickStep(
     Text(stringResource(R.string.import_pick_hint), fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
     Button(
         onClick = onPick,
-        enabled = viewModel.canImport(),
+        enabled = viewModel.canImport,
         colors = ButtonDefaults.buttonColors(containerColor = PosPrimary),
         modifier = Modifier.fillMaxWidth().testTag("import_pick_file"),
     ) { Text(stringResource(R.string.import_pick_file), color = Color.White) }

@@ -89,6 +89,7 @@ internal class CartDraftSync(
         items: List<CartItem>,
         customer: Customer?,
     ) {
+        state.wholesale.value = draft.wholesale
         state.cart.value = items
         state.orderType.value = draft.orderType
         state.deliveryFee.value = draft.deliveryFee
@@ -116,6 +117,7 @@ internal class CartDraftSync(
             state.tableNumber.map { },
             state.prepSecondsOverride.map { },
             state.editingOrderId.map { },
+            state.wholesale.map { },
         ).collectLatest {
             // تغييرات متتالية بتتجمّع في كتابة واحدة
             delay(saveDelayMs)
@@ -147,6 +149,7 @@ internal class CartDraftSync(
                     tableNumber = state.tableNumber.value,
                     prepSecondsOverride = state.prepSecondsOverride.value,
                     savedAt = System.currentTimeMillis(),
+                    wholesale = state.wholesale.value,
                 ),
             )
         }

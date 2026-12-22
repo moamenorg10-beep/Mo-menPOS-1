@@ -115,6 +115,7 @@ internal fun readOrderItems(root: JSONObject): MutableList<OrderItem> {
                     originalUnitPrice = optMoney(obj, "originalUnitPrice"),
                     promotionId = optLongOrNull(obj, "promotionId"),
                     promotionName = obj.optString("promotionName", ""),
+                    promotionRule = obj.optString("promotionRule", ""),
                     promotionDiscountAmount = optMoney(obj, "promotionDiscountAmount"),
                     customerDiscountAmount = optMoney(obj, "customerDiscountAmount"),
                 ),
@@ -232,6 +233,7 @@ internal fun readHeldInvoices(root: JSONObject): MutableList<HeldInvoice> {
                     createdAt = obj.optLong("createdAt", System.currentTimeMillis()),
                     tableNumber = TableNumbers.normalize(optStringOrNull(obj, "tableNumber")),
                     prepSecondsOverride = optNonNegativeIntOrNull(obj, "prepSecondsOverride"),
+                    isWholesale = obj.optBoolean("isWholesale", false),
                 ),
             )
         }

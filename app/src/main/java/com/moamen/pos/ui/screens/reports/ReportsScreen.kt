@@ -128,6 +128,8 @@ fun ReportsScreen(
     val taxWordLabel = stringResource(R.string.tax_report_tax_word)
     val legacyTaxLabel = stringResource(R.string.tax_report_legacy_row)
     val deliveryRowLabel = stringResource(R.string.tax_report_delivery_row)
+    val promotionDiscountLabel = stringResource(R.string.report_promotion_discounts)
+    val customerDiscountLabel = stringResource(R.string.report_customer_discounts)
     val reportFormats =
         remember(noTaxLabel, taxWordLabel, legacyTaxLabel, deliveryRowLabel) {
             ReportFormats(
@@ -138,6 +140,7 @@ fun ReportsScreen(
                         legacy = legacyTaxLabel,
                         delivery = deliveryRowLabel,
                     ),
+                discountSourceLabels = promotionDiscountLabel to customerDiscountLabel,
             )
         }
     val dateTimeFormatter = remember { AppDateFormatter(DATE_TIME_PATTERN, Locale.forLanguageTag("ar")) }

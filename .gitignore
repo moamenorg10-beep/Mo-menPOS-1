@@ -25,3 +25,4 @@ debug.keystore.base64
 .robolectric/
 
 __pycache__/
+/baselineprofile/build

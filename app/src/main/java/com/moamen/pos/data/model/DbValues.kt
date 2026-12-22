@@ -369,3 +369,9 @@ object DbValues {
         return allowed.firstOrNull { it.uppercase() == v } ?: fallback
     }
 }
+
+/** رموز نوع الأثر داخل لقطة العرض المحفوظة مع بند الفاتورة (`order_items.promotionRule`). */
+object PromotionRuleKinds {
+    const val PERCENT = "PERCENT"
+    const val FIXED = "FIXED"
+}

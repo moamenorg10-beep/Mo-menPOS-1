@@ -73,6 +73,8 @@ data class PrinterSettings(
      * فاضي لما زر «الطباعة على A4» مقفول، فالتقرير بيطلع زي ما كان.
      */
     val wideReportHint: String = DEFAULT_EMPTY_STRING,
+    /** عناوين تفصيل الخصم على الإيصال (غير مخزّنة). */
+    val discountLabels: ReceiptDiscountLabels = ReceiptDiscountLabels(),
 ) {
     /** سطر الضريبة يظهر فقط لو مفعّل في إعدادات التطبيق وفي إعدادات الفاتورة. */
     val showTaxRow: Boolean get() = receiptShowTax && appTaxEnabled

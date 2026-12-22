@@ -53,6 +53,8 @@ data class AppSettings(
     // إعفاء فاتورة من الضريبة بسبب مكتوب؛ مطفأ افتراضياً ويحتاج صلاحية المدير
     val enableTaxExemption: Boolean = false,
     val enableManualDiscount: Boolean = true,
+    // بيع الجملة من الكاشير بأسعار الجملة المسجلة على المنتجات
+    val enableWholesale: Boolean = false,
     // صلاحيات العمليات والتجاوز بكلمة مرور مدير (المرحلة 2): مطفأة افتراضياً فيبقى سلوك المتاجر القائمة كما كان
     val enableActionPermissions: Boolean = false,
     // أقصى خصم يدوي بالنسبة المئوية الصحيحة دون موافقة مدير؛ صفر = بلا حد. يعمل مع enableActionPermissions فقط
@@ -128,6 +130,7 @@ data class AppSettings(
     val enableAutoDiscovery: Boolean = false,
     // --- 6.5 معرّف المتصل: وحدة متقدمة؛ افتراضيها true فيبقى سلوك من يملكه كما هو، وتحجبه الخطة الأساسية ---
     val enableCallerId: Boolean = true,
+    val enablePricingRules: Boolean = false,
     // --- 7. Automatic Backup ---
     val autoBackupEnabled: Boolean = false,
     val autoBackupOnLaunch: Boolean = true,
@@ -263,6 +266,7 @@ object AppSettingsManager {
             enableCreditSales = prefs.getBoolean("enableCreditSales", true),
             enableLoyaltyPoints = prefs.getBoolean("enableLoyaltyPoints", true),
             enableHoldOrders = prefs.getBoolean("enableHoldOrders", true),
+            enableWholesale = prefs.getBoolean("enableWholesale", false),
             enableDeliveryOrder = prefs.getBoolean("enableDeliveryOrder", true),
             enableTakeawayOrder = prefs.getBoolean("enableTakeawayOrder", true),
             enableTableNumbers = prefs.getBoolean("enableTableNumbers", false),
@@ -277,6 +281,7 @@ object AppSettingsManager {
             enableWarehousePrinting = prefs.getBoolean("enableWarehousePrinting", false),
             enableAutoDiscovery = prefs.getBoolean("enableAutoDiscovery", false),
             enableCallerId = prefs.getBoolean("enableCallerId", true),
+            enablePricingRules = prefs.getBoolean("enablePricingRules", false),
             enableMultiTaxRates = prefs.getBoolean("enableMultiTaxRates", false),
             taxRoundingMode = TaxRoundingModes.normalize(prefs.getString("taxRoundingMode", null)),
             enableTaxExemption = prefs.getBoolean("enableTaxExemption", false),
@@ -371,6 +376,7 @@ object AppSettingsManager {
             putBoolean("enableCreditSales", settings.enableCreditSales)
             putBoolean("enableLoyaltyPoints", settings.enableLoyaltyPoints)
             putBoolean("enableHoldOrders", settings.enableHoldOrders)
+            putBoolean("enableWholesale", settings.enableWholesale)
             putBoolean("enableDeliveryOrder", settings.enableDeliveryOrder)
             putBoolean("enableTakeawayOrder", settings.enableTakeawayOrder)
             putBoolean("enableTableNumbers", settings.enableTableNumbers)
@@ -387,6 +393,7 @@ object AppSettingsManager {
             putBoolean("enableWarehousePrinting", settings.enableWarehousePrinting)
             putBoolean("enableAutoDiscovery", settings.enableAutoDiscovery)
             putBoolean("enableCallerId", settings.enableCallerId)
+            putBoolean("enablePricingRules", settings.enablePricingRules)
             putBoolean("enableMultiTaxRates", settings.enableMultiTaxRates)
             putString("taxRoundingMode", TaxRoundingModes.normalize(settings.taxRoundingMode))
             putBoolean("enableTaxExemption", settings.enableTaxExemption)

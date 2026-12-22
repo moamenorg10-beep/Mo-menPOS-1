@@ -139,6 +139,14 @@ internal fun SalesStoreReports.salesDiscounts(
                 ),
                 isEmphasized = true,
             ),
+        summary =
+            formats.discountSourceLabels
+                ?.let { (promotion, customer) ->
+                    listOf(
+                        ReportSummaryLine(promotion, Money.format(orders.sumOf { it.promotionDiscount })),
+                        ReportSummaryLine(customer, Money.format(orders.sumOf { it.customerDiscount })),
+                    )
+                }.orEmpty(),
         notes = listOf("الفواتير الملغاة مستبعدة. الرقم بين قوسين في صف الإجماليات هو عدد الفواتير."),
     )
 }

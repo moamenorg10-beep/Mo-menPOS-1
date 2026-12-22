@@ -26,6 +26,7 @@ data class CartDraftLine(
     val kitchenSentAt: Long?,
     val kitchenReadyAt: Long?,
     val kitchenCancelledAt: Long?,
+    val manualUnitPrice: Long? = null,
 )
 
 /**
@@ -45,6 +46,7 @@ data class CartDraft(
     val tableNumber: String?,
     val prepSecondsOverride: Int?,
     val savedAt: Long,
+    val wholesale: Boolean = false,
 )
 
 /** التحويل بين السلة والمسودة وJSON (نقي، من غير ملفات). */
@@ -66,6 +68,7 @@ object CartDrafts {
             kitchenSentAt = item.kitchenSentAt,
             kitchenReadyAt = item.kitchenReadyAt,
             kitchenCancelledAt = item.kitchenCancelledAt,
+            manualUnitPrice = item.manualUnitPrice,
         )
 
     /**
@@ -91,6 +94,7 @@ object CartDrafts {
                 itemDiscountType = if (line.discountType in DiscountType.ALL) line.discountType else DiscountType.NONE,
                 itemDiscountValue = line.discountValue.takeIf { it.isFinite() } ?: 0.0,
                 itemNote = line.note,
+                manualUnitPrice = line.manualUnitPrice?.takeIf { it >= 0L && product.priceChangeAllowed },
                 selectedAddons = addons.filter { it.id in ids },
                 variant = line.variantId?.let { variants[it] },
                 kitchenBatch = line.kitchenBatch.coerceAtLeast(0),
@@ -119,7 +123,8 @@ object CartDrafts {
                     .put("kitchenStatus", l.kitchenStatus)
                     .putOpt("kitchenSentAt", l.kitchenSentAt)
                     .putOpt("kitchenReadyAt", l.kitchenReadyAt)
-                    .putOpt("kitchenCancelledAt", l.kitchenCancelledAt),
+                    .putOpt("kitchenCancelledAt", l.kitchenCancelledAt)
+                    .putOpt("manualUnitPrice", l.manualUnitPrice),
             )
         }
         return JSONObject()
@@ -136,6 +141,7 @@ object CartDrafts {
             .putOpt("tableNumber", draft.tableNumber)
             .putOpt("prepSecondsOverride", draft.prepSecondsOverride)
             .put("savedAt", draft.savedAt)
+            .put("wholesale", draft.wholesale)
             .toString()
     }
 
@@ -163,6 +169,7 @@ object CartDrafts {
                 tableNumber = o.optString("tableNumber", "").ifBlank { null },
                 prepSecondsOverride = optLong(o, "prepSecondsOverride")?.toInt()?.takeIf { it >= 0 },
                 savedAt = o.optLong("savedAt", 0L),
+                wholesale = o.optBoolean("wholesale", false),
             )
         } catch (_: JSONException) {
             null
@@ -186,6 +193,7 @@ object CartDrafts {
             kitchenSentAt = optLong(o, "kitchenSentAt"),
             kitchenReadyAt = optLong(o, "kitchenReadyAt"),
             kitchenCancelledAt = optLong(o, "kitchenCancelledAt"),
+            manualUnitPrice = optLong(o, "manualUnitPrice"),
         )
     }
 

@@ -34,6 +34,11 @@ class ModuleDataBackupTest : StockTestBase() {
             "loyalty_tiers" to "loyaltyTiers",
             "table_claims" to "tableClaims",
             "product_barcodes" to "productBarcodes",
+            "promotions" to "promotions",
+            "promotion_items" to "promotionItems",
+            "customer_discounts" to "customerDiscounts",
+            "price_lists" to "priceLists",
+            "price_list_items" to "priceListItems",
         )
 
     private fun backupWithModuleData() =
