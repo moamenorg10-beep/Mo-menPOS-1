@@ -21,6 +21,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.moamen.pos.R
@@ -30,7 +31,6 @@ import com.moamen.pos.ui.viewmodel.PromotionsViewModel
 import org.koin.androidx.compose.koinViewModel
 import java.time.DayOfWeek
 import java.time.format.TextStyle
-import java.util.Locale
 
 private const val MAX_MATCHES = 5
 
@@ -140,13 +140,14 @@ private fun PromotionEditor(
         Field(buy, R.string.promotions_buy) { buy = it }
         Field(get, R.string.promotions_get) { get = it }
     }
+    val locale = LocalLocale.current.platformLocale
     Row(Modifier.horizontalScroll(rememberScrollState())) {
         DayOfWeek.entries.forEach { day ->
             val bit = PromotionSchedule.dayBit(day)
             FilterChip(
                 selected = daysMask and bit != 0,
                 onClick = { daysMask = daysMask xor bit },
-                label = { Text(day.getDisplayName(TextStyle.SHORT, Locale.getDefault())) },
+                label = { Text(day.getDisplayName(TextStyle.SHORT, locale)) },
             )
         }
     }
