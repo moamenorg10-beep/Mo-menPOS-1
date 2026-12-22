@@ -1,7 +1,7 @@
 package com.moamen.pos.domain.pricing.engine
 
-private const val PERCENT = "PERCENT"
-private const val FIXED = "FIXED"
+import com.moamen.pos.data.model.PromotionRuleKinds
+
 private const val ALL = "ALL"
 private const val NEXT = "NEXT"
 private const val NONE = "NONE"
@@ -16,8 +16,8 @@ object PromotionRuleCodec {
     fun encode(promotion: Promotion): String {
         val (kind, value) =
             when (val effect = promotion.effect) {
-                is PriceEffect.PercentOff -> PERCENT to effect.basisPoints
-                is PriceEffect.FixedUnitPrice -> FIXED to effect.unitPrice
+                is PriceEffect.PercentOff -> PromotionRuleKinds.PERCENT to effect.basisPoints
+                is PriceEffect.FixedUnitPrice -> PromotionRuleKinds.FIXED to effect.unitPrice
             }
         val rule =
             when (val quantity = promotion.quantityRule) {
@@ -39,8 +39,8 @@ object PromotionRuleCodec {
         val effect =
             when {
                 value == null -> null
-                parts[0] == PERCENT -> PriceEffect.PercentOff(value)
-                parts[0] == FIXED -> PriceEffect.FixedUnitPrice(value)
+                parts[0] == PromotionRuleKinds.PERCENT -> PriceEffect.PercentOff(value)
+                parts[0] == PromotionRuleKinds.FIXED -> PriceEffect.FixedUnitPrice(value)
                 else -> null
             } ?: return null
         val numbers = parts[NUMBERS_PART].split(':').mapNotNull { it.toLongOrNull() }
