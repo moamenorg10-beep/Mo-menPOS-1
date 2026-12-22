@@ -91,6 +91,7 @@ object PrinterSettingsStore {
                     promotion = context.getString(R.string.receipt_promotion_discount),
                     customer = context.getString(R.string.receipt_customer_discount),
                     manual = context.getString(R.string.receipt_item_discounts),
+                    rounding = context.getString(R.string.rounding_row),
                 ),
             wideReportHint =
                 if (AppSettingsManager.isA4PrintingEnabled(context)) context.getString(R.string.report_wide_a4_hint) else "",

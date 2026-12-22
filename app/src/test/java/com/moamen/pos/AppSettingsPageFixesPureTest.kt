@@ -20,8 +20,8 @@ class AppSettingsPageFixesPureTest {
 
     @Test
     fun searchIsOrderInsensitiveAndMatchesEveryWord() {
-        assertTrue(matchesSettingsSearch("ضريبة خصم", AppSettingsKeywords.POS))
-        assertTrue(matchesSettingsSearch("خصم ضريبة", AppSettingsKeywords.POS))
+        assertTrue(matchesSettingsSearch("ولاء خصم", AppSettingsKeywords.POS))
+        assertTrue(matchesSettingsSearch("خصم ولاء", AppSettingsKeywords.POS))
         assertFalse(matchesSettingsSearch("خصم طابعة", AppSettingsKeywords.POS))
     }
 
@@ -38,7 +38,7 @@ class AppSettingsPageFixesPureTest {
     @Test
     fun searchNormalizesArabicLettersDiacriticsAndCase() {
         assertTrue(matchesSettingsSearch("اجل", AppSettingsKeywords.POS))
-        assertTrue(matchesSettingsSearch("ضَريبه", AppSettingsKeywords.POS))
+        assertTrue(matchesSettingsSearch("طاولَه", AppSettingsKeywords.POS))
         assertTrue(matchesSettingsSearch("BOM", AppSettingsKeywords.MAIN_CARDS))
         assertTrue(matchesSettingsSearch("Recipes", AppSettingsKeywords.RECIPES))
     }

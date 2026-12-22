@@ -2,7 +2,6 @@ package com.moamen.pos.ui.screens.reports
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -12,6 +11,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import com.moamen.pos.R
+import com.moamen.pos.ui.components.FullScreenAlert
 import com.moamen.pos.ui.theme.PosPrimary
 
 /** الفترات السريعة (الفلاتر الزمنية القديمة) بعد أن حلّ شريط «من / إلى» محل شرائح الفلترة. */
@@ -21,7 +21,7 @@ internal fun ReportQuickPeriodsDialog(
     onSelect: (ReportDateFilterPreset) -> Unit,
     onDismiss: () -> Unit,
 ) {
-    AlertDialog(
+    FullScreenAlert(
         onDismissRequest = onDismiss,
         title = { Text(text = stringResource(R.string.reports_report_quick_periods_1), fontWeight = FontWeight.Bold) },
         text = {

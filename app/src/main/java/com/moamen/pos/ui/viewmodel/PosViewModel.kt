@@ -22,6 +22,7 @@ import com.moamen.pos.data.repository.PosRepository
 import com.moamen.pos.data.repository.PricingRepository
 import com.moamen.pos.data.repository.TaxRepository
 import com.moamen.pos.domain.feature.FeatureGate
+import com.moamen.pos.domain.payments.CustomPayment
 import com.moamen.pos.util.AppSettings
 import com.moamen.pos.util.Money
 import com.moamen.pos.util.PrinterSettings
@@ -417,6 +418,7 @@ class PosViewModel(
         customerName: String = "عميل نقدي عام",
         customerPhone: String = "",
         customerAddress: String = "",
+        customPayments: List<CustomPayment> = emptyList(),
         onFailure: (String) -> Unit = {},
         onSuccess: (Order, List<OrderItem>) -> Unit,
     ) = checkoutOps.checkout(
@@ -428,6 +430,7 @@ class PosViewModel(
         customerName,
         customerPhone,
         customerAddress,
+        customPayments,
         onFailure,
         onSuccess,
     )

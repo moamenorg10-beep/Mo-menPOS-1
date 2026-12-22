@@ -18,7 +18,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
@@ -47,6 +46,7 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.moamen.pos.R
 import com.moamen.pos.data.CategoryNames
+import com.moamen.pos.ui.components.FullScreenAlert
 import com.moamen.pos.ui.icons.Add
 import com.moamen.pos.ui.icons.CheckCircle
 import com.moamen.pos.ui.icons.Close
@@ -74,7 +74,7 @@ fun ManageCategoriesDialog(
     var editingCategoryName by remember { mutableStateOf<String?>(null) }
     var editingNewValue by rememberSaveable { mutableStateOf("") }
 
-    AlertDialog(
+    FullScreenAlert(
         onDismissRequest = onDismiss,
         title = {
             Row(
@@ -92,8 +92,7 @@ fun ManageCategoriesDialog(
             Column(
                 modifier =
                     Modifier
-                        .fillMaxWidth()
-                        .heightIn(max = 450.dp),
+                        .fillMaxWidth(),
                 verticalArrangement = Arrangement.spacedBy(14.dp),
             ) {
                 // Section 1: Add New Category

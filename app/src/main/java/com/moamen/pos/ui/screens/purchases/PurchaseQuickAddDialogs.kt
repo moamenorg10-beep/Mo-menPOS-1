@@ -31,8 +31,8 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.compose.ui.window.Dialog
 import com.moamen.pos.R
+import com.moamen.pos.ui.components.FullScreenWindow
 import com.moamen.pos.ui.components.StockCategoryField
 import com.moamen.pos.ui.theme.PosPrimary
 
@@ -45,7 +45,7 @@ fun QuickAddSupplierDialog(
     var category by rememberSaveable { mutableStateOf("") }
     var phone by rememberSaveable { mutableStateOf("") }
 
-    Dialog(onDismissRequest = onDismiss) {
+    FullScreenWindow(onDismissRequest = onDismiss) {
         CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
             Card(
                 shape = RoundedCornerShape(16.dp),
@@ -138,7 +138,7 @@ fun QuickAddStockItemDialog(
     var alert by rememberSaveable { mutableStateOf("5") }
     var category by rememberSaveable { mutableStateOf("") }
 
-    Dialog(onDismissRequest = onDismiss) {
+    FullScreenWindow(onDismissRequest = onDismiss) {
         CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
             Card(
                 shape = RoundedCornerShape(16.dp),

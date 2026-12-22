@@ -23,7 +23,6 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
@@ -59,8 +58,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.compose.ui.window.Dialog
-import androidx.compose.ui.window.DialogProperties
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.moamen.pos.R
 import com.moamen.pos.data.DocumentNumbers
@@ -68,6 +65,8 @@ import com.moamen.pos.data.model.Order
 import com.moamen.pos.data.model.OrderStatus
 import com.moamen.pos.data.model.PurchaseInvoice
 import com.moamen.pos.data.model.PurchasePaymentStatus
+import com.moamen.pos.ui.components.FullScreenAlert
+import com.moamen.pos.ui.components.FullScreenWindow
 import com.moamen.pos.ui.components.LazyKeys
 import com.moamen.pos.ui.components.rememberOrdersWindow
 import com.moamen.pos.ui.icons.Close
@@ -122,9 +121,8 @@ fun CancelInvoiceDialog(
     val filteredOrders = filterCancelableOrders(orders, searchQuery, selectedFilter)
     val filteredPurchases = filterCancelablePurchases(purchaseInvoices, searchQuery, selectedFilter)
 
-    Dialog(
+    FullScreenWindow(
         onDismissRequest = onDismiss,
-        properties = DialogProperties(usePlatformDefaultWidth = false),
     ) {
         CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
             Card(
@@ -304,7 +302,7 @@ fun CancelInvoiceDialog(
                 onFailure = { previewLines = emptyList() },
             )
         }
-        AlertDialog(
+        FullScreenAlert(
             onDismissRequest = { purchaseInvoiceToCancel = null },
             icon = {
                 Icon(
@@ -396,7 +394,7 @@ fun CancelInvoiceDialog(
                     }
             }
         }
-        AlertDialog(
+        FullScreenAlert(
             onDismissRequest = { orderToCancel = null },
             icon = {
                 Icon(

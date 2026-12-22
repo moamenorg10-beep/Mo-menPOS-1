@@ -20,7 +20,6 @@ import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
@@ -50,6 +49,7 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.moamen.pos.R
 import com.moamen.pos.data.model.OrderType
+import com.moamen.pos.ui.components.FullScreenAlert
 import com.moamen.pos.ui.components.activityPartiesViewModel
 import com.moamen.pos.ui.icons.Close
 import com.moamen.pos.ui.icons.Home
@@ -144,7 +144,7 @@ fun CallerIdOverlay(
         var newCustomerAddress by remember(incomingPhone) { mutableStateOf("") }
         var newCustomerNotes by remember(incomingPhone) { mutableStateOf("") }
 
-        AlertDialog(
+        FullScreenAlert(
             onDismissRequest = {
                 showRegisterDialog = false
                 partiesViewModel.dismissIncomingCall()
@@ -316,7 +316,7 @@ fun CallerIdOverlay(
         var editAddress by remember(currState) { mutableStateOf(currState?.customer?.address ?: "") }
         var editNotes by remember(currState) { mutableStateOf(currState?.customer?.notes ?: "") }
 
-        AlertDialog(
+        FullScreenAlert(
             onDismissRequest = { showEditDialog = false },
             title = {
                 Row(

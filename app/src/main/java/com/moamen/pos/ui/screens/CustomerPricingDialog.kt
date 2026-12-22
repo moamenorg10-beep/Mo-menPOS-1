@@ -4,7 +4,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Switch
@@ -20,6 +19,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.moamen.pos.R
+import com.moamen.pos.ui.components.FullScreenAlert
 import com.moamen.pos.ui.viewmodel.CustomerPricingViewModel
 import org.koin.androidx.compose.koinViewModel
 
@@ -30,7 +30,7 @@ private const val BASIS_POINTS_PER_PERCENT = 100.0
 @Composable
 fun CustomerPricingDialog(onDismiss: () -> Unit) {
     val viewModel: CustomerPricingViewModel = koinViewModel()
-    AlertDialog(
+    FullScreenAlert(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.pricing_title)) },
         text = {

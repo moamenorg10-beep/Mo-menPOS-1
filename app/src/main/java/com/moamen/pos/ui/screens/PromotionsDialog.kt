@@ -6,7 +6,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.OutlinedTextField
@@ -26,6 +25,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.moamen.pos.R
 import com.moamen.pos.domain.pricing.engine.PromotionSchedule
+import com.moamen.pos.ui.components.FullScreenAlert
 import com.moamen.pos.ui.viewmodel.PromotionForm
 import com.moamen.pos.ui.viewmodel.PromotionsViewModel
 import org.koin.androidx.compose.koinViewModel
@@ -43,7 +43,7 @@ fun PromotionsDialog(onDismiss: () -> Unit) {
     // تبقى البنود محمّلة حتى يملأ زر «تعديل» النموذج
     val items by viewModel.items.collectAsStateWithLifecycle()
 
-    AlertDialog(
+    FullScreenAlert(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.promotions_title)) },
         text = {

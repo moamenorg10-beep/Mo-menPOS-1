@@ -47,13 +47,6 @@ fun AppSettingsScreen(
     val searchQueryState = rememberSaveable { mutableStateOf("") }
     // حقول الإدخال مستقلة عن القيمة المحفوظة؛ تُزامَن فقط عند تغيّر القيمة من خارج الحقل (استعادة الافتراضي مثلاً).
     // كانت حقول الاسم والعملة مربوطة بـ remember(القيمة المحفوظة) فتُعاد كتابتها أثناء الكتابة، ولا يصح أن تُحفظ فارغة.
-    val taxRateInputState = remember { mutableStateOf(currentSettings.vatRatePercent.toString()) }
-    LaunchedEffect(currentSettings.vatRatePercent) {
-        val typed = parseVatPercentInput(taxRateInputState.value)
-        if (typed == null || typed != currentSettings.vatRatePercent) {
-            taxRateInputState.value = currentSettings.vatRatePercent.toString()
-        }
-    }
     val storeNameInputState = remember { mutableStateOf(currentSettings.storeName) }
     LaunchedEffect(currentSettings.storeName) {
         if (storeNameInputState.value.trim() != currentSettings.storeName) {
@@ -68,11 +61,10 @@ fun AppSettingsScreen(
     }
     val resetConfirmState = rememberSaveable { mutableStateOf(false) }
     val uiState =
-        remember(settingsState, searchQueryState, taxRateInputState, storeNameInputState, currencyInputState, resetConfirmState) {
+        remember(settingsState, searchQueryState, storeNameInputState, currencyInputState, resetConfirmState) {
             AppSettingsScreenState(
                 settings = settingsState,
                 searchQuery = searchQueryState,
-                taxRateInput = taxRateInputState,
                 storeNameInput = storeNameInputState,
                 currencyInput = currencyInputState,
                 showResetConfirm = resetConfirmState,
@@ -167,7 +159,6 @@ fun AppSettingsScreen(
                         uiState.showResetConfirm.value = false
                         val defaults = settings.withFeatureDefaults()
                         if (applyAndSave(defaults)) {
-                            uiState.taxRateInput.value = defaults.vatRatePercent.toString()
                             Toast.makeText(context, "تمت استعادة الإعدادات الافتراضية", Toast.LENGTH_SHORT).show()
                         }
                     },

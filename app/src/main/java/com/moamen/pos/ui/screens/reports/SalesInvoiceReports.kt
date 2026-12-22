@@ -155,25 +155,29 @@ internal fun SalesStoreReports.salesCreditInvoices(
     def: ReportDef,
     orders: List<CreditOrderRow>,
     formats: ReportFormats,
+    remaining: Map<Long, Long> = emptyMap(),
 ): ReportTable {
+    val remainingColumn = formats.remainingLabel
     val columns =
-        listOf(
+        listOfNotNull(
             ReportColumn("الفاتورة", 1.1f),
             ReportColumn("التاريخ", 1.5f),
             ReportColumn("العميل", 1.4f),
             ReportColumn("إجمالي الفاتورة", 1.1f, ReportColumnAlign.END),
             ReportColumn("الآجل", 1f, ReportColumnAlign.END),
+            remainingColumn?.let { ReportColumn(it, 1f, ReportColumnAlign.END) },
         )
     if (orders.isEmpty()) return ReportTable(title = def.titleAr, columns = columns)
     val rows =
         orders.map { o ->
             ReportTableRow(
-                listOf(
+                listOfNotNull(
                     o.orderNumber,
                     formats.dateTime(o.createdAt),
                     customerLabel(o.customerName),
                     Money.format(o.totalAmount),
                     Money.format(o.creditAmount),
+                    remainingColumn?.let { Money.format(remaining[o.orderId] ?: 0L) },
                 ),
             )
         }
@@ -183,12 +187,13 @@ internal fun SalesStoreReports.salesCreditInvoices(
         rows = rows,
         totals =
             ReportTableRow(
-                listOf(
+                listOfNotNull(
                     totalWithCount(orders.size),
                     "",
                     "",
                     Money.format(orders.sumOf { it.totalAmount }),
                     Money.format(orders.sumOf { it.creditAmount }),
+                    remainingColumn?.let { Money.format(orders.sumOf { remaining[it.orderId] ?: 0L }) },
                 ),
                 isEmphasized = true,
             ),

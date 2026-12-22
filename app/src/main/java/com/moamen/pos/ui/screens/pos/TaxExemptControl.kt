@@ -2,7 +2,6 @@ package com.moamen.pos.ui.screens.pos
 
 import android.widget.Toast
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
@@ -19,6 +18,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.moamen.pos.R
 import com.moamen.pos.domain.permission.ActionPermission
+import com.moamen.pos.ui.components.FullScreenAlert
 import com.moamen.pos.ui.screens.Host
 import com.moamen.pos.ui.screens.rememberOverrideGate
 import com.moamen.pos.ui.viewmodel.PosViewModel
@@ -49,7 +49,7 @@ internal fun TaxExemptControl(viewModel: PosViewModel) {
         Text(stringResource(if (taxContext.exempt) R.string.tax_exempt_cancel_button else R.string.tax_exempt_button))
     }
     if (showDialog) {
-        AlertDialog(
+        FullScreenAlert(
             onDismissRequest = { showDialog = false },
             title = { Text(stringResource(R.string.tax_exempt_dialog_title)) },
             text = {

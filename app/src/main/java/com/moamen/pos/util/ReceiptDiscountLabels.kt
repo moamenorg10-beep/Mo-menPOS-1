@@ -1,5 +1,6 @@
 package com.moamen.pos.util
 
+import com.moamen.pos.data.model.Order
 import com.moamen.pos.data.model.OrderItem
 
 /** عناوين صفوف الخصم، تُملأ من `strings.xml` وقت قراءة إعدادات الطباعة. */
@@ -8,6 +9,7 @@ data class ReceiptDiscountLabels(
     val promotion: String = "",
     val customer: String = "",
     val manual: String = "",
+    val rounding: String = "",
 )
 
 /**
@@ -36,3 +38,14 @@ internal fun PrinterSettings.shownDiscountRows(items: List<OrderItem>): List<Pai
     } else {
         emptyList()
     }
+
+/** صف فرق التقريب بإشارته (العنوان، المبلغ)، أو null إن لم يكن هناك فرق. */
+fun roundingReceiptRow(
+    order: Order,
+    label: String,
+): Pair<String, String>? {
+    val adjustment = order.roundingAdjustment
+    if (adjustment == 0L) return null
+    val sign = if (adjustment > 0L) "+" else "-"
+    return label to sign + Money.format(kotlin.math.abs(adjustment))
+}

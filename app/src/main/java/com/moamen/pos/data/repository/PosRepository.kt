@@ -37,6 +37,7 @@ import com.moamen.pos.data.model.Supplier
 import com.moamen.pos.data.model.UnitConversion
 import com.moamen.pos.data.model.User
 import com.moamen.pos.data.model.appResultOf
+import com.moamen.pos.domain.payments.CustomPayment
 import com.moamen.pos.domain.pricing.TaxContext
 import com.moamen.pos.util.BackupHelper
 import kotlinx.coroutines.flow.Flow
@@ -112,7 +113,8 @@ class PosRepository(
         method: String,
         note: String = "",
         userId: Long? = null,
-    ): Long = dao.executeCustomerPaymentTransaction(customerId, amount, method, note, userId)
+        invoices: Set<Long> = emptySet(),
+    ): Long = dao.executeCustomerPaymentTransaction(customerId, amount, method, note, userId, chosenInvoices = invoices)
 
     val allSuppliers: Flow<List<Supplier>> = dao.getAllSuppliers()
     val allPurchaseInvoices: Flow<List<PurchaseInvoice>> = dao.getAllPurchaseInvoices()
@@ -145,7 +147,6 @@ class PosRepository(
 
     suspend fun getAllUsersSync(): List<User> = dao.getAllUsersSync()
 
-    // Shifts CRUD
     suspend fun getActiveShiftSync(): Shift? = dao.getActiveShiftSync()
 
     suspend fun getShiftById(id: Long): Shift? = dao.getShiftById(id)
@@ -172,7 +173,6 @@ class PosRepository(
         userId: Long? = null,
     ): Boolean = dao.deleteShiftIfUnlinked(id, userId)
 
-    // Expenses CRUD
     suspend fun insertExpense(expense: Expense): Long = dao.insertExpense(expense)
 
     suspend fun insertExpenseWithCashTransaction(expense: Expense): Long = dao.insertExpenseWithCashTransaction(expense)
@@ -184,7 +184,6 @@ class PosRepository(
         userId: Long? = null,
     ): Boolean = dao.deleteExpenseWithCashReversal(id, userId)
 
-    // Cash Transactions CRUD
     suspend fun insertCashTransaction(tx: CashTransaction): Long = dao.insertCashTransaction(tx)
 
     // Purchases & Supply Invoices CRUD
@@ -223,7 +222,6 @@ class PosRepository(
         phone: String,
     ): List<Order> = dao.getOrdersForCallerSync(customerId, phone)
 
-    // Customers CRUD
     suspend fun insertCustomer(customer: Customer): Long = dao.insertCustomer(customer)
 
     suspend fun insertCustomers(customers: List<Customer>): List<Long> = dao.insertCustomers(customers)
@@ -326,6 +324,7 @@ class PosRepository(
         prepSecondsOverride: Int? = null,
         taxContext: TaxContext? = null,
         taxExemptReason: String = "",
+        customPayments: List<CustomPayment> = emptyList(),
     ): Long =
         runCheckout(
             dao,
@@ -357,6 +356,7 @@ class PosRepository(
             prepSecondsOverride,
             taxContext,
             taxExemptReason,
+            customPayments,
         )
 
     suspend fun processReturn(

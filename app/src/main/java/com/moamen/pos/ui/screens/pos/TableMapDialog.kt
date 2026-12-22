@@ -132,7 +132,7 @@ internal fun TableMapDialog(
         }
     }
 
-    ResponsiveDialog(onDismissRequest = onDismiss, maxWidth = 760.dp) {
+    ResponsiveDialog(onDismissRequest = onDismiss) {
         CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
             Card(
                 modifier = Modifier.fillMaxWidth().testTag("table_map_dialog"),

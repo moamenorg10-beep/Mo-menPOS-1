@@ -2,7 +2,6 @@ package com.moamen.pos.ui.screens.kitchen
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -19,6 +18,7 @@ import com.moamen.pos.R
 import com.moamen.pos.domain.kitchen.KitchenTicket
 import com.moamen.pos.domain.kitchen.KitchenTimer
 import com.moamen.pos.domain.kitchen.PrepTimeInput
+import com.moamen.pos.ui.components.FullScreenAlert
 
 /**
  * تعديل الشيف لوقت الطلب كله بالدقايق. الفاضي يرجّع الحساب التلقائي (أطول صنف).
@@ -32,7 +32,7 @@ fun KitchenOverrideDialog(
 ) {
     var text by remember { mutableStateOf(PrepTimeInput.toMinutesText(ticket.overrideSeconds)) }
     val parsed = PrepTimeInput.parse(text)
-    AlertDialog(
+    FullScreenAlert(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.kitchen_display_override_title)) },
         text = {

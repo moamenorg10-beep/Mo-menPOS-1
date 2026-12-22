@@ -42,10 +42,10 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.compose.ui.window.Dialog
 import com.moamen.pos.R
 import com.moamen.pos.data.model.Ingredient
 import com.moamen.pos.data.model.ProductView
+import com.moamen.pos.ui.components.FullScreenWindow
 import com.moamen.pos.ui.icons.CheckCircle
 import com.moamen.pos.ui.icons.Close
 import com.moamen.pos.ui.icons.Inventory
@@ -87,7 +87,7 @@ fun DashboardAlertsDialog(
 ) {
     val totalAlerts = lowStockIngredients.size + nearExpiryProducts.size
 
-    Dialog(onDismissRequest = onDismiss) {
+    FullScreenWindow(onDismissRequest = onDismiss) {
         CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
             Card(
                 modifier =

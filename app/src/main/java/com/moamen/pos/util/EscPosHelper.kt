@@ -47,6 +47,9 @@ object EscPosHelper {
         for (line in receiptTaxLines(order, items, "الضريبة:")) {
             sb.appendLine(formatColumns(line.label, "${Money.format(line.amount)} $currencySymbol", RECEIPT_TEXT_WIDTH))
         }
+        roundingReceiptRow(order, settings?.discountLabels?.rounding.orEmpty())?.let { (label, value) ->
+            sb.appendLine(formatColumns(label, value, RECEIPT_TEXT_WIDTH))
+        }
         sb.appendLine("--------------------------------")
         sb.appendLine(formatColumns("الإجمالي المطلوب:", "${Money.format(order.totalAmount)} $currencySymbol", RECEIPT_TEXT_WIDTH))
         sb.appendLine("================================")

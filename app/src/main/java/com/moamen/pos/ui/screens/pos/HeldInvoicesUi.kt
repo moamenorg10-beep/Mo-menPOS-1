@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
@@ -181,6 +182,7 @@ fun HeldInvoicesModalSheet(
                 modifier =
                     Modifier
                         .fillMaxWidth()
+                        .fillMaxHeight()
                         .navigationBarsPadding()
                         .padding(horizontal = 16.dp)
                         .padding(bottom = 24.dp)

@@ -11,7 +11,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
@@ -37,12 +36,12 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.compose.ui.window.DialogProperties
 import com.moamen.pos.R
 import com.moamen.pos.domain.printing.BluetoothScanPlan
 import com.moamen.pos.domain.printing.DiscoveryEntry
 import com.moamen.pos.domain.printing.DiscoveryMerge
 import com.moamen.pos.domain.printing.DiscoveryPermissions
+import com.moamen.pos.ui.components.FullScreenAlert
 import com.moamen.pos.ui.theme.PosPrimary
 import com.moamen.pos.util.PrintStation
 import com.moamen.pos.util.PrinterSettings
@@ -103,9 +102,8 @@ fun PrinterDiscoveryDialog(
 
     val selected = state.selected
     CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
-        AlertDialog(
+        FullScreenAlert(
             onDismissRequest = onDismiss,
-            properties = DialogProperties(usePlatformDefaultWidth = false),
             modifier = Modifier.fillMaxWidth(0.95f).widthIn(max = 480.dp),
             title = {
                 val title = if (selected == null) R.string.printer_discovery_title else R.string.printer_discovery_confirm_title

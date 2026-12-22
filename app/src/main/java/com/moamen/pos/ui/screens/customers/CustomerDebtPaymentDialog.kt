@@ -16,7 +16,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.FilterChip
@@ -42,9 +41,9 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.compose.ui.window.DialogProperties
 import com.moamen.pos.R
 import com.moamen.pos.data.model.Customer
+import com.moamen.pos.ui.components.FullScreenAlert
 import com.moamen.pos.ui.icons.CreditCard
 import com.moamen.pos.ui.icons.LocalAtm
 import com.moamen.pos.ui.icons.QrCode
@@ -59,8 +58,10 @@ fun CustomerDebtPaymentDialog(
     customer: Customer,
     currencySymbol: String,
     onDismiss: () -> Unit,
-    onConfirm: (Long, String) -> Unit,
+    onConfirm: (Long, String, Set<Long>) -> Unit,
+    openInvoices: List<OpenDebtInvoice> = emptyList(),
 ) {
+    var chosen by remember { mutableStateOf(emptySet<Long>()) }
     var amountText by rememberSaveable { mutableStateOf(Money.format(customer.creditBalance).replace(",", "")) }
     var method by rememberSaveable { mutableStateOf("نقدي") }
     val amount: Long? =
@@ -75,12 +76,13 @@ fun CustomerDebtPaymentDialog(
                 }
             }
         }
-    val isValid = amount != null && amount > 0L && amount <= customer.creditBalance
+    val chosenTotal = openInvoices.filter { it.orderId in chosen }.sumOf { it.remaining }
+    val tooSmall = chosen.isNotEmpty() && (amount ?: 0L) > chosenTotal
+    val isValid = amount != null && amount > 0L && amount <= customer.creditBalance && !tooSmall
 
     CompositionLocalProvider(LocalLayoutDirection provides androidx.compose.ui.unit.LayoutDirection.Rtl) {
-        AlertDialog(
+        FullScreenAlert(
             onDismissRequest = onDismiss,
-            properties = DialogProperties(usePlatformDefaultWidth = false),
             modifier =
                 Modifier
                     .fillMaxWidth(0.95f)
@@ -169,6 +171,10 @@ fun CustomerDebtPaymentDialog(
                         modifier = Modifier.fillMaxWidth(),
                     )
 
+                    DebtInvoiceChooser(openInvoices, chosen, tooSmall) { id ->
+                        chosen = if (id in chosen) chosen - id else chosen + id
+                    }
+
                     Text(
                         stringResource(R.string.customers_customer_debt_7),
                         fontSize = 12.sp,
@@ -202,7 +208,7 @@ fun CustomerDebtPaymentDialog(
             },
             confirmButton = {
                 Button(
-                    onClick = { onConfirm(amount ?: 0L, method) },
+                    onClick = { onConfirm(amount ?: 0L, method, chosen) },
                     enabled = isValid,
                     colors = ButtonDefaults.buttonColors(containerColor = PosSuccess),
                     shape = RoundedCornerShape(8.dp),

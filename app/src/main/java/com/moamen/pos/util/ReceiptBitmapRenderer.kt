@@ -118,7 +118,6 @@ object ReceiptBitmapRenderer {
         }
     }
 
-    // ------------------------------------------------------------------------------------
     // الرسم. بيرجع الطول الكلي المستخدم بالبكسل.
     // ------------------------------------------------------------------------------------
     // الرسم عملية واحدة مترابطة على Canvas وتستخدم أدوات تخطيط محلية.
@@ -552,6 +551,7 @@ object ReceiptBitmapRenderer {
                     if (settings.showDiscountRow) add(TotalRow("الخصم:", money(order.discountAmount)))
                     if (settings.showTaxRow) receiptTaxLines(order, items, "الضريبة:").forEach { add(TotalRow(it.label, money(it.amount))) }
                     if (order.deliveryFee > 0L) add(TotalRow("التوصيل:", money(order.deliveryFee)))
+                    roundingReceiptRow(order, settings.discountLabels.rounding)?.let { add(TotalRow(it.first, it.second)) }
                     add(TotalRow("الإجمالي:", money(order.totalAmount), highlight = true))
                 }
             val hasThanks = settings.footerMessage.isNotBlank()

@@ -26,6 +26,7 @@ import androidx.compose.material3.SheetState
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -33,6 +34,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.moamen.pos.R
 import com.moamen.pos.data.model.CartItem
 import com.moamen.pos.data.model.Customer
@@ -44,11 +46,13 @@ import com.moamen.pos.ui.screens.PaymentSplitDialog
 import com.moamen.pos.ui.theme.PosDanger
 import com.moamen.pos.ui.theme.PosPrimary
 import com.moamen.pos.ui.theme.UiSpacing
+import com.moamen.pos.ui.viewmodel.PaymentsViewModel
 import com.moamen.pos.ui.viewmodel.PosViewModel
 import com.moamen.pos.util.AppSettings
 import com.moamen.pos.util.invoiceNumberLtr
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
+import org.koin.androidx.compose.koinViewModel
 
 /** حوار الدفع المجزّأ والآجل، وحوار عدم وجود وردية. */
 @OptIn(ExperimentalMaterial3Api::class)
@@ -69,6 +73,8 @@ fun PosCheckoutDialogs(
         val orderTotal = currentOrderTotal()
         val creditEnabled = viewModel.features.isOn(FeatureId.CREDIT_SALES, appSettings)
         val canUseCredit = creditEnabled && selectedCustomer != null
+        val paymentsViewModel: PaymentsViewModel = koinViewModel()
+        val customTypes by paymentsViewModel.customTypes.collectAsStateWithLifecycle()
 
         PaymentSplitDialog(
             totalAmount = orderTotal,
@@ -84,8 +90,9 @@ fun PosCheckoutDialogs(
                     null
                 },
             defaultMethod = uiState.selectedPaymentMethod,
+            customTypes = customTypes.filter { it.isActive },
             onDismiss = { uiState.showPaymentSplitDialog = false },
-            onConfirm = { cash, card, qr, credit ->
+            onConfirm = { cash, card, qr, credit, custom ->
                 uiState.showPaymentSplitDialog = false
                 viewModel.checkout(
                     paymentMethod = uiState.selectedPaymentMethod,
@@ -96,6 +103,7 @@ fun PosCheckoutDialogs(
                     customerName = uiState.customerNameInput,
                     customerPhone = uiState.customerPhoneInput,
                     customerAddress = uiState.customerAddressInput,
+                    customPayments = custom,
                     onFailure = { message ->
                         Toast.makeText(context, message, Toast.LENGTH_LONG).show()
                     },

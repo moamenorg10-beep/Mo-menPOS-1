@@ -18,7 +18,6 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -61,6 +60,7 @@ import com.moamen.pos.data.model.ProductView
 import com.moamen.pos.domain.kitchen.PrepTimeInput
 import com.moamen.pos.domain.stock.ScaleBarcodeConfig
 import com.moamen.pos.domain.stock.ScaleBarcodeParser
+import com.moamen.pos.ui.components.FullScreenAlert
 import com.moamen.pos.ui.components.SearchableStringDropdown
 import com.moamen.pos.ui.icons.QrCodeScanner
 import com.moamen.pos.ui.icons.ShoppingBag
@@ -197,7 +197,7 @@ fun AddEditProductDialog(
     var trackingModeExpanded by rememberSaveable { mutableStateOf(false) }
     var showCameraScannerModal by rememberSaveable { mutableStateOf(false) }
 
-    AlertDialog(
+    FullScreenAlert(
         onDismissRequest = dismiss,
         title = { Text(if (productView == null) "إضافة صنف" else "تعديل صنف") },
         text = {

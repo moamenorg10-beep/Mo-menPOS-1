@@ -142,6 +142,7 @@ internal class PartiesOperations(
         amount: Long,
         method: String,
         note: String = "",
+        invoices: Set<Long> = emptySet(),
         onResult: (Boolean, String) -> Unit = { _, _ -> },
     ) {
         if (!permissions.has(Permission.POS)) {
@@ -151,7 +152,7 @@ internal class PartiesOperations(
         scope.launch {
             val id =
                 try {
-                    repository.payCustomerDebt(customerId, amount, method, note.trim(), currentUserId())
+                    repository.payCustomerDebt(customerId, amount, method, note.trim(), currentUserId(), invoices)
                 } catch (e: android.database.sqlite.SQLiteException) {
                     logFailure(e)
                     -1L

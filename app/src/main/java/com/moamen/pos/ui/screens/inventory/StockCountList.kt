@@ -42,6 +42,7 @@ import androidx.compose.ui.unit.sp
 import com.moamen.pos.R
 import com.moamen.pos.data.model.StockCount
 import com.moamen.pos.data.model.StockCountStatus
+import com.moamen.pos.ui.components.FullScreenAlert
 import com.moamen.pos.ui.icons.Add
 import com.moamen.pos.ui.icons.Delete
 import com.moamen.pos.ui.screens.reports.WarehouseDocuments
@@ -184,7 +185,7 @@ private fun NewStockCountDialog(
     var note by rememberSaveable { mutableStateOf("") }
     var invalid by rememberSaveable { mutableStateOf(false) }
 
-    AlertDialog(
+    FullScreenAlert(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.sc_new_title)) },
         text = {

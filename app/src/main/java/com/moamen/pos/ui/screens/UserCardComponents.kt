@@ -52,9 +52,9 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.compose.ui.window.Dialog
 import com.moamen.pos.R
 import com.moamen.pos.data.model.User
+import com.moamen.pos.ui.components.FullScreenWindow
 import com.moamen.pos.ui.icons.AdminPanelSettings
 import com.moamen.pos.ui.icons.Delete
 import com.moamen.pos.ui.icons.Key
@@ -284,12 +284,11 @@ fun ChangePasswordDialog(
     var confirmPassword by remember { mutableStateOf("") }
     var errorText by remember { mutableStateOf<String?>(null) }
 
-    Dialog(onDismissRequest = onDismiss) {
+    FullScreenWindow(onDismissRequest = onDismiss) {
         CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
             Card(
                 shape = RoundedCornerShape(16.dp),
                 colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
                 modifier =
                     Modifier
                         .fillMaxWidth()

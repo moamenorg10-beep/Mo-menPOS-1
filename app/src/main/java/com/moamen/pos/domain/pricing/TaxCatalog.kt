@@ -1,5 +1,7 @@
 package com.moamen.pos.domain.pricing
 
+import com.moamen.pos.domain.pricing.engine.RoundingDirection
+
 /**
  * فهرس النسب المتاحة وقت الحساب + النسبة الافتراضية. المصدر الوحيد للنسب جدول `tax_rates`؛ والفهرس نسخة خالصة منه.
  *
@@ -40,6 +42,9 @@ data class TaxContext(
     val multiRate: Boolean = false,
     val roundingMode: String = TaxRoundingModes.PER_INVOICE,
     val exempt: Boolean = false,
+    /** خطوة تقريب المستحق بالقرش (0 = معطّل) واتجاهه (المرحلة 4ج). */
+    val roundingStep: Long = 0L,
+    val roundingDirection: RoundingDirection = RoundingDirection.NEAREST,
 ) {
     fun rateFor(taxRateId: Long?): TaxRateSpec = if (enabled) catalog.resolve(taxRateId, multiRate) else TaxRateSpec.NONE
 

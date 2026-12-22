@@ -17,7 +17,7 @@ internal fun taxLinesConsistent(
         (
             taxLines.size == itemCount &&
                 taxLines.sumOf { it.taxAmount } == order.taxAmount &&
-                taxLines.sumOf { it.totalAmount } + order.deliveryFee == order.totalAmount
+                taxLines.sumOf { it.totalAmount } + order.deliveryFee + order.roundingAdjustment == order.totalAmount
         )
 
 /** ينسخ لقطة الضريبة إلى البند؛ بلا لقطة (null) يبقى البند بلا لقطة كالفواتير القديمة. */

@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -33,6 +32,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.moamen.pos.R
+import com.moamen.pos.ui.components.FullScreenAlert
 import com.moamen.pos.ui.icons.ArrowBack
 import com.moamen.pos.ui.theme.PosPrimary
 import com.moamen.pos.ui.theme.PosSuccess
@@ -128,7 +128,7 @@ fun BackupEncryptPasswordDialog(
     onConfirm: () -> Unit,
 ) {
     if (!visible) return
-    AlertDialog(
+    FullScreenAlert(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.backup_restore_screen_16), fontWeight = FontWeight.Bold) },
         text = {
@@ -156,7 +156,7 @@ fun BackupDecryptPasswordDialog(
     onConfirm: () -> Unit,
 ) {
     if (!visible) return
-    AlertDialog(
+    FullScreenAlert(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.backup_restore_screen_28)) },
         text = {

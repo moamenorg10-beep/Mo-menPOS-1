@@ -19,7 +19,9 @@ import com.moamen.pos.data.model.RemovalOutcome
 import kotlinx.coroutines.flow.Flow
 
 /** العملاء والهواتف والعناوين ودفعات الآجل. جزء من PosDao (خطة التقسيم، المرحلة 3.1). */
-interface CustomerDao : ShiftDao {
+interface CustomerDao :
+    ShiftDao,
+    CreditLedgerDao {
     @Query("UPDATE customers SET creditBalance = creditBalance + :amount WHERE id = :customerId")
     suspend fun updateCustomerCreditBalance(
         customerId: Long,
@@ -137,12 +139,14 @@ interface CustomerDao : ShiftDao {
         note: String,
         userId: Long?,
         now: Long = System.currentTimeMillis(),
+        chosenInvoices: Set<Long> = emptySet(),
     ): Long {
         if (amount <= 0L) return -1L
         val customer = getCustomerById(customerId) ?: return -1L
         if (amount > customer.creditBalance) return -1L
         val shift = getActiveShiftSync() ?: return -1L
 
+        val shares = planAllocation(customerId, amount, chosenInvoices, now) ?: return -1L
         val origin = currentOrigin()
         val paymentId =
             insertCustomerPayment(
@@ -159,6 +163,7 @@ interface CustomerDao : ShiftDao {
                 ),
             )
         updateCustomerCreditBalance(customerId, -amount)
+        saveAllocation(customerId, paymentId, shares, now)
         if (OrderPaymentSplit.isCashMethod(method)) {
             insertCashTransaction(
                 CashTransaction(

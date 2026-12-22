@@ -12,7 +12,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -47,6 +46,7 @@ import com.moamen.pos.data.model.Product
 import com.moamen.pos.data.model.ProductVariantView
 import com.moamen.pos.data.model.StockItem
 import com.moamen.pos.data.model.VariantStockMode
+import com.moamen.pos.ui.components.FullScreenAlert
 import com.moamen.pos.ui.components.SearchableDropdown
 import com.moamen.pos.ui.icons.Delete
 import com.moamen.pos.ui.screens.barcode.BarcodeInputField
@@ -101,7 +101,7 @@ internal fun VariantEditorDialog(
     val hasDeduction = if (mode == VariantStockMode.OWN_RECIPE) lines.isNotEmpty() || linkToStock else true
     val canSave = name.isNotBlank() && priceValid && linkValid && linesValid && hasDeduction && !saving
 
-    AlertDialog(
+    FullScreenAlert(
         onDismissRequest = onDismiss,
         title = {
             Text(

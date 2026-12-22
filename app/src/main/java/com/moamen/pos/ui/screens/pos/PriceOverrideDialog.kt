@@ -1,6 +1,5 @@
 package com.moamen.pos.ui.screens.pos
 
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -11,6 +10,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.res.stringResource
 import com.moamen.pos.R
+import com.moamen.pos.ui.components.FullScreenAlert
 import com.moamen.pos.util.Money
 
 /** إدخال سعر جديد للبند؛ [onSave] بالقرش، وnull يعيد السعر الأصلي. */
@@ -21,7 +21,7 @@ fun PriceOverrideDialog(
 ) {
     var text by rememberSaveable { mutableStateOf("") }
     val price = Money.parseDouble(text)?.takeIf { it.isFinite() && it >= 0.0 }
-    AlertDialog(
+    FullScreenAlert(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.price_override_button)) },
         text = {

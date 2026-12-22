@@ -13,7 +13,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
@@ -38,6 +37,7 @@ import com.moamen.pos.data.model.OrderType
 import com.moamen.pos.data.model.TableNumberOutcome
 import com.moamen.pos.data.model.TableNumbers
 import com.moamen.pos.domain.feature.FeatureId
+import com.moamen.pos.ui.components.FullScreenAlert
 import com.moamen.pos.ui.theme.Amber100
 import com.moamen.pos.ui.theme.Amber700
 import com.moamen.pos.ui.theme.PosPrimary
@@ -120,7 +120,7 @@ internal fun TableNumberDialog(
     val held by viewModel.heldInvoicesWithDetails.collectAsStateWithLifecycle()
     val occupied = TableNumbers.occupied(held.map { it.heldInvoice.tableNumber })
 
-    AlertDialog(
+    FullScreenAlert(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.table_dialog_title), fontWeight = FontWeight.Bold) },
         text = {

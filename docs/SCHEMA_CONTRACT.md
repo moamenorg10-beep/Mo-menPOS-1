@@ -14,7 +14,7 @@ Conventions kept: money is `Long` qirsh, quantities are milli-units, rates are b
 | `price_lists` / `price_list_items` | 3 | last write wins | Named price list and its per-product unit price |
 | `payment_types` | 4 | last write wins | Payment type with `accountingKind` (CASH, CARD, WALLET, CREDIT, OTHER), `countsAsPaid`, `allowsChange`, optional `systemKey` |
 | `order_payments` | 4 | immutable after create | One row per payment line of an order, with snapshots (`typeName`, `accountingKind`, `countsAsPaid`) |
-| `customer_payment_allocations` | 4 | immutable after create | How a customer payment was spread over orders; a reversal is a new row |
+| `customer_payment_allocations` | 4 | immutable after create | How a customer payment was spread over orders; phase 4 writes no reversal rows (remaining is computed at read time) |
 | `customer_groups` | 7 | last write wins | Customer group (target of group discounts and default price list) |
 | `loyalty_tiers` | 7 | last write wins | Tier by `minPoints` with `earnMultiplierBasisPoints` (default 10000); the tier of a customer is derived from points, not stored |
 | `table_claims` | 9 | last write wins (temporary) | Which device holds a table number and until when |

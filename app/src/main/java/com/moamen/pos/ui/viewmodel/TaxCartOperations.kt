@@ -8,6 +8,7 @@ import com.moamen.pos.domain.permission.ActionPermission
 import com.moamen.pos.domain.pricing.TaxCatalog
 import com.moamen.pos.domain.pricing.TaxContext
 import com.moamen.pos.domain.pricing.TaxRateSpec
+import com.moamen.pos.domain.pricing.engine.RoundingDirection
 import com.moamen.pos.util.AppSettings
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.SharingStarted
@@ -46,6 +47,9 @@ internal fun buildTaxContext(
         multiRate = settings.enableMultiTaxRates,
         roundingMode = settings.taxRoundingMode,
         exempt = exempt && settings.enableTaxExemption,
+        roundingStep = settings.cashRoundingStep,
+        roundingDirection =
+            RoundingDirection.entries.firstOrNull { it.name == settings.cashRoundingDirection } ?: RoundingDirection.NEAREST,
     )
 }
 

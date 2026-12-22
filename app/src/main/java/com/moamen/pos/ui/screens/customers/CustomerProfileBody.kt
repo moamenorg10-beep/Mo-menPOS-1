@@ -24,6 +24,7 @@ fun LazyListScope.customerProfileContent(
     currencySymbol: String,
     uiState: CustomerProfileState,
     onOrderClick: (Order) -> Unit = {},
+    remaining: Map<Long, Long> = emptyMap(),
 ) {
     item(key = "customer_header") {
         ProfileHeaderCard(
@@ -60,5 +61,11 @@ fun LazyListScope.customerProfileContent(
 
     customerProfilePaymentItems(customerPayments = customerPayments, currencySymbol = currencySymbol)
 
-    customerProfileOrderItems(customerOrders = customerOrders, currencySymbol = currencySymbol, onOrderClick = onOrderClick)
+    customerProfileOrderItems(
+        customerOrders = customerOrders,
+        currencySymbol = currencySymbol,
+        onOrderClick = onOrderClick,
+        remaining = remaining,
+        uiState = uiState,
+    )
 }

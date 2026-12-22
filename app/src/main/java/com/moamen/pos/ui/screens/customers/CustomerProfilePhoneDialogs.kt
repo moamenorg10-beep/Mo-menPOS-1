@@ -23,6 +23,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import com.moamen.pos.R
 import com.moamen.pos.data.model.Customer
+import com.moamen.pos.ui.components.FullScreenAlert
 import com.moamen.pos.ui.viewmodel.PartiesViewModel
 import org.koin.androidx.compose.koinViewModel
 
@@ -39,7 +40,7 @@ fun CustomerProfilePhoneDialogs(
         var text by remember(liveCustomer.phone) {
             mutableStateOf(if (liveCustomer.phone == "غير مسجل") "" else liveCustomer.phone)
         }
-        AlertDialog(
+        FullScreenAlert(
             onDismissRequest = { uiState.showEditPrimaryPhoneDialog = false },
             title = { Text(stringResource(R.string.customers_customer_profile_3)) },
             text = {
@@ -70,7 +71,7 @@ fun CustomerProfilePhoneDialogs(
 
     if (uiState.showAddPhoneDialog) {
         var text by rememberSaveable { mutableStateOf("") }
-        AlertDialog(
+        FullScreenAlert(
             onDismissRequest = { uiState.showAddPhoneDialog = false },
             title = { Text(stringResource(R.string.common_17)) },
             text = {
@@ -99,7 +100,7 @@ fun CustomerProfilePhoneDialogs(
 
     uiState.phoneToEdit?.let { phoneToEdit ->
         var text by remember(phoneToEdit) { mutableStateOf(phoneToEdit.phone) }
-        AlertDialog(
+        FullScreenAlert(
             onDismissRequest = { uiState.phoneToEdit = null },
             title = { Text(stringResource(R.string.customers_customer_profile_17)) },
             text = {

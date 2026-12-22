@@ -4,7 +4,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
@@ -24,6 +23,7 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import com.moamen.pos.R
 import com.moamen.pos.domain.permission.ActionPermission
+import com.moamen.pos.ui.components.FullScreenAlert
 import com.moamen.pos.ui.viewmodel.ActionPermissionsViewModel
 import com.moamen.pos.ui.viewmodel.OverrideOutcome
 import org.koin.androidx.compose.koinViewModel
@@ -94,7 +94,7 @@ internal fun ManagerOverrideDialog(
     var busy by rememberSaveable { mutableStateOf(false) }
     val resources = LocalResources.current
     val names = actions.joinToString(" + ") { resources.getString(it.labelRes()) }
-    AlertDialog(
+    FullScreenAlert(
         onDismissRequest = { if (!busy) onDismiss() },
         title = { Text(stringResource(R.string.override_title)) },
         text = {

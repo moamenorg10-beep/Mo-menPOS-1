@@ -68,8 +68,9 @@ class PartiesViewModel(
         amount: Long,
         method: String,
         note: String = "",
+        invoices: Set<Long> = emptySet(),
         onResult: (Boolean, String) -> Unit = { _, _ -> },
-    ) = parties.payCustomerDebt(customerId, amount, method, note, onResult)
+    ) = parties.payCustomerDebt(customerId, amount, method, note, invoices, onResult)
 
     fun deleteCustomer(
         id: Long,

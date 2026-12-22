@@ -11,6 +11,7 @@ import com.moamen.pos.data.model.Customer
 import com.moamen.pos.data.model.Order
 import com.moamen.pos.ui.screens.*
 import com.moamen.pos.ui.viewmodel.CustomersViewModel
+import com.moamen.pos.ui.viewmodel.PaymentsViewModel
 import com.moamen.pos.ui.viewmodel.PosViewModel
 import com.moamen.pos.ui.viewmodel.ReturnsViewModel
 import org.koin.androidx.compose.koinViewModel
@@ -32,6 +33,8 @@ fun CustomerProfileDialog(
             allPayments.filter { it.customerId == customer.id }.sortedByDescending { it.createdAt }
         }
     val uiState = remember { CustomerProfileState() }
+    val paymentsViewModel: PaymentsViewModel = koinViewModel()
+    val remaining by paymentsViewModel.remaining.collectAsStateWithLifecycle()
     val debtContext = LocalContext.current
     val ordersFlow = remember(customer.id) { customersViewModel.ordersForCustomer(customer.id) }
     val customerOrders by ordersFlow.collectAsStateWithLifecycle(initialValue = emptyList<Order>())
@@ -61,6 +64,7 @@ fun CustomerProfileDialog(
             currencySymbol = currencySymbol,
             uiState = uiState,
             onOrderClick = { invoicePreview.showOrder(returnsViewModel, it) },
+            remaining = remaining,
         )
     }
 

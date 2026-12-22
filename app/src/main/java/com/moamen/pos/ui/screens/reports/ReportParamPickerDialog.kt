@@ -3,7 +3,6 @@ package com.moamen.pos.ui.screens.reports
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -17,6 +16,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.moamen.pos.R
+import com.moamen.pos.ui.components.FullScreenAlert
 import com.moamen.pos.ui.components.SearchableDropdown
 
 /**
@@ -33,7 +33,7 @@ fun ReportParamPickerDialog(
     val selected = remember { mutableStateMapOf<ReportParam, ReportParamValue>() }
     val allChosen = def.params.all { selected.containsKey(it) }
 
-    AlertDialog(
+    FullScreenAlert(
         onDismissRequest = onDismiss,
         title = {
             Text(

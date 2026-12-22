@@ -14,6 +14,8 @@ import com.moamen.pos.data.model.PaymentMethod
 import com.moamen.pos.data.model.ReturnItem
 import com.moamen.pos.data.model.ReturnTransaction
 import com.moamen.pos.data.model.TableNumbers
+import com.moamen.pos.data.refundableTotal
+import com.moamen.pos.domain.payments.CustomPayment
 import com.moamen.pos.domain.pricing.CartPricing
 import com.moamen.pos.domain.pricing.TaxCatalog
 import com.moamen.pos.domain.pricing.TaxContext
@@ -60,6 +62,7 @@ internal suspend fun runCheckout(
     prepSecondsOverride: Int?,
     taxContext: TaxContext? = null,
     taxExemptReason: String = "",
+    customPayments: List<CustomPayment> = emptyList(),
 ): Long {
     if (cartItems.isEmpty()) return -1L
     if (!taxRate.isFinite() || taxRate !in 0.0..1.0 ||
@@ -135,6 +138,7 @@ internal suspend fun runCheckout(
             tableNumber = if (orderType == OrderType.DINE_IN) TableNumbers.normalize(tableNumber) else null,
             prepSecondsOverride = prepSecondsOverride?.takeIf { it > 0 },
             taxExempt = taxExempt,
+            roundingAdjustment = totals.roundingAdjustment,
         )
     val taxLines = totals.invoice.lines
 
@@ -150,6 +154,7 @@ internal suspend fun runCheckout(
                 enableLoyaltyPoints = enableLoyaltyPoints,
                 taxLines = taxLines,
                 taxExemptReason = taxExemptReason,
+                customPayments = customPayments,
             )
         } else {
             dao.executeReplaceOrderCheckoutTransaction(
@@ -164,6 +169,7 @@ internal suspend fun runCheckout(
                 userId = userId,
                 taxLines = taxLines,
                 taxExemptReason = taxExemptReason,
+                customPayments = customPayments,
             )
         }
     } catch (e: IllegalStateException) {
@@ -209,10 +215,15 @@ internal suspend fun runProcessReturn(
                 .groupBy({ it.first }, { it.second })
                 .mapValues { (_, quantities) -> quantities.sum() }
         }
+    // التقريب لأسفل: مجموع الأصناف قد يزيد قرشاً على المدفوع فلا يُرد أكثر منه
+    var refundLeft =
+        (order.refundableTotal - dao.getReturnTransactionsForOrderSync(order.id).sumOf { it.totalRefundAmount }).coerceAtLeast(0L)
     val returnItems =
         requestedQuantities.map { (itemId, qtyToReturn) ->
             val orderItem = orderItemsById.getValue(itemId)
-            val subtotal = RefundCalculator.calculate(order, orderItems, mapOf(itemId to qtyToReturn), alreadyReturned)
+            val calculated = RefundCalculator.calculate(order, orderItems, mapOf(itemId to qtyToReturn), alreadyReturned)
+            val subtotal = if (order.roundingAdjustment < 0L) minOf(calculated, refundLeft) else calculated
+            refundLeft -= subtotal
             ReturnItem(
                 returnTransactionId = 0L,
                 productId = orderItem.productId,
@@ -224,7 +235,8 @@ internal suspend fun runProcessReturn(
                 variantId = orderItem.variantId,
                 variantName = orderItem.variantName,
                 addonsText = orderItem.addonsText,
-                refundTaxAmount = RefundCalculator.refundTax(order, orderItem, qtyToReturn, subtotal, alreadyReturned),
+                refundTaxAmount =
+                    RefundCalculator.refundTax(order, orderItem, qtyToReturn, subtotal, alreadyReturned).coerceAtMost(subtotal),
                 taxKind = orderItem.taxKind,
                 taxValue = orderItem.taxValue,
                 taxName = orderItem.taxName,

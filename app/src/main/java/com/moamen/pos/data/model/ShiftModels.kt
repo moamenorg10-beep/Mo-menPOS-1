@@ -64,6 +64,9 @@ data class ShiftLiveStats(
     val currentCardSales: Long = 0L, // In Qirsh
     val currentQrSales: Long = 0L, // In Qirsh
     val currentCreditSales: Long = 0L, // In Qirsh (مبيعات آجلة غير محصّلة)
+    /** صافي فروق التقريب في فواتير الوردية، وعنوانها كما يُطبع. */
+    val currentRounding: Long = 0L,
+    val roundingLabel: String = "",
     val currentReturns: Long = 0L, // In Qirsh
     val currentExpenses: Long = 0L, // In Qirsh
     val currentTax: Long = 0L, // In Qirsh

@@ -6,30 +6,23 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.moamen.pos.R
-import com.moamen.pos.ui.icons.Calculate
 import com.moamen.pos.ui.icons.CallSplit
 import com.moamen.pos.ui.icons.Discount
 import com.moamen.pos.ui.icons.LocalShipping
@@ -57,7 +50,6 @@ fun LazyListScope.AppSettingsPosSection(
 ) {
     var settings by uiState.settings
     var searchQuery by uiState.searchQuery
-    var taxRateInput by uiState.taxRateInput
     // =========================================================================
     // 3. ميزات نقطة البيع والكاشير
     // =========================================================================
@@ -73,79 +65,6 @@ fun LazyListScope.AppSettingsPosSection(
 
         item {
             SettingsCard {
-                // تفعيل الضريبة
-                FeatureToggleItem(
-                    title = stringResource(R.string.appsettings_app_settings_pos_22),
-                    description = stringResource(R.string.appsettings_app_settings_pos_27),
-                    icon = Icons.Default.Calculate,
-                    iconColor = Emerald500,
-                    checked = settings.enableVatTax,
-                    onCheckedChange = { applyAndSave(settings.copy(enableVatTax = it)) },
-                    testTag = "toggle_vat_tax",
-                )
-
-                // حقل تعديل نسبة الضريبة
-                AnimatedVisibility(visible = settings.enableVatTax) {
-                    Column(
-                        modifier =
-                            Modifier
-                                .fillMaxWidth()
-                                .padding(start = 56.dp, end = 16.dp, bottom = 12.dp),
-                    ) {
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(10.dp),
-                        ) {
-                            val taxInvalid = parseVatPercentInput(taxRateInput) == null
-                            OutlinedTextField(
-                                value = taxRateInput,
-                                onValueChange = { raw ->
-                                    // يُقبل رقم عشري فقط (أرقام عربية أو إنجليزية)، وأكبر من 100 يُرجَع إلى 100.
-                                    // الفراغ أو النص غير الرقمي لا يُحفظ (كان الفراغ يحفظ 0%، و«NaN» يفسد الضريبة).
-                                    val clean = sanitizeDecimalInput(raw)
-                                    val typed = clean.toDoubleOrNull()
-                                    taxRateInput = if (typed != null && typed > 100.0) "100" else clean
-                                    val rate = parseVatPercentInput(clean)
-                                    if (rate != null && rate != settings.vatRatePercent) {
-                                        applyAndSave(settings.copy(vatRatePercent = rate))
-                                    }
-                                },
-                                label = {
-                                    Text(
-                                        stringResource(R.string.tax_settings_dialog_1),
-                                        fontSize = 12.sp,
-                                        maxLines = 1,
-                                        overflow = TextOverflow.Ellipsis,
-                                        softWrap = false,
-                                    )
-                                },
-                                isError = taxInvalid,
-                                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-                                modifier = Modifier.width(130.dp).testTag("vat_rate_input"),
-                                shape = RoundedCornerShape(10.dp),
-                                singleLine = true,
-                            )
-                            Text(
-                                text =
-                                    if (taxInvalid) {
-                                        stringResource(
-                                            R.string.appsettings_app_settings_pos_1,
-                                        )
-                                    } else {
-                                        stringResource(R.string.appsettings_app_settings_pos_11, settings.vatRatePercent.toString())
-                                    },
-                                fontSize = 12.sp,
-                                color = if (taxInvalid) MaterialTheme.colorScheme.error else Emerald600,
-                                fontWeight = FontWeight.Bold,
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
-                                softWrap = false,
-                            )
-                        }
-                    }
-                }
-                HorizontalDivider(color = Slate100)
-
                 // تفعيل الخصومات
                 FeatureToggleItem(
                     title = stringResource(R.string.appsettings_app_settings_pos_15),
@@ -218,6 +137,7 @@ fun LazyListScope.AppSettingsPosSection(
                     onCheckedChange = { applyAndSave(settings.copy(enableWholesale = it)) },
                     testTag = "toggle_wholesale",
                 )
+                PaymentSettingsItems(settings, applyAndSave)
                 HorizontalDivider(color = Slate100)
 
                 // حفظ السلة تلقائياً واسترجاعها بعد قفل التطبيق

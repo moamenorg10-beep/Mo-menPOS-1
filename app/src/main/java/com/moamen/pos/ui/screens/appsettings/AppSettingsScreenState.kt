@@ -11,7 +11,6 @@ import com.moamen.pos.util.AppSettings
 data class AppSettingsScreenState(
     val settings: MutableState<AppSettings>,
     val searchQuery: MutableState<String>,
-    val taxRateInput: MutableState<String>,
     val storeNameInput: MutableState<String>,
     val currencyInput: MutableState<String>,
     /** نافذة تأكيد «استعادة الافتراضي» (يفتحها زر الشريط العلوي وزر البطاقة السريعة). */

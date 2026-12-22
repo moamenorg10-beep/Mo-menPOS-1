@@ -1,6 +1,5 @@
 package com.moamen.pos.ui.screens.inventory
 
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -33,10 +32,10 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.compose.ui.window.Dialog
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.moamen.pos.R
 import com.moamen.pos.data.repository.ReorderGroup
+import com.moamen.pos.ui.components.FullScreenWindow
 import com.moamen.pos.ui.icons.Print
 import com.moamen.pos.ui.screens.reports.ReportPrinting
 import com.moamen.pos.ui.screens.reports.StockCountDocuments
@@ -54,12 +53,11 @@ fun ReorderDialog(
     val groups by viewModel.groups.collectAsStateWithLifecycle()
     LaunchedEffect(viewModel) { viewModel.load() }
 
-    Dialog(onDismissRequest = onDismiss) {
+    FullScreenWindow(onDismissRequest = onDismiss) {
         CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
             Card(
                 shape = RoundedCornerShape(16.dp),
                 colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
                 modifier = Modifier.fillMaxWidth().testTag("reorder_dialog"),
             ) {
                 Column(modifier = Modifier.padding(16.dp)) {
@@ -72,7 +70,7 @@ fun ReorderDialog(
                             modifier = Modifier.padding(vertical = 16.dp),
                         )
                     }
-                    LazyColumn(modifier = Modifier.heightIn(max = 420.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    LazyColumn(modifier = Modifier.weight(1f, fill = false), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                         items(groups, key = { it.supplier?.id ?: 0L }) { group -> ReorderGroupCard(group) }
                     }
                     TextButton(onClick = onDismiss, modifier = Modifier.align(Alignment.End)) {

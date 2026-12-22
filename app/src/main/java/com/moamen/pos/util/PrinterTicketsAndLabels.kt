@@ -111,6 +111,7 @@ open class PrinterTicketsAndLabels {
                 sb.appendLine(columns(line.label, "${Money.format(line.amount)} $currencySymbol"))
             }
         }
+        roundingReceiptRow(order, settings.discountLabels.rounding)?.let { (label, value) -> sb.appendLine(columns(label, value)) }
         sb.appendLine(columns("الإجمالي النهائي:", "${Money.format(order.totalAmount)} $currencySymbol"))
         sb.appendLine(doubleSepLine)
 
