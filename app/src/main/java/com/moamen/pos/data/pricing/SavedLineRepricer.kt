@@ -49,8 +49,13 @@ internal object SavedLineRepricer {
     ): Map<Int, Long> {
         val result = HashMap<Int, Long>()
         saved
-            .filter { !cart[it].isCancelled && cart[it].auto.saved?.promotionDiscount.let { d -> d != null && d > 0L } }
-            .groupBy {
+            .filter {
+                !cart[it].isCancelled &&
+                    cart[it]
+                        .auto.saved
+                        ?.promotionDiscount
+                        .let { d -> d != null && d > 0L }
+            }.groupBy {
                 val item = cart[it]
                 val snapshot = item.auto.saved
                 listOf(item.product.id, snapshot?.promotionId, snapshot?.promotionRule)
@@ -80,9 +85,8 @@ internal object SavedLineRepricer {
         item: CartItem,
         snapshot: SavedPricing,
     ): Long {
-        if (item.isCancelled || snapshot.customerDiscount <= 0L) return 0L
         val savedGross = PricingMath.amount(snapshot.quantity, snapshot.unitPrice)
-        if (savedGross <= 0L) return 0L
+        if (item.isCancelled || snapshot.customerDiscount <= 0L || savedGross <= 0L) return 0L
         // خصم العميل نسبة: يتبع قيمة البند زيادة ونقصاً
         return (BigInteger.valueOf(snapshot.customerDiscount) * BigInteger.valueOf(gross(item)) / BigInteger.valueOf(savedGross))
             .toLong()

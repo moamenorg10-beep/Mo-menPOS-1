@@ -40,11 +40,12 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.moamen.pos.domain.permission.ActionPermission
 import com.moamen.pos.R
 import com.moamen.pos.data.model.CartItem
 import com.moamen.pos.data.model.Customer
 import com.moamen.pos.data.model.ProductAddon
+import com.moamen.pos.data.model.ProductVariantView
+import com.moamen.pos.domain.permission.ActionPermission
 import com.moamen.pos.ui.icons.Discount
 import com.moamen.pos.ui.screens.Host
 import com.moamen.pos.ui.screens.barcode.BarcodeScannerModal
@@ -177,69 +178,7 @@ fun PosProductDialogs(
     // خصم يتجاوز صلاحية الكاشير أو الحد المسموح يمر بموافقة مدير قبل أن يُطبَّق (الفرض الفعلي في CartDiscountOperations)
     val overrideGate = rememberOverrideGate()
     overrideGate.Host()
-    productVariantSelection?.let { selection ->
-        AlertDialog(
-            onDismissRequest = viewModel::dismissProductVariantSelection,
-            title = { Text(selection.product.name) },
-            text = {
-                Column(
-                    modifier =
-                        Modifier
-                            .heightIn(max = 360.dp)
-                            .verticalScroll(rememberScrollState()),
-                    verticalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    if (selection.variants.isEmpty()) {
-                        Text(stringResource(R.string.pos_dialogs_host_8))
-                    }
-                    selection.variants.forEach { choice ->
-                        val effectivePrice = choice.variant.price ?: selection.product.price
-                        OutlinedButton(
-                            onClick = { viewModel.addSelectedProductVariant(choice) },
-                            enabled = choice.isAvailable,
-                            modifier = Modifier.fillMaxWidth(),
-                        ) {
-                            Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                                Text(choice.variant.name, fontWeight = FontWeight.SemiBold)
-                                Text(
-                                    if (choice.isAvailable) {
-                                        "${Money.format(effectivePrice)} ${appSettings.currencySymbol}" +
-                                            if (choice.tracksStock) {
-                                                stringResource(
-                                                    R.string.pos_dialogs_host_1,
-                                                    choice.stockQuantity.formatQty(choice.stockUnit).toString(),
-                                                )
-                                            } else {
-                                                ""
-                                            }
-                                    } else {
-                                        stringResource(
-                                            R.string.pos_dialogs_host_2,
-                                            Money.format(effectivePrice).toString(),
-                                            appSettings.currencySymbol.toString(),
-                                        )
-                                    },
-                                    style =
-                                        MaterialTheme.typography.bodySmall
-                                            .copy(
-                                                color =
-                                                    if (choice.isAvailable) {
-                                                        MaterialTheme.colorScheme.onSurfaceVariant
-                                                    } else {
-                                                        MaterialTheme.colorScheme.error
-                                                    },
-                                            ),
-                                )
-                            }
-                        }
-                    }
-                }
-            },
-            confirmButton = {
-                TextButton(onClick = viewModel::dismissProductVariantSelection) { Text(stringResource(R.string.common_cancel)) }
-            },
-        )
-    }
+    productVariantSelection?.let { ProductVariantDialog(it, viewModel, appSettings.currencySymbol) }
 
     // Item Discount Dialog
     uiState.selectedItemForDiscount?.let { targetItem ->
@@ -339,4 +278,85 @@ fun PosDialogsHost(
         orderDiscountType = orderDiscountType,
         orderDiscountValue = orderDiscountValue,
     )
+}
+
+@Composable
+private fun ProductVariantDialog(
+    selection: ProductVariantSelection,
+    viewModel: PosViewModel,
+    currencySymbol: String,
+) {
+    AlertDialog(
+        onDismissRequest = viewModel::dismissProductVariantSelection,
+        title = { Text(selection.product.name) },
+        text = {
+            Column(
+                modifier =
+                    Modifier
+                        .heightIn(max = 360.dp)
+                        .verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                if (selection.variants.isEmpty()) {
+                    Text(stringResource(R.string.pos_dialogs_host_8))
+                }
+                selection.variants.forEach { choice ->
+                    ProductVariantButton(choice, selection.product.price, currencySymbol) {
+                        viewModel.addSelectedProductVariant(choice)
+                    }
+                }
+            }
+        },
+        confirmButton = {
+            TextButton(onClick = viewModel::dismissProductVariantSelection) { Text(stringResource(R.string.common_cancel)) }
+        },
+    )
+}
+
+@Composable
+private fun ProductVariantButton(
+    choice: ProductVariantView,
+    basePrice: Long,
+    currencySymbol: String,
+    onClick: () -> Unit,
+) {
+    val effectivePrice = choice.variant.price ?: basePrice
+    OutlinedButton(
+        onClick = onClick,
+        enabled = choice.isAvailable,
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+            Text(choice.variant.name, fontWeight = FontWeight.SemiBold)
+            Text(
+                if (choice.isAvailable) {
+                    "${Money.format(effectivePrice)} $currencySymbol" +
+                        if (choice.tracksStock) {
+                            stringResource(
+                                R.string.pos_dialogs_host_1,
+                                choice.stockQuantity.formatQty(choice.stockUnit).toString(),
+                            )
+                        } else {
+                            ""
+                        }
+                } else {
+                    stringResource(
+                        R.string.pos_dialogs_host_2,
+                        Money.format(effectivePrice).toString(),
+                        currencySymbol.toString(),
+                    )
+                },
+                style =
+                    MaterialTheme.typography.bodySmall
+                        .copy(
+                            color =
+                                if (choice.isAvailable) {
+                                    MaterialTheme.colorScheme.onSurfaceVariant
+                                } else {
+                                    MaterialTheme.colorScheme.error
+                                },
+                        ),
+            )
+        }
+    }
 }

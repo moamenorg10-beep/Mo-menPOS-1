@@ -18,7 +18,7 @@ import com.moamen.pos.data.model.PromotionItemEntity
 import com.moamen.pos.data.model.TableClaim
 import kotlinx.coroutines.flow.Flow
 
-interface GapPlanPromotionsDao {
+interface GapPlanPricingEditsDao {
     @Insert
     suspend fun insertPriceList(row: PriceListEntity)
 
@@ -53,7 +53,9 @@ interface GapPlanPromotionsDao {
         id: Long,
         now: Long,
     )
+}
 
+interface GapPlanPromotionEditsDao {
     @Insert
     suspend fun insertPromotion(row: PromotionEntity): Long
 
@@ -99,7 +101,23 @@ interface GapPlanPromotionsDao {
         id: Long,
         now: Long,
     )
+}
 
+interface GapPlanDiscountsDao {
+    @Query("SELECT * FROM customer_discounts ORDER BY id ASC")
+    suspend fun getAllCustomerDiscountsSync(): List<CustomerDiscountEntity>
+
+    @Query("SELECT * FROM customer_discounts")
+    fun observeCustomerDiscounts(): Flow<List<CustomerDiscountEntity>>
+
+    @Insert(onConflict = OnConflictStrategy.ABORT)
+    suspend fun insertCustomerDiscounts(rows: List<CustomerDiscountEntity>)
+
+    @Query("DELETE FROM customer_discounts")
+    suspend fun deleteAllCustomerDiscounts()
+}
+
+interface GapPlanPromotionsDao {
     @Query("SELECT * FROM promotions ORDER BY id ASC")
     suspend fun getAllPromotionsSync(): List<PromotionEntity>
 
@@ -123,18 +141,6 @@ interface GapPlanPromotionsDao {
 
     @Query("DELETE FROM promotion_items")
     suspend fun deleteAllPromotionItems()
-
-    @Query("SELECT * FROM customer_discounts ORDER BY id ASC")
-    suspend fun getAllCustomerDiscountsSync(): List<CustomerDiscountEntity>
-
-    @Query("SELECT * FROM customer_discounts")
-    fun observeCustomerDiscounts(): Flow<List<CustomerDiscountEntity>>
-
-    @Insert(onConflict = OnConflictStrategy.ABORT)
-    suspend fun insertCustomerDiscounts(rows: List<CustomerDiscountEntity>)
-
-    @Query("DELETE FROM customer_discounts")
-    suspend fun deleteAllCustomerDiscounts()
 }
 
 interface GapPlanPriceListsDao {
@@ -228,6 +234,9 @@ interface GapPlanAccountsDao {
  */
 interface GapPlanTablesDao :
     GapPlanPromotionsDao,
+    GapPlanPromotionEditsDao,
+    GapPlanPricingEditsDao,
+    GapPlanDiscountsDao,
     GapPlanPriceListsDao,
     GapPlanPaymentsDao,
     GapPlanAccountsDao

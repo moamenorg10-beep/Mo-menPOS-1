@@ -43,14 +43,16 @@ class CustomerPricingViewModel(
     /** ينسخ سعر الجملة لكل منتج له سعر جملة إلى القائمة، فيمر بيع الجملة بمسار قوائم الأسعار نفسه. */
     fun fillFromWholesale(listId: Long) =
         ifAllowed {
-            if (!wholesaleEnabled()) return@ifAllowed
+            if (!wholesaleEnabled) return@ifAllowed
             products.value.filter { it.wholesalePrice > 0L }.forEach { pricing.setListPrice(listId, it.id, it.wholesalePrice) }
         }
 
-    fun wholesaleEnabled(): Boolean = settingsState.appSettings.value.enableWholesale
+    val wholesaleEnabled: Boolean get() = settingsState.appSettings.value.enableWholesale
 
-    fun allowed(): Boolean =
-        settingsState.features.isOn(FeatureId.PRICING_RULES) && permissions.has(Permission.SETTINGS) && permissions.isAdmin()
+    fun allowed(): Boolean {
+        val enabled = settingsState.features.isOn(FeatureId.PRICING_RULES)
+        return enabled && permissions.has(Permission.SETTINGS) && permissions.isAdmin()
+    }
 
     private fun ifAllowed(block: suspend () -> Unit) {
         if (allowed()) viewModelScope.launch { block() }

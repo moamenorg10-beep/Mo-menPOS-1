@@ -11,6 +11,7 @@ import androidx.compose.material3.DrawerState
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
@@ -221,25 +222,7 @@ fun LazyListScope.DashboardDrawerSystemSection(
             },
         )
 
-        MposDrawerRow(
-            title = stringResource(R.string.promotions_title),
-            icon = Icons.Default.Calculate,
-            testTag = "drawer_promotions",
-            onClick = {
-                scope.launch { drawerState.close() }
-                uiState.showPromotionsDialog = true
-            },
-        )
-
-        MposDrawerRow(
-            title = stringResource(R.string.pricing_title),
-            icon = Icons.Default.Calculate,
-            testTag = "drawer_customer_pricing",
-            onClick = {
-                scope.launch { drawerState.close() }
-                uiState.showCustomerPricingDialog = true
-            },
-        )
+        DashboardPricingDrawerRows(scope, drawerState, uiState)
 
         MposDrawerRow(
             title = stringResource(R.string.dashboard_drawer_sections_11),
@@ -314,4 +297,32 @@ fun LazyListScope.DashboardDrawerBackupSection(
 
         Spacer(modifier = Modifier.height(24.dp))
     }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun DashboardPricingDrawerRows(
+    scope: CoroutineScope,
+    drawerState: DrawerState,
+    uiState: DashboardScreenState,
+) {
+    MposDrawerRow(
+        title = stringResource(R.string.promotions_title),
+        icon = Icons.Default.Calculate,
+        testTag = "drawer_promotions",
+        onClick = {
+            scope.launch { drawerState.close() }
+            uiState.showPromotionsDialog = true
+        },
+    )
+
+    MposDrawerRow(
+        title = stringResource(R.string.pricing_title),
+        icon = Icons.Default.Calculate,
+        testTag = "drawer_customer_pricing",
+        onClick = {
+            scope.launch { drawerState.close() }
+            uiState.showCustomerPricingDialog = true
+        },
+    )
 }

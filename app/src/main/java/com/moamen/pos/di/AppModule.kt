@@ -10,6 +10,7 @@ import com.moamen.pos.sync.SyncManager
 import com.moamen.pos.ui.viewmodel.ActionPermissionsViewModel
 import com.moamen.pos.ui.viewmodel.CartState
 import com.moamen.pos.ui.viewmodel.CheckoutState
+import com.moamen.pos.ui.viewmodel.CustomerPricingViewModel
 import com.moamen.pos.ui.viewmodel.CustomersViewModel
 import com.moamen.pos.ui.viewmodel.DataTransferViewModel
 import com.moamen.pos.ui.viewmodel.ImportViewModel
@@ -20,7 +21,6 @@ import com.moamen.pos.ui.viewmodel.OrdersViewModel
 import com.moamen.pos.ui.viewmodel.PartiesViewModel
 import com.moamen.pos.ui.viewmodel.PosViewModel
 import com.moamen.pos.ui.viewmodel.PosViewModelDependencies
-import com.moamen.pos.ui.viewmodel.CustomerPricingViewModel
 import com.moamen.pos.ui.viewmodel.ProductsViewModel
 import com.moamen.pos.ui.viewmodel.PromotionsViewModel
 import com.moamen.pos.ui.viewmodel.ReorderViewModel

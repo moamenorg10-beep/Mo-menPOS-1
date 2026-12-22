@@ -70,23 +70,28 @@ object PricingRuleMapper {
             when {
                 productId != null && categoryId == null -> PricingTarget.product(productId)
                 categoryId != null && productId == null -> PricingTarget.category(categoryId)
-                else -> return null
+                else -> null
             }
         val effect =
             when (item.effectKind) {
                 PromotionEffectKinds.PERCENT -> PriceEffect.PercentOff(item.effectValue)
                 PromotionEffectKinds.FIXED_PRICE -> PriceEffect.FixedUnitPrice(item.effectValue)
-                else -> return null
+                else -> null
             }
-        val rule =
-            when (item.quantityMode) {
-                PromotionQuantityModes.NONE -> null
-                PromotionQuantityModes.ALL_UNITS -> QuantityRule.AllUnits(item.minQtyMilli)
-                PromotionQuantityModes.NEXT_UNITS -> QuantityRule.NextUnits(item.buyQtyMilli, item.getQtyMilli)
-                else -> return null
-            }
+        val rule = quantityRule(item)
+        val knownMode =
+            item.quantityMode == PromotionQuantityModes.NONE || rule != null
+        if (target == null || effect == null || !knownMode) return null
         val schedule =
             PromotionSchedule(header.startAt, header.endAt, header.daysMask, header.dailyStartMinute, header.dailyEndMinute)
         return Promotion(header.id, header.name, target, effect, schedule, rule)
     }
+
+    private fun quantityRule(item: PromotionItemEntity) =
+        when (item.quantityMode) {
+            PromotionQuantityModes.NONE -> null
+            PromotionQuantityModes.ALL_UNITS -> QuantityRule.AllUnits(item.minQtyMilli)
+            PromotionQuantityModes.NEXT_UNITS -> QuantityRule.NextUnits(item.buyQtyMilli, item.getQtyMilli)
+            else -> null
+        }
 }

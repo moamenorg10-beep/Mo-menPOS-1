@@ -2,6 +2,7 @@ package com.moamen.pos.ui.viewmodel
 
 import com.moamen.pos.data.pricing.CartRepricer
 import com.moamen.pos.data.pricing.PricingRules
+import com.moamen.pos.data.pricing.RepriceContext
 import com.moamen.pos.data.repository.PricingRepository
 import com.moamen.pos.domain.feature.FeatureId
 import kotlinx.coroutines.CoroutineScope
@@ -38,7 +39,7 @@ internal class AutoPricingOperations(
         val wholesale = state.wholesale.value && settings.appSettings.value.enableWholesale
         val customer = state.selectedCustomer.value
         state.cart.update {
-            CartRepricer.reprice(it, active, customer, System.currentTimeMillis(), ZoneId.systemDefault(), wholesale)
+            CartRepricer.reprice(it, active, RepriceContext(customer, System.currentTimeMillis(), ZoneId.systemDefault(), wholesale))
         }
         return state.cart.value != before
     }

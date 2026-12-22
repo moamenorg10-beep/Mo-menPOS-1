@@ -28,8 +28,7 @@ internal object PromotionRules {
     fun applicable(
         line: PricingLine,
         context: PricingContext,
-    ): List<Promotion> =
-        context.promotions.filter { matches(it.target, line) && it.schedule.isActive(context.nowMillis, context.zone) }
+    ): List<Promotion> = context.promotions.filter { matches(it.target, line) && it.schedule.isActive(context.nowMillis, context.zone) }
 
     /** عرض المنتج يسبق عرض تصنيفه، ثم الأكبر خصماً، وعند التعادل الأصغر معرّفاً. */
     fun best(candidates: List<Selected>): Selected? {

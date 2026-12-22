@@ -12,6 +12,7 @@ import java.time.ZoneId
  */
 
 /** نوع هدف القاعدة: منتج بعينه أو تصنيف. */
+
 /** [ALL] لخصومات العميل العامة (بلا منتج ولا تصنيف). */
 enum class TargetKind { PRODUCT, CATEGORY, ALL }
 

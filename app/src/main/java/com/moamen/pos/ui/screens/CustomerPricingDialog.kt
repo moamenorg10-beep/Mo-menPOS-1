@@ -25,6 +25,8 @@ import org.koin.androidx.compose.koinViewModel
 
 private const val MAX_OPTIONS = 5
 
+private const val BASIS_POINTS_PER_PERCENT = 100.0
+
 @Composable
 fun CustomerPricingDialog(onDismiss: () -> Unit) {
     val viewModel: CustomerPricingViewModel = koinViewModel()
@@ -71,7 +73,7 @@ private fun PriceListsSection(viewModel: CustomerPricingViewModel) {
         Text(stringResource(R.string.pricing_allow_promotions), Modifier.weight(1f))
         Switch(selected.allowPromotions, onCheckedChange = { viewModel.setAllowPromotions(selected.id, it) })
     }
-    if (viewModel.wholesaleEnabled()) {
+    if (viewModel.wholesaleEnabled) {
         TextButton(onClick = { viewModel.fillFromWholesale(selected.id) }) {
             Text(stringResource(R.string.pricing_fill_wholesale))
         }
@@ -120,7 +122,7 @@ private fun CustomerSection(viewModel: CustomerPricingViewModel) {
                 ?: categories.firstOrNull { it.id == discount.categoryId }?.name
                 ?: stringResource(R.string.pricing_all_items)
         TextButton(onClick = { viewModel.deleteDiscount(discount.id) }) {
-            Text(stringResource(R.string.pricing_delete_discount, name, discount.percentBasisPoints / 100.0))
+            Text(stringResource(R.string.pricing_delete_discount, name, discount.percentBasisPoints / BASIS_POINTS_PER_PERCENT))
         }
     }
     Text(stringResource(R.string.promotions_product))

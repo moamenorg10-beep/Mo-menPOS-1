@@ -29,50 +29,12 @@ object EscPosHelper {
         currencySymbol: String = DEFAULT_CURRENCY_SYMBOL,
         settings: PrinterSettings? = null,
     ): String {
-        val sdf = AppDateFormatter("yyyy/MM/dd HH:mm", Locale.forLanguageTag("ar"))
-        val dateStr = sdf.format(Date(order.createdAt))
-        val typeLabel =
-            when (order.orderType) {
-                OrderType.DELIVERY -> "دليفري (توصيل)"
-                OrderType.TAKEAWAY -> "سفري"
-                else -> "صالة"
-            }
-
         val sb = StringBuilder()
-        sb.appendLine(EQUALS_LINE)
-        sb.appendLine(centerText(storeName, RECEIPT_TEXT_WIDTH))
-        sb.appendLine(centerText(RECEIPT_TITLE, RECEIPT_TEXT_WIDTH))
-        sb.appendLine(SEPARATOR)
-        sb.appendLine("رقم الفاتورة:  ${order.orderNumber}")
-        sb.appendLine("التاريخ:       $dateStr")
-        sb.appendLine("نوع الطلب:     $typeLabel")
-        settings?.tableNumberFor(order)?.let { sb.appendLine("${settings.tableLabel}:   $it") }
-        sb.appendLine("العميل/الطاولة: ${order.customerName}")
-        if (order.customerPhone.isNotBlank()) sb.appendLine("رقم الهاتف:    ${order.customerPhone}")
-        if (order.customerAddress.isNotBlank()) sb.appendLine("عنوان التوصيل: ${order.customerAddress}")
-        sb.appendLine("طريقة الدفع:   ${getPaymentLabel(order.paymentMethod)}")
+        sb.appendTextHeader(order, storeName, settings)
         sb.appendLine(SEPARATOR)
         sb.appendLine(formatColumns("الصنف والكمية", "السعر", RECEIPT_TEXT_WIDTH))
         sb.appendLine(SEPARATOR)
-        for ((itemIndex, item) in items.withIndex()) {
-            val finalPrice = Money.multiplyPriceByQty(item.unitPrice, item.quantity) - item.discountAmount
-            val price = "${Money.format(finalPrice)} $currencySymbol"
-            if (itemIndex > 0) sb.appendLine(SEPARATOR)
-            for (row in ReceiptLayout.labelAmountRows(
-                ReceiptLayout.itemTitle(item.productName, item.variantName),
-                "× ${item.quantity.formatQty()}",
-                price,
-                RECEIPT_TEXT_WIDTH,
-            )) {
-                sb.appendLine(row)
-            }
-            if (item.promotionName.isNotBlank()) {
-                sb.appendLine("  • ${item.promotionName}")
-            }
-            if (item.discountAmount > 0L) {
-                sb.appendLine("  • (خصم: -${Money.format(item.discountAmount)} $currencySymbol)")
-            }
-        }
+        sb.appendTextItems(items, currencySymbol)
         sb.appendLine(SEPARATOR)
         val itemsSubtotal = items.sumOf { Money.multiplyPriceByQty(it.unitPrice, it.quantity) - it.discountAmount }
         sb.appendLine(formatColumns("مجموع الأصناف:", "${Money.format(itemsSubtotal)} $currencySymbol", RECEIPT_TEXT_WIDTH))
@@ -90,6 +52,59 @@ object EscPosHelper {
         sb.appendLine("================================")
         sb.appendLine(centerText("شكراً لزيارتكم! نتشرف بكم دائماً", RECEIPT_TEXT_WIDTH))
         return sb.toString()
+    }
+
+    private fun StringBuilder.appendTextHeader(
+        order: Order,
+        storeName: String,
+        settings: PrinterSettings?,
+    ) {
+        val sdf = AppDateFormatter("yyyy/MM/dd HH:mm", Locale.forLanguageTag("ar"))
+        val dateStr = sdf.format(Date(order.createdAt))
+        val typeLabel =
+            when (order.orderType) {
+                OrderType.DELIVERY -> "دليفري (توصيل)"
+                OrderType.TAKEAWAY -> "سفري"
+                else -> "صالة"
+            }
+
+        appendLine(EQUALS_LINE)
+        appendLine(centerText(storeName, RECEIPT_TEXT_WIDTH))
+        appendLine(centerText(RECEIPT_TITLE, RECEIPT_TEXT_WIDTH))
+        appendLine(SEPARATOR)
+        appendLine("رقم الفاتورة:  ${order.orderNumber}")
+        appendLine("التاريخ:       $dateStr")
+        appendLine("نوع الطلب:     $typeLabel")
+        settings?.tableNumberFor(order)?.let { appendLine("${settings.tableLabel}:   $it") }
+        appendLine("العميل/الطاولة: ${order.customerName}")
+        if (order.customerPhone.isNotBlank()) appendLine("رقم الهاتف:    ${order.customerPhone}")
+        if (order.customerAddress.isNotBlank()) appendLine("عنوان التوصيل: ${order.customerAddress}")
+        appendLine("طريقة الدفع:   ${getPaymentLabel(order.paymentMethod)}")
+    }
+
+    private fun StringBuilder.appendTextItems(
+        items: List<OrderItem>,
+        currencySymbol: String,
+    ) {
+        for ((itemIndex, item) in items.withIndex()) {
+            val finalPrice = Money.multiplyPriceByQty(item.unitPrice, item.quantity) - item.discountAmount
+            val price = "${Money.format(finalPrice)} $currencySymbol"
+            if (itemIndex > 0) appendLine(SEPARATOR)
+            for (row in ReceiptLayout.labelAmountRows(
+                ReceiptLayout.itemTitle(item.productName, item.variantName),
+                "× ${item.quantity.formatQty()}",
+                price,
+                RECEIPT_TEXT_WIDTH,
+            )) {
+                appendLine(row)
+            }
+            if (item.promotionName.isNotBlank()) {
+                appendLine("  • ${item.promotionName}")
+            }
+            if (item.discountAmount > 0L) {
+                appendLine("  • (خصم: -${Money.format(item.discountAmount)} $currencySymbol)")
+            }
+        }
     }
 
     private const val EQUALS_SEPARATOR = "================================"

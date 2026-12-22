@@ -62,6 +62,13 @@ class PricingSyncTest {
             SyncMergeEngine(dbB).applyIncomingBatch(dbB.openHelper.writableDatabase, JSONObject(json))
 
             val promotion = dbB.posDao().getAllPromotionsSync().single()
-            assertEquals(promotion.id, dbB.posDao().getAllPromotionItemsSync().single().promotionId)
+            assertEquals(
+                promotion.id,
+                dbB
+                    .posDao()
+                    .getAllPromotionItemsSync()
+                    .single()
+                    .promotionId,
+            )
         }
 }

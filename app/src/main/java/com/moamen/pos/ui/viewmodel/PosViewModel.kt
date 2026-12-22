@@ -133,7 +133,8 @@ class PosViewModel(
     internal val tax = TaxCartOperations.create(viewModelScope, taxRepository, cartState, permissions, _appSettings, application)
 
     // العروض وقوائم الأسعار وخصومات العميل تُطبَّق على السلة تلقائياً
-    private val autoPricing = AutoPricingOperations(viewModelScope, dependencies.pricingRepository, cartState, settingsState).also { it.start() }
+    private val autoPricing =
+        AutoPricingOperations(viewModelScope, dependencies.pricingRepository, cartState, settingsState).also { it.start() }
 
     /** الإرسال للمطبخ بدفعات والإلغاء بعد الإرسال (المرحلة 5). */
     internal val kitchen get() = cartOps.kitchen

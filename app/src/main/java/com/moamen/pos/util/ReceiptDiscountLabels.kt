@@ -28,3 +28,11 @@ fun receiptDiscountRows(
     val manual = items.sumOf { it.discountAmount - it.promotionDiscountAmount - it.customerDiscountAmount }
     return (promotions + (labels.customer to customer) + (labels.manual to manual)).filter { it.second > 0L }
 }
+
+/** صفوف خصومات البنود إن كان صف الخصم ظاهراً في إعدادات الطباعة. */
+internal fun PrinterSettings.shownDiscountRows(items: List<OrderItem>): List<Pair<String, Long>> =
+    if (showDiscountRow) {
+        receiptDiscountRows(items, discountLabels)
+    } else {
+        emptyList()
+    }

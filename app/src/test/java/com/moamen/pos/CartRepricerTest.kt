@@ -10,6 +10,7 @@ import com.moamen.pos.data.model.PromotionQuantityModes
 import com.moamen.pos.data.model.SavedPricing
 import com.moamen.pos.data.pricing.CartRepricer
 import com.moamen.pos.data.pricing.PricingRules
+import com.moamen.pos.data.pricing.RepriceContext
 import org.junit.Assert.assertEquals
 import org.junit.Test
 import java.time.ZoneId
@@ -28,7 +29,9 @@ class CartRepricerTest {
             itemDiscountValue = 50.0,
         )
 
-    private fun reprice(cart: List<CartItem>) = CartRepricer.reprice(cart, rules, null, 0L, ZoneId.of("UTC"))
+    private fun at(wholesale: Boolean = false) = RepriceContext(null, 0L, ZoneId.of("UTC"), wholesale)
+
+    private fun reprice(cart: List<CartItem>) = CartRepricer.reprice(cart, rules, at())
 
     @Test
     fun manualDiscountAppliesAfterPromotionAndRepricingIsStable() {
@@ -51,8 +54,7 @@ class CartRepricerTest {
                 auto = AutoPricing(listUnitPrice = 3_000, saved = saved),
             )
 
-        fun edited(quantity: Long) =
-            CartRepricer.reprice(listOf(item.copy(quantity = quantity)), PricingRules(), null, 0L, ZoneId.of("UTC")).single()
+        fun edited(quantity: Long) = CartRepricer.reprice(listOf(item.copy(quantity = quantity)), PricingRules(), at()).single()
 
         assertEquals(6_000L, edited(3000).subtotal)
         assertEquals(6_000L, edited(2000).subtotal)
@@ -79,7 +81,7 @@ class CartRepricerTest {
             )
         val product = Product(id = 5, name = "x", price = 3_000)
         val cart = listOf(CartItem(product = product, quantity = 2000), CartItem(product = product, quantity = 1000))
-        val priced = CartRepricer.reprice(cart, offer, null, 0L, ZoneId.of("UTC"))
+        val priced = CartRepricer.reprice(cart, offer, at())
         assertEquals(6_000L, priced.sumOf { it.subtotal })
     }
 
@@ -87,8 +89,7 @@ class CartRepricerTest {
     fun wholesaleUsesTheProductWholesalePriceOnlyWhenOn() {
         val cart = listOf(CartItem(product = Product(id = 7, name = "y", price = 5_000, wholesalePrice = 4_000), quantity = 1000))
 
-        fun total(on: Boolean) =
-            CartRepricer.reprice(cart, PricingRules(), null, 0L, ZoneId.of("UTC"), on).single().subtotal
+        fun total(on: Boolean) = CartRepricer.reprice(cart, PricingRules(), at(on)).single().subtotal
 
         assertEquals(4_000L, total(true))
         assertEquals(5_000L, total(false))

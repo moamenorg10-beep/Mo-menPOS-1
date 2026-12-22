@@ -376,9 +376,11 @@ data class CartItem(
     /** السعر قبل أي تعديل يدوي؛ للبند المحفوظ هو ما حُفظ معه أول مرة. */
     private fun originalUnitPriceSnapshot(): Long {
         val saved = auto.saved
-        if (manualUnitPrice == null) return saved?.originalUnitPrice ?: 0L
-        if (saved == null) return (variant?.price ?: product.price) + addonsPrice
-        return saved.originalUnitPrice.takeIf { it > 0L } ?: saved.unitPrice
+        return when {
+            manualUnitPrice == null -> saved?.originalUnitPrice ?: 0L
+            saved == null -> (variant?.price ?: product.price) + addonsPrice
+            else -> saved.originalUnitPrice.takeIf { it > 0L } ?: saved.unitPrice
+        }
     }
 
     /** أسماء الإضافات مجمعة للتخزين مع بند الفاتورة. */

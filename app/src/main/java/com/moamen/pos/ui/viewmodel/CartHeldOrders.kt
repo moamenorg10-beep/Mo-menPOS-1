@@ -1,15 +1,15 @@
 package com.moamen.pos.ui.viewmodel
 
 import com.moamen.pos.R
-import com.moamen.pos.data.model.SavedPricing
-import com.moamen.pos.data.model.OrderItem
 import com.moamen.pos.data.model.AutoPricing
 import com.moamen.pos.data.model.CartItem
 import com.moamen.pos.data.model.HeldInvoice
 import com.moamen.pos.data.model.HeldInvoiceWithDetails
 import com.moamen.pos.data.model.Order
+import com.moamen.pos.data.model.OrderItem
 import com.moamen.pos.data.model.OrderType
 import com.moamen.pos.data.model.Product
+import com.moamen.pos.data.model.SavedPricing
 import com.moamen.pos.data.model.TableNumbers
 import com.moamen.pos.domain.permission.ActionPermission
 import com.moamen.pos.util.SoundHelper
@@ -169,47 +169,7 @@ internal fun CartOperations.loadOrderForEdit(
     // تعديل فاتورة مدفوعة عملية حساسة: صلاحية «تعديل فاتورة» أو إذن مدير لهذه الفاتورة (يُفحص هنا لا في الواجهة فقط)
     if (!permissions.authorize(ActionPermission.INVOICE_EDIT, order.id)) return
     scope.launch {
-        val items = lookups.getOrderItemsForOrderSync(order.id)
-        val allProds = repository.getAllProductsSync()
-        val allAddonsList = allProductAddons()
-        val newCart = mutableListOf<CartItem>()
-        for (item in items) {
-            val prod =
-                allProds.firstOrNull { it.id == item.productId } ?: Product(
-                    id = item.productId,
-                    name = item.productName,
-                    categoryId = null,
-                    price = item.unitPrice,
-                )
-            val addons = item.addonNames.mapNotNull { n -> allAddonsList.firstOrNull { it.name == n } }
-            newCart.add(
-                CartItem(
-                    product = prod,
-                    quantity = item.quantity,
-                    itemDiscountType = item.discountType,
-                    itemDiscountValue = item.discountValue,
-                    itemNote = item.itemNote,
-                    selectedAddons = addons,
-                    variant = item.variantId?.let { repository.getProductVariant(it) },
-                    // العرض المحفوظ لا يُلغى إلا إذا لم تعد شروطه متحققة (SavedLineRepricer)
-                    auto =
-                        AutoPricing(
-                            listUnitPrice = item.unitPrice - addons.sumOf { it.price },
-                            promotionId = item.promotionId,
-                            promotionName = item.promotionName,
-                            promotionRule = item.promotionRule,
-                            promotionDiscount = item.promotionDiscountAmount,
-                            customerDiscount = item.customerDiscountAmount,
-                            saved = item.savedPricing(order.customerId?.takeIf { it > 0 }),
-                        ),
-                    kitchenBatch = item.kitchenBatch,
-                    kitchenStatus = item.kitchenStatus,
-                    kitchenSentAt = item.kitchenSentAt,
-                    kitchenReadyAt = item.kitchenReadyAt,
-                    kitchenCancelledAt = item.kitchenCancelledAt,
-                ),
-            )
-        }
+        val newCart = cartItemsForEdit(order)
         state.wholesale.value = false
         _cart.value = newCart
         _customerPhone.value = order.customerPhone
@@ -231,6 +191,51 @@ internal fun CartOperations.loadOrderForEdit(
         _editingOrderId.value = order.id
         onSuccess()
     }
+}
+
+private suspend fun CartOperations.cartItemsForEdit(order: Order): MutableList<CartItem> {
+    val items = lookups.getOrderItemsForOrderSync(order.id)
+    val allProds = repository.getAllProductsSync()
+    val allAddonsList = allProductAddons()
+    val newCart = mutableListOf<CartItem>()
+    for (item in items) {
+        val prod =
+            allProds.firstOrNull { it.id == item.productId } ?: Product(
+                id = item.productId,
+                name = item.productName,
+                categoryId = null,
+                price = item.unitPrice,
+            )
+        val addons = item.addonNames.mapNotNull { n -> allAddonsList.firstOrNull { it.name == n } }
+        newCart.add(
+            CartItem(
+                product = prod,
+                quantity = item.quantity,
+                itemDiscountType = item.discountType,
+                itemDiscountValue = item.discountValue,
+                itemNote = item.itemNote,
+                selectedAddons = addons,
+                variant = item.variantId?.let { repository.getProductVariant(it) },
+                // العرض المحفوظ لا يُلغى إلا إذا لم تعد شروطه متحققة (SavedLineRepricer)
+                auto =
+                    AutoPricing(
+                        listUnitPrice = item.unitPrice - addons.sumOf { it.price },
+                        promotionId = item.promotionId,
+                        promotionName = item.promotionName,
+                        promotionRule = item.promotionRule,
+                        promotionDiscount = item.promotionDiscountAmount,
+                        customerDiscount = item.customerDiscountAmount,
+                        saved = item.savedPricing(order.customerId?.takeIf { it > 0 }),
+                    ),
+                kitchenBatch = item.kitchenBatch,
+                kitchenStatus = item.kitchenStatus,
+                kitchenSentAt = item.kitchenSentAt,
+                kitchenReadyAt = item.kitchenReadyAt,
+                kitchenCancelledAt = item.kitchenCancelledAt,
+            ),
+        )
+    }
+    return newCart
 }
 
 private fun OrderItem.savedPricing(customerId: Long?): SavedPricing =
