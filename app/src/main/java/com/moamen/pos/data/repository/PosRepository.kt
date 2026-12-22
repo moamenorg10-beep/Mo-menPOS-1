@@ -111,10 +111,8 @@ class PosRepository(
         customerId: Long,
         amount: Long,
         method: String,
-        note: String = "",
-        userId: Long? = null,
-        invoices: Set<Long> = emptySet(),
-    ): Long = dao.executeCustomerPaymentTransaction(customerId, amount, method, note, userId, chosenInvoices = invoices)
+        details: DebtPaymentDetails = DebtPaymentDetails(),
+    ): Long = with(details) { dao.executeCustomerPaymentTransaction(customerId, amount, method, note, userId, chosenInvoices = invoices) }
 
     val allSuppliers: Flow<List<Supplier>> = dao.getAllSuppliers()
     val allPurchaseInvoices: Flow<List<PurchaseInvoice>> = dao.getAllPurchaseInvoices()

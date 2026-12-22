@@ -45,7 +45,6 @@
     "app/src/main/java/com/moamen/pos/sync/SyncMergeEngine.kt": 1,
     "app/src/main/java/com/moamen/pos/sync/SyncModels.kt": 3,
     "app/src/main/java/com/moamen/pos/sync/SyncSwitchPolicy.kt": 4,
-    "app/src/main/java/com/moamen/pos/ui/components/ResponsiveDialog.kt": 2,
     "app/src/main/java/com/moamen/pos/ui/components/SearchableDropdown.kt": 6,
     "app/src/main/java/com/moamen/pos/ui/screens/ActivationScreen.kt": 7,
     "app/src/main/java/com/moamen/pos/ui/screens/ActivationSupport.kt": 5,

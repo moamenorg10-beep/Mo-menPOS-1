@@ -129,8 +129,9 @@ interface CreditLedgerDao {
         val payments = ledger.payments.associateBy { it.id }
         val invoices = ledger.invoices.associateBy { it.orderId }
         for (share in shares) {
-            val payment = payments[share.paymentId] ?: continue
-            val invoice = invoices[share.orderId] ?: continue
+            val payment = payments[share.paymentId]
+            val invoice = invoices[share.orderId]
+            if (payment == null || invoice == null) continue
             insertAllocation(
                 CustomerPaymentAllocation(
                     customerPaymentId = share.paymentId,

@@ -24,8 +24,10 @@ internal fun customEntries(state: String): Map<Long, String> =
             id to entry.substringAfter(VALUE_SEPARATOR)
         }.toMap()
 
-private fun encode(entries: Map<Long, String>): String =
-    entries.entries.joinToString(ENTRY_SEPARATOR) { "${it.key}$VALUE_SEPARATOR${it.value}" }
+private fun encode(entries: Map<Long, String>): String {
+    val pairs = entries.entries.map { (id, text) -> "$id$VALUE_SEPARATOR$text" }
+    return pairs.joinToString(ENTRY_SEPARATOR)
+}
 
 /** ناتج قراءة الخانات: null في [payments] عند وجود مبلغ غير صالح. */
 internal data class CustomInput(

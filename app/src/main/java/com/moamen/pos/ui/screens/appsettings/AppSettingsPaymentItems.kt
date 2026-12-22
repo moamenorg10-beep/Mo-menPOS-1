@@ -25,7 +25,12 @@ import com.moamen.pos.ui.screens.PaymentTypesDialog
 import com.moamen.pos.util.AppSettings
 import com.moamen.pos.util.Money
 
-private val ROUNDING_STEPS = listOf(0L, 5L, 25L, 50L, 100L)
+private const val NO_ROUNDING = 0L
+private const val STEP_FIVE = 5L
+private const val STEP_QUARTER = 25L
+private const val STEP_HALF = 50L
+private const val STEP_WHOLE = 100L
+private val ROUNDING_STEPS = listOf(NO_ROUNDING, STEP_FIVE, STEP_QUARTER, STEP_HALF, STEP_WHOLE)
 
 /** طرق الدفع الإضافية وتقريب المبلغ النهائي (المرحلة 4). */
 @Composable

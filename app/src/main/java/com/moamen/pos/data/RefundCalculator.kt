@@ -15,8 +15,10 @@ object RefundCalculator {
     fun calculateRefundAmountExcludingTax(
         order: Order,
         refundAmount: Long,
-    ): Long =
-        calculateRefundAmountExcludingTax(order.totalAmount - order.roundingAdjustment, order.deliveryFee, order.taxAmount, refundAmount)
+    ): Long {
+        val goodsTotal = order.totalAmount - order.roundingAdjustment
+        return calculateRefundAmountExcludingTax(goodsTotal, order.deliveryFee, order.taxAmount, refundAmount)
+    }
 
     /** نفس الحساب من أرقام الطلب مباشرة (تقارير SQL لا تحمّل الطلب كاملاً). */
     fun calculateRefundAmountExcludingTax(

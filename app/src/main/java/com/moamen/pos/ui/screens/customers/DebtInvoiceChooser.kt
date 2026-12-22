@@ -14,13 +14,6 @@ import com.moamen.pos.R
 import com.moamen.pos.util.Money
 import com.moamen.pos.util.invoiceNumberLtr
 
-/** فاتورة آجلة مفتوحة كما تُعرض في نافذة السداد. */
-data class OpenDebtInvoice(
-    val orderId: Long,
-    val orderNumber: String,
-    val remaining: Long,
-)
-
 @Composable
 internal fun DebtInvoiceChooser(
     invoices: List<OpenDebtInvoice>,

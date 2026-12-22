@@ -46,6 +46,11 @@ fun LazyListScope.customerProfileOrderItems(
     val shown =
         if (uiState?.unpaidOnly == true) customerOrders.filter { (remaining[it.id] ?: 0L) > 0L } else customerOrders
     items(shown, key = { LazyKeys.order(it.id) }) { order ->
+        val remainingText =
+            remaining[order.id]
+                ?.takeIf { it > 0L }
+                ?.let { " • " + stringResource(R.string.invoice_remaining, Money.format(it)) }
+                .orEmpty()
         ProfileRecordRow(
             icon = Icons.AutoMirrored.Filled.ReceiptLong,
             tone = PosPrimary,
@@ -63,7 +68,7 @@ fun LazyListScope.customerProfileOrderItems(
                         }
                     ).toString(),
                 ) +
-                    (remaining[order.id]?.takeIf { it > 0L }?.let { " • " + stringResource(R.string.invoice_remaining, Money.format(it)) } ?: ""),
+                    remainingText,
             amount = "${Money.format(order.totalAmount)} $currencySymbol",
             amountColor = PosSuccess,
             onClick = { onOrderClick(order) },
