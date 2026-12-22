@@ -10,6 +10,7 @@ import com.moamen.pos.R
 import com.moamen.pos.data.model.PaymentType
 import com.moamen.pos.domain.payments.CustomPayment
 import com.moamen.pos.domain.payments.PaymentLines
+import com.moamen.pos.ui.icons.AccountBalanceWallet
 import com.moamen.pos.util.Money
 
 private const val ENTRY_SEPARATOR = ";"
