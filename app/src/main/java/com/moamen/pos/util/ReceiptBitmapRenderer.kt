@@ -443,7 +443,6 @@ object ReceiptBitmapRenderer {
             val xQty = xName - wQty
             val xPrice = xQty - wPrice
             val xTotal = left
-
             class Row(
                 val title: StaticLayout,
                 val extras: List<StaticLayout>,
@@ -469,6 +468,7 @@ object ReceiptBitmapRenderer {
                             if (settings.receiptShowAddons && item.addonNames.isNotEmpty()) {
                                 add("+ " + item.addonNames.joinToString("، "))
                             }
+                            item.promotionName.takeIf { it.isNotBlank() }?.let { add(it) }
                             if (settings.receiptShowItemDiscount && item.discountAmount > 0L) {
                                 add("خصم: -${plain(item.discountAmount)}")
                             }
@@ -548,12 +548,12 @@ object ReceiptBitmapRenderer {
 
             val totals =
                 buildList {
+                    if (settings.showDiscountRow) receiptDiscountRows(items, settings.discountLabels).forEach { add(TotalRow(it.first + ":", money(it.second))) }
                     if (settings.showDiscountRow) add(TotalRow("الخصم:", money(order.discountAmount)))
                     if (settings.showTaxRow) receiptTaxLines(order, items, "الضريبة:").forEach { add(TotalRow(it.label, money(it.amount))) }
                     if (order.deliveryFee > 0L) add(TotalRow("التوصيل:", money(order.deliveryFee)))
                     add(TotalRow("الإجمالي:", money(order.totalAmount), highlight = true))
                 }
-
             val hasThanks = settings.footerMessage.isNotBlank()
             val boxW = if (hasThanks) inner * 0.60f else inner
             val boxL = right - boxW

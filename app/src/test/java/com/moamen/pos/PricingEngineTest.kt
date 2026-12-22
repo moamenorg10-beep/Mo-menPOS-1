@@ -317,4 +317,19 @@ class PricingEngineTest {
         assertEquals(2000L, priced.discounts.customer)
         assertEquals(8000L, priced.netAmount)
     }
+
+    @Test
+    fun quantityOfferCombinesDifferentPricesAndDiscountsTheCheapestUnit() {
+        val offer = percent(1, PricingTarget.product(1), 10_000, QuantityRule.NextUnits(2000, 1000))
+        val lines = listOf(line(id = 1, qty = 2000, unit = 5000), line(id = 2, unit = 3000))
+        val priced = PricingEngine.price(lines, context(offer)).lines
+        assertEquals(listOf(0L, 3000L), priced.map { it.discounts.promotion })
+    }
+
+    @Test
+    fun fixedPriceOfferStillChargesTheAddons() {
+        val offer = Promotion(1, "p", PricingTarget.category(7), PriceEffect.FixedUnitPrice(4000))
+        val withAddons = line(category = 7, unit = 8000).copy(addonsUnitPrice = 2000)
+        assertEquals(6000L, priceOne(withAddons, context(offer)).netAmount)
+    }
 }

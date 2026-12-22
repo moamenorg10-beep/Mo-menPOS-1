@@ -43,6 +43,9 @@ data class DiscountOrderRow(
     val customerName: String,
     val orderDiscount: Long,
     val itemDiscount: Long,
+    /** جزءان من [itemDiscount] حسب المصدر الآلي. */
+    val promotionDiscount: Long = 0L,
+    val customerDiscount: Long = 0L,
 )
 
 /** فاتورة مبيعات فيها جزء آجل. */

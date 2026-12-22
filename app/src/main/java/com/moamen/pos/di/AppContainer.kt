@@ -7,6 +7,7 @@ import com.moamen.pos.data.repository.CustomerContactsRepository
 import com.moamen.pos.data.repository.ExportRepository
 import com.moamen.pos.data.repository.LookupRepository
 import com.moamen.pos.data.repository.PosRepository
+import com.moamen.pos.data.repository.PricingRepository
 import com.moamen.pos.data.repository.ReportRepository
 import com.moamen.pos.data.repository.TaxRepository
 
@@ -17,6 +18,7 @@ class AppContainer private constructor(
     val customerContactsRepository: CustomerContactsRepository,
     val lookupRepository: LookupRepository,
     val taxRepository: TaxRepository,
+    val pricingRepository: PricingRepository,
     val exportRepository: ExportRepository,
     val databaseMaintenance: DatabaseMaintenance,
 ) {
@@ -31,6 +33,7 @@ class AppContainer private constructor(
                 customerContactsRepository = CustomerContactsRepository(database.customerContactsDao()),
                 lookupRepository = LookupRepository(dao),
                 taxRepository = TaxRepository(dao),
+                pricingRepository = PricingRepository(dao),
                 exportRepository = ExportRepository(dao),
                 databaseMaintenance = DatabaseMaintenance(database),
             )

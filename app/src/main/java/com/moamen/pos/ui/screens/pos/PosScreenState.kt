@@ -31,6 +31,7 @@ class PosScreenState(
     var showPaymentSplitDialog by mutableStateOf(false)
     var showClearCartConfirmation by mutableStateOf(false)
     var selectedItemForDiscount by mutableStateOf<CartItem?>(null)
+    var selectedItemForPrice by mutableStateOf<CartItem?>(null)
     var selectedItemForNote by mutableStateOf<CartItem?>(null)
 
     var customerNameInput by mutableStateOf("عميل نقدي عام")

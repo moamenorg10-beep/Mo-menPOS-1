@@ -26,6 +26,7 @@ enum class FeatureId {
     SYNC,
     AUTO_BACKUP,
     CALLER_ID,
+    PRICING_RULES,
 }
 
 /** أدنى مستوى خطة تُتاح فيه الوحدة. */

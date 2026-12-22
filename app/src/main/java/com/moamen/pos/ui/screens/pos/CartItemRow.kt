@@ -56,6 +56,8 @@ fun ArabicCartItemRow(
     onRemove: () -> Unit,
     onDiscountClick: () -> Unit = {},
     onNoteClick: () -> Unit = {},
+    /** null = سعر هذا البند لا يُعدَّل. */
+    onPriceClick: (() -> Unit)? = null,
 ) {
     Column(
         modifier =
@@ -113,6 +115,14 @@ fun ArabicCartItemRow(
                     fontSize = 11.5.sp,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
+                if (onPriceClick != null) {
+                    Text(
+                        text = stringResource(R.string.price_override_button),
+                        fontSize = 11.5.sp,
+                        color = PosPrimary,
+                        modifier = Modifier.clickable(onClick = onPriceClick).padding(vertical = 4.dp),
+                    )
+                }
             }
 
             Spacer(modifier = Modifier.width(8.dp))

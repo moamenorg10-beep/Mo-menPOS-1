@@ -61,6 +61,8 @@ internal class CheckoutOperations(
     private val receiptSettings: () -> PrinterSettings,
     private val cashierNameFor: suspend (Order) -> String,
     private val currentUserId: () -> Long?,
+    /** يعيد تسعير السلة قبل الحفظ؛ true إن تغيّرت الأسعار. */
+    private val repriceCart: () -> Boolean,
 ) {
     private val draftState = cartState
 
@@ -110,11 +112,14 @@ internal class CheckoutOperations(
             var failureMessage: String? = null
             try {
                 // الأصناف الملغية بعد إرسالها للمطبخ بتفضل ظاهرة في السلة بس ما بتدخلش الفاتورة (المرحلة 5)
+                val pricesChanged = repriceCart()
                 val currentCart = KitchenBatches.activeLines(_cart.value)
                 val customerId = _selectedCustomer.value?.id
                 val gateSettings = appSettings()
                 val paidPartsCount = listOf(cashPaid, cardPaid, qrPaid).count { it > 0L }
-                if (currentCart.isEmpty()) {
+                if (pricesChanged) {
+                    failureMessage = context.getString(R.string.checkout_prices_changed)
+                } else if (currentCart.isEmpty()) {
                     failureMessage = "السلة فارغة."
                 } else if (creditAmount > 0 && !features.isOn(FeatureId.CREDIT_SALES, gateSettings)) {
                     failureMessage = "البيع الآجل معطّل من الإعدادات."
@@ -226,6 +231,7 @@ internal class CheckoutOperations(
                             _tableNumber.value = null
                             _prepSecondsOverride.value = null
                             draftState.clearTaxExempt()
+                            draftState.wholesale.value = false
                             _lastCheckoutReceipt.value = null
                             // مسح المسودة فوراً مع نجاح الدفع (مش بعد تأخير الحفظ التلقائي): الفاتورة المدفوعة ما ترجعش سلة مفتوحة
                             draftState.draftClear()

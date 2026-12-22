@@ -5,9 +5,11 @@ import com.moamen.pos.data.model.ProductView
 import com.moamen.pos.data.model.StockItem
 import com.moamen.pos.ui.screens.AboutAppDialog
 import com.moamen.pos.ui.screens.CancelInvoiceDialog
+import com.moamen.pos.ui.screens.CustomerPricingDialog
 import com.moamen.pos.ui.screens.EditInvoiceDialog
 import com.moamen.pos.ui.screens.HelpSupportDialog
 import com.moamen.pos.ui.screens.LicenseActivationDialog
+import com.moamen.pos.ui.screens.PromotionsDialog
 import com.moamen.pos.ui.screens.TaxSettingsDialog
 import com.moamen.pos.ui.viewmodel.PosViewModel
 
@@ -50,6 +52,14 @@ fun DashboardDialogsHost(
             onNavigateToPurchases = { onNavigate("purchases") },
             onDismiss = { uiState.showEditInvoiceDialog = false },
         )
+    }
+
+    if (uiState.showCustomerPricingDialog) {
+        CustomerPricingDialog(onDismiss = { uiState.showCustomerPricingDialog = false })
+    }
+
+    if (uiState.showPromotionsDialog) {
+        PromotionsDialog(onDismiss = { uiState.showPromotionsDialog = false })
     }
 
     if (uiState.showTaxSettingsDialog) {

@@ -40,6 +40,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.moamen.pos.domain.permission.ActionPermission
 import com.moamen.pos.R
 import com.moamen.pos.data.model.CartItem
 import com.moamen.pos.data.model.Customer
@@ -254,6 +255,19 @@ fun PosProductDialogs(
                 viewModel.removeItemDiscount(targetItem.product.id, targetItem.variant?.id)
             },
             onDismiss = { uiState.selectedItemForDiscount = null },
+        )
+    }
+
+    uiState.selectedItemForPrice?.let { targetItem ->
+        PriceOverrideDialog(
+            onSave = { price ->
+                uiState.selectedItemForPrice = null
+                val needed = if (price == null) emptySet() else setOf(ActionPermission.PRICE_OVERRIDE)
+                overrideGate.run(overrideGate.viewModel.missing(needed)) {
+                    viewModel.setPriceOverride(targetItem.product.id, targetItem.variant?.id, price)
+                }
+            },
+            onDismiss = { uiState.selectedItemForPrice = null },
         )
     }
 

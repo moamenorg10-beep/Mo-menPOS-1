@@ -222,6 +222,26 @@ fun LazyListScope.DashboardDrawerSystemSection(
         )
 
         MposDrawerRow(
+            title = stringResource(R.string.promotions_title),
+            icon = Icons.Default.Calculate,
+            testTag = "drawer_promotions",
+            onClick = {
+                scope.launch { drawerState.close() }
+                uiState.showPromotionsDialog = true
+            },
+        )
+
+        MposDrawerRow(
+            title = stringResource(R.string.pricing_title),
+            icon = Icons.Default.Calculate,
+            testTag = "drawer_customer_pricing",
+            onClick = {
+                scope.launch { drawerState.close() }
+                uiState.showCustomerPricingDialog = true
+            },
+        )
+
+        MposDrawerRow(
             title = stringResource(R.string.dashboard_drawer_sections_11),
             icon = Icons.Default.VpnKey,
             testTag = "drawer_license",

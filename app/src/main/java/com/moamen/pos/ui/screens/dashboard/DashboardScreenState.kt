@@ -13,6 +13,8 @@ class DashboardScreenState {
     var showCancelInvoiceDialog by mutableStateOf(false)
     var showEditInvoiceDialog by mutableStateOf(false)
     var showTaxSettingsDialog by mutableStateOf(false)
+    var showPromotionsDialog by mutableStateOf(false)
+    var showCustomerPricingDialog by mutableStateOf(false)
     var showLicenseDialog by mutableStateOf(false)
     var showHelpDialog by mutableStateOf(false)
     var showAboutDialog by mutableStateOf(false)

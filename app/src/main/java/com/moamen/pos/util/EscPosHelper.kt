@@ -66,6 +66,9 @@ object EscPosHelper {
             )) {
                 sb.appendLine(row)
             }
+            if (item.promotionName.isNotBlank()) {
+                sb.appendLine("  • ${item.promotionName}")
+            }
             if (item.discountAmount > 0L) {
                 sb.appendLine("  • (خصم: -${Money.format(item.discountAmount)} $currencySymbol)")
             }

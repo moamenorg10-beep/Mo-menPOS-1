@@ -150,6 +150,24 @@ class ActionPermissionEnforcementTest {
     }
 
     @Test
+    fun cashierWithoutPriceOverridePermissionCannotChangeThePrice() =
+        runTest {
+            enforce()
+            addUser(10, "cash", UserRole.CASHIER, permissions = emptySet())
+            loginAs("cash")
+            pos.addToCart(product.copy(priceChangeAllowed = true), playSound = false)
+            settleUntil { pos.cart.value.isNotEmpty() }
+
+            assertFalse(pos.setPriceOverride(product.id, null, 5_000L))
+            assertEquals(
+                product.price,
+                pos.cart.value
+                    .single()
+                    .unitEffectivePrice,
+            )
+        }
+
+    @Test
     fun withTheSwitchOffACashierStillDiscountsAsBefore() =
         runTest {
             addUser(10, "cash", UserRole.CASHIER, permissions = emptySet())

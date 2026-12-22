@@ -20,7 +20,9 @@ import com.moamen.pos.ui.viewmodel.OrdersViewModel
 import com.moamen.pos.ui.viewmodel.PartiesViewModel
 import com.moamen.pos.ui.viewmodel.PosViewModel
 import com.moamen.pos.ui.viewmodel.PosViewModelDependencies
+import com.moamen.pos.ui.viewmodel.CustomerPricingViewModel
 import com.moamen.pos.ui.viewmodel.ProductsViewModel
+import com.moamen.pos.ui.viewmodel.PromotionsViewModel
 import com.moamen.pos.ui.viewmodel.ReorderViewModel
 import com.moamen.pos.ui.viewmodel.ReportsViewModel
 import com.moamen.pos.ui.viewmodel.ReturnsViewModel
@@ -48,6 +50,7 @@ val appModule =
         single { get<AppContainer>().lookupRepository }
         single { get<AppContainer>().customerContactsRepository }
         single { get<AppContainer>().taxRepository }
+        single { get<AppContainer>().pricingRepository }
         single { get<AppContainer>().reportRepository }
         single { SessionState() }
         single { CartState() }
@@ -76,6 +79,7 @@ val appModule =
                     lookups = get(),
                     customerContactsRepository = get(),
                     taxRepository = get(),
+                    pricingRepository = get(),
                 ),
                 get(),
                 get(),
@@ -83,6 +87,8 @@ val appModule =
                 get(),
             )
         }
+        viewModel { PromotionsViewModel(get(), get(), get(), get()) }
+        viewModel { CustomerPricingViewModel(get(), get(), get(), get()) }
         viewModel { ReturnsViewModel(androidApplication(), get(), get<AppContainer>().lookupRepository, get(), get()) }
         viewModel { SessionViewModel(androidApplication(), get(), get(), get()) }
         viewModel { OrdersViewModel(get()) }

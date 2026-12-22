@@ -196,9 +196,11 @@ data class OrderItem(
     /** العرض الذي أثّر في البند (لقطة). بلا مفتاح أجنبي في Room؛ المزامنة تحوّله إلى uuid. null = بلا عرض. */
     val promotionId: Long? = null,
     @ColumnInfo(defaultValue = "") val promotionName: String = "",
-    /** خصم العروض الآلي بالقرش، منفصل عن الخصم اليدوي [discountAmount]. */
+    /** لقطة شرط العرض وأثره، لفحصه عند تعديل الفاتورة (انظر PromotionRuleCodec). */
+    @ColumnInfo(defaultValue = "") val promotionRule: String = "",
+    /** خصم العروض الآلي بالقرش؛ جزء من [discountAmount] (إجمالي خصم البند) للتفصيل في التقارير. */
     @ColumnInfo(defaultValue = "0") val promotionDiscountAmount: Long = 0L,
-    /** خصم العميل أو مجموعته الآلي بالقرش، منفصل عن الخصم اليدوي. */
+    /** خصم العميل أو مجموعته الآلي بالقرش؛ جزء من [discountAmount]. */
     @ColumnInfo(defaultValue = "0") val customerDiscountAmount: Long = 0L,
 ) {
     /** للبند لقطة ضريبة (فاتورة أُنشئت بعد نموذج الضريبة المتعدد). */
@@ -246,6 +248,34 @@ data class OrderItemIngredient(
     val ingredientId: Long get() = stockItemId
 }
 
+/** تسعير بند كما حُفظ في الفاتورة، مرجعاً لإعادة فحص شروط العرض عند تعديلها. */
+data class SavedPricing(
+    val quantity: Long,
+    val unitPrice: Long,
+    val promotionId: Long?,
+    val promotionName: String,
+    val promotionRule: String,
+    val promotionDiscount: Long,
+    val customerDiscount: Long,
+    val customerId: Long?,
+    val originalUnitPrice: Long,
+)
+
+/** نتيجة التسعير الآلي لبند السلة، بالقرش. [listUnitPrice] سعر قائمة العميل بدل سعر المنتج (null = لا قائمة). */
+data class AutoPricing(
+    val listUnitPrice: Long? = null,
+    val promotionId: Long? = null,
+    val promotionName: String = "",
+    val promotionDiscount: Long = 0L,
+    val customerDiscount: Long = 0L,
+    /** لقطة شرط العرض المطبَّق (انظر PromotionRuleCodec). */
+    val promotionRule: String = "",
+    /** غير null = بند من فاتورة محفوظة: يُعاد حسابه من لقطته لا من قواعد اليوم. */
+    val saved: SavedPricing? = null,
+) {
+    val discount: Long get() = promotionDiscount + customerDiscount
+}
+
 data class CartItem(
     val product: Product,
     val quantity: Long = 1000L, // In milli-units (1.0 = 1000L)
@@ -266,6 +296,10 @@ data class CartItem(
     val kitchenReadyAt: Long? = null,
     /** السطر اتلغى بعد إرساله للمطبخ: بيفضل ظاهر ملغي في الطلب المفتوح وما بيدخلش في الإجمالي ولا في الفاتورة. */
     val kitchenCancelledAt: Long? = null,
+    /** التسعير الآلي (قائمة أسعار، عرض، خصم عميل). يُعاد حسابه من القواعد ولا يُحفظ مع المسودة. */
+    val auto: AutoPricing = AutoPricing(),
+    /** سعر وحدة عدّله المستخدم (قبل الإضافات) بالقرش. يلغي التسعير الآلي للبند. null = بلا تعديل. */
+    val manualUnitPrice: Long? = null,
 ) {
     /** اتبعت للمطبخ في دفعة؟ */
     val isSent: Boolean get() = kitchenBatch > 0
@@ -275,7 +309,7 @@ data class CartItem(
 
     val addonsPrice: Long get() = selectedAddons.sumOf { it.price }
     val addonsCost: Long get() = selectedAddons.sumOf { it.costPrice }
-    val unitEffectivePrice: Long get() = (variant?.price ?: product.price) + addonsPrice
+    val unitEffectivePrice: Long get() = (manualUnitPrice ?: auto.listUnitPrice ?: variant?.price ?: product.price) + addonsPrice
     val unitEffectiveCost: Long get() = foodCost + addonsCost
 
     /** متطلبات مخزون الإضافات للوحدة الواحدة: stockItemId -> الكمية بالميلي وحدة. */
@@ -297,11 +331,16 @@ data class CartItem(
         if (isCancelled) return 0L
         val gross = Money.multiplyPriceByQty(unitEffectivePrice, quantity)
         if (gross <= 0L) return 0L
-        return when (itemDiscountType) {
-            DiscountType.PERCENTAGE -> Money.percentageDiscount(gross, itemDiscountValue)
-            DiscountType.FIXED -> Money.fromPounds(itemDiscountValue).coerceIn(0L, gross)
-            else -> 0L
-        }
+        // الخصم الآلي أولاً ثم اليدوي على المتبقي (docs/PRICING_MODEL.md)
+        val automatic = auto.discount.coerceIn(0L, gross)
+        val remaining = gross - automatic
+        val manual =
+            when (itemDiscountType) {
+                DiscountType.PERCENTAGE -> Money.percentageDiscount(remaining, itemDiscountValue)
+                DiscountType.FIXED -> Money.fromPounds(itemDiscountValue).coerceIn(0L, remaining)
+                else -> 0L
+            }
+        return automatic + manual
     }
     val subtotalBeforeDiscount: Long get() = if (isCancelled) 0L else Money.multiplyPriceByQty(unitEffectivePrice, quantity)
     val subtotal: Long get() = (subtotalBeforeDiscount - itemDiscountAmount).coerceAtLeast(0L)
@@ -326,7 +365,21 @@ data class CartItem(
             kitchenSentAt = kitchenSentAt,
             kitchenReadyAt = kitchenReadyAt,
             kitchenCancelledAt = kitchenCancelledAt,
+            originalUnitPrice = originalUnitPriceSnapshot(),
+            promotionId = auto.promotionId.takeUnless { isCancelled },
+            promotionName = if (isCancelled) "" else auto.promotionName,
+            promotionRule = if (isCancelled) "" else auto.promotionRule,
+            promotionDiscountAmount = if (isCancelled) 0L else auto.promotionDiscount,
+            customerDiscountAmount = if (isCancelled) 0L else auto.customerDiscount,
         )
+
+    /** السعر قبل أي تعديل يدوي؛ للبند المحفوظ هو ما حُفظ معه أول مرة. */
+    private fun originalUnitPriceSnapshot(): Long {
+        val saved = auto.saved
+        if (manualUnitPrice == null) return saved?.originalUnitPrice ?: 0L
+        if (saved == null) return (variant?.price ?: product.price) + addonsPrice
+        return saved.originalUnitPrice.takeIf { it > 0L } ?: saved.unitPrice
+    }
 
     /** أسماء الإضافات مجمعة للتخزين مع بند الفاتورة. */
     val addonsStorageText: String

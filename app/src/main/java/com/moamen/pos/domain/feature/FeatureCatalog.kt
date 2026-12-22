@@ -20,8 +20,6 @@ internal object FeatureCatalog {
 
     /**
      * جداول النواة: لا تتبع وحدة اختيارية ولا تُخفى بإيقاف أي وحدة.
-     * `promotions` و`promotion_items` و`customer_discounts` و`price_lists` و`price_list_items` مؤقتاً هنا: وحدتها (العروض وقوائم الأسعار،
-     * من الخطة المتقدمة) تُسجَّل في المسار أ من خطة العمل، وعندها تنتقل إلى `tables` فيها.
      */
     val coreTables: Set<String> =
         setOf(
@@ -30,7 +28,6 @@ internal object FeatureCatalog {
             "cash_transactions",
             "categories",
             "customer_addresses",
-            "customer_discounts",
             "customer_groups",
             "customer_payment_allocations",
             "customer_payments",
@@ -45,15 +42,11 @@ internal object FeatureCatalog {
             "order_payments",
             "orders",
             "payment_types",
-            "price_list_items",
-            "price_lists",
             "product_addons",
             "product_attribute_values",
             "product_attributes",
             "product_variants",
             "products",
-            "promotion_items",
-            "promotions",
             "purchase_invoices",
             "purchase_items",
             "purchase_return_items",
@@ -181,5 +174,11 @@ internal object FeatureCatalog {
             ),
             FeatureModule(FeatureId.AUTO_BACKUP, FeatureTier.ADVANCED, section = FeatureSection.DATA),
             FeatureModule(FeatureId.CALLER_ID, FeatureTier.ADVANCED, section = FeatureSection.CUSTOMERS),
+            FeatureModule(
+                FeatureId.PRICING_RULES,
+                FeatureTier.ADVANCED,
+                section = FeatureSection.CUSTOMERS,
+                tables = setOf("promotions", "promotion_items", "customer_discounts", "price_lists", "price_list_items"),
+            ),
         )
 }

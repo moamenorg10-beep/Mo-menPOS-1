@@ -1,6 +1,9 @@
 package com.moamen.pos.ui.viewmodel
 
 import com.moamen.pos.R
+import com.moamen.pos.data.model.SavedPricing
+import com.moamen.pos.data.model.OrderItem
+import com.moamen.pos.data.model.AutoPricing
 import com.moamen.pos.data.model.CartItem
 import com.moamen.pos.data.model.HeldInvoice
 import com.moamen.pos.data.model.HeldInvoiceWithDetails
@@ -54,6 +57,7 @@ internal fun CartOperations.holdCurrentCart(
                 createdAt = System.currentTimeMillis(),
                 tableNumber = table,
                 prepSecondsOverride = state.prepSecondsOverride.value,
+                isWholesale = state.wholesale.value,
             )
 
         val heldItems = heldItemsFrom(currentCart)
@@ -102,6 +106,7 @@ internal fun CartOperations.restoreHeldInvoice(
                     createdAt = System.currentTimeMillis(),
                     tableNumber = tableNumberToPersist(),
                     prepSecondsOverride = state.prepSecondsOverride.value,
+                    isWholesale = state.wholesale.value,
                 )
             val heldItems = heldItemsFrom(_cart.value)
             // لو الطاولة اتاخدت في الأثناء السلة تتعلّق من غير طاولة بدل ما تضيع
@@ -111,6 +116,7 @@ internal fun CartOperations.restoreHeldInvoice(
         }
 
         // Restore details to current cart
+        state.wholesale.value = details.heldInvoice.isWholesale
         _cart.value = details.cartItems
         // الاسترجاع يلغي وضع التعديل؛ وإلا كان الدفع التالي سيستبدل الفاتورة القديمة بمحتوى المعلقة
         _editingOrderId.value = null
@@ -175,6 +181,7 @@ internal fun CartOperations.loadOrderForEdit(
                     categoryId = null,
                     price = item.unitPrice,
                 )
+            val addons = item.addonNames.mapNotNull { n -> allAddonsList.firstOrNull { it.name == n } }
             newCart.add(
                 CartItem(
                     product = prod,
@@ -182,10 +189,19 @@ internal fun CartOperations.loadOrderForEdit(
                     itemDiscountType = item.discountType,
                     itemDiscountValue = item.discountValue,
                     itemNote = item.itemNote,
-                    selectedAddons =
-                        item.addonNames.mapNotNull { n ->
-                            allAddonsList.firstOrNull { it.name == n }
-                        },
+                    selectedAddons = addons,
+                    variant = item.variantId?.let { repository.getProductVariant(it) },
+                    // العرض المحفوظ لا يُلغى إلا إذا لم تعد شروطه متحققة (SavedLineRepricer)
+                    auto =
+                        AutoPricing(
+                            listUnitPrice = item.unitPrice - addons.sumOf { it.price },
+                            promotionId = item.promotionId,
+                            promotionName = item.promotionName,
+                            promotionRule = item.promotionRule,
+                            promotionDiscount = item.promotionDiscountAmount,
+                            customerDiscount = item.customerDiscountAmount,
+                            saved = item.savedPricing(order.customerId?.takeIf { it > 0 }),
+                        ),
                     kitchenBatch = item.kitchenBatch,
                     kitchenStatus = item.kitchenStatus,
                     kitchenSentAt = item.kitchenSentAt,
@@ -194,6 +210,7 @@ internal fun CartOperations.loadOrderForEdit(
                 ),
             )
         }
+        state.wholesale.value = false
         _cart.value = newCart
         _customerPhone.value = order.customerPhone
         _customerAddress.value = order.customerAddress
@@ -215,3 +232,16 @@ internal fun CartOperations.loadOrderForEdit(
         onSuccess()
     }
 }
+
+private fun OrderItem.savedPricing(customerId: Long?): SavedPricing =
+    SavedPricing(
+        quantity = quantity,
+        unitPrice = unitPrice,
+        promotionId = promotionId,
+        promotionName = promotionName,
+        promotionRule = promotionRule,
+        promotionDiscount = promotionDiscountAmount,
+        customerDiscount = customerDiscountAmount,
+        customerId = customerId,
+        originalUnitPrice = originalUnitPrice,
+    )

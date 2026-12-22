@@ -1833,7 +1833,7 @@
       },
       {
         "tableName": "order_items",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `orderId` INTEGER NOT NULL, `productId` INTEGER NOT NULL, `productName` TEXT NOT NULL, `quantity` INTEGER NOT NULL, `unitPrice` INTEGER NOT NULL, `unitCostQirsh` INTEGER NOT NULL, `discountAmount` INTEGER NOT NULL, `discountType` TEXT NOT NULL, `discountValue` REAL NOT NULL, `itemNote` TEXT NOT NULL DEFAULT '', `addonsText` TEXT NOT NULL DEFAULT '', `variantId` INTEGER, `variantName` TEXT NOT NULL DEFAULT '', `uuid` TEXT NOT NULL, `deletedAt` INTEGER, `kitchenBatch` INTEGER NOT NULL DEFAULT 0, `kitchenStatus` TEXT NOT NULL DEFAULT 'NEW', `kitchenSentAt` INTEGER, `kitchenReadyAt` INTEGER, `kitchenCancelledAt` INTEGER, `taxKind` TEXT NOT NULL DEFAULT '', `taxValue` INTEGER NOT NULL DEFAULT 0, `taxName` TEXT NOT NULL DEFAULT '', `taxNetAmount` INTEGER NOT NULL DEFAULT 0, `taxAmount` INTEGER NOT NULL DEFAULT 0, `priceIncludesTax` INTEGER NOT NULL DEFAULT 0, `originalUnitPrice` INTEGER NOT NULL DEFAULT 0, `promotionId` INTEGER, `promotionName` TEXT NOT NULL DEFAULT '', `promotionDiscountAmount` INTEGER NOT NULL DEFAULT 0, `customerDiscountAmount` INTEGER NOT NULL DEFAULT 0, FOREIGN KEY(`orderId`) REFERENCES `orders`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE , FOREIGN KEY(`productId`) REFERENCES `products`(`id`) ON UPDATE NO ACTION ON DELETE RESTRICT )",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `orderId` INTEGER NOT NULL, `productId` INTEGER NOT NULL, `productName` TEXT NOT NULL, `quantity` INTEGER NOT NULL, `unitPrice` INTEGER NOT NULL, `unitCostQirsh` INTEGER NOT NULL, `discountAmount` INTEGER NOT NULL, `discountType` TEXT NOT NULL, `discountValue` REAL NOT NULL, `itemNote` TEXT NOT NULL DEFAULT '', `addonsText` TEXT NOT NULL DEFAULT '', `variantId` INTEGER, `variantName` TEXT NOT NULL DEFAULT '', `uuid` TEXT NOT NULL, `deletedAt` INTEGER, `kitchenBatch` INTEGER NOT NULL DEFAULT 0, `kitchenStatus` TEXT NOT NULL DEFAULT 'NEW', `kitchenSentAt` INTEGER, `kitchenReadyAt` INTEGER, `kitchenCancelledAt` INTEGER, `taxKind` TEXT NOT NULL DEFAULT '', `taxValue` INTEGER NOT NULL DEFAULT 0, `taxName` TEXT NOT NULL DEFAULT '', `taxNetAmount` INTEGER NOT NULL DEFAULT 0, `taxAmount` INTEGER NOT NULL DEFAULT 0, `priceIncludesTax` INTEGER NOT NULL DEFAULT 0, `originalUnitPrice` INTEGER NOT NULL DEFAULT 0, `promotionId` INTEGER, `promotionName` TEXT NOT NULL DEFAULT '', `promotionRule` TEXT NOT NULL DEFAULT '', `promotionDiscountAmount` INTEGER NOT NULL DEFAULT 0, `customerDiscountAmount` INTEGER NOT NULL DEFAULT 0, FOREIGN KEY(`orderId`) REFERENCES `orders`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE , FOREIGN KEY(`productId`) REFERENCES `products`(`id`) ON UPDATE NO ACTION ON DELETE RESTRICT )",
         "fields": [
           {
             "fieldPath": "id",
@@ -2018,6 +2018,13 @@
           {
             "fieldPath": "promotionName",
             "columnName": "promotionName",
+            "affinity": "TEXT",
+            "notNull": true,
+            "defaultValue": "''"
+          },
+          {
+            "fieldPath": "promotionRule",
+            "columnName": "promotionRule",
             "affinity": "TEXT",
             "notNull": true,
             "defaultValue": "''"
@@ -3834,7 +3841,7 @@
       },
       {
         "tableName": "held_invoices",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `referenceNote` TEXT NOT NULL, `orderType` TEXT NOT NULL, `deliveryFee` INTEGER NOT NULL, `discountType` TEXT NOT NULL, `discountValue` REAL NOT NULL, `customerId` INTEGER, `customerName` TEXT NOT NULL, `customerPhone` TEXT NOT NULL, `customerAddress` TEXT NOT NULL, `createdAt` INTEGER NOT NULL, `tableNumber` TEXT, `prepSecondsOverride` INTEGER)",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `referenceNote` TEXT NOT NULL, `orderType` TEXT NOT NULL, `deliveryFee` INTEGER NOT NULL, `discountType` TEXT NOT NULL, `discountValue` REAL NOT NULL, `customerId` INTEGER, `customerName` TEXT NOT NULL, `customerPhone` TEXT NOT NULL, `customerAddress` TEXT NOT NULL, `createdAt` INTEGER NOT NULL, `tableNumber` TEXT, `prepSecondsOverride` INTEGER, `isWholesale` INTEGER NOT NULL DEFAULT 0)",
         "fields": [
           {
             "fieldPath": "id",
@@ -3910,6 +3917,13 @@
             "fieldPath": "prepSecondsOverride",
             "columnName": "prepSecondsOverride",
             "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "isWholesale",
+            "columnName": "isWholesale",
+            "affinity": "INTEGER",
+            "notNull": true,
+            "defaultValue": "0"
           }
         ],
         "primaryKey": {
@@ -3921,7 +3935,7 @@
       },
       {
         "tableName": "held_invoice_items",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `heldInvoiceId` INTEGER NOT NULL, `productId` INTEGER NOT NULL, `quantity` INTEGER NOT NULL, `itemDiscountType` TEXT NOT NULL, `itemDiscountValue` REAL NOT NULL, `itemNote` TEXT NOT NULL DEFAULT '', `addonIds` TEXT NOT NULL DEFAULT '', `variantId` INTEGER, `variantName` TEXT NOT NULL DEFAULT '', `kitchenBatch` INTEGER NOT NULL DEFAULT 0, `kitchenStatus` TEXT NOT NULL DEFAULT 'NEW', `kitchenSentAt` INTEGER, `kitchenReadyAt` INTEGER, `kitchenCancelledAt` INTEGER, FOREIGN KEY(`heldInvoiceId`) REFERENCES `held_invoices`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE , FOREIGN KEY(`productId`) REFERENCES `products`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `heldInvoiceId` INTEGER NOT NULL, `productId` INTEGER NOT NULL, `quantity` INTEGER NOT NULL, `itemDiscountType` TEXT NOT NULL, `itemDiscountValue` REAL NOT NULL, `itemNote` TEXT NOT NULL DEFAULT '', `addonIds` TEXT NOT NULL DEFAULT '', `variantId` INTEGER, `variantName` TEXT NOT NULL DEFAULT '', `kitchenBatch` INTEGER NOT NULL DEFAULT 0, `kitchenStatus` TEXT NOT NULL DEFAULT 'NEW', `kitchenSentAt` INTEGER, `kitchenReadyAt` INTEGER, `kitchenCancelledAt` INTEGER, `manualUnitPrice` INTEGER, FOREIGN KEY(`heldInvoiceId`) REFERENCES `held_invoices`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE , FOREIGN KEY(`productId`) REFERENCES `products`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
         "fields": [
           {
             "fieldPath": "id",
@@ -4012,6 +4026,11 @@
           {
             "fieldPath": "kitchenCancelledAt",
             "columnName": "kitchenCancelledAt",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "manualUnitPrice",
+            "columnName": "manualUnitPrice",
             "affinity": "INTEGER"
           }
         ],

@@ -3,6 +3,8 @@ package com.moamen.pos.data.dao
 import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.Query
+import androidx.room.Transaction
+import androidx.room.Update
 import com.moamen.pos.data.model.CustomerDiscountEntity
 import com.moamen.pos.data.model.CustomerGroup
 import com.moamen.pos.data.model.CustomerPaymentAllocation
@@ -14,10 +16,95 @@ import com.moamen.pos.data.model.PriceListItemEntity
 import com.moamen.pos.data.model.PromotionEntity
 import com.moamen.pos.data.model.PromotionItemEntity
 import com.moamen.pos.data.model.TableClaim
+import kotlinx.coroutines.flow.Flow
 
 interface GapPlanPromotionsDao {
+    @Insert
+    suspend fun insertPriceList(row: PriceListEntity)
+
+    @Query("UPDATE price_lists SET allowPromotions = :allow, updatedAt = :now WHERE id = :id")
+    suspend fun setPriceListAllowPromotions(
+        id: Long,
+        allow: Boolean,
+        now: Long,
+    )
+
+    @Insert
+    suspend fun insertPriceListItem(row: PriceListItemEntity)
+
+    @Insert
+    suspend fun insertCustomerDiscount(row: CustomerDiscountEntity)
+
+    @Query("UPDATE price_lists SET deletedAt = :now, updatedAt = :now WHERE id = :id")
+    suspend fun softDeletePriceList(
+        id: Long,
+        now: Long,
+    )
+
+    @Query("UPDATE price_list_items SET deletedAt = :now, updatedAt = :now WHERE priceListId = :listId AND productId = :productId")
+    suspend fun softDeletePriceListItem(
+        listId: Long,
+        productId: Long,
+        now: Long,
+    )
+
+    @Query("UPDATE customer_discounts SET deletedAt = :now, updatedAt = :now WHERE id = :id")
+    suspend fun softDeleteCustomerDiscount(
+        id: Long,
+        now: Long,
+    )
+
+    @Insert
+    suspend fun insertPromotion(row: PromotionEntity): Long
+
+    @Insert
+    suspend fun insertPromotionItem(row: PromotionItemEntity)
+
+    @Update
+    suspend fun updatePromotionHeader(header: PromotionEntity)
+
+    @Query("UPDATE promotion_items SET deletedAt = :now, updatedAt = :now WHERE promotionId = :promotionId AND deletedAt IS NULL")
+    suspend fun softDeletePromotionItems(
+        promotionId: Long,
+        now: Long,
+    )
+
+    @Transaction
+    suspend fun updatePromotion(
+        header: PromotionEntity,
+        item: PromotionItemEntity,
+    ) {
+        updatePromotionHeader(header)
+        softDeletePromotionItems(header.id, header.updatedAt)
+        insertPromotionItem(item.copy(promotionId = header.id))
+    }
+
+    @Transaction
+    suspend fun createPromotion(
+        header: PromotionEntity,
+        item: PromotionItemEntity,
+    ) {
+        insertPromotionItem(item.copy(promotionId = insertPromotion(header)))
+    }
+
+    @Query("UPDATE promotions SET isActive = :active, updatedAt = :now WHERE id = :id")
+    suspend fun setPromotionActive(
+        id: Long,
+        active: Boolean,
+        now: Long,
+    )
+
+    @Query("UPDATE promotions SET deletedAt = :now, updatedAt = :now WHERE id = :id")
+    suspend fun softDeletePromotion(
+        id: Long,
+        now: Long,
+    )
+
     @Query("SELECT * FROM promotions ORDER BY id ASC")
     suspend fun getAllPromotionsSync(): List<PromotionEntity>
+
+    @Query("SELECT * FROM promotions")
+    fun observePromotions(): Flow<List<PromotionEntity>>
 
     @Insert(onConflict = OnConflictStrategy.ABORT)
     suspend fun insertPromotions(rows: List<PromotionEntity>)
@@ -28,6 +115,9 @@ interface GapPlanPromotionsDao {
     @Query("SELECT * FROM promotion_items ORDER BY id ASC")
     suspend fun getAllPromotionItemsSync(): List<PromotionItemEntity>
 
+    @Query("SELECT * FROM promotion_items")
+    fun observePromotionItems(): Flow<List<PromotionItemEntity>>
+
     @Insert(onConflict = OnConflictStrategy.ABORT)
     suspend fun insertPromotionItems(rows: List<PromotionItemEntity>)
 
@@ -36,6 +126,9 @@ interface GapPlanPromotionsDao {
 
     @Query("SELECT * FROM customer_discounts ORDER BY id ASC")
     suspend fun getAllCustomerDiscountsSync(): List<CustomerDiscountEntity>
+
+    @Query("SELECT * FROM customer_discounts")
+    fun observeCustomerDiscounts(): Flow<List<CustomerDiscountEntity>>
 
     @Insert(onConflict = OnConflictStrategy.ABORT)
     suspend fun insertCustomerDiscounts(rows: List<CustomerDiscountEntity>)
@@ -48,6 +141,9 @@ interface GapPlanPriceListsDao {
     @Query("SELECT * FROM price_lists ORDER BY id ASC")
     suspend fun getAllPriceListsSync(): List<PriceListEntity>
 
+    @Query("SELECT * FROM price_lists")
+    fun observePriceLists(): Flow<List<PriceListEntity>>
+
     @Insert(onConflict = OnConflictStrategy.ABORT)
     suspend fun insertPriceLists(rows: List<PriceListEntity>)
 
@@ -56,6 +152,9 @@ interface GapPlanPriceListsDao {
 
     @Query("SELECT * FROM price_list_items ORDER BY id ASC")
     suspend fun getAllPriceListItemsSync(): List<PriceListItemEntity>
+
+    @Query("SELECT * FROM price_list_items")
+    fun observePriceListItems(): Flow<List<PriceListItemEntity>>
 
     @Insert(onConflict = OnConflictStrategy.ABORT)
     suspend fun insertPriceListItems(rows: List<PriceListItemEntity>)

@@ -27,6 +27,7 @@ class FeatureGateTest {
             enableAutoDiscovery = false,
             autoBackupEnabled = false,
             enableCallerId = false,
+            enablePricingRules = false,
         )
 
     /** لكل وحدة دالة تفتح مفتاحها وحده في الإعدادات؛ المزامنة ليست حقلاً فتبقى الإعدادات كما هي. */
@@ -52,6 +53,7 @@ class FeatureGateTest {
             FeatureId.AUTO_DISCOVERY to { it.copy(enableAutoDiscovery = true) },
             FeatureId.AUTO_BACKUP to { it.copy(autoBackupEnabled = true) },
             FeatureId.CALLER_ID to { it.copy(enableCallerId = true) },
+            FeatureId.PRICING_RULES to { it.copy(enablePricingRules = true) },
             FeatureId.SYNC to { it },
         )
 

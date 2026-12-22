@@ -19,6 +19,7 @@ import com.moamen.pos.data.model.User
 import com.moamen.pos.data.repository.CustomerContactsRepository
 import com.moamen.pos.data.repository.LookupRepository
 import com.moamen.pos.data.repository.PosRepository
+import com.moamen.pos.data.repository.PricingRepository
 import com.moamen.pos.data.repository.TaxRepository
 import com.moamen.pos.domain.feature.FeatureGate
 import com.moamen.pos.util.AppSettings
@@ -38,6 +39,7 @@ data class PosViewModelDependencies(
     val lookups: LookupRepository,
     val customerContactsRepository: CustomerContactsRepository,
     val taxRepository: TaxRepository,
+    val pricingRepository: PricingRepository,
 )
 
 class PosViewModel(
@@ -130,6 +132,9 @@ class PosViewModel(
     // ضريبة السلة: سياق الحساب الحي وإعفاء الفاتورة ومزامنة النسبة الافتراضية (docs/TAX_MODEL.md)
     internal val tax = TaxCartOperations.create(viewModelScope, taxRepository, cartState, permissions, _appSettings, application)
 
+    // العروض وقوائم الأسعار وخصومات العميل تُطبَّق على السلة تلقائياً
+    private val autoPricing = AutoPricingOperations(viewModelScope, dependencies.pricingRepository, cartState, settingsState).also { it.start() }
+
     /** الإرسال للمطبخ بدفعات والإلغاء بعد الإرسال (المرحلة 5). */
     internal val kitchen get() = cartOps.kitchen
 
@@ -202,6 +207,18 @@ class PosViewModel(
     ) = cartOps.setOrderDiscount(type, value)
 
     fun clearOrderDiscount() = cartOps.clearOrderDiscount()
+
+    val wholesale: StateFlow<Boolean> = cartState.wholesale.asStateFlow()
+
+    fun setWholesale(on: Boolean) {
+        cartState.wholesale.value = on && appSettings.value.enableWholesale
+    }
+
+    fun setPriceOverride(
+        productId: Long,
+        variantId: Long?,
+        price: Long?,
+    ): Boolean = cartOps.setPriceOverride(productId, variantId, price)
 
     fun setItemDiscount(
         productId: Long,
@@ -387,6 +404,7 @@ class PosViewModel(
             receiptSettings = { receiptSettings() },
             cashierNameFor = { order -> cashierNameFor(order) },
             currentUserId = { _currentUser.value?.id },
+            repriceCart = autoPricing::repriceNow,
         )
 
     fun checkout(

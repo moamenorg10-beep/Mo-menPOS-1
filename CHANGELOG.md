@@ -12,6 +12,27 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Gap plan phase 3: variant and add-on pricing fixes
+- Quantity offers combine sizes/add-on variations of one product, cheapest units discounted first; fixed-price offers no longer remove add-on prices.
+- Cart is repriced at checkout; if prices changed, the sale stops for review.
+- Added tests for return with offer, price-override permission and the new rules. Not compiled or run.
+
+### Gap plan phase 3: remaining items
+- Wholesale selling: settings switch `enableWholesale` (off by default) and a per-cart wholesale chip; held invoices keep the flag (new column `held_invoices.isWholesale`).
+- Editing a saved invoice: lines stay editable (quantity, price); a saved offer is removed only when its conditions no longer hold. New column `order_items.promotionRule` (schema v1, `1.json` edited by hand; clear app data on test devices). Also keeps the variant, which was dropped before.
+- Price override at sale (per-product switch, `PRICE_OVERRIDE`); added the missing strings and `ProductTaxChoice.priceChangeAllowed` that the unfinished code referenced.
+- Quantity offers combine lines of the same item; "all units" mode; promotion editing and start date.
+- Category customer discounts, price-list "allow promotions" switch, fill a price list from wholesale prices.
+- Receipt shows promotion, customer and manual item discounts separately.
+- Gradle compilation and Android tests not run; Python quality gates pass.
+
+### Gap plan phase 3: cart and checkout pricing
+- New advanced-plan module "pricing rules", off by default; discounts report summary splits promotion and customer discounts; promotion name on ESC/POS receipts.
+- Promotion schedules (days, daily window, last day), a manager screen for price lists and customer discounts, and the promotion name on receipts.
+- Added a manager-only promotions screen in the dashboard drawer (add, pause, delete).
+- Promotions, customer price lists and discounts now reprice the cart automatically and are snapshotted on order items. Editing an old invoice reprices it with the current rules. Quantity offers count each cart line separately. 
+- Added `docs/PRICING_MODEL.md` and `PricingRuleMapper` (promotions, price lists, customer and group discounts to engine models), an all-items customer discount target, and customer-over-group precedence.  Not compiled or tested locally.
+
 ### Quality gate fixes (21 December 2026)
 - Fixed import order, re-keyed stale detekt baseline entries, and split long or complex code (gap plan backup and DAO, import, orders filters, stock count document, category dialog) with no intended behaviour change. Gradle compilation and tests not run locally.
 

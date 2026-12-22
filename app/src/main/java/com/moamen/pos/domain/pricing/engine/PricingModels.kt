@@ -12,7 +12,8 @@ import java.time.ZoneId
  */
 
 /** نوع هدف القاعدة: منتج بعينه أو تصنيف. */
-enum class TargetKind { PRODUCT, CATEGORY }
+/** [ALL] لخصومات العميل العامة (بلا منتج ولا تصنيف). */
+enum class TargetKind { PRODUCT, CATEGORY, ALL }
 
 data class PricingTarget(
     val kind: TargetKind,
@@ -22,6 +23,8 @@ data class PricingTarget(
         fun product(id: Long) = PricingTarget(TargetKind.PRODUCT, id)
 
         fun category(id: Long) = PricingTarget(TargetKind.CATEGORY, id)
+
+        fun all() = PricingTarget(TargetKind.ALL, 0L)
     }
 }
 
@@ -63,6 +66,7 @@ data class Promotion(
 data class CustomerDiscount(
     val target: PricingTarget,
     val percentBasisPoints: Long,
+    val fromGroup: Boolean = false,
 )
 
 /** لقطة قائمة أسعار: سعر وحدة لكل منتج، و[allowPromotions] هل تُطبَّق العروض على بنودها. */
@@ -102,6 +106,8 @@ data class PricingLine(
     val qtyMilli: Long,
     val listUnitPrice: Long,
     val manualDiscount: ManualDiscount? = null,
+    /** ثمن الإضافات للوحدة، وهو داخل [listUnitPrice]. العرض بسعر ثابت لا يشمله. */
+    val addonsUnitPrice: Long = 0L,
 )
 
 data class PricingContext(

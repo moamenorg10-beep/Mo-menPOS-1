@@ -159,6 +159,7 @@ internal fun appendCoreSalesBackupSections(
         obj.put("originalUnitPrice", item.originalUnitPrice)
         obj.put("promotionId", item.promotionId ?: JSONObject.NULL)
         obj.put("promotionName", item.promotionName)
+        obj.put("promotionRule", item.promotionRule)
         obj.put("promotionDiscountAmount", item.promotionDiscountAmount)
         obj.put("customerDiscountAmount", item.customerDiscountAmount)
         orderItemsArr.put(obj)

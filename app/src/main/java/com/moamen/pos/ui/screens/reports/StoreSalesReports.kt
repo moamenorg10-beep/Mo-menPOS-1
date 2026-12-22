@@ -22,6 +22,8 @@ import java.util.TimeZone
 class ReportFormats(
     val zone: TimeZone = TimeZone.getDefault(),
     val taxLabels: TaxReturnLabels = TaxReturnLabels(),
+    /** اسما (خصم العروض، خصم العملاء) في ملخص تقرير الخصومات؛ null = بلا تفصيل. */
+    val discountSourceLabels: Pair<String, String>? = null,
 ) {
     internal val dayFormat = AppDateFormatter("yyyy/MM/dd", Locale.US, zone)
     internal val shortDayFormat = AppDateFormatter("MM/dd", Locale.US, zone)

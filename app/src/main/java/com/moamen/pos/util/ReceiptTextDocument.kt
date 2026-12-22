@@ -89,6 +89,9 @@ internal object ReceiptTextDocument {
         if (settings.receiptShowItemNotes && item.itemNote.isNotBlank()) {
             text("• ملاحظة: ${item.itemNote}", DocSize.SMALL, bold = true, inset = EXTRA_INSET)
         }
+        if (item.promotionName.isNotBlank()) {
+            text("• ${item.promotionName}", DocSize.SMALL, bold = true, inset = EXTRA_INSET)
+        }
         if (settings.receiptShowItemDiscount && item.discountAmount > 0L) {
             val discount = PrintDocuments.money(item.discountAmount, currencySymbol)
             text("• (خصم صنف: -$discount)", DocSize.SMALL, bold = true, inset = EXTRA_INSET)
@@ -102,6 +105,12 @@ internal object ReceiptTextDocument {
         currencySymbol: String,
     ) {
         val itemsSubtotal = items.sumOf { Money.multiplyPriceByQty(it.unitPrice, it.quantity) - it.discountAmount }
+        val discounts = if (settings.showDiscountRow) receiptDiscountRows(items, settings.discountLabels) else emptyList()
+        if (discounts.isNotEmpty()) {
+            val gross = items.sumOf { Money.multiplyPriceByQty(it.unitPrice, it.quantity) }
+            pair(settings.discountLabels.gross, PrintDocuments.money(gross, currencySymbol))
+            discounts.forEach { (label, amount) -> pair(label, "-${PrintDocuments.money(amount, currencySymbol)}") }
+        }
         pair("مجموع الأصناف", PrintDocuments.money(itemsSubtotal, currencySymbol))
         if (settings.showDiscountRow && order.discountAmount > 0L) {
             pair("خصم الفاتورة", "-${PrintDocuments.money(order.discountAmount, currencySymbol)}")

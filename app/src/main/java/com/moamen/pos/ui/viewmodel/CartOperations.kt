@@ -132,6 +132,7 @@ internal class CartOperations(
                 itemDiscountType = item.itemDiscountType,
                 itemDiscountValue = item.itemDiscountValue,
                 itemNote = item.itemNote,
+                manualUnitPrice = item.manualUnitPrice,
                 addonIds = item.selectedAddons.joinToString(",") { it.id.toString() },
                 variantId = item.variant?.id,
                 variantName = item.variant?.name.orEmpty(),
@@ -356,6 +357,7 @@ internal class CartOperations(
         state.clearTaxExempt()
         state.tableNumber.value = null
         state.prepSecondsOverride.value = null
+        state.wholesale.value = false
     }
 
     fun onBarcodeScanned(
