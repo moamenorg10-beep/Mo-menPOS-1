@@ -55,6 +55,8 @@ data class AppSettings(
     val enableManualDiscount: Boolean = true,
     // بيع الجملة من الكاشير بأسعار الجملة المسجلة على المنتجات
     val enableWholesale: Boolean = false,
+    /** تصميم شاشة البيع بثلاثة أعمدة على الشاشات العريضة (التابلت). */
+    val enableTabletPosLayout: Boolean = true,
     /** خطوة تقريب المبلغ بالقرش (0 معطّل) واتجاهه: NEAREST أو UP أو DOWN. */
     val cashRoundingStep: Long = 0L,
     val cashRoundingDirection: String = "NEAREST",
@@ -270,6 +272,7 @@ object AppSettingsManager {
             enableLoyaltyPoints = prefs.getBoolean("enableLoyaltyPoints", true),
             enableHoldOrders = prefs.getBoolean("enableHoldOrders", true),
             enableWholesale = prefs.getBoolean("enableWholesale", false),
+            enableTabletPosLayout = prefs.getBoolean("enableTabletPosLayout", true),
             cashRoundingStep = prefs.getLong("cashRoundingStep", 0L),
             cashRoundingDirection = prefs.getString("cashRoundingDirection", "NEAREST") ?: "NEAREST",
             enableDeliveryOrder = prefs.getBoolean("enableDeliveryOrder", true),
@@ -382,6 +385,7 @@ object AppSettingsManager {
             putBoolean("enableLoyaltyPoints", settings.enableLoyaltyPoints)
             putBoolean("enableHoldOrders", settings.enableHoldOrders)
             putBoolean("enableWholesale", settings.enableWholesale)
+            putBoolean("enableTabletPosLayout", settings.enableTabletPosLayout)
             putLong("cashRoundingStep", settings.cashRoundingStep)
             putString("cashRoundingDirection", settings.cashRoundingDirection)
             putBoolean("enableDeliveryOrder", settings.enableDeliveryOrder)

@@ -56,10 +56,7 @@ fun CartPanel(
     scope: CoroutineScope,
     checkoutInProgress: Boolean,
 ) {
-    ModalBottomSheet(
-        onDismissRequest = { uiState.showCartSheet = false },
-        sheetState = sheetState,
-    ) {
+    val body: @Composable () -> Unit = {
         CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
             Column(
                 modifier =
@@ -181,5 +178,13 @@ fun CartPanel(
                 )
             }
         }
+    }
+    if (uiState.inlineCart) {
+        body()
+    } else {
+        ModalBottomSheet(
+            onDismissRequest = { uiState.showCartSheet = false },
+            sheetState = sheetState,
+        ) { body() }
     }
 }

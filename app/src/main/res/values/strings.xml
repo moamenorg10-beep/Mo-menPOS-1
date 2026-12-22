@@ -448,4 +448,6 @@
     <string name="orders_filter_custom">تاريخ مخصص</string>
     <string name="orders_filter_from">من</string>
     <string name="orders_filter_to">إلى</string>
+    <string name="settings_tablet_pos_title">تصميم التابلت لشاشة البيع</string>
+    <string name="settings_tablet_pos_desc">على الشاشات العريضة: التصنيفات والمنتجات والفاتورة جنباً إلى جنب</string>
 </resources>

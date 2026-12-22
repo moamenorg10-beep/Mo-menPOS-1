@@ -20,6 +20,9 @@ class PosScreenState(
     var pointsToRedeemInput by mutableStateOf("")
 
     var showCartSheet by mutableStateOf(false)
+
+    /** السلة ظاهرة كعمود ثابت (تصميم التابلت) بدل الشيت. */
+    var inlineCart by mutableStateOf(false)
     var showBarcodeDialog by mutableStateOf(false)
     var showOrderDiscountDialog by mutableStateOf(false)
     var showCustomerPickerSheet by mutableStateOf(false)

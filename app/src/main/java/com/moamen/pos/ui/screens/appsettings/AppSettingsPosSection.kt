@@ -137,6 +137,18 @@ fun LazyListScope.AppSettingsPosSection(
                     onCheckedChange = { applyAndSave(settings.copy(enableWholesale = it)) },
                     testTag = "toggle_wholesale",
                 )
+                HorizontalDivider(color = Slate100)
+
+                // تصميم التابلت لشاشة البيع
+                FeatureToggleItem(
+                    title = stringResource(R.string.settings_tablet_pos_title),
+                    description = stringResource(R.string.settings_tablet_pos_desc),
+                    icon = Icons.Default.PauseCircle,
+                    iconColor = Indigo500,
+                    checked = settings.enableTabletPosLayout,
+                    onCheckedChange = { applyAndSave(settings.copy(enableTabletPosLayout = it)) },
+                    testTag = "toggle_tablet_pos",
+                )
                 PaymentSettingsItems(settings, applyAndSave)
                 HorizontalDivider(color = Slate100)
 

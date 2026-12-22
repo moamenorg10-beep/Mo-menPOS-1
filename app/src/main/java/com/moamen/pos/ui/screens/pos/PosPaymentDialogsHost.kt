@@ -109,7 +109,7 @@ fun PosCheckoutDialogs(
                     },
                 ) { order, _ ->
                     scope.launch {
-                        sheetState.hide()
+                        if (sheetState.isVisible) sheetState.hide()
                         uiState.showCartSheet = false
                     }
                     Toast.makeText(context, "تم إتمام الفاتورة ${invoiceNumberLtr(order.orderNumber)} بنجاح!", Toast.LENGTH_LONG).show()
@@ -222,7 +222,7 @@ fun PosCustomerHeldDialogs(
                     onSuccess = {
                         uiState.showHoldNoteDialog = false
                         scope.launch {
-                            sheetState.hide()
+                            if (sheetState.isVisible) sheetState.hide()
                             uiState.showCartSheet = false
                         }
                         Toast.makeText(context, "تم تعليق الفاتورة بنجاح! جاهز لكتابة فاتورة جديدة.", Toast.LENGTH_LONG).show()
