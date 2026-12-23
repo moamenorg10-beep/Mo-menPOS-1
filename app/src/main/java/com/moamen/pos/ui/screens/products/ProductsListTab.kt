@@ -39,30 +39,7 @@ fun ProductsListTab(
     appSettings: AppSettings,
     categoryNameById: Map<Long, String> = emptyMap(),
 ) {
-    // Search and Filters
-    Row(
-        modifier = Modifier.fillMaxWidth().padding(16.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
-    ) {
-        OutlinedTextField(
-            value = uiState.searchQuery,
-            onValueChange = { uiState.searchQuery = it },
-            placeholder = { Text(stringResource(R.string.products_list_tab_1)) },
-            modifier = Modifier.weight(1f),
-            leadingIcon = { Icon(Icons.Default.Search, contentDescription = stringResource(R.string.products_list_tab_2)) },
-            trailingIcon = {
-                IconButton(onClick = { uiState.showSearchBarcodeScanner = true }) {
-                    Icon(
-                        Icons.Default.QrCodeScanner,
-                        contentDescription = stringResource(R.string.products_top_bar_3),
-                        tint = PosPrimary,
-                    )
-                }
-            },
-            singleLine = true,
-        )
-    }
+    ProductsSearchBar(uiState)
 
     // Categories Filter Scroll
     LazyRow(
@@ -105,5 +82,34 @@ fun ProductsListTab(
                 onManageVariants = { uiState.productForVariants = pv },
             )
         }
+    }
+}
+
+/** شريط البحث وبداخله زر مسح الباركود. */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun ProductsSearchBar(uiState: ProductsScreenState) {
+    Row(
+        modifier = Modifier.fillMaxWidth().padding(16.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        OutlinedTextField(
+            value = uiState.searchQuery,
+            onValueChange = { uiState.searchQuery = it },
+            placeholder = { Text(stringResource(R.string.products_list_tab_1)) },
+            modifier = Modifier.weight(1f),
+            leadingIcon = { Icon(Icons.Default.Search, contentDescription = stringResource(R.string.products_list_tab_2)) },
+            trailingIcon = {
+                IconButton(onClick = { uiState.showSearchBarcodeScanner = true }) {
+                    Icon(
+                        Icons.Default.QrCodeScanner,
+                        contentDescription = stringResource(R.string.products_top_bar_3),
+                        tint = PosPrimary,
+                    )
+                }
+            },
+            singleLine = true,
+        )
     }
 }

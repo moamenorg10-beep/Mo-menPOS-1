@@ -26,17 +26,21 @@ import com.moamen.pos.ui.icons.History
 import com.moamen.pos.ui.icons.Inventory
 import com.moamen.pos.ui.icons.ShoppingCart
 
+internal class InventoryMenuActions(
+    val onWasteLog: () -> Unit,
+    val onExport: () -> Unit,
+    val onImport: () -> Unit,
+    val onStockCount: () -> Unit,
+    val onReorder: () -> Unit,
+    val onAudit: () -> Unit,
+)
+
 /** قائمة «المزيد» في شريط المخزون: كل إجراء باسمه بدل صف أيقونات يضغط العنوان. */
 @Composable
 internal fun InventoryOverflowMenu(
     showStockCount: Boolean,
     showReorder: Boolean,
-    onWasteLog: () -> Unit,
-    onExport: () -> Unit,
-    onImport: () -> Unit,
-    onStockCount: () -> Unit,
-    onReorder: () -> Unit,
-    onAudit: () -> Unit,
+    actions: InventoryMenuActions,
 ) {
     var expanded by rememberSaveable { mutableStateOf(false) }
 
@@ -47,12 +51,16 @@ internal fun InventoryOverflowMenu(
             Icon(Icons.Default.MoreVert, contentDescription = stringResource(R.string.inventory_more_actions), tint = Color.White)
         }
         DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
-            if (showStockCount) OverflowItem(R.string.sc_title, Icons.Default.Inventory, "inventory_stock_count_button", close, onStockCount)
-            if (showReorder) OverflowItem(R.string.ro_title, Icons.Default.ShoppingCart, "inventory_reorder_button", close, onReorder)
-            OverflowItem(R.string.inventory_top_bar_2, Icons.Default.History, "inventory_waste_log_button", close, onWasteLog)
-            OverflowItem(R.string.common_19, Icons.Default.FileDownload, "inventory_import_button", close, onImport)
-            OverflowItem(R.string.common_26, Icons.Default.FileUpload, "inventory_export_button", close, onExport)
-            OverflowItem(R.string.inventory_top_bar_3, Icons.Default.CheckCircle, "inventory_audit_button", close, onAudit)
+            if (showStockCount) {
+                OverflowItem(R.string.sc_title, Icons.Default.Inventory, "inventory_stock_count_button", close, actions.onStockCount)
+            }
+            if (showReorder) {
+                OverflowItem(R.string.ro_title, Icons.Default.ShoppingCart, "inventory_reorder_button", close, actions.onReorder)
+            }
+            OverflowItem(R.string.inventory_top_bar_2, Icons.Default.History, "inventory_waste_log_button", close, actions.onWasteLog)
+            OverflowItem(R.string.common_19, Icons.Default.FileDownload, "inventory_import_button", close, actions.onImport)
+            OverflowItem(R.string.common_26, Icons.Default.FileUpload, "inventory_export_button", close, actions.onExport)
+            OverflowItem(R.string.inventory_top_bar_3, Icons.Default.CheckCircle, "inventory_audit_button", close, actions.onAudit)
         }
     }
 }

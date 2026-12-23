@@ -65,30 +65,33 @@ fun InventoryTopBar(
             InventoryOverflowMenu(
                 showStockCount = features.isOn(FeatureId.STOCK_COUNT, appSettings),
                 showReorder = features.isOn(FeatureId.REORDER, appSettings),
-                onWasteLog = {
-                    val to = System.currentTimeMillis()
-                    val from = to - 30L * 24L * 60L * 60L * 1000L
-                    inventoryViewModel.loadWasteRows(from, to) { rows ->
-                        uiState.wasteRows = rows
-                        uiState.showWasteLog = true
-                    }
-                },
-                onExport = {
-                    dataTransferViewModel.exportInventoryExcel { csv ->
-                        val timestamp = AppDateFormatter("yyyyMMdd_HHmm", Locale.US).format(Date())
-                        uiState.pendingCsvContent = csv
-                        createCsvLauncher.launch("inventory_$timestamp.csv")
-                    }
-                },
-                onImport = { uiState.showImportWizard = true },
-                onStockCount = { uiState.showStockCount = true },
-                onReorder = { uiState.showReorder = true },
-                onAudit = {
-                    inventoryViewModel.auditProductStockIntegrity { violations ->
-                        uiState.integrityViolations = violations
-                        uiState.showIntegrityAuditDialog = true
-                    }
-                },
+                actions =
+                    InventoryMenuActions(
+                        onWasteLog = {
+                            val to = System.currentTimeMillis()
+                            val from = to - 30L * 24L * 60L * 60L * 1000L
+                            inventoryViewModel.loadWasteRows(from, to) { rows ->
+                                uiState.wasteRows = rows
+                                uiState.showWasteLog = true
+                            }
+                        },
+                        onExport = {
+                            dataTransferViewModel.exportInventoryExcel { csv ->
+                                val timestamp = AppDateFormatter("yyyyMMdd_HHmm", Locale.US).format(Date())
+                                uiState.pendingCsvContent = csv
+                                createCsvLauncher.launch("inventory_$timestamp.csv")
+                            }
+                        },
+                        onImport = { uiState.showImportWizard = true },
+                        onStockCount = { uiState.showStockCount = true },
+                        onReorder = { uiState.showReorder = true },
+                        onAudit = {
+                            inventoryViewModel.auditProductStockIntegrity { violations ->
+                                uiState.integrityViolations = violations
+                                uiState.showIntegrityAuditDialog = true
+                            }
+                        },
+                    ),
             )
         },
         colors = TopAppBarDefaults.topAppBarColors(containerColor = PosPrimary),

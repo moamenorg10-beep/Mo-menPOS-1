@@ -104,7 +104,14 @@ private fun KitchenTopBar(
 ) {
     TopAppBar(
         title = {
-            Text(stringResource(R.string.kitchen_display_title), fontWeight = FontWeight.Bold, color = Color.White, fontSize = 18.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(
+                stringResource(R.string.kitchen_display_title),
+                fontWeight = FontWeight.Bold,
+                color = Color.White,
+                fontSize = 18.sp,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
         },
         navigationIcon = {
             IconButton(onClick = onBack, modifier = Modifier.testTag("kitchen_back_button")) {

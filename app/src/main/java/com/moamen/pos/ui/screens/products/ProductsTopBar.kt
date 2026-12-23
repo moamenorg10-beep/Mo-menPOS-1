@@ -25,7 +25,14 @@ fun ProductsTopBar(
     onNavigateToInventory: () -> Unit,
 ) {
     TopAppBar(
-        title = { Text(stringResource(R.string.products_top_bar_1), fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis) },
+        title = {
+            Text(
+                stringResource(R.string.products_top_bar_1),
+                fontWeight = FontWeight.Bold,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+        },
         navigationIcon = {
             IconButton(onClick = onBack) {
                 Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.common_back))
