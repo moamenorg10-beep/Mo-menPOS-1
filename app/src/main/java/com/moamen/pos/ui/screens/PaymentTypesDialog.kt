@@ -1,7 +1,11 @@
+@file:OptIn(ExperimentalLayoutApi::class)
+
 package com.moamen.pos.ui.screens
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.rememberScrollState
@@ -71,7 +75,7 @@ fun PaymentTypesDialog(onDismiss: () -> Unit) {
                     isError = failed,
                 )
                 if (failed) Text(stringResource(R.string.payment_types_duplicate))
-                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     KINDS.forEach { (value, label) ->
                         FilterChip(selected = kind == value, onClick = { kind = value }, label = { Text(stringResource(label)) })
                     }

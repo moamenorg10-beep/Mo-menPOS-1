@@ -86,11 +86,15 @@ fun ShiftManagementScreen(
                             fontWeight = FontWeight.ExtraBold,
                             fontSize = 18.sp,
                             color = Color.White,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
                         )
                         Text(
                             text = stringResource(R.string.shifts_shift_management_screen_2, appSettings.currentCashierName.toString()),
                             fontSize = 12.sp,
                             color = Color.White.copy(alpha = 0.85f),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
                         )
                     }
                 },

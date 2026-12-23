@@ -187,6 +187,7 @@ fun LazyListScope.ReturnInvoiceDetailsItem(
                         stringResource(R.string.returns_return_workflow_items_11, typeLabel.toString()),
                         fontSize = 11.sp,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.weight(1f, fill = false),
                     )
                     if (order.customerPhone.isNotBlank()) {
                         Text(
@@ -214,6 +215,7 @@ fun LazyListScope.ReturnInvoiceDetailsItem(
                         stringResource(R.string.pos_cart_totals_and_actions_1),
                         fontSize = 12.sp,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.weight(1f, fill = false),
                     )
                     Text("${Money.format(itemsSubtotal)} $currency", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface)
                 }
@@ -224,6 +226,7 @@ fun LazyListScope.ReturnInvoiceDetailsItem(
                             stringResource(R.string.returns_return_workflow_items_8),
                             fontSize = 12.sp,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.weight(1f, fill = false),
                         )
                         Text("-${Money.format(order.discountAmount)} $currency", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = PosDanger)
                     }
@@ -235,6 +238,7 @@ fun LazyListScope.ReturnInvoiceDetailsItem(
                             stringResource(R.string.returns_return_workflow_items_10),
                             fontSize = 12.sp,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.weight(1f, fill = false),
                         )
                         Text("+${Money.format(order.deliveryFee)} $currency", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface)
                     }
@@ -246,6 +250,7 @@ fun LazyListScope.ReturnInvoiceDetailsItem(
                             stringResource(R.string.returns_return_workflow_items_3),
                             fontSize = 12.sp,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.weight(1f, fill = false),
                         )
                         Text("${Money.format(order.taxAmount)} $currency", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface)
                     }
@@ -259,6 +264,7 @@ fun LazyListScope.ReturnInvoiceDetailsItem(
                         fontSize = 13.sp,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.onSurface,
+                        modifier = Modifier.weight(1f, fill = false),
                     )
                     Text("${Money.format(order.totalAmount)} $currency", fontSize = 14.sp, fontWeight = FontWeight.Black, color = PosPrimary)
                 }

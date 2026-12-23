@@ -312,7 +312,11 @@ fun PaymentSplitDialog(
                                 horizontalArrangement = Arrangement.SpaceBetween,
                                 verticalAlignment = Alignment.CenterVertically,
                             ) {
-                                Text(stringResource(R.string.payment_split_dialog_9), fontSize = 12.5.sp)
+                                Text(
+                                    stringResource(R.string.payment_split_dialog_9),
+                                    fontSize = 12.5.sp,
+                                    modifier = Modifier.weight(1f, fill = false),
+                                )
                                 Text(
                                     text = "${Money.format(credit ?: 0L)} $currencySymbol",
                                     fontWeight = FontWeight.Bold,
@@ -369,6 +373,7 @@ fun PaymentSplitDialog(
                                     text = stringResource(R.string.payment_split_dialog_2),
                                     fontSize = 12.5.sp,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    modifier = Modifier.weight(1f, fill = false),
                                 )
                                 Text(
                                     text = "${Money.format(paidTotal)} $currencySymbol",

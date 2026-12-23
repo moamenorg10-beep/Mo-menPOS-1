@@ -1,13 +1,19 @@
+@file:OptIn(ExperimentalLayoutApi::class)
+
 package com.moamen.pos.ui.screens
 
 import android.widget.Toast
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.OutlinedTextField
@@ -120,10 +126,10 @@ private fun TaxRateRow(
         }
     Column(modifier = Modifier.fillMaxWidth()) {
         Row(horizontalArrangement = Arrangement.SpaceBetween, modifier = Modifier.fillMaxWidth()) {
-            Text(rate.name, fontWeight = FontWeight.SemiBold, fontSize = 14.sp)
+            Text(rate.name, fontWeight = FontWeight.SemiBold, fontSize = 14.sp, modifier = Modifier.weight(1f, fill = false))
             Text(valueText, fontSize = 14.sp)
         }
-        Row(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
             if (rate.isDefault) Text(stringResource(R.string.tax_rates_default_badge), fontSize = 11.sp)
             if (!rate.isActive) Text(stringResource(R.string.tax_rates_inactive_badge), fontSize = 11.sp)
             TextButton(onClick = onEdit) { Text(stringResource(R.string.tax_rates_edit)) }
@@ -158,7 +164,7 @@ private fun TaxRateFormDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(if (rate == null) R.string.tax_rates_add else R.string.tax_rates_edit)) },
         text = {
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.verticalScroll(rememberScrollState())) {
                 OutlinedTextField(
                     value = name,
                     onValueChange = { name = it },
@@ -221,7 +227,7 @@ private fun ActiveRow(
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text(stringResource(R.string.tax_rates_active))
+        Text(stringResource(R.string.tax_rates_active), modifier = Modifier.weight(1f, fill = false))
         Switch(checked = active, onCheckedChange = onChange)
     }
 }

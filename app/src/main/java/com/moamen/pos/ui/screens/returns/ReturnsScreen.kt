@@ -98,11 +98,15 @@ fun ReturnsScreen(
                                 fontWeight = FontWeight.Bold,
                                 color = Color.White,
                                 fontSize = 17.sp,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
                             )
                             Text(
                                 text = stringResource(R.string.returns_screen_2),
                                 color = Color.White.copy(alpha = 0.8f),
                                 fontSize = 11.sp,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
                             )
                         }
                     }

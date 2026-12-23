@@ -96,6 +96,7 @@ fun CartCustomerCard(
                                 fontWeight = FontWeight.Bold,
                                 fontSize = 14.sp,
                                 color = MaterialTheme.colorScheme.onSurface,
+                                modifier = Modifier.weight(1f, fill = false),
                             )
                             if (loyaltyOn) {
                                 Spacer(modifier = Modifier.width(6.dp))

@@ -131,7 +131,7 @@ fun PurchaseInvoiceDetailsDialog(
                                     .padding(10.dp),
                             horizontalArrangement = Arrangement.SpaceAround,
                         ) {
-                            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                            Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.weight(1f, fill = false)) {
                                 Text(
                                     stringResource(R.string.purchases_purchase_invoice_1),
                                     fontSize = 11.sp,

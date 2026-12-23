@@ -80,6 +80,7 @@ fun SwitchCashierDialog(
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                         softWrap = false,
+                        modifier = Modifier.weight(1f, fill = false),
                     )
                     IconButton(onClick = onDismiss) {
                         Icon(Icons.Default.Close, contentDescription = stringResource(R.string.common_close))

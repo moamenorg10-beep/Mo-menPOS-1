@@ -119,7 +119,7 @@ fun CustomerCard(
             }
 
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Column(horizontalAlignment = Alignment.End) {
+                Column(horizontalAlignment = Alignment.End, modifier = Modifier.weight(1f, fill = false)) {
                     Surface(
                         shape = RoundedCornerShape(6.dp),
                         color = PosPrimary.copy(alpha = 0.12f),

@@ -122,6 +122,7 @@ fun CustomerDebtPaymentDialog(
                                 stringResource(R.string.customers_customer_debt_3),
                                 fontSize = 12.sp,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                modifier = Modifier.weight(1f, fill = false),
                             )
                             Text(
                                 text = "${Money.format(customer.creditBalance)} $currencySymbol",

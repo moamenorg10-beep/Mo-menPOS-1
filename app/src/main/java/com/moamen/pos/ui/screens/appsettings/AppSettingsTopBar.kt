@@ -16,6 +16,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.sp
 import com.moamen.pos.R
 import com.moamen.pos.ui.icons.ArrowBack
@@ -38,11 +39,15 @@ fun AppSettingsTopBar(
                     fontWeight = FontWeight.Bold,
                     fontSize = 18.sp,
                     color = Color.White,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
                 )
                 Text(
                     text = stringResource(R.string.appsettings_app_settings_top_3),
                     fontSize = 11.sp,
                     color = Color.White.copy(alpha = 0.8f),
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
                 )
             }
         },

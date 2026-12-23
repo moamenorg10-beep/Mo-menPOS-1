@@ -348,7 +348,11 @@ fun CreatePurchaseReturnTab(
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        Text(stringResource(R.string.returns_create_purchase_15), fontWeight = FontWeight.Bold)
+                        Text(
+                            stringResource(R.string.returns_create_purchase_15),
+                            fontWeight = FontWeight.Bold,
+                            modifier = Modifier.weight(1f, fill = false),
+                        )
                         Text("${Money.format(refundTotal)} $currency", fontWeight = FontWeight.ExtraBold, color = PosDanger)
                     }
                 }

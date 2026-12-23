@@ -183,6 +183,7 @@ fun PurchaseSummaryCard(
                     fontSize = 15.sp,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.weight(1f, fill = false),
                 )
                 Text(
                     "${Money.format(invoiceSubtotal)} ${appSettings.currencySymbol}",

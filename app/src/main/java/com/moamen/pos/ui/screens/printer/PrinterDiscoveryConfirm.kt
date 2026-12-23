@@ -1,7 +1,11 @@
+@file:OptIn(ExperimentalLayoutApi::class)
+
 package com.moamen.pos.ui.screens.printer
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.rememberScrollState
@@ -162,7 +166,7 @@ private fun ThermalTestSection(
     onTest: () -> Unit,
 ) {
     Text(stringResource(R.string.printer_station_paper_label), fontWeight = FontWeight.SemiBold, fontSize = 13.sp)
-    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
         PrintStationRules.SUPPORTED_PAPER_WIDTHS.sorted().forEach { width ->
             FilterChip(
                 selected = paper == width,

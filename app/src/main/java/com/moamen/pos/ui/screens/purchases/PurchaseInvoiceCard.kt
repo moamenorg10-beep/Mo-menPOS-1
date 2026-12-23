@@ -127,6 +127,7 @@ fun PurchaseInvoiceCard(
                             fontWeight = FontWeight.Bold,
                             fontSize = 13.sp,
                             color = PosPrimary,
+                            modifier = Modifier.weight(1f, fill = false),
                         )
                         Surface(
                             shape = RoundedCornerShape(4.dp),

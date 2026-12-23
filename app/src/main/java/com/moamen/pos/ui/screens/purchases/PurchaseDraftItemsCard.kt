@@ -99,6 +99,7 @@ fun PurchaseDraftItemsCard(
                                 fontWeight = FontWeight.Bold,
                                 fontSize = 13.sp,
                                 color = PosPrimary,
+                                modifier = Modifier.weight(1f, fill = false),
                             )
                             Spacer(modifier = Modifier.width(6.dp))
                             IconButton(

@@ -110,6 +110,8 @@ fun ExpensesScreen(
                         fontWeight = FontWeight.Bold,
                         color = Color.White,
                         fontSize = 18.sp,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
                     )
                 },
                 navigationIcon = {
@@ -449,6 +451,7 @@ fun ArabicExpenseRow(
                     fontWeight = FontWeight.Bold,
                     fontSize = 15.sp,
                     color = PosDanger,
+                    modifier = Modifier.weight(1f, fill = false),
                 )
                 Spacer(modifier = Modifier.width(4.dp))
                 IconButton(onClick = onDelete) {

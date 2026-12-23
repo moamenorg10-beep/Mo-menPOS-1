@@ -133,6 +133,7 @@ fun UserCardItem(
                                 fontWeight = FontWeight.Bold,
                                 fontSize = 15.sp,
                                 color = MaterialTheme.colorScheme.onSurface,
+                                modifier = Modifier.weight(1f, fill = false),
                             )
                             if (isCurrentLoggedIn) {
                                 Spacer(modifier = Modifier.width(6.dp))

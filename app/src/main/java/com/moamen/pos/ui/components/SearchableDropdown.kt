@@ -199,6 +199,7 @@ fun <T> SearchableSelectionDialog(
                             fontWeight = FontWeight.Bold,
                             fontSize = 16.sp,
                             color = PosPrimary,
+                            modifier = Modifier.weight(1f, fill = false),
                         )
                         IconButton(onClick = onDismiss, modifier = Modifier.size(28.dp)) {
                             Icon(

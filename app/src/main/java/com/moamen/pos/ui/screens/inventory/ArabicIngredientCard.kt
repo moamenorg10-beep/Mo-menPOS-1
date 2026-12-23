@@ -236,6 +236,7 @@ fun ArabicIngredientCard(
                             ),
                         fontSize = 12.sp,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.weight(1f, fill = false),
                     )
                 } else {
                     Spacer(modifier = Modifier.width(1.dp))

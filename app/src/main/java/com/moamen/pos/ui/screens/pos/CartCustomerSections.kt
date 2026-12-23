@@ -70,6 +70,7 @@ fun CartCustomerHeader(
             fontSize = 13.sp,
             fontWeight = FontWeight.Bold,
             color = MaterialTheme.colorScheme.onSurface,
+            modifier = Modifier.weight(1f, fill = false),
         )
         TextButton(
             onClick = { uiState.showCustomerPickerSheet = true },

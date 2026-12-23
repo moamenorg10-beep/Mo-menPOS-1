@@ -2,6 +2,8 @@ package com.moamen.pos.ui.screens.reports
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -25,7 +27,7 @@ internal fun ReportQuickPeriodsDialog(
         onDismissRequest = onDismiss,
         title = { Text(text = stringResource(R.string.reports_report_quick_periods_1), fontWeight = FontWeight.Bold) },
         text = {
-            Column(modifier = Modifier.fillMaxWidth()) {
+            Column(modifier = Modifier.fillMaxWidth().verticalScroll(rememberScrollState())) {
                 ReportDateFilterPreset.values().forEach { preset ->
                     TextButton(
                         onClick = { onSelect(preset) },

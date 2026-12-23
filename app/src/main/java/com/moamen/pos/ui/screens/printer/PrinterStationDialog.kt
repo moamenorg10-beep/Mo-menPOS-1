@@ -1,3 +1,5 @@
+@file:OptIn(ExperimentalLayoutApi::class)
+
 package com.moamen.pos.ui.screens.printer
 
 import android.Manifest
@@ -11,6 +13,8 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -171,7 +175,7 @@ fun PrinterStationDialog(
                     )
 
                     Text(stringResource(R.string.printer_station_connection_label), fontWeight = FontWeight.SemiBold, fontSize = 13.sp)
-                    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                         StationChoiceChip(R.string.printer_station_conn_bluetooth, connection == "BLUETOOTH") { selectConnection("BLUETOOTH") }
                         StationChoiceChip(R.string.printer_station_conn_network, connection == "NETWORK") { selectConnection("NETWORK") }
                         StationChoiceChip(R.string.printer_station_conn_usb, connection == "USB") { selectConnection("USB") }
@@ -241,7 +245,7 @@ fun PrinterStationDialog(
                     // خيارات الورق الحراري بتختفي لمحطة A4 (ورقها A4 دايماً)
                     if (connection != PrintStation.CONNECTION_SYSTEM) {
                         Text(stringResource(R.string.printer_station_paper_label), fontWeight = FontWeight.SemiBold, fontSize = 13.sp)
-                        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                             PrintStationRules.SUPPORTED_PAPER_WIDTHS.sorted().forEach { width ->
                                 FilterChip(
                                     selected = paper == width,
@@ -313,7 +317,12 @@ private fun StationBluetoothFields(
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text(stringResource(R.string.printer_station_bt_pick), fontWeight = FontWeight.SemiBold, fontSize = 13.sp)
+        Text(
+            stringResource(R.string.printer_station_bt_pick),
+            fontWeight = FontWeight.SemiBold,
+            fontSize = 13.sp,
+            modifier = Modifier.weight(1f, fill = false),
+        )
         OutlinedButton(
             onClick = {
                 val btGranted =

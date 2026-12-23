@@ -53,8 +53,8 @@ fun PromotionsDialog(onDismiss: () -> Unit) {
                     return@Column
                 }
                 promotions.forEach { promotion ->
+                    Text(promotion.name)
                     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                        Text(promotion.name, Modifier.weight(1f))
                         Switch(promotion.isActive, onCheckedChange = { viewModel.setActive(promotion.id, it) })
                         TextButton(onClick = { editingId = promotion.id }, enabled = items.any { it.promotionId == promotion.id }) {
                             Text(stringResource(R.string.promotions_edit))

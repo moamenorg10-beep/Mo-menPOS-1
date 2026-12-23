@@ -314,7 +314,7 @@ fun AddEditProductDialog(
                             horizontalArrangement = Arrangement.SpaceBetween,
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
-                            Text(stringResource(R.string.products_add_edit_product_23))
+                            Text(stringResource(R.string.products_add_edit_product_23), modifier = Modifier.weight(1f, fill = false))
                             Switch(
                                 checked = variantsEnabled,
                                 enabled = trackingMode == "SIMPLE" || trackingMode == "BATCH",

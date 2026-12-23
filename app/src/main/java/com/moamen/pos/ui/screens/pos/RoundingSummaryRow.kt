@@ -20,7 +20,7 @@ fun RoundingSummaryRow(
 ) {
     if (adjustment == 0L) return
     Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-        Text(stringResource(R.string.rounding_row), fontSize = 12.sp)
+        Text(stringResource(R.string.rounding_row), fontSize = 12.sp, modifier = Modifier.weight(1f, fill = false))
         val sign = if (adjustment > 0L) "+" else "-"
         Text("$sign${Money.format(abs(adjustment))} $currencySymbol", fontSize = 12.sp)
     }

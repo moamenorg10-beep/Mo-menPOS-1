@@ -1,3 +1,5 @@
+@file:OptIn(ExperimentalLayoutApi::class)
+
 package com.moamen.pos.ui.screens.printer
 
 import androidx.compose.foundation.BorderStroke
@@ -5,6 +7,8 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -157,7 +161,7 @@ fun PrinterReceiptStyleOptions(
 
         Spacer(modifier = Modifier.height(8.dp))
         Text(stringResource(R.string.printer_paper_card_10), fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             listOf(
                 "BOXED" to stringResource(R.string.printer_paper_card_8),
                 "TEXT" to stringResource(R.string.printer_paper_card_22),
@@ -179,7 +183,7 @@ fun PrinterReceiptStyleOptions(
         if (paperWidth != 58) {
             Spacer(modifier = Modifier.height(8.dp))
             Text(stringResource(R.string.printer_paper_card_16), fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 listOf(576, 512).forEach { dots ->
                     FilterChip(
                         selected = rasterWidthDots == dots,
@@ -197,7 +201,7 @@ fun PrinterReceiptStyleOptions(
 
         Spacer(modifier = Modifier.height(8.dp))
         Text(stringResource(R.string.printer_paper_card_12), fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             listOf(
                 "GSV0" to stringResource(R.string.printer_paper_card_14),
                 "ESC_STAR" to stringResource(R.string.printer_paper_card_19),
@@ -217,7 +221,7 @@ fun PrinterReceiptStyleOptions(
 
         Spacer(modifier = Modifier.height(8.dp))
         Text(stringResource(R.string.printer_paper_card_9), fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             listOf(
                 130 to stringResource(R.string.dashboard_drawer_header_1),
                 160 to stringResource(R.string.printer_paper_card_13),
@@ -288,7 +292,7 @@ fun PrinterPrintOptions(
             Text(stringResource(R.string.printer_paper_card_21), fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
 
-        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             listOf(1, 2, 3).forEach { count ->
                 FilterChip(
                     selected = copiesCount == count,

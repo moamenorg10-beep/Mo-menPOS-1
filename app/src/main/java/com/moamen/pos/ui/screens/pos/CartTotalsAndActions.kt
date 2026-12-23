@@ -85,6 +85,7 @@ fun CartTotalsSummary(
                     stringResource(R.string.pos_cart_totals_and_actions_1),
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     fontSize = 12.sp,
+                    modifier = Modifier.weight(1f, fill = false),
                 )
                 Text("${Money.format(totals.subtotalBeforeDiscount)} ${appSettings.currencySymbol}", fontSize = 12.sp)
             }
@@ -94,7 +95,12 @@ fun CartTotalsSummary(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween,
                 ) {
-                    Text(stringResource(R.string.pos_cart_totals_and_actions_2), color = Red600, fontSize = 12.sp)
+                    Text(
+                        stringResource(R.string.pos_cart_totals_and_actions_2),
+                        color = Red600,
+                        fontSize = 12.sp,
+                        modifier = Modifier.weight(1f, fill = false),
+                    )
                     Text("-${Money.format(itemDiscountsSum)} ${appSettings.currencySymbol}", color = Red600, fontSize = 12.sp, fontWeight = FontWeight.Bold)
                 }
             }
@@ -104,7 +110,12 @@ fun CartTotalsSummary(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween,
                 ) {
-                    Text(stringResource(R.string.pos_cart_totals_and_actions_7), color = Red600, fontSize = 12.sp)
+                    Text(
+                        stringResource(R.string.pos_cart_totals_and_actions_7),
+                        color = Red600,
+                        fontSize = 12.sp,
+                        modifier = Modifier.weight(1f, fill = false),
+                    )
                     Text("-${Money.format(orderDiscountAmt)} ${appSettings.currencySymbol}", color = Red600, fontSize = 12.sp, fontWeight = FontWeight.Bold)
                 }
             }
@@ -114,7 +125,12 @@ fun CartTotalsSummary(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween,
                 ) {
-                    Text(stringResource(R.string.pos_cart_totals_and_actions_8), color = Amber600, fontSize = 12.sp)
+                    Text(
+                        stringResource(R.string.pos_cart_totals_and_actions_8),
+                        color = Amber600,
+                        fontSize = 12.sp,
+                        modifier = Modifier.weight(1f, fill = false),
+                    )
                     Text("+${Money.format(activeDeliveryFee)} ${appSettings.currencySymbol}", color = Amber600, fontSize = 12.sp, fontWeight = FontWeight.Bold)
                 }
             }
@@ -134,6 +150,7 @@ fun CartTotalsSummary(
                     fontWeight = FontWeight.Bold,
                     fontSize = 15.sp,
                     color = MaterialTheme.colorScheme.onSurface,
+                    modifier = Modifier.weight(1f, fill = false),
                 )
                 Text(
                     "${Money.format(grandTotal)} ${appSettings.currencySymbol}",

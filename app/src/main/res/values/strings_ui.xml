@@ -110,7 +110,7 @@
     <string name="backup_restore_screen_10">الملف المحدد فارغ أو غير صالح</string>
     <string name="backup_restore_screen_11">المنتجات</string>
     <string name="backup_restore_screen_12">الموردين</string>
-    <string name="backup_restore_screen_13">النسخ الاحتياطي واسترجاع البيانات</string>
+    <string name="backup_restore_screen_13">النسخ الاحتياطي</string>
     <string name="backup_restore_screen_14">تأكيد استرجاع النسخة الاحتياطية</string>
     <string name="backup_restore_screen_15">تشفير</string>
     <string name="backup_restore_screen_16">تشفير النسخة الاحتياطية</string>
@@ -163,7 +163,7 @@
     <string name="cash_drawer_screen_4">إجمالي مبيعات الكاش</string>
     <string name="cash_drawer_screen_5">البيان / السبب</string>
     <string name="cash_drawer_screen_6">الرصيد النقدي المتوفر حالياً في الصندوق</string>
-    <string name="cash_drawer_screen_7">الصندوق والخزينة النقدية</string>
+    <string name="cash_drawer_screen_7">الصندوق والخزينة</string>
     <string name="cash_drawer_screen_8">تسجيل حركة في الصندوق</string>
     <string name="cash_drawer_screen_9">حركة نقدية</string>
     <string name="cash_drawer_screen_10">سجل حركات وإيداعات الصندوق:</string>
@@ -193,7 +193,7 @@
     <string name="expenses_screen_2">ملاحظات (اختياري)</string>
     <string name="expenses_screen_4">%1$s سندات صرف</string>
     <string name="expenses_screen_6">إجمالي المصروفات المقيدة</string>
-    <string name="expenses_screen_7">إدارة المصروفات التشغيلية</string>
+    <string name="expenses_screen_7">المصروفات</string>
     <string name="expenses_screen_8">إضافة مصروف</string>
     <string name="expenses_screen_9">بند المصروف</string>
     <string name="expenses_screen_10">تأكيد حذف المصروف</string>
@@ -232,7 +232,7 @@
     <string name="login_screen_8">اكتب كلمة المرور…</string>
     <string name="login_screen_9">بحث بالاسم أو اسم المستخدم…</string>
     <string name="login_screen_10">تسجيل الدخول</string>
-    <string name="login_screen_11">تسجيل الدخول وصلاحيات المستخدم</string>
+    <string name="login_screen_11">تسجيل الدخول</string>
     <string name="login_screen_12">تسجيل دخول المستخدم</string>
     <string name="login_screen_13">كلمة المرور (كتابة يدوية):</string>
     <string name="login_screen_14">نظام نقاط البيع وإدارة الصلاحيات والمطاعم</string>
@@ -341,7 +341,7 @@
     <string name="recipe_engine_screen_18">ربط المكونات بالمنتجات لحساب التكلفة والخصم التلقائي للمخزون</string>
     <string name="recipe_engine_screen_19">صافي الربح</string>
     <string name="recipe_engine_screen_20">لا توجد مكونات لهذه الوصفة حالياً</string>
-    <string name="recipe_engine_screen_22">محرك الرسيبي وتكلفة الوجبات (BOM)</string>
+    <string name="recipe_engine_screen_22">الرسيبي وتكلفة الوجبات</string>
     <string name="recipe_engine_screen_23">هامش الربح</string>
     <string name="recipe_engine_screen_24">هل أنت متأكد من حذف المكون (%1$s) من هذه الوصفة؟</string>
     <!-- ui/screens/TaxSettingsDialog.kt -->
@@ -369,7 +369,7 @@
     <string name="user_card_components_18">كلمة المرور الجديدة</string>
     <string name="user_card_components_19">نقطة البيع 🛒</string>
     <!-- ui/screens/UserPermissionsScreen.kt -->
-    <string name="user_permissions_screen_1">إدارة المستخدمين والصلاحيات</string>
+    <string name="user_permissions_screen_1">المستخدمين والصلاحيات</string>
     <string name="user_permissions_screen_2">تحكم كامل فيما يراه الكاشير أو المشرف من فواتير ومخزون وتقارير وإعدادات</string>
     <string name="user_permissions_screen_3">حذف المستخدم: %1$s</string>
     <string name="user_permissions_screen_4">نظام حماية الصلاحيات والأدوار</string>
@@ -565,7 +565,7 @@
     <string name="appsettings_app_settings_sync_10">تفعيل المزامنة</string>
     <string name="appsettings_app_settings_sync_11">ربط أجهزة المتجر عبر Google Drive وتفعيل المزامنة أو إيقافها مؤقتاً على هذا الجهاز</string>
     <!-- ui/screens/appsettings/AppSettingsTopBar.kt -->
-    <string name="appsettings_app_settings_top_1">إعدادات النظام وتفعيل الميزات</string>
+    <string name="appsettings_app_settings_top_1">الإعدادات</string>
     <string name="appsettings_app_settings_top_2">استعادة الافتراضي</string>
     <string name="appsettings_app_settings_top_3">تخصيص كامل لوحدات ووظائف التطبيق</string>
     <!-- ui/screens/customers/CustomerAddDialog.kt -->
@@ -645,7 +645,7 @@
     <string name="customers_screen_1">إضافة عميل</string>
     <string name="customers_screen_2">تم تصدير العملاء إلى ملف Excel بنجاح!</string>
     <!-- ui/screens/customers/CustomersTopBar.kt -->
-    <string name="customers_top_bar_1">إدارة العملاء والولاء والمبيعات</string>
+    <string name="customers_top_bar_1">العملاء والولاء</string>
     <!-- ui/screens/customers/MultiValueField.kt -->
     <string name="customers_multi_value_field_1">%1$s إضافي %2$s</string>
     <string name="customers_multi_value_field_2">حذف الحقل</string>
@@ -767,7 +767,8 @@
     <string name="inventory_threshold_dialog_3">حفظ حد الأمان</string>
     <string name="inventory_threshold_dialog_4">سيقوم النظام بتظليل هذه المادة باللون الأحمر وتنبيهك فور هبوط الرصيد عن هذا الحد المخصص.</string>
     <!-- ui/screens/inventory/InventoryTopBar.kt -->
-    <string name="inventory_top_bar_1">إدارة وتنبيهات المخزون الآلية</string>
+    <string name="inventory_top_bar_1">المخزون</string>
+    <string name="inventory_more_actions">المزيد</string>
     <string name="inventory_top_bar_2">سجل الهالك</string>
     <string name="inventory_top_bar_3">فحص سلامة المخزون</string>
     <!-- ui/screens/inventory/InventoryWasteDialog.kt -->
@@ -945,7 +946,7 @@
     <!-- ui/screens -->
     <string name="pos_top_bar_1">السلة</string>
     <string name="pos_top_bar_2">الفواتير المعلقة</string>
-    <string name="pos_top_bar_3">نقطة البيع والكاشير</string>
+    <string name="pos_top_bar_3">الكاشير</string>
     <!-- ui/screens -->
     <string name="pos_product_pos_card_1">تخصيص وإضافات</string>
     <string name="pos_product_pos_card_2">وصفة ومكونات مسجلة</string>
@@ -1044,7 +1045,7 @@
     <string name="printer_receipt_tab_18">ما يظهر على فاتورة العميل:</string>
     <string name="printer_receipt_tab_21">ملاحظات وسياسة الاسترجاع</string>
     <!-- ui/screens/printer/PrinterSettingsScreen.kt -->
-    <string name="printer_settings_screen_1">إعدادات الطابعات الحرارية (ESC/POS)</string>
+    <string name="printer_settings_screen_1">إعدادات الطابعات</string>
     <string name="printer_settings_screen_2">الربط والاتصال</string>
     <string name="printer_settings_screen_3">المستخدم</string>
     <string name="printer_settings_screen_4">المطبخ</string>
@@ -1159,7 +1160,7 @@
     <string name="products_tab_row_2">الفئات (%1$s)</string>
     <string name="products_tab_row_3">المنتجات (%1$s)</string>
     <!-- ui/screens/products/ProductsTopBar.kt -->
-    <string name="products_top_bar_1">إدارة المنتجات والمخزون</string>
+    <string name="products_top_bar_1">المنتجات</string>
     <string name="products_top_bar_2">الذهاب إلى المخزن</string>
     <string name="products_top_bar_3">بحث بالباركود</string>
     <!-- ui/screens/purchases/PurchaseAddItemCard.kt -->
@@ -1223,7 +1224,7 @@
     <string name="purchases_dialogs_1">حذف فاتورة التوريد %1$s؟</string>
     <string name="purchases_dialogs_2">لا يمكن حذف فاتورة مسجلة لها حركة مخزون؛ سيُحذف السجل فقط إذا كان فارغاً.</string>
     <!-- ui/screens/purchases/PurchasesScreen.kt -->
-    <string name="purchases_screen_1">المشتريات وتوريد المواد الخام</string>
+    <string name="purchases_screen_1">المشتريات والتوريد</string>
     <string name="purchases_screen_2">تعديل فاتورة التوريد %1$s</string>
     <string name="purchases_screen_3">سجل المشتريات (%1$s)</string>
     <string name="purchases_screen_4">فاتورة توريد</string>
@@ -1410,7 +1411,7 @@
     <string name="returns_return_workflow_items_11">نوع الطلب: %1$s</string>
     <string name="returns_return_workflow_items_12">يمكنك إرجاع الفاتورة كاملة أو أصناف محددة منها</string>
     <!-- ui/screens/returns/ReturnsScreen.kt -->
-    <string name="returns_screen_1">إدارة مرتجعات المبيعات والمشتريات</string>
+    <string name="returns_screen_1">المرتجعات</string>
     <string name="returns_screen_2">إرجاع الفواتير وتسوية المخزون والحسابات</string>
     <string name="returns_screen_3">مرتجع جديد</string>
     <!-- ui/screens/shifts/ActiveShiftTabContent.kt -->
@@ -1477,7 +1478,7 @@
     <string name="shifts_shift_management_5">نعم، حذف</string>
     <string name="shifts_shift_management_6">هل أنت متأكد من حذف الوردية %1$s للكاشير %2$s؟</string>
     <!-- ui/screens/shifts/ShiftManagementScreen.kt -->
-    <string name="shifts_shift_management_screen_1">إدارة الورديات وتقفيل الكاشير</string>
+    <string name="shifts_shift_management_screen_1">الورديات</string>
     <string name="shifts_shift_management_screen_2">الكاشير الحالي: %1$s</string>
     <string name="shifts_shift_management_screen_3">الوردية الحالية (X)</string>
     <string name="shifts_shift_management_screen_4">تبديل الكاشير</string>
@@ -1542,7 +1543,7 @@
     <string name="suppliers_summary_card_2">إجمالي المستحقات والديون للموردين</string>
     <string name="suppliers_summary_card_3">إجمالي الموردين المعتمدين</string>
     <!-- ui/screens/suppliers/SuppliersTopBar.kt -->
-    <string name="suppliers_top_bar_1">إدارة الموردين وحسابات التوريد</string>
+    <string name="suppliers_top_bar_1">الموردين</string>
     <!-- ui/screens/sync/SyncSettingsScreen.kt -->
     <string name="sync_settings_screen_1">"(مثلاً «مزامنة المتجر») واختره من هنا على كل جهاز. تُحفظ فيه ملفات المزامنة؛ لا تعدّل ما بداخله ولا تحذفه. "</string>
     <string name="sync_settings_screen_2">"إن ضاع جهاز أو تعطل وفي ورديته مبيعات، يمكن للمدير إغلاق ورديته من هنا. "</string>

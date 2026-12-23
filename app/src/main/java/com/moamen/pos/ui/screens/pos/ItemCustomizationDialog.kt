@@ -125,6 +125,7 @@ fun ItemCustomizationDialog(
                                 fontWeight = FontWeight.Bold,
                                 fontSize = 14.sp,
                                 color = PosPrimary,
+                                modifier = Modifier.weight(1f, fill = false),
                             )
                             Text(
                                 text = stringResource(R.string.pos_item_customization_dialog_7, item.quantity.formatQty().toString()),
@@ -149,6 +150,7 @@ fun ItemCustomizationDialog(
                                     ),
                                 fontSize = 11.5.sp,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                modifier = Modifier.weight(1f, fill = false),
                             )
                             Text(
                                 text =
@@ -176,6 +178,7 @@ fun ItemCustomizationDialog(
                                 fontSize = 12.5.sp,
                                 fontWeight = FontWeight.Bold,
                                 color = MaterialTheme.colorScheme.onSurface,
+                                modifier = Modifier.weight(1f, fill = false),
                             )
                             Text(
                                 text = "${Money.format(lineSubtotal)} $currencySymbol",

@@ -65,6 +65,7 @@ fun CustomerProfileContactsCard(
                     fontWeight = FontWeight.Bold,
                     fontSize = 12.sp,
                     color = PosPrimary,
+                    modifier = Modifier.weight(1f, fill = false),
                 )
                 TextButton(
                     onClick = { uiState.showAddPhoneDialog = true },
@@ -90,6 +91,7 @@ fun CustomerProfileContactsCard(
                     fontSize = 12.sp,
                     fontWeight = FontWeight.Medium,
                     color = MaterialTheme.colorScheme.onSurface,
+                    modifier = Modifier.weight(1f, fill = false),
                 )
                 Spacer(modifier = Modifier.width(6.dp))
                 Surface(
@@ -166,6 +168,7 @@ fun CustomerProfileContactsCard(
                     fontWeight = FontWeight.Bold,
                     fontSize = 12.sp,
                     color = PosPrimary,
+                    modifier = Modifier.weight(1f, fill = false),
                 )
                 TextButton(
                     onClick = { uiState.showAddAddressDialog = true },
@@ -192,6 +195,7 @@ fun CustomerProfileContactsCard(
                         fontSize = 12.sp,
                         fontWeight = FontWeight.Medium,
                         color = MaterialTheme.colorScheme.onSurface,
+                        modifier = Modifier.weight(1f, fill = false),
                     )
                     Spacer(modifier = Modifier.width(6.dp))
                     Surface(
@@ -228,6 +232,7 @@ fun CustomerProfileContactsCard(
                         stringResource(R.string.customers_customer_profile_14),
                         fontSize = 11.sp,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.weight(1f, fill = false),
                     )
                     IconButton(onClick = { uiState.showEditPrimaryAddressDialog = true }, modifier = Modifier.size(24.dp)) {
                         Icon(

@@ -13,6 +13,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -23,7 +24,9 @@ import androidx.compose.ui.unit.dp
 import com.moamen.pos.R
 import com.moamen.pos.data.model.ProductView
 import com.moamen.pos.ui.components.LazyKeys
+import com.moamen.pos.ui.icons.QrCodeScanner
 import com.moamen.pos.ui.icons.Search
+import com.moamen.pos.ui.theme.PosPrimary
 import com.moamen.pos.util.AppSettings
 
 /** تبويب المنتجات: البحث وفلتر الفئات وقائمة المنتجات. */
@@ -48,6 +51,15 @@ fun ProductsListTab(
             placeholder = { Text(stringResource(R.string.products_list_tab_1)) },
             modifier = Modifier.weight(1f),
             leadingIcon = { Icon(Icons.Default.Search, contentDescription = stringResource(R.string.products_list_tab_2)) },
+            trailingIcon = {
+                IconButton(onClick = { uiState.showSearchBarcodeScanner = true }) {
+                    Icon(
+                        Icons.Default.QrCodeScanner,
+                        contentDescription = stringResource(R.string.products_top_bar_3),
+                        tint = PosPrimary,
+                    )
+                }
+            },
             singleLine = true,
         )
     }

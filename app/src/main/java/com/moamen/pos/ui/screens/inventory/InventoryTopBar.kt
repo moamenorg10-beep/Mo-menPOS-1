@@ -15,17 +15,12 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.sp
 import com.moamen.pos.R
 import com.moamen.pos.domain.feature.FeatureGate
 import com.moamen.pos.domain.feature.FeatureId
 import com.moamen.pos.ui.icons.ArrowBack
-import com.moamen.pos.ui.icons.CheckCircle
-import com.moamen.pos.ui.icons.FileDownload
-import com.moamen.pos.ui.icons.FileUpload
-import com.moamen.pos.ui.icons.History
-import com.moamen.pos.ui.icons.Inventory
-import com.moamen.pos.ui.icons.ShoppingCart
 import com.moamen.pos.ui.theme.PosPrimary
 import com.moamen.pos.ui.viewmodel.DataTransferViewModel
 import com.moamen.pos.ui.viewmodel.InventoryViewModel
@@ -53,6 +48,8 @@ fun InventoryTopBar(
                 fontWeight = FontWeight.Bold,
                 color = Color.White,
                 fontSize = 18.sp,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
             )
         },
         navigationIcon = {
@@ -61,8 +58,14 @@ fun InventoryTopBar(
             }
         },
         actions = {
-            IconButton(
-                onClick = {
+            // الطباعة تفضل ظاهرة، وباقي الإجراءات في قائمة واحدة عشان العنوان يلاقي مساحة
+            if (features.isOn(FeatureId.WAREHOUSE_PRINTING, appSettings)) {
+                InventoryPrintMenu(inventoryViewModel = inventoryViewModel, currencySymbol = appSettings.currencySymbol)
+            }
+            InventoryOverflowMenu(
+                showStockCount = features.isOn(FeatureId.STOCK_COUNT, appSettings),
+                showReorder = features.isOn(FeatureId.REORDER, appSettings),
+                onWasteLog = {
                     val to = System.currentTimeMillis()
                     val from = to - 30L * 24L * 60L * 60L * 1000L
                     inventoryViewModel.loadWasteRows(from, to) { rows ->
@@ -70,49 +73,23 @@ fun InventoryTopBar(
                         uiState.showWasteLog = true
                     }
                 },
-            ) {
-                Icon(Icons.Default.History, contentDescription = stringResource(R.string.inventory_top_bar_2), tint = Color.White)
-            }
-            // كشف الأرصدة والنواقص (المرحلة 8): بيظهر لما زر «طباعة مستندات المخزن» مفعّل
-            if (features.isOn(FeatureId.WAREHOUSE_PRINTING, appSettings)) {
-                InventoryPrintMenu(inventoryViewModel = inventoryViewModel, currencySymbol = appSettings.currencySymbol)
-            }
-            IconButton(
-                onClick = {
+                onExport = {
                     dataTransferViewModel.exportInventoryExcel { csv ->
                         val timestamp = AppDateFormatter("yyyyMMdd_HHmm", Locale.US).format(Date())
                         uiState.pendingCsvContent = csv
                         createCsvLauncher.launch("inventory_$timestamp.csv")
                     }
                 },
-            ) {
-                Icon(Icons.Default.FileUpload, contentDescription = stringResource(R.string.common_26), tint = Color.White)
-            }
-            IconButton(onClick = { uiState.showImportWizard = true }, modifier = Modifier.testTag("inventory_import_button")) {
-                Icon(Icons.Default.FileDownload, contentDescription = stringResource(R.string.common_19), tint = Color.White)
-            }
-            // الجرد وإعادة الطلب (المرحلة 5): خلف مفتاحي «الجرد» و«إعادة الطلب» في إعدادات الوحدات
-            if (features.isOn(FeatureId.STOCK_COUNT, appSettings)) {
-                IconButton(onClick = { uiState.showStockCount = true }, modifier = Modifier.testTag("inventory_stock_count_button")) {
-                    Icon(Icons.Default.Inventory, contentDescription = stringResource(R.string.sc_title), tint = Color.White)
-                }
-            }
-            if (features.isOn(FeatureId.REORDER, appSettings)) {
-                IconButton(onClick = { uiState.showReorder = true }, modifier = Modifier.testTag("inventory_reorder_button")) {
-                    Icon(Icons.Default.ShoppingCart, contentDescription = stringResource(R.string.ro_title), tint = Color.White)
-                }
-            }
-            IconButton(
-                onClick = {
+                onImport = { uiState.showImportWizard = true },
+                onStockCount = { uiState.showStockCount = true },
+                onReorder = { uiState.showReorder = true },
+                onAudit = {
                     inventoryViewModel.auditProductStockIntegrity { violations ->
                         uiState.integrityViolations = violations
                         uiState.showIntegrityAuditDialog = true
                     }
                 },
-                modifier = Modifier.testTag("inventory_audit_button"),
-            ) {
-                Icon(Icons.Default.CheckCircle, contentDescription = stringResource(R.string.inventory_top_bar_3), tint = Color.White)
-            }
+            )
         },
         colors = TopAppBarDefaults.topAppBarColors(containerColor = PosPrimary),
     )

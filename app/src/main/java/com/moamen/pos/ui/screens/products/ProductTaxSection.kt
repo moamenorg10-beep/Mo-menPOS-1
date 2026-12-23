@@ -81,7 +81,7 @@ fun ProductTaxSection(
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Text(stringResource(R.string.product_price_includes_tax))
+            Text(stringResource(R.string.product_price_includes_tax), modifier = Modifier.weight(1f, fill = false))
             Switch(checked = choice.priceIncludesTax, onCheckedChange = { onChange(choice.copy(priceIncludesTax = it)) })
         }
     }

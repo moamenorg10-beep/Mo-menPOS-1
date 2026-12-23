@@ -48,6 +48,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.moamen.pos.R
@@ -87,6 +88,8 @@ fun UserPermissionsScreen(onBack: () -> Unit) {
                         fontWeight = FontWeight.Bold,
                         color = Color.White,
                         fontSize = 18.sp,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
                     )
                 },
                 navigationIcon = {
@@ -329,7 +332,7 @@ fun PermissionSwitchRow(
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text(text = title, fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurface)
+        Text(text = title, fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurface, modifier = Modifier.weight(1f, fill = false))
         Switch(
             checked = checked,
             onCheckedChange = onCheckedChange,

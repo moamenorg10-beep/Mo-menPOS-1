@@ -8,7 +8,9 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
@@ -29,6 +31,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.moamen.pos.R
@@ -58,6 +61,8 @@ fun BackupRestoreTopBar(onBack: () -> Unit) {
                 fontWeight = FontWeight.Bold,
                 color = Color.White,
                 fontSize = 18.sp,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
             )
         },
         navigationIcon = {
@@ -94,6 +99,7 @@ fun BackupRestoreStatsCard(
                     fontWeight = FontWeight.Bold,
                     fontSize = 14.sp,
                     color = MaterialTheme.colorScheme.onSurface,
+                    modifier = Modifier.weight(1f, fill = false),
                 )
                 Surface(shape = RoundedCornerShape(6.dp), color = PosSuccess.copy(alpha = 0.12f)) {
                     Text(
@@ -132,7 +138,7 @@ fun BackupEncryptPasswordDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.backup_restore_screen_16), fontWeight = FontWeight.Bold) },
         text = {
-            Column {
+            Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
                 Text(stringResource(R.string.backup_restore_screen_3))
                 Spacer(modifier = Modifier.height(8.dp))
                 OutlinedTextField(
@@ -160,7 +166,7 @@ fun BackupDecryptPasswordDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.backup_restore_screen_28)) },
         text = {
-            Column {
+            Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
                 Text(stringResource(R.string.backup_restore_screen_2))
                 OutlinedTextField(value = password, onValueChange = onPasswordChange)
             }

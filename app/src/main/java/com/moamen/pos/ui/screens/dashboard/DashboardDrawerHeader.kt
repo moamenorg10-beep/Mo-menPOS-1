@@ -214,7 +214,7 @@ fun LazyListScope.DashboardDrawerHeaderItem(
                         fontSize = 11.sp,
                         fontWeight = FontWeight.Bold,
                         modifier =
-                            Modifier
+                            Modifier.weight(1f, fill = false)
                                 .clickable {
                                     scope.launch { drawerState.close() }
                                     onNavigate("login")

@@ -80,6 +80,7 @@ fun ArabicCartItemRow(
                         color = MaterialTheme.colorScheme.onSurface,
                         maxLines = 2,
                         overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.weight(1f, fill = false),
                     )
                     if (item.itemDiscountAmount > 0L) {
                         Spacer(modifier = Modifier.width(6.dp))

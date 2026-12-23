@@ -57,7 +57,7 @@ class UiSmokeTest {
         composeRule.setContent {
             ShiftManagementScreen(viewModel = viewModel, onBack = {})
         }
-        composeRule.onNodeWithText("إدارة الورديات وتقفيل الكاشير").assertIsDisplayed()
+        composeRule.onNodeWithText("الورديات").assertIsDisplayed()
     }
 
     @Test
@@ -65,7 +65,7 @@ class UiSmokeTest {
         composeRule.setContent {
             CashDrawerScreen(viewModel = viewModel, onBack = {})
         }
-        composeRule.onNodeWithText("الصندوق والخزينة النقدية").assertIsDisplayed()
+        composeRule.onNodeWithText("الصندوق والخزينة").assertIsDisplayed()
     }
 
     @Test
@@ -73,7 +73,7 @@ class UiSmokeTest {
         composeRule.setContent {
             ProductsScreen(viewModel = viewModel, onBack = {}, onNavigateToInventory = {})
         }
-        composeRule.onNodeWithText("إدارة المنتجات والمخزون").assertIsDisplayed()
+        composeRule.onNodeWithText("المنتجات").assertIsDisplayed()
     }
 
     @Test

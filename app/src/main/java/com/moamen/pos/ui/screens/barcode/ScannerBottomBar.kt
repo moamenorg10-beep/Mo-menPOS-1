@@ -97,6 +97,7 @@ fun BoxScope.ScannerBottomBar(
                         color = if (uiState.isContinuousMode) Color.White else Slate400,
                         fontSize = 12.sp,
                         fontWeight = FontWeight.Bold,
+                        modifier = Modifier.weight(1f, fill = false),
                     )
                     Spacer(modifier = Modifier.width(8.dp))
                     Switch(

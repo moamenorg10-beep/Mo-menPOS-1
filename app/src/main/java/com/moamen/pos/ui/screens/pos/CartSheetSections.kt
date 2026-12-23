@@ -71,6 +71,7 @@ fun CartSheetHeader(
             text = stringResource(R.string.pos_cart_sheet_sections_9),
             fontSize = 18.sp,
             fontWeight = FontWeight.Bold,
+            modifier = Modifier.weight(1f, fill = false),
         )
         IconButton(
             onClick = requestClearCart,
@@ -98,6 +99,7 @@ fun CartSheetHeader(
                     fontSize = 12.sp,
                     color = Amber800,
                     fontWeight = FontWeight.Bold,
+                    modifier = Modifier.weight(1f, fill = false),
                 )
                 TextButton(onClick = { viewModel.cancelOrderEdit() }) {
                     Text(stringResource(R.string.pos_cart_sheet_sections_1), fontSize = 11.sp, color = PosDanger)

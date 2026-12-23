@@ -159,6 +159,7 @@ fun OrdersQueryTabContent(
                                         fontWeight = FontWeight.Bold,
                                         fontSize = 15.sp,
                                         color = PosPrimary,
+                                        modifier = Modifier.weight(1f, fill = false),
                                     )
                                     Spacer(modifier = Modifier.width(8.dp))
                                     Surface(

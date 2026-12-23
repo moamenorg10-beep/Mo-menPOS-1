@@ -98,7 +98,6 @@ fun ProductsScreen(
     Scaffold(
         topBar = {
             ProductsTopBar(
-                uiState = uiState,
                 onBack = onBack,
                 onNavigateToInventory = onNavigateToInventory,
             )

@@ -163,6 +163,7 @@ fun ProductAddonCard(
                         fontSize = 12.5.sp,
                         fontWeight = FontWeight.Bold,
                         color = PosPrimary,
+                        modifier = Modifier.weight(1f, fill = false),
                     )
                     if (addon.costPrice > 0) {
                         Text(

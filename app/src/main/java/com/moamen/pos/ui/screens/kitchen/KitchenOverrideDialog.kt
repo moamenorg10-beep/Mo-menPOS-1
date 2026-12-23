@@ -1,7 +1,9 @@
 package com.moamen.pos.ui.screens.kitchen
 
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -36,7 +38,7 @@ fun KitchenOverrideDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.kitchen_display_override_title)) },
         text = {
-            Column {
+            Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
                 Text(stringResource(R.string.kitchen_display_override_text))
                 OutlinedTextField(
                     value = text,

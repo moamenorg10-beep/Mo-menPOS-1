@@ -4,8 +4,10 @@ import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
@@ -97,11 +99,15 @@ fun RecipeEngineScreen(
                             fontWeight = FontWeight.Bold,
                             color = Color.White,
                             fontSize = 17.sp,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
                         )
                         Text(
                             text = stringResource(R.string.recipe_engine_screen_18),
                             color = Color.White.copy(alpha = 0.8f),
                             fontSize = 11.sp,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
                         )
                     }
                 },
@@ -324,7 +330,6 @@ fun RecipeEngineScreen(
 
                                 Text(stringResource(R.string.recipe_engine_screen_15), fontWeight = FontWeight.Bold, fontSize = 13.sp)
                                 HorizontalDivider(modifier = Modifier.padding(vertical = 8.dp), thickness = 0.5.dp)
-
                                 if (analysis?.ingredients?.isEmpty() == true) {
                                     Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                                         Text(stringResource(R.string.recipe_engine_screen_20), color = Color.Gray, fontSize = 12.sp)
@@ -454,7 +459,7 @@ fun AddIngredientToRecipeDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.recipe_engine_screen_6)) },
         text = {
-            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            Column(verticalArrangement = Arrangement.spacedBy(12.dp), modifier = Modifier.verticalScroll(rememberScrollState())) {
                 val selectedIng = allIngredients.find { it.id == selectedId }
                 SearchableDropdown(
                     label = stringResource(R.string.recipe_engine_screen_12),

@@ -72,7 +72,7 @@ internal fun ProductExtraBarcodesSection(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.SpaceBetween,
             ) {
-                Text(row.barcode, modifier = Modifier.padding(start = 4.dp))
+                Text(row.barcode, modifier = Modifier.weight(1f, fill = false).padding(start = 4.dp))
                 IconButton(onClick = { viewModel.deleteProductBarcode(row.id) }) {
                     Icon(Icons.Default.Delete, contentDescription = stringResource(R.string.product_extra_barcode_delete))
                 }

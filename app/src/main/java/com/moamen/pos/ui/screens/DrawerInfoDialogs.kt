@@ -9,7 +9,9 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -55,7 +57,7 @@ fun HelpSupportDialog(onDismiss: () -> Unit) {
             )
         },
         text = {
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.verticalScroll(rememberScrollState())) {
                 Text(stringResource(R.string.drawer_info_dialogs_5), fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
                 Text(stringResource(R.string.drawer_info_dialogs_10), fontSize = 12.sp, color = Slate600)
                 Text(stringResource(R.string.drawer_info_dialogs_9), fontSize = 12.sp, color = Slate600)
@@ -108,7 +110,10 @@ fun AboutAppDialog(onDismiss: () -> Unit) {
             )
         },
         text = {
-            Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.fillMaxWidth()) {
+            Column(
+                horizontalAlignment = Alignment.CenterHorizontally,
+                modifier = Modifier.fillMaxWidth().verticalScroll(rememberScrollState()),
+            ) {
                 Text(stringResource(R.string.drawer_info_dialogs_2), fontSize = 13.sp, fontWeight = FontWeight.Bold, color = PosPrimary)
                 Spacer(modifier = Modifier.height(4.dp))
                 Text(

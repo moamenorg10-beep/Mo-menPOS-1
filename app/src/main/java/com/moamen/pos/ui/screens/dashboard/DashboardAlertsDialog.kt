@@ -248,6 +248,7 @@ fun DashboardAlertsDialog(
                                                     fontSize = 12.sp,
                                                     fontWeight = FontWeight.Medium,
                                                     color = Gray800,
+                                                    modifier = Modifier.weight(1f, fill = false),
                                                 )
                                                 Text(
                                                     text = stringResource(R.string.dashboard_alerts_dialog_13),
@@ -354,6 +355,7 @@ fun DashboardAlertsDialog(
                                                     fontSize = 12.sp,
                                                     fontWeight = FontWeight.Medium,
                                                     color = Gray800,
+                                                    modifier = Modifier.weight(1f, fill = false),
                                                 )
                                                 Text(
                                                     text = "المتبقي: ${ing.stockQuantity.formatQty()} ${ing.unit} (الحد: ${ing.minStockAlert.formatQty()})",
@@ -460,6 +462,7 @@ fun DashboardAlertsDialog(
                                                     fontSize = 12.sp,
                                                     fontWeight = FontWeight.Medium,
                                                     color = Gray800,
+                                                    modifier = Modifier.weight(1f, fill = false),
                                                 )
                                                 Text(
                                                     text = "المتبقي: ${prod.stockQuantity.formatQty()} ${prod.product.unit} (الحد: ${prod.minStockAlert.formatQty()})",
@@ -541,7 +544,6 @@ fun DashboardAlertsDialog(
                                         )
 
                                         Spacer(modifier = Modifier.height(4.dp))
-
                                         Text(
                                             text = stringResource(R.string.dashboard_alerts_dialog_15),
                                             fontSize = 12.sp,
@@ -553,10 +555,8 @@ fun DashboardAlertsDialog(
                             }
                         }
                     }
-
                     // 3. أزرار الفوتر
                     HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
-
                     Row(
                         modifier =
                             Modifier

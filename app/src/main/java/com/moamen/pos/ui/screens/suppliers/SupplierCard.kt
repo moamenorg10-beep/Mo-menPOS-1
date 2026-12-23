@@ -111,7 +111,7 @@ fun SupplierCard(
             Spacer(modifier = Modifier.width(8.dp))
 
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Column(horizontalAlignment = Alignment.End) {
+                Column(horizontalAlignment = Alignment.End, modifier = Modifier.weight(1f, fill = false)) {
                     Surface(
                         shape = RoundedCornerShape(6.dp),
                         color = if (supplier.balance > 0L) PosDanger.copy(alpha = 0.12f) else PosSuccess.copy(alpha = 0.12f),

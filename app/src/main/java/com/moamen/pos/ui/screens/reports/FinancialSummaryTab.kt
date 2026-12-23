@@ -111,6 +111,7 @@ fun FinancialSummaryTabContent(
                             color = Color.White.copy(alpha = 0.9f),
                             fontSize = 12.sp,
                             fontWeight = FontWeight.Medium,
+                            modifier = Modifier.weight(1f, fill = false),
                         )
                         IconButton(
                             onClick = onOpenPrint,

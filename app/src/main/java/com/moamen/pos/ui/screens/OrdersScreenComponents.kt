@@ -43,6 +43,8 @@ internal fun OrdersTopBar(onBack: () -> Unit) {
                 fontWeight = FontWeight.Bold,
                 color = Color.White,
                 fontSize = 18.sp,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
             )
         },
         navigationIcon = {
