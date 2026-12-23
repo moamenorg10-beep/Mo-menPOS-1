@@ -90,7 +90,7 @@ val appModule =
             )
         }
         viewModel { PromotionsViewModel(get(), get(), get(), get()) }
-        single { PaymentsRepository(get()) }
+        single { PaymentsRepository(get<AppContainer>().database.posDao()) }
         viewModel { PaymentsViewModel(get(), get()) }
         viewModel { CustomerPricingViewModel(get(), get(), get(), get()) }
         viewModel { ReturnsViewModel(androidApplication(), get(), get<AppContainer>().lookupRepository, get(), get()) }

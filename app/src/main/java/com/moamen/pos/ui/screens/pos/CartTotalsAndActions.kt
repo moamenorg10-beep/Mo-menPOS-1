@@ -210,7 +210,7 @@ fun CartActionButtons(
                         },
                     ) { order, _ ->
                         scope.launch {
-                            sheetState.hide()
+                            if (sheetState.isVisible) sheetState.hide()
                             uiState.showCartSheet = false
                         }
                         Toast.makeText(context, "تم إتمام الفاتورة ${invoiceNumberLtr(order.orderNumber)} بنجاح!", Toast.LENGTH_LONG).show()

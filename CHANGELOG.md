@@ -12,6 +12,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Tablet sales screen
+- Three-column layout (categories, products, invoice) on windows 840dp and wider, with a settings switch. Fixed the cart opening as a bottom sheet for the first frame. Not built or tested with Gradle.
+
 ### Settings
 - VAT toggle and rate removed from general settings; they live only in the tax settings screen. Not built or tested with Gradle.
 

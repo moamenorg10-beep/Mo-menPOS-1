@@ -25,6 +25,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -129,6 +131,36 @@ fun PosScreen(
             listOf("الكل") + allCategories.filter { it != "الكل" }
         }
 
+    val windowWidth =
+        with(LocalDensity.current) {
+            LocalWindowInfo.current.containerSize.width
+                .toDp()
+        }
+    val wideLayout = appSettings.enableTabletPosLayout && windowWidth >= TABLET_MIN_WIDTH
+    // يُكتب قبل أول قراءة في CartPanel؛ SideEffect كان يتأخر إطاراً فتظهر السلة كشيت لحظة على التابلت.
+    uiState.inlineCart = wideLayout
+    val cartPanel: @Composable () -> Unit = {
+        CartPanel(
+            uiState = uiState,
+            sheetState = sheetState,
+            cart = cart,
+            editingOrderId = editingOrderId,
+            viewModel = viewModel,
+            appSettings = appSettings,
+            orderType = orderType,
+            selectedCustomer = selectedCustomer,
+            redeemedPoints = redeemedPoints,
+            orderDiscountType = orderDiscountType,
+            orderDiscountValue = orderDiscountValue,
+            deliveryFee = deliveryFee,
+            activeShift = activeShift,
+            currentOrderTotal = ::currentOrderTotal,
+            context = context,
+            scope = scope,
+            checkoutInProgress = checkoutInProgress,
+        )
+    }
+
     Scaffold(
         topBar = {
             PosTopBar(
@@ -142,31 +174,33 @@ fun PosScreen(
             )
         },
         bottomBar = {
-            PosOrderSummaryBar(
-                viewModel = viewModel,
-                cart = cart,
-                cartCount = cartCount,
-                appSettings = appSettings,
-                orderType = orderType,
-                deliveryFee = deliveryFee,
-                orderDiscountType = orderDiscountType,
-                orderDiscountValue = orderDiscountValue,
-                activeShift = activeShift,
-                checkoutInProgress = checkoutInProgress,
-                customerNameInput = uiState.customerNameInput,
-                customerPhoneInput = uiState.customerPhoneInput,
-                customerAddressInput = uiState.customerAddressInput,
-                currentOrderTotal = ::currentOrderTotal,
-                onOpenCart = { uiState.showCartSheet = true },
-                onShowNoShift = { uiState.showNoShiftDialog = true },
-            )
+            if (!wideLayout) {
+                PosOrderSummaryBar(
+                    viewModel = viewModel,
+                    cart = cart,
+                    cartCount = cartCount,
+                    appSettings = appSettings,
+                    orderType = orderType,
+                    deliveryFee = deliveryFee,
+                    orderDiscountType = orderDiscountType,
+                    orderDiscountValue = orderDiscountValue,
+                    activeShift = activeShift,
+                    checkoutInProgress = checkoutInProgress,
+                    customerNameInput = uiState.customerNameInput,
+                    customerPhoneInput = uiState.customerPhoneInput,
+                    customerAddressInput = uiState.customerAddressInput,
+                    currentOrderTotal = ::currentOrderTotal,
+                    onOpenCart = { uiState.showCartSheet = true },
+                    onShowNoShift = { uiState.showNoShiftDialog = true },
+                )
+            }
         },
     ) { innerPadding ->
-        Column(
-            modifier =
-                Modifier
-                    .fillMaxSize()
-                    .padding(innerPadding),
+        PosContentLayout(
+            wide = wideLayout,
+            categoryRail = { PosCategoryRail(categories, selectedCategory, viewModel::setSelectedCategory) },
+            cartColumn = cartPanel,
+            modifier = Modifier.padding(innerPadding),
         ) {
             // شريط تنبيه إذا لم تكن هناك وردية مفتوحة
             if (activeShift == null) {
@@ -204,7 +238,7 @@ fun PosScreen(
                 appSettings = appSettings,
                 searchQuery = searchQuery,
                 selectedCategory = selectedCategory,
-                categories = categories,
+                categories = if (wideLayout) emptyList() else categories,
                 products = products,
                 cart = cart,
                 onBarcodeClick = { uiState.showBarcodeDialog = true },
@@ -225,28 +259,8 @@ fun PosScreen(
         orderDiscountType = orderDiscountType,
         orderDiscountValue = orderDiscountValue,
     )
-    // شيت السلة وإنهاء الطلب والدفع
-    if (uiState.showCartSheet) {
-        CartPanel(
-            uiState = uiState,
-            sheetState = sheetState,
-            cart = cart,
-            editingOrderId = editingOrderId,
-            viewModel = viewModel,
-            appSettings = appSettings,
-            orderType = orderType,
-            selectedCustomer = selectedCustomer,
-            redeemedPoints = redeemedPoints,
-            orderDiscountType = orderDiscountType,
-            orderDiscountValue = orderDiscountValue,
-            deliveryFee = deliveryFee,
-            activeShift = activeShift,
-            currentOrderTotal = ::currentOrderTotal,
-            context = context,
-            scope = scope,
-            checkoutInProgress = checkoutInProgress,
-        )
-    }
+    // شيت السلة على الشاشات الضيقة
+    if (uiState.showCartSheet && !wideLayout) cartPanel()
 
     PosPaymentDialogsHost(
         uiState = uiState,
