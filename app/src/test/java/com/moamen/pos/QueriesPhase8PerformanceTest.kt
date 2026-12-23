@@ -51,6 +51,7 @@ class QueriesPhase8PerformanceTest : StockTestBase() {
                                     ReportParam.PRODUCT -> ReportParamValue("1", "منتج")
                                     ReportParam.CATEGORY -> ReportParamValue("", "بدون تصنيف")
                                     ReportParam.ACCOUNT -> ReportParamValue("إيجار", "إيجار")
+                                    ReportParam.USER -> ReportParamValue("1", "كاشير")
                                 }
                             },
                     )
