@@ -25,30 +25,44 @@ import kotlinx.coroutines.withContext
 
 private const val DEFAULT_STORE_NAME = "المتجر"
 
+internal class ShiftRecords(
+    val orders: () -> List<Order>,
+    val returns: () -> List<ReturnTransaction>,
+    val expenses: () -> List<Expense>,
+    val cashTransactions: () -> List<CashTransaction>,
+)
+
+internal class ShiftSession(
+    /** لقراءة اسم المتجر والعملة والكاشير الحاليين. */
+    val appSettings: () -> AppSettings,
+    /** يُستدعى باسم الكاشير الجديد ليُحفظ في إعدادات التطبيق. */
+    val onCashierChanged: (String) -> Unit,
+    val currentUserId: () -> Long? = { null },
+    val onShiftClosed: () -> Unit = {},
+)
+
+internal class ShiftLabels(
+    val rounding: () -> String = { "" },
+    val zDetails: () -> ZDetailLabels = { ZDetailLabels() },
+)
+
 /**
  * منطق الورديات: الحساب اللحظي، فتح الوردية، إغلاقها، حذفها، وتقارير X وZ.
  *
  * لا يعرف شيئاً عن الـViewModel: كل ما يحتاجه يصله عبر الـconstructor.
  * [PosViewModel] يحتفظ بنفس الدوال العامة ويفوّض إليه، فلا تتغير أي شاشة.
  *
- * @param orders وما يليها من دوال تُستدعى وقت كل حساب لقراءة أحدث القوائم (لا تُحفظ نتائجها).
- * @param appSettings تُستدعى لقراءة اسم المتجر والعملة والكاشير الحاليين.
- * @param onCashierChanged تُستدعى باسم الكاشير الجديد ليُحفظ في إعدادات التطبيق.
+ * @param records دوال تُستدعى وقت كل حساب لقراءة أحدث القوائم (لا تُحفظ نتائجها).
+ * @param session حالة الجلسة الحالية وما يترتب على تغيّر الوردية.
+ * @param labels عناوين سطور تقارير الوردية.
  */
 internal class ShiftOperations(
     private val scope: CoroutineScope,
     private val repository: PosRepository,
     private val permissions: PermissionGate,
-    private val orders: () -> List<Order>,
-    private val returns: () -> List<ReturnTransaction>,
-    private val expenses: () -> List<Expense>,
-    private val cashTransactions: () -> List<CashTransaction>,
-    private val appSettings: () -> AppSettings,
-    private val onCashierChanged: (String) -> Unit,
-    private val currentUserId: () -> Long? = { null },
-    private val onShiftClosed: () -> Unit = {},
-    private val roundingLabel: () -> String = { "" },
-    private val zLabels: () -> ZDetailLabels = { ZDetailLabels() },
+    private val records: ShiftRecords,
+    private val session: ShiftSession,
+    private val labels: ShiftLabels = ShiftLabels(),
 ) {
     private val _actionInProgress = MutableStateFlow(false)
 
@@ -58,7 +72,7 @@ internal class ShiftOperations(
 
         // Direct association by shiftId with legacy fallback to timestamp window
         val shiftOrders =
-            orders().filter {
+            records.orders().filter {
                 (
                     (it.shiftId != null && it.shiftId == shift.id) ||
                         (it.shiftId == null && it.createdAt in startTime..endTime)
@@ -72,9 +86,9 @@ internal class ShiftOperations(
             rowShiftId: Long?,
             timestamp: Long,
         ) = ShiftCashCalculator.belongsToShift(rowShiftId, timestamp, shift.id, startTime, endTime)
-        val shiftReturns = returns().filter { inShift(it.shiftId, it.createdAt) }
-        val shiftExpenses = expenses().filter { inShift(it.shiftId, it.date) }
-        val shiftCashTx = cashTransactions().filter { inShift(it.shiftId, it.timestamp) }
+        val shiftReturns = records.returns().filter { inShift(it.shiftId, it.createdAt) }
+        val shiftExpenses = records.expenses().filter { inShift(it.shiftId, it.date) }
+        val shiftCashTx = records.cashTransactions().filter { inShift(it.shiftId, it.timestamp) }
 
         // B3: التوزيع من الأجزاء المحفوظة (نقدي/بطاقة/QR/آجل) مع رجوع للمنطق القديم للفواتير القديمة فقط
         val shiftSplits = shiftOrders.map { it.paymentSplit() }
@@ -112,7 +126,7 @@ internal class ShiftOperations(
             currentQrSales = qrSales,
             currentCreditSales = creditSales,
             currentRounding = shiftOrders.sumOf { it.roundingAdjustment },
-            roundingLabel = roundingLabel(),
+            roundingLabel = labels.rounding(),
             currentTotalSales = totalSales,
             currentReturns = totalReturns,
             currentExpenses = totalExpenses,
@@ -139,7 +153,7 @@ internal class ShiftOperations(
             onResult(null, "يرجى إدخال مبلغ عهدة افتتاحية صحيح")
             return
         }
-        if (appSettings().requireOpeningCash && openingCash == 0L) {
+        if (session.appSettings().requireOpeningCash && openingCash == 0L) {
             onResult(null, "العهدة الافتتاحية مطلوبة من الإعدادات. أدخل مبلغاً أكبر من صفر.")
             return
         }
@@ -160,7 +174,7 @@ internal class ShiftOperations(
                     return@launch
                 }
 
-                val effectiveCashier = cashierName.ifBlank { appSettings().currentCashierName }
+                val effectiveCashier = cashierName.ifBlank { session.appSettings().currentCashierName }
 
                 val newShift =
                     Shift(
@@ -173,7 +187,7 @@ internal class ShiftOperations(
                         status = ShiftStatus.OPEN,
                         notes = notes,
                     )
-                val id = repository.startShiftTransaction(newShift, currentUserId())
+                val id = repository.startShiftTransaction(newShift, session.currentUserId())
                 if (id <= 0L) {
                     val activeShift = repository.getActiveShiftSync()
                     val message =
@@ -190,8 +204,8 @@ internal class ShiftOperations(
                 val createdShift = repository.getShiftById(id) ?: newShift.copy(id = id)
 
                 // Update app settings cashier if different
-                if (cashierName.isNotBlank() && cashierName != appSettings().currentCashierName) {
-                    onCashierChanged(cashierName)
+                if (cashierName.isNotBlank() && cashierName != session.appSettings().currentCashierName) {
+                    session.onCashierChanged(cashierName)
                 }
 
                 withContext(Dispatchers.Main) {
@@ -259,17 +273,17 @@ internal class ShiftOperations(
                             category = CashCategory.SHIFT_CLOSE,
                             refId = shift.id,
                             shiftId = shift.id,
-                            userId = currentUserId(),
+                            userId = session.currentUserId(),
                         )
                     } else {
                         null
                     }
-                check(repository.closeShiftTransaction(closedShift, closeCash, currentUserId())) {
+                check(repository.closeShiftTransaction(closedShift, closeCash, session.currentUserId())) {
                     "shift_close_failed"
                 }
 
                 val receiptText = loadZReportText(closedShift, stats)
-                onShiftClosed()
+                session.onShiftClosed()
                 withContext(Dispatchers.Main) {
                     _actionInProgress.value = false
                     onResult(closedShift, receiptText, null)
@@ -300,7 +314,7 @@ internal class ShiftOperations(
             return
         }
         scope.launch(AppDispatchers.io) {
-            val deleted = repository.deleteShift(shiftId, currentUserId())
+            val deleted = repository.deleteShift(shiftId, session.currentUserId())
             kotlinx.coroutines.withContext(Dispatchers.Main) {
                 onResult(deleted, if (deleted) "" else "لا يمكن حذف وردية مرتبطة بطلبات أو مرتجعات أو دفعات أو حركات خزينة أو مصروفات")
             }
@@ -312,19 +326,21 @@ internal class ShiftOperations(
         shift: Shift,
         stats: ShiftLiveStats? = null,
     ): String {
-        val settings = appSettings()
+        val settings = session.appSettings()
         val store = settings.storeName.ifBlank { DEFAULT_STORE_NAME }
         return ShiftReportFormatter.zReport(shift, stats, store, settings.currencySymbol, loadZExtra(shift))
     }
 
-    private suspend fun loadZExtra(shift: Shift): ZExtra? =
-        if (appSettings().detailedZReport) ZExtra(repository.loadZReportDetails(shift), zLabels()) else null
+    private suspend fun loadZExtra(shift: Shift): ZExtra? {
+        if (!session.appSettings().detailedZReport) return null
+        return ZExtra(repository.loadZReportDetails(shift), labels.zDetails())
+    }
 
     fun generateZReportText(
         shift: Shift,
         stats: ShiftLiveStats? = null,
     ): String {
-        val settings = appSettings()
+        val settings = session.appSettings()
         return ShiftReportFormatter.zReport(shift, stats, settings.storeName.ifBlank { DEFAULT_STORE_NAME }, settings.currencySymbol)
     }
 
@@ -333,7 +349,7 @@ internal class ShiftOperations(
         shift: Shift,
         isXReport: Boolean,
     ): PrintDocument {
-        val settings = appSettings()
+        val settings = session.appSettings()
         val store = settings.storeName.ifBlank { DEFAULT_STORE_NAME }
         return if (isXReport) {
             ShiftReportFormatter.xDocument(shift, calculateShiftLiveStats(shift), store, settings.currencySymbol)
@@ -344,7 +360,7 @@ internal class ShiftOperations(
 
     fun generateXReportText(shift: Shift): String {
         val stats = calculateShiftLiveStats(shift)
-        val settings = appSettings()
+        val settings = session.appSettings()
         return ShiftReportFormatter.xReport(shift, stats, settings.storeName.ifBlank { DEFAULT_STORE_NAME }, settings.currencySymbol)
     }
 }

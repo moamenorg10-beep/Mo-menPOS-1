@@ -23,6 +23,7 @@ internal fun SyncMergeEngine.applyRowByConflictPolicy(
 ): Boolean {
     val policy = SyncPolicy.tables[tableName] ?: return false
     val conflict = policy.conflict
+    val affected = AffectedEntities(affectedStockItems, affectedCustomers, affectedSuppliers)
 
     val existingCursor =
         sqlite.query(
@@ -45,7 +46,7 @@ internal fun SyncMergeEngine.applyRowByConflictPolicy(
             if (existingId == null) {
                 resolveUniqueConstraintsBeforeInsert(sqlite, tableName, values, incomingDeviceId)
                 val insertedId = sqlite.insert(tableName, 0, values)
-                trackAffectedEntity(sqlite, tableName, insertedId, values, affectedStockItems, affectedCustomers, affectedSuppliers)
+                trackAffectedEntity(sqlite, tableName, insertedId, values, affected)
                 return insertedId > 0
             } else {
                 val existingRowId = checkNotNull(existingId) { "sync_existing_row_missing" }
@@ -59,7 +60,7 @@ internal fun SyncMergeEngine.applyRowByConflictPolicy(
 
                 if (incomingWins) {
                     sqlite.update(tableName, 0, values, "id = ?", arrayOf(existingRowId))
-                    trackAffectedEntity(sqlite, tableName, existingRowId, values, affectedStockItems, affectedCustomers, affectedSuppliers)
+                    trackAffectedEntity(sqlite, tableName, existingRowId, values, affected)
                     return true
                 }
                 return false
@@ -79,7 +80,7 @@ internal fun SyncMergeEngine.applyRowByConflictPolicy(
             if (existingId == null) {
                 resolveUniqueConstraintsBeforeInsert(sqlite, tableName, values, incomingDeviceId)
                 val insertedId = sqlite.insert(tableName, 0, values)
-                trackAffectedEntity(sqlite, tableName, insertedId, values, affectedStockItems, affectedCustomers, affectedSuppliers)
+                trackAffectedEntity(sqlite, tableName, insertedId, values, affected)
                 return insertedId > 0
             } else {
                 val existingRowId = checkNotNull(existingId) { "sync_existing_row_missing" }
@@ -96,7 +97,7 @@ internal fun SyncMergeEngine.applyRowByConflictPolicy(
                             if (values.containsKey("deletedAt")) put("deletedAt", values.getAsLong("deletedAt"))
                         }
                     sqlite.update(tableName, 0, statusValues, "id = ?", arrayOf(existingRowId))
-                    trackAffectedEntity(sqlite, tableName, existingRowId, values, affectedStockItems, affectedCustomers, affectedSuppliers)
+                    trackAffectedEntity(sqlite, tableName, existingRowId, values, affected)
                     return true
                 }
                 return false

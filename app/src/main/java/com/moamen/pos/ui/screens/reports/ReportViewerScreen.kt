@@ -142,6 +142,9 @@ fun ReportExportActionButton(onClick: () -> Unit) {
 }
 
 @Composable
+private fun paramTitle(param: ReportParam): String = if (param == ReportParam.USER) stringResource(R.string.ops_cashier) else param.labelAr
+
+@Composable
 fun ReportTableContent(
     request: ReportRequest,
     table: ReportTable,
@@ -202,8 +205,7 @@ fun ReportTableContent(
                     request.params.forEach { (param, value) ->
                         Text(
                             text =
-                                (if (param == ReportParam.USER) stringResource(R.string.ops_cashier) else param.labelAr) +
-                                    ": " + value.label,
+                                paramTitle(param) + ": " + value.label,
                             fontSize = 12.sp,
                             fontWeight = FontWeight.SemiBold,
                             color = MaterialTheme.colorScheme.onSurface,

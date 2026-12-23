@@ -273,27 +273,36 @@ fun ReportsScreen(
                         .padding(innerPadding),
             ) {
                 ReportsQueriesList(
-                    startLabel = startDateLabel,
-                    endLabel = endDateLabel,
-                    onPickStart = { pickDate(isStart = true) },
-                    onPickEnd = { pickDate(isStart = false) },
-                    onQuickPeriods = { showQuickPeriodsDialog = true },
-                    onSavePeriod = { savePeriodAsDefault() },
-                    optionStates = optionStates,
-                    onOptionChange = { def, option, value ->
-                        val stateKey = reportOptionStateKey(def, option)
-                        optionStates[stateKey] = value
-                        ReportsPrefs.setOption(context, stateKey, value)
-                    },
-                    cashMethod = cashMethod,
-                    onCashMethodChange = { method ->
-                        cashMethod = method
-                        ReportsPrefs.setCashMethodName(context, method.name)
-                    },
+                    period =
+                        ReportsPeriodControls(
+                            startLabel = startDateLabel,
+                            endLabel = endDateLabel,
+                            onPickStart = { pickDate(isStart = true) },
+                            onPickEnd = { pickDate(isStart = false) },
+                            onQuickPeriods = { showQuickPeriodsDialog = true },
+                            onSavePeriod = { savePeriodAsDefault() },
+                        ),
+                    rowOptions =
+                        ReportRowOptions(
+                            states = optionStates,
+                            onChange = { def, option, value ->
+                                val stateKey = reportOptionStateKey(def, option)
+                                optionStates[stateKey] = value
+                                ReportsPrefs.setOption(context, stateKey, value)
+                            },
+                            cashMethod = cashMethod,
+                            onCashMethodChange = { method ->
+                                cashMethod = method
+                                ReportsPrefs.setCashMethodName(context, method.name)
+                            },
+                        ),
                     onOpenReport = { def -> openReport(def) },
-                    cashiers = cashiers,
-                    selectedCashier = cashier,
-                    onCashierChange = { chosen -> cashier = chosen.takeIf { it.key.isNotEmpty() } },
+                    cashierFilter =
+                        CashierFilter(
+                            options = cashiers,
+                            selected = cashier,
+                            onChange = { chosen -> cashier = chosen.takeIf { it.key.isNotEmpty() } },
+                        ),
                 )
             }
         }

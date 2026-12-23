@@ -91,16 +91,25 @@ class ShiftsViewModel(
             scope = viewModelScope,
             repository = posRepository,
             permissions = permissions,
-            orders = { ordersWindow.orders.value },
-            returns = { returnTransactions.value },
-            expenses = { expenses.value },
-            cashTransactions = { cashTransactions.value },
-            appSettings = { settingsState.appSettings.value },
-            onCashierChanged = { name -> settingsStore.setCurrentCashierName(name) },
-            currentUserId = { sessionState.currentUser.value?.id },
-            onShiftClosed = { viewModelScope.launch { syncManager.pullAfterShiftClosed() } },
-            roundingLabel = { application.getString(R.string.rounding_row) },
-            zLabels = { ZDetailLabels.from(application) },
+            records =
+                ShiftRecords(
+                    orders = { ordersWindow.orders.value },
+                    returns = { returnTransactions.value },
+                    expenses = { expenses.value },
+                    cashTransactions = { cashTransactions.value },
+                ),
+            session =
+                ShiftSession(
+                    appSettings = { settingsState.appSettings.value },
+                    onCashierChanged = { name -> settingsStore.setCurrentCashierName(name) },
+                    currentUserId = { sessionState.currentUser.value?.id },
+                    onShiftClosed = { viewModelScope.launch { syncManager.pullAfterShiftClosed() } },
+                ),
+            labels =
+                ShiftLabels(
+                    rounding = { application.getString(R.string.rounding_row) },
+                    zDetails = { ZDetailLabels.from(application) },
+                ),
         )
 
     private val finance =

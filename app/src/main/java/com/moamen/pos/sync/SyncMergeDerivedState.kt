@@ -132,8 +132,7 @@ private fun customerCreditBalance(
     sqlite: SupportSQLiteDatabase,
     customerId: Long,
 ): Long {
-    fun sum(query: String): Long =
-        sqlite.query(query, arrayOf<Any>(customerId)).use { if (it.moveToFirst()) it.getLong(0) else 0L }
+    fun sum(query: String): Long = sqlite.query(query, arrayOf<Any>(customerId)).use { if (it.moveToFirst()) it.getLong(0) else 0L }
 
     val creditSales =
         sum("SELECT COALESCE(SUM(creditAmount), 0) FROM orders WHERE customerId = ? AND status != 'CANCELLED' AND deletedAt IS NULL")

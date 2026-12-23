@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -53,31 +54,46 @@ import com.moamen.pos.ui.theme.PosPrimary
 // صفحة الاستعلامات: شريط «لفترة من / إلى» + أقسام بعناوين حمراء + صفوف بسهم (المرحلة 1)
 // -------------------------------------------------------------
 
+/** شريط الفترة: التاريخان المعروضان وأفعاله. */
+class ReportsPeriodControls(
+    val startLabel: String,
+    val endLabel: String,
+    val onPickStart: () -> Unit,
+    val onPickEnd: () -> Unit,
+    val onQuickPeriods: () -> Unit,
+    val onSavePeriod: () -> Unit,
+)
+
+/** المفاتيح والاختيارات المضمّنة داخل صفوف التقارير. */
+class ReportRowOptions(
+    val states: Map<String, Boolean>,
+    val onChange: (ReportDef, ReportOption, Boolean) -> Unit,
+    val cashMethod: ReportCashMethod,
+    val onCashMethodChange: (ReportCashMethod) -> Unit,
+)
+
+/** فلتر الكاشير على قسم المبيعات؛ لا يظهر ما لم يكن هناك أكثر من خيار. */
+class CashierFilter(
+    val options: List<ReportParamValue> = emptyList(),
+    val selected: ReportParamValue? = null,
+    val onChange: (ReportParamValue) -> Unit = {},
+)
+
 @Composable
 fun ReportsQueriesList(
-    startLabel: String,
-    endLabel: String,
-    onPickStart: () -> Unit,
-    onPickEnd: () -> Unit,
-    onQuickPeriods: () -> Unit,
-    onSavePeriod: () -> Unit,
-    optionStates: Map<String, Boolean>,
-    onOptionChange: (ReportDef, ReportOption, Boolean) -> Unit,
-    cashMethod: ReportCashMethod,
-    onCashMethodChange: (ReportCashMethod) -> Unit,
+    period: ReportsPeriodControls,
+    rowOptions: ReportRowOptions,
     onOpenReport: (ReportDef) -> Unit,
-    cashiers: List<ReportParamValue> = emptyList(),
-    selectedCashier: ReportParamValue? = null,
-    onCashierChange: (ReportParamValue) -> Unit = {},
+    cashierFilter: CashierFilter = CashierFilter(),
 ) {
     Column(modifier = Modifier.fillMaxSize()) {
         ReportsPeriodBar(
-            startLabel = startLabel,
-            endLabel = endLabel,
-            onPickStart = onPickStart,
-            onPickEnd = onPickEnd,
-            onQuickPeriods = onQuickPeriods,
-            onSavePeriod = onSavePeriod,
+            startLabel = period.startLabel,
+            endLabel = period.endLabel,
+            onPickStart = period.onPickStart,
+            onPickEnd = period.onPickEnd,
+            onQuickPeriods = period.onQuickPeriods,
+            onSavePeriod = period.onSavePeriod,
         )
 
         LazyColumn(
@@ -102,34 +118,37 @@ fun ReportsQueriesList(
                                 .testTag("report_section_" + section.name.lowercase()),
                     )
                 }
-                if (section == ReportSection.SALES && cashiers.size > 1) {
-                    item(key = "cashier_filter") {
-                        SearchableDropdown(
-                            label = stringResource(R.string.ops_cashier),
-                            options = cashiers,
-                            selectedOption = selectedCashier ?: cashiers.first(),
-                            onOptionSelected = onCashierChange,
-                            optionToString = { it.label },
-                            modifier =
-                                Modifier
-                                    .fillMaxWidth()
-                                    .testTag("report_cashier_filter"),
-                        )
-                    }
-                }
+                if (section == ReportSection.SALES) cashierFilterItem(cashierFilter)
                 items(defs, key = { "report_" + it.id }) { row ->
                     val def = if (row.titleRes != 0) row.copy(titleAr = stringResource(row.titleRes)) else row
                     ReportRowCard(
                         def = def,
-                        optionStates = optionStates,
-                        onOptionChange = onOptionChange,
-                        cashMethod = cashMethod,
-                        onCashMethodChange = onCashMethodChange,
+                        optionStates = rowOptions.states,
+                        onOptionChange = rowOptions.onChange,
+                        cashMethod = rowOptions.cashMethod,
+                        onCashMethodChange = rowOptions.onCashMethodChange,
                         onOpen = { onOpenReport(def) },
                     )
                 }
             }
         }
+    }
+}
+
+private fun LazyListScope.cashierFilterItem(filter: CashierFilter) {
+    if (filter.options.size <= 1) return
+    item(key = "cashier_filter") {
+        SearchableDropdown(
+            label = stringResource(R.string.ops_cashier),
+            options = filter.options,
+            selectedOption = filter.selected ?: filter.options.first(),
+            onOptionSelected = filter.onChange,
+            optionToString = { it.label },
+            modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .testTag("report_cashier_filter"),
+        )
     }
 }
 

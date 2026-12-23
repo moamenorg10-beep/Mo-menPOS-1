@@ -10,6 +10,15 @@ import com.moamen.pos.data.repository.ReportRepository
 import com.moamen.pos.util.Money
 import com.moamen.pos.util.Qty
 
+// أوزان عرض الأعمدة (الافتراضي 1، وعمود التفاصيل 2)
+private const val W_NARROW = 0.7f
+private const val W_SHORT = 0.8f
+private const val W_NAME = 1.1f
+private const val W_TIME = 1.2f
+private const val W_CASHIER = 1.4f
+private const val W_TITLE = 1.5f
+private const val W_WIDE = 1.6f
+
 /** معرّف الكاشير المختار في فلتر تقارير المبيعات؛ null = كل الكاشيرين. */
 val ReportRequest.cashierId: Long? get() = params[ReportParam.USER]?.key?.toLongOrNull()
 
@@ -75,8 +84,8 @@ object SalesOpsReports {
         table(
             def,
             listOf(
-                ReportColumn(text.cashier, 1.4f),
-                ReportColumn(text.invoices, 0.7f, ReportColumnAlign.CENTER),
+                ReportColumn(text.cashier, W_CASHIER),
+                ReportColumn(text.invoices, W_NARROW, ReportColumnAlign.CENTER),
                 money(text.total),
                 money(text.credit),
                 money(text.discount),
@@ -114,7 +123,7 @@ object SalesOpsReports {
         if (data.legacy.credit != 0L) amounts.merge(text.credit, data.legacy.credit, Long::plus)
         return table(
             def,
-            listOf(ReportColumn(text.paymentType, 1.6f), money(text.amount)),
+            listOf(ReportColumn(text.paymentType, W_WIDE), money(text.amount)),
             amounts.map { listOf(it.key, Money.format(it.value)) },
             listOf(text.total, Money.format(paid + data.legacy.credit)),
             notes = listOf(text.paymentsNote),
@@ -130,8 +139,8 @@ object SalesOpsReports {
         table(
             def,
             listOf(
-                ReportColumn(nameTitle, 1.6f),
-                ReportColumn(text.quantity, 0.8f, ReportColumnAlign.CENTER),
+                ReportColumn(nameTitle, W_WIDE),
+                ReportColumn(text.quantity, W_SHORT, ReportColumnAlign.CENTER),
                 money(text.discount),
                 money(text.net),
             ),
@@ -155,9 +164,9 @@ object SalesOpsReports {
         table(
             def,
             listOf(
-                ReportColumn(text.promotion, 1.5f),
-                ReportColumn(text.invoices, 0.7f, ReportColumnAlign.CENTER),
-                ReportColumn(text.quantity, 0.7f, ReportColumnAlign.CENTER),
+                ReportColumn(text.promotion, W_TITLE),
+                ReportColumn(text.invoices, W_NARROW, ReportColumnAlign.CENTER),
+                ReportColumn(text.quantity, W_NARROW, ReportColumnAlign.CENTER),
                 money(text.discount),
                 money(text.net),
             ),
@@ -196,7 +205,7 @@ object SalesOpsReports {
         return table(
             def,
             listOf(
-                ReportColumn(text.time, 1.2f),
+                ReportColumn(text.time, W_TIME),
                 ReportColumn(text.action, 1f),
                 ReportColumn(text.cashier, 1f),
                 ReportColumn(text.details, 2f),
@@ -222,9 +231,9 @@ object SalesOpsReports {
         return table(
             def,
             listOf(
-                ReportColumn(text.shift, 0.8f),
-                ReportColumn(text.cashier, 1.1f),
-                ReportColumn(text.closedAt, 1.2f),
+                ReportColumn(text.shift, W_SHORT),
+                ReportColumn(text.cashier, W_NAME),
+                ReportColumn(text.closedAt, W_TIME),
                 money(text.opening),
                 money(text.expected),
                 money(text.actual),

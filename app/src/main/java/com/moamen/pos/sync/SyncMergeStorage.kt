@@ -13,22 +13,32 @@ internal fun SyncMergeEngine.trackAffectedEntity(
     tableName: String,
     id: Long,
     values: ContentValues,
-    stockItems: MutableSet<Long>,
-    customers: MutableSet<Long>,
-    suppliers: MutableSet<Long>,
+    affected: AffectedEntities,
 ) {
     when (tableName) {
-        "stock_items" -> stockItems.add(id)
-        "customers" -> customers.add(id)
-        "suppliers" -> suppliers.add(id)
-        "orders" -> values.getAsLong("customerId")?.let { customers.add(it) }
-        "customer_payments" -> values.getAsLong("customerId")?.let { customers.add(it) }
-        // المرتجع لا يحمل العميل: يُعرف من فاتورته، وإلا بقي رصيده بعد الدمج على حاله
-        "return_transactions" -> values.getAsLong("orderId")?.let { customerOfOrder(sqlite, it) }?.let { customers.add(it) }
-        "purchase_invoices" -> values.getAsLong("supplierId")?.let { suppliers.add(it) }
-        "purchase_return_transactions" -> values.getAsLong("supplierId")?.let { suppliers.add(it) }
+        "stock_items" -> affected.stockItems.add(id)
+        "suppliers" -> affected.suppliers.add(id)
+        "purchase_invoices", "purchase_return_transactions" -> values.getAsLong("supplierId")?.let { affected.suppliers.add(it) }
+        else -> affectedCustomerId(sqlite, tableName, id, values)?.let { affected.customers.add(it) }
     }
 }
+
+private fun affectedCustomerId(
+    sqlite: SupportSQLiteDatabase,
+    tableName: String,
+    id: Long,
+    values: ContentValues,
+): Long? =
+    when (tableName) {
+        "customers" -> id
+
+        "orders", "customer_payments" -> values.getAsLong("customerId")
+
+        // المرتجع لا يحمل العميل: يُعرف من فاتورته، وإلا بقي رصيده بعد الدمج على حاله
+        "return_transactions" -> values.getAsLong("orderId")?.let { customerOfOrder(sqlite, it) }
+
+        else -> null
+    }
 
 internal fun SyncMergeEngine.insertSyncPending(
     sqlite: SupportSQLiteDatabase,

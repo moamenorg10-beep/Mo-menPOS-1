@@ -14,7 +14,11 @@ class GapPhase6ReportsTest : StockTestBase() {
         runBlocking {
             val repo = PosRepository(dao)
             val shiftId = dao.insertShift(Shift(shiftNumber = "S-1", cashierName = "c", openingCash = 0L))
-            val customerId = dao.insertCustomer(com.moamen.pos.data.model.Customer(name = "c"))
+            val customerId =
+                dao.insertCustomer(
+                    com.moamen.pos.data.model
+                        .Customer(name = "c"),
+                )
             val product = newSimpleProduct("Tea", 100.0)
             val cart = listOf(CartItem(product = product, quantity = q(1.0)))
             repo.checkoutPaid(cart)

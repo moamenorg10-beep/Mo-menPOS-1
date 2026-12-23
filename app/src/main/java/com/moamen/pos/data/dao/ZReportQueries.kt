@@ -7,7 +7,7 @@ import com.moamen.pos.data.ZReportDetails
 import com.moamen.pos.data.ZTaxRow
 import com.moamen.pos.data.model.Shift
 
-/* نفس قاعدة نسبة الحركة للوردية في الحساب اللحظي: بالمعرّف، والصفوف القديمة بلا معرّف بنافذة التوقيت. */
+// نفس قاعدة نسبة الحركة للوردية في الحساب اللحظي: بالمعرّف، والصفوف القديمة بلا معرّف بنافذة التوقيت.
 private const val SHIFT_ORDERS =
     "(o.shiftId = :shiftId OR (o.shiftId IS NULL AND o.createdAt BETWEEN :start AND :end)) " +
         "AND o.status != 'CANCELLED' AND o.deletedAt IS NULL"
