@@ -107,8 +107,6 @@ fun DashboardTopBar(
                         Spacer(modifier = Modifier.width(4.dp))
                         Text(
                             text = appSettings.currentCashierName,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
                             modifier = Modifier.widthIn(max = 80.dp),
                             color = Color.White,
                             fontSize = 11.sp,

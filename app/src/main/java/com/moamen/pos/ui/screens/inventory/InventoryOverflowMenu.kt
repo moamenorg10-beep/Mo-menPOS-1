@@ -26,15 +26,6 @@ import com.moamen.pos.ui.icons.History
 import com.moamen.pos.ui.icons.Inventory
 import com.moamen.pos.ui.icons.ShoppingCart
 
-internal class InventoryMenuActions(
-    val onWasteLog: () -> Unit,
-    val onExport: () -> Unit,
-    val onImport: () -> Unit,
-    val onStockCount: () -> Unit,
-    val onReorder: () -> Unit,
-    val onAudit: () -> Unit,
-)
-
 /** قائمة «المزيد» في شريط المخزون: كل إجراء باسمه بدل صف أيقونات يضغط العنوان. */
 @Composable
 internal fun InventoryOverflowMenu(
