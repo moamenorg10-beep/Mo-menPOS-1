@@ -36,7 +36,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -171,14 +170,7 @@ fun SyncSettingsScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = {
-                    Text(
-                        stringResource(R.string.appsettings_app_settings_sync_1),
-                        fontWeight = FontWeight.Bold,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                },
+                title = { Text(stringResource(R.string.appsettings_app_settings_sync_1), fontWeight = FontWeight.Bold) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.common_back))
@@ -318,6 +310,7 @@ fun SyncSettingsScreen(
                     }
                 }
             }
+
             // ------------------------------------------------ ورديات أجهزة أخرى
             if (remoteShifts.isNotEmpty()) {
                 item {
@@ -345,6 +338,7 @@ fun SyncSettingsScreen(
                     }
                 }
             }
+
             // ------------------------------------------------ مغادرة المتجر
             if (state.mode != SyncMode.UNLINKED) {
                 item {
@@ -375,6 +369,7 @@ fun SyncSettingsScreen(
         null -> {
             Unit
         }
+
         JoinUi.Checking, JoinUi.Working -> {
             AlertDialog(
                 onDismissRequest = {},
@@ -383,6 +378,7 @@ fun SyncSettingsScreen(
                 confirmButton = {},
             )
         }
+
         JoinUi.ConfirmCreate -> {
             AlertDialog(
                 onDismissRequest = { joinUi = null },
@@ -403,6 +399,7 @@ fun SyncSettingsScreen(
                 dismissButton = { OutlinedButton(onClick = { joinUi = null }) { Text(stringResource(R.string.common_cancel)) } },
             )
         }
+
         is JoinUi.ConfirmJoin -> {
             AlertDialog(
                 onDismissRequest = { joinUi = null },
@@ -427,6 +424,7 @@ fun SyncSettingsScreen(
                 dismissButton = { OutlinedButton(onClick = { joinUi = null }) { Text(stringResource(R.string.common_cancel)) } },
             )
         }
+
         is JoinUi.Message -> {
             AlertDialog(
                 onDismissRequest = { joinUi = null },
@@ -457,6 +455,7 @@ fun SyncSettingsScreen(
                                 is GuardedResult.Done -> {
                                     toast("غادر هذا الجهاز المتجر")
                                 }
+
                                 is GuardedResult.Blocked -> {
                                     if (result.unsentOperations > 0) {
                                         toast("تعذّر رفع ${result.unsentOperations} عملية. أكّد المتابعة من النافذة التالية أو أعد المحاولة.")

@@ -60,10 +60,12 @@ jobs:
         run: mkdir -p build/ci && ./gradlew spotlessCheck --no-daemon 2>&1 | tee build/ci/spotless.log
 
       - name: Run detekt
+        if: ${{ !cancelled() }} # تظهر كل أخطاء الجودة في تشغيل واحد، لا خطأً بعد خطأ
         shell: bash
         run: mkdir -p build/ci && ./gradlew :app:detekt :keygen:detekt :baselineprofile:detekt --no-daemon 2>&1 | tee build/ci/detekt.log
 
       - name: Run Android lint
+        if: ${{ !cancelled() }} # تظهر كل أخطاء الجودة في تشغيل واحد، لا خطأً بعد خطأ
         shell: bash
         run: mkdir -p build/ci && ./gradlew lint --continue --no-daemon 2>&1 | tee build/ci/lint.log
 
@@ -77,6 +79,7 @@ jobs:
   tests:
     name: Unit Tests & Coverage
     needs: quality
+    if: ${{ !cancelled() }} # الاختبارات تكشف أخطاء البناء حتى لو فشلت الجودة؛ وبناء الـ APK يظل ممنوعاً
     runs-on: ubuntu-24.04 # لا ubuntu-latest: صورة 26.04 فشل عليها تنزيل jars إضافات Gradle (12 نوفمبر 2026)
     timeout-minutes: 600
     permissions:
