@@ -332,4 +332,20 @@ class PricingEngineTest {
         val withAddons = line(category = 7, unit = 8000).copy(addonsUnitPrice = 2000)
         assertEquals(6000L, priceOne(withAddons, context(offer)).netAmount)
     }
+
+    @Test
+    fun percentOfferDoesNotDiscountTheAddons() {
+        val promo = percent(1L, PricingTarget.product(1L), 5000L)
+        val withAddons = line(unit = 10_000L).copy(addonsUnitPrice = 2000L)
+        assertEquals(4000L, priceOne(withAddons, context(promo)).discounts.promotion)
+    }
+
+    @Test
+    fun freeUnitOfferStillChargesItsAddons() {
+        val promo = percent(1L, PricingTarget.product(1L), 10_000L, rule = QuantityRule.NextUnits(2000L, 1000L))
+        val withAddons = line(qty = 3000L, unit = 10_000L).copy(addonsUnitPrice = 2000L)
+        val priced = priceOne(withAddons, context(promo))
+        assertEquals(8000L, priced.discounts.promotion)
+        assertEquals(22_000L, priced.netAmount)
+    }
 }

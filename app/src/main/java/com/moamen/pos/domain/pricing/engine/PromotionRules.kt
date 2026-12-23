@@ -57,7 +57,7 @@ internal object PromotionRules {
         units.indices
             .groupBy { units[it].unitPrice to units[it].addonsPrice }
             .entries
-            .sortedWith(compareBy({ it.key.first }, { it.key.second }))
+            .sortedWith(compareBy({ it.key.first - it.key.second }, { it.key.second }))
             .forEach { (price, indices) ->
                 val taken = minOf(remaining, indices.sumOf { units[it].qtyMilli })
                 remaining -= taken
@@ -107,7 +107,8 @@ internal object PromotionRules {
     ): Long =
         when (effect) {
             is PriceEffect.PercentOff -> {
-                PricingMath.mulDivHalfUp(qty, unitPrice, effect.basisPoints.coerceIn(0L, PricingMath.BASIS_POINTS), MILLI_TIMES_BASIS)
+                val base = (unitPrice - addonsPrice).coerceAtLeast(0L)
+                PricingMath.mulDivHalfUp(qty, base, effect.basisPoints.coerceIn(0L, PricingMath.BASIS_POINTS), MILLI_TIMES_BASIS)
             }
 
             is PriceEffect.FixedUnitPrice -> {
