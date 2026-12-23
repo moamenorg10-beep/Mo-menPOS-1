@@ -3,7 +3,7 @@ package com.moamen.pos.ui.viewmodel
 import android.content.Context
 import com.moamen.pos.R
 import com.moamen.pos.data.ZReportDetails
-import com.moamen.pos.data.model.TaxKinds
+import com.moamen.pos.domain.pricing.TaxKinds
 import com.moamen.pos.domain.pricing.TaxRateSpec
 import com.moamen.pos.util.Money
 

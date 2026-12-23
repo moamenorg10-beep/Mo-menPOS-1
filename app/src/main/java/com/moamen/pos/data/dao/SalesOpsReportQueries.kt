@@ -110,7 +110,7 @@ interface SalesOpsReportQueries {
         "SELECT createdAt, action, userName, details FROM audit_log " +
             "WHERE createdAt BETWEEN :from AND :to AND (:userId IS NULL OR userId = :userId) " +
             "AND action IN ('MANAGER_OVERRIDE', 'MANAGER_OVERRIDE_DENIED', 'PRICE_CHANGE', 'TAX_EXEMPT') " +
-            "UNION ALL SELECT o.createdAt AS createdAt, 'SALE_PRICE_EDIT' AS action, u.displayName AS userName, " +
+            "UNION ALL SELECT o.createdAt AS createdAt, 'SALE_PRICE_EDIT' AS `action`, u.displayName AS userName, " +
             "o.orderNumber || ' | ' || oi.productName || ' | ' || printf('%.2f', oi.originalUnitPrice / 100.0) || " +
             "' > ' || printf('%.2f', oi.unitPrice / 100.0) AS details " +
             "FROM order_items oi JOIN orders o ON o.id = oi.orderId LEFT JOIN users u ON u.id = o.userId " +
