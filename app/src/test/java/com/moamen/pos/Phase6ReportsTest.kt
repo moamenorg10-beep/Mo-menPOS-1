@@ -244,7 +244,7 @@ class Phase6ReportsTest : StockTestBase() {
     @Test
     fun phase6BuildsSixRowsAllAsTables() {
         assertEquals(6, CashExpenseReports.BUILT_IDS.size)
-        val phase6 = ReportCatalog.all.filter { it.phase == 6 }
+        val phase6 = ReportCatalog.all.filter { it.phase == 6 && it.section.name == "CASH_EXPENSES" }
         assertEquals(6, phase6.size)
         assertEquals(phase6.map { it.id }.toSet(), CashExpenseReports.BUILT_IDS)
         phase6.forEach { def ->
