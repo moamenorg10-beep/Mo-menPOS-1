@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
@@ -44,7 +45,6 @@ import com.moamen.pos.data.model.Customer
 import com.moamen.pos.data.model.ProductAddon
 import com.moamen.pos.data.model.ProductVariantView
 import com.moamen.pos.domain.permission.ActionPermission
-import com.moamen.pos.ui.components.FullScreenAlert
 import com.moamen.pos.ui.components.FullScreenWindow
 import com.moamen.pos.ui.icons.Discount
 import com.moamen.pos.ui.screens.Host
@@ -285,7 +285,8 @@ private fun ProductVariantDialog(
     viewModel: PosViewModel,
     currencySymbol: String,
 ) {
-    FullScreenAlert(
+    // نافذة منبثقة بقرار المالك: اختيار المتغير خطوة سريعة أثناء البيع ولا تغطي السلة والمنتجات.
+    AlertDialog(
         onDismissRequest = viewModel::dismissProductVariantSelection,
         title = { Text(selection.product.name) },
         text = {

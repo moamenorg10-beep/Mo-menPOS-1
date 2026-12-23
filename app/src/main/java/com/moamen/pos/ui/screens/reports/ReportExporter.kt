@@ -34,10 +34,13 @@ object ReportExporter {
     private val UNSAFE_FILE_CHARS = Regex("[\\\\/:*?\"<>|\\s]+")
 
     /** أسطر المعاملات المختارة (العميل: س ...) بترتيب اختيارها. */
-    fun paramLines(params: Map<ReportParam, ReportParamValue>): List<String> =
+    fun paramLines(
+        params: Map<ReportParam, ReportParamValue>,
+        cashierLabel: String = "",
+    ): List<String> =
         params.map { (param, value) ->
-            param.labelAr + ": " +
-                value.label
+            val label = if (param == ReportParam.USER) cashierLabel else param.labelAr
+            label + ": " + value.label
         }
 
     /** اسم ملف آمن من عنوان التقرير: بلا رموز ممنوعة في أسماء الملفات، مع ختم وقت واحتياطي إن كان العنوان فارغًا. */

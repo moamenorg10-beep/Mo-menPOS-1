@@ -201,7 +201,9 @@ fun ReportTableContent(
                     )
                     request.params.forEach { (param, value) ->
                         Text(
-                            text = param.labelAr + ": " + value.label,
+                            text =
+                                (if (param == ReportParam.USER) stringResource(R.string.ops_cashier) else param.labelAr) +
+                                    ": " + value.label,
                             fontSize = 12.sp,
                             fontWeight = FontWeight.SemiBold,
                             color = MaterialTheme.colorScheme.onSurface,

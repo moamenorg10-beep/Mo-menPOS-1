@@ -7,6 +7,7 @@ import com.moamen.pos.data.model.Customer
 import com.moamen.pos.data.model.Expense
 import com.moamen.pos.data.model.StockItem
 import com.moamen.pos.data.model.Supplier
+import com.moamen.pos.data.model.User
 import com.moamen.pos.data.repository.PosRepository
 import com.moamen.pos.data.repository.ReportRepository
 import kotlinx.coroutines.flow.Flow
@@ -40,6 +41,13 @@ class ReportsViewModel(
         )
     val expenses: StateFlow<List<Expense>> =
         posRepository.allExpenses.stateIn(
+            viewModelScope,
+            SharingStarted.WhileSubscribed(WHILE_SUBSCRIBED_TIMEOUT_MILLIS),
+            emptyList(),
+        )
+
+    val users: StateFlow<List<User>> =
+        posRepository.allUsers.stateIn(
             viewModelScope,
             SharingStarted.WhileSubscribed(WHILE_SUBSCRIBED_TIMEOUT_MILLIS),
             emptyList(),

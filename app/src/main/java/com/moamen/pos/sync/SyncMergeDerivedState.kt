@@ -1,6 +1,7 @@
 package com.moamen.pos.sync
 
 import androidx.sqlite.db.SupportSQLiteDatabase
+import com.moamen.pos.data.ReturnSettlement
 import org.json.JSONObject
 
 internal fun SyncMergeEngine.retrySyncPending(
@@ -97,15 +98,12 @@ internal fun SyncMergeEngine.recalculateDerivedBalances(
         sqlite.execSQL(
             """
             UPDATE customers
-            SET creditBalance = (
-                COALESCE((SELECT SUM(creditAmount) FROM orders WHERE customerId = ? AND status != 'CANCELLED' AND deletedAt IS NULL), 0)
-                - COALESCE((SELECT SUM(amount) FROM customer_payments WHERE customerId = ? AND deletedAt IS NULL), 0)
-            ),
+            SET creditBalance = ?,
             totalOrders = COALESCE((SELECT COUNT(*) FROM orders WHERE customerId = ? AND status != 'CANCELLED' AND deletedAt IS NULL), 0),
             points = COALESCE((SELECT SUM(pointsEarned - pointsRedeemed) FROM orders WHERE customerId = ? AND status != 'CANCELLED' AND deletedAt IS NULL), 0)
             WHERE id = ?
             """.trimIndent(),
-            arrayOf(cId, cId, cId, cId, cId),
+            arrayOf<Any>(customerCreditBalance(sqlite, cId), cId, cId, cId),
         )
     }
 
@@ -124,4 +122,46 @@ internal fun SyncMergeEngine.recalculateDerivedBalances(
             arrayOf(sId, sId, sId, sId),
         )
     }
+}
+
+/**
+ * رصيد العميل من دفاتره، بنفس معادلة `reconcileCustomerBalances`:
+ * الآجل − الدين الملغي بالمرتجعات − السداد − المرتجعات المضافة لحسابه.
+ */
+private fun customerCreditBalance(
+    sqlite: SupportSQLiteDatabase,
+    customerId: Long,
+): Long {
+    fun sum(query: String): Long =
+        sqlite.query(query, arrayOf<Any>(customerId)).use { if (it.moveToFirst()) it.getLong(0) else 0L }
+
+    val creditSales =
+        sum("SELECT COALESCE(SUM(creditAmount), 0) FROM orders WHERE customerId = ? AND status != 'CANCELLED' AND deletedAt IS NULL")
+    val payments = sum("SELECT COALESCE(SUM(amount), 0) FROM customer_payments WHERE customerId = ? AND deletedAt IS NULL")
+    val methods = ReturnSettlement.CUSTOMER_CREDIT_METHODS.joinToString { "'$it'" }
+    val creditRefunds =
+        sum(
+            "SELECT COALESCE(SUM(rt.settledAmount), 0) FROM return_transactions rt JOIN orders o ON o.id = rt.orderId " +
+                "WHERE o.customerId = ? AND rt.deletedAt IS NULL AND rt.refundMethod COLLATE NOCASE IN ($methods)",
+        )
+    var reversed = 0L
+    sqlite
+        .query(
+            "SELECT o.creditAmount, o.totalAmount - MAX(o.roundingAdjustment, 0), SUM(rt.totalRefundAmount) " +
+                "FROM orders o JOIN return_transactions rt ON rt.orderId = o.id " +
+                "WHERE o.customerId = ? AND o.creditAmount > 0 AND o.status != 'CANCELLED' " +
+                "AND o.deletedAt IS NULL AND rt.deletedAt IS NULL GROUP BY o.id",
+            arrayOf<Any>(customerId),
+        ).use {
+            while (it.moveToNext()) {
+                reversed +=
+                    ReturnSettlement.creditReversal(
+                        creditAmount = it.getLong(0),
+                        totalAmount = it.getLong(1),
+                        previouslyRefunded = 0L,
+                        refundNow = it.getLong(2),
+                    )
+            }
+        }
+    return creditSales - reversed - payments - creditRefunds
 }

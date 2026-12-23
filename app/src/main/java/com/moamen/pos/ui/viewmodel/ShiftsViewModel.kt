@@ -100,6 +100,7 @@ class ShiftsViewModel(
             currentUserId = { sessionState.currentUser.value?.id },
             onShiftClosed = { viewModelScope.launch { syncManager.pullAfterShiftClosed() } },
             roundingLabel = { application.getString(R.string.rounding_row) },
+            zLabels = { ZDetailLabels.from(application) },
         )
 
     private val finance =
@@ -151,6 +152,15 @@ class ShiftsViewModel(
         shift: Shift,
         stats: ShiftLiveStats? = null,
     ): String = shiftOps.generateZReportText(shift, stats)
+
+    fun loadZReportText(
+        shift: Shift,
+        onResult: (String) -> Unit,
+    ) {
+        viewModelScope.launch {
+            onResult(withContext(AppDispatchers.io) { shiftOps.loadZReportText(shift) })
+        }
+    }
 
     fun generateXReportText(shift: Shift): String = shiftOps.generateXReportText(shift)
 

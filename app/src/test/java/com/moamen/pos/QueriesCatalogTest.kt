@@ -21,10 +21,10 @@ import org.junit.Test
 /** خطة صفحة الاستعلامات — المرحلة 1: كتالوج الصفوف الـ53 والجدول المؤقت ومنطق الفترة. */
 class QueriesCatalogTest {
     @Test
-    fun catalogHas53UniqueRowsInEightSections() {
-        assertEquals(53, ReportCatalog.all.size)
+    fun catalogHas60UniqueRowsInEightSections() {
+        assertEquals(60, ReportCatalog.all.size)
         assertEquals(
-            53,
+            60,
             ReportCatalog.all
                 .map { it.id }
                 .toSet()
@@ -33,7 +33,7 @@ class QueriesCatalogTest {
         assertEquals(8, ReportCatalog.sections.size)
         val counts = ReportCatalog.sections.associate { it.first to it.second.size }
         assertEquals(2, counts[ReportSection.STORE])
-        assertEquals(9, counts[ReportSection.SALES])
+        assertEquals(16, counts[ReportSection.SALES])
         assertEquals(13, counts[ReportSection.CUSTOMERS])
         assertEquals(4, counts[ReportSection.PURCHASES])
         assertEquals(11, counts[ReportSection.SUPPLIERS])
@@ -43,8 +43,8 @@ class QueriesCatalogTest {
     }
 
     @Test
-    fun readinessMatchesPlan43Ready10Limited() {
-        assertEquals(43, ReportCatalog.all.count { it.readiness == ReportReadiness.READY })
+    fun readinessMatchesPlan50Ready10Limited() {
+        assertEquals(50, ReportCatalog.all.count { it.readiness == ReportReadiness.READY })
         val limited = ReportCatalog.all.filter { it.readiness == ReportReadiness.LIMITED }
         assertEquals(10, limited.size)
         assertTrue(limited.all { !it.limitationAr.isNullOrBlank() })

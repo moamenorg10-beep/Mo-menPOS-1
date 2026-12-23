@@ -63,6 +63,13 @@ fun ReportsScreen(
     val suppliers by reportsViewModel.suppliers.collectAsStateWithLifecycle()
     val allExpenses by reportsViewModel.expenses.collectAsStateWithLifecycle()
     val appSettings by viewModel.appSettings.collectAsStateWithLifecycle()
+    val users by reportsViewModel.users.collectAsStateWithLifecycle()
+    var cashier by remember { mutableStateOf<ReportParamValue?>(null) }
+    val allCashiersLabel = stringResource(R.string.ops_all_cashiers)
+    val cashierLabel = stringResource(R.string.ops_cashier)
+    val cashiers =
+        listOf(ReportParamValue("", allCashiersLabel)) + users.map { ReportParamValue(it.id.toString(), it.displayName) }
+    val cashierId = cashier?.key?.toLongOrNull()
     val printerSettings = remember { PrinterConfigManager.getSettings(context) }
 
     // الفترة: الافتراضية التي حفظها المستخدم إن وُجدت، وإلا اليوم
@@ -114,10 +121,10 @@ fun ReportsScreen(
     }.collectAsStateWithLifecycle(initialValue = ReportData())
     val summary = report.summary
 
-    val filteredOrders = report.orders
+    val filteredOrders = report.orders.filter { cashierId == null || it.userId == cashierId }
     val filteredExpenses = report.expenses
     val filteredPurchases = report.purchases
-    val filteredReturns = report.returns
+    val filteredReturns = report.returns.filter { cashierId == null || it.userId == cashierId }
     val filteredPurchaseReturns = report.purchaseReturns
 
     // المخزون والموردون جداول صغيرة (لا تنمو بعدد الفواتير) فتبقى أرصدتها من تدفقاتها المباشرة
@@ -143,6 +150,7 @@ fun ReportsScreen(
                     ),
                 discountSourceLabels = promotionDiscountLabel to customerDiscountLabel,
                 remainingLabel = remainingColumnLabel,
+                ops = OpsReportLabels.from(context),
             )
         }
     val dateTimeFormatter = remember { AppDateFormatter(DATE_TIME_PATTERN, Locale.forLanguageTag("ar")) }
@@ -225,7 +233,7 @@ fun ReportsScreen(
             taxNumber = printerSettings.taxNumber,
             periodText = periodText,
             generatedAt = dateTimeFormatter.format(Date()),
-            paramLines = ReportExporter.paramLines(openParams),
+            paramLines = ReportExporter.paramLines(openParams + cashierParam(openDef, cashier), cashierLabel),
         )
 
     fun openExport(table: ReportTable) {
@@ -283,6 +291,9 @@ fun ReportsScreen(
                         ReportsPrefs.setCashMethodName(context, method.name)
                     },
                     onOpenReport = { def -> openReport(def) },
+                    cashiers = cashiers,
+                    selectedCashier = cashier,
+                    onCashierChange = { chosen -> cashier = chosen.takeIf { it.key.isNotEmpty() } },
                 )
             }
         }
@@ -292,7 +303,7 @@ fun ReportsScreen(
                 def = activeDef,
                 fromMillis = filterStartMillis,
                 toMillis = filterEndMillis,
-                params = openParams,
+                params = openParams + cashierParam(activeDef, cashier),
                 options =
                     activeDef.options.associate { option ->
                         option.key to (optionStates[reportOptionStateKey(activeDef, option)] ?: option.defaultOn)

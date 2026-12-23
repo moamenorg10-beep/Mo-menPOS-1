@@ -1,5 +1,6 @@
 package com.moamen.pos.data.repository
 
+import com.moamen.pos.data.ZReportDetails
 import com.moamen.pos.data.dao.PosDao
 import com.moamen.pos.data.model.AuditAction
 import com.moamen.pos.data.model.AuditEntity
@@ -17,6 +18,7 @@ import com.moamen.pos.data.model.Recipe
 import com.moamen.pos.data.model.RecipeDetail
 import com.moamen.pos.data.model.RemovalOutcome
 import com.moamen.pos.data.model.ReturnItem
+import com.moamen.pos.data.model.Shift
 import com.moamen.pos.data.model.StockItem
 import com.moamen.pos.data.model.StockMovement
 import com.moamen.pos.data.model.VariantRecipeDetail
@@ -31,6 +33,8 @@ import kotlinx.coroutines.flow.Flow
 open class PosCatalogRepository(
     protected val dao: PosDao,
 ) {
+    suspend fun loadZReportDetails(shift: Shift): ZReportDetails = dao.loadZReportDetails(shift)
+
     fun getProductsByCategory(categoryId: Long): Flow<List<Product>> = dao.getProductsByCategory(categoryId)
 
     fun getRecipeDetailsForProduct(productId: Long): Flow<List<RecipeDetail>> = dao.getRecipeDetailsForProduct(productId)

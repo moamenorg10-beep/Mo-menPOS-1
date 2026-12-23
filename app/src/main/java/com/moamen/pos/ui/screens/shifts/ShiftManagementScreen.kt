@@ -211,7 +211,9 @@ fun ShiftManagementScreen(
                         shifts = allShifts,
                         currencySymbol = appSettings.currencySymbol,
                         onViewZReport = { shift ->
-                            uiState.showReport(shiftsViewModel.generateZReportText(shift), shift, isX = false)
+                            shiftsViewModel.loadZReportText(shift) { text ->
+                                uiState.showReport(text, shift, isX = false)
+                            }
                         },
                         onDeleteShift = { shift ->
                             uiState.shiftToDelete = shift

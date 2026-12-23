@@ -33,4 +33,6 @@ interface ReportDao :
     CustomerReportQueries,
     SupplierReportQueries,
     InventoryReportQueries,
-    CashExpenseReportQueries
+    CashExpenseReportQueries,
+    SalesOpsReportQueries,
+    ZReportQueries

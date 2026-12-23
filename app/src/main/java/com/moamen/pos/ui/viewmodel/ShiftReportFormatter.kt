@@ -130,7 +130,8 @@ internal object ShiftReportFormatter {
         stats: ShiftLiveStats?,
         store: String,
         curr: String,
-    ): String = zRows(shift, stats, store, curr).toText()
+        extra: ZExtra? = null,
+    ): String = zRows(shift, stats, store, curr, extra).toText()
 
     fun xReport(
         shift: Shift,
@@ -144,7 +145,8 @@ internal object ShiftReportFormatter {
         stats: ShiftLiveStats?,
         store: String,
         curr: String,
-    ): PrintDocument = zRows(shift, stats, store, curr).toDocument()
+        extra: ZExtra? = null,
+    ): PrintDocument = zRows(shift, stats, store, curr, extra).toDocument()
 
     fun xDocument(
         shift: Shift,
@@ -166,6 +168,7 @@ internal object ShiftReportFormatter {
         stats: ShiftLiveStats?,
         store: String,
         curr: String,
+        extra: ZExtra?,
     ): ShiftReport {
         val startFormatted = dateTime12(shift.startTime)
         val endFormatted = dateTime12(shift.endTime ?: System.currentTimeMillis())
@@ -213,6 +216,7 @@ internal object ShiftReportFormatter {
                 add(ShiftReportRow.Section("المرتجعات والمصروفات"))
                 add(ShiftReportRow.Item("المرتجعات المستردة", "${Money.format(returns)} $curr"))
                 add(ShiftReportRow.Item("المصروفات النثرية", "${Money.format(expenses)} $curr"))
+                extra?.let { addAll(zDetailRows(it, curr)) }
                 add(ShiftReportRow.Rule(double = false))
                 add(ShiftReportRow.Section("حركة وجرد الصندوق والخزينة"))
                 add(ShiftReportRow.Item("عهدة البداية الافتتاحية", "${Money.format(shift.openingCash)} $curr"))

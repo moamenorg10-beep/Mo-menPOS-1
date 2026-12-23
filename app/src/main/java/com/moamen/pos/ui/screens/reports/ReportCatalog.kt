@@ -36,6 +36,9 @@ enum class ReportParam(
     PRODUCT("المنتج"),
     CATEGORY("التصنيف"),
     ACCOUNT("الحساب"),
+
+    /** فلتر اختياري لتقارير المبيعات (لا يطلبه صف في [ReportDef.params]؛ اسمه من strings.xml). */
+    USER(""),
 }
 
 /** القيمة المختارة لمعامل: [key] معرّف ثابت (رقم السجل أو النص) و[label] الاسم المعروض. */
@@ -88,6 +91,8 @@ data class ReportDef(
     /** صف حركة الصندوق فقط: يعرض خيار نقدًا / بطاقة. */
     val hasCashMethodChoice: Boolean = false,
     val legacyView: LegacyReportView? = null,
+    /** عنوان من strings.xml للصفوف الأحدث؛ تعرضه القائمة وتضعه في [titleAr] قبل الفتح. */
+    val titleRes: Int = 0,
 )
 
 /** مفتاح حالة المفتاح المبدّل داخل خرائط الواجهة والتخزين. */
@@ -426,7 +431,7 @@ object ReportCatalog {
                 readiness = ReportReadiness.LIMITED,
                 limitationAr = NO_PURCHASE_TAX,
             ),
-        )
+        ) + OPS_REPORT_DEFS
 
     /** الأقسام بترتيب الظهور، لكل قسم صفوفه بترتيب الكتالوج. */
     val sections: List<Pair<ReportSection, List<ReportDef>>> =

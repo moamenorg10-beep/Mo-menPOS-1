@@ -14,6 +14,7 @@ internal fun reportParamOptions(
     suppliers: List<Supplier>,
     ingredients: List<StockItem>,
     allExpenses: List<Expense>,
+    cashiers: List<ReportParamValue> = emptyList(),
 ): List<ReportParamValue> =
     when (param) {
         ReportParam.CUSTOMER -> {
@@ -48,6 +49,10 @@ internal fun reportParamOptions(
             named + (if (hasNone) listOf(ReportParamValue("", StockCategories.NONE_LABEL)) else emptyList())
         }
 
+        ReportParam.USER -> {
+            cashiers
+        }
+
         // حسابات المصروفات (المرحلة 6): تصنيفات المصروفات غير المحذوفة، منظَّفة وبلا تكرار لحالة الأحرف (كما يجمّعها التقرير)
         ReportParam.ACCOUNT -> {
             allExpenses
@@ -59,3 +64,16 @@ internal fun reportParamOptions(
                 .map { ReportParamValue(it, it) }
         }
     }
+
+/** صفوف في قسم المبيعات لا يطبّق استعلامها فلتر الكاشير، فلا يُكتب اسمه في ترويستها. */
+private val UNFILTERED_SALES_REPORTS = setOf("sales_profit", "shift_handover")
+
+/** التقارير التي تقبل فلتر الكاشير. */
+internal fun supportsCashierFilter(def: ReportDef?): Boolean =
+    def != null && def.section == ReportSection.SALES && def.id !in UNFILTERED_SALES_REPORTS
+
+internal fun cashierParam(
+    def: ReportDef?,
+    cashier: ReportParamValue?,
+): Map<ReportParam, ReportParamValue> =
+    if (cashier != null && supportsCashierFilter(def)) mapOf(ReportParam.USER to cashier) else emptyMap()

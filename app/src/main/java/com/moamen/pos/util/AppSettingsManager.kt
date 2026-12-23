@@ -106,6 +106,7 @@ data class AppSettings(
     val enablePurchaseUnitConversion: Boolean = true,
     // --- 4.2 Feature toggles (A1): افتراضيها true كي لا يتغير سلوك المتاجر الحالية ---
     val enableSplitPayment: Boolean = true,
+    val detailedZReport: Boolean = false,
     val enableCreditSales: Boolean = true,
     val enableLoyaltyPoints: Boolean = true,
     val enableHoldOrders: Boolean = true,
@@ -268,6 +269,7 @@ object AppSettingsManager {
             enableUnitConversion = prefs.getBoolean("enableUnitConversion", true),
             enablePurchaseUnitConversion = prefs.getBoolean("enablePurchaseUnitConversion", true),
             enableSplitPayment = prefs.getBoolean("enableSplitPayment", true),
+            detailedZReport = prefs.getBoolean("detailedZReport", false),
             enableCreditSales = prefs.getBoolean("enableCreditSales", true),
             enableLoyaltyPoints = prefs.getBoolean("enableLoyaltyPoints", true),
             enableHoldOrders = prefs.getBoolean("enableHoldOrders", true),
@@ -381,6 +383,7 @@ object AppSettingsManager {
             putBoolean("enablePurchaseUnitConversion", settings.enablePurchaseUnitConversion)
 
             putBoolean("enableSplitPayment", settings.enableSplitPayment)
+            putBoolean("detailedZReport", settings.detailedZReport)
             putBoolean("enableCreditSales", settings.enableCreditSales)
             putBoolean("enableLoyaltyPoints", settings.enableLoyaltyPoints)
             putBoolean("enableHoldOrders", settings.enableHoldOrders)

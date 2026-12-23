@@ -14,7 +14,8 @@ object ReportBuilders {
             SupplierReports.isBuilt(def) ||
             InventoryReports.isBuilt(def) ||
             CashExpenseReports.isBuilt(def) ||
-            TaxReturnReports.isBuilt(def)
+            TaxReturnReports.isBuilt(def) ||
+            SalesOpsReports.isBuilt(def)
 
     suspend fun build(
         request: ReportRequest,
@@ -29,6 +30,7 @@ object ReportBuilders {
             InventoryReports.isBuilt(def) -> InventoryReports.build(request, reportRepository, formats)
             CashExpenseReports.isBuilt(def) -> CashExpenseReports.build(request, reportRepository, formats)
             TaxReturnReports.isBuilt(def) -> TaxReturnReports.build(request, reportRepository, formats.taxLabels)
+            SalesOpsReports.isBuilt(def) -> SalesOpsReports.build(request, reportRepository, formats)
             else -> ReportTables.pending(def)
         }
     }

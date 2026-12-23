@@ -62,6 +62,7 @@ class QueriesPhase8AuditTest : StockTestBase() {
             ReportParam.PRODUCT -> ReportParamValue(productId.toString(), "دقيق")
             ReportParam.CATEGORY -> ReportParamValue("", "بدون تصنيف")
             ReportParam.ACCOUNT -> ReportParamValue("إيجار", "إيجار")
+            ReportParam.USER -> ReportParamValue("1", "كاشير")
         }
 
     private fun requestFor(def: ReportDef) =
@@ -94,7 +95,7 @@ class QueriesPhase8AuditTest : StockTestBase() {
         runBlocking {
             seed(orderCount = 40)
             val defs = ReportCatalog.all.filter { it.legacyView == null }
-            assertEquals(53 - LegacyReportView.values().size, defs.size)
+            assertEquals(60 - LegacyReportView.values().size, defs.size)
             for (def in defs) {
                 assertTrue("${def.id}: لا مُنشئ له", ReportBuilders.isBuilt(def))
                 val table = ReportBuilders.build(requestFor(def), ReportRepository(dao, dao))

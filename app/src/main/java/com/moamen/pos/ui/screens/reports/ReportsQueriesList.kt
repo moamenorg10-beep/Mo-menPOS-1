@@ -42,6 +42,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.moamen.pos.R
+import com.moamen.pos.ui.components.SearchableDropdown
 import com.moamen.pos.ui.icons.KeyboardArrowRight
 import com.moamen.pos.ui.icons.Save
 import com.moamen.pos.ui.icons.Tune
@@ -65,6 +66,9 @@ fun ReportsQueriesList(
     cashMethod: ReportCashMethod,
     onCashMethodChange: (ReportCashMethod) -> Unit,
     onOpenReport: (ReportDef) -> Unit,
+    cashiers: List<ReportParamValue> = emptyList(),
+    selectedCashier: ReportParamValue? = null,
+    onCashierChange: (ReportParamValue) -> Unit = {},
 ) {
     Column(modifier = Modifier.fillMaxSize()) {
         ReportsPeriodBar(
@@ -98,7 +102,23 @@ fun ReportsQueriesList(
                                 .testTag("report_section_" + section.name.lowercase()),
                     )
                 }
-                items(defs, key = { "report_" + it.id }) { def ->
+                if (section == ReportSection.SALES && cashiers.size > 1) {
+                    item(key = "cashier_filter") {
+                        SearchableDropdown(
+                            label = stringResource(R.string.ops_cashier),
+                            options = cashiers,
+                            selectedOption = selectedCashier ?: cashiers.first(),
+                            onOptionSelected = onCashierChange,
+                            optionToString = { it.label },
+                            modifier =
+                                Modifier
+                                    .fillMaxWidth()
+                                    .testTag("report_cashier_filter"),
+                        )
+                    }
+                }
+                items(defs, key = { "report_" + it.id }) { row ->
+                    val def = if (row.titleRes != 0) row.copy(titleAr = stringResource(row.titleRes)) else row
                     ReportRowCard(
                         def = def,
                         optionStates = optionStates,

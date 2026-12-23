@@ -18,11 +18,13 @@ interface StoreSalesSummaryQueries : ReportPeriodQueries {
             "COALESCE(SUM(" + REPORT_QR_EXPR + "), 0) AS qr, " +
             "COALESCE(SUM(" + REPORT_CREDIT_EXPR + "), 0) AS credit " +
             "FROM orders WHERE createdAt BETWEEN :from AND :to AND status != 'CANCELLED' AND deletedAt IS NULL " +
+            "AND (:userId IS NULL OR userId = :userId) " +
             "GROUP BY createdAt / 900000 ORDER BY bucketStart",
     )
     suspend fun getSalesBuckets(
         from: Long,
         to: Long,
+        userId: Long? = null,
     ): List<SalesBucketRow>
 
     @Query(

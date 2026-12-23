@@ -16,11 +16,13 @@ import com.moamen.pos.ui.icons.Inventory
 import com.moamen.pos.ui.icons.LocalAtm
 import com.moamen.pos.ui.icons.MenuBook
 import com.moamen.pos.ui.icons.NotificationsActive
+import com.moamen.pos.ui.icons.PauseCircle
 import com.moamen.pos.ui.icons.ReceiptLong
 import com.moamen.pos.ui.icons.Warning
 import com.moamen.pos.ui.theme.Amber500
 import com.moamen.pos.ui.theme.Amber600
 import com.moamen.pos.ui.theme.Emerald600
+import com.moamen.pos.ui.theme.Indigo500
 import com.moamen.pos.ui.theme.Red500
 import com.moamen.pos.ui.theme.Red600
 import com.moamen.pos.ui.theme.Sky600
@@ -165,6 +167,16 @@ fun LazyListScope.AppSettingsTreasurySection(
                     checked = settings.requireOpeningCash,
                     onCheckedChange = { applyAndSave(settings.copy(requireOpeningCash = it)) },
                     testTag = "toggle_require_opening_cash",
+                )
+                HorizontalDivider(color = Slate100)
+                FeatureToggleItem(
+                    title = stringResource(R.string.settings_detailed_z_title),
+                    description = stringResource(R.string.settings_detailed_z_desc),
+                    icon = Icons.Default.PauseCircle,
+                    iconColor = Indigo500,
+                    checked = settings.detailedZReport,
+                    onCheckedChange = { applyAndSave(settings.copy(detailedZReport = it)) },
+                    testTag = "toggle_detailed_z_report",
                 )
                 HorizontalDivider(color = Slate100)
 

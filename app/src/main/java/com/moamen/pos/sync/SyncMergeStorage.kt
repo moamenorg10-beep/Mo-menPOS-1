@@ -9,6 +9,7 @@ import java.security.MessageDigest
 import java.util.zip.GZIPOutputStream
 
 internal fun SyncMergeEngine.trackAffectedEntity(
+    sqlite: SupportSQLiteDatabase,
     tableName: String,
     id: Long,
     values: ContentValues,
@@ -22,6 +23,8 @@ internal fun SyncMergeEngine.trackAffectedEntity(
         "suppliers" -> suppliers.add(id)
         "orders" -> values.getAsLong("customerId")?.let { customers.add(it) }
         "customer_payments" -> values.getAsLong("customerId")?.let { customers.add(it) }
+        // المرتجع لا يحمل العميل: يُعرف من فاتورته، وإلا بقي رصيده بعد الدمج على حاله
+        "return_transactions" -> values.getAsLong("orderId")?.let { customerOfOrder(sqlite, it) }?.let { customers.add(it) }
         "purchase_invoices" -> values.getAsLong("supplierId")?.let { suppliers.add(it) }
         "purchase_return_transactions" -> values.getAsLong("supplierId")?.let { suppliers.add(it) }
     }
@@ -128,3 +131,11 @@ internal fun SyncMergeEngine.computeSha256(data: ByteArray): String {
     val hash = digest.digest(data)
     return hash.joinToString("") { "%02x".format(it) }
 }
+
+private fun customerOfOrder(
+    sqlite: SupportSQLiteDatabase,
+    orderId: Long,
+): Long? =
+    sqlite.query("SELECT customerId FROM orders WHERE id = ?", arrayOf<Any>(orderId)).use {
+        if (it.moveToFirst() && !it.isNull(0)) it.getLong(0) else null
+    }

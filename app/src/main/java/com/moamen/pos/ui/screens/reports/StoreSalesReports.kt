@@ -26,6 +26,8 @@ class ReportFormats(
     val discountSourceLabels: Pair<String, String>? = null,
     /** عنوان عمود المتبقي في تقرير الآجل؛ null = بلا العمود. */
     val remainingLabel: String? = null,
+    /** نصوص تقارير المرحلة 6 (من strings.xml). */
+    val ops: OpsReportLabels = OpsReportLabels(),
 ) {
     internal val dayFormat = AppDateFormatter("yyyy/MM/dd", Locale.US, zone)
     internal val shortDayFormat = AppDateFormatter("MM/dd", Locale.US, zone)
@@ -118,6 +120,7 @@ object SalesStoreReports {
         val def = request.def
         val from = request.fromMillis
         val to = request.toMillis
+        val cashier = request.cashierId
         return when (def.id) {
             "store_movement" -> {
                 storeMovement(def, repository.loadStoreMovement(from, to), formats)
@@ -128,11 +131,11 @@ object SalesStoreReports {
             }
 
             "sales_report" -> {
-                salesReport(def, repository.getSalesBuckets(from, to), formats)
+                salesReport(def, repository.getSalesBuckets(from, to, cashier), formats)
             }
 
             "sales_discounts" -> {
-                salesDiscounts(def, repository.getDiscountOrders(from, to), formats)
+                salesDiscounts(def, repository.getDiscountOrders(from, to, cashier), formats)
             }
 
             "sales_credit_invoices" -> {
@@ -142,19 +145,19 @@ object SalesStoreReports {
                         .values
                         .flatMap { it.state.remaining.entries }
                         .associate { it.key to it.value }
-                salesCreditInvoices(def, repository.getCreditOrders(from, to), formats, remaining)
+                salesCreditInvoices(def, repository.getCreditOrders(from, to, cashier), formats, remaining)
             }
 
             "sales_cancelled" -> {
-                salesCancelled(def, repository.getCancelledOrders(from, to), formats)
+                salesCancelled(def, repository.getCancelledOrders(from, to, cashier), formats)
             }
 
             "tax_by_item" -> {
-                repository.loadTaxByItem(from, to).let { taxByItem(def, it.rows, it.salesTax) }
+                repository.loadTaxByItem(from, to, cashier).let { taxByItem(def, it.rows, it.salesTax) }
             }
 
             "tax_by_customer" -> {
-                taxByCustomer(def, repository.getTaxByCustomer(from, to))
+                taxByCustomer(def, repository.getTaxByCustomer(from, to, cashier))
             }
 
             else -> {

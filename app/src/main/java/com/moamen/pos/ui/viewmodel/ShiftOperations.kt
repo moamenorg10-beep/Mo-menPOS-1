@@ -48,6 +48,7 @@ internal class ShiftOperations(
     private val currentUserId: () -> Long? = { null },
     private val onShiftClosed: () -> Unit = {},
     private val roundingLabel: () -> String = { "" },
+    private val zLabels: () -> ZDetailLabels = { ZDetailLabels() },
 ) {
     private val _actionInProgress = MutableStateFlow(false)
 
@@ -267,7 +268,7 @@ internal class ShiftOperations(
                     "shift_close_failed"
                 }
 
-                val receiptText = generateZReportText(closedShift, stats)
+                val receiptText = loadZReportText(closedShift, stats)
                 onShiftClosed()
                 withContext(Dispatchers.Main) {
                     _actionInProgress.value = false
@@ -306,6 +307,19 @@ internal class ShiftOperations(
         }
     }
 
+    /** تقرير Z مع التفاصيل المقروءة من القاعدة إن كان مفتاح «تقرير Z تفصيلي» مفعّلاً. */
+    suspend fun loadZReportText(
+        shift: Shift,
+        stats: ShiftLiveStats? = null,
+    ): String {
+        val settings = appSettings()
+        val store = settings.storeName.ifBlank { DEFAULT_STORE_NAME }
+        return ShiftReportFormatter.zReport(shift, stats, store, settings.currencySymbol, loadZExtra(shift))
+    }
+
+    private suspend fun loadZExtra(shift: Shift): ZExtra? =
+        if (appSettings().detailedZReport) ZExtra(repository.loadZReportDetails(shift), zLabels()) else null
+
     fun generateZReportText(
         shift: Shift,
         stats: ShiftLiveStats? = null,
@@ -315,7 +329,7 @@ internal class ShiftOperations(
     }
 
     /** تقرير الوردية كمستند طباعة بالصورة: X (لحظي) أو Z (إغلاق). نفس محتوى النص المعروض. */
-    fun shiftReportDocument(
+    suspend fun shiftReportDocument(
         shift: Shift,
         isXReport: Boolean,
     ): PrintDocument {
@@ -324,7 +338,7 @@ internal class ShiftOperations(
         return if (isXReport) {
             ShiftReportFormatter.xDocument(shift, calculateShiftLiveStats(shift), store, settings.currencySymbol)
         } else {
-            ShiftReportFormatter.zDocument(shift, null, store, settings.currencySymbol)
+            ShiftReportFormatter.zDocument(shift, null, store, settings.currencySymbol, loadZExtra(shift))
         }
     }
 
