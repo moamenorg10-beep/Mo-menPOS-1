@@ -4,6 +4,7 @@ import com.moamen.pos.data.model.AutoPricing
 import com.moamen.pos.data.model.CartItem
 import com.moamen.pos.data.model.DiscountType
 import com.moamen.pos.data.model.Product
+import com.moamen.pos.data.model.ProductVariant
 import com.moamen.pos.data.model.PromotionEntity
 import com.moamen.pos.data.model.PromotionItemEntity
 import com.moamen.pos.data.model.PromotionQuantityModes
@@ -93,5 +94,52 @@ class CartRepricerTest {
 
         assertEquals(4_000L, total(true))
         assertEquals(5_000L, total(false))
+    }
+
+    @Test
+    fun variantUsesOnlyItsOwnWholesalePrice() {
+        val product = Product(id = 7, name = "y", price = 5_000, wholesalePrice = 4_000)
+
+        fun total(
+            wholesale: Long?,
+            on: Boolean = true,
+        ): Long {
+            val variant =
+                ProductVariant(
+                    id = 1,
+                    productId = 7,
+                    name = "L",
+                    combinationKey = "L",
+                    price = 8_000,
+                    wholesalePrice = wholesale,
+                )
+            val cart = listOf(CartItem(product = product, variant = variant, quantity = 1000))
+            return CartRepricer.reprice(cart, PricingRules(), at(on)).single().subtotal
+        }
+
+        assertEquals(6_000L, total(wholesale = 6_000))
+        assertEquals(8_000L, total(wholesale = null))
+        assertEquals(8_000L, total(wholesale = 6_000, on = false))
+    }
+
+    @Test
+    fun wholesaleRepricesSavedLinesAndTurningItOffRestoresTheSavedPrice() {
+        val product = Product(id = 7, name = "y", price = 5_000, wholesalePrice = 4_000)
+
+        fun line(originalUnitPrice: Long): CartItem {
+            val saved = SavedPricing(1000, 4_500, null, "", "", 0, 0, null, originalUnitPrice, baseUnitPrice = 4_500)
+            return CartItem(product = product, quantity = 1000, auto = AutoPricing(listUnitPrice = 4_500, saved = saved))
+        }
+
+        fun run(
+            item: CartItem,
+            on: Boolean,
+        ) = CartRepricer.reprice(listOf(item), PricingRules(), at(on)).single()
+
+        val wholesale = run(line(originalUnitPrice = 0), on = true)
+        assertEquals(4_000L, wholesale.subtotal)
+        assertEquals(4_500L, run(wholesale, on = false).subtotal)
+        // السعر المعدَّل يدوياً لا يتغير
+        assertEquals(4_500L, run(line(originalUnitPrice = 5_000), on = true).subtotal)
     }
 }

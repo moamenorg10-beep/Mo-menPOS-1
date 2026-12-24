@@ -259,6 +259,8 @@ data class SavedPricing(
     val customerDiscount: Long,
     val customerId: Long?,
     val originalUnitPrice: Long,
+    /** سعر الوحدة المحفوظ من غير الإضافات؛ يُرجَع إليه عند إطفاء زر الجملة. */
+    val baseUnitPrice: Long? = null,
 )
 
 /** نتيجة التسعير الآلي لبند السلة، بالقرش. [listUnitPrice] سعر قائمة العميل بدل سعر المنتج (null = لا قائمة). */

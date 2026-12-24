@@ -79,16 +79,31 @@ object CartRepricer {
         listPrices: Map<Long, Long>?,
         wholesale: Boolean,
     ): CartItem {
-        if (item.auto.saved != null) return item
+        if (item.auto.saved != null) return savedLine(item, wholesale)
+        val wholesalePrice = if (wholesale) wholesalePriceOf(item) else null
         // سعر القائمة لا يخص المتغيرات: لكل متغير سعره
-        val listed =
-            if (item.variant != null) {
-                null
-            } else {
-                item.product.wholesalePrice.takeIf { wholesale && it > 0L } ?: listPrices?.get(item.product.id)
-            }
+        val listed = wholesalePrice ?: listPrices?.get(item.product.id).takeIf { item.variant == null }
         val excluded = item.isCancelled || item.manualUnitPrice != null
         return item.copy(auto = if (excluded) AutoPricing() else AutoPricing(listUnitPrice = listed))
+    }
+
+    /** سعر الجملة المسجل على المتغير نفسه، أو على المنتج لو من غير متغير. من غيره يفضل السعر العادي. */
+    private fun wholesalePriceOf(item: CartItem): Long? {
+        val variant = item.variant
+        val price = if (variant != null) variant.wholesalePrice else item.product.wholesalePrice
+        return price?.takeIf { it > 0L }
+    }
+
+    /** بند فاتورة محفوظة: زر الجملة يطبّق سعر الجملة، وإطفاؤه يرجّع السعر المحفوظ. السعر المعدَّل يدوياً ثابت. */
+    private fun savedLine(
+        item: CartItem,
+        wholesale: Boolean,
+    ): CartItem {
+        val saved = item.auto.saved
+        val base = saved?.baseUnitPrice
+        if (base == null || item.isCancelled || saved.originalUnitPrice > 0L) return item
+        val price = if (wholesale) wholesalePriceOf(item) else null
+        return item.copy(auto = item.auto.copy(listUnitPrice = price ?: base))
     }
 
     private fun applyEngine(

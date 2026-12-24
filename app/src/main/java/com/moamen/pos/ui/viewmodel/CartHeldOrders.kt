@@ -225,7 +225,10 @@ private suspend fun CartOperations.cartItemsForEdit(order: Order): MutableList<C
                         promotionRule = item.promotionRule,
                         promotionDiscount = item.promotionDiscountAmount,
                         customerDiscount = item.customerDiscountAmount,
-                        saved = item.savedPricing(order.customerId?.takeIf { it > 0 }),
+                        saved =
+                            item
+                                .savedPricing(order.customerId?.takeIf { it > 0 })
+                                .copy(baseUnitPrice = item.unitPrice - addons.sumOf { it.price }),
                     ),
                 kitchenBatch = item.kitchenBatch,
                 kitchenStatus = item.kitchenStatus,
