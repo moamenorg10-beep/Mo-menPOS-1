@@ -11,7 +11,7 @@ import com.moamen.pos.data.model.KitchenItemStatus
  * الصنف بتبقى سطر جديد معلّق، فالمطبخ يستلم الإضافة بس. الإلغاء بعد الإرسال بيعلّم السطر ملغي ([cancelSent])
  * وبيفضل ظاهر، وما بيتحسبش في الإجمالي.
  *
- * السطر المعلّق ممكن يتكرر منه سطر واحد بس لكل (صنف، حجم): بتضمنه `addToCart` في السلة.
+ * نفس الصنف والحجم ممكن يبقى في أكتر من سطر معلّق، فالسطر بيتحدد بـ[CartItem.lineId] بس.
  */
 object KitchenBatches {
     /** السطر ده ينفع يتبعت: ما اتبعتش ولا اتلغى وكميته موجبة. */
@@ -39,7 +39,7 @@ object KitchenBatches {
 
     /**
      * يختم الأسطر المعلّقة بدفعة [batch] ووقت [now] (حالتها «جديد»). لو [only] اتحددت، بيتختم المعلّق اللي
-     * بيطابق واحد منها بس (نفس الصنف والحجم والكمية)، علشان زيادة حصلت وقت الطباعة ما تتحسبش اتبعتت.
+     * بيطابق واحد منها بس (نفس السطر والكمية)، علشان زيادة حصلت وقت الطباعة ما تتحسبش اتبعتت.
      */
     fun stampPending(
         cart: List<CartItem>,
@@ -61,40 +61,32 @@ object KitchenBatches {
         }
 
     /**
-     * يعلّم السطر المرسل (الصنف والحجم والدفعة) ملغي بوقت [now]، أو يرجّع null لو مفيش سطر مرسل غير ملغي
-     * بالمواصفات دي. السطر بيفضل في القائمة.
+     * يعلّم السطر المرسل [lineId] ملغي بوقت [now]، أو يرجّع null لو مفيش سطر مرسل غير ملغي بالهوية دي.
+     * السطر بيفضل في القائمة.
      */
     fun cancelSent(
         cart: List<CartItem>,
-        productId: Long,
-        variantId: Long?,
-        batch: Int,
+        lineId: String,
         now: Long,
     ): List<CartItem>? {
-        val index = cart.indexOfFirst { matchesSent(it, productId, variantId, batch) }
+        val index = cart.indexOfFirst { matchesSent(it, lineId) }
         if (index < 0) return null
         return cart.toMutableList().also { it[index] = it[index].copy(kitchenCancelledAt = now) }
     }
 
-    /** السطر المرسل (غير الملغي) بالمواصفات دي، أو null. */
+    /** السطر المرسل (غير الملغي) بالهوية دي، أو null. */
     fun findSent(
         cart: List<CartItem>,
-        productId: Long,
-        variantId: Long?,
-        batch: Int,
-    ): CartItem? = cart.firstOrNull { matchesSent(it, productId, variantId, batch) }
+        lineId: String,
+    ): CartItem? = cart.firstOrNull { matchesSent(it, lineId) }
 
     private fun matchesSent(
         item: CartItem,
-        productId: Long,
-        variantId: Long?,
-        batch: Int,
-    ): Boolean =
-        item.isSent && !item.isCancelled && item.kitchenBatch == batch &&
-            item.product.id == productId && item.variant?.id == variantId
+        lineId: String,
+    ): Boolean = item.isSent && !item.isCancelled && item.lineId == lineId
 
     private fun sameLine(
         a: CartItem,
         b: CartItem,
-    ): Boolean = a.product.id == b.product.id && a.variant?.id == b.variant?.id && a.quantity == b.quantity
+    ): Boolean = a.lineId == b.lineId && a.quantity == b.quantity
 }

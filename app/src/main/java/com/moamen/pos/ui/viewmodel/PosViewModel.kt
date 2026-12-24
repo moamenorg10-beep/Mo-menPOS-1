@@ -26,7 +26,6 @@ import com.moamen.pos.domain.payments.CustomPayment
 import com.moamen.pos.util.AppSettings
 import com.moamen.pos.util.Money
 import com.moamen.pos.util.PrinterSettings
-import com.moamen.pos.util.Qty
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -217,22 +216,17 @@ class PosViewModel(
     }
 
     fun setPriceOverride(
-        productId: Long,
-        variantId: Long?,
+        lineId: String,
         price: Long?,
-    ): Boolean = cartOps.setPriceOverride(productId, variantId, price)
+    ): Boolean = cartOps.setPriceOverride(lineId, price)
 
     fun setItemDiscount(
-        productId: Long,
+        lineId: String,
         type: String,
         value: Double,
-        variantId: Long? = null,
-    ) = cartOps.setItemDiscount(productId, type, value, variantId)
+    ) = cartOps.setItemDiscount(lineId, type, value)
 
-    fun removeItemDiscount(
-        productId: Long,
-        variantId: Long? = null,
-    ) = cartOps.removeItemDiscount(productId, variantId)
+    fun removeItemDiscount(lineId: String) = cartOps.removeItemDiscount(lineId)
 
     // --- Customer Selection in POS ---
     private val _selectedCustomer = cartState.selectedCustomer
@@ -258,47 +252,35 @@ class PosViewModel(
         variant: ProductVariant? = null,
     ) = cartOps.addToCart(product, playSound, variant)
 
+    /** آخر سطر اتضاف أو زاد (لتمييزه في السلة). */
+    val lastAddedLineId: StateFlow<String?> = cartState.lastAddedLineId.asStateFlow()
+
+    fun incrementLine(lineId: String) = cartOps.incrementLine(lineId)
+
+    fun decrementLine(lineId: String) = cartOps.decrementLine(lineId)
+
     fun updateCartQuantity(
-        productId: Long,
+        lineId: String,
         quantity: Long,
-        variantId: Long? = null,
-    ) = cartOps.updateCartQuantity(productId, quantity, variantId)
-
-    fun updateCartQuantity(
-        productId: Long,
-        quantity: Double,
-        variantId: Long? = null,
-    ) = updateCartQuantity(productId, Qty.fromDouble(quantity), variantId)
-
-    fun updateCartQuantity(
-        productId: Long,
-        quantity: Int,
-        variantId: Long? = null,
-    ) = updateCartQuantity(productId, quantity * 1000L, variantId)
+    ) = cartOps.updateCartQuantity(lineId, quantity)
 
     fun updateCartItemNote(
-        productId: Long,
+        lineId: String,
         note: String,
-        variantId: Long? = null,
-    ) = cartOps.updateCartItemNote(productId, note, variantId)
+    ) = cartOps.updateCartItemNote(lineId, note)
 
     fun updateCartItemAddons(
-        productId: Long,
+        lineId: String,
         addons: List<ProductAddon>,
-        variantId: Long? = null,
-    ) = cartOps.updateCartItemAddons(productId, addons, variantId)
+    ) = cartOps.updateCartItemAddons(lineId, addons)
 
     fun updateCartItemCustomization(
-        productId: Long,
+        lineId: String,
         note: String,
         addons: List<ProductAddon>,
-        variantId: Long? = null,
-    ) = cartOps.updateCartItemCustomization(productId, note, addons, variantId)
+    ) = cartOps.updateCartItemCustomization(lineId, note, addons)
 
-    fun removeFromCart(
-        productId: Long,
-        variantId: Long? = null,
-    ) = cartOps.removeFromCart(productId, variantId)
+    fun removeFromCart(lineId: String) = cartOps.removeFromCart(lineId)
 
     fun clearCart() = cartOps.clearCart()
 

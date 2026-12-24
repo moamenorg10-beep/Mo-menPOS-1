@@ -9,8 +9,7 @@ import kotlinx.coroutines.flow.Flow
 /**
  * استعلامات شاشة التحضير وتحديث حالة بنود المطبخ ووقت الطلب (خطة الطاولات، المرحلة 6). جزء من PosDao.
  *
- * السطر بيتحدد بـ(الطلب، الصنف، الحجم، الدفعة) بدل معرّف الصف، لأن نفس المعيار بيحدد السطر في السلة
- * (`KitchenBatches`). الحجم الفاضي (null) بيتقارن بـ`IFNULL(variantId, 0)` لأن `NULL = NULL` في SQL مش صحيح.
+ * السطر بيتحدد بمعرّف صفه، لأن نفس الصنف والحجم والدفعة ممكن يبقى في أكتر من صف.
  * الأسطر الملغية (`kitchenCancelledAt`) ما بتتغيّرش. وقت الجاهزية بيتحسب جوّه الاستعلام بدقة الثانية
  * (الحالة `READY` = [com.moamen.pos.data.model.KitchenItemStatus.READY])، وبيتمسح لما الحالة ترجع لغير جاهز.
  */
@@ -45,28 +44,22 @@ interface KitchenDisplayDao {
     @Query(
         "UPDATE held_invoice_items SET kitchenStatus = :status, " +
             "kitchenReadyAt = CASE WHEN :status = 'READY' THEN CAST(strftime('%s', 'now') AS INTEGER) * 1000 ELSE NULL END " +
-            "WHERE heldInvoiceId = :heldInvoiceId AND productId = :productId " +
-            "AND IFNULL(variantId, 0) = IFNULL(:variantId, 0) AND kitchenBatch = :batch AND kitchenCancelledAt IS NULL",
+            "WHERE id = :rowId AND heldInvoiceId = :heldInvoiceId AND kitchenBatch > 0 AND kitchenCancelledAt IS NULL",
     )
     suspend fun setHeldItemKitchenStatus(
         heldInvoiceId: Long,
-        productId: Long,
-        variantId: Long?,
-        batch: Int,
+        rowId: Long,
         status: String,
     ): Int
 
     @Query(
         "UPDATE order_items SET kitchenStatus = :status, " +
             "kitchenReadyAt = CASE WHEN :status = 'READY' THEN CAST(strftime('%s', 'now') AS INTEGER) * 1000 ELSE NULL END " +
-            "WHERE orderId = :orderId AND productId = :productId " +
-            "AND IFNULL(variantId, 0) = IFNULL(:variantId, 0) AND kitchenBatch = :batch AND kitchenCancelledAt IS NULL",
+            "WHERE id = :rowId AND orderId = :orderId AND kitchenBatch > 0 AND kitchenCancelledAt IS NULL",
     )
     suspend fun setOrderItemKitchenStatus(
         orderId: Long,
-        productId: Long,
-        variantId: Long?,
-        batch: Int,
+        rowId: Long,
         status: String,
     ): Int
 

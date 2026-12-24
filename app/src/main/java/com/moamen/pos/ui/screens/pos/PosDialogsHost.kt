@@ -186,11 +186,11 @@ fun PosProductDialogs(
             currencySymbol = appSettings.currencySymbol,
             onApplyDiscount = { type, value ->
                 overrideGate.run(overrideGate.viewModel.missingForItemDiscount(targetItem, type, value)) {
-                    viewModel.setItemDiscount(targetItem.product.id, type, value, targetItem.variant?.id)
+                    viewModel.setItemDiscount(targetItem.lineId, type, value)
                 }
             },
             onRemoveDiscount = {
-                viewModel.removeItemDiscount(targetItem.product.id, targetItem.variant?.id)
+                viewModel.removeItemDiscount(targetItem.lineId)
             },
             onDismiss = { uiState.selectedItemForDiscount = null },
         )
@@ -202,7 +202,7 @@ fun PosProductDialogs(
                 uiState.selectedItemForPrice = null
                 val needed = if (price == null) emptySet() else setOf(ActionPermission.PRICE_OVERRIDE)
                 overrideGate.run(overrideGate.viewModel.missing(needed)) {
-                    viewModel.setPriceOverride(targetItem.product.id, targetItem.variant?.id, price)
+                    viewModel.setPriceOverride(targetItem.lineId, price)
                 }
             },
             onDismiss = { uiState.selectedItemForPrice = null },
@@ -216,10 +216,10 @@ fun PosProductDialogs(
             allAddons = allAddons,
             currencySymbol = appSettings.currencySymbol,
             onSaveCustomization = { note, addons ->
-                viewModel.updateCartItemCustomization(targetItem.product.id, note, addons, targetItem.variant?.id)
+                viewModel.updateCartItemCustomization(targetItem.lineId, note, addons)
             },
             onClearCustomization = {
-                viewModel.updateCartItemCustomization(targetItem.product.id, "", emptyList(), targetItem.variant?.id)
+                viewModel.updateCartItemCustomization(targetItem.lineId, "", emptyList())
             },
             onDismiss = { uiState.selectedItemForNote = null },
         )

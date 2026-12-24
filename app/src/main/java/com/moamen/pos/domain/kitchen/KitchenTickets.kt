@@ -20,7 +20,7 @@ object KitchenTickets {
         meta: KitchenCartMeta,
         prepSecondsOf: (Long) -> Int?,
     ): KitchenTicket? {
-        val lines = cart.filter { it.isSent }.map { lineOf(it, prepSecondsOf) }
+        val lines = cart.filter { it.isSent }.map { lineOf(it, prepSecondsOf).copy(lineId = it.lineId) }
         if (lines.isEmpty()) return null
         return KitchenTicket(
             key = KitchenTicketKey(KitchenTicketSource.CART, 0L),
@@ -40,7 +40,7 @@ object KitchenTickets {
         prepSecondsOf: (Long) -> Int?,
     ): KitchenTicket? {
         val held = details.heldInvoice
-        val lines = details.cartItems.filter { it.isSent }.map { lineOf(it, prepSecondsOf) }
+        val lines = details.cartItems.filter { it.isSent }.map { lineOf(it, prepSecondsOf).copy(rowId = it.heldRowId) }
         if (lines.isEmpty()) return null
         return KitchenTicket(
             key = KitchenTicketKey(KitchenTicketSource.HELD, held.id),
@@ -111,6 +111,7 @@ object KitchenTickets {
             readyAt = item.kitchenReadyAt,
             cancelled = item.kitchenCancelledAt != null,
             prepSeconds = prepSecondsOf(item.productId),
+            rowId = item.id,
         )
 
     private fun String.realNameOrNull(defaultName: String): String? = trim().takeIf { it.isNotEmpty() && it != defaultName }

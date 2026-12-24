@@ -300,6 +300,13 @@ data class CartItem(
     val auto: AutoPricing = AutoPricing(),
     /** سعر وحدة عدّله المستخدم (قبل الإضافات) بالقرش. يلغي التسعير الآلي للبند. null = بلا تعديل. */
     val manualUnitPrice: Long? = null,
+    /**
+     * هوية السطر في السلة: كل عمليات السلة (كمية، إضافات، خصم، سعر، حذف، مطبخ) بتستهدف السطر بيها، لأن نفس
+     * الصنف والحجم ممكن يبقى في أكتر من سطر. `copy` بيحافظ عليها. مش عمود في القاعدة.
+     */
+    val lineId: String = newRowUuid(),
+    /** معرّف صف `held_invoice_items` اللي السطر اتقرا منه (لشاشة التحضير)، وصفر لو مش من فاتورة معلّقة. */
+    val heldRowId: Long = 0L,
 ) {
     /** اتبعت للمطبخ في دفعة؟ */
     val isSent: Boolean get() = kitchenBatch > 0

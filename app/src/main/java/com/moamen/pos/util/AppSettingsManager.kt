@@ -110,6 +110,8 @@ data class AppSettings(
     val enableCreditSales: Boolean = true,
     val enableLoyaltyPoints: Boolean = true,
     val enableHoldOrders: Boolean = true,
+    /** سطر جديد في السلة لكل إضافة منتج. الافتراضي الفعلي من القطاع ([SectorPresets])، والدمج للقطاع العام. */
+    val newLinePerAdd: Boolean = false,
     val enableDeliveryOrder: Boolean = true,
     val enableTakeawayOrder: Boolean = true,
     // --- 4.3 رقم الطاولة على الطلب المفتوح: افتراضيها false فيبقى السلوك الحالي كما هو ---
@@ -273,6 +275,12 @@ object AppSettingsManager {
             enableCreditSales = prefs.getBoolean("enableCreditSales", true),
             enableLoyaltyPoints = prefs.getBoolean("enableLoyaltyPoints", true),
             enableHoldOrders = prefs.getBoolean("enableHoldOrders", true),
+            // لو المستخدم ما اختارش: حسب القطاع المحفوظ، علشان المتاجر المركّبة قبل الإعداد ده تاخد الافتراضي الصح
+            newLinePerAdd =
+                prefs.getBoolean(
+                    "newLinePerAdd",
+                    SectorPresets.forSector(prefs.getString("businessSector", "GENERAL") ?: "GENERAL").newLinePerAdd,
+                ),
             enableWholesale = prefs.getBoolean("enableWholesale", false),
             enableTabletPosLayout = prefs.getBoolean("enableTabletPosLayout", true),
             cashRoundingStep = prefs.getLong("cashRoundingStep", 0L),
@@ -387,6 +395,7 @@ object AppSettingsManager {
             putBoolean("enableCreditSales", settings.enableCreditSales)
             putBoolean("enableLoyaltyPoints", settings.enableLoyaltyPoints)
             putBoolean("enableHoldOrders", settings.enableHoldOrders)
+            putBoolean("newLinePerAdd", settings.newLinePerAdd)
             putBoolean("enableWholesale", settings.enableWholesale)
             putBoolean("enableTabletPosLayout", settings.enableTabletPosLayout)
             putLong("cashRoundingStep", settings.cashRoundingStep)
@@ -469,6 +478,7 @@ fun AppSettings.applyPreset(sector: String): AppSettings {
     return withSectorModules(sector).copy(
         businessSector = sector,
         blockExpiredSales = p.blockExpiredSales,
+        newLinePerAdd = p.newLinePerAdd,
         showRecipeBomCard = recipes,
         showRecipeBomDrawer = recipes,
     )

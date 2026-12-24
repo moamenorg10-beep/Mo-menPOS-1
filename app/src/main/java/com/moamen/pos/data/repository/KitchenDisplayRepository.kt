@@ -24,13 +24,13 @@ class KitchenDisplayRepository(
         heldInvoiceId: Long,
         ref: KitchenLineRef,
         status: String,
-    ): Int = dao.setHeldItemKitchenStatus(heldInvoiceId, ref.productId, ref.variantId, ref.batch, status)
+    ): Int = dao.setHeldItemKitchenStatus(heldInvoiceId, ref.rowId, status)
 
     suspend fun setOrderItemStatus(
         orderId: Long,
         ref: KitchenLineRef,
         status: String,
-    ): Int = dao.setOrderItemKitchenStatus(orderId, ref.productId, ref.variantId, ref.batch, status)
+    ): Int = dao.setOrderItemKitchenStatus(orderId, ref.rowId, status)
 
     suspend fun markAllHeldItemsReady(heldInvoiceId: Long): Int = dao.markAllHeldItemsReady(heldInvoiceId)
 

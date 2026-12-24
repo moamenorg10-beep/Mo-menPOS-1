@@ -69,20 +69,15 @@ fun ItemCustomizationDialog(
     onDismiss: () -> Unit,
 ) {
     var noteInput by rememberSaveable { mutableStateOf(item.itemNote) }
-    var selectedAddonsList by remember {
-        val initial = item.selectedAddons.toMutableSet()
-        allAddons.forEach { addon ->
-            if (item.itemNote.contains(addon.name, ignoreCase = true)) {
-                initial.add(addon)
-            }
-        }
-        mutableStateOf(initial.toSet())
-    }
+    // الإضافات المختارة هي المحفوظة على السطر فقط: ذكر اسم إضافة في الملاحظة («بدون جبنة») ما بيختارهاش
+    var selectedAddonsList by remember { mutableStateOf(item.selectedAddons.toSet()) }
 
-    val basePrice = item.product.price
+    // نفس سعر السلة: سعر الحجم أو قائمة الأسعار أو السعر المعدّل، مش سعر المنتج الأساسي
+    val basePrice = item.unitEffectivePrice - item.addonsPrice
     val addonsExtraUnit = selectedAddonsList.sumOf { it.price }
     val unitEffectivePrice = basePrice + addonsExtraUnit
-    val lineSubtotal = Money.multiplyPriceByQty(unitEffectivePrice, item.quantity)
+    // الإجمالي بنفس حساب السلة (بعد الخصم الآلي واليدوي)، على نسخة من السطر بالإضافات المختارة
+    val lineSubtotal = item.copy(selectedAddons = selectedAddonsList.toList()).subtotal
 
     ResponsiveDialog(onDismissRequest = onDismiss) {
         Card(

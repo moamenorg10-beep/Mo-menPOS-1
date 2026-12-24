@@ -9,15 +9,11 @@ import com.moamen.pos.domain.permission.ActionPermission
  */
 @Suppress("ReturnCount") // فحوص مبكرة: كل فحص يخرج بنتيجته
 internal fun CartOperations.setPriceOverride(
-    productId: Long,
-    variantId: Long?,
+    lineId: String,
     price: Long?,
 ): Boolean {
     val current = _cart.value.toMutableList()
-    val index =
-        current.indexOfFirst {
-            it.product.id == productId && it.variant?.id == variantId && (!it.isSent || _editingOrderId.value != null)
-        }
+    val index = current.indexOfLine(lineId)
     val item = current.getOrNull(index) ?: return false
     if (price != null) {
         if (price < 0L || !item.product.priceChangeAllowed) return false

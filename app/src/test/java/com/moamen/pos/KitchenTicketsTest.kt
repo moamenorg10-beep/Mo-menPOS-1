@@ -126,22 +126,22 @@ class KitchenTicketsTest {
     @Test
     fun cartStatus_setStatus_changesOnlyTheMatchingSentLine() {
         val cart = listOf(cartLine(1), cartLine(1, batch = 2), cartLine(2))
-        val updated = KitchenCartStatus.setStatus(cart, KitchenLineRef(1L, null, 2), KitchenItemStatus.READY, now = 50L)
+        val updated = KitchenCartStatus.setStatus(cart, KitchenLineRef(cart.single { it.kitchenBatch == 2 }.lineId), KitchenItemStatus.READY, now = 50L)
         assertNotNull(updated)
         assertEquals(
             listOf(KitchenItemStatus.NEW, KitchenItemStatus.READY, KitchenItemStatus.NEW),
             updated?.map { it.kitchenStatus },
         )
         assertEquals(listOf(null, 50L, null), updated?.map { it.kitchenReadyAt })
-        val reopened = KitchenCartStatus.setStatus(updated.orEmpty(), KitchenLineRef(1L, null, 2), KitchenItemStatus.PREPARING, now = 60L)
+        val reopened = KitchenCartStatus.setStatus(updated.orEmpty(), KitchenLineRef(cart.single { it.kitchenBatch == 2 }.lineId), KitchenItemStatus.PREPARING, now = 60L)
         assertNull(reopened?.get(1)?.kitchenReadyAt)
     }
 
     @Test
     fun cartStatus_setStatus_ignoresUnknownOrCancelledLines() {
         val cancelled = cartLine(1).copy(kitchenCancelledAt = 1L)
-        assertNull(KitchenCartStatus.setStatus(listOf(cancelled), KitchenLineRef(1L, null, 1), KitchenItemStatus.READY, now = 1L))
-        assertNull(KitchenCartStatus.setStatus(listOf(cartLine(1)), KitchenLineRef(9L, null, 1), KitchenItemStatus.READY, now = 1L))
+        assertNull(KitchenCartStatus.setStatus(listOf(cancelled), KitchenLineRef(cancelled.lineId), KitchenItemStatus.READY, now = 1L))
+        assertNull(KitchenCartStatus.setStatus(listOf(cartLine(1)), KitchenLineRef("missing"), KitchenItemStatus.READY, now = 1L))
     }
 
     @Test

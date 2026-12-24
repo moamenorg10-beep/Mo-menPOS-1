@@ -29,6 +29,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.key
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -363,7 +364,10 @@ fun CartItemsList(
         }
     } else {
         cart.forEach { item ->
-            KitchenAwareCartItem(item, appSettings, viewModel, uiState, editingOrderId)
+            // المفتاح بهوية السطر: حالة الحوارات والتمرير تفضل مع سطرها لما سطر تاني يتحذف
+            key(item.lineId) {
+                CartLine(item, appSettings, viewModel, uiState, editingOrderId)
+            }
         }
     }
 }

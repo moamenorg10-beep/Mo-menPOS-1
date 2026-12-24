@@ -71,8 +71,8 @@ internal class CartOperations(
 
     /** الخصم اليدوي على الصنف والفاتورة: مع صلاحياته وحد الخصم. */
     internal val discounts =
-        CartDiscountOperations(state, permissions, appSettings) { productId, variantId ->
-            state.cart.value.indexOfLine(productId, variantId)
+        CartDiscountOperations(state, permissions, appSettings) { lineId ->
+            state.cart.value.indexOfLine(lineId)
         }
 
     internal val _cart = state.cart
@@ -113,15 +113,25 @@ internal class CartOperations(
         features.isOn(FeatureId.WEIGHT_SALES) &&
             product.categoryId?.let { id -> lookups.getCategoryById(id)?.allowDecimalQty } == true
 
+    /** السطر المرسل للمطبخ مقفول (الإضافة بعد الإرسال سطر جديد). وقت تعديل فاتورة محفوظة مفيش قفل. */
+    private fun CartItem.isEditable(): Boolean = !isSent || _editingOrderId.value != null
+
+    /** موضع السطر [lineId] لو ينفع يتعدّل، وإلا -1. */
+    internal fun List<CartItem>.indexOfLine(lineId: String): Int = indexOfFirst { it.lineId == lineId && it.isEditable() }
+
     /**
-     * السطر اللي عمليات السلة (إضافة، كمية، ملاحظة، خصم، حذف) بتتطبق عليه لـ(صنف، حجم): المعلّق، يعني اللي
-     * لسه ما اتبعتش للمطبخ. السطر المرسل مقفول (الإضافة بعد الإرسال بتبقى سطر جديد). وقت تعديل فاتورة مدفوعة
-     * مفيش قفل. من غير زر الإرسال بدفعات مفيش أسطر مرسلة، فالسلوك زي ما كان بالظبط.
+     * في وضع الدمج: السطر اللي الإضافة الجديدة تزوّد كميته. لازم يكون خالي من أي تخصيص (إضافات، ملاحظة، سعر
+     * معدّل، خصم يدوي)، وإلا القطعة الجديدة تتحاسب بتخصيص غيرها.
      */
-    private fun List<CartItem>.indexOfLine(
+    private fun List<CartItem>.indexOfMergeTarget(
         productId: Long,
         variantId: Long?,
-    ): Int = indexOfFirst { it.product.id == productId && it.variant?.id == variantId && (!it.isSent || _editingOrderId.value != null) }
+    ): Int =
+        indexOfLast {
+            it.product.id == productId && it.variant?.id == variantId && it.isEditable() && !it.isCancelled && it.isPlain()
+        }
+
+    private fun CartItem.isPlain(): Boolean = selectedAddons.isEmpty() && itemNote.isBlank() && manualUnitPrice == null && itemDiscountType == DiscountType.NONE
 
     internal fun heldItemsFrom(cartItems: List<CartItem>): List<HeldInvoiceItem> =
         cartItems.map { item ->
@@ -193,16 +203,12 @@ internal class CartOperations(
     fun clearOrderDiscount() = discounts.clearOrderDiscount()
 
     fun setItemDiscount(
-        productId: Long,
+        lineId: String,
         type: String,
         value: Double,
-        variantId: Long?,
-    ): Boolean = discounts.setItemDiscount(productId, type, value, variantId)
+    ): Boolean = discounts.setItemDiscount(lineId, type, value)
 
-    fun removeItemDiscount(
-        productId: Long,
-        variantId: Long?,
-    ) = discounts.removeItemDiscount(productId, variantId)
+    fun removeItemDiscount(lineId: String) = discounts.removeItemDiscount(lineId)
 
     fun setCustomerDetails(
         phone: String,
@@ -243,30 +249,50 @@ internal class CartOperations(
         quantityMilli: Long = 1000L,
     ) {
         val current = _cart.value.toMutableList()
-        val index = current.indexOfLine(product.id, variant?.id)
+        val index = if (appSettings().newLinePerAdd) -1 else current.indexOfMergeTarget(product.id, variant?.id)
         if (index >= 0) {
             val existing = current[index]
             current[index] = existing.copy(quantity = existing.quantity + quantityMilli)
+            state.lastAddedLineId.value = existing.lineId
         } else {
-            current.add(CartItem(product = product, quantity = quantityMilli, variant = variant))
+            val line = CartItem(product = product, quantity = quantityMilli, variant = variant)
+            current.add(line)
+            state.lastAddedLineId.value = line.lineId
         }
         _cart.value = current
 
-        if (playSound && appSettings().enableSoundEffects && appSettings().enableAddToCartBeep) {
-            SoundHelper.playAddToCartBeep()
-        }
+        if (playSound) playAddSound()
+    }
+
+    /** سهم الزيادة: يزوّد كمية نفس السطر (مش «إضافة منتج»، اللي ممكن تعمل سطر جديد). */
+    fun incrementLine(lineId: String) {
+        val item = _cart.value.firstOrNull { it.lineId == lineId } ?: return
+        updateCartQuantity(lineId, item.quantity + 1000L)
+        playAddSound()
+    }
+
+    /** سهم النقصان: من الكمية الحالية في السلة، مش من نسخة الشاشة. */
+    fun decrementLine(lineId: String) {
+        val item = _cart.value.firstOrNull { it.lineId == lineId } ?: return
+        updateCartQuantity(lineId, item.quantity - 1000L)
+    }
+
+    private fun playAddSound() {
+        if (appSettings().enableSoundEffects && appSettings().enableAddToCartBeep) SoundHelper.playAddToCartBeep()
     }
 
     fun updateCartQuantity(
-        productId: Long,
+        lineId: String,
         quantity: Long,
-        variantId: Long?,
     ) {
         val current = _cart.value.toMutableList()
-        val index = current.indexOfLine(productId, variantId)
+        val index = current.indexOfLine(lineId)
         if (index >= 0) {
             val item = current[index]
-            if (quantity % 1000L != 0L) {
+            // الفحص (من القاعدة) بس لما الجزء الكسري نفسه يتغيّر؛ الأسهم على كمية كسرية مقبولة بتتنفذ فوراً
+            // علشان ضغطتين ورا بعض ما يقروش نفس الكمية القديمة
+            val fraction = quantity % 1000L
+            if (fraction != 0L && fraction != item.quantity % 1000L) {
                 scope.launch {
                     if (!allowsDecimal(item.product)) {
                         withContext(Dispatchers.Main) {
@@ -274,7 +300,7 @@ internal class CartOperations(
                         }
                     } else {
                         val list = _cart.value.toMutableList()
-                        val idx = list.indexOfLine(productId, variantId)
+                        val idx = list.indexOfLine(lineId)
                         if (idx >= 0) {
                             if (quantity <= 0L) {
                                 list.removeAt(idx)
@@ -297,12 +323,11 @@ internal class CartOperations(
     }
 
     fun updateCartItemNote(
-        productId: Long,
+        lineId: String,
         note: String,
-        variantId: Long?,
     ) {
         val current = _cart.value.toMutableList()
-        val index = current.indexOfLine(productId, variantId)
+        val index = current.indexOfLine(lineId)
         if (index >= 0) {
             current[index] = current[index].copy(itemNote = note.trim())
             _cart.value = current
@@ -310,12 +335,11 @@ internal class CartOperations(
     }
 
     fun updateCartItemAddons(
-        productId: Long,
+        lineId: String,
         addons: List<ProductAddon>,
-        variantId: Long?,
     ) {
         val current = _cart.value.toMutableList()
-        val index = current.indexOfLine(productId, variantId)
+        val index = current.indexOfLine(lineId)
         if (index >= 0) {
             current[index] = current[index].copy(selectedAddons = addons)
             _cart.value = current
@@ -323,13 +347,12 @@ internal class CartOperations(
     }
 
     fun updateCartItemCustomization(
-        productId: Long,
+        lineId: String,
         note: String,
         addons: List<ProductAddon>,
-        variantId: Long?,
     ) {
         val current = _cart.value.toMutableList()
-        val index = current.indexOfLine(productId, variantId)
+        val index = current.indexOfLine(lineId)
         if (index >= 0) {
             current[index] =
                 current[index].copy(
@@ -340,11 +363,8 @@ internal class CartOperations(
         }
     }
 
-    fun removeFromCart(
-        productId: Long,
-        variantId: Long?,
-    ) {
-        val index = _cart.value.indexOfLine(productId, variantId)
+    fun removeFromCart(lineId: String) {
+        val index = _cart.value.indexOfLine(lineId)
         if (index >= 0) _cart.value = _cart.value.toMutableList().also { it.removeAt(index) }
     }
 
@@ -354,6 +374,7 @@ internal class CartOperations(
         _orderDiscountValue.value = 0.0
         _redeemedPoints.value = 0
         _editingOrderId.value = null
+        state.lastAddedLineId.value = null
         state.clearTaxExempt()
         state.tableNumber.value = null
         state.prepSecondsOverride.value = null

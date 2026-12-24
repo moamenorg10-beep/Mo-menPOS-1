@@ -50,7 +50,7 @@ class KitchenBatchesTest {
     @Test
     fun stampPending_withSnapshot_skipsLinesChangedWhilePrinting() {
         val snapshot = listOf(line(1, 1.0), line(2, 1.0))
-        val current = listOf(line(1, 1.0), line(2, 3.0)) // الكمية زادت وقت الطباعة
+        val current = listOf(snapshot[0], snapshot[1].copy(quantity = line(2, 3.0).quantity)) // الكمية زادت وقت الطباعة
         val stamped = KitchenBatches.stampPending(current, batch = 1, now = 5L, only = snapshot)
         assertEquals(1, stamped[0].kitchenBatch)
         assertEquals(0, stamped[1].kitchenBatch)
@@ -61,7 +61,7 @@ class KitchenBatchesTest {
     fun cancelSent_marksLineCancelled_keepsItVisible_andZeroesItsTotals() {
         val sent = KitchenBatches.stampPending(listOf(line(1, 2.0), line(2)), batch = 1, now = 10L)
         val before = sent.sumOf { it.subtotal }
-        val cancelled = KitchenBatches.cancelSent(sent, productId = 1, variantId = null, batch = 1, now = 20L)
+        val cancelled = KitchenBatches.cancelSent(sent, sent[0].lineId, now = 20L)
         assertNotNull(cancelled)
         assertEquals(2, cancelled!!.size)
         assertEquals(20L, cancelled[0].kitchenCancelledAt)
@@ -75,13 +75,13 @@ class KitchenBatchesTest {
     @Test
     fun cancelSent_rejectsUnsentMissingAndAlreadyCancelledLines() {
         val cart = listOf(line(1))
-        assertNull(KitchenBatches.cancelSent(cart, 1, null, batch = 1, now = 1L)) // لسه ما اتبعتش
+        val id = cart.single().lineId
+        assertNull(KitchenBatches.cancelSent(cart, id, now = 1L)) // لسه ما اتبعتش
         val sent = KitchenBatches.stampPending(cart, batch = 1, now = 1L)
-        assertNull(KitchenBatches.cancelSent(sent, 9, null, batch = 1, now = 2L)) // صنف تاني
-        assertNull(KitchenBatches.cancelSent(sent, 1, null, batch = 2, now = 2L)) // دفعة تانية
-        val once = KitchenBatches.cancelSent(sent, 1, null, batch = 1, now = 2L)
+        assertNull(KitchenBatches.cancelSent(sent, "missing", now = 2L)) // سطر تاني
+        val once = KitchenBatches.cancelSent(sent, id, now = 2L)
         assertNotNull(once)
-        assertNull(KitchenBatches.cancelSent(once!!, 1, null, batch = 1, now = 3L)) // اتلغى قبل كده
+        assertNull(KitchenBatches.cancelSent(once!!, id, now = 3L)) // اتلغى قبل كده
     }
 
     @Test
@@ -89,7 +89,7 @@ class KitchenBatchesTest {
         val sent = KitchenBatches.stampPending(listOf(line(1)), batch = 1, now = 1L)
         assertTrue(KitchenBatches.hasActiveSent(sent))
         assertFalse(KitchenBatches.hasActiveSent(listOf(line(1))))
-        val cancelled = KitchenBatches.cancelSent(sent, 1, null, 1, 2L)!!
+        val cancelled = KitchenBatches.cancelSent(sent, sent.single().lineId, 2L)!!
         assertFalse(KitchenBatches.hasActiveSent(cancelled))
         assertFalse(KitchenBatches.hasPending(cancelled))
     }
@@ -99,5 +99,16 @@ class KitchenBatchesTest {
         val cancelled = line(1).copy(kitchenCancelledAt = 5L)
         assertFalse(KitchenBatches.isPending(cancelled))
         assertEquals(0, KitchenBatches.pending(listOf(cancelled)).size)
+    }
+
+    @Test
+    fun twoLinesOfSameProduct_areCancelledAndStampedIndependently() {
+        val cart = listOf(line(1), line(1))
+        val sent = KitchenBatches.stampPending(cart, batch = 1, now = 1L, only = listOf(cart[1]))
+        assertEquals(listOf(0, 1), sent.map { it.kitchenBatch })
+
+        val both = KitchenBatches.stampPending(cart, batch = 1, now = 1L)
+        val cancelled = KitchenBatches.cancelSent(both, both[1].lineId, now = 2L)!!
+        assertEquals(listOf(false, true), cancelled.map { it.isCancelled })
     }
 }

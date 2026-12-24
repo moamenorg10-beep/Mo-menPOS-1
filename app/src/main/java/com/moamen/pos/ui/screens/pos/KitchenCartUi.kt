@@ -1,7 +1,10 @@
 package com.moamen.pos.ui.screens.pos
 
 import android.widget.Toast
+import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -10,6 +13,8 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -24,12 +29,16 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -88,6 +97,36 @@ fun KitchenSendControls(
  * سطر أصناف السلة: السطر المرسل للمطبخ (مقفول) بيتعرض بشارة الدفعة وزر إلغاء، وغيره بالصف العادي.
  * وقت تعديل فاتورة محفوظة مفيش قفل. من غير الميزة مفيش أسطر مرسلة فالصف العادي هو اللي بيظهر دايماً.
  */
+@OptIn(ExperimentalFoundationApi::class)
+@Composable
+fun CartLine(
+    item: CartItem,
+    appSettings: AppSettings,
+    viewModel: PosViewModel,
+    uiState: PosScreenState,
+    editingOrderId: Long?,
+) {
+    val lastAdded by viewModel.lastAddedLineId.collectAsState()
+    val highlighted = item.lineId == lastAdded
+    val bringIntoView = remember { BringIntoViewRequester() }
+    // آخر سطر اتضاف يتمرّر له ويتميّز، علشان الكاشير يعرف نزل فين
+    LaunchedEffect(highlighted) {
+        if (highlighted) bringIntoView.bringIntoView()
+    }
+    Box(
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .bringIntoViewRequester(bringIntoView)
+                .background(
+                    color = if (highlighted) PosPrimary.copy(alpha = 0.06f) else Color.Transparent,
+                    shape = RoundedCornerShape(8.dp),
+                ),
+    ) {
+        KitchenAwareCartItem(item, appSettings, viewModel, uiState, editingOrderId)
+    }
+}
+
 @Composable
 fun KitchenAwareCartItem(
     item: CartItem,
@@ -110,7 +149,7 @@ fun KitchenAwareCartItem(
                 onConfirm = { reason ->
                     cancelling = false
                     overrideGate.run(setOf(ActionPermission.INVOICE_CANCEL)) {
-                        viewModel.kitchen.cancelSentItem(item.product.id, item.variant?.id, item.kitchenBatch, reason) { _, message ->
+                        viewModel.kitchen.cancelSentItem(item.lineId, reason) { _, message ->
                             Toast.makeText(context, message, Toast.LENGTH_LONG).show()
                         }
                     }
@@ -118,12 +157,24 @@ fun KitchenAwareCartItem(
             )
         }
     } else {
+        var editingQuantity by rememberSaveable { mutableStateOf(false) }
+        if (editingQuantity) {
+            CartQuantityDialog(
+                item = item,
+                onDismiss = { editingQuantity = false },
+                onConfirm = { quantity ->
+                    editingQuantity = false
+                    viewModel.updateCartQuantity(item.lineId, quantity)
+                },
+            )
+        }
         ArabicCartItemRow(
             item = item,
             currencySymbol = appSettings.currencySymbol,
-            onIncrement = { viewModel.addToCart(item.product, variant = item.variant) },
-            onDecrement = { viewModel.updateCartQuantity(item.product.id, item.quantity - 1000L, item.variant?.id) },
-            onRemove = { viewModel.removeFromCart(item.product.id, item.variant?.id) },
+            onIncrement = { viewModel.incrementLine(item.lineId) },
+            onDecrement = { viewModel.decrementLine(item.lineId) },
+            onRemove = { viewModel.removeFromCart(item.lineId) },
+            onQuantityClick = { editingQuantity = true },
             onDiscountClick = { uiState.selectedItemForDiscount = item },
             onNoteClick = { uiState.selectedItemForNote = item },
             onPriceClick =

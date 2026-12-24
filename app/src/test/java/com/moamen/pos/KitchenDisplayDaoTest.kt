@@ -71,7 +71,8 @@ class KitchenDisplayDaoTest : StockTestBase() {
                     HeldInvoice(tableNumber = "1"),
                     listOf(heldItem(product.id, 1), heldItem(product.id, 2), heldItem(other.id, 1)),
                 )
-            val changed = repository.setHeldItemStatus(heldId, KitchenLineRef(product.id, null, 2), KitchenItemStatus.READY)
+            val target = dao.getHeldInvoiceItems(heldId).single { it.productId == product.id && it.kitchenBatch == 2 }
+            val changed = repository.setHeldItemStatus(heldId, KitchenLineRef(rowId = target.id), KitchenItemStatus.READY)
             assertEquals(1, changed)
             val items = dao.getHeldInvoiceItems(heldId)
             val byKey = items.associateBy { it.productId to it.kitchenBatch }
@@ -80,7 +81,7 @@ class KitchenDisplayDaoTest : StockTestBase() {
             assertTrue((byKey.getValue(product.id to 2).kitchenReadyAt ?: 0L) > 0L)
             assertEquals(KitchenItemStatus.NEW, byKey.getValue(other.id to 1).kitchenStatus)
 
-            repository.setHeldItemStatus(heldId, KitchenLineRef(product.id, null, 2), KitchenItemStatus.PREPARING)
+            repository.setHeldItemStatus(heldId, KitchenLineRef(rowId = target.id), KitchenItemStatus.PREPARING)
             val reopened = dao.getHeldInvoiceItems(heldId).single { it.productId == product.id && it.kitchenBatch == 2 }
             assertEquals(KitchenItemStatus.PREPARING, reopened.kitchenStatus)
             assertNull(reopened.kitchenReadyAt)
@@ -95,7 +96,8 @@ class KitchenDisplayDaoTest : StockTestBase() {
                     HeldInvoice(tableNumber = "1"),
                     listOf(heldItem(product.id, 1, cancelledAt = 5L)),
                 )
-            val changed = repository.setHeldItemStatus(heldId, KitchenLineRef(product.id, null, 1), KitchenItemStatus.READY)
+            val rowId = dao.getHeldInvoiceItems(heldId).single().id
+            val changed = repository.setHeldItemStatus(heldId, KitchenLineRef(rowId = rowId), KitchenItemStatus.READY)
             assertEquals(0, changed)
             assertEquals(KitchenItemStatus.NEW, dao.getHeldInvoiceItems(heldId).single().kitchenStatus)
         }
@@ -163,7 +165,8 @@ class KitchenDisplayDaoTest : StockTestBase() {
             val product = newSimpleProduct("شاي", opening = 5.0)
             val orderId = dao.insertOrder(validOrder())
             dao.insertOrderItems(listOf(orderItem(orderId, product.id, 1), orderItem(orderId, product.id, 2)))
-            assertEquals(1, repository.setOrderItemStatus(orderId, KitchenLineRef(product.id, null, 1), KitchenItemStatus.PREPARING))
+            val rowId = dao.getOrderItemsForOrderSync(orderId).single { it.kitchenBatch == 1 }.id
+            assertEquals(1, repository.setOrderItemStatus(orderId, KitchenLineRef(rowId = rowId), KitchenItemStatus.PREPARING))
             assertEquals(2, repository.markAllOrderItemsReady(orderId))
             val items = dao.getOrderItemsForOrderSync(orderId)
             assertTrue(items.all { it.kitchenStatus == KitchenItemStatus.READY && (it.kitchenReadyAt ?: 0L) > 0L })

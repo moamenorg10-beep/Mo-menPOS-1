@@ -74,7 +74,7 @@ class KitchenBatchFlowTest : StockTestBase() {
                     batch = 1,
                     now = 100L,
                 )
-            val cart = KitchenBatches.cancelSent(sent, cake.id, null, 1, 200L)!! + CartItem(product = tea, quantity = q(1.0))
+            val cart = KitchenBatches.cancelSent(sent, sent.first { it.product.id == cake.id }.lineId, 200L)!! + CartItem(product = tea, quantity = q(1.0))
 
             val state = CartState()
             val ops = cartOps(state)
@@ -104,7 +104,7 @@ class KitchenBatchFlowTest : StockTestBase() {
                     now = 100L,
                 )
             assertEquals(q(10.0), stock(tea.id)) // بعد الإرسال لسه مفيش خصم
-            val cancelled = KitchenBatches.cancelSent(first, cake.id, null, 1, 150L)!!
+            val cancelled = KitchenBatches.cancelSent(first, first.first { it.product.id == cake.id }.lineId, 150L)!!
             val withAddition = cancelled + CartItem(product = tea, quantity = q(1.0))
             val finalCart = KitchenBatches.stampPending(KitchenBatches.activeLines(withAddition), batch = 2, now = 200L)
 
@@ -131,7 +131,12 @@ class KitchenBatchFlowTest : StockTestBase() {
                 reason: String,
             ): Pair<Boolean, String> {
                 val done = CompletableDeferred<Pair<Boolean, String>>()
-                ops.kitchen.cancelSentItem(tea.id, null, 1, reason) { ok, msg -> done.complete(ok to msg) }
+                ops.kitchen.cancelSentItem(
+                    state.cart.value
+                        .single()
+                        .lineId,
+                    reason,
+                ) { ok, msg -> done.complete(ok to msg) }
                 return withTimeout(10_000) { done.await() }
             }
 

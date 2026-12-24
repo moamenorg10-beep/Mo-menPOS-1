@@ -71,7 +71,7 @@ internal class CartDiscountOperations(
     private val state: CartState,
     private val permissions: PermissionGate,
     private val appSettings: () -> AppSettings,
-    private val indexOfLine: (productId: Long, variantId: Long?) -> Int,
+    private val indexOfLine: (lineId: String) -> Int,
 ) {
     private val guard = DiscountGuard(permissions, appSettings)
 
@@ -100,13 +100,12 @@ internal class CartDiscountOperations(
 
     @Suppress("ReturnCount") // فحوص مبكرة: كل فحص يخرج بنتيجته
     fun setItemDiscount(
-        productId: Long,
+        lineId: String,
         type: String,
         value: Double,
-        variantId: Long?,
     ): Boolean {
         val current = state.cart.value.toMutableList()
-        val index = indexOfLine(productId, variantId)
+        val index = indexOfLine(lineId)
         if (index < 0) return false
         if (!permissions.authorize(guard.requiredForItem(current[index], type, value))) return false
         current[index] =
@@ -118,12 +117,9 @@ internal class CartDiscountOperations(
         return true
     }
 
-    fun removeItemDiscount(
-        productId: Long,
-        variantId: Long?,
-    ) {
+    fun removeItemDiscount(lineId: String) {
         val current = state.cart.value.toMutableList()
-        val index = indexOfLine(productId, variantId)
+        val index = indexOfLine(lineId)
         if (index >= 0) {
             current[index] = current[index].copy(itemDiscountType = DiscountType.NONE, itemDiscountValue = 0.0)
             state.cart.value = current

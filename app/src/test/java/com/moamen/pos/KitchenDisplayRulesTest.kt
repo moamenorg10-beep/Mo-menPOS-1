@@ -43,6 +43,7 @@ class KitchenDisplayRulesTest {
         readyAt = readyAt,
         cancelled = cancelled,
         prepSeconds = prep,
+        rowId = productId * 100 + batch,
     )
 
     private fun ticket(
@@ -154,11 +155,11 @@ class KitchenDisplayRulesTest {
     @Test
     fun withStatus_updatesOnlyTheTargetLine_andSetsReadyAt() {
         val t = ticket(line(1, 60), line(2, 60))
-        val after = KitchenDisplayRules.withStatus(t, KitchenLineRef(1L, null, 1), KitchenItemStatus.READY, now = 77L)
+        val after = KitchenDisplayRules.withStatus(t, KitchenLineRef(rowId = 101L), KitchenItemStatus.READY, now = 77L)
         assertEquals(KitchenItemStatus.READY, after.lines[0].status)
         assertEquals(77L, after.lines[0].readyAt)
         assertEquals(KitchenItemStatus.NEW, after.lines[1].status)
-        val undone = KitchenDisplayRules.withStatus(after, KitchenLineRef(1L, null, 1), KitchenItemStatus.PREPARING, now = 99L)
+        val undone = KitchenDisplayRules.withStatus(after, KitchenLineRef(rowId = 101L), KitchenItemStatus.PREPARING, now = 99L)
         assertNull(undone.lines[0].readyAt)
     }
 

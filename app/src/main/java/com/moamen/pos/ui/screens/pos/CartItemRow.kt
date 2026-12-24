@@ -54,6 +54,8 @@ fun ArabicCartItemRow(
     onIncrement: () -> Unit,
     onDecrement: () -> Unit,
     onRemove: () -> Unit,
+    /** الضغط على رقم الكمية: كتابتها مباشرة بدل الأسهم. */
+    onQuantityClick: () -> Unit = {},
     onDiscountClick: () -> Unit = {},
     onNoteClick: () -> Unit = {},
     /** null = سعر هذا البند لا يُعدَّل. */
@@ -224,13 +226,23 @@ fun ArabicCartItemRow(
                     }
                 }
 
-                Text(
-                    text = item.quantity.formatQty(),
-                    fontWeight = FontWeight.ExtraBold,
-                    fontSize = 15.sp,
-                    color = MaterialTheme.colorScheme.onSurface,
-                    modifier = Modifier.padding(horizontal = 6.dp),
-                )
+                Surface(
+                    shape = RoundedCornerShape(8.dp),
+                    color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f),
+                    modifier =
+                        Modifier.clickable(
+                            onClickLabel = stringResource(R.string.cart_quantity_edit),
+                            onClick = onQuantityClick,
+                        ),
+                ) {
+                    Text(
+                        text = item.quantity.formatQty(),
+                        fontWeight = FontWeight.ExtraBold,
+                        fontSize = 15.sp,
+                        color = MaterialTheme.colorScheme.onSurface,
+                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
+                    )
+                }
 
                 Surface(
                     shape = CircleShape,

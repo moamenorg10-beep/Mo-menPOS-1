@@ -15,7 +15,7 @@ object KitchenCartStatus {
         status: String,
         now: Long,
     ): List<CartItem>? {
-        val target = KitchenBatches.findSent(cart, ref.productId, ref.variantId, ref.batch) ?: return null
+        val target = KitchenBatches.findSent(cart, ref.lineId) ?: return null
         val readyAt = if (status == KitchenItemStatus.READY) now else null
         return cart.map { if (it === target) it.copy(kitchenStatus = status, kitchenReadyAt = readyAt) else it }
     }

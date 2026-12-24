@@ -127,6 +127,18 @@ fun LazyListScope.AppSettingsPosSection(
                 )
                 HorizontalDivider(color = Slate100)
 
+                // سطر جديد لكل إضافة منتج
+                FeatureToggleItem(
+                    title = stringResource(R.string.settings_new_line_title),
+                    description = stringResource(R.string.settings_new_line_desc),
+                    icon = Icons.Default.PauseCircle,
+                    iconColor = Indigo500,
+                    checked = settings.newLinePerAdd,
+                    onCheckedChange = { applyAndSave(settings.copy(newLinePerAdd = it)) },
+                    testTag = "toggle_new_line_per_add",
+                )
+                HorizontalDivider(color = Slate100)
+
                 // بيع الجملة
                 FeatureToggleItem(
                     title = stringResource(R.string.settings_wholesale_title),

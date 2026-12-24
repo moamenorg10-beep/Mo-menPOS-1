@@ -450,4 +450,9 @@
     <string name="orders_filter_to">إلى</string>
     <string name="settings_tablet_pos_title">تصميم التابلت لشاشة البيع</string>
     <string name="settings_tablet_pos_desc">على الشاشات العريضة: التصنيفات والمنتجات والفاتورة جنباً إلى جنب</string>
+    <string name="settings_new_line_title">سطر جديد عند كل إضافة منتج</string>
+    <string name="settings_new_line_desc">مفعّل: كل ضغطة أو مسح باركود يضيف سطراً مستقلاً والكمية تُعدَّل من السلة. متوقف: يزيد كمية السطر الخالي من الإضافات والملاحظات والخصم</string>
+    <string name="cart_quantity_title">الكمية: %1$s</string>
+    <string name="cart_quantity_field">اكتب الكمية</string>
+    <string name="cart_quantity_edit">تعديل الكمية</string>
 </resources>

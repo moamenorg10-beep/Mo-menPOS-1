@@ -26,12 +26,8 @@ internal suspend fun buildHeldInvoicesWithDetails(
                             .split(',')
                             .mapNotNull { it.toLongOrNull() }
                             .toSet()
-                    val matchedAddons =
-                        if (storedAddonIds.isNotEmpty()) {
-                            addonsList.filter { it.id in storedAddonIds }
-                        } else {
-                            addonsList.filter { item.itemNote.contains(it.name, ignoreCase = true) }
-                        }
+                    // الإضافات من المعرّفات المحفوظة فقط: نص الملاحظة («بدون جبنة») مش اختيار إضافة
+                    val matchedAddons = addonsList.filter { it.id in storedAddonIds }
                     CartItem(
                         product = product,
                         quantity = item.quantity,
@@ -46,6 +42,7 @@ internal suspend fun buildHeldInvoicesWithDetails(
                         kitchenSentAt = item.kitchenSentAt,
                         kitchenReadyAt = item.kitchenReadyAt,
                         kitchenCancelledAt = item.kitchenCancelledAt,
+                        heldRowId = item.id,
                     )
                 } else {
                     null

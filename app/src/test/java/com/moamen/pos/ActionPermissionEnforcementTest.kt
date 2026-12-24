@@ -158,7 +158,14 @@ class ActionPermissionEnforcementTest {
             pos.addToCart(product.copy(priceChangeAllowed = true), playSound = false)
             settleUntil { pos.cart.value.isNotEmpty() }
 
-            assertFalse(pos.setPriceOverride(product.id, null, 5_000L))
+            assertFalse(
+                pos.setPriceOverride(
+                    pos.cart.value
+                        .single()
+                        .lineId,
+                    5_000L,
+                ),
+            )
             assertEquals(
                 product.price,
                 pos.cart.value
@@ -186,7 +193,15 @@ class ActionPermissionEnforcementTest {
 
             assertFalse(pos.setOrderDiscount(DiscountType.PERCENTAGE, 10.0))
             assertEquals(DiscountType.NONE, pos.orderDiscountType.value)
-            assertFalse(pos.setItemDiscount(product.id, DiscountType.PERCENTAGE, 10.0))
+            assertFalse(
+                pos.setItemDiscount(
+                    pos.cart.value
+                        .single()
+                        .lineId,
+                    DiscountType.PERCENTAGE,
+                    10.0,
+                ),
+            )
             assertEquals(
                 DiscountType.NONE,
                 pos.cart.value
@@ -207,7 +222,15 @@ class ActionPermissionEnforcementTest {
             assertEquals(OverrideOutcome.APPROVED, approve(setOf(ActionPermission.DISCOUNT_APPLY)))
             assertTrue(pos.setOrderDiscount(DiscountType.PERCENTAGE, 10.0))
             // الإذن استُهلك: خصم ثانٍ يحتاج موافقة جديدة
-            assertFalse(pos.setItemDiscount(product.id, DiscountType.PERCENTAGE, 5.0))
+            assertFalse(
+                pos.setItemDiscount(
+                    pos.cart.value
+                        .single()
+                        .lineId,
+                    DiscountType.PERCENTAGE,
+                    5.0,
+                ),
+            )
 
             val rows = db.posDao().getAuditLogByAction(AuditAction.MANAGER_OVERRIDE)
             assertEquals(1, rows.size)

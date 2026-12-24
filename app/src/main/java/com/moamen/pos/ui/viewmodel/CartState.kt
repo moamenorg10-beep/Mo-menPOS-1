@@ -15,6 +15,9 @@ import kotlinx.coroutines.flow.MutableStateFlow
  */
 class CartState {
     val cart = MutableStateFlow<List<CartItem>>(emptyList())
+
+    /** آخر سطر اتضاف أو زاد من شاشة البيع، علشان السلة تميّزه وتمرّر له. */
+    val lastAddedLineId = MutableStateFlow<String?>(null)
     val productVariantSelection = MutableStateFlow<ProductVariantSelection?>(null)
     val editingOrderId = MutableStateFlow<Long?>(null)
     val orderType = MutableStateFlow(OrderType.DINE_IN) // DINE_IN (صالة), TAKEAWAY (سفري), DELIVERY (دليفري)

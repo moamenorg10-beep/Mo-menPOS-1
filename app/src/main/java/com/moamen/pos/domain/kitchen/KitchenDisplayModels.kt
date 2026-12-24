@@ -12,13 +12,12 @@ data class KitchenTicketKey(
 )
 
 /**
- * تحديد سطر جوه طلب: الصنف والحجم والدفعة. ده نفس معيار `KitchenBatches` للسطر المرسل، وهو بيميّز
- * السطر في السلة والفاتورة المعلّقة والطلب المدفوع من غير ما نحتاج معرّف الصف.
+ * تحديد سطر جوه طلب: [lineId] لسطر السلة الحالية، و[rowId] لصف الفاتورة المعلّقة أو الطلب المدفوع. نفس الصنف
+ * والحجم والدفعة ممكن يبقى في أكتر من سطر، فما ينفعش يتحددوا بيهم.
  */
 data class KitchenLineRef(
-    val productId: Long,
-    val variantId: Long?,
-    val batch: Int,
+    val lineId: String = "",
+    val rowId: Long = 0L,
 )
 
 /** سطر على بون المطبخ، بعد ما اتسحب من السلة أو الفاتورة المعلّقة أو الطلب. الكمية بالميلي وحدة (x1000). */
@@ -37,8 +36,10 @@ data class KitchenLine(
     val cancelled: Boolean,
     /** وقت تحضير المنتج بالثواني، أو null لو المنتج برّه حساب الوقت. */
     val prepSeconds: Int?,
+    val lineId: String = "",
+    val rowId: Long = 0L,
 ) {
-    val ref: KitchenLineRef get() = KitchenLineRef(productId, variantId, batch)
+    val ref: KitchenLineRef get() = KitchenLineRef(lineId, rowId)
 
     /** من الدفعة التانية وطالع: إضافة على طلب اتبعت قبل كده. */
     val isAddition: Boolean get() = batch > 1

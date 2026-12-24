@@ -92,9 +92,7 @@ internal class KitchenOperations(
      * وبيتطبع بون إلغاء للمطبخ (فشل الطباعة ما بيمنعش الإلغاء، بس بيتنبّه).
      */
     fun cancelSentItem(
-        productId: Long,
-        variantId: Long?,
-        batch: Int,
+        lineId: String,
         reason: String,
         onResult: (Boolean, String) -> Unit,
     ) {
@@ -104,7 +102,7 @@ internal class KitchenOperations(
             return
         }
         scope.launch {
-            val line = KitchenBatches.findSent(state.cart.value, productId, variantId, batch)
+            val line = KitchenBatches.findSent(state.cart.value, lineId)
             if (line == null) {
                 onResult(false, context.getString(R.string.kitchen_error_line_missing))
                 return@launch
@@ -115,14 +113,14 @@ internal class KitchenOperations(
                     repository.logKitchenItemCancelled(
                         userId = currentUserId(),
                         itemText = describe(line),
-                        details = context.getString(R.string.kitchen_audit_cancel_details, batch, reason.trim()) + tableSuffix(),
+                        details = context.getString(R.string.kitchen_audit_cancel_details, line.kitchenBatch, reason.trim()) + tableSuffix(),
                     )
                 }
             if (audited.isFailure) {
                 onResult(false, context.getString(R.string.kitchen_error_audit_failed))
                 return@launch
             }
-            val updated = KitchenBatches.cancelSent(state.cart.value, productId, variantId, batch, System.currentTimeMillis())
+            val updated = KitchenBatches.cancelSent(state.cart.value, lineId, System.currentTimeMillis())
             if (updated == null) {
                 onResult(false, context.getString(R.string.kitchen_error_line_missing))
                 return@launch

@@ -166,7 +166,11 @@ fun PosProductGrid(
                 onAdd = { viewModel.requestAddProduct(product) },
                 onCustomize = {
                     if (inCartQuantity == 0L) viewModel.requestAddProduct(product)
-                    val current = viewModel.cart.value.firstOrNull { it.product.id == product.id && it.variant == null }
+                    // آخر سطر للمنتج ينفع يتعدّل (المرسل للمطبخ مقفول)
+                    val current =
+                        viewModel.cart.value.lastOrNull {
+                            it.product.id == product.id && (!it.isSent || viewModel.editingOrderId.value != null)
+                        }
                     if (current != null) {
                         onItemForNote(current)
                     }

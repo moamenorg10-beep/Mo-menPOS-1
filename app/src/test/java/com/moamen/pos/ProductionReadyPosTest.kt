@@ -305,7 +305,7 @@ class ProductionReadyPosTest {
             settingsViewModel.updateAppSettings(viewModel.appSettings.value.copy(enableVatTax = true, vatRatePercent = 15.0))
 
             // 4. Apply 10% Item Discount
-            viewModel.setItemDiscount(1, "PERCENTAGE", 10.0)
+            viewModel.setItemDiscount(viewModel.lineId(1), "PERCENTAGE", 10.0)
 
             // 5. Apply 5.0 Fixed Order Discount
             viewModel.setOrderDiscount("FIXED", 5.0)
@@ -431,9 +431,9 @@ class ProductionReadyPosTest {
             val addon = ProductAddon(id = 1, name = "Extra Cheese", price = m(10.0))
 
             viewModel.addToCart(p1)
-            viewModel.updateCartItemAddons(1, listOf(addon))
+            viewModel.updateCartItemAddons(viewModel.lineId(1), listOf(addon))
             viewModel.addToCart(p2)
-            viewModel.updateCartQuantity(2, 2)
+            viewModel.updateCartQuantity(viewModel.lineId(2), 2000L)
 
             settingsViewModel.updateAppSettings(viewModel.appSettings.value.copy(enableVatTax = true, vatRatePercent = 15.0))
             viewModel.setOrderType("DELIVERY")

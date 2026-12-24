@@ -7,6 +7,7 @@ import com.moamen.pos.data.model.OrderType
 import com.moamen.pos.data.model.Product
 import com.moamen.pos.data.model.ProductAddon
 import com.moamen.pos.data.model.ProductVariant
+import com.moamen.pos.data.model.newRowUuid
 import org.json.JSONArray
 import org.json.JSONException
 import org.json.JSONObject
@@ -27,6 +28,8 @@ data class CartDraftLine(
     val kitchenReadyAt: Long?,
     val kitchenCancelledAt: Long?,
     val manualUnitPrice: Long? = null,
+    /** فاضي في المسودات القديمة: السطر بياخد هوية جديدة وقت الاسترجاع. */
+    val lineId: String = "",
 )
 
 /**
@@ -69,6 +72,7 @@ object CartDrafts {
             kitchenReadyAt = item.kitchenReadyAt,
             kitchenCancelledAt = item.kitchenCancelledAt,
             manualUnitPrice = item.manualUnitPrice,
+            lineId = item.lineId,
         )
 
     /**
@@ -102,6 +106,7 @@ object CartDrafts {
                 kitchenSentAt = line.kitchenSentAt,
                 kitchenReadyAt = line.kitchenReadyAt,
                 kitchenCancelledAt = line.kitchenCancelledAt,
+                lineId = line.lineId.ifBlank { newRowUuid() },
             )
         }
     }
@@ -124,7 +129,8 @@ object CartDrafts {
                     .putOpt("kitchenSentAt", l.kitchenSentAt)
                     .putOpt("kitchenReadyAt", l.kitchenReadyAt)
                     .putOpt("kitchenCancelledAt", l.kitchenCancelledAt)
-                    .putOpt("manualUnitPrice", l.manualUnitPrice),
+                    .putOpt("manualUnitPrice", l.manualUnitPrice)
+                    .put("lineId", l.lineId),
             )
         }
         return JSONObject()
@@ -194,6 +200,7 @@ object CartDrafts {
             kitchenReadyAt = optLong(o, "kitchenReadyAt"),
             kitchenCancelledAt = optLong(o, "kitchenCancelledAt"),
             manualUnitPrice = optLong(o, "manualUnitPrice"),
+            lineId = o.optString("lineId", ""),
         )
     }
 
