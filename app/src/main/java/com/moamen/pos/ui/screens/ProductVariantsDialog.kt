@@ -222,6 +222,17 @@ private fun VariantManagementCard(
                         fontSize = 12.sp,
                         color = PosPrimary,
                     )
+                    variant.wholesalePrice?.takeIf { it > 0L }?.let { wholesale ->
+                        Text(
+                            stringResource(
+                                R.string.product_variants_dialog_wholesale,
+                                Money.format(wholesale),
+                                currencySymbol,
+                            ),
+                            fontSize = 11.5.sp,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
                 }
                 Switch(checked = variant.isActive, onCheckedChange = onToggleActive)
             }

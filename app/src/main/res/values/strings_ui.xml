@@ -285,6 +285,7 @@
     <string name="product_variants_dialog_8">لا توجد متغيرات لهذا المنتج بعد.</string>
     <string name="product_variants_dialog_9">متغيرات: %1$s</string>
     <string name="product_variants_dialog_10">هل تريد حذف المتغير «%1$s»؟ لو سبق بيعه فسيُرفض الحذف ويمكنك تعطيله.</string>
+    <string name="product_variants_dialog_wholesale">سعر الجملة: %1$s %2$s</string>
     <!-- ui/screens/ReceiptDialog.kt -->
     <string name="receipt_dialog_1">طباعة</string>
     <string name="invoice_scan_button">مسح باركود الفاتورة</string>
@@ -398,6 +399,7 @@
     <string name="variant_editor_dialog_20">وصفة المتغير</string>
     <string name="variant_editor_dialog_21">وصفة خاصة بهذا المتغير</string>
     <string name="variant_editor_dialog_22">يُخصم مخزون المنتج نفسه كما هو</string>
+    <string name="variant_editor_dialog_wholesale">سعر الجملة (%1$s) - فارغ = سعر جملة المنتج</string>
     <!-- ui/screens/appsettings/AppSettingsBackupSection.kt -->
     <string name="appsettings_app_settings_5">إنشاء نسخة احتياطية تلقائياً فور دخول المستخدم إلى التطبيق</string>
     <string name="appsettings_app_settings_6">إنشاء نسخة احتياطية عند إخفاء التطبيق أو الخروج من الشاشة الرئيسية</string>
@@ -1102,6 +1104,8 @@
     <string name="products_add_edit_product_21">صورة المنتج</string>
     <string name="products_add_edit_product_22">نوع المنتج</string>
     <string name="products_add_edit_product_23">هذا المنتج له متغيرات</string>
+    <string name="products_add_edit_product_wholesale">سعر الجملة (%1$s)</string>
+    <string name="products_add_edit_product_variant_wholesale">سعر الجملة، فارغ = سعر جملة المنتج</string>
     <!-- ui/screens/products/ManageCategoriesDialog.kt -->
     <string name="products_manage_categories_1">إدارة فئات المنتجات</string>
     <string name="products_manage_categories_2">وزن / عشري</string>

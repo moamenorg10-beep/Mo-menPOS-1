@@ -2,10 +2,11 @@ package com.moamen.pos.ui.screens.products
 
 import java.util.Locale
 
-/** قيم الخيار (باركود، سعر، تكلفة، كمية، حد التنبيه) كما بتتكتب في حوار المنتج، كنصوص لحد الحفظ. */
+/** قيم الخيار (باركود، سعر، سعر جملة، تكلفة، كمية، حد التنبيه) كما بتتكتب في حوار المنتج، كنصوص لحد الحفظ. */
 internal data class VariantEditorValues(
     val barcode: String = "",
     val price: String = "",
+    val wholesale: String = "",
     val cost: String = "",
     val quantity: String = "",
     val minStock: String = "",

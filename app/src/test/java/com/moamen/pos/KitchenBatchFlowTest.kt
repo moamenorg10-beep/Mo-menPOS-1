@@ -74,7 +74,12 @@ class KitchenBatchFlowTest : StockTestBase() {
                     batch = 1,
                     now = 100L,
                 )
-            val cart = KitchenBatches.cancelSent(sent, sent.first { it.product.id == cake.id }.lineId, 200L)!! + CartItem(product = tea, quantity = q(1.0))
+            val cart =
+                KitchenBatches.cancelSent(
+                    sent,
+                    sent.first { it.product.id == cake.id }.lineId,
+                    200L,
+                )!! + CartItem(product = tea, quantity = q(1.0))
 
             val state = CartState()
             val ops = cartOps(state)

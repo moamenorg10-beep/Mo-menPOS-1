@@ -72,6 +72,9 @@ internal fun VariantEditorDialog(
     var priceText by remember {
         mutableStateOf(old?.price?.let { Money.toPounds(it).toString() } ?: "")
     }
+    var wholesalePriceText by rememberSaveable {
+        mutableStateOf(old?.wholesalePrice?.let { Money.toPounds(it).toString() } ?: "")
+    }
     var barcode by rememberSaveable { mutableStateOf(old?.barcode ?: "") }
     var mode by remember { mutableStateOf(old?.stockMode ?: VariantStockMode.PRODUCT_RECIPE) }
 
@@ -96,10 +99,19 @@ internal fun VariantEditorDialog(
     }
 
     val priceValid = priceText.isBlank() || (priceText.toDoubleOrNull()?.let { it >= 0.0 } == true)
+    val wholesalePriceValid =
+        wholesalePriceText.isBlank() || (wholesalePriceText.toDoubleOrNull()?.let { it >= 0.0 } == true)
     val linkValid = !linkToStock || (linkedItemId != null && (linkedQtyText.toDoubleOrNull() ?: 0.0) > 0.0)
     val linesValid = lines.all { (it.qtyText.toDoubleOrNull() ?: 0.0) > 0.0 }
     val hasDeduction = if (mode == VariantStockMode.OWN_RECIPE) lines.isNotEmpty() || linkToStock else true
-    val canSave = name.isNotBlank() && priceValid && linkValid && linesValid && hasDeduction && !saving
+    val canSave =
+        name.isNotBlank() &&
+            priceValid &&
+            wholesalePriceValid &&
+            linkValid &&
+            linesValid &&
+            hasDeduction &&
+            !saving
 
     FullScreenAlert(
         onDismissRequest = onDismiss,
@@ -127,6 +139,17 @@ internal fun VariantEditorDialog(
                         onValueChange = { priceText = it },
                         label = { Text(stringResource(R.string.variant_editor_dialog_15, currencySymbol.toString())) },
                         isError = !priceValid,
+                        modifier = Modifier.fillMaxWidth(),
+                        singleLine = true,
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+                    )
+                }
+                item {
+                    OutlinedTextField(
+                        value = wholesalePriceText,
+                        onValueChange = { wholesalePriceText = it },
+                        label = { Text(stringResource(R.string.variant_editor_dialog_wholesale, currencySymbol)) },
+                        isError = !wholesalePriceValid,
                         modifier = Modifier.fillMaxWidth(),
                         singleLine = true,
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
@@ -319,6 +342,7 @@ internal fun VariantEditorDialog(
                 onClick = {
                     saving = true
                     val price = priceText.toDoubleOrNull()?.let { Money.fromPounds(it) }
+                    val wholesalePrice = wholesalePriceText.toDoubleOrNull()?.let { Money.fromPounds(it) }
                     val recipeLines =
                         if (mode == VariantStockMode.OWN_RECIPE) {
                             lines.map { it.stockItemId to Qty.fromDouble(it.qtyText.toDoubleOrNull() ?: 0.0) }
@@ -335,6 +359,7 @@ internal fun VariantEditorDialog(
                         linkedStockItemId = if (linkToStock) linkedItemId else null,
                         linkedStockItemQty = Qty.fromDouble(linkedQtyText.toDoubleOrNull() ?: 0.0),
                         recipeLines = recipeLines,
+                        wholesalePrice = wholesalePrice,
                     ) { ok, message ->
                         saving = false
                         Toast.makeText(context, message, Toast.LENGTH_SHORT).show()

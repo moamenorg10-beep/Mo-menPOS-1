@@ -11,7 +11,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -19,15 +18,12 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material3.Button
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExposedDropdownMenuBox
 import androidx.compose.material3.ExposedDropdownMenuDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.MenuAnchorType
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
@@ -49,7 +45,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
@@ -64,7 +59,6 @@ import com.moamen.pos.ui.components.FullScreenAlert
 import com.moamen.pos.ui.components.SearchableStringDropdown
 import com.moamen.pos.ui.icons.QrCodeScanner
 import com.moamen.pos.ui.icons.ShoppingBag
-import com.moamen.pos.ui.screens.barcode.BarcodeInputField
 import com.moamen.pos.ui.screens.barcode.BarcodeScannerModal
 import com.moamen.pos.ui.theme.PosDanger
 import com.moamen.pos.ui.viewmodel.ProductTaxChoice
@@ -158,7 +152,8 @@ fun AddEditProductDialog(
                 variantCombinations.all { values ->
                     val key = values.values.joinToString("|")
                     val row = variantEditorValues[key] ?: VariantEditorValues()
-                    listOf(row.price, row.cost, row.quantity, row.minStock).all { it.isBlank() || it.toDoubleOrNull() != null }
+                    listOf(row.price, row.wholesale, row.cost, row.quantity, row.minStock)
+                        .all { it.isBlank() || it.toDoubleOrNull() != null }
                 }
         )
 
@@ -299,6 +294,16 @@ fun AddEditProductDialog(
                         OutlinedTextField(value = costInput, onValueChange = { costInput = it }, label = { Text("التكلفة ($currencySymbol)") }, modifier = Modifier.weight(1f), keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal))
                     }
                 }
+                item {
+                    OutlinedTextField(
+                        value = wholesaleInput,
+                        onValueChange = { wholesaleInput = it },
+                        label = { Text(stringResource(R.string.products_add_edit_product_wholesale, currencySymbol)) },
+                        modifier = Modifier.fillMaxWidth(),
+                        singleLine = true,
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+                    )
+                }
                 if (trackingMode == "SIMPLE" || trackingMode == "BATCH") {
                     item {
                         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -339,55 +344,12 @@ fun AddEditProductDialog(
                         items(variantCombinations, key = { values -> values.values.joinToString("|") }) { values ->
                             val key = values.values.joinToString("|")
                             val row = variantEditorValues[key] ?: VariantEditorValues()
-                            Card(modifier = Modifier.fillMaxWidth(), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)) {
-                                Column(modifier = Modifier.padding(10.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                                    Text(values.values.joinToString(" / "), fontWeight = FontWeight.Bold)
-                                    BarcodeInputField(
-                                        value = row.barcode,
-                                        onValueChange = { variantEditorValues[key] = row.copy(barcode = it) },
-                                        label = stringResource(R.string.products_add_edit_product_13),
-                                        modifier = Modifier.fillMaxWidth(),
-                                        testTag = "product_variant_barcode_input",
-                                        onGenerate = { variantEditorValues[key] = row.copy(barcode = onGenerateBarcode()) },
-                                    )
-                                    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                                        OutlinedTextField(
-                                            value = row.price,
-                                            onValueChange = { variantEditorValues[key] = row.copy(price = it) },
-                                            label = { Text(stringResource(R.string.products_add_edit_product_10)) },
-                                            modifier = Modifier.weight(1f),
-                                            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-                                            singleLine = true,
-                                        )
-                                        OutlinedTextField(
-                                            value = row.cost,
-                                            onValueChange = { variantEditorValues[key] = row.copy(cost = it) },
-                                            label = { Text(stringResource(R.string.products_add_edit_product_2)) },
-                                            modifier = Modifier.weight(1f),
-                                            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-                                            singleLine = true,
-                                        )
-                                    }
-                                    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                                        OutlinedTextField(
-                                            value = row.quantity,
-                                            onValueChange = { variantEditorValues[key] = row.copy(quantity = it) },
-                                            label = { Text(stringResource(R.string.products_add_edit_product_9)) },
-                                            modifier = Modifier.weight(1f),
-                                            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-                                            singleLine = true,
-                                        )
-                                        OutlinedTextField(
-                                            value = row.minStock,
-                                            onValueChange = { variantEditorValues[key] = row.copy(minStock = it) },
-                                            label = { Text(stringResource(R.string.products_add_edit_product_3)) },
-                                            modifier = Modifier.weight(1f),
-                                            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-                                            singleLine = true,
-                                        )
-                                    }
-                                }
-                            }
+                            ProductVariantDraftCard(
+                                title = values.values.joinToString(" / "),
+                                row = row,
+                                onRowChange = { variantEditorValues[key] = it },
+                                onGenerateBarcode = onGenerateBarcode,
+                            )
                         }
                     }
                 }
@@ -424,7 +386,7 @@ fun AddEditProductDialog(
                                 name = values.values.joinToString(" / "),
                                 barcode = row.barcode.ifBlank { onGenerateBarcode() },
                                 price = row.price.toDoubleOrNull()?.let(Money::fromPounds),
-                                wholesalePrice = null,
+                                wholesalePrice = row.wholesale.toDoubleOrNull()?.let(Money::fromPounds),
                                 costPerUnitMilli = Money.costFromPounds(row.cost.toDoubleOrNull() ?: (costInput.toDoubleOrNull() ?: 0.0)),
                                 openingQty = Qty.fromDouble(row.quantity.toDoubleOrNull() ?: (stockInput.toDoubleOrNull() ?: 0.0)),
                                 minStockAlert = Qty.fromDouble(row.minStock.toDoubleOrNull() ?: (minStockInput.toDoubleOrNull() ?: 5.0)),

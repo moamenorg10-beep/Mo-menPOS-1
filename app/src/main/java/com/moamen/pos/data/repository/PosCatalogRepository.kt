@@ -233,6 +233,7 @@ open class PosCatalogRepository(
         linkedStockItemId: Long?,
         linkedStockItemQty: Long,
         recipeLines: List<Pair<Long, Long>>,
+        wholesalePrice: Long? = null,
     ): Long =
         dao.saveRecipeVariant(
             productId,
@@ -244,6 +245,7 @@ open class PosCatalogRepository(
             linkedStockItemId,
             linkedStockItemQty,
             recipeLines,
+            wholesalePrice,
         )
 
     suspend fun deleteRecipeVariantIfUnused(variantId: Long): Boolean = dao.deleteRecipeVariantIfUnused(variantId)

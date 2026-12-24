@@ -126,14 +126,26 @@ class KitchenTicketsTest {
     @Test
     fun cartStatus_setStatus_changesOnlyTheMatchingSentLine() {
         val cart = listOf(cartLine(1), cartLine(1, batch = 2), cartLine(2))
-        val updated = KitchenCartStatus.setStatus(cart, KitchenLineRef(cart.single { it.kitchenBatch == 2 }.lineId), KitchenItemStatus.READY, now = 50L)
+        val updated =
+            KitchenCartStatus.setStatus(
+                cart,
+                KitchenLineRef(cart.single { it.kitchenBatch == 2 }.lineId),
+                KitchenItemStatus.READY,
+                now = 50L,
+            )
         assertNotNull(updated)
         assertEquals(
             listOf(KitchenItemStatus.NEW, KitchenItemStatus.READY, KitchenItemStatus.NEW),
             updated?.map { it.kitchenStatus },
         )
         assertEquals(listOf(null, 50L, null), updated?.map { it.kitchenReadyAt })
-        val reopened = KitchenCartStatus.setStatus(updated.orEmpty(), KitchenLineRef(cart.single { it.kitchenBatch == 2 }.lineId), KitchenItemStatus.PREPARING, now = 60L)
+        val reopened =
+            KitchenCartStatus.setStatus(
+                updated.orEmpty(),
+                KitchenLineRef(cart.single { it.kitchenBatch == 2 }.lineId),
+                KitchenItemStatus.PREPARING,
+                now = 60L,
+            )
         assertNull(reopened?.get(1)?.kitchenReadyAt)
     }
 

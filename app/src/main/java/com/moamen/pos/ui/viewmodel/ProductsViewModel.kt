@@ -207,6 +207,7 @@ class ProductsViewModel(
         linkedStockItemId: Long?,
         linkedStockItemQty: Long,
         recipeLines: List<Pair<Long, Long>>,
+        wholesalePrice: Long? = null,
         onResult: (Boolean, String) -> Unit,
     ) = variantRecipes.saveRecipeVariant(
         productId,
@@ -218,6 +219,7 @@ class ProductsViewModel(
         linkedStockItemId,
         linkedStockItemQty,
         recipeLines,
+        wholesalePrice,
         onResult,
     )
 

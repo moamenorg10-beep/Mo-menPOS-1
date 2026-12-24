@@ -133,12 +133,15 @@ interface ProductVariantDao : ProductVariantQueriesDao {
         linkedStockItemId: Long?,
         linkedStockItemQty: Long,
         recipeLines: List<Pair<Long, Long>>,
+        wholesalePrice: Long? = null,
     ): Long {
         val cleanName = name.trim()
         val cleanBarcode = barcode.trim()
-        if (getProductById(productId) == null || cleanName.isBlank() ||
+        val invalidTarget = getProductById(productId) == null || cleanName.isBlank()
+        val invalidPrices = price?.let { it < 0L } == true || wholesalePrice?.let { it < 0L } == true
+        if (invalidTarget ||
             stockMode !in setOf(VariantStockMode.PRODUCT_RECIPE, VariantStockMode.OWN_RECIPE) ||
-            price?.let { it < 0L } == true
+            invalidPrices
         ) {
             return -1L
         }
@@ -178,6 +181,7 @@ interface ProductVariantDao : ProductVariantQueriesDao {
                         combinationKey = key,
                         barcode = Barcodes.normalize(cleanBarcode),
                         price = price,
+                        wholesalePrice = wholesalePrice,
                         stockItemId = null,
                         sortOrder = nextVariantSortOrder(productId),
                         stockMode = stockMode,
@@ -192,6 +196,7 @@ interface ProductVariantDao : ProductVariantQueriesDao {
                     combinationKey = key,
                     barcode = Barcodes.normalize(cleanBarcode),
                     price = price,
+                    wholesalePrice = wholesalePrice,
                     stockMode = stockMode,
                     linkedStockItemId = linkedStockItemId,
                     linkedStockItemQty = if (linkedStockItemId != null) linkedStockItemQty else 1000L,

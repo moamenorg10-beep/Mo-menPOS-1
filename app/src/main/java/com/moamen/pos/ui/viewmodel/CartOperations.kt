@@ -131,7 +131,11 @@ internal class CartOperations(
             it.product.id == productId && it.variant?.id == variantId && it.isEditable() && !it.isCancelled && it.isPlain()
         }
 
-    private fun CartItem.isPlain(): Boolean = selectedAddons.isEmpty() && itemNote.isBlank() && manualUnitPrice == null && itemDiscountType == DiscountType.NONE
+    private fun CartItem.isPlain(): Boolean =
+        selectedAddons.isEmpty() &&
+            itemNote.isBlank() &&
+            manualUnitPrice == null &&
+            itemDiscountType == DiscountType.NONE
 
     internal fun heldItemsFrom(cartItems: List<CartItem>): List<HeldInvoiceItem> =
         cartItems.map { item ->

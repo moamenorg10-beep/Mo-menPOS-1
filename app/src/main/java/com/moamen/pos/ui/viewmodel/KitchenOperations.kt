@@ -113,7 +113,12 @@ internal class KitchenOperations(
                     repository.logKitchenItemCancelled(
                         userId = currentUserId(),
                         itemText = describe(line),
-                        details = context.getString(R.string.kitchen_audit_cancel_details, line.kitchenBatch, reason.trim()) + tableSuffix(),
+                        details =
+                            context.getString(
+                                R.string.kitchen_audit_cancel_details,
+                                line.kitchenBatch,
+                                reason.trim(),
+                            ) + tableSuffix(),
                     )
                 }
             if (audited.isFailure) {

@@ -81,6 +81,7 @@ internal class VariantRecipeOperations(
         linkedStockItemId: Long?,
         linkedStockItemQty: Long,
         recipeLines: List<Pair<Long, Long>>,
+        wholesalePrice: Long?,
         onResult: (Boolean, String) -> Unit,
     ) {
         if (!permissions.has(Permission.INVENTORY)) {
@@ -100,6 +101,7 @@ internal class VariantRecipeOperations(
                         linkedStockItemId,
                         linkedStockItemQty,
                         recipeLines,
+                        wholesalePrice,
                     )
                 withContext(Dispatchers.Main) {
                     onResult(
