@@ -28,7 +28,7 @@ internal fun SyncMergeEngine.captureOpeningBalances(sqlite: SupportSQLiteDatabas
 /** يُستدعى بعد إعادة الحساب، وللأرصدة التي أعيد حسابها فقط. */
 internal fun restoreOpeningBalances(
     sqlite: SupportSQLiteDatabase,
-    openings: OpeningBalances,
+    openings: SyncOpeningBalances,
     customerIds: Set<Long>,
     supplierIds: Set<Long>,
 ) {
