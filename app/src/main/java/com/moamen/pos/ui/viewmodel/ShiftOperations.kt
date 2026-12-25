@@ -66,13 +66,16 @@ internal class ShiftOperations(
 ) {
     private val _actionInProgress = MutableStateFlow(false)
 
-    fun calculateShiftLiveStats(shift: Shift): ShiftLiveStats {
+    fun calculateShiftLiveStats(
+        shift: Shift,
+        source: ShiftRecords = records,
+    ): ShiftLiveStats {
         val startTime = shift.startTime
         val endTime = shift.endTime ?: System.currentTimeMillis()
 
         // Direct association by shiftId with legacy fallback to timestamp window
         val shiftOrders =
-            records.orders().filter {
+            source.orders().filter {
                 (
                     (it.shiftId != null && it.shiftId == shift.id) ||
                         (it.shiftId == null && it.createdAt in startTime..endTime)
@@ -86,9 +89,9 @@ internal class ShiftOperations(
             rowShiftId: Long?,
             timestamp: Long,
         ) = ShiftCashCalculator.belongsToShift(rowShiftId, timestamp, shift.id, startTime, endTime)
-        val shiftReturns = records.returns().filter { inShift(it.shiftId, it.createdAt) }
-        val shiftExpenses = records.expenses().filter { inShift(it.shiftId, it.date) }
-        val shiftCashTx = records.cashTransactions().filter { inShift(it.shiftId, it.timestamp) }
+        val shiftReturns = source.returns().filter { inShift(it.shiftId, it.createdAt) }
+        val shiftExpenses = source.expenses().filter { inShift(it.shiftId, it.date) }
+        val shiftCashTx = source.cashTransactions().filter { inShift(it.shiftId, it.timestamp) }
 
         // B3: التوزيع من الأجزاء المحفوظة (نقدي/بطاقة/QR/آجل) مع رجوع للمنطق القديم للفواتير القديمة فقط
         val shiftSplits = shiftOrders.map { it.paymentSplit() }
@@ -242,45 +245,54 @@ internal class ShiftOperations(
 
         scope.launch(AppDispatchers.io) {
             try {
-                val stats = calculateShiftLiveStats(shift)
-                val endTime = System.currentTimeMillis()
-                val diff = actualCash - stats.currentExpectedCash
+                // القراءة والحساب والإغلاق معاملة واحدة، فلا تسقط حركة تُضاف لحظة الإغلاق
+                val (closedShift, stats) =
+                    repository.inTransaction {
+                        val orders = repository.readAllOrders()
+                        val returns = repository.readAllReturns()
+                        val expenses = repository.readAllExpenses()
+                        val cash = repository.readAllCash()
+                        val stats = calculateShiftLiveStats(shift, ShiftRecords({ orders }, { returns }, { expenses }, { cash }))
+                        val endTime = System.currentTimeMillis()
+                        val diff = actualCash - stats.currentExpectedCash
 
-                val closedShift =
-                    shift.copy(
-                        endTime = endTime,
-                        expectedCash = stats.currentExpectedCash,
-                        actualCash = actualCash,
-                        cashDifference = diff,
-                        totalCashSales = stats.currentCashSales,
-                        totalCardSales = stats.currentCardSales,
-                        totalQrSales = stats.currentQrSales,
-                        totalSales = stats.currentTotalSales,
-                        totalReturns = stats.currentReturns,
-                        totalExpenses = stats.currentExpenses,
-                        totalTax = stats.currentTax,
-                        orderCount = stats.currentOrdersCount,
-                        status = ShiftStatus.CLOSED,
-                        closingNotes = closingNotes,
-                    )
-                val closeCash =
-                    if (actualCash > 0L) {
-                        CashTransaction(
-                            type = CashTxType.OUT,
-                            amount = actualCash,
-                            reason = "تسوية وإغلاق الوردية #${shift.shiftNumber} وتوريد النقدية للخزينة",
-                            timestamp = endTime,
-                            category = CashCategory.SHIFT_CLOSE,
-                            refId = shift.id,
-                            shiftId = shift.id,
-                            userId = session.currentUserId(),
-                        )
-                    } else {
-                        null
+                        val closedShift =
+                            shift.copy(
+                                endTime = endTime,
+                                expectedCash = stats.currentExpectedCash,
+                                actualCash = actualCash,
+                                cashDifference = diff,
+                                totalCashSales = stats.currentCashSales,
+                                totalCardSales = stats.currentCardSales,
+                                totalQrSales = stats.currentQrSales,
+                                totalSales = stats.currentTotalSales,
+                                totalReturns = stats.currentReturns,
+                                totalExpenses = stats.currentExpenses,
+                                totalTax = stats.currentTax,
+                                orderCount = stats.currentOrdersCount,
+                                status = ShiftStatus.CLOSED,
+                                closingNotes = closingNotes,
+                            )
+                        val closeCash =
+                            if (actualCash > 0L) {
+                                CashTransaction(
+                                    type = CashTxType.OUT,
+                                    amount = actualCash,
+                                    reason = "تسوية وإغلاق الوردية #${shift.shiftNumber} وتوريد النقدية للخزينة",
+                                    timestamp = endTime,
+                                    category = CashCategory.SHIFT_CLOSE,
+                                    refId = shift.id,
+                                    shiftId = shift.id,
+                                    userId = session.currentUserId(),
+                                )
+                            } else {
+                                null
+                            }
+                        check(repository.closeShiftTransaction(closedShift, closeCash, session.currentUserId())) {
+                            "shift_close_failed"
+                        }
+                        closedShift to stats
                     }
-                check(repository.closeShiftTransaction(closedShift, closeCash, session.currentUserId())) {
-                    "shift_close_failed"
-                }
 
                 val receiptText = loadZReportText(closedShift, stats)
                 session.onShiftClosed()

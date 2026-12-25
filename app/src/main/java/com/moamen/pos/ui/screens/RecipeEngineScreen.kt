@@ -44,6 +44,7 @@ import com.moamen.pos.ui.theme.PosSecondary
 import com.moamen.pos.ui.theme.Slate100
 import com.moamen.pos.ui.theme.Slate200
 import com.moamen.pos.ui.theme.Slate50
+import com.moamen.pos.ui.toInputDouble
 import com.moamen.pos.ui.viewmodel.InventoryViewModel
 import com.moamen.pos.ui.viewmodel.PosViewModel
 import com.moamen.pos.ui.viewmodel.ProductsViewModel
@@ -79,7 +80,6 @@ fun RecipeEngineScreen(
             productsViewModel.loadProductCostAnalysis(allProductViews.first().product)
         }
     }
-
     val filteredPVs =
         remember(allProductViews, searchQuery) {
             if (searchQuery.isBlank()) {
@@ -485,10 +485,10 @@ fun AddIngredientToRecipeDialog(
             Button(
                 onClick = {
                     val id = selectedId ?: return@Button
-                    val q = qtyInput.toDoubleOrNull() ?: return@Button
+                    val q = qtyInput.toInputDouble() ?: return@Button
                     onSave(id, q)
                 },
-                enabled = selectedId != null && qtyInput.toDoubleOrNull() != null,
+                enabled = selectedId != null && qtyInput.toInputDouble() != null,
             ) {
                 Text(stringResource(R.string.common_add))
             }

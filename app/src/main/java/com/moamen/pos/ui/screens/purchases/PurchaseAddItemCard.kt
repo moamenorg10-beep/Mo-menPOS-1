@@ -40,7 +40,9 @@ import com.moamen.pos.domain.stock.UnitConversionCalculator
 import com.moamen.pos.ui.components.SearchableDropdown
 import com.moamen.pos.ui.icons.Add
 import com.moamen.pos.ui.icons.QrCodeScanner
+import com.moamen.pos.ui.isInvalidNumber
 import com.moamen.pos.ui.theme.PosPrimary
+import com.moamen.pos.ui.toInputDouble
 import com.moamen.pos.util.AppSettings
 import com.moamen.pos.util.Money
 import com.moamen.pos.util.Qty
@@ -233,14 +235,28 @@ fun PurchaseAddItemCard(
                 )
             }
 
+            Spacer(modifier = Modifier.height(8.dp))
+
+            PurchaseBatchFields(uiState)
+
             Spacer(modifier = Modifier.height(10.dp))
 
             Button(
                 onClick = {
                     val ing = uiState.selectedStockItemForAdd
-                    val qty = uiState.itemQuantityInput.toDoubleOrNull() ?: 0.0
-                    val cost = uiState.itemCostInput.toDoubleOrNull() ?: 0.0
+                    if (uiState.itemQuantityInput.isInvalidNumber() || uiState.itemCostInput.toInputDouble() == null) {
+                        Toast.makeText(context, R.string.input_invalid_number, Toast.LENGTH_LONG).show()
+                        return@Button
+                    }
+                    val qty = uiState.itemQuantityInput.toInputDouble() ?: 0.0
+                    val cost = uiState.itemCostInput.toInputDouble() ?: 0.0
                     val purchaseUnit = uiState.selectedPurchaseUnit
+                    val batch = uiState.itemBatchInput.trim()
+                    val expiry = normalizeExpiry(uiState.itemExpiryInput)
+                    if (expiry == null) {
+                        Toast.makeText(context, R.string.purchase_expiry_invalid, Toast.LENGTH_LONG).show()
+                        return@Button
+                    }
                     if (ing != null && qty > 0 && cost >= 0) {
                         if (purchaseUnitConversionsEnabled && purchaseUnit != null && purchaseUnit.conversionFactor > 0L) {
                             val converted =
@@ -254,13 +270,17 @@ fun PurchaseAddItemCard(
                                     ing,
                                     Qty.toDouble(converted.totalStockMilliUnits),
                                     Money.costToPounds(converted.baseUnitCostMilliQirsh),
+                                    batch,
+                                    expiry,
                                 ),
                             )
                         } else {
-                            uiState.draftItems.add(DraftPurchaseItem(ing, qty, cost))
+                            uiState.draftItems.add(DraftPurchaseItem(ing, qty, cost, batch, expiry))
                         }
                         uiState.itemQuantityInput = ""
                         uiState.itemCostInput = ""
+                        uiState.itemBatchInput = ""
+                        uiState.itemExpiryInput = ""
                         uiState.selectedStockItemForAdd = null
                         uiState.selectedPurchaseUnit = null
                         Toast.makeText(context, "تمت إضافة ${ing.name} إلى الفاتورة", Toast.LENGTH_SHORT).show()

@@ -14,6 +14,7 @@ import com.moamen.pos.util.AppLog
 import com.moamen.pos.util.BackupHelper
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
@@ -110,9 +111,12 @@ internal class DataTransferOperations(
                     }
                     return@launch
                 }
-                repository.insertCustomers(parsed)
+                // المطابقة بالهاتف حتى لا يتكرر العميل مع كل استيراد
+                val knownPhones = repository.allCustomers.first().map { it.phone.trim() }.filter { it.isNotEmpty() }.toSet()
+                val fresh = parsed.filter { it.phone.isBlank() || it.phone.trim() !in knownPhones }.distinctByPhone { it.phone }
+                repository.insertCustomers(fresh)
                 withContext(Dispatchers.Main) {
-                    onResult(true, "تم استيراد ${parsed.size} عميل بنجاح!")
+                    onResult(true, "تم استيراد ${fresh.size} عميل بنجاح!")
                 }
             } catch (e: android.database.sqlite.SQLiteException) {
                 AppLog.w("PosViewModel", "Customer import failed: ${e.javaClass.simpleName}")
@@ -174,9 +178,11 @@ internal class DataTransferOperations(
                     }
                     return@launch
                 }
-                repository.insertSuppliers(parsed)
+                val knownPhones = exports.getAllSuppliersSync().map { it.phone.trim() }.filter { it.isNotEmpty() }.toSet()
+                val fresh = parsed.filter { it.phone.isBlank() || it.phone.trim() !in knownPhones }.distinctByPhone { it.phone }
+                repository.insertSuppliers(fresh)
                 withContext(Dispatchers.Main) {
-                    onResult(true, "تم استيراد ${parsed.size} مورد بنجاح!")
+                    onResult(true, "تم استيراد ${fresh.size} مورد بنجاح!")
                 }
             } catch (e: android.database.sqlite.SQLiteException) {
                 AppLog.w("PosViewModel", "Supplier import failed: ${e.javaClass.simpleName}")
@@ -208,4 +214,10 @@ internal class DataTransferOperations(
             }
         }
     }
+}
+
+/** يحذف التكرار داخل الملف نفسه بالهاتف؛ الصفوف بلا هاتف تبقى كلها. */
+private fun <T> List<T>.distinctByPhone(phone: (T) -> String): List<T> {
+    val seen = mutableSetOf<String>()
+    return filter { phone(it).isBlank() || seen.add(phone(it).trim()) }
 }

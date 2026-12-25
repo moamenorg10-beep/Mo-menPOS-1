@@ -2,6 +2,7 @@ package com.moamen.pos.data.repository
 
 import com.moamen.pos.data.OrderPaymentSplit
 import com.moamen.pos.data.RefundCalculator
+import com.moamen.pos.data.ReturnSettlement
 import com.moamen.pos.data.dao.PosDao
 import com.moamen.pos.data.model.CartItem
 import com.moamen.pos.data.model.DiscountType
@@ -248,7 +249,12 @@ internal suspend fun runProcessReturn(
         return -1L
     }
 
-    val effectiveShiftId = shiftId ?: order.shiftId ?: dao.getActiveShiftSync()?.id
+    // المرتجع يخص الوردية التي خرج منها النقد (المفتوحة الآن)، لا وردية البيع
+    val openShiftId = dao.getActiveShiftSync()?.id
+    val cashWithoutShift =
+        shiftId == null && openShiftId == null && order.shiftId != null && ReturnSettlement.isCashRefund(refundMethod)
+    if (cashWithoutShift) return -1L
+    val effectiveShiftId = shiftId ?: openShiftId ?: order.shiftId
     val returnTx =
         ReturnTransaction(
             // يُسنده DAO داخل معاملة المرتجع (قيمة مؤقتة تُتجاهل)
@@ -332,6 +338,7 @@ internal suspend fun buildFullBackupData(dao: PosDao): BackupHelper.FullBackupDa
                 tableClaims = dao.getAllTableClaimsSync(),
             ),
         productBarcodes = dao.getAllProductBarcodesSync(),
+        unitConversions = dao.getAllUnitConversionsSync(),
     )
 
 internal suspend fun applyFullRestore(

@@ -480,7 +480,7 @@ class SyncManager(
                 db = db,
                 auth = auth,
                 appVersionCode = versionCodeOf(app),
-                transportFactory = { _ -> SafSyncTransport(app) { auth.linkedEmail() } },
+                transportFactory = { _ -> encryptedTransport(app, SafSyncTransport(app) { auth.linkedEmail() }) },
                 scheduling = WorkManagerSyncScheduling(app),
             )
         }

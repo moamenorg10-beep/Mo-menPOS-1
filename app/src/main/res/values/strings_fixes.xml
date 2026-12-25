@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="auto_backup_password_new">كلمة مرور تشفير النسخ التلقائي (8 أحرف على الأقل)</string>
+    <string name="auto_backup_password_change">كلمة مرور جديدة (احفظها فارغة لإلغاء التشفير)</string>
+    <string name="auto_backup_password_save">حفظ كلمة المرور</string>
+    <string name="auto_backup_password_saved">تم الحفظ</string>
+    <string name="auto_backup_password_failed">تعذر حفظ كلمة المرور</string>
+    <string name="kitchen_edited_order">طلب معدَّل</string>
+    <string name="input_invalid_number">رقم غير صالح. اكتب الرقم بدون فواصل آلاف.</string>
+    <string name="purchase_batch_number">رقم التشغيلة</string>
+    <string name="purchase_expiry_hint">الصلاحية 2027-01-31</string>
+    <string name="purchase_expiry_invalid">تاريخ الصلاحية بصيغة 2027-01-31</string>
+    <string name="closed_shift_invoice">فاتورة وردية مغلقة لا تُلغى ولا تُعدَّل. استخدم المرتجع.</string>
+    <string name="return_credit_needs_customer">لا يمكن الرد كرصيد: الفاتورة غير مرتبطة بعميل مسجل</string>
+    <string name="return_cash_needs_shift">افتح وردية أولاً لرد النقدية</string>
+    <string name="tax_exempt_kept_reason">فاتورة معفاة قبل التعديل</string>
+    <string name="sync_password_title">تشفير ملفات المزامنة</string>
+    <string name="sync_password_on">التشفير مفعّل على هذا الجهاز. يجب أن تكون كلمة المرور نفسها على كل أجهزة المتجر.</string>
+    <string name="sync_password_off">التشفير غير مفعّل. قبل تفعيله زامن كل الأجهزة، ثم اكتب كلمة المرور نفسها عليها.</string>
+    <string name="sync_password_field">كلمة مرور المزامنة (8 أحرف على الأقل، فارغة للإلغاء)</string>
+    <string name="sync_error_plain_rejected">ملف مزامنة غير مشفر، رُفض لأن كلمة مرور المزامنة مفعّلة</string>
+    <string name="sync_error_password_needed">ملفات المزامنة مشفرة. أدخل كلمة مرور المزامنة في إعدادات المزامنة</string>
+    <string name="sync_error_wrong_password">كلمة مرور المزامنة غير صحيحة أو الملف معدَّل</string>
+    <string name="sync_error_password_unreadable">تعذرت قراءة كلمة مرور المزامنة</string>
+</resources>

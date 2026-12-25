@@ -38,6 +38,7 @@ import com.moamen.pos.ui.components.ResponsiveDialog
 import com.moamen.pos.ui.theme.PosPrimary
 import com.moamen.pos.ui.theme.Red600
 import com.moamen.pos.ui.theme.UiSpacing
+import com.moamen.pos.ui.toInputDouble
 import com.moamen.pos.util.Money
 
 // منقول حرفياً من PosScreen.kt (خطة التقسيم، الخطوة 2.3) بلا أي تغيير في الأجسام أو التواقيع.
@@ -122,7 +123,7 @@ fun ItemDiscountDialog(
                 ) {
                     Button(
                         onClick = {
-                            val valNum = discountValueInput.toDoubleOrNull() ?: 0.0
+                            val valNum = discountValueInput.toInputDouble() ?: 0.0
                             onApplyDiscount(discountType, valNum)
                             onDismiss()
                         },
@@ -229,7 +230,7 @@ fun OrderDiscountDialog(
                 ) {
                     Button(
                         onClick = {
-                            val valNum = discountValueInput.toDoubleOrNull() ?: 0.0
+                            val valNum = discountValueInput.toInputDouble() ?: 0.0
                             onApplyDiscount(discountType, valNum)
                             onDismiss()
                         },

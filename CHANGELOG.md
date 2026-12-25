@@ -12,6 +12,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Remaining code review items (25 December 2026)
+- Sync files can be encrypted with a shared sync password (AES-GCM). Set the same password on every device after they are all updated and synced.
+- Sync merge keeps imported customer points and supplier balances, applies only synced tables, and no longer drops a second partial purchase return.
+- Shift close reads and writes in one transaction; login lockout survives an app restart; held invoices keep their tax exemption reason.
+- "1,000" is read correctly in tax rate, customer pricing and promotion forms; batch and expiry fields in the add-product dialog.
+- Not compiled or tested with Gradle.
+
+### Code review fixes (25 December 2026)
+- Backup keeps unit conversions and held-invoice manual prices; automatic backups can be password-encrypted.
+- Cash drawer: returns go to the open shift; invoices of closed shifts cannot be cancelled or edited; expected cash uses categories only; shift close reads the database.
+- Inventory and input: no placeholder stock values; Arabic digits accepted and invalid numbers rejected; batch and expiry fields on purchase lines.
+- Permissions: screen grants and password changes are limited to what the actor holds.
+- Sync: refUuid is filled on export, purchase invoice updates apply, duplicate cancellations are skipped, deletes are limited to synced tables.
+- New cash categories EXPENSE, EXPENSE_VOID, SALE_CANCEL (no schema change). Devices must all run this version before syncing.
+- Not compiled or tested with Gradle.
+
 ### Tablet sales screen
 - Three-column layout (categories, products, invoice) on windows 840dp and wider, with a settings switch. Fixed the cart opening as a bottom sheet for the first frame. Not built or tested with Gradle.
 

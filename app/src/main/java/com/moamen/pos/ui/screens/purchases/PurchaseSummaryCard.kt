@@ -42,9 +42,11 @@ import com.moamen.pos.data.model.PurchaseInvoice
 import com.moamen.pos.data.model.PurchaseItem
 import com.moamen.pos.data.model.PurchasePaymentType
 import com.moamen.pos.ui.icons.CheckCircle
+import com.moamen.pos.ui.isInvalidNumber
 import com.moamen.pos.ui.theme.PosDanger
 import com.moamen.pos.ui.theme.PosPrimary
 import com.moamen.pos.ui.theme.PosSuccess
+import com.moamen.pos.ui.toInputDouble
 import com.moamen.pos.ui.viewmodel.PosViewModel
 import com.moamen.pos.ui.viewmodel.SuppliersViewModel
 import com.moamen.pos.util.Money
@@ -118,7 +120,7 @@ fun PurchaseSummaryCard(
                     modifier = Modifier.weight(1f),
                 )
 
-                val paidNum = uiState.paidAmountInput.toDoubleOrNull() ?: 0.0
+                val paidNum = uiState.paidAmountInput.toInputDouble() ?: 0.0
                 val remainingDebt = (invoiceSubtotal - paidNum).coerceAtLeast(0.0)
 
                 Surface(
@@ -209,7 +211,11 @@ fun PurchaseSummaryCard(
                         Toast.makeText(context, "يرجى إضافة صنف واحد على الأقل!", Toast.LENGTH_SHORT).show()
                         return@Button
                     }
-                    val paid = uiState.paidAmountInput.toDoubleOrNull() ?: 0.0
+                    if (uiState.paidAmountInput.isInvalidNumber()) {
+                        Toast.makeText(context, R.string.input_invalid_number, Toast.LENGTH_LONG).show()
+                        return@Button
+                    }
+                    val paid = uiState.paidAmountInput.toInputDouble() ?: 0.0
 
                     val purchaseItems =
                         uiState.draftItems.map { draft ->

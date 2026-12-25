@@ -287,11 +287,11 @@ class FinancialMathComprehensiveTest {
     fun `test expected cash in drawer formula accounts for all cash flows without double counting`() {
         val cashTransactions =
             listOf(
-                CashTransaction(id = 1, type = "IN", amount = m(500.0), reason = "رصيد عهدة افتتاحي للوردية"),
+                CashTransaction(id = 1, type = "IN", amount = m(500.0), reason = "رصيد عهدة افتتاحي للوردية", category = "OPENING_FLOAT"),
                 CashTransaction(id = 2, type = "SALE", amount = m(1200.0), reason = "مبيعات نقدية"),
                 CashTransaction(id = 3, type = "IN", amount = m(200.0), reason = "إيداع نقدي إضافي"),
-                CashTransaction(id = 4, type = "OUT", amount = m(150.0), reason = "سحب مصروف: شراء منظفات ومطبوعات"),
-                CashTransaction(id = 5, type = "OUT", amount = m(80.0), reason = "استرداد مرتجع مبيعات نقدي"),
+                CashTransaction(id = 4, type = "OUT", amount = m(150.0), reason = "سحب مصروف: شراء منظفات ومطبوعات", category = "EXPENSE"),
+                CashTransaction(id = 5, type = "OUT", amount = m(80.0), reason = "استرداد مرتجع مبيعات نقدي", category = "RETURN"),
                 CashTransaction(id = 6, type = "OUT", amount = m(300.0), reason = "سداد مستحقات للمورد: شركة الألبان"),
             )
 

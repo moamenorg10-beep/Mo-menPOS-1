@@ -1,5 +1,7 @@
 package com.moamen.pos.di
 
+import android.content.Context
+import android.os.SystemClock
 import com.moamen.pos.data.repository.ImportRepository
 import com.moamen.pos.data.repository.KitchenDisplayRepository
 import com.moamen.pos.data.repository.PaymentsRepository
@@ -18,6 +20,7 @@ import com.moamen.pos.ui.viewmodel.ImportViewModel
 import com.moamen.pos.ui.viewmodel.InventoryViewModel
 import com.moamen.pos.ui.viewmodel.KitchenDisplayViewModel
 import com.moamen.pos.ui.viewmodel.KitchenReadyNotifier
+import com.moamen.pos.ui.viewmodel.LoginLockout
 import com.moamen.pos.ui.viewmodel.OrdersViewModel
 import com.moamen.pos.ui.viewmodel.PartiesViewModel
 import com.moamen.pos.ui.viewmodel.PaymentsViewModel
@@ -54,7 +57,15 @@ val appModule =
         single { get<AppContainer>().taxRepository }
         single { get<AppContainer>().pricingRepository }
         single { get<AppContainer>().reportRepository }
-        single { SessionState() }
+        single {
+            SessionState().also {
+                LoginLockout.restore(
+                    androidContext().getSharedPreferences("login_lockout", Context.MODE_PRIVATE),
+                    it.loginAttempts,
+                    SystemClock.elapsedRealtime(),
+                )
+            }
+        }
         single { CartState() }
         single { KitchenReadyNotifier() }
         single { KitchenDisplayRepository(get<AppContainer>().database.posDao()) }

@@ -79,7 +79,7 @@ fun DashboardScreen(
                 "returns" -> user.canAccessReturns
                 "recipe_bom" -> user.canAccessRecipes
                 "shifts" -> user.canAccessShifts
-                "app_settings" -> user.canAccessSettings
+                "app_settings", "printer_settings" -> user.canAccessSettings
                 "user_permissions" -> user.canManageUsers
                 else -> true
             }
@@ -148,7 +148,7 @@ fun DashboardScreen(
                     drawerState = drawerState,
                     scope = scope,
                     uiState = uiState,
-                    onNavigate = onNavigate,
+                    onNavigate = ::navigateWithPermission,
                 )
             },
             containerColor = MaterialTheme.colorScheme.background,

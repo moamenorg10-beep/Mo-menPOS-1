@@ -11,6 +11,14 @@ import java.math.RoundingMode
 /** أقصى ما يُسترد من الفاتورة: التقريب لأعلى لا يُرد (المرحلة 4ج). */
 val Order.refundableTotal: Long get() = totalAmount - roundingAdjustment.coerceAtLeast(0L)
 
+class OrderPointsSnapshot(
+    val totalAmount: Long,
+    val roundingAdjustment: Long,
+    val deliveryFee: Long,
+    val taxAmount: Long,
+    val pointsEarned: Long,
+)
+
 object RefundCalculator {
     fun calculateRefundAmountExcludingTax(
         order: Order,
@@ -18,6 +26,23 @@ object RefundCalculator {
     ): Long {
         val goodsTotal = order.totalAmount - order.roundingAdjustment
         return calculateRefundAmountExcludingTax(goodsTotal, order.deliveryFee, order.taxAmount, refundAmount)
+    }
+
+    /** نقاط الولاء المعكوسة بعد استرداد [refundedTotal] من الفاتورة (تُستعمل في إعادة حساب المزامنة). */
+    fun reversedPoints(
+        order: OrderPointsSnapshot,
+        refundedTotal: Long,
+    ): Long {
+        val basis = (order.totalAmount - order.roundingAdjustment - order.taxAmount - order.deliveryFee).coerceAtLeast(0L)
+        if (basis <= 0L || order.pointsEarned <= 0L) return 0L
+        val refundedNet =
+            calculateRefundAmountExcludingTax(
+                order.totalAmount - order.roundingAdjustment,
+                order.deliveryFee,
+                order.taxAmount,
+                refundedTotal,
+            )
+        return (order.pointsEarned * refundedNet / basis).coerceIn(0L, order.pointsEarned)
     }
 
     /** نفس الحساب من أرقام الطلب مباشرة (تقارير SQL لا تحمّل الطلب كاملاً). */

@@ -1,6 +1,8 @@
 package com.moamen.pos.sync
 
 import androidx.sqlite.db.SupportSQLiteDatabase
+import com.moamen.pos.data.OrderPointsSnapshot
+import com.moamen.pos.data.RefundCalculator
 import com.moamen.pos.data.ReturnSettlement
 import org.json.JSONObject
 
@@ -100,28 +102,48 @@ internal fun SyncMergeEngine.recalculateDerivedBalances(
             UPDATE customers
             SET creditBalance = ?,
             totalOrders = COALESCE((SELECT COUNT(*) FROM orders WHERE customerId = ? AND status != 'CANCELLED' AND deletedAt IS NULL), 0),
-            points = COALESCE((SELECT SUM(pointsEarned - pointsRedeemed) FROM orders WHERE customerId = ? AND status != 'CANCELLED' AND deletedAt IS NULL), 0)
+            points = ?
             WHERE id = ?
             """.trimIndent(),
-            arrayOf<Any>(customerCreditBalance(sqlite, cId), cId, cId, cId),
+            arrayOf<Any>(customerCreditBalance(sqlite, cId), cId, derivedCustomerPoints(sqlite, cId), cId),
         )
     }
 
     // 4. أرصدة الموردين: balance
     for (sId in supplierIds) {
-        sqlite.execSQL(
+        sqlite.execSQL("UPDATE suppliers SET balance = ? WHERE id = ?", arrayOf<Any>(derivedSupplierBalance(sqlite, sId), sId))
+    }
+}
+
+/** رصيد المورد من دفاتره: الفواتير − السداد − المرتجعات غير النقدية. */
+internal fun derivedSupplierBalance(
+    sqlite: SupportSQLiteDatabase,
+    supplierId: Long,
+): Long =
+    sqlite
+        .query(
             """
-            UPDATE suppliers
-            SET balance = (
+            SELECT
                 COALESCE((SELECT SUM(totalAmount - paidAmount) FROM purchase_invoices WHERE supplierId = ? AND paymentStatus != 'CANCELLED' AND deletedAt IS NULL), 0)
                 - COALESCE((SELECT SUM(amount) FROM cash_transactions WHERE category = 'SUPPLIER_PAYMENT' AND type = 'OUT' AND refId = ?), 0)
                 - COALESCE((SELECT SUM(totalAmount) FROM purchase_return_transactions WHERE supplierId = ? AND deletedAt IS NULL AND refundMethod COLLATE NOCASE NOT IN ('نقدي', 'CASH')), 0)
-            )
-            WHERE id = ?
             """.trimIndent(),
-            arrayOf(sId, sId, sId, sId),
-        )
-    }
+            arrayOf<Any>(supplierId, supplierId, supplierId),
+        ).use { if (it.moveToFirst()) it.getLong(0) else 0L }
+
+/** نقاط العميل من فواتيره ناقص ما خصمته المرتجعات. */
+internal fun derivedCustomerPoints(
+    sqlite: SupportSQLiteDatabase,
+    customerId: Long,
+): Long {
+    val fromOrders =
+        sqlite
+            .query(
+                "SELECT COALESCE(SUM(pointsEarned - pointsRedeemed), 0) FROM orders " +
+                    "WHERE customerId = ? AND status != 'CANCELLED' AND deletedAt IS NULL",
+                arrayOf<Any>(customerId),
+            ).use { if (it.moveToFirst()) it.getLong(0) else 0L }
+    return (fromOrders - returnedPoints(sqlite, customerId)).coerceAtLeast(0L)
 }
 
 /**
@@ -163,4 +185,26 @@ private fun customerCreditBalance(
             }
         }
     return creditSales - reversed - payments - creditRefunds
+}
+
+/** النقاط التي خصمتها المرتجعات، حتى لا تعود للعميل بعد المزامنة. */
+private fun returnedPoints(
+    sqlite: SupportSQLiteDatabase,
+    customerId: Long,
+): Long {
+    var reversed = 0L
+    sqlite
+        .query(
+            "SELECT o.totalAmount, o.roundingAdjustment, o.deliveryFee, o.taxAmount, o.pointsEarned, SUM(rt.totalRefundAmount) " +
+                "FROM orders o JOIN return_transactions rt ON rt.orderId = o.id " +
+                "WHERE o.customerId = ? AND o.pointsEarned > 0 AND o.status != 'CANCELLED' " +
+                "AND o.deletedAt IS NULL AND rt.deletedAt IS NULL GROUP BY o.id",
+            arrayOf<Any>(customerId),
+        ).use {
+            while (it.moveToNext()) {
+                val order = OrderPointsSnapshot(it.getLong(0), it.getLong(1), it.getLong(2), it.getLong(3), it.getLong(4))
+                reversed += RefundCalculator.reversedPoints(order, it.getLong(5))
+            }
+        }
+    return reversed
 }

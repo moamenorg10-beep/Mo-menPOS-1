@@ -169,7 +169,7 @@ class Phase8SchemaFreezeTest : StockTestBase() {
 
             // 3. حركة كاش عكسية
             val cashTxList = dao.getAllCashTransactionsSync()
-            val returnCash = cashTxList.find { it.refId == orderId && it.type == "OUT" && it.category == "RETURN" }
+            val returnCash = cashTxList.find { it.refId == orderId && it.type == "OUT" && it.category == "SALE_CANCEL" }
             assertNotNull("يجب تسجيل حركة صرف نقدية لإلغاء الفاتورة", returnCash)
 
             // 4. سجل التدقيق

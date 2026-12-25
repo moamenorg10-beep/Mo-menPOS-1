@@ -1,6 +1,8 @@
 package com.moamen.pos.ui.viewmodel
 
 import android.content.Context
+import com.moamen.pos.R
+import com.moamen.pos.data.ReturnSettlement
 import com.moamen.pos.data.computeReturnableQuantities
 import com.moamen.pos.data.model.AppResult
 import com.moamen.pos.data.model.Order
@@ -86,6 +88,11 @@ internal class OrderOperations(
             return
         }
         scope.launch {
+            val saleShiftId = repository.getSaleById(orderId)?.shiftId
+            if (saleShiftId != null && saleShiftId != repository.getActiveShiftSync()?.id) {
+                onResult(false, context.getString(R.string.closed_shift_invoice))
+                return@launch
+            }
             when (val result = repository.cancelOrder(orderId, reason, currentUserId())) {
                 is AppResult.Success -> {
                     if (result.value) {
@@ -118,6 +125,17 @@ internal class OrderOperations(
             try {
                 if (itemsToReturn.isEmpty() || itemsToReturn.all { it.second <= 0L }) {
                     onResult(false, "يرجى تحديد صنف واحد على الأقل لإرجاعه بكمية أكبر من صفر", null, null)
+                    return@launch
+                }
+
+                if (ReturnSettlement.isCustomerCreditRefund(refundMethod) && (order.customerId ?: 0L) <= 0L) {
+                    onResult(false, context.getString(R.string.return_credit_needs_customer), null, null)
+                    return@launch
+                }
+                if (ReturnSettlement.isCashRefund(refundMethod) && order.shiftId != null &&
+                    repository.getActiveShiftSync() == null
+                ) {
+                    onResult(false, context.getString(R.string.return_cash_needs_shift), null, null)
                     return@launch
                 }
 

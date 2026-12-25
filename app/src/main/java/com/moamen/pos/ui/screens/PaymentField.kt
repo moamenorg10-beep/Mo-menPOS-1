@@ -26,14 +26,15 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.moamen.pos.R
 import com.moamen.pos.ui.theme.PosPrimary
+import com.moamen.pos.ui.toInputDouble
 import com.moamen.pos.util.AppLog
 import com.moamen.pos.util.Money
 
 internal fun parseQirsh(text: String): Long? {
     if (text.isBlank()) return 0L
-    if (Money.parseDouble(text) == null) return null
+    val value = text.toInputDouble() ?: return null
     return try {
-        Money.fromPounds(text)
+        Money.fromPounds(value)
     } catch (exception: ArithmeticException) {
         AppLog.w("PaymentField", "Invalid payment amount", exception)
         null

@@ -51,6 +51,7 @@ import com.moamen.pos.ui.components.SearchableDropdown
 import com.moamen.pos.ui.icons.Delete
 import com.moamen.pos.ui.screens.barcode.BarcodeInputField
 import com.moamen.pos.ui.theme.PosDanger
+import com.moamen.pos.ui.toInputDouble
 import com.moamen.pos.ui.viewmodel.ProductsViewModel
 import com.moamen.pos.util.Money
 import com.moamen.pos.util.Qty
@@ -98,11 +99,11 @@ internal fun VariantEditorDialog(
         }
     }
 
-    val priceValid = priceText.isBlank() || (priceText.toDoubleOrNull()?.let { it >= 0.0 } == true)
+    val priceValid = priceText.isBlank() || (priceText.toInputDouble()?.let { it >= 0.0 } == true)
     val wholesalePriceValid =
-        wholesalePriceText.isBlank() || (wholesalePriceText.toDoubleOrNull()?.let { it >= 0.0 } == true)
-    val linkValid = !linkToStock || (linkedItemId != null && (linkedQtyText.toDoubleOrNull() ?: 0.0) > 0.0)
-    val linesValid = lines.all { (it.qtyText.toDoubleOrNull() ?: 0.0) > 0.0 }
+        wholesalePriceText.isBlank() || (wholesalePriceText.toInputDouble()?.let { it >= 0.0 } == true)
+    val linkValid = !linkToStock || (linkedItemId != null && (linkedQtyText.toInputDouble() ?: 0.0) > 0.0)
+    val linesValid = lines.all { (it.qtyText.toInputDouble() ?: 0.0) > 0.0 }
     val hasDeduction = if (mode == VariantStockMode.OWN_RECIPE) lines.isNotEmpty() || linkToStock else true
     val canSave =
         name.isNotBlank() &&
@@ -227,7 +228,7 @@ internal fun VariantEditorDialog(
                                         onValueChange = { lines[index] = line.copy(qtyText = it) },
                                         modifier = Modifier.width(96.dp),
                                         singleLine = true,
-                                        isError = (line.qtyText.toDoubleOrNull() ?: 0.0) <= 0.0,
+                                        isError = (line.qtyText.toInputDouble() ?: 0.0) <= 0.0,
                                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                                     )
                                     IconButton(onClick = { lines.removeAt(index) }) {
@@ -270,7 +271,7 @@ internal fun VariantEditorDialog(
                                             pickQty = ""
                                         }
                                     },
-                                    enabled = pickItemId != null && (pickQty.toDoubleOrNull() ?: 0.0) > 0.0,
+                                    enabled = pickItemId != null && (pickQty.toInputDouble() ?: 0.0) > 0.0,
                                 ) { Text(stringResource(R.string.common_add)) }
                             }
                         }
@@ -320,7 +321,7 @@ internal fun VariantEditorDialog(
                                     value = linkedQtyText,
                                     onValueChange = { linkedQtyText = it },
                                     label = { Text(stringResource(R.string.variant_editor_dialog_7)) },
-                                    isError = (linkedQtyText.toDoubleOrNull() ?: 0.0) <= 0.0,
+                                    isError = (linkedQtyText.toInputDouble() ?: 0.0) <= 0.0,
                                     modifier = Modifier.fillMaxWidth(),
                                     singleLine = true,
                                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
@@ -341,11 +342,11 @@ internal fun VariantEditorDialog(
                 enabled = canSave,
                 onClick = {
                     saving = true
-                    val price = priceText.toDoubleOrNull()?.let { Money.fromPounds(it) }
-                    val wholesalePrice = wholesalePriceText.toDoubleOrNull()?.let { Money.fromPounds(it) }
+                    val price = priceText.toInputDouble()?.let { Money.fromPounds(it) }
+                    val wholesalePrice = wholesalePriceText.toInputDouble()?.let { Money.fromPounds(it) }
                     val recipeLines =
                         if (mode == VariantStockMode.OWN_RECIPE) {
-                            lines.map { it.stockItemId to Qty.fromDouble(it.qtyText.toDoubleOrNull() ?: 0.0) }
+                            lines.map { it.stockItemId to Qty.fromDouble(it.qtyText.toInputDouble() ?: 0.0) }
                         } else {
                             emptyList()
                         }
@@ -357,7 +358,7 @@ internal fun VariantEditorDialog(
                         price = price,
                         stockMode = mode,
                         linkedStockItemId = if (linkToStock) linkedItemId else null,
-                        linkedStockItemQty = Qty.fromDouble(linkedQtyText.toDoubleOrNull() ?: 0.0),
+                        linkedStockItemQty = Qty.fromDouble(linkedQtyText.toInputDouble() ?: 0.0),
                         recipeLines = recipeLines,
                         wholesalePrice = wholesalePrice,
                     ) { ok, message ->

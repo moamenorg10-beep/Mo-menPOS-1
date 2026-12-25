@@ -181,6 +181,7 @@ fun CreateReturnTab(
                 selectedReason = selectedReason,
                 customReason = customReason,
                 refundMethod = refundMethod,
+                allowCustomerCredit = (order.customerId ?: 0L) > 0L,
                 shouldRestockBOM = shouldRestockBOM,
                 onSelectedReasonChange = { selectedReason = it },
                 onCustomReasonChange = { customReason = it },

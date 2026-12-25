@@ -33,6 +33,8 @@ class PurchasesScreenState {
     var selectedStockItemForAdd by mutableStateOf<StockItem?>(null)
     var itemQuantityInput by mutableStateOf("")
     var itemCostInput by mutableStateOf("")
+    var itemBatchInput by mutableStateOf("")
+    var itemExpiryInput by mutableStateOf("")
     var selectedPurchaseUnit by mutableStateOf<UnitConversion?>(null)
     var showQuickAddSupplierDialog by mutableStateOf(false)
     var showQuickAddIngredientDialog by mutableStateOf(false)

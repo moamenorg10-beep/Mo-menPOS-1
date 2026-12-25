@@ -44,6 +44,7 @@ import com.moamen.pos.ui.components.FullScreenWindow
 import com.moamen.pos.ui.theme.PosDanger
 import com.moamen.pos.ui.theme.PosPrimary
 import com.moamen.pos.ui.theme.PosSuccess
+import com.moamen.pos.ui.toInputDouble
 import com.moamen.pos.util.Money
 
 @Composable
@@ -55,7 +56,7 @@ fun PaySupplierDebtDialog(
 ) {
     var amountInput by remember { mutableStateOf(if (supplier.balance > 0L) Money.toPounds(supplier.balance).toString() else "") }
     var notesInput by rememberSaveable { mutableStateOf("") }
-    val paymentAmount = amountInput.toDoubleOrNull()
+    val paymentAmount = amountInput.toInputDouble()
 
     FullScreenWindow(
         onDismissRequest = onDismiss,

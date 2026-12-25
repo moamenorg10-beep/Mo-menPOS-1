@@ -21,7 +21,7 @@ internal fun CashExpenseReports.cashCategoryLabel(
             "مبيعات"
         }
 
-        CashCategory.RETURN -> {
+        CashCategory.RETURN, CashCategory.SALE_CANCEL -> {
             "مرتجع / إلغاء فاتورة"
         }
 

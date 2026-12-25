@@ -68,11 +68,13 @@ import com.moamen.pos.ui.icons.Add
 import com.moamen.pos.ui.icons.ArrowBack
 import com.moamen.pos.ui.icons.ArrowDownward
 import com.moamen.pos.ui.icons.ArrowUpward
+import com.moamen.pos.ui.isInvalidNumber
 import com.moamen.pos.ui.theme.Green300
 import com.moamen.pos.ui.theme.PosDanger
 import com.moamen.pos.ui.theme.PosPrimary
 import com.moamen.pos.ui.theme.PosSuccess
 import com.moamen.pos.ui.theme.Red300
+import com.moamen.pos.ui.toInputDouble
 import com.moamen.pos.ui.viewmodel.PosViewModel
 import com.moamen.pos.ui.viewmodel.ShiftsViewModel
 import com.moamen.pos.util.AppDateFormatter
@@ -97,6 +99,7 @@ fun CashDrawerScreen(
     var showAdjustmentDialog by rememberSaveable { mutableStateOf(false) }
     var adjustmentType by rememberSaveable { mutableStateOf("IN") }
     var amountInput by rememberSaveable { mutableStateOf("") }
+    var isSaving by remember { mutableStateOf(false) }
     var reasonInput by rememberSaveable { mutableStateOf("") }
 
     val sdf = remember { AppDateFormatter("yyyy/MM/dd HH:mm", Locale.forLanguageTag("ar")) }
@@ -373,14 +376,20 @@ fun CashDrawerScreen(
                             Spacer(modifier = Modifier.width(8.dp))
                             Button(
                                 onClick = {
-                                    val amt = amountInput.toDoubleOrNull() ?: 0.0
-                                    if (amt.isFinite() && amt > 0) {
+                                    if (amountInput.isInvalidNumber()) {
+                                        Toast.makeText(context, R.string.input_invalid_number, Toast.LENGTH_LONG).show()
+                                        return@Button
+                                    }
+                                    val amt = amountInput.toInputDouble() ?: 0.0
+                                    if (amt.isFinite() && amt > 0 && !isSaving) {
                                         overrideGate.run(setOf(ActionPermission.CASH_MOVEMENT)) {
+                                            isSaving = true
                                             shiftsViewModel.addCashAdjustment(
                                                 type = adjustmentType,
                                                 amount = amt,
                                                 reason = reasonInput.ifBlank { if (adjustmentType == "IN") "توريد نقد" else "صرف نقد" },
                                             ) { success, message ->
+                                                isSaving = false
                                                 Toast.makeText(context, message, Toast.LENGTH_LONG).show()
                                                 if (success) {
                                                     showAdjustmentDialog = false

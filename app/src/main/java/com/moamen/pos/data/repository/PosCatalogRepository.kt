@@ -1,5 +1,7 @@
 package com.moamen.pos.data.repository
 
+import androidx.room.RoomDatabase
+import androidx.room.withTransaction
 import com.moamen.pos.data.ZReportDetails
 import com.moamen.pos.data.dao.PosDao
 import com.moamen.pos.data.model.AuditAction
@@ -33,6 +35,19 @@ import kotlinx.coroutines.flow.Flow
 open class PosCatalogRepository(
     protected val dao: PosDao,
 ) {
+    /** يضبطها AppContainer؛ بدونها (اختبارات بلا قاعدة) تُنفَّذ الكتلة مباشرة. */
+    var database: RoomDatabase? = null
+
+    suspend fun <T> inTransaction(block: suspend () -> T): T = database?.withTransaction { block() } ?: block()
+
+    /** سبب الإعفاء الضريبي المسجَّل وقت البيع، أو فارغ. */
+    suspend fun taxExemptReasonOf(orderId: Long): String =
+        dao
+            .getAuditLogForEntity(AuditEntity.ORDER, orderId)
+            .firstOrNull { it.action == AuditAction.TAX_EXEMPT }
+            ?.details
+            .orEmpty()
+
     suspend fun loadZReportDetails(shift: Shift): ZReportDetails = dao.loadZReportDetails(shift)
 
     fun getProductsByCategory(categoryId: Long): Flow<List<Product>> = dao.getProductsByCategory(categoryId)
@@ -354,4 +369,15 @@ open class PosCatalogRepository(
             before = before.orEmpty(),
             after = after.orEmpty(),
         )
+
+    // قراءة مباشرة من القاعدة (إغلاق الوردية وفحص تعديل الفواتير)
+    suspend fun getSaleById(orderId: Long) = dao.getOrderById(orderId)
+
+    suspend fun readAllOrders() = dao.getAllOrdersSync()
+
+    suspend fun readAllReturns() = dao.getAllReturnTransactionsSync()
+
+    suspend fun readAllExpenses() = dao.getAllExpensesSync()
+
+    suspend fun readAllCash() = dao.getAllCashTransactionsSync()
 }

@@ -124,7 +124,9 @@ class AutoBackupWorker(
                 applicationContext as? PosApplication
                     ?: error("AutoBackupWorker requires PosApplication.")
             val backupData = app.container.posRepository.exportFullBackupData()
-            val json = BackupHelper.createFullBackupJson(backupData)
+            val plain = BackupHelper.createFullBackupJson(backupData)
+            val password = AutoBackupPassword.load(applicationContext)
+            val json = if (password == null) plain else BackupCrypto.encrypt(plain, password)
             val fileName = "$BACKUP_FILE_PREFIX${AppDateFormatter("yyyyMMdd_HHmmss", Locale.US).format(Date())}.json"
             // المجلد الذي اختاره المستخدم كان يُحوَّل إلى اسم مجلد داخل ذاكرة التطبيق الخاصة (لا يصل إليها المستخدم وتُحذف
             // مع إزالة التطبيق)، فلا تُكتب النسخة أبداً في المسار المختار. الآن تُكتب فيه فعلاً عبر Storage Access Framework،
@@ -141,6 +143,12 @@ class AutoBackupWorker(
             Result.success()
         } catch (e: CancellationException) {
             throw e
+        } catch (e: java.security.GeneralSecurityException) {
+            AppLog.w("AutoBackupWorker", "automatic backup failed: ${e.javaClass.simpleName}")
+            Result.retry()
+        } catch (e: BackupCryptoException) {
+            AppLog.w("AutoBackupWorker", "automatic backup failed: ${e.javaClass.simpleName}")
+            Result.retry()
         } catch (e: java.io.IOException) {
             AppLog.w("AutoBackupWorker", "automatic backup failed: ${e.javaClass.simpleName}")
             Result.retry()

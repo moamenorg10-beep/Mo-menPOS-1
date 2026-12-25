@@ -81,6 +81,7 @@ internal fun appendCatalogPeopleBackupSections(
         obj.put("kitchenSentAt", item.kitchenSentAt ?: JSONObject.NULL)
         obj.put("kitchenReadyAt", item.kitchenReadyAt ?: JSONObject.NULL)
         obj.put("kitchenCancelledAt", item.kitchenCancelledAt ?: JSONObject.NULL)
+        obj.put("manualUnitPrice", item.manualUnitPrice ?: JSONObject.NULL)
         heldInvoiceItemsArr.put(obj)
     }
     root.put("heldInvoiceItems", heldInvoiceItemsArr)

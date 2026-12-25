@@ -1,5 +1,6 @@
 package com.moamen.pos.ui.viewmodel
 
+import android.widget.Toast
 import com.moamen.pos.R
 import com.moamen.pos.data.model.AutoPricing
 import com.moamen.pos.data.model.CartItem
@@ -121,6 +122,7 @@ internal fun CartOperations.restoreHeldInvoice(
         // الاسترجاع يلغي وضع التعديل؛ وإلا كان الدفع التالي سيستبدل الفاتورة القديمة بمحتوى المعلقة
         _editingOrderId.value = null
         _redeemedPoints.value = 0
+        state.clearTaxExempt()
         _orderType.value = details.heldInvoice.orderType
         _deliveryFee.value = details.heldInvoice.deliveryFee
         _orderDiscountType.value = details.heldInvoice.discountType
@@ -169,6 +171,10 @@ internal fun CartOperations.loadOrderForEdit(
     // تعديل فاتورة مدفوعة عملية حساسة: صلاحية «تعديل فاتورة» أو إذن مدير لهذه الفاتورة (يُفحص هنا لا في الواجهة فقط)
     if (!permissions.authorize(ActionPermission.INVOICE_EDIT, order.id)) return
     scope.launch {
+        if (order.shiftId != null && order.shiftId != repository.getActiveShiftSync()?.id) {
+            Toast.makeText(context, R.string.closed_shift_invoice, Toast.LENGTH_LONG).show()
+            return@launch
+        }
         val newCart = cartItemsForEdit(order)
         state.wholesale.value = false
         _cart.value = newCart
@@ -176,7 +182,15 @@ internal fun CartOperations.loadOrderForEdit(
         _customerAddress.value = order.customerAddress
         _orderDiscountType.value = order.discountType
         _orderDiscountValue.value = order.discountValue
-        _redeemedPoints.value = 0
+        // النقاط المستبدلة تبقى مرتبطة بالخصم: ترجع للعميل بإلغاء القديمة وتُخصم ثانية عند الحفظ
+        _redeemedPoints.value = order.pointsRedeemed
+        state.clearTaxExempt()
+        if (order.taxExempt) {
+            state.taxExempt.value = true
+            state.taxExemptReason.value =
+                repository.taxExemptReasonOf(order.id).ifBlank { context.getString(R.string.tax_exempt_kept_reason) }
+            state.taxExemptApproved.value = permissions.can(ActionPermission.TAX_EXEMPT)
+        }
         _orderType.value = order.orderType
         _deliveryFee.value = order.deliveryFee
         state.tableNumber.value = order.tableNumber
@@ -187,7 +201,8 @@ internal fun CartOperations.loadOrderForEdit(
             } else {
                 null
             }
-        _selectedCustomer.value = cust
+        // رصيد العرض يشمل نقاط هذه الفاتورة حتى يمكن إعادة استبدالها
+        _selectedCustomer.value = cust?.let { it.copy(points = it.points + order.pointsRedeemed) }
         _editingOrderId.value = order.id
         onSuccess()
     }

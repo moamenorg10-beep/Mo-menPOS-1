@@ -25,6 +25,10 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
@@ -52,6 +56,7 @@ fun InventoryWasteDialog(
     uiState: InventoryScreenState,
     viewModel: InventoryViewModel,
 ) {
+    var saving by remember { mutableStateOf(false) }
     val overrideGate = rememberOverrideGate()
     overrideGate.Host()
     val context = LocalContext.current
@@ -127,9 +132,11 @@ fun InventoryWasteDialog(
                                         Toast.makeText(context, "اكتب سبب الهالك.", Toast.LENGTH_SHORT).show()
                                     }
 
-                                    else -> {
+                                    !saving -> {
                                         overrideGate.run(setOf(ActionPermission.STOCK_ADJUST)) {
+                                            saving = true
                                             viewModel.recordWaste(ing.id, qty, uiState.wasteReasonText) { success ->
+                                                saving = false
                                                 Toast
                                                     .makeText(
                                                         context,

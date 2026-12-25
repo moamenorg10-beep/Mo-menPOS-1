@@ -73,6 +73,7 @@ internal class AppSettingsStore(
     }
 
     fun updatePrinterSettings(settings: PrinterSettings) {
+        if (!permissions.has(Permission.SETTINGS)) return
         _printerSettings.value = settings
         scope.launch(AppDispatchers.io) {
             PrinterConfigManager.saveSettings(context, settings)

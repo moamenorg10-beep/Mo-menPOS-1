@@ -8,6 +8,7 @@ import com.moamen.pos.data.repository.TaxRateOutcome
 import com.moamen.pos.data.repository.TaxRepository
 import com.moamen.pos.domain.pricing.TaxKinds
 import com.moamen.pos.domain.pricing.TaxRateSpec
+import com.moamen.pos.ui.toInputDouble
 import com.moamen.pos.util.Money
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -56,7 +57,7 @@ class TaxRatesViewModel(
         kind: String,
         text: String,
     ): Long? {
-        val number = Money.parseDouble(text)?.takeIf { it.isFinite() && it >= 0.0 } ?: return null
+        val number = text.toInputDouble()?.takeIf { it.isFinite() && it >= 0.0 } ?: return null
         return when (kind) {
             TaxKinds.FIXED -> if (number <= MAX_FIXED_POUNDS) Money.fromPounds(number) else null
             else -> if (number <= MAX_PERCENT) TaxRateSpec.percentToBasisPoints(number) else null

@@ -26,6 +26,10 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
@@ -40,8 +44,10 @@ import androidx.compose.ui.unit.sp
 import com.moamen.pos.R
 import com.moamen.pos.ui.components.FullScreenWindow
 import com.moamen.pos.ui.components.StockCategoryField
+import com.moamen.pos.ui.isInvalidNumber
 import com.moamen.pos.ui.screens.barcode.BarcodeInputField
 import com.moamen.pos.ui.theme.PosPrimary
+import com.moamen.pos.ui.toInputDouble
 import com.moamen.pos.ui.viewmodel.InventoryViewModel
 import com.moamen.pos.util.AppSettings
 
@@ -55,6 +61,7 @@ fun InventoryAddDialog(
 ) {
     val context = LocalContext.current
     val resources = LocalResources.current
+    var saving by remember { mutableStateOf(false) }
 
     FullScreenWindow(
         onDismissRequest = { uiState.showAddDialog = false },
@@ -206,16 +213,22 @@ fun InventoryAddDialog(
                         Spacer(modifier = Modifier.width(8.dp))
                         Button(
                             onClick = {
-                                if (uiState.nameInput.isNotBlank()) {
+                                if (listOf(uiState.costInput, uiState.stockInput, uiState.alertInput).any { it.isInvalidNumber() }) {
+                                    Toast.makeText(context, R.string.input_invalid_number, Toast.LENGTH_LONG).show()
+                                    return@Button
+                                }
+                                if (uiState.nameInput.isNotBlank() && !saving) {
+                                    saving = true
                                     viewModel.addIngredient(
                                         name = uiState.nameInput.trim(),
                                         unit = uiState.unitInput.trim().ifBlank { "وحدة" },
-                                        costPerUnit = uiState.costInput.toDoubleOrNull() ?: 0.05,
-                                        stockQuantity = uiState.stockInput.toDoubleOrNull() ?: 100.0,
-                                        minStockAlert = uiState.alertInput.toDoubleOrNull() ?: 20.0,
+                                        costPerUnit = uiState.costInput.toInputDouble() ?: 0.0,
+                                        stockQuantity = uiState.stockInput.toInputDouble() ?: 0.0,
+                                        minStockAlert = uiState.alertInput.toInputDouble() ?: 0.0,
                                         category = uiState.categoryInput,
                                         barcode = uiState.barcodeInput,
                                     ) { result ->
+                                        saving = false
                                         if (result.isSuccess) {
                                             uiState.showAddDialog = false
                                             uiState.nameInput = ""

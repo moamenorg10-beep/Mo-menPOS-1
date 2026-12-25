@@ -11,6 +11,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.res.stringResource
 import com.moamen.pos.R
 import com.moamen.pos.ui.components.FullScreenAlert
+import com.moamen.pos.ui.toInputDouble
 import com.moamen.pos.util.Money
 
 /** إدخال سعر جديد للبند؛ [onSave] بالقرش، وnull يعيد السعر الأصلي. */
@@ -20,7 +21,7 @@ fun PriceOverrideDialog(
     onDismiss: () -> Unit,
 ) {
     var text by rememberSaveable { mutableStateOf("") }
-    val price = Money.parseDouble(text)?.takeIf { it.isFinite() && it >= 0.0 }
+    val price = text.toInputDouble()?.takeIf { it.isFinite() && it >= 0.0 }
     FullScreenAlert(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.price_override_button)) },

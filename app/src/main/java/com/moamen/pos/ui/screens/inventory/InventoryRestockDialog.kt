@@ -44,6 +44,7 @@ import com.moamen.pos.ui.screens.Host
 import com.moamen.pos.ui.screens.rememberOverrideGate
 import com.moamen.pos.ui.theme.PosPrimary
 import com.moamen.pos.ui.theme.PosSuccess
+import com.moamen.pos.ui.toInputDouble
 import com.moamen.pos.ui.viewmodel.InventoryViewModel
 import com.moamen.pos.util.AppSettings
 import com.moamen.pos.util.Qty
@@ -142,8 +143,8 @@ fun InventoryRestockDialog(
                         Spacer(modifier = Modifier.width(8.dp))
                         Button(
                             onClick = {
-                                val amount = uiState.restockAmountText.toDoubleOrNull() ?: 0.0
-                                val cost = uiState.restockCostText.toDoubleOrNull() ?: 0.0
+                                val amount = uiState.restockAmountText.toInputDouble() ?: 0.0
+                                val cost = uiState.restockCostText.toInputDouble() ?: 0.0
                                 if (amount.isFinite() && amount > 0.0 && cost.isFinite() && cost >= 0.0) {
                                     overrideGate.run(setOf(ActionPermission.STOCK_ADJUST)) {
                                         viewModel.restockIngredient(ing.id, amount, cost) { success ->

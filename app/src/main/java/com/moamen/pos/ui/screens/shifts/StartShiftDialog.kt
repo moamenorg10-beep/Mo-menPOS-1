@@ -39,6 +39,7 @@ import com.moamen.pos.R
 import com.moamen.pos.ui.components.FullScreenWindow
 import com.moamen.pos.ui.icons.Close
 import com.moamen.pos.ui.theme.PosPrimary
+import com.moamen.pos.ui.toInputDouble
 import com.moamen.pos.util.Money
 
 // =============================================================================
@@ -54,9 +55,9 @@ fun StartShiftDialog(
     requireOpeningCash: Boolean = false,
 ) {
     var cashierName by rememberSaveable { mutableStateOf(defaultCashier) }
-    var openingCashText by rememberSaveable { mutableStateOf("500") }
+    var openingCashText by rememberSaveable { mutableStateOf("") }
     var notes by rememberSaveable { mutableStateOf("") }
-    val openingCash = Money.parseDouble(openingCashText)
+    val openingCash = openingCashText.toInputDouble()
     val isOpeningCashValid = openingCash?.let { it.isFinite() && it >= 0.0 && (!requireOpeningCash || it > 0.0) } == true
 
     FullScreenWindow(onDismissRequest = onDismiss) {

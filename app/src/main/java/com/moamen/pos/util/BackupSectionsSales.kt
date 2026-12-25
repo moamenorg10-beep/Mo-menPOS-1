@@ -264,6 +264,7 @@ internal fun readHeldInvoiceItems(root: JSONObject): MutableList<HeldInvoiceItem
                     kitchenSentAt = optLongOrNull(obj, "kitchenSentAt"),
                     kitchenReadyAt = optLongOrNull(obj, "kitchenReadyAt"),
                     kitchenCancelledAt = optLongOrNull(obj, "kitchenCancelledAt"),
+                    manualUnitPrice = optLongOrNull(obj, "manualUnitPrice"),
                 ),
             )
         }

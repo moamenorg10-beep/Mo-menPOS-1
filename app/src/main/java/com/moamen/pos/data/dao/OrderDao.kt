@@ -432,6 +432,8 @@ interface OrderDao :
     ): Boolean {
         val order = getOrderById(orderId) ?: return false
         if (order.status != OrderStatus.COMPLETED) return false
+        // فاتورة وردية مغلقة لا تُلغى ولا تُعدَّل (جرد الدرج يفسد)؛ استعمل المرتجع
+        if (order.shiftId != null && order.shiftId != currentOpenShiftId()) return false
 
         val cancelledAt = System.currentTimeMillis()
         markOrderCancelled(orderId, cancelledAt, cancelledBy, reason)
@@ -449,7 +451,6 @@ interface OrderDao :
                 ) { "restock_failed:${line.stockItemId}" }
             }
         }
-
         val cancelCashPortion = order.paymentSplit().cash
         if (cancelCashPortion > 0L) {
             insertCashTransaction(
@@ -458,7 +459,7 @@ interface OrderDao :
                     amount = cancelCashPortion,
                     reason = "إلغاء فاتورة #${order.orderNumber} - $reason",
                     timestamp = cancelledAt,
-                    category = CashCategory.RETURN,
+                    category = CashCategory.SALE_CANCEL,
                     refId = orderId,
                     userId = cancelledBy,
                 ),

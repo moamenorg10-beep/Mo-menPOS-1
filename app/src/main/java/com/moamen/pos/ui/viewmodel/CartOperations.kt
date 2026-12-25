@@ -380,6 +380,12 @@ internal class CartOperations(
         _editingOrderId.value = null
         state.lastAddedLineId.value = null
         state.clearTaxExempt()
+        // لا ينتقل العميل أو التوصيل للفاتورة التالية
+        _selectedCustomer.value = null
+        _customerPhone.value = ""
+        _customerAddress.value = ""
+        _deliveryFee.value = DEFAULT_DELIVERY_FEE
+        _orderType.value = OrderType.DINE_IN
         state.tableNumber.value = null
         state.prepSecondsOverride.value = null
         state.wholesale.value = false

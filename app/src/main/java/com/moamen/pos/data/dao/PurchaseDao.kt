@@ -113,6 +113,7 @@ interface PurchaseDao :
 
         val items = getPurchaseItemsForInvoiceSync(invoiceId)
         for (item in items) {
+            reverseAverageCost(item.stockItemId, item.quantity, item.unitCostMilli)
             stockOut(
                 itemId = item.stockItemId,
                 qty = item.quantity,
@@ -203,6 +204,24 @@ interface PurchaseDao :
             }
         if (totalRefund <= 0L) return -1L
 
+        // الفحص لكل بند، والنقد المسترد لا يتجاوز ما دُفع فعلاً
+        val previousReturns = getPurchaseReturnsForInvoiceSync(invoiceId)
+        val returnedByLine =
+            previousReturns
+                .flatMap { getPurchaseReturnItemsSync(it.id) }
+                .groupBy { it.purchaseItemId }
+                .mapValues { (_, rows) -> rows.sumOf { it.quantity } }
+        if (returnedQuantities.any { (id, qty) -> qty > 0L && qty > items.getValue(id).quantity - (returnedByLine[id] ?: 0L) }) {
+            return -1L
+        }
+        val isCash = { m: String -> m.contains("نقد") || m.equals("CASH", ignoreCase = true) }
+        val cashRefund = isCash(refundMethod)
+        val cashReturned =
+            previousReturns
+                .filter { isCash(it.refundMethod) }
+                .sumOf { it.totalAmount }
+        if (cashRefund && totalRefund > invoice.paidAmount - cashReturned) return -1L
+
         for ((itemId, returnQty) in returnedQuantities) {
             if (returnQty <= 0L) continue
             val item = items[itemId] ?: continue
@@ -260,7 +279,7 @@ interface PurchaseDao :
                 },
         )
 
-        if (refundMethod.contains("نقد", ignoreCase = true) || refundMethod.equals("CASH", ignoreCase = true)) {
+        if (cashRefund) {
             insertCashTransaction(
                 CashTransaction(
                     type = CashTxType.IN,

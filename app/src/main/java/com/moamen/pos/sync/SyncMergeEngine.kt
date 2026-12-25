@@ -3,6 +3,7 @@ package com.moamen.pos.sync
 import android.content.ContentValues
 import androidx.sqlite.db.SupportSQLiteDatabase
 import com.moamen.pos.data.AppDatabase
+import com.moamen.pos.data.SyncPolicy
 import com.moamen.pos.data.model.*
 import org.json.JSONArray
 import org.json.JSONObject
@@ -284,8 +285,11 @@ class SyncMergeEngine(
         try {
             sqlite.beginTransaction()
             try {
+                val openings = captureOpeningBalances(sqlite)
                 for (item in sortedItems) {
                     val tableName = item.optString("tableName", "")
+                    // اسم الجدول من ملف خارجي: لا يُستعمل في أي استعلام إلا إن كان متزامناً معروفاً
+                    if (tableName !in SyncPolicy.tables) continue
                     val rowUuid = item.optString("rowUuid", "")
                     val isDeleted = item.optBoolean("deleted", false)
 
@@ -353,6 +357,7 @@ class SyncMergeEngine(
                     customerIds = affectedCustomerIds,
                     supplierIds = affectedSupplierIds,
                 )
+                restoreOpeningBalances(sqlite, openings, affectedCustomerIds, affectedSupplierIds)
 
                 // تحديث مؤشر الجهاز المرسل
                 updateSyncPeer(sqlite, incomingDeviceId, batchNo)

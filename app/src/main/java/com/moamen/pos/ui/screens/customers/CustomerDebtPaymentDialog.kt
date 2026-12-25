@@ -50,6 +50,7 @@ import com.moamen.pos.ui.icons.QrCode
 import com.moamen.pos.ui.theme.PosDanger
 import com.moamen.pos.ui.theme.PosPrimary
 import com.moamen.pos.ui.theme.PosSuccess
+import com.moamen.pos.ui.toInputDouble
 import com.moamen.pos.util.Money
 
 /** نافذة سداد دين عميل: مبلغ (جنيه) + طريقة الدفع. التحقق النهائي في PosDao.executeCustomerPaymentTransaction. */
@@ -66,11 +67,11 @@ fun CustomerDebtPaymentDialog(
     var method by rememberSaveable { mutableStateOf("نقدي") }
     val amount: Long? =
         remember(amountText) {
-            if (amountText.isBlank() || Money.parseDouble(amountText) == null) {
+            if (amountText.isBlank() || amountText.toInputDouble() == null) {
                 null
             } else {
                 try {
-                    Money.fromPounds(amountText)
+                    Money.fromPounds(amountText.toInputDouble() ?: 0.0)
                 } catch (e: ArithmeticException) {
                     null
                 }

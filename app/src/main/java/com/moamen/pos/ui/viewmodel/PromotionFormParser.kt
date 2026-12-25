@@ -5,6 +5,7 @@ import com.moamen.pos.data.model.PromotionEntity
 import com.moamen.pos.data.model.PromotionItemEntity
 import com.moamen.pos.data.model.PromotionQuantityModes
 import com.moamen.pos.domain.pricing.TaxRateSpec
+import com.moamen.pos.ui.toInputDouble
 import com.moamen.pos.util.Money
 import com.moamen.pos.util.Qty
 import java.time.LocalDate
@@ -39,7 +40,7 @@ internal fun toHeader(form: PromotionForm): PromotionEntity? {
 /** فارغ = صفر، وغير الصالح = null. */
 private fun milliOf(text: String): Long? {
     if (text.isBlank()) return 0L
-    return Money.parseDouble(text)?.takeIf { it.isFinite() && it > 0.0 }?.let(Qty::fromDouble)
+    return text.toInputDouble()?.takeIf { it.isFinite() && it > 0.0 }?.let(Qty::fromDouble)
 }
 
 private fun parseDay(text: String): LocalDate? = runCatching { LocalDate.parse(text) }.getOrNull()
@@ -84,7 +85,7 @@ private fun quantityMode(
 /** null إن لم يُحدَّد هدف واحد (منتج أو تصنيف) أو كانت القيمة غير صالحة. */
 private fun validNumber(form: PromotionForm): Double? {
     val oneTarget = (form.productId == null) != (form.categoryId == null)
-    val number = Money.parseDouble(form.value)?.takeIf { it.isFinite() && it >= 0.0 }
+    val number = form.value.toInputDouble()?.takeIf { it.isFinite() && it >= 0.0 }
     val outOfRange = form.isPercent && number != null && (number <= 0.0 || number > MAX_PERCENT)
     return number.takeIf { oneTarget && !outOfRange }
 }

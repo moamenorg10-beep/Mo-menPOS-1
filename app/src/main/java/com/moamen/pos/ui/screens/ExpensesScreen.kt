@@ -67,8 +67,10 @@ import com.moamen.pos.ui.components.LazyKeys
 import com.moamen.pos.ui.icons.Add
 import com.moamen.pos.ui.icons.ArrowBack
 import com.moamen.pos.ui.icons.Delete
+import com.moamen.pos.ui.isInvalidNumber
 import com.moamen.pos.ui.theme.PosDanger
 import com.moamen.pos.ui.theme.PosPrimary
+import com.moamen.pos.ui.toInputDouble
 import com.moamen.pos.ui.viewmodel.PosViewModel
 import com.moamen.pos.ui.viewmodel.ShiftsViewModel
 import com.moamen.pos.util.AppDateFormatter
@@ -372,7 +374,11 @@ fun ExpensesScreen(
                             Button(
                                 onClick = {
                                     if (isSavingExpense) return@Button
-                                    val amt = amountInput.toDoubleOrNull() ?: 0.0
+                                    if (amountInput.isInvalidNumber()) {
+                                        Toast.makeText(context, R.string.input_invalid_number, Toast.LENGTH_LONG).show()
+                                        return@Button
+                                    }
+                                    val amt = amountInput.toInputDouble() ?: 0.0
                                     if (appSettings.requireExpenseNotes && notesInput.isBlank()) {
                                         Toast.makeText(context, "يلزم كتابة ملاحظات المصروف حسب الإعدادات.", Toast.LENGTH_SHORT).show()
                                         return@Button

@@ -169,6 +169,18 @@ interface StockDao : StockQueriesDao {
         return left <= 0L || stockIn(itemId, left, null, type, refType, refId)
     }
 
+    /** يعكس أثر كمية مشتراة على متوسط التكلفة. يُستدعى قبل خصم الكمية، ويتركه كما هو إن تعذر حسابه. */
+    @Transaction
+    suspend fun reverseAverageCost(
+        itemId: Long,
+        qty: Long,
+        unitCost: Long,
+    ) {
+        val item = getIngredientById(itemId) ?: return
+        val cost = Money.reversedAverageUnitCost(item.stockQuantity, item.costPerUnitMilli, qty, unitCost) ?: return
+        writeStockItemFromGateway(item.copy(costPerUnitMilli = cost))
+    }
+
     @Transaction
     suspend fun stockIn(
         itemId: Long,

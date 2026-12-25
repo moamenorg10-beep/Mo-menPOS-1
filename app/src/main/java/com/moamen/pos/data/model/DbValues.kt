@@ -186,6 +186,11 @@ object CashCategory {
     const val CUSTOMER_PAYMENT = "CUSTOMER_PAYMENT"
     const val PURCHASE_CANCEL = "PURCHASE_CANCEL"
     const val PURCHASE_RETURN = "PURCHASE_RETURN"
+    const val EXPENSE = "EXPENSE"
+
+    /** عكس مصروف حُذف داخل ورديته نفسها: لا يدخل حساب المتوقع لأن المصروف وسحبه خرجا منه. */
+    const val EXPENSE_VOID = "EXPENSE_VOID"
+    const val SALE_CANCEL = "SALE_CANCEL"
 
     val ALL: Set<String> =
         setOf(
@@ -198,6 +203,9 @@ object CashCategory {
             CUSTOMER_PAYMENT,
             PURCHASE_CANCEL,
             PURCHASE_RETURN,
+            EXPENSE,
+            EXPENSE_VOID,
+            SALE_CANCEL,
         )
 
     fun isValid(value: String?): Boolean = value in ALL

@@ -52,6 +52,7 @@ fun LazyListScope.ReturnReasonItem(
     selectedReason: String,
     customReason: String,
     refundMethod: String,
+    allowCustomerCredit: Boolean,
     shouldRestockBOM: Boolean,
     onSelectedReasonChange: (String) -> Unit,
     onCustomReasonChange: (String) -> Unit,
@@ -163,10 +164,10 @@ fun LazyListScope.ReturnReasonItem(
                     modifier = Modifier.fillMaxWidth(),
                 ) {
                     val methods =
-                        listOf(
+                        listOfNotNull(
                             stringResource(R.string.common_cash),
                             stringResource(R.string.returns_return_reason_item_4),
-                            stringResource(R.string.returns_return_reason_item_9),
+                            stringResource(R.string.returns_return_reason_item_9).takeIf { allowCustomerCredit },
                         )
                     methods.forEach { m ->
                         Card(

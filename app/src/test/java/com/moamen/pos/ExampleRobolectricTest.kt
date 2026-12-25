@@ -500,9 +500,9 @@ class ExampleRobolectricTest {
     fun `expected shift cash counts expense cash out only once`() {
         val cashTransactions =
             listOf(
-                CashTransaction(type = "IN", amount = m(100.0), reason = "رصيد افتتاحي"),
+                CashTransaction(type = "IN", amount = m(100.0), reason = "رصيد افتتاحي", category = "OPENING_FLOAT"),
                 CashTransaction(type = "IN", amount = m(5.0), reason = "إيداع يدوي"),
-                CashTransaction(type = "OUT", amount = m(30.0), reason = "سحب مصروف: مستلزمات"),
+                CashTransaction(type = "OUT", amount = m(30.0), reason = "سحب مصروف: مستلزمات", category = "EXPENSE"),
                 CashTransaction(type = "OUT", amount = m(10.0), reason = "سداد مستحقات مورد"),
             )
 

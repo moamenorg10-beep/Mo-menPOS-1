@@ -161,6 +161,8 @@ fun LazyListScope.AppSettingsBackupSection(
                         )
                     }
 
+                    AutoBackupPasswordField()
+
                     Button(
                         onClick = { pickBackupDirLauncher.launch(null) },
                         modifier = Modifier.fillMaxWidth(),

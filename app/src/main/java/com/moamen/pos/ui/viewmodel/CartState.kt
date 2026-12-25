@@ -7,6 +7,8 @@ import com.moamen.pos.data.model.OrderType
 import com.moamen.pos.data.model.TaxRate
 import kotlinx.coroutines.flow.MutableStateFlow
 
+internal const val DEFAULT_DELIVERY_FEE = 1500L
+
 /**
  * حالة السلة المشتركة بين منطق السلة والدفع وتحميل الطلب للتعديل: كائنات StateFlow قابلة للتعديل.
  *
@@ -21,7 +23,7 @@ class CartState {
     val productVariantSelection = MutableStateFlow<ProductVariantSelection?>(null)
     val editingOrderId = MutableStateFlow<Long?>(null)
     val orderType = MutableStateFlow(OrderType.DINE_IN) // DINE_IN (صالة), TAKEAWAY (سفري), DELIVERY (دليفري)
-    val deliveryFee = MutableStateFlow(1500L)
+    val deliveryFee = MutableStateFlow(DEFAULT_DELIVERY_FEE)
     val orderDiscountType = MutableStateFlow(DiscountType.NONE) // NONE, FIXED, PERCENTAGE
     val orderDiscountValue = MutableStateFlow(0.0)
     val redeemedPoints = MutableStateFlow(0)

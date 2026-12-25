@@ -28,7 +28,7 @@ class AppContainer private constructor(
             val dao = database.posDao()
             return AppContainer(
                 database = database,
-                posRepository = PosRepository(dao),
+                posRepository = PosRepository(dao).also { it.database = database },
                 reportRepository = ReportRepository(dao, dao),
                 customerContactsRepository = CustomerContactsRepository(database.customerContactsDao()),
                 lookupRepository = LookupRepository(dao),

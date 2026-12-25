@@ -70,6 +70,8 @@ interface ReturnsDao : OrderDao {
         val orderItems = getOrderItemsForOrderSync(returnTx.orderId)
         if (orderItems.isEmpty() || itemsToReturn.isEmpty()) return -1L
         val orderItemsById = orderItems.associateBy { it.id }
+        // رصيد العميل يحتاج عميلاً مسجلاً وإلا ضاع المبلغ
+        if (ReturnSettlement.isCustomerCreditRefund(returnTx.refundMethod) && (order.customerId ?: 0L) <= 0L) return -1L
 
         val previousReturns = getReturnTransactionsForOrderSync(returnTx.orderId)
         val previousReturnIds = previousReturns.map { it.id }

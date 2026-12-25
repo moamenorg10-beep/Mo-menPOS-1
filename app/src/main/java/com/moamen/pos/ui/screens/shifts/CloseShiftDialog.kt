@@ -51,6 +51,7 @@ import com.moamen.pos.ui.theme.PosDanger
 import com.moamen.pos.ui.theme.PosPrimary
 import com.moamen.pos.ui.theme.PosSuccess
 import com.moamen.pos.ui.theme.Sky600
+import com.moamen.pos.ui.toInputDouble
 import com.moamen.pos.util.Money
 
 // =============================================================================
@@ -64,10 +65,10 @@ fun CloseShiftDialog(
     onDismiss: () -> Unit,
     onConfirm: (Double, String) -> Unit,
 ) {
-    var actualCashText by rememberSaveable { mutableStateOf(Money.format(stats.currentExpectedCash)) }
+    var actualCashText by rememberSaveable { mutableStateOf("") }
     var closingNotes by rememberSaveable { mutableStateOf("") }
 
-    val actualCash = Money.parseDouble(actualCashText)
+    val actualCash = actualCashText.toInputDouble()
     val isActualCashValid = actualCash?.let { it.isFinite() && it >= 0.0 } == true
     val diff = (actualCash ?: 0.0) - Money.toPounds(stats.currentExpectedCash)
     val isMatched = kotlin.math.abs(diff) < 0.01
@@ -281,83 +282,86 @@ fun CloseShiftDialog(
 
                 Spacer(modifier = Modifier.height(10.dp))
 
-                // بطاقة نتيجة المطابقة والتسوية
-                Surface(
-                    shape = RoundedCornerShape(10.dp),
-                    color =
-                        when {
-                            isMatched -> PosSuccess.copy(alpha = 0.12f)
-                            isDeficit -> PosDanger.copy(alpha = 0.12f)
-                            else -> Sky600.copy(alpha = 0.12f)
-                        },
-                    border =
-                        BorderStroke(
-                            1.dp,
+                // لا تظهر النتيجة قبل إدخال العد الفعلي
+                if (actualCash != null) {
+                    // بطاقة نتيجة المطابقة والتسوية
+                    Surface(
+                        shape = RoundedCornerShape(10.dp),
+                        color =
                             when {
-                                isMatched -> PosSuccess.copy(alpha = 0.3f)
-                                isDeficit -> PosDanger.copy(alpha = 0.3f)
-                                else -> Sky600.copy(alpha = 0.3f)
+                                isMatched -> PosSuccess.copy(alpha = 0.12f)
+                                isDeficit -> PosDanger.copy(alpha = 0.12f)
+                                else -> Sky600.copy(alpha = 0.12f)
                             },
-                        ),
-                    modifier = Modifier.fillMaxWidth(),
-                ) {
-                    Row(
-                        modifier = Modifier.padding(10.dp),
-                        verticalAlignment = Alignment.CenterVertically,
+                        border =
+                            BorderStroke(
+                                1.dp,
+                                when {
+                                    isMatched -> PosSuccess.copy(alpha = 0.3f)
+                                    isDeficit -> PosDanger.copy(alpha = 0.3f)
+                                    else -> Sky600.copy(alpha = 0.3f)
+                                },
+                            ),
+                        modifier = Modifier.fillMaxWidth(),
                     ) {
-                        Icon(
-                            imageVector =
-                                when {
-                                    isMatched -> Icons.Default.CheckCircle
-                                    isDeficit -> Icons.Default.Error
-                                    else -> Icons.Default.CheckCircle
-                                },
-                            contentDescription = null,
-                            tint =
-                                when {
-                                    isMatched -> PosSuccess
-                                    isDeficit -> PosDanger
-                                    else -> Sky600
-                                },
-                            modifier = Modifier.size(20.dp),
-                        )
-                        Spacer(modifier = Modifier.width(8.dp))
-                        Column {
-                            Text(
-                                text =
+                        Row(
+                            modifier = Modifier.padding(10.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            Icon(
+                                imageVector =
                                     when {
-                                        isMatched -> {
-                                            stringResource(R.string.shifts_close_shift_dialog_9)
-                                        }
-
-                                        isDeficit -> {
-                                            stringResource(
-                                                R.string.shifts_close_shift_dialog_13,
-                                                (Money.format(Money.fromPounds(diff))).toString(),
-                                                currencySymbol.toString(),
-                                            )
-                                        }
-
-                                        else -> {
-                                            stringResource(
-                                                R.string.shifts_close_shift_dialog_12,
-                                                (Money.format(Money.fromPounds(diff))).toString(),
-                                                currencySymbol.toString(),
-                                            )
-                                        }
+                                        isMatched -> Icons.Default.CheckCircle
+                                        isDeficit -> Icons.Default.Error
+                                        else -> Icons.Default.CheckCircle
                                     },
-                                fontWeight = FontWeight.Bold,
-                                fontSize = 12.sp,
-                                color =
+                                contentDescription = null,
+                                tint =
                                     when {
                                         isMatched -> PosSuccess
                                         isDeficit -> PosDanger
                                         else -> Sky600
                                     },
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
-                                softWrap = false,
+                                modifier = Modifier.size(20.dp),
                             )
+                            Spacer(modifier = Modifier.width(8.dp))
+                            Column {
+                                Text(
+                                    text =
+                                        when {
+                                            isMatched -> {
+                                                stringResource(R.string.shifts_close_shift_dialog_9)
+                                            }
+
+                                            isDeficit -> {
+                                                stringResource(
+                                                    R.string.shifts_close_shift_dialog_13,
+                                                    (Money.format(Money.fromPounds(diff))).toString(),
+                                                    currencySymbol.toString(),
+                                                )
+                                            }
+
+                                            else -> {
+                                                stringResource(
+                                                    R.string.shifts_close_shift_dialog_12,
+                                                    (Money.format(Money.fromPounds(diff))).toString(),
+                                                    currencySymbol.toString(),
+                                                )
+                                            }
+                                        },
+                                    fontWeight = FontWeight.Bold,
+                                    fontSize = 12.sp,
+                                    color =
+                                        when {
+                                            isMatched -> PosSuccess
+                                            isDeficit -> PosDanger
+                                            else -> Sky600
+                                        },
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                    softWrap = false,
+                                )
+                            }
                         }
                     }
                 }

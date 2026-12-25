@@ -44,8 +44,10 @@ import com.moamen.pos.data.model.StockItem
 import com.moamen.pos.ui.components.FullScreenAlert
 import com.moamen.pos.ui.components.SearchableStringDropdown
 import com.moamen.pos.ui.icons.Extension
+import com.moamen.pos.ui.isInvalidNumber
 import com.moamen.pos.ui.theme.PosPrimary
 import com.moamen.pos.ui.theme.PosSuccess
+import com.moamen.pos.ui.toInputDouble
 import com.moamen.pos.util.Money
 import com.moamen.pos.util.Qty
 
@@ -242,9 +244,13 @@ fun AddEditAddonDialog(
                         Toast.makeText(context, "الرجاء إدخال اسم الإضافة", Toast.LENGTH_SHORT).show()
                         return@Button
                     }
-                    val price = priceInput.toDoubleOrNull() ?: 0.0
-                    val cost = costInput.toDoubleOrNull() ?: 0.0
-                    val linkedQty = stockQtyInput.toDoubleOrNull() ?: 1.0
+                    if (listOf(priceInput, costInput, stockQtyInput).any { it.isInvalidNumber() }) {
+                        Toast.makeText(context, R.string.input_invalid_number, Toast.LENGTH_LONG).show()
+                        return@Button
+                    }
+                    val price = priceInput.toInputDouble() ?: 0.0
+                    val cost = costInput.toInputDouble() ?: 0.0
+                    val linkedQty = stockQtyInput.toInputDouble() ?: 1.0
                     onSave(n, category, price, cost, if (linkToStock) selectedStockItemId else null, linkedQty)
                 },
             ) {

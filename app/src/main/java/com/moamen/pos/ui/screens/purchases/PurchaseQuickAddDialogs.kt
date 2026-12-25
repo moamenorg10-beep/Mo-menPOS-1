@@ -35,6 +35,7 @@ import com.moamen.pos.R
 import com.moamen.pos.ui.components.FullScreenWindow
 import com.moamen.pos.ui.components.StockCategoryField
 import com.moamen.pos.ui.theme.PosPrimary
+import com.moamen.pos.ui.toInputDouble
 
 @Composable
 fun QuickAddSupplierDialog(
@@ -225,9 +226,9 @@ fun QuickAddStockItemDialog(
                         Button(
                             onClick = {
                                 if (name.isNotBlank()) {
-                                    val c = cost.toDoubleOrNull() ?: 0.0
-                                    val s = stock.toDoubleOrNull() ?: 0.0
-                                    val a = alert.toDoubleOrNull() ?: 5.0
+                                    val c = cost.toInputDouble() ?: 0.0
+                                    val s = stock.toInputDouble() ?: 0.0
+                                    val a = alert.toInputDouble() ?: 5.0
                                     onSave(name, unit, c, s, a, category)
                                 }
                             },

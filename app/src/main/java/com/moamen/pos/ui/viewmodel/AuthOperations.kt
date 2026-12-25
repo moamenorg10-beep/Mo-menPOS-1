@@ -59,6 +59,35 @@ internal class AuthOperations(
         )
     }
 
+    private fun User.screenFlags(): List<Boolean> =
+        listOf(
+            canAccessPos, canAccessInventory, canAccessReports, canAccessPurchases, canAccessExpenses, canAccessCashSafe,
+            canAccessReturns, canAccessRecipes, canAccessShifts, canAccessSettings, canManageUsers, canSellOnCredit,
+        )
+
+    /** لا تُفتح لمستخدم شاشة جديدة لا يملكها المنفِّذ. */
+    private fun screensAllowed(
+        existing: User?,
+        proposed: List<Boolean>,
+    ): Boolean {
+        val actor = currentUser.value ?: return false
+        if (actor.role == UserRole.ADMIN) return true
+        val mine = actor.screenFlags()
+        val before = existing?.screenFlags()
+        return proposed.indices.all { !proposed[it] || mine[it] || before?.get(it) == true }
+    }
+
+    /** تغيير كلمة مرور غيرك مسموح فقط إن كانت صلاحياته كلها ضمن صلاحياتك. */
+    private fun outranksOrIsSelf(target: User): Boolean {
+        val actor = currentUser.value ?: return false
+        if (actor.role == UserRole.ADMIN || actor.id == target.id) return true
+        val mine = actor.screenFlags()
+        val theirs = target.screenFlags()
+        return theirs.indices.all { !theirs[it] || mine[it] } &&
+            ActionPermissions.effective(actor.role, actor.actionPermissions)
+                .containsAll(ActionPermissions.effective(target.role, target.actionPermissions))
+    }
+
     /** الثواني المتبقية لقفل الدخول لهذا المستخدم (0 = غير مقفل). */
     fun loginLockSecondsLeft(username: String): Int =
         LoginLockout.secondsLeft(
@@ -94,7 +123,7 @@ internal class AuthOperations(
             // نحتسب الفشل للمستخدمين الموجودين فقط (لا نملأ الذاكرة بأسماء عشوائية).
             if (user != null && !valid) registerLoginFailure(attemptKey)
             if (valid) {
-                loginAttempts.remove(attemptKey)
+                LoginLockout.clear(loginAttempts, attemptKey)
                 currentUser.value = user
                 onCashierChanged(user.displayName)
             }
@@ -187,7 +216,12 @@ internal class AuthOperations(
                 onComplete(false, "إنشاء حساب مدير يتطلب أن تكون مديراً.")
                 return@launch
             }
-            if (!grantAllowed(null, role, actionPermissions)) {
+            val screens =
+                listOf(
+                    canAccessPos, canAccessInventory, canAccessReports, canAccessPurchases, canAccessExpenses, canAccessCashSafe,
+                    canAccessReturns, canAccessRecipes, canAccessShifts, canAccessSettings, canManageUsers, canSellOnCredit,
+                )
+            if (!grantAllowed(null, role, actionPermissions) || !screensAllowed(null, screens)) {
                 onComplete(false, grantDeniedMessage())
                 return@launch
             }
@@ -257,11 +291,16 @@ internal class AuthOperations(
                 onComplete(false, "لا يمكن تعطيل أو خفض صلاحية آخر مدير نشط.")
                 return@launch
             }
-            if (user.actionPermissions != existing.actionPermissions && !grantAllowed(existing, user.role, user.actionPermissions)) {
+            // يُقارن الفعلي (الدور + الشاشات + العمليات)، لا نص الصلاحيات وحده
+            if (!grantAllowed(existing, user.role, user.actionPermissions) || !screensAllowed(existing, user.screenFlags())) {
                 onComplete(false, grantDeniedMessage())
                 return@launch
             }
             val passwordChanged = user.passwordHash != existing.passwordHash
+            if (passwordChanged && !outranksOrIsSelf(existing)) {
+                onComplete(false, grantDeniedMessage())
+                return@launch
+            }
             if (passwordChanged && !PasswordHasher.isHashed(user.passwordHash) && user.passwordHash.trim().length < 8) {
                 onComplete(false, "يجب أن تتكون كلمة المرور من 8 أحرف على الأقل.")
                 return@launch

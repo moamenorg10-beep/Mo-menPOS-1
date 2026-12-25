@@ -23,34 +23,25 @@ object ShiftCashCalculator {
         expenses: Long,
         cashTransactions: List<ShiftCashEntry>,
     ): Long {
+        // التصنيف وحده يحدد أثر الحركة؛ نص السبب يكتبه المستخدم فلا يُعتمد عليه
         val cashIns =
             cashTransactions
-                .filter { it.type == CASH_IN && !it.reason.contains(OPENING_LABEL) }
+                .filter { it.type == CASH_IN && it.category !in IGNORED_INS }
                 .sumOf { it.amount }
         val otherCashOuts =
             cashTransactions
-                .filter {
-                    it.type == CASH_OUT &&
-                        it.category != CASH_RETURN &&
-                        it.category != CASH_EXPENSE &&
-                        it.category != CASH_SHIFT_CLOSE &&
-                        !it.reason.contains(RETURN_LABEL) &&
-                        !it.reason.startsWith(EXPENSE_PREFIX) &&
-                        !it.reason.contains(SHIFT_CLOSE_LABEL)
-                }.sumOf { it.amount }
+                .filter { it.type == CASH_OUT && it.category !in IGNORED_OUTS }
+                .sumOf { it.amount }
 
         return openingCash + cashSales + cashIns - cashReturns - expenses - otherCashOuts
     }
 
     private const val CASH_IN = "IN"
     private const val CASH_OUT = "OUT"
-    private const val CASH_RETURN = "RETURN"
-    private const val CASH_EXPENSE = "EXPENSE"
-    private const val CASH_SHIFT_CLOSE = "SHIFT_CLOSE"
-    private const val OPENING_LABEL = "افتتاحي"
-    private const val RETURN_LABEL = "مرتجع"
-    private const val EXPENSE_PREFIX = "سحب مصروف:"
-    private const val SHIFT_CLOSE_LABEL = "إغلاق الوردية"
+    private val IGNORED_INS = setOf("OPENING_FLOAT", "EXPENSE_VOID")
+
+    // محسوبة من جداولها (المرتجعات والمصروفات والمبيعات) أو هي توريد الإغلاق نفسه
+    private val IGNORED_OUTS = setOf("RETURN", "SALE_CANCEL", "EXPENSE", "SHIFT_CLOSE")
 }
 
 data class ShiftCashEntry(

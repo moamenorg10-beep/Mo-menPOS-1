@@ -18,7 +18,7 @@ object BackupCsv {
     // EXCEL / CSV EXPORT & IMPORT (UTF-8 with BOM for Excel Compatibility)
     // =========================================================================
     private fun escapeCsv(value: String): String {
-        var str = value.replace("\r", " ").replace("\n", " ")
+        var str = neutralizeCsvFormula(value.replace("\r", " ").replace("\n", " "))
         if (str.contains(",") || str.contains("\"") || str.contains(";")) {
             str = str.replace("\"", "\"\"")
             return "\"$str\""

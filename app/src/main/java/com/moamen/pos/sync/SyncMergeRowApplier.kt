@@ -3,6 +3,7 @@ package com.moamen.pos.sync
 import android.content.ContentValues
 import androidx.sqlite.db.SupportSQLiteDatabase
 import com.moamen.pos.data.SyncPolicy
+import com.moamen.pos.data.model.CashCategory
 import com.moamen.pos.data.model.ShiftStatus
 
 /**
@@ -90,6 +91,7 @@ internal fun SyncMergeEngine.applyRowByConflictPolicy(
                     val statusValues =
                         ContentValues().apply {
                             if (values.containsKey("status")) put("status", values.getAsString("status"))
+                            if (values.containsKey("paymentStatus")) put("paymentStatus", values.getAsString("paymentStatus"))
                             if (values.containsKey("cancelledAt")) put("cancelledAt", values.getAsLong("cancelledAt"))
                             if (values.containsKey("cancelledBy")) put("cancelledBy", values.getAsLong("cancelledBy"))
                             if (values.containsKey("cancelReason")) put("cancelReason", values.getAsString("cancelReason"))
@@ -111,24 +113,14 @@ internal fun SyncMergeEngine.applyRowByConflictPolicy(
                 return false
             }
 
-            // فحص المفتاح الطبيعي لتفادي حركات العكس المكررة عند إلغاء الفاتورة من جهازين معاً
-            if (tableName == "stock_movements") {
-                val type = values.getAsString("type")
-                val refUuid = values.getAsString("refUuid")
-                val itemId = values.getAsLong("itemId")
-                if (type != null && refUuid != null && itemId != null && type.contains("RETURN")) {
-                    val duplicateCursor =
-                        sqlite.query(
-                            "SELECT id FROM stock_movements WHERE type = ? AND refUuid = ? AND itemId = ? LIMIT 1",
-                            arrayOf<Any>(type, refUuid, itemId),
-                        )
-                    val isDuplicate = duplicateCursor.use { it.moveToFirst() }
-                    if (isDuplicate) return false
-                }
-            }
+            // الإلغاء نفسه على جهازين قبل التزامن: حركة العكس تُطبّق مرة واحدة
+            if (isDuplicateCancellation(sqlite, tableName, values)) return false
 
             resolveUniqueConstraintsBeforeInsert(sqlite, tableName, values, incomingDeviceId)
             val insertedId = sqlite.insert(tableName, 0, values)
+            if (tableName == "cash_transactions" && values.getAsString("category") == CashCategory.SUPPLIER_PAYMENT) {
+                values.getAsLong("refId")?.let { if (it > 0) affectedSuppliers.add(it) }
+            }
             if (tableName == "stock_movements") {
                 values.getAsLong("itemId")?.let { affectedStockItems.add(it) }
                 values.getAsLong("batchId")?.let { if (it > 0) affectedBatches.add(it) }
@@ -251,7 +243,8 @@ internal fun SyncMergeEngine.isRowCancelled(
     table: String,
     id: Long,
 ): Boolean {
-    val cursor = sqlite.query("SELECT status, cancelledAt FROM $table WHERE id = ? LIMIT 1", arrayOf(id))
+    val statusColumn = if (table == "purchase_invoices") "paymentStatus" else "status"
+    val cursor = sqlite.query("SELECT $statusColumn, cancelledAt FROM $table WHERE id = ? LIMIT 1", arrayOf(id))
     return cursor.use {
         if (it.moveToFirst()) {
             val status = it.getString(0)
@@ -268,6 +261,8 @@ internal fun SyncMergeEngine.applyDelete(
     tableName: String,
     rowUuid: String,
 ) {
+    // اسم الجدول قادم من ملف خارجي: لا يُنفَّذ إلا على جدول متزامن معروف
+    if (tableName !in SyncPolicy.tables) return
     if (hasColumn(sqlite, tableName, "deletedAt")) {
         val values =
             ContentValues().apply {
@@ -278,4 +273,42 @@ internal fun SyncMergeEngine.applyDelete(
     } else {
         sqlite.delete(tableName, "uuid = ?", arrayOf(rowUuid))
     }
+}
+
+/**
+ * هل سجّل جهاز آخر (هذا الجهاز عادةً) حركة العكس نفسها لنفس المستند؟ المقارنة بجهاز مختلف تُبقي
+ * الحركات المشروعة المتعددة لنفس الصنف داخل الإلغاء الواحد.
+ */
+private fun isDuplicateCancellation(
+    sqlite: SupportSQLiteDatabase,
+    tableName: String,
+    values: ContentValues,
+): Boolean {
+    val refId = values.getAsLong("refId") ?: return false
+    val deviceId = values.getAsString("deviceId") ?: return false
+    if (refId <= 0L) return false
+    val cursor =
+        when (tableName) {
+            "stock_movements" -> {
+                val type = values.getAsString("type")
+                val itemId = values.getAsLong("itemId")
+                if ((type != "CANCEL" && type != "PURCHASE_CANCEL") || itemId == null) return false
+                sqlite.query(
+                    "SELECT 1 FROM stock_movements WHERE type = ? AND refId = ? AND itemId = ? AND deviceId != ? LIMIT 1",
+                    arrayOf<Any>(type, refId, itemId, deviceId),
+                )
+            }
+
+            "cash_transactions" -> {
+                val category = values.getAsString("category")
+                if (category != CashCategory.SALE_CANCEL && category != CashCategory.PURCHASE_CANCEL) return false
+                sqlite.query(
+                    "SELECT 1 FROM cash_transactions WHERE category = ? AND refId = ? AND deviceId != ? LIMIT 1",
+                    arrayOf<Any>(category, refId, deviceId),
+                )
+            }
+
+            else -> return false
+        }
+    return cursor.use { it.moveToFirst() }
 }

@@ -223,6 +223,7 @@ internal class CheckoutOperations(
                             // الرصيد الآجل يُحدَّث الآن داخل معاملة البيع نفسها (PosDao.executeCheckoutTransaction)
                             transactionCommitted = true
                             if (usedSellOutGrant) permissions.authorize(sellOutAction) // استهلاك إذن المدير بعد نجاح البيع فقط
+                            val wasEdit = _editingOrderId.value != null
                             _editingOrderId.value = null
                             _cart.value = emptyList()
                             _orderDiscountType.value = DiscountType.NONE
@@ -299,7 +300,8 @@ internal class CheckoutOperations(
                                                     kitchenItems,
                                                     categoryOf = { categories[it.productId] },
                                                 ) { s, part, title ->
-                                                    PrinterConfigManager.generateKitchenEscPosBytes(order, part, s, title)
+                                                    val heading = if (wasEdit) "${context.getString(R.string.kitchen_edited_order)} $title".trim() else title
+                                                    PrinterConfigManager.generateKitchenEscPosBytes(order, part, s, heading)
                                                 }
                                             val kRes = kOutcome.result
                                             if (kRes.isFailure) {

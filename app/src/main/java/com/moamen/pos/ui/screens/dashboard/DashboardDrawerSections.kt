@@ -197,7 +197,7 @@ fun LazyListScope.DashboardDrawerSystemSection(
                 testTag = "drawer_printer",
                 onClick = {
                     scope.launch { drawerState.close() }
-                    onNavigate("printer_settings")
+                    navigateWithPermission("printer_settings")
                 },
             )
         }

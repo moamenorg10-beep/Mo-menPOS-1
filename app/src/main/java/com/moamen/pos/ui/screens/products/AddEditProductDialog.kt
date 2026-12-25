@@ -59,8 +59,12 @@ import com.moamen.pos.ui.components.FullScreenAlert
 import com.moamen.pos.ui.components.SearchableStringDropdown
 import com.moamen.pos.ui.icons.QrCodeScanner
 import com.moamen.pos.ui.icons.ShoppingBag
+import com.moamen.pos.ui.isInvalidNumber
 import com.moamen.pos.ui.screens.barcode.BarcodeScannerModal
+import com.moamen.pos.ui.screens.purchases.BatchExpiryFields
+import com.moamen.pos.ui.screens.purchases.normalizeExpiry
 import com.moamen.pos.ui.theme.PosDanger
+import com.moamen.pos.ui.toInputDouble
 import com.moamen.pos.ui.viewmodel.ProductTaxChoice
 import com.moamen.pos.util.AppDispatchers
 import com.moamen.pos.util.ImageStorage
@@ -153,7 +157,7 @@ fun AddEditProductDialog(
                     val key = values.values.joinToString("|")
                     val row = variantEditorValues[key] ?: VariantEditorValues()
                     listOf(row.price, row.wholesale, row.cost, row.quantity, row.minStock)
-                        .all { it.isBlank() || it.toDoubleOrNull() != null }
+                        .all { it.isBlank() || it.toInputDouble() != null }
                 }
         )
 
@@ -366,6 +370,9 @@ fun AddEditProductDialog(
                         },
                     )
                 }
+                if (productView == null && (trackingMode == "SIMPLE" || trackingMode == "BATCH")) {
+                    item { BatchExpiryFields(batchNumber, { batchNumber = it }, expiryDate, { expiryDate = it }) }
+                }
                 extraBarcodesSection?.let { section -> item { section() } }
                 if (enableKitchenDisplay) {
                     item { ProductPrepTimeField(prepTimeInput) { prepTimeInput = it } }
@@ -377,6 +384,15 @@ fun AddEditProductDialog(
         },
         confirmButton = {
             Button(onClick = {
+                if (listOf(priceInput, costInput, wholesaleInput, stockInput, minStockInput).any { it.isInvalidNumber() }) {
+                    Toast.makeText(context, R.string.input_invalid_number, Toast.LENGTH_LONG).show()
+                    return@Button
+                }
+                val expiry = normalizeExpiry(expiryDate)
+                if (expiry == null) {
+                    Toast.makeText(context, R.string.purchase_expiry_invalid, Toast.LENGTH_LONG).show()
+                    return@Button
+                }
                 val drafts =
                     if (variantsEnabled) {
                         variantCombinations.map { values ->
@@ -385,16 +401,16 @@ fun AddEditProductDialog(
                             ProductVariantDraft(
                                 name = values.values.joinToString(" / "),
                                 barcode = row.barcode.ifBlank { onGenerateBarcode() },
-                                price = row.price.toDoubleOrNull()?.let(Money::fromPounds),
-                                wholesalePrice = row.wholesale.toDoubleOrNull()?.let(Money::fromPounds),
-                                costPerUnitMilli = Money.costFromPounds(row.cost.toDoubleOrNull() ?: (costInput.toDoubleOrNull() ?: 0.0)),
-                                openingQty = Qty.fromDouble(row.quantity.toDoubleOrNull() ?: (stockInput.toDoubleOrNull() ?: 0.0)),
-                                minStockAlert = Qty.fromDouble(row.minStock.toDoubleOrNull() ?: (minStockInput.toDoubleOrNull() ?: 5.0)),
+                                price = row.price.toInputDouble()?.let(Money::fromPounds),
+                                wholesalePrice = row.wholesale.toInputDouble()?.let(Money::fromPounds),
+                                costPerUnitMilli = Money.costFromPounds(row.cost.toInputDouble() ?: (costInput.toInputDouble() ?: 0.0)),
+                                openingQty = Qty.fromDouble(row.quantity.toInputDouble() ?: (stockInput.toInputDouble() ?: 0.0)),
+                                minStockAlert = Qty.fromDouble(row.minStock.toInputDouble() ?: (minStockInput.toInputDouble() ?: 5.0)),
                                 unit = unit,
                                 trackingMode = trackingMode,
                                 attributeValues = values,
                                 batchNumber = batchNumber,
-                                expiryDate = expiryDate,
+                                expiryDate = expiry,
                             )
                         }
                     } else {
@@ -403,14 +419,14 @@ fun AddEditProductDialog(
                 onSave(
                     name,
                     category,
-                    priceInput.toDoubleOrNull() ?: 0.0,
-                    costInput.toDoubleOrNull() ?: 0.0,
-                    wholesaleInput.toDoubleOrNull() ?: 0.0,
-                    stockInput.toDoubleOrNull() ?: 0.0,
-                    minStockInput.toDoubleOrNull() ?: 5.0,
+                    priceInput.toInputDouble() ?: 0.0,
+                    costInput.toInputDouble() ?: 0.0,
+                    wholesaleInput.toInputDouble() ?: 0.0,
+                    stockInput.toInputDouble() ?: 0.0,
+                    minStockInput.toInputDouble() ?: 5.0,
                     unit,
                     barcode,
-                    expiryDate,
+                    expiry,
                     batchNumber,
                     currentSector,
                     description,

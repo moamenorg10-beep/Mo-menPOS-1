@@ -191,13 +191,28 @@ object Money {
     ): Long {
         val coercedCurrentStock = currentStockMilli.coerceAtLeast(0L)
         val totalQtyMilli = coercedCurrentStock + receivedQtyMilli
-        if (totalQtyMilli <= 0L) return (totalCostQirsh * 1000L) / receivedQtyMilli.coerceAtLeast(1L) // Or similar logic
+        if (totalQtyMilli <= 0L) return (totalCostQirsh * 1_000_000L) / receivedQtyMilli.coerceAtLeast(1L)
         val currentTotalMilli = BigDecimal.valueOf(coercedCurrentStock).multiply(BigDecimal.valueOf(currentCostMilliQirsh))
         val shipmentTotalMilli = BigDecimal.valueOf(totalCostQirsh).multiply(BD_1000).multiply(BD_1000)
         return currentTotalMilli
             .add(shipmentTotalMilli)
             .divide(BigDecimal.valueOf(totalQtyMilli), 0, RoundingMode.HALF_UP)
             .longValueExact()
+    }
+
+    /** متوسط التكلفة بعد إخراج شحنة دخلت بتكلفتها؛ null إن لم يبق رصيد أو نتج رقم سالب. */
+    fun reversedAverageUnitCost(
+        currentStockMilli: Long,
+        currentCostMilliQirsh: Long,
+        removedQtyMilli: Long,
+        removedCostMilliQirsh: Long,
+    ): Long? {
+        val remaining = currentStockMilli - removedQtyMilli
+        if (remaining <= 0L) return null
+        val value =
+            BigDecimal.valueOf(currentStockMilli).multiply(BigDecimal.valueOf(currentCostMilliQirsh))
+                .subtract(BigDecimal.valueOf(removedQtyMilli).multiply(BigDecimal.valueOf(removedCostMilliQirsh)))
+        return if (value.signum() < 0) null else value.divide(BigDecimal.valueOf(remaining), 0, RoundingMode.HALF_UP).toLong()
     }
 
     /**

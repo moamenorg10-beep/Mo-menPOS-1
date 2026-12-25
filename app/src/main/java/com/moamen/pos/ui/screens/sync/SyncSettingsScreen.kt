@@ -224,6 +224,7 @@ fun SyncSettingsScreen(
                 }
             }
 
+            item { SyncPasswordCard(canChange) }
             // ------------------------------------------------ الربط والانضمام والمزامنة اليدوية
             item {
                 SettingsCard {

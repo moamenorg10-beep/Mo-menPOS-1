@@ -6,6 +6,7 @@ import androidx.room.Query
 import androidx.room.Transaction
 import com.moamen.pos.data.model.AuditAction
 import com.moamen.pos.data.model.AuditEntity
+import com.moamen.pos.data.model.CashCategory
 import com.moamen.pos.data.model.CashTransaction
 import com.moamen.pos.data.model.CashTxType
 import com.moamen.pos.data.model.Expense
@@ -50,6 +51,8 @@ interface ExpenseCashDao : AuditDao {
                 amount = expense.amount,
                 reason = "سحب مصروف: ${expense.title}",
                 timestamp = expense.date,
+                category = CashCategory.EXPENSE,
+                refId = expenseId,
                 shiftId = shiftId,
                 userId = expense.userId,
             ),
@@ -77,12 +80,14 @@ interface ExpenseCashDao : AuditDao {
     ): Boolean {
         val expense = getExpenseById(id) ?: return false
         deleteExpense(id)
+        val sameShift = expense.shiftId == currentOpenShiftId()
         insertCashTransaction(
             CashTransaction(
                 type = CashTxType.IN,
                 amount = expense.amount,
                 reason = "إلغاء مصروف: ${expense.title}",
                 timestamp = System.currentTimeMillis(),
+                category = if (sameShift) CashCategory.EXPENSE_VOID else CashCategory.MANUAL,
                 userId = userId,
             ),
         )

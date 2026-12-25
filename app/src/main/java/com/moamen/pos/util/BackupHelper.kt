@@ -197,7 +197,8 @@ object BackupHelper {
     ): String? =
         try {
             context.contentResolver.openInputStream(uri)?.use { inputStream ->
-                BufferedReader(InputStreamReader(inputStream, Charsets.UTF_8)).use { reader ->
+                // ملف بغير UTF-8 (مثل Windows-1256) يُرفض بدل أن يُستورد مشوهاً
+                BufferedReader(InputStreamReader(inputStream, Charsets.UTF_8.newDecoder())).use { reader ->
                     reader.readText()
                 }
             }

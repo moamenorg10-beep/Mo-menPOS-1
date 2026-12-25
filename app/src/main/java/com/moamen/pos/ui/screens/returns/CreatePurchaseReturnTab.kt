@@ -69,6 +69,7 @@ import com.moamen.pos.ui.theme.PosDanger
 import com.moamen.pos.ui.theme.PosPrimary
 import com.moamen.pos.ui.theme.PosSuccess
 import com.moamen.pos.ui.theme.Rose600
+import com.moamen.pos.ui.toInputDouble
 import com.moamen.pos.ui.viewmodel.PosViewModel
 import com.moamen.pos.ui.viewmodel.SuppliersViewModel
 import com.moamen.pos.util.AppDateFormatter
@@ -304,7 +305,7 @@ fun CreatePurchaseReturnTab(
                                     if (input.isBlank()) {
                                         returnQuantities.remove(item.id)
                                     } else {
-                                        val value = input.toDoubleOrNull()
+                                        val value = input.toInputDouble()
                                         if (value != null && value.isFinite() && value >= 0.0) {
                                             returnQuantities[item.id] = value.coerceAtMost(maxReturnQuantity(item))
                                         }
@@ -367,7 +368,6 @@ fun CreatePurchaseReturnTab(
             }
         }
     }
-
     val invoiceForConfirmation = selectedInvoice
     if (showConfirmation && invoiceForConfirmation != null) {
         val invoice = invoiceForConfirmation

@@ -44,6 +44,7 @@ import com.moamen.pos.ui.components.FullScreenAlert
 import com.moamen.pos.ui.screens.appsettings.sanitizeDecimalInput
 import com.moamen.pos.ui.theme.Blue600
 import com.moamen.pos.ui.theme.PosPrimary
+import com.moamen.pos.ui.toInputDouble
 import com.moamen.pos.ui.viewmodel.PosViewModel
 import com.moamen.pos.ui.viewmodel.SettingsViewModel
 import org.koin.androidx.compose.koinViewModel
@@ -137,7 +138,7 @@ fun TaxSettingsDialog(
         confirmButton = {
             Button(
                 onClick = {
-                    val rate = sanitizeDecimalInput(taxRate).toDoubleOrNull()
+                    val rate = sanitizeDecimalInput(taxRate).toInputDouble()
                     // لا نكتب النسبة إلا إن عدّلها المستخدم هنا؛ وإلا قد تُرجع نسبة افتراضية غُيّرت من شاشة النسب أثناء فتح النافذة
                     val editedRate = if (taxRate != initialTaxRate) rate else null
                     if (enableTax && (rate == null || !rate.isFinite() || rate < 0.0 || rate > 100.0)) {

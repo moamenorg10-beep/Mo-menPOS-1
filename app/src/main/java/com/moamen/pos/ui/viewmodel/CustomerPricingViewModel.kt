@@ -11,6 +11,7 @@ import com.moamen.pos.data.repository.PosRepository
 import com.moamen.pos.data.repository.PricingRepository
 import com.moamen.pos.domain.feature.FeatureId
 import com.moamen.pos.domain.pricing.TaxRateSpec
+import com.moamen.pos.ui.toInputDouble
 import com.moamen.pos.util.Money
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.stateIn
@@ -70,7 +71,7 @@ class CustomerPricingViewModel(
         productId: Long,
         text: String,
     ) {
-        val price = Money.parseDouble(text)?.takeIf { it.isFinite() && it >= 0.0 }
+        val price = text.toInputDouble()?.takeIf { it.isFinite() && it >= 0.0 }
         if (price == null && text.isNotBlank()) return
         ifAllowed { pricing.setListPrice(listId, productId, price?.let { Money.fromPounds(it) }) }
     }
@@ -93,7 +94,7 @@ class CustomerPricingViewModel(
         categoryId: Long? = null,
     ) {
         if (productId != null && categoryId != null) return
-        val percent = Money.parseDouble(percentText)?.takeIf { it > 0.0 && it <= MAX_PERCENT } ?: return
+        val percent = percentText.toInputDouble()?.takeIf { it > 0.0 && it <= MAX_PERCENT } ?: return
         ifAllowed {
             pricing.addCustomerDiscount(
                 CustomerDiscountEntity(

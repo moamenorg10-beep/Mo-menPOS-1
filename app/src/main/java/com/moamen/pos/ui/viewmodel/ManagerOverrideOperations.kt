@@ -74,7 +74,7 @@ internal class ManagerOverrideOperations(
             }
             return OverrideOutcome.INVALID_CREDENTIALS
         }
-        sessionState.loginAttempts.remove(key)
+        LoginLockout.clear(sessionState.loginAttempts, key)
         val approverLacks = ActionPermissions.missing(approver.role, approver.actionPermissions, actions, actionsEnforced())
         if (approverLacks.isNotEmpty()) {
             logDenied(requester.id, scope, actions, approver.id, reason, OverrideOutcome.NOT_AUTHORIZED)

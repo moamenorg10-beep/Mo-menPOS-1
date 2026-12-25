@@ -49,6 +49,7 @@ import com.moamen.pos.domain.imports.ImportNumbers
 import com.moamen.pos.ui.components.FullScreenWindow
 import com.moamen.pos.ui.icons.EditNotifications
 import com.moamen.pos.ui.theme.PosPrimary
+import com.moamen.pos.ui.toInputDouble
 import com.moamen.pos.ui.viewmodel.InventoryViewModel
 import com.moamen.pos.util.Qty
 
@@ -146,7 +147,7 @@ fun InventoryThresholdDialog(
                         Button(
                             onClick = {
                                 val newThreshold =
-                                    uiState.customThresholdText.toDoubleOrNull()?.let { Qty.fromDouble(it) } ?: ing.minStockAlert
+                                    uiState.customThresholdText.toInputDouble()?.let { Qty.fromDouble(it) } ?: ing.minStockAlert
                                 val typedPreferred =
                                     ImportNumbers.scaled(preferredText.ifBlank { "0" }, PREFERRED_QUANTITY_SCALE)
                                 val preferred = if (showReorder) typedPreferred ?: ing.preferredQty else ing.preferredQty

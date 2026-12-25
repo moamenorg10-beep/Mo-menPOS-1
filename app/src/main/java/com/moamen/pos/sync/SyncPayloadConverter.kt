@@ -157,8 +157,53 @@ object SyncPayloadConverter {
             }
         }
 
+        fillRefUuid(db, tableName, cursor, json)
         return json
     }
+
+    /** refId رقم محلي: يُرسل كـ UUID الصف المشار إليه حتى لا يصل صفراً للأجهزة الأخرى. */
+    private fun fillRefUuid(
+        db: SupportSQLiteDatabase,
+        tableName: String,
+        cursor: Cursor,
+        json: JSONObject,
+    ) {
+        if (tableName != "stock_movements" && tableName != "cash_transactions") return
+        if (!json.isNull("refUuid") && json.optString("refUuid", "").isNotEmpty()) return
+        val refIdIndex = cursor.getColumnIndex("refId")
+        if (refIdIndex < 0) return
+        val refId = cursor.getLong(refIdIndex)
+        val target =
+            if (tableName == "stock_movements") {
+                movementRefTable(json.optString("refType", ""))
+            } else {
+                cashRefTable(json.optString("category", CashCategory.MANUAL))
+            }
+        if (refId <= 0L || target == null) return
+        queryUuidById(db, target, refId)?.let { json.put("refUuid", it) }
+    }
+
+    private fun movementRefTable(refType: String): String? =
+        when (refType) {
+            "ORDER", "SALE" -> "orders"
+            "PURCHASE", "PURCHASE_INVOICE" -> "purchase_invoices"
+            "RETURN" -> "return_transactions"
+            "PURCHASE_RETURN" -> "purchase_return_transactions"
+            else -> null
+        }
+
+    private fun cashRefTable(category: String): String? =
+        when (category) {
+            CashCategory.SALE, CashCategory.SALE_CANCEL -> "orders"
+            CashCategory.RETURN -> "return_transactions"
+            // مرتجع المشتريات يشير للفاتورة (refId = invoiceId) لا لصف المرتجع
+            CashCategory.PURCHASE_CANCEL, CashCategory.PURCHASE_RETURN -> "purchase_invoices"
+            CashCategory.CUSTOMER_PAYMENT -> "customer_payments"
+            CashCategory.SUPPLIER_PAYMENT -> "suppliers"
+            CashCategory.SHIFT_CLOSE, CashCategory.OPENING_FLOAT -> "shifts"
+            CashCategory.EXPENSE -> "expenses"
+            else -> null
+        }
 
     /**
      * فك ترميز JSON إلى ContentValues جاهزة للإدراج أو التحديث في قاعدة البيانات المستقبلة.
@@ -348,14 +393,7 @@ object SyncPayloadConverter {
         if (tableName == "stock_movements") {
             val refUuid = json.optString("refUuid", "")
             val refType = json.optString("refType", "")
-            val targetTable =
-                when (refType) {
-                    "ORDER", "SALE" -> "orders"
-                    "PURCHASE", "PURCHASE_INVOICE" -> "purchase_invoices"
-                    "RETURN" -> "return_transactions"
-                    "PURCHASE_RETURN" -> "purchase_return_transactions"
-                    else -> null
-                }
+            val targetTable = movementRefTable(refType)
             val resolvedRefId =
                 if (targetTable != null && refUuid.isNotEmpty()) {
                     queryIdByUuid(db, targetTable, refUuid) ?: 0L
@@ -367,16 +405,7 @@ object SyncPayloadConverter {
         } else if (tableName == "cash_transactions") {
             val refUuid = json.optString("refUuid", "")
             val category = json.optString("category", CashCategory.MANUAL)
-            val targetTable =
-                when (category) {
-                    CashCategory.SALE -> "orders"
-                    CashCategory.RETURN -> "return_transactions"
-                    CashCategory.PURCHASE_CANCEL -> "purchase_invoices"
-                    CashCategory.PURCHASE_RETURN -> "purchase_return_transactions"
-                    CashCategory.CUSTOMER_PAYMENT -> "customer_payments"
-                    "EXPENSE" -> "expenses"
-                    else -> null
-                }
+            val targetTable = cashRefTable(category)
             val resolvedRefId =
                 if (targetTable != null && refUuid.isNotEmpty()) {
                     queryIdByUuid(db, targetTable, refUuid) ?: 0L

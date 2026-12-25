@@ -50,6 +50,7 @@ import com.moamen.pos.ui.theme.Amber800
 import com.moamen.pos.ui.theme.PosDanger
 import com.moamen.pos.ui.theme.PosPrimary
 import com.moamen.pos.ui.theme.Slate800
+import com.moamen.pos.ui.toInputDouble
 import com.moamen.pos.ui.viewmodel.PosViewModel
 import com.moamen.pos.util.AppSettings
 
@@ -249,7 +250,7 @@ fun CartDeliveryFeeCard(
                     value = uiState.deliveryFeeInput,
                     onValueChange = { input ->
                         uiState.deliveryFeeInput = input
-                        val fee = input.toDoubleOrNull() ?: 0.0
+                        val fee = input.toInputDouble() ?: 0.0
                         viewModel.setDeliveryFee(fee)
                     },
                     label = { Text(stringResource(R.string.pos_cart_sheet_sections_12)) },
