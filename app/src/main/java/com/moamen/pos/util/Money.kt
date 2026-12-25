@@ -16,6 +16,9 @@ import java.util.Locale
  * 1 Qirsh = 1,000 Milli-Qirsh -> 1 EGP = 100,000 Milli-Qirsh.
  */
 object Money {
+    /** كمية بالألف × تكلفة بالألف: معامل تحويل إجمالي القرش إلى تكلفة وحدة. */
+    private const val MILLI_QIRSH_SCALE = 1_000_000L
+
     const val QIRSH_PER_UNIT = 100L
     const val MILLI_QIRSH_PER_UNIT = 100_000L
 
@@ -191,7 +194,7 @@ object Money {
     ): Long {
         val coercedCurrentStock = currentStockMilli.coerceAtLeast(0L)
         val totalQtyMilli = coercedCurrentStock + receivedQtyMilli
-        if (totalQtyMilli <= 0L) return (totalCostQirsh * 1_000_000L) / receivedQtyMilli.coerceAtLeast(1L)
+        if (totalQtyMilli <= 0L) return (totalCostQirsh * MILLI_QIRSH_SCALE) / receivedQtyMilli.coerceAtLeast(1L)
         val currentTotalMilli = BigDecimal.valueOf(coercedCurrentStock).multiply(BigDecimal.valueOf(currentCostMilliQirsh))
         val shipmentTotalMilli = BigDecimal.valueOf(totalCostQirsh).multiply(BD_1000).multiply(BD_1000)
         return currentTotalMilli
@@ -210,7 +213,9 @@ object Money {
         val remaining = currentStockMilli - removedQtyMilli
         if (remaining <= 0L) return null
         val value =
-            BigDecimal.valueOf(currentStockMilli).multiply(BigDecimal.valueOf(currentCostMilliQirsh))
+            BigDecimal
+                .valueOf(currentStockMilli)
+                .multiply(BigDecimal.valueOf(currentCostMilliQirsh))
                 .subtract(BigDecimal.valueOf(removedQtyMilli).multiply(BigDecimal.valueOf(removedCostMilliQirsh)))
         return if (value.signum() < 0) null else value.divide(BigDecimal.valueOf(remaining), 0, RoundingMode.HALF_UP).toLong()
     }

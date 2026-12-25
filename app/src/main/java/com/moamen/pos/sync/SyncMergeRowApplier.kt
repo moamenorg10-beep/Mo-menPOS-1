@@ -1,7 +1,9 @@
 package com.moamen.pos.sync
 
 import android.content.ContentValues
+import androidx.sqlite.db.SimpleSQLiteQuery
 import androidx.sqlite.db.SupportSQLiteDatabase
+import androidx.sqlite.db.SupportSQLiteQuery
 import com.moamen.pos.data.SyncPolicy
 import com.moamen.pos.data.model.CashCategory
 import com.moamen.pos.data.model.ShiftStatus
@@ -284,31 +286,46 @@ private fun isDuplicateCancellation(
     tableName: String,
     values: ContentValues,
 ): Boolean {
-    val refId = values.getAsLong("refId") ?: return false
-    val deviceId = values.getAsString("deviceId") ?: return false
-    if (refId <= 0L) return false
-    val cursor =
+    val refId = values.getAsLong("refId")?.takeIf { it > 0L }
+    val deviceId = values.getAsString("deviceId")
+    if (refId == null || deviceId == null) return false
+    val query =
         when (tableName) {
-            "stock_movements" -> {
-                val type = values.getAsString("type")
-                val itemId = values.getAsLong("itemId")
-                if ((type != "CANCEL" && type != "PURCHASE_CANCEL") || itemId == null) return false
-                sqlite.query(
-                    "SELECT 1 FROM stock_movements WHERE type = ? AND refId = ? AND itemId = ? AND deviceId != ? LIMIT 1",
-                    arrayOf<Any>(type, refId, itemId, deviceId),
-                )
-            }
-
-            "cash_transactions" -> {
-                val category = values.getAsString("category")
-                if (category != CashCategory.SALE_CANCEL && category != CashCategory.PURCHASE_CANCEL) return false
-                sqlite.query(
-                    "SELECT 1 FROM cash_transactions WHERE category = ? AND refId = ? AND deviceId != ? LIMIT 1",
-                    arrayOf<Any>(category, refId, deviceId),
-                )
-            }
-
-            else -> return false
+            "stock_movements" -> stockCancellationQuery(values, refId, deviceId)
+            "cash_transactions" -> cashCancellationQuery(values, refId, deviceId)
+            else -> null
         }
-    return cursor.use { it.moveToFirst() }
+    return query != null && sqlite.query(query).use { it.moveToFirst() }
+}
+
+private fun stockCancellationQuery(
+    values: ContentValues,
+    refId: Long,
+    deviceId: String,
+): SupportSQLiteQuery? {
+    val type = values.getAsString("type")?.takeIf { it == "CANCEL" || it == "PURCHASE_CANCEL" }
+    val itemId = values.getAsLong("itemId")
+    return if (type == null || itemId == null) {
+        null
+    } else {
+        SimpleSQLiteQuery(
+            "SELECT 1 FROM stock_movements WHERE type = ? AND refId = ? AND itemId = ? AND deviceId != ? LIMIT 1",
+            arrayOf<Any>(type, refId, itemId, deviceId),
+        )
+    }
+}
+
+private fun cashCancellationQuery(
+    values: ContentValues,
+    refId: Long,
+    deviceId: String,
+): SupportSQLiteQuery? {
+    val category =
+        values.getAsString("category")?.takeIf { it == CashCategory.SALE_CANCEL || it == CashCategory.PURCHASE_CANCEL }
+    return category?.let {
+        SimpleSQLiteQuery(
+            "SELECT 1 FROM cash_transactions WHERE category = ? AND refId = ? AND deviceId != ? LIMIT 1",
+            arrayOf<Any>(it, refId, deviceId),
+        )
+    }
 }

@@ -168,19 +168,19 @@ object SyncPayloadConverter {
         cursor: Cursor,
         json: JSONObject,
     ) {
-        if (tableName != "stock_movements" && tableName != "cash_transactions") return
-        if (!json.isNull("refUuid") && json.optString("refUuid", "").isNotEmpty()) return
+        val hasRefUuid = !json.isNull("refUuid") && json.optString("refUuid", "").isNotEmpty()
         val refIdIndex = cursor.getColumnIndex("refId")
-        if (refIdIndex < 0) return
+        if (hasRefUuid || refIdIndex < 0) return
         val refId = cursor.getLong(refIdIndex)
         val target =
-            if (tableName == "stock_movements") {
-                movementRefTable(json.optString("refType", ""))
-            } else {
-                cashRefTable(json.optString("category", CashCategory.MANUAL))
+            when (tableName) {
+                "stock_movements" -> movementRefTable(json.optString("refType", ""))
+                "cash_transactions" -> cashRefTable(json.optString("category", CashCategory.MANUAL))
+                else -> null
             }
-        if (refId <= 0L || target == null) return
-        queryUuidById(db, target, refId)?.let { json.put("refUuid", it) }
+        if (refId > 0L && target != null) {
+            queryUuidById(db, target, refId)?.let { json.put("refUuid", it) }
+        }
     }
 
     private fun movementRefTable(refType: String): String? =
@@ -195,13 +195,20 @@ object SyncPayloadConverter {
     private fun cashRefTable(category: String): String? =
         when (category) {
             CashCategory.SALE, CashCategory.SALE_CANCEL -> "orders"
+
             CashCategory.RETURN -> "return_transactions"
+
             // مرتجع المشتريات يشير للفاتورة (refId = invoiceId) لا لصف المرتجع
             CashCategory.PURCHASE_CANCEL, CashCategory.PURCHASE_RETURN -> "purchase_invoices"
+
             CashCategory.CUSTOMER_PAYMENT -> "customer_payments"
+
             CashCategory.SUPPLIER_PAYMENT -> "suppliers"
+
             CashCategory.SHIFT_CLOSE, CashCategory.OPENING_FLOAT -> "shifts"
+
             CashCategory.EXPENSE -> "expenses"
+
             else -> null
         }
 

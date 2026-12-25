@@ -112,7 +112,12 @@ internal class DataTransferOperations(
                     return@launch
                 }
                 // المطابقة بالهاتف حتى لا يتكرر العميل مع كل استيراد
-                val knownPhones = repository.allCustomers.first().map { it.phone.trim() }.filter { it.isNotEmpty() }.toSet()
+                val knownPhones =
+                    repository.allCustomers
+                        .first()
+                        .map { it.phone.trim() }
+                        .filter { it.isNotEmpty() }
+                        .toSet()
                 val fresh = parsed.filter { it.phone.isBlank() || it.phone.trim() !in knownPhones }.distinctByPhone { it.phone }
                 repository.insertCustomers(fresh)
                 withContext(Dispatchers.Main) {
@@ -178,7 +183,12 @@ internal class DataTransferOperations(
                     }
                     return@launch
                 }
-                val knownPhones = exports.getAllSuppliersSync().map { it.phone.trim() }.filter { it.isNotEmpty() }.toSet()
+                val knownPhones =
+                    exports
+                        .getAllSuppliersSync()
+                        .map { it.phone.trim() }
+                        .filter { it.isNotEmpty() }
+                        .toSet()
                 val fresh = parsed.filter { it.phone.isBlank() || it.phone.trim() !in knownPhones }.distinctByPhone { it.phone }
                 repository.insertSuppliers(fresh)
                 withContext(Dispatchers.Main) {

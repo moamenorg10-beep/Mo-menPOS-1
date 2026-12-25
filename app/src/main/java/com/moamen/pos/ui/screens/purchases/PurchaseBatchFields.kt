@@ -55,16 +55,24 @@ internal fun BatchExpiryFields(
 /** الفارغ يبقى فارغاً، والتاريخ الصحيح يعود بأرقام لاتينية، وغير الصحيح null. */
 internal fun normalizeExpiry(raw: String): String? {
     val text =
-        raw.trim().map { c ->
-            when (c) {
-                in '٠'..'٩' -> '0' + (c - '٠')
-                in '۰'..'۹' -> '0' + (c - '۰')
-                '/' -> '-'
-                else -> c
-            }
-        }.joinToString("")
-    if (text.isEmpty()) return ""
-    if (!EXPIRY_PATTERN.matches(text)) return null
+        raw
+            .trim()
+            .map { c ->
+                when (c) {
+                    in '٠'..'٩' -> '0' + (c - '٠')
+                    in '۰'..'۹' -> '0' + (c - '۰')
+                    '/' -> '-'
+                    else -> c
+                }
+            }.joinToString("")
+    return when {
+        text.isEmpty() -> ""
+        isCalendarDate(text) -> text
+        else -> null
+    }
+}
+
+private fun isCalendarDate(text: String): Boolean {
     val format = SimpleDateFormat("yyyy-MM-dd", Locale.US).apply { isLenient = false }
-    return text.takeIf { format.parse(it, ParsePosition(0)) != null }
+    return EXPIRY_PATTERN.matches(text) && format.parse(text, ParsePosition(0)) != null
 }

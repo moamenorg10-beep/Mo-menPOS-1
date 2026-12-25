@@ -177,16 +177,22 @@ fun CreateReturnTab(
                 currency = currency,
             )
 
-            ReturnReasonItem(
-                selectedReason = selectedReason,
-                customReason = customReason,
-                refundMethod = refundMethod,
-                allowCustomerCredit = (order.customerId ?: 0L) > 0L,
-                shouldRestockBOM = shouldRestockBOM,
-                onSelectedReasonChange = { selectedReason = it },
-                onCustomReasonChange = { customReason = it },
-                onRefundMethodChange = { refundMethod = it },
-                onShouldRestockBOMChange = { shouldRestockBOM = it },
+            returnReasonItem(
+                state =
+                    ReturnReasonState(
+                        selectedReason = selectedReason,
+                        customReason = customReason,
+                        refundMethod = refundMethod,
+                        allowCustomerCredit = (order.customerId ?: 0L) > 0L,
+                        shouldRestockBOM = shouldRestockBOM,
+                    ),
+                actions =
+                    ReturnReasonActions(
+                        onSelectedReasonChange = { selectedReason = it },
+                        onCustomReasonChange = { customReason = it },
+                        onRefundMethodChange = { refundMethod = it },
+                        onShouldRestockBOMChange = { shouldRestockBOM = it },
+                    ),
             )
 
             ReturnSubmitItem(

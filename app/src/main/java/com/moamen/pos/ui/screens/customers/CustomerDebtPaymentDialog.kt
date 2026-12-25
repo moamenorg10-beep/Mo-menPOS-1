@@ -53,6 +53,16 @@ import com.moamen.pos.ui.theme.PosSuccess
 import com.moamen.pos.ui.toInputDouble
 import com.moamen.pos.util.Money
 
+/** المبلغ المكتوب بالقرش، أو null إن كان فارغاً أو غير رقمي أو خارج المدى. */
+private fun parseDebtAmount(text: String): Long? {
+    val pounds = text.takeIf { it.isNotBlank() }?.toInputDouble() ?: return null
+    return try {
+        Money.fromPounds(pounds)
+    } catch (e: ArithmeticException) {
+        null
+    }
+}
+
 /** نافذة سداد دين عميل: مبلغ (جنيه) + طريقة الدفع. التحقق النهائي في PosDao.executeCustomerPaymentTransaction. */
 @Composable
 fun CustomerDebtPaymentDialog(
@@ -65,18 +75,7 @@ fun CustomerDebtPaymentDialog(
     var chosen by remember { mutableStateOf(emptySet<Long>()) }
     var amountText by rememberSaveable { mutableStateOf(Money.format(customer.creditBalance).replace(",", "")) }
     var method by rememberSaveable { mutableStateOf("نقدي") }
-    val amount: Long? =
-        remember(amountText) {
-            if (amountText.isBlank() || amountText.toInputDouble() == null) {
-                null
-            } else {
-                try {
-                    Money.fromPounds(amountText.toInputDouble() ?: 0.0)
-                } catch (e: ArithmeticException) {
-                    null
-                }
-            }
-        }
+    val amount = remember(amountText) { parseDebtAmount(amountText) }
     val chosenTotal = openInvoices.filter { it.orderId in chosen }.sumOf { it.remaining }
     val tooSmall = chosen.isNotEmpty() && (amount ?: 0L) > chosenTotal
     val isValid = amount != null && amount > 0L && amount <= customer.creditBalance && !tooSmall

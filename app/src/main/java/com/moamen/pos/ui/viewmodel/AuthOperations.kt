@@ -61,8 +61,18 @@ internal class AuthOperations(
 
     private fun User.screenFlags(): List<Boolean> =
         listOf(
-            canAccessPos, canAccessInventory, canAccessReports, canAccessPurchases, canAccessExpenses, canAccessCashSafe,
-            canAccessReturns, canAccessRecipes, canAccessShifts, canAccessSettings, canManageUsers, canSellOnCredit,
+            canAccessPos,
+            canAccessInventory,
+            canAccessReports,
+            canAccessPurchases,
+            canAccessExpenses,
+            canAccessCashSafe,
+            canAccessReturns,
+            canAccessRecipes,
+            canAccessShifts,
+            canAccessSettings,
+            canManageUsers,
+            canSellOnCredit,
         )
 
     /** لا تُفتح لمستخدم شاشة جديدة لا يملكها المنفِّذ. */
@@ -71,21 +81,24 @@ internal class AuthOperations(
         proposed: List<Boolean>,
     ): Boolean {
         val actor = currentUser.value ?: return false
-        if (actor.role == UserRole.ADMIN) return true
         val mine = actor.screenFlags()
         val before = existing?.screenFlags()
-        return proposed.indices.all { !proposed[it] || mine[it] || before?.get(it) == true }
+        return actor.role == UserRole.ADMIN || proposed.indices.all { !proposed[it] || mine[it] || before?.get(it) == true }
     }
 
     /** تغيير كلمة مرور غيرك مسموح فقط إن كانت صلاحياته كلها ضمن صلاحياتك. */
     private fun outranksOrIsSelf(target: User): Boolean {
         val actor = currentUser.value ?: return false
-        if (actor.role == UserRole.ADMIN || actor.id == target.id) return true
         val mine = actor.screenFlags()
         val theirs = target.screenFlags()
-        return theirs.indices.all { !theirs[it] || mine[it] } &&
-            ActionPermissions.effective(actor.role, actor.actionPermissions)
-                .containsAll(ActionPermissions.effective(target.role, target.actionPermissions))
+        return actor.role == UserRole.ADMIN ||
+            actor.id == target.id ||
+            (
+                theirs.indices.all { !theirs[it] || mine[it] } &&
+                    ActionPermissions
+                        .effective(actor.role, actor.actionPermissions)
+                        .containsAll(ActionPermissions.effective(target.role, target.actionPermissions))
+            )
     }
 
     /** الثواني المتبقية لقفل الدخول لهذا المستخدم (0 = غير مقفل). */
@@ -216,29 +229,11 @@ internal class AuthOperations(
                 onComplete(false, "إنشاء حساب مدير يتطلب أن تكون مديراً.")
                 return@launch
             }
-            val screens =
-                listOf(
-                    canAccessPos, canAccessInventory, canAccessReports, canAccessPurchases, canAccessExpenses, canAccessCashSafe,
-                    canAccessReturns, canAccessRecipes, canAccessShifts, canAccessSettings, canManageUsers, canSellOnCredit,
-                )
-            if (!grantAllowed(null, role, actionPermissions) || !screensAllowed(null, screens)) {
-                onComplete(false, grantDeniedMessage())
-                return@launch
-            }
-            if (username.isBlank() || displayName.isBlank() || password.trim().length < 8) {
-                onComplete(false, "يرجى تعبئة الحقول المطلوبة واستخدام كلمة مرور من 8 أحرف على الأقل.")
-                return@launch
-            }
-            val existing = repository.getUserByUsername(username.trim())
-            if (existing != null) {
-                onComplete(false, "اسم المستخدم مستخدم بالفعل، اختر اسماً آخر!")
-                return@launch
-            }
-            val newUser =
+            val draft =
                 User(
                     username = username.trim(),
                     displayName = displayName.trim(),
-                    passwordHash = withContext(AppDispatchers.io) { PasswordHasher.hash(password.trim()) },
+                    passwordHash = "",
                     role = role,
                     canAccessPos = canAccessPos,
                     canAccessInventory = canAccessInventory,
@@ -255,6 +250,20 @@ internal class AuthOperations(
                     actionPermissions = actionPermissions,
                     isActive = true,
                 )
+            if (!grantAllowed(null, role, actionPermissions) || !screensAllowed(null, draft.screenFlags())) {
+                onComplete(false, grantDeniedMessage())
+                return@launch
+            }
+            if (username.isBlank() || displayName.isBlank() || password.trim().length < 8) {
+                onComplete(false, "يرجى تعبئة الحقول المطلوبة واستخدام كلمة مرور من 8 أحرف على الأقل.")
+                return@launch
+            }
+            val existing = repository.getUserByUsername(username.trim())
+            if (existing != null) {
+                onComplete(false, "اسم المستخدم مستخدم بالفعل، اختر اسماً آخر!")
+                return@launch
+            }
+            val newUser = draft.copy(passwordHash = withContext(AppDispatchers.io) { PasswordHasher.hash(password.trim()) })
             try {
                 repository.insertUser(newUser)
             } catch (e: android.database.sqlite.SQLiteConstraintException) {

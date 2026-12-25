@@ -176,12 +176,11 @@ fun LazyListScope.DashboardDrawerOperationsSection(
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
-fun LazyListScope.DashboardDrawerSystemSection(
+fun LazyListScope.dashboardDrawerSystemSection(
     scope: CoroutineScope,
     drawerState: DrawerState,
     appSettings: AppSettings,
     uiState: DashboardScreenState,
-    onNavigate: (String) -> Unit,
     navigateWithPermission: (String) -> Unit,
 ) {
     // ==========================================

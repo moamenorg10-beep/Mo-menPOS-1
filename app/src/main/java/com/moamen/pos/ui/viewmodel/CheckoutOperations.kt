@@ -300,7 +300,12 @@ internal class CheckoutOperations(
                                                     kitchenItems,
                                                     categoryOf = { categories[it.productId] },
                                                 ) { s, part, title ->
-                                                    val heading = if (wasEdit) "${context.getString(R.string.kitchen_edited_order)} $title".trim() else title
+                                                    val heading =
+                                                        if (wasEdit) {
+                                                            "${context.getString(R.string.kitchen_edited_order)} $title".trim()
+                                                        } else {
+                                                            title
+                                                        }
                                                     PrinterConfigManager.generateKitchenEscPosBytes(order, part, s, heading)
                                                 }
                                             val kRes = kOutcome.result

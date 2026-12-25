@@ -44,16 +44,28 @@ class EncryptedSyncTransport(
 
     private fun open(bytes: ByteArray): ByteArray {
         val active = activeCipher()
-        if (!SyncFileCipher.isEncrypted(bytes)) {
-            if (active != null && isGzip(bytes)) throw IOException(messages.plainRejected)
-            return bytes
-        }
-        if (active == null) throw IOException(messages.passwordNeeded)
+        return if (SyncFileCipher.isEncrypted(bytes)) decrypt(active, bytes) else acceptPlain(active, bytes)
+    }
+
+    private fun decrypt(
+        active: SyncFileCipher?,
+        bytes: ByteArray,
+    ): ByteArray {
+        val required = active ?: throw IOException(messages.passwordNeeded)
         return try {
-            active.decrypt(bytes)
+            required.decrypt(bytes)
         } catch (e: GeneralSecurityException) {
             throw IOException(messages.wrongPassword, e)
         }
+    }
+
+    /** ملف غير مشفر: مقبول إلا إن كان التشفير مفعّلاً والملف دفعة مضغوطة. */
+    private fun acceptPlain(
+        active: SyncFileCipher?,
+        bytes: ByteArray,
+    ): ByteArray {
+        if (active != null && isGzip(bytes)) throw IOException(messages.plainRejected)
+        return bytes
     }
 
     /** تعذر قراءة كلمة المرور يوقف العملية، ولا يُرفع شيء صريحاً بالخطأ. */

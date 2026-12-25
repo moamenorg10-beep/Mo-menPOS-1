@@ -178,6 +178,64 @@ internal suspend fun runCheckout(
     }
 }
 
+private fun isValidReturnRequest(
+    requested: Map<Long, Long>,
+    orderItemsById: Map<Long, OrderItem>,
+): Boolean =
+    requested.all { (itemId, quantity) ->
+        val item = orderItemsById[itemId]
+        item != null && quantity > 0L && quantity <= item.quantity
+    }
+
+/** المرتجع سابقاً لكل بند: أساس الفرق التراكمي في استرداد بنود لقطة الضريبة. */
+private suspend fun loadReturnedQuantities(
+    dao: PosDao,
+    previousReturnIds: List<Long>,
+): Map<Long, Long> =
+    if (previousReturnIds.isEmpty()) {
+        emptyMap()
+    } else {
+        dao
+            .getReturnItemsForReturnIdsSync(previousReturnIds)
+            .mapNotNull { row -> row.orderItemId?.let { it to row.quantityReturned } }
+            .groupBy({ it.first }, { it.second })
+            .mapValues { (_, quantities) -> quantities.sum() }
+    }
+
+private fun buildReturnItems(
+    order: Order,
+    orderItems: List<OrderItem>,
+    requested: Map<Long, Long>,
+    alreadyReturned: Map<Long, Long>,
+    maxRefund: Long,
+): List<ReturnItem> {
+    val orderItemsById = orderItems.associateBy { it.id }
+    var refundLeft = maxRefund
+    return requested.map { (itemId, qtyToReturn) ->
+        val orderItem = orderItemsById.getValue(itemId)
+        val calculated = RefundCalculator.calculate(order, orderItems, mapOf(itemId to qtyToReturn), alreadyReturned)
+        val subtotal = if (order.roundingAdjustment < 0L) minOf(calculated, refundLeft) else calculated
+        refundLeft -= subtotal
+        ReturnItem(
+            returnTransactionId = 0L,
+            productId = orderItem.productId,
+            productName = orderItem.productName,
+            quantityReturned = qtyToReturn,
+            unitPrice = if (qtyToReturn > 0L) (subtotal * 1000L) / qtyToReturn else orderItem.unitPrice,
+            refundSubtotal = subtotal,
+            orderItemId = orderItem.id,
+            variantId = orderItem.variantId,
+            variantName = orderItem.variantName,
+            addonsText = orderItem.addonsText,
+            refundTaxAmount =
+                RefundCalculator.refundTax(order, orderItem, qtyToReturn, subtotal, alreadyReturned).coerceAtMost(subtotal),
+            taxKind = orderItem.taxKind,
+            taxValue = orderItem.taxValue,
+            taxName = orderItem.taxName,
+        )
+    }
+}
+
 internal suspend fun runProcessReturn(
     dao: PosDao,
     order: Order,
@@ -196,53 +254,13 @@ internal suspend fun runProcessReturn(
         itemsToReturn
             .groupBy { it.first.id }
             .mapValues { (_, items) -> items.sumOf { it.second } }
-    if (requestedQuantities.any { (itemId, quantity) ->
-            quantity <= 0L || itemId !in orderItemsById ||
-                quantity > orderItemsById.getValue(itemId).quantity
-        }
-    ) {
-        return -1L
-    }
+    if (!isValidReturnRequest(requestedQuantities, orderItemsById)) return -1L
 
-    // المرتجع سابقاً لكل بند: أساس الفرق التراكمي في استرداد بنود لقطة الضريبة
-    val previousReturnIds = dao.getReturnTransactionsForOrderSync(order.id).map { it.id }
-    val alreadyReturned =
-        if (previousReturnIds.isEmpty()) {
-            emptyMap()
-        } else {
-            dao
-                .getReturnItemsForReturnIdsSync(previousReturnIds)
-                .mapNotNull { row -> row.orderItemId?.let { it to row.quantityReturned } }
-                .groupBy({ it.first }, { it.second })
-                .mapValues { (_, quantities) -> quantities.sum() }
-        }
+    val previousReturns = dao.getReturnTransactionsForOrderSync(order.id)
+    val alreadyReturned = loadReturnedQuantities(dao, previousReturns.map { it.id })
     // التقريب لأسفل: مجموع الأصناف قد يزيد قرشاً على المدفوع فلا يُرد أكثر منه
-    var refundLeft =
-        (order.refundableTotal - dao.getReturnTransactionsForOrderSync(order.id).sumOf { it.totalRefundAmount }).coerceAtLeast(0L)
-    val returnItems =
-        requestedQuantities.map { (itemId, qtyToReturn) ->
-            val orderItem = orderItemsById.getValue(itemId)
-            val calculated = RefundCalculator.calculate(order, orderItems, mapOf(itemId to qtyToReturn), alreadyReturned)
-            val subtotal = if (order.roundingAdjustment < 0L) minOf(calculated, refundLeft) else calculated
-            refundLeft -= subtotal
-            ReturnItem(
-                returnTransactionId = 0L,
-                productId = orderItem.productId,
-                productName = orderItem.productName,
-                quantityReturned = qtyToReturn,
-                unitPrice = if (qtyToReturn > 0L) (subtotal * 1000L) / qtyToReturn else orderItem.unitPrice,
-                refundSubtotal = subtotal,
-                orderItemId = orderItem.id,
-                variantId = orderItem.variantId,
-                variantName = orderItem.variantName,
-                addonsText = orderItem.addonsText,
-                refundTaxAmount =
-                    RefundCalculator.refundTax(order, orderItem, qtyToReturn, subtotal, alreadyReturned).coerceAtMost(subtotal),
-                taxKind = orderItem.taxKind,
-                taxValue = orderItem.taxValue,
-                taxName = orderItem.taxName,
-            )
-        }
+    val refundLeft = (order.refundableTotal - previousReturns.sumOf { it.totalRefundAmount }).coerceAtLeast(0L)
+    val returnItems = buildReturnItems(order, orderItems, requestedQuantities, alreadyReturned, refundLeft)
 
     val totalRefundAmount = returnItems.sumOf { it.refundSubtotal }
     if (totalRefundAmount < 0L || totalRefundAmount > order.totalAmount) {

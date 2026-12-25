@@ -166,6 +166,8 @@
     <string name="cash_drawer_screen_7">الصندوق والخزينة</string>
     <string name="cash_drawer_screen_8">تسجيل حركة في الصندوق</string>
     <string name="cash_drawer_screen_9">حركة نقدية</string>
+    <string name="cash_drawer_default_reason_in">توريد نقد</string>
+    <string name="cash_drawer_default_reason_out">صرف نقد</string>
     <string name="cash_drawer_screen_10">سجل حركات وإيداعات الصندوق:</string>
     <string name="cash_drawer_screen_11">صرف (-)</string>
     <string name="cash_drawer_screen_12">قبض (+)</string>

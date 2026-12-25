@@ -187,6 +187,14 @@ private fun customerCreditBalance(
     return creditSales - reversed - payments - creditRefunds
 }
 
+// ترتيب أعمدة استعلام [returnedPoints]
+private const val COL_TOTAL = 0
+private const val COL_ROUNDING = 1
+private const val COL_DELIVERY = 2
+private const val COL_TAX = 3
+private const val COL_POINTS = 4
+private const val COL_REFUNDED = 5
+
 /** النقاط التي خصمتها المرتجعات، حتى لا تعود للعميل بعد المزامنة. */
 private fun returnedPoints(
     sqlite: SupportSQLiteDatabase,
@@ -202,8 +210,15 @@ private fun returnedPoints(
             arrayOf<Any>(customerId),
         ).use {
             while (it.moveToNext()) {
-                val order = OrderPointsSnapshot(it.getLong(0), it.getLong(1), it.getLong(2), it.getLong(3), it.getLong(4))
-                reversed += RefundCalculator.reversedPoints(order, it.getLong(5))
+                val order =
+                    OrderPointsSnapshot(
+                        it.getLong(COL_TOTAL),
+                        it.getLong(COL_ROUNDING),
+                        it.getLong(COL_DELIVERY),
+                        it.getLong(COL_TAX),
+                        it.getLong(COL_POINTS),
+                    )
+                reversed += RefundCalculator.reversedPoints(order, it.getLong(COL_REFUNDED))
             }
         }
     return reversed

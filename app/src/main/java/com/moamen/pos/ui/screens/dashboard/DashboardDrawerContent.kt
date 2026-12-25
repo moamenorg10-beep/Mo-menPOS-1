@@ -80,12 +80,11 @@ fun DashboardDrawerContent(
                     products = products,
                     navigateWithPermission = navigateWithPermission,
                 )
-                DashboardDrawerSystemSection(
+                dashboardDrawerSystemSection(
                     scope = scope,
                     drawerState = drawerState,
                     appSettings = appSettings,
                     uiState = uiState,
-                    onNavigate = onNavigate,
                     navigateWithPermission = navigateWithPermission,
                 )
                 DashboardDrawerBackupSection(

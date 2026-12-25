@@ -113,33 +113,9 @@ class AutoBackupWorker(
 ) : CoroutineWorker(appContext, params) {
     override suspend fun doWork(): Result = withContext(AppDispatchers.io) { runBackup() }
 
-    private suspend fun runBackup(): Result {
-        return try {
-            val settings = AppSettingsManager.getSettings(applicationContext)
-            if (!AutoBackupManager.isActive(applicationContext, settings)) {
-                return Result.success()
-            }
-
-            val app =
-                applicationContext as? PosApplication
-                    ?: error("AutoBackupWorker requires PosApplication.")
-            val backupData = app.container.posRepository.exportFullBackupData()
-            val plain = BackupHelper.createFullBackupJson(backupData)
-            val password = AutoBackupPassword.load(applicationContext)
-            val json = if (password == null) plain else BackupCrypto.encrypt(plain, password)
-            val fileName = "$BACKUP_FILE_PREFIX${AppDateFormatter("yyyyMMdd_HHmmss", Locale.US).format(Date())}.json"
-            // المجلد الذي اختاره المستخدم كان يُحوَّل إلى اسم مجلد داخل ذاكرة التطبيق الخاصة (لا يصل إليها المستخدم وتُحذف
-            // مع إزالة التطبيق)، فلا تُكتب النسخة أبداً في المسار المختار. الآن تُكتب فيه فعلاً عبر Storage Access Framework،
-            // وإن لم يُختر مسار أو سقطت صلاحيته نحتفظ بنسخة داخلية حتى لا تضيع.
-            val wroteToChosenFolder =
-                settings.backupDirectoryUri.isNotBlank() &&
-                    writeToChosenFolder(applicationContext, settings.backupDirectoryUri, fileName, json)
-            if (!wroteToChosenFolder) {
-                val backupDir = File(applicationContext.filesDir, INTERNAL_BACKUP_DIR)
-                if (!backupDir.exists()) backupDir.mkdirs()
-                File(backupDir, fileName).writeText(json)
-                pruneInternalFolder(backupDir)
-            }
+    private suspend fun runBackup(): Result =
+        try {
+            exportIfActive()
             Result.success()
         } catch (e: CancellationException) {
             throw e
@@ -164,6 +140,31 @@ class AutoBackupWorker(
         } catch (e: IllegalStateException) {
             AppLog.w("AutoBackupWorker", "automatic backup failed: ${e.javaClass.simpleName}")
             Result.retry()
+        }
+
+    private suspend fun exportIfActive() {
+        val settings = AppSettingsManager.getSettings(applicationContext)
+        if (!AutoBackupManager.isActive(applicationContext, settings)) return
+
+        val app =
+            applicationContext as? PosApplication
+                ?: error("AutoBackupWorker requires PosApplication.")
+        val backupData = app.container.posRepository.exportFullBackupData()
+        val plain = BackupHelper.createFullBackupJson(backupData)
+        val password = AutoBackupPassword.load(applicationContext)
+        val json = if (password == null) plain else BackupCrypto.encrypt(plain, password)
+        val fileName = "$BACKUP_FILE_PREFIX${AppDateFormatter("yyyyMMdd_HHmmss", Locale.US).format(Date())}.json"
+        // المجلد الذي اختاره المستخدم كان يُحوَّل إلى اسم مجلد داخل ذاكرة التطبيق الخاصة (لا يصل إليها المستخدم وتُحذف
+        // مع إزالة التطبيق)، فلا تُكتب النسخة أبداً في المسار المختار. الآن تُكتب فيه فعلاً عبر Storage Access Framework،
+        // وإن لم يُختر مسار أو سقطت صلاحيته نحتفظ بنسخة داخلية حتى لا تضيع.
+        val wroteToChosenFolder =
+            settings.backupDirectoryUri.isNotBlank() &&
+                writeToChosenFolder(applicationContext, settings.backupDirectoryUri, fileName, json)
+        if (!wroteToChosenFolder) {
+            val backupDir = File(applicationContext.filesDir, INTERNAL_BACKUP_DIR)
+            if (!backupDir.exists()) backupDir.mkdirs()
+            File(backupDir, fileName).writeText(json)
+            pruneInternalFolder(backupDir)
         }
     }
 

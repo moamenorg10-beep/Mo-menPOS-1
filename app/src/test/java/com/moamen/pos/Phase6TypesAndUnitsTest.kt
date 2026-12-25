@@ -172,7 +172,7 @@ class Phase6TypesAndUnitsTest : StockTestBase() {
             assertRejected("تصنيف كاش خاطئ") {
                 runBlocking {
                     dao.insertCashTransactionRow(
-                        CashTransaction(type = CashTxType.OUT, amount = m(5.0), reason = "x", category = "EXPENSE"),
+                        CashTransaction(type = CashTxType.OUT, amount = m(5.0), reason = "x", category = "UNKNOWN_CATEGORY"),
                     )
                 }
             }
