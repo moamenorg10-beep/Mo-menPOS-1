@@ -9,7 +9,7 @@
     <string name="input_invalid_number">رقم غير صالح. اكتب الرقم بدون فواصل آلاف.</string>
     <string name="purchase_batch_number">رقم التشغيلة</string>
     <string name="purchase_expiry_hint" tools:ignore="TypographyDashes">الصلاحية 2027-01-31</string>
-    <string name="purchase_expiry_invalid">تاريخ الصلاحية بصيغة 2027-01-31</string>
+    <string name="purchase_expiry_invalid" tools:ignore="TypographyDashes">تاريخ الصلاحية بصيغة 2027-01-31</string>
     <string name="closed_shift_invoice">فاتورة وردية مغلقة لا تُلغى ولا تُعدَّل. استخدم المرتجع.</string>
     <string name="return_credit_needs_customer">لا يمكن الرد كرصيد: الفاتورة غير مرتبطة بعميل مسجل</string>
     <string name="return_cash_needs_shift">افتح وردية أولاً لرد النقدية</string>

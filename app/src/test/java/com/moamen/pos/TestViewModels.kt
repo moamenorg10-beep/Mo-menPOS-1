@@ -2,6 +2,7 @@ package com.moamen.pos
 
 import android.app.Application
 import android.content.Context
+import androidx.lifecycle.viewModelScope
 import com.moamen.pos.data.model.User
 import com.moamen.pos.di.AppContainer
 import com.moamen.pos.ui.viewmodel.ActionPermissionsViewModel
@@ -23,6 +24,7 @@ import com.moamen.pos.ui.viewmodel.SuppliersViewModel
 import com.moamen.pos.ui.viewmodel.SyncBackupViewModel
 import com.moamen.pos.util.AppSettingsManager
 import com.moamen.pos.util.PrinterConfigManager
+import kotlinx.coroutines.cancel
 import org.koin.core.context.GlobalContext
 
 /**
@@ -75,7 +77,7 @@ class TestViewModels(
             settings,
             cartState,
             checkoutState,
-        )
+        ).also { posViewModels += it }
 
     fun inventory() = InventoryViewModel(container.posRepository, session, settings)
 
@@ -86,6 +88,16 @@ class TestViewModels(
     fun returns() = ReturnsViewModel(app, container.posRepository, container.lookupRepository, session, settings)
 
     fun actionPermissions() = ActionPermissionsViewModel(app, container.posRepository, session, settings)
+
+    companion object {
+        private val posViewModels = mutableListOf<PosViewModel>()
+
+        /** يوقف مراقبة قاعدة البيانات قبل إغلاقها، حتى لا يتسرب استثناء إلى اختبار لاحق. يُستدعى أول @After. */
+        fun cancelPosViewModels() {
+            posViewModels.forEach { it.viewModelScope.cancel() }
+            posViewModels.clear()
+        }
+    }
 }
 
 /** نسخة مستقلة بحالة جديدة وحاوية Koin الحالية، لاختبارات الشاشات. */

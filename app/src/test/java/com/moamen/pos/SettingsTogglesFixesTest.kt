@@ -63,6 +63,7 @@ class SettingsTogglesFixesTest {
 
     @After
     fun tearDown() {
+        TestViewModels.cancelPosViewModels()
         Dispatchers.resetMain()
         vmDb?.close()
         clearAppDatabaseSingleton()

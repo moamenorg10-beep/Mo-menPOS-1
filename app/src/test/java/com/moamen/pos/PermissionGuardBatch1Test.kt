@@ -68,6 +68,7 @@ class PermissionGuardBatch1Test {
 
     @After
     fun tearDown() {
+        TestViewModels.cancelPosViewModels()
         testDispatcher.scheduler.advanceUntilIdle()
         Dispatchers.resetMain()
         db.close()

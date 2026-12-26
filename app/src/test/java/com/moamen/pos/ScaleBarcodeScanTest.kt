@@ -51,6 +51,7 @@ class ScaleBarcodeScanTest {
 
     @After
     fun tearDown() {
+        TestViewModels.cancelPosViewModels()
         Dispatchers.resetMain()
         vmDb?.close()
         clearAppDatabaseSingleton()

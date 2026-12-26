@@ -75,6 +75,7 @@ class ActionPermissionEnforcementTest {
 
     @After
     fun tearDown() {
+        TestViewModels.cancelPosViewModels()
         Dispatchers.resetMain()
         db.close()
         clearAppDatabaseSingleton()

@@ -282,6 +282,7 @@ class ProductionReadyPosTest {
 
     @After
     fun tearDown() {
+        TestViewModels.cancelPosViewModels()
         db.close()
         clearAppDatabaseSingleton()
         Dispatchers.resetMain()

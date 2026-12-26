@@ -68,6 +68,7 @@ class PermissionGuardBatch3Test {
 
     @After
     fun tearDown() {
+        TestViewModels.cancelPosViewModels()
         Dispatchers.resetMain()
         vmDb.close()
         clearAppDatabaseSingleton()
