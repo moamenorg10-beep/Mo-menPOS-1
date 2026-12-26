@@ -55,6 +55,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
@@ -94,6 +95,7 @@ import kotlinx.coroutines.withContext
 @Composable
 fun ActivationScreen(onActivated: () -> Unit) {
     val context = LocalContext.current
+    val resources = LocalResources.current
     val scope = rememberCoroutineScope()
     val code = remember { LicenseManager.deviceCode(context) }
     var key by rememberSaveable { mutableStateOf("") }
@@ -254,12 +256,7 @@ fun ActivationScreen(onActivated: () -> Unit) {
                                         onActivated()
                                     } else {
                                         if (!synced) {
-                                            Toast
-                                                .makeText(
-                                                    context,
-                                                    "تعذّر الاتصال بالخادم. تأكد من الإنترنت وحاول مرة أخرى",
-                                                    Toast.LENGTH_LONG,
-                                                ).show()
+                                            Toast.makeText(context, resources.getString(R.string.activation_screen_sync_failed), Toast.LENGTH_LONG).show()
                                         }
                                         tick++
                                     }
@@ -327,7 +324,7 @@ fun ActivationScreen(onActivated: () -> Unit) {
                                     onClick = {
                                         val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
                                         clipboard.setPrimaryClip(ClipData.newPlainText("Device Code", code))
-                                        Toast.makeText(context, "تم نسخ كود الجهاز بنجاح", Toast.LENGTH_SHORT).show()
+                                        Toast.makeText(context, resources.getString(R.string.activation_screen_device_code_copied), Toast.LENGTH_SHORT).show()
                                     },
                                     modifier = Modifier.size(28.dp),
                                 ) {
@@ -487,15 +484,15 @@ fun ActivationScreen(onActivated: () -> Unit) {
                         onClick = {
                             val result = LicenseManager.activate(context, key)
                             if (result.result == LicenseManager.Result.VALID) {
-                                Toast.makeText(context, "تم تفعيل البرنامج بنجاح! مرحباً بك.", Toast.LENGTH_LONG).show()
+                                Toast.makeText(context, resources.getString(R.string.activation_screen_activated_success), Toast.LENGTH_LONG).show()
                                 onActivated()
                             } else {
                                 error =
                                     when (result.result) {
-                                        LicenseManager.Result.WRONG_DEVICE -> "هذا المفتاح مخصص لجهاز آخر وليس لهذا الجهاز"
-                                        LicenseManager.Result.EXPIRED -> "مفتاح التفعيل منتهي الصلاحية"
-                                        LicenseManager.Result.CLOCK_TAMPERED -> "تاريخ الجهاز غير صحيح، يرجى ضبط الوقت"
-                                        else -> "مفتاح غير صالح، تأكد من نسخه كاملاً بدون مسافات زائدة (بصمة التطبيق: ${LicenseManager.keyFingerprint()})"
+                                        LicenseManager.Result.WRONG_DEVICE -> resources.getString(R.string.activation_screen_error_wrong_device)
+                                        LicenseManager.Result.EXPIRED -> resources.getString(R.string.activation_screen_error_expired)
+                                        LicenseManager.Result.CLOCK_TAMPERED -> resources.getString(R.string.activation_screen_error_clock_tampered)
+                                        else -> resources.getString(R.string.activation_screen_error_invalid_key, LicenseManager.keyFingerprint())
                                     }
                             }
                         },

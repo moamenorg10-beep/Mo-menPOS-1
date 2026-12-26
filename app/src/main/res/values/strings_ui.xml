@@ -76,6 +76,13 @@
     <string name="activation_screen_13">نسخ الكود</string>
     <string name="activation_screen_14">نظام إدارة نقاط البيع والمطاعم والكافيهات</string>
     <string name="activation_screen_15">يلزم اتصال بالإنترنت لبدء الفترة التجريبية التلقائية. اتصل بالإنترنت ثم اضغط زر إعادة المحاولة.</string>
+    <string name="activation_screen_sync_failed">تعذّر الاتصال بالخادم. تأكد من الإنترنت وحاول مرة أخرى</string>
+    <string name="activation_screen_device_code_copied">تم نسخ كود الجهاز بنجاح</string>
+    <string name="activation_screen_activated_success">تم تفعيل البرنامج بنجاح! مرحباً بك.</string>
+    <string name="activation_screen_error_wrong_device">هذا المفتاح مخصص لجهاز آخر وليس لهذا الجهاز</string>
+    <string name="activation_screen_error_expired">مفتاح التفعيل منتهي الصلاحية</string>
+    <string name="activation_screen_error_clock_tampered">تاريخ الجهاز غير صحيح، يرجى ضبط الوقت</string>
+    <string name="activation_screen_error_invalid_key">مفتاح غير صالح، تأكد من نسخه كاملاً بدون مسافات زائدة (بصمة التطبيق: %1$s)</string>
     <!-- ui/screens/AddOrEditUserDialog.kt -->
     <string name="add_or_edit_user_dialog_1">إضافة مستخدم جديد</string>
     <string name="add_or_edit_user_dialog_2">مخازن</string>
