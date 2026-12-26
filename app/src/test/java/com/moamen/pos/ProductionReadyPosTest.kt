@@ -525,7 +525,6 @@ class ProductionReadyPosTest {
 
         val canSale = allowNegative || currentStock >= saleQty
         assertFalse("Should not be able to sale more than stock when negative stock is disabled", canSale)
-
         val allowNegativeTrue = true
         val canSaleTrue = allowNegativeTrue || currentStock >= saleQty
         assertTrue("Should be able to sale more than stock when negative stock is enabled", canSaleTrue)
