@@ -52,6 +52,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -87,6 +88,7 @@ fun ExpensesScreen(
     onBack: () -> Unit,
 ) {
     val context = LocalContext.current
+    val resources = LocalResources.current
     val shiftsViewModel: ShiftsViewModel = koinViewModel()
     val expenses by shiftsViewModel.expenses.collectAsStateWithLifecycle()
     val appSettings by viewModel.appSettings.collectAsStateWithLifecycle()
@@ -118,7 +120,7 @@ fun ExpensesScreen(
                 },
                 navigationIcon = {
                     IconButton(onClick = onBack, modifier = Modifier.testTag("expenses_back_button")) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "رجوع", tint = Color.White)
+                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.common_back), tint = Color.White)
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(containerColor = PosPrimary),
@@ -236,21 +238,31 @@ fun ExpensesScreen(
         AlertDialog(
             onDismissRequest = { expenseToDelete = null },
             title = { Text(stringResource(R.string.expenses_screen_10), fontWeight = FontWeight.Bold) },
-            text = { Text("هل أنت متأكد من حذف مصروف \"" + exp.title + "\" بقيمة " + Money.format(exp.amount) + " " + appSettings.currencySymbol + "؟ سيتم استرجاع المبلغ إلى الخزينة تلقائياً.") },
+            text = {
+                Text(
+                    stringResource(
+                        R.string.expenses_delete_confirm_message,
+                        exp.title,
+                        Money.format(exp.amount),
+                        appSettings.currencySymbol,
+                    ),
+                )
+            },
             confirmButton = {
                 Button(
                     onClick = {
                         if (isDeletingExpense) return@Button
                         isDeletingExpense = true
                         shiftsViewModel.deleteExpense(exp.id) { success ->
-                            Toast.makeText(context, if (success) "تم حذف المصروف واسترجاع المبلغ للخزينة بنجاح" else "تعذر حذف المصروف؛ تأكد من الصلاحيات", Toast.LENGTH_SHORT).show()
+                            val msgRes = if (success) R.string.expenses_deleted_success else R.string.expenses_delete_failed
+                            Toast.makeText(context, resources.getString(msgRes), Toast.LENGTH_SHORT).show()
                             isDeletingExpense = false
                             if (success) expenseToDelete = null
                         }
                     },
                     enabled = !isDeletingExpense,
                     colors = ButtonDefaults.buttonColors(containerColor = PosDanger),
-                ) { Text(if (isDeletingExpense) "جارٍ الحذف..." else "حذف المصروف", color = Color.White) }
+                ) { Text(stringResource(if (isDeletingExpense) R.string.expenses_deleting else R.string.expenses_screen_13), color = Color.White) }
             },
             dismissButton = {
                 TextButton(onClick = { expenseToDelete = null }) { Text(stringResource(R.string.common_cancel)) }
@@ -310,7 +322,7 @@ fun ExpensesScreen(
                             OutlinedTextField(
                                 value = amountInput,
                                 onValueChange = { amountInput = it },
-                                label = { Text("المبلغ (${appSettings.currencySymbol})", maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                                label = { Text(stringResource(R.string.cash_drawer_screen_1, appSettings.currencySymbol), maxLines = 1, overflow = TextOverflow.Ellipsis) },
                                 singleLine = true,
                                 maxLines = 1,
                                 shape = RoundedCornerShape(10.dp),
@@ -368,7 +380,7 @@ fun ExpensesScreen(
                             horizontalArrangement = Arrangement.End,
                         ) {
                             TextButton(onClick = { showAddDialog = false }) {
-                                Text("إلغاء", color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                Text(stringResource(R.string.common_cancel), color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
                             }
                             Spacer(modifier = Modifier.width(8.dp))
                             Button(
@@ -380,7 +392,7 @@ fun ExpensesScreen(
                                     }
                                     val amt = amountInput.toInputDouble() ?: 0.0
                                     if (appSettings.requireExpenseNotes && notesInput.isBlank()) {
-                                        Toast.makeText(context, "يلزم كتابة ملاحظات المصروف حسب الإعدادات.", Toast.LENGTH_SHORT).show()
+                                        Toast.makeText(context, resources.getString(R.string.expenses_notes_required), Toast.LENGTH_SHORT).show()
                                         return@Button
                                     }
                                     if (titleInput.isNotBlank() && amt.isFinite() && amt > 0) {
@@ -406,7 +418,7 @@ fun ExpensesScreen(
                                 shape = RoundedCornerShape(10.dp),
                                 colors = ButtonDefaults.buttonColors(containerColor = PosDanger),
                             ) {
-                                Text(if (isSavingExpense) "جارٍ الحفظ..." else "حفظ", fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                Text(stringResource(if (isSavingExpense) R.string.expenses_saving else R.string.common_save), fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
                             }
                         }
                     }

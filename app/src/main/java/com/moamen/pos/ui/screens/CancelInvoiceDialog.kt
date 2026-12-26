@@ -154,7 +154,7 @@ fun CancelInvoiceDialog(
                             },
                             text = {
                                 Text(
-                                    text = "فواتير المبيعات (${orders.count { it.status == OrderStatus.COMPLETED }})",
+                                    text = stringResource(R.string.cancel_invoice_dialog_4, orders.count { it.status == OrderStatus.COMPLETED }.toString()),
                                     fontWeight = FontWeight.Bold,
                                     fontSize = 13.sp,
                                     maxLines = 1,
@@ -170,7 +170,7 @@ fun CancelInvoiceDialog(
                             },
                             text = {
                                 Text(
-                                    text = "فواتير المشتريات (${purchaseInvoices.count { it.paymentStatus != PurchasePaymentStatus.CANCELLED }})",
+                                    text = stringResource(R.string.cancel_invoice_dialog_5, purchaseInvoices.count { it.paymentStatus != PurchasePaymentStatus.CANCELLED }.toString()),
                                     fontWeight = FontWeight.Bold,
                                     fontSize = 13.sp,
                                     maxLines = 1,
@@ -190,8 +190,16 @@ fun CancelInvoiceDialog(
                         OutlinedTextField(
                             value = searchQuery,
                             onValueChange = { searchQuery = it },
-                            placeholder = { Text(if (selectedTab == 0) "بحث برقم الفاتورة أو العميل..." else "بحث برقم الفاتورة أو المورد...", maxLines = 1, overflow = TextOverflow.Ellipsis) },
-                            leadingIcon = { Icon(Icons.Default.Search, contentDescription = "بحث الفواتير", tint = Color.Gray) },
+                            placeholder = {
+                                Text(
+                                    stringResource(
+                                        if (selectedTab == 0) R.string.cancel_invoice_search_customer else R.string.cancel_invoice_search_supplier,
+                                    ),
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                )
+                            },
+                            leadingIcon = { Icon(Icons.Default.Search, contentDescription = stringResource(R.string.cancel_invoice_search_cd), tint = Color.Gray) },
                             trailingIcon = { InvoiceScanButton(onScanned = { searchQuery = it }, testTag = "cancel_scan_button") },
                             singleLine = true,
                             shape = RoundedCornerShape(12.dp),
@@ -332,7 +340,7 @@ fun CancelInvoiceDialog(
                         fontSize = 13.sp,
                     )
                     Text(
-                        text = "القيمة الإجمالية: ${Money.format(targetInvoice.totalAmount)} ${appSettings.currencySymbol}",
+                        text = stringResource(R.string.cancel_invoice_total_value, Money.format(targetInvoice.totalAmount), appSettings.currencySymbol),
                         fontWeight = FontWeight.Bold,
                         color = PosDanger,
                     )
@@ -340,7 +348,7 @@ fun CancelInvoiceDialog(
                     CancelItemsPreview(lines = previewLines, currency = appSettings.currencySymbol)
                     Spacer(modifier = Modifier.height(8.dp))
                     Text(
-                        text = "عند تأكيد الإلغاء سيتم فوراً:\n1. خصم المواد الموردة من المخزون تلقائياً.\n2. استرجاع المبلغ المسدد نقداً (${Money.format(targetInvoice.paidAmount)} ${appSettings.currencySymbol}) إلى خزينة الصندوق.\n3. خصم المتبقي الآجل من رصيد ومستحقات المورد.\n4. تغيير حالة الفاتورة إلى 'ملغاة'.",
+                        text = stringResource(R.string.cancel_invoice_purchase_warning, Money.format(targetInvoice.paidAmount), appSettings.currencySymbol),
                         fontSize = 12.sp,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         lineHeight = 18.sp,
@@ -368,7 +376,7 @@ fun CancelInvoiceDialog(
                     shape = RoundedCornerShape(8.dp),
                     modifier = Modifier.height(44.dp),
                 ) {
-                    Text("تأكيد الإلغاء", fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(stringResource(R.string.cart_kitchen_cancel_confirm), fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
             },
             dismissButton = {
@@ -419,7 +427,7 @@ fun CancelInvoiceDialog(
             text = {
                 Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
                     Text(
-                        text = "القيمة الإجمالية: ${Money.format(targetOrder.totalAmount)} ${appSettings.currencySymbol}",
+                        text = stringResource(R.string.cancel_invoice_total_value, Money.format(targetOrder.totalAmount), appSettings.currencySymbol),
                         fontWeight = FontWeight.Bold,
                         color = PosDanger,
                     )
@@ -453,7 +461,7 @@ fun CancelInvoiceDialog(
                     shape = RoundedCornerShape(8.dp),
                     modifier = Modifier.height(44.dp),
                 ) {
-                    Text("تأكيد الإلغاء", fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(stringResource(R.string.cart_kitchen_cancel_confirm), fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
             },
             dismissButton = {

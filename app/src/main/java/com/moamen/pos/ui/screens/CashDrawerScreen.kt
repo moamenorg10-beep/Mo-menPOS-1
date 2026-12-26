@@ -265,12 +265,10 @@ fun ArabicCashTxRow(
                         color = MaterialTheme.colorScheme.onSurface,
                     )
                     Text(
-                        text = "$formattedTime • ${if (tx.type == CashTxType.SALE) {
-                            "مبيعات كاش"
-                        } else if (tx.type == CashTxType.IN) {
-                            "قبض"
-                        } else {
-                            "صرف"
+                        text = "$formattedTime • ${when (tx.type) {
+                            CashTxType.SALE -> stringResource(R.string.cash_drawer_tx_sale)
+                            CashTxType.IN -> stringResource(R.string.cash_drawer_tx_in)
+                            else -> stringResource(R.string.cash_drawer_tx_out)
                         }}",
                         fontSize = 11.sp,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,

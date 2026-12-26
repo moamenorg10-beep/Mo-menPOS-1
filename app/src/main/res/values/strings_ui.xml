@@ -180,6 +180,11 @@
     <string name="cancel_invoice_dialog_15">تأكيد إلغاء فاتورة مشتريات %1$s</string>
     <string name="cancel_invoice_dialog_16">عند تأكيد الإلغاء سيتم فوراً:\n1. إرجاع جميع كميات المواد المباعة إلى المخزون تلقائياً.\n2. خصم المبلغ من رصيد الصندوق وإثبات حركة استرداد نقدية.\n3. تغيير حالة الفاتورة إلى \'ملغاة\'.</string>
     <string name="cancel_invoice_dialog_18">قابلة للإلغاء</string>
+    <string name="cancel_invoice_search_customer">بحث برقم الفاتورة أو العميل...</string>
+    <string name="cancel_invoice_search_supplier">بحث برقم الفاتورة أو المورد...</string>
+    <string name="cancel_invoice_search_cd">بحث الفواتير</string>
+    <string name="cancel_invoice_total_value">القيمة الإجمالية: %1$s %2$s</string>
+    <string name="cancel_invoice_purchase_warning">عند تأكيد الإلغاء سيتم فوراً:\n1. خصم المواد الموردة من المخزون تلقائياً.\n2. استرجاع المبلغ المسدد نقداً (%1$s %2$s) إلى خزينة الصندوق.\n3. خصم المتبقي الآجل من رصيد ومستحقات المورد.\n4. تغيير حالة الفاتورة إلى \'ملغاة\'.</string>
     <!-- ui/screens/CashDrawerScreen.kt -->
     <string name="cash_drawer_screen_1">المبلغ (%1$s)</string>
     <string name="cash_drawer_screen_2">تأكيد</string>
@@ -195,6 +200,9 @@
     <string name="cash_drawer_screen_10">سجل حركات وإيداعات الصندوق:</string>
     <string name="cash_drawer_screen_11">صرف (-)</string>
     <string name="cash_drawer_screen_12">قبض (+)</string>
+    <string name="cash_drawer_tx_sale">مبيعات كاش</string>
+    <string name="cash_drawer_tx_in">قبض</string>
+    <string name="cash_drawer_tx_out">صرف</string>
     <!-- ui/screens/DrawerExtraDialogs.kt -->
     <string name="drawer_extra_dialogs_1">استرجاع الفاتورة للبيع وإعادة احتساب البنود</string>
     <string name="drawer_extra_dialogs_2">تعديل بنود وتوريد فاتورة المشتريات والمخزون</string>
@@ -229,6 +237,12 @@
     <string name="expenses_screen_13">حذف المصروف</string>
     <string name="expenses_screen_14">سجل المصروفات:</string>
     <string name="expenses_screen_15">لا توجد مصروفات مسجلة حتى الآن</string>
+    <string name="expenses_delete_confirm_message">هل أنت متأكد من حذف مصروف \"%1$s\" بقيمة %2$s %3$s؟ سيتم استرجاع المبلغ إلى الخزينة تلقائياً.</string>
+    <string name="expenses_deleted_success">تم حذف المصروف واسترجاع المبلغ للخزينة بنجاح</string>
+    <string name="expenses_delete_failed">تعذر حذف المصروف؛ تأكد من الصلاحيات</string>
+    <string name="expenses_deleting">جارٍ الحذف...</string>
+    <string name="expenses_notes_required">يلزم كتابة ملاحظات المصروف حسب الإعدادات.</string>
+    <string name="expenses_saving">جارٍ الحفظ...</string>
     <!-- ui/screens/InitialAdminSetupCard.kt -->
     <string name="initial_admin_setup_card_1">إعداد حساب المدير</string>
     <string name="initial_admin_setup_card_2">إنشاء الحساب</string>
