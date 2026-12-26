@@ -50,6 +50,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -90,6 +91,7 @@ fun LoginScreen(
     onBack: (() -> Unit)? = null,
 ) {
     val context = LocalContext.current
+    val resources = LocalResources.current
     val (_, activeUsers, currentUser) = rememberSessionUsersState()
     val sessionViewModel: SessionViewModel = koinViewModel()
     // null = قاعدة البيانات لسه ما ردّتش. في الحالة دي نعتمد على آخر حالة معروفة بدل ما نفترض إن مفيش مستخدمين.
@@ -115,28 +117,28 @@ fun LoginScreen(
         errorMessage = null
         val user = selectedUser
         if (user == null) {
-            errorMessage = "يرجى اختيار اسم المستخدم من القائمة المنسدلة"
+            errorMessage = resources.getString(R.string.login_error_select_user)
             return
         }
         if (passwordInput.isBlank()) {
-            errorMessage = "يرجى كتابة كلمة المرور يدوياً"
+            errorMessage = resources.getString(R.string.login_error_enter_password)
             return
         }
 
         sessionViewModel.login(user.username, passwordInput) { result ->
             when (result) {
                 LoginResult.SUCCESS -> {
-                    Toast.makeText(context, "مرحباً بك، ${user.displayName}!", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(context, resources.getString(R.string.login_welcome_user, user.displayName), Toast.LENGTH_SHORT).show()
                     onLoginSuccess()
                 }
 
                 LoginResult.INVALID_CREDENTIALS -> {
-                    errorMessage = "كلمة المرور غير صحيحة، يرجى المحاولة مرة أخرى!"
+                    errorMessage = resources.getString(R.string.login_error_invalid_password)
                 }
 
                 LoginResult.TOO_MANY_ATTEMPTS -> {
                     val seconds = sessionViewModel.loginLockSecondsLeft(user.username)
-                    errorMessage = "محاولات خاطئة كثيرة. حاول مرة أخرى بعد $seconds ثانية."
+                    errorMessage = resources.getString(R.string.login_error_too_many_attempts, seconds)
                 }
             }
         }

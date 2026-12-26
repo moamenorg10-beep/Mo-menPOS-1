@@ -47,6 +47,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -88,6 +89,7 @@ fun BackupRestoreScreen(
 ) {
     val syncBackupViewModel: SyncBackupViewModel = activitySyncBackupViewModel()
     val context = LocalContext.current
+    val resources = LocalResources.current
 
     val customersViewModel: CustomersViewModel = koinViewModel()
     val inventoryViewModel: InventoryViewModel = koinViewModel()
@@ -251,7 +253,7 @@ fun BackupRestoreScreen(
                             ) {
                                 Icon(Icons.Default.Save, contentDescription = null, modifier = Modifier.size(18.dp))
                                 Spacer(modifier = Modifier.width(6.dp))
-                                Text("حفظ النسخة", fontWeight = FontWeight.Bold, fontSize = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                Text(stringResource(R.string.backup_restore_save), fontWeight = FontWeight.Bold, fontSize = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
                             }
 
                             OutlinedButton(
@@ -261,11 +263,11 @@ fun BackupRestoreScreen(
                                         val shareIntent =
                                             Intent(Intent.ACTION_SEND).apply {
                                                 type = "text/plain"
-                                                putExtra(Intent.EXTRA_SUBJECT, "نسخة احتياطية مؤمن POS - $timestamp")
+                                                putExtra(Intent.EXTRA_SUBJECT, resources.getString(R.string.backup_restore_share_subject, timestamp))
                                                 putExtra(Intent.EXTRA_TEXT, jsonString)
                                             }
                                         context.startActivity(
-                                            Intent.createChooser(shareIntent, "مشاركة النسخة عبر Google Drive / البريد / التطبيقات"),
+                                            Intent.createChooser(shareIntent, resources.getString(R.string.backup_restore_share_chooser)),
                                         )
                                     }
                                 },
@@ -273,7 +275,7 @@ fun BackupRestoreScreen(
                                 border = BorderStroke(1.dp, PosPrimary),
                                 modifier = Modifier.height(48.dp).testTag("share_backup_button"),
                             ) {
-                                Text("مشاركة", color = PosPrimary, fontSize = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                Text(stringResource(R.string.common_share), color = PosPrimary, fontSize = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
                             }
                             OutlinedButton(
                                 onClick = { showEncryptPasswordDialog = true },
@@ -281,7 +283,7 @@ fun BackupRestoreScreen(
                                 border = BorderStroke(1.dp, PosPrimary),
                                 modifier = Modifier.height(48.dp).testTag("encrypt_backup_button"),
                             ) {
-                                Text("تشفير وحفظ", color = PosPrimary, fontSize = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                Text(stringResource(R.string.backup_restore_encrypt_and_save), color = PosPrimary, fontSize = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
                             }
                         }
                     }
@@ -476,7 +478,7 @@ fun BackupRestoreScreen(
                     shape = RoundedCornerShape(8.dp),
                     modifier = Modifier.height(44.dp),
                 ) {
-                    Text("استرجاع الآن", fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(stringResource(R.string.backup_restore_restore_now), fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
             },
             dismissButton = {

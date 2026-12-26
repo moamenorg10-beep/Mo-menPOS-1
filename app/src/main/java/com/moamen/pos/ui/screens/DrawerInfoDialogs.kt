@@ -147,10 +147,10 @@ fun shareApp(context: Context) {
         val sendIntent =
             Intent().apply {
                 action = Intent.ACTION_SEND
-                putExtra(Intent.EXTRA_TEXT, "جرب نظام Mo'menPOS الذكي لنقاط البيع وإدارة المطاعم والمحلات التجارية على أندرويد!")
+                putExtra(Intent.EXTRA_TEXT, context.getString(R.string.drawer_info_share_text))
                 type = "text/plain"
             }
-        context.startActivity(Intent.createChooser(sendIntent, "مشاركة تطبيق Mo'menPOS"))
+        context.startActivity(Intent.createChooser(sendIntent, context.getString(R.string.drawer_info_share_chooser)))
     } catch (e: android.content.ActivityNotFoundException) {
         AppLog.w("DrawerExtraDialogs", "App share failed: ${e.javaClass.simpleName}")
     } catch (e: SecurityException) {

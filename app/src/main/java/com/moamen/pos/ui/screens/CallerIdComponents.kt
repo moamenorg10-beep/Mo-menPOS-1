@@ -42,6 +42,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -71,6 +72,7 @@ fun CallerIdOverlay(
 ) {
     val partiesViewModel = activityPartiesViewModel()
     val context = LocalContext.current
+    val resources = LocalResources.current
     val callState by partiesViewModel.incomingCallState.collectAsStateWithLifecycle()
     val appSettings by viewModel.appSettings.collectAsStateWithLifecycle()
     val statusBarTop = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
@@ -222,7 +224,7 @@ fun CallerIdOverlay(
                         value = newCustomerName,
                         onValueChange = { newCustomerName = it },
                         label = { Text(stringResource(R.string.caller_id_components_1), maxLines = 1, overflow = TextOverflow.Ellipsis) },
-                        placeholder = { Text("مثال: محمد عبد الله", maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                        placeholder = { Text(stringResource(R.string.caller_id_name_placeholder), maxLines = 1, overflow = TextOverflow.Ellipsis) },
                         leadingIcon = {
                             Icon(Icons.Default.Person, contentDescription = null, tint = PosPrimary)
                         },
@@ -240,7 +242,7 @@ fun CallerIdOverlay(
                         value = newCustomerAddress,
                         onValueChange = { newCustomerAddress = it },
                         label = { Text(stringResource(R.string.caller_id_components_15), maxLines = 1, overflow = TextOverflow.Ellipsis) },
-                        placeholder = { Text("الشارع، رقم العمارة، رقم الشقة", maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                        placeholder = { Text(stringResource(R.string.caller_id_address_placeholder), maxLines = 1, overflow = TextOverflow.Ellipsis) },
                         leadingIcon = {
                             Icon(Icons.Default.Home, contentDescription = null, tint = PosPrimary)
                         },
@@ -258,7 +260,7 @@ fun CallerIdOverlay(
                         value = newCustomerNotes,
                         onValueChange = { newCustomerNotes = it },
                         label = { Text(stringResource(R.string.caller_id_components_3), maxLines = 1, overflow = TextOverflow.Ellipsis) },
-                        placeholder = { Text("مثال: يفضل عدم الاتصال بعد 10", maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                        placeholder = { Text(stringResource(R.string.caller_id_notes_placeholder), maxLines = 1, overflow = TextOverflow.Ellipsis) },
                         singleLine = true,
                         shape = RoundedCornerShape(10.dp),
                         modifier = Modifier.fillMaxWidth(),
@@ -273,7 +275,10 @@ fun CallerIdOverlay(
             confirmButton = {
                 Button(
                     onClick = {
-                        val nameToSave = newCustomerName.trim().ifBlank { "عميل ${newCustomerPhone.takeLast(4)}" }
+                        val nameToSave =
+                            newCustomerName.trim().ifBlank {
+                                resources.getString(R.string.caller_id_default_customer_name, newCustomerPhone.takeLast(4))
+                            }
                         partiesViewModel.saveCustomerFromCall(
                             name = nameToSave,
                             phone = newCustomerPhone.trim(),
@@ -284,7 +289,11 @@ fun CallerIdOverlay(
                             partiesViewModel.dismissIncomingCall()
                             viewModel.setOrderType(OrderType.DELIVERY)
                             viewModel.selectCustomer(savedCustomer)
-                            Toast.makeText(context, "تم تسجيل العميل (${savedCustomer.name}) وربطه بالفاتورة بنجاح!", Toast.LENGTH_LONG).show()
+                            Toast.makeText(
+                                context,
+                                resources.getString(R.string.caller_id_customer_registered, savedCustomer.name),
+                                Toast.LENGTH_LONG,
+                            ).show()
                             onOpenPosDelivery()
                         }
                     },
@@ -292,7 +301,7 @@ fun CallerIdOverlay(
                     shape = RoundedCornerShape(8.dp),
                     modifier = Modifier.height(44.dp),
                 ) {
-                    Text("حفظ وفتح دليفري", fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(stringResource(R.string.caller_id_save_and_open_delivery), fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
             },
             dismissButton = {
@@ -303,7 +312,7 @@ fun CallerIdOverlay(
                     },
                     modifier = Modifier.height(44.dp),
                 ) {
-                    Text("إلغاء", color = PosDanger, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(stringResource(R.string.common_cancel), color = PosDanger, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
             },
         )
@@ -314,7 +323,7 @@ fun CallerIdOverlay(
     // -------------------------------------------------------------
     if (showEditDialog) {
         val currState = callState
-        var editName by remember(currState) { mutableStateOf(currState?.customer?.name ?: "عميل دليفري") }
+        var editName by remember(currState) { mutableStateOf(currState?.customer?.name ?: resources.getString(R.string.caller_id_delivery_customer)) }
         var editPhone by remember(currState) { mutableStateOf(currState?.phoneNumber ?: "") }
         var editAddress by remember(currState) { mutableStateOf(currState?.customer?.address ?: "") }
         var editNotes by remember(currState) { mutableStateOf(currState?.customer?.notes ?: "") }
@@ -385,19 +394,19 @@ fun CallerIdOverlay(
                     onClick = {
                         showEditDialog = false
                         partiesViewModel.saveCustomerFromCall(editName, editPhone, editAddress, editNotes) {
-                            Toast.makeText(context, "تم تحديث بيانات العميل بنجاح!", Toast.LENGTH_SHORT).show()
+                            Toast.makeText(context, resources.getString(R.string.caller_id_customer_updated), Toast.LENGTH_SHORT).show()
                         }
                     },
                     colors = ButtonDefaults.buttonColors(containerColor = PosSuccess),
                     shape = RoundedCornerShape(8.dp),
                     modifier = Modifier.height(44.dp),
                 ) {
-                    Text("حفظ التحديثات", fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(stringResource(R.string.caller_id_save_updates), fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
             },
             dismissButton = {
                 TextButton(onClick = { showEditDialog = false }, modifier = Modifier.height(44.dp)) {
-                    Text("إلغاء", color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(stringResource(R.string.common_cancel), color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
             },
         )

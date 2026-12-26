@@ -30,6 +30,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -66,6 +67,7 @@ import com.moamen.pos.util.LicenseManager
 @Composable
 fun LicenseActivationDialog(onDismiss: () -> Unit) {
     val context = androidx.compose.ui.platform.LocalContext.current
+    val resources = LocalResources.current
     val state = remember { LicenseManager.check(context) }
     val isTrial = state.result == LicenseManager.Result.TRIAL
     val deviceCode = remember { LicenseManager.deviceCode(context) }
@@ -247,15 +249,15 @@ fun LicenseActivationDialog(onDismiss: () -> Unit) {
                     } else {
                         val result = LicenseManager.activate(context, key)
                         if (result.result == LicenseManager.Result.VALID) {
-                            Toast.makeText(context, "تم تفعيل البرنامج بنجاح! مرحباً بك.", Toast.LENGTH_LONG).show()
+                            Toast.makeText(context, resources.getString(R.string.activation_screen_activated_success), Toast.LENGTH_LONG).show()
                             onDismiss()
                         } else {
                             keyError =
                                 when (result.result) {
-                                    LicenseManager.Result.WRONG_DEVICE -> "هذا المفتاح مخصص لجهاز آخر وليس لهذا الجهاز"
-                                    LicenseManager.Result.EXPIRED -> "مفتاح التفعيل منتهي الصلاحية"
-                                    LicenseManager.Result.CLOCK_TAMPERED -> "تاريخ الجهاز غير صحيح، يرجى ضبط الوقت"
-                                    else -> "مفتاح غير صالح، تأكد من نسخه كاملاً بدون مسافات زائدة"
+                                    LicenseManager.Result.WRONG_DEVICE -> resources.getString(R.string.activation_screen_error_wrong_device)
+                                    LicenseManager.Result.EXPIRED -> resources.getString(R.string.activation_screen_error_expired)
+                                    LicenseManager.Result.CLOCK_TAMPERED -> resources.getString(R.string.activation_screen_error_clock_tampered)
+                                    else -> resources.getString(R.string.license_activation_error_invalid_key)
                                 }
                         }
                     }

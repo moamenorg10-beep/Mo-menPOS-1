@@ -83,6 +83,9 @@
     <string name="activation_screen_error_expired">مفتاح التفعيل منتهي الصلاحية</string>
     <string name="activation_screen_error_clock_tampered">تاريخ الجهاز غير صحيح، يرجى ضبط الوقت</string>
     <string name="activation_screen_error_invalid_key">مفتاح غير صالح، تأكد من نسخه كاملاً بدون مسافات زائدة (بصمة التطبيق: %1$s)</string>
+    <!-- ui/screens/ActivationSupport.kt -->
+    <string name="activation_support_whatsapp_message">السلام عليكم، أود تفعيل برنامج Mo\'menPOS\nكود الجهاز الخاص بي: %1$s</string>
+    <string name="activation_support_send_device_code">إرسال كود الجهاز</string>
     <!-- ui/screens/AddOrEditUserDialog.kt -->
     <string name="add_or_edit_user_dialog_1">إضافة مستخدم جديد</string>
     <string name="add_or_edit_user_dialog_2">مخازن</string>
@@ -134,6 +137,11 @@
     <string name="backup_restore_screen_29">محدثة ومحفوظة محلياً</string>
     <string name="backup_restore_screen_30">من الهاتف أو Google Drive (ملفات .json)</string>
     <string name="backup_restore_screen_31">يُكتشف تشفير النسخة تلقائيًا ويُطلب رمزها عند الحاجة.</string>
+    <string name="backup_restore_save">حفظ النسخة</string>
+    <string name="backup_restore_share_subject">نسخة احتياطية مؤمن POS - %1$s</string>
+    <string name="backup_restore_share_chooser">مشاركة النسخة عبر Google Drive / البريد / التطبيقات</string>
+    <string name="backup_restore_encrypt_and_save">تشفير وحفظ</string>
+    <string name="backup_restore_restore_now">استرجاع الآن</string>
     <!-- ui/screens/CallerIdComponents.kt -->
     <string name="caller_id_components_1">اسم العميل *</string>
     <string name="caller_id_components_2">تسجيل عميل جديد</string>
@@ -146,6 +154,15 @@
     <string name="caller_id_components_15">عنوان التوصيل *</string>
     <string name="caller_id_components_20">مكالمة واردة</string>
     <string name="caller_id_components_22">ملاحظات / علامة مميزة</string>
+    <string name="caller_id_name_placeholder">مثال: محمد عبد الله</string>
+    <string name="caller_id_address_placeholder">الشارع، رقم العمارة، رقم الشقة</string>
+    <string name="caller_id_notes_placeholder">مثال: يفضل عدم الاتصال بعد 10</string>
+    <string name="caller_id_default_customer_name">عميل %1$s</string>
+    <string name="caller_id_customer_registered">تم تسجيل العميل (%1$s) وربطه بالفاتورة بنجاح!</string>
+    <string name="caller_id_save_and_open_delivery">حفظ وفتح دليفري</string>
+    <string name="caller_id_delivery_customer">عميل دليفري</string>
+    <string name="caller_id_customer_updated">تم تحديث بيانات العميل بنجاح!</string>
+    <string name="caller_id_save_updates">حفظ التحديثات</string>
     <!-- ui/screens/CancelInvoiceCards.kt -->
     <string name="cancel_invoice_cards_1">طريقة الدفع: %1$s • النوع: %2$s</string>
     <string name="cancel_invoice_cards_2">نوع الدفع: %1$s • مسدد: %2$s %3$s</string>
@@ -197,6 +214,8 @@
     <string name="drawer_info_dialogs_8">• النسخ الاحتياطي: حفظ واسترجاع البيانات محلياً أو عبر إكسيل.</string>
     <string name="drawer_info_dialogs_9">• تعديل وإلغاء الفواتير: متاح من القائمة الجانبية مع إرجاع المخزون التلقائي.</string>
     <string name="drawer_info_dialogs_10">• نقطة البيع: أضف الأصناف بنقرة واحدة أو امسح الباركود بالكاميرا.</string>
+    <string name="drawer_info_share_text">جرب نظام Mo\'menPOS الذكي لنقاط البيع وإدارة المطاعم والمحلات التجارية على أندرويد!</string>
+    <string name="drawer_info_share_chooser">مشاركة تطبيق Mo\'menPOS</string>
     <!-- ui/screens/ExpensesScreen.kt -->
     <string name="expenses_screen_1">جارٍ الحفظ…</string>
     <string name="expenses_screen_2">ملاحظات (اختياري)</string>
@@ -230,6 +249,7 @@
     <string name="license_activation_dialog_12">كود الجهاز: %1$s</string>
     <string name="license_activation_dialog_13">متبقي: %1$s ساعة للاستمتاع بكافة الميزات</string>
     <string name="license_activation_dialog_14">متبقي: %1$s يوم</string>
+    <string name="license_activation_error_invalid_key">مفتاح غير صالح، تأكد من نسخه كاملاً بدون مسافات زائدة</string>
     <!-- ui/screens/LoginScreen.kt -->
     <string name="login_screen_1">أيقونة المتجر</string>
     <string name="login_screen_2">لوجو المتجر</string>
@@ -245,6 +265,11 @@
     <string name="login_screen_12">تسجيل دخول المستخدم</string>
     <string name="login_screen_13">كلمة المرور (كتابة يدوية):</string>
     <string name="login_screen_14">نظام نقاط البيع وإدارة الصلاحيات والمطاعم</string>
+    <string name="login_error_select_user">يرجى اختيار اسم المستخدم من القائمة المنسدلة</string>
+    <string name="login_error_enter_password">يرجى كتابة كلمة المرور يدوياً</string>
+    <string name="login_welcome_user">مرحباً بك، %1$s!</string>
+    <string name="login_error_invalid_password">كلمة المرور غير صحيحة، يرجى المحاولة مرة أخرى!</string>
+    <string name="login_error_too_many_attempts">محاولات خاطئة كثيرة. حاول مرة أخرى بعد %1$d ثانية.</string>
     <!-- ui/screens/OrdersListComponents.kt -->
     <string name="orders_list_components_1">دليفري</string>
     <string name="orders_list_components_2">الضريبة: %1$s %2$s</string>
